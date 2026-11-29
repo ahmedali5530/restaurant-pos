@@ -27,6 +27,7 @@ export const I18N_NAMESPACES = [
   'hr',
   'integrations',
   'validation',
+  'license',
 ] as const;
 
 export type I18nNamespace = (typeof I18N_NAMESPACES)[number];

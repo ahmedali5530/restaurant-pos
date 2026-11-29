@@ -1,0 +1,67 @@
+{
+  "title": "Licença do produto",
+  "activate": {
+    "subtitle": "Ative este PDV com a chave e o segredo do POSR CRM.",
+    "licenseKey": "Chave de licença",
+    "licenseSecret": "Segredo da licença",
+    "label": "Rótulo do dispositivo (opcional)",
+    "submit": "Ativar",
+    "renew": "Verificar renovação"
+  },
+  "banner": {
+    "grace": "Sua licença de produto expirou. O app será bloqueado ao fim do período de carência ({{date}}).",
+    "staleRefresh": "A atualização da licença está atrasada. Reconecte para renovar antes do fim da carência.",
+    "dismiss": "Dispensar"
+  },
+  "lock": {
+    "notActivated": "Esta instalação não está ativada. Informe as credenciais da licença.",
+    "revoked": "Esta licença foi revogada. Contate o administrador.",
+    "suspended": "Esta licença foi suspensa. Contate o administrador.",
+    "expired": "Esta licença expirou além do período de carência.",
+    "invalidSignature": "Não foi possível verificar a licença armazenada.",
+    "notConfigured": "A verificação de licença não está configurada no gateway.",
+    "generic": "A licença do produto está bloqueada.",
+    "clockRollback": "O relógio do sistema voltou atrás. Corrija a data/hora (bateria CMOS / NTP) antes de continuar — vendas não podem ser lançadas com o relógio atrasado.",
+    "clockBehindServer": "O relógio deste computador está atrasado em relação ao servidor de licenças. Corrija a data/hora e tente novamente."
+  },
+  "meta": {
+    "expires": "Expira: {{date}}",
+    "graceEnds": "Fim da carência: {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Falha na ativação",
+    "renewFailed": "Falha na renovação",
+    "alertTitle": "Problema de licença"
+  },
+  "settingsCard": {
+    "title": "Licença do produto",
+    "description": "Status da licença POSR CRM desta instalação.",
+    "state": "Status",
+    "product": "Produto",
+    "expires": "Expira",
+    "graceEnds": "Fim da carência",
+    "refreshUntil": "Atualização online até",
+    "clock": "Relógio do sistema",
+    "clockOk": "OK",
+    "clockBad": "Retrocesso detectado",
+    "refresh": "Verificar no CRM",
+    "refreshed": "Status da licença atualizado",
+    "refreshFailed": "Não foi possível atualizar o status",
+    "manage": "Tela de ativação",
+    "states": {
+      "ok": "Ativa",
+      "grace": "Período de carência",
+      "locked": "Bloqueada",
+      "missing": "Não ativada",
+      "invalid": "Inválida"
+    },
+    "reason": "Motivo",
+    "alert": {
+      "lockedTitle": "Licença bloqueada — {{state}}",
+      "graceTitle": "Licença em período de carência",
+      "clockTitle": "Problema no relógio do sistema",
+      "afterCheckTitle": "Verificação no CRM concluída — ainda não utilizável",
+      "activeBody": "Esta instalação pode usar o PDV normalmente."
+    }
+  }
+}

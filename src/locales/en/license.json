@@ -1,0 +1,67 @@
+{
+  "title": "Product license",
+  "activate": {
+    "subtitle": "Activate this POS with the key and secret from POSR CRM.",
+    "licenseKey": "License key",
+    "licenseSecret": "License secret",
+    "label": "Device label (optional)",
+    "submit": "Activate",
+    "renew": "Check renewal"
+  },
+  "banner": {
+    "grace": "Your product license has expired. The app will lock when the grace period ends ({{date}}).",
+    "staleRefresh": "License refresh is overdue. Reconnect to renew before the grace period ends.",
+    "dismiss": "Dismiss"
+  },
+  "lock": {
+    "notActivated": "This installation is not activated. Enter your license credentials.",
+    "revoked": "This license has been revoked. Contact your administrator.",
+    "suspended": "This license has been suspended. Contact your administrator.",
+    "expired": "This license has expired past the grace period.",
+    "invalidSignature": "The stored license could not be verified.",
+    "notConfigured": "License verification is not configured on the gateway.",
+    "generic": "Product license is locked.",
+    "clockRollback": "System clock moved backward. Fix the date/time (CMOS battery / NTP) before continuing — sales cannot be posted with a rolled-back clock.",
+    "clockBehindServer": "This computer's clock is behind the license server. Correct the system date/time, then try again."
+  },
+  "meta": {
+    "expires": "Expires: {{date}}",
+    "graceEnds": "Grace ends: {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Activation failed",
+    "renewFailed": "Renew failed",
+    "alertTitle": "License problem"
+  },
+  "settingsCard": {
+    "title": "Product license",
+    "description": "Status of this installation’s POSR CRM license.",
+    "state": "Status",
+    "product": "Product",
+    "expires": "Expires",
+    "graceEnds": "Grace ends",
+    "refreshUntil": "Online refresh until",
+    "clock": "System clock",
+    "clockOk": "OK",
+    "clockBad": "Rollback detected",
+    "refresh": "Check with CRM",
+    "refreshed": "License status refreshed",
+    "refreshFailed": "Could not refresh license status",
+    "manage": "Activation screen",
+    "states": {
+      "ok": "Active",
+      "grace": "Grace period",
+      "locked": "Locked",
+      "missing": "Not activated",
+      "invalid": "Invalid"
+    },
+    "reason": "Reason",
+    "alert": {
+      "lockedTitle": "License locked — {{state}}",
+      "graceTitle": "License in grace period",
+      "clockTitle": "System clock problem",
+      "afterCheckTitle": "CRM check complete — still not usable",
+      "activeBody": "This installation can use POS normally."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Licenza prodotto",
+  "activate": {
+    "subtitle": "Attiva questo POS con chiave e secret da POSR CRM.",
+    "licenseKey": "Chiave di licenza",
+    "licenseSecret": "Secret di licenza",
+    "label": "Etichetta dispositivo (opzionale)",
+    "submit": "Attiva",
+    "renew": "Verifica rinnovo"
+  },
+  "banner": {
+    "grace": "La licenza prodotto è scaduta. L'app si bloccherà al termine del periodo di grazia ({{date}}).",
+    "staleRefresh": "L'aggiornamento della licenza è in ritardo. Riconnettiti per rinnovare prima della fine del periodo di grazia.",
+    "dismiss": "Chiudi"
+  },
+  "lock": {
+    "notActivated": "Questa installazione non è attivata. Inserisci le credenziali di licenza.",
+    "revoked": "Questa licenza è stata revocata. Contatta l'amministratore.",
+    "suspended": "Questa licenza è stata sospesa. Contatta l'amministratore.",
+    "expired": "Questa licenza è scaduta oltre il periodo di grazia.",
+    "invalidSignature": "Impossibile verificare la licenza memorizzata.",
+    "notConfigured": "La verifica della licenza non è configurata sul gateway.",
+    "generic": "La licenza prodotto è bloccata.",
+    "clockRollback": "L'orologio di sistema è andato indietro. Correggi data/ora (batteria CMOS / NTP) prima di continuare — le vendite non possono essere registrate con un orologio riportato indietro.",
+    "clockBehindServer": "L'orologio di questo computer è indietro rispetto al server delle licenze. Correggi data/ora e riprova."
+  },
+  "meta": {
+    "expires": "Scade: {{date}}",
+    "graceEnds": "Fine grazia: {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Attivazione non riuscita",
+    "renewFailed": "Rinnovo non riuscito",
+    "alertTitle": "Problema di licenza"
+  },
+  "settingsCard": {
+    "title": "Licenza prodotto",
+    "description": "Stato della licenza POSR CRM di questa installazione.",
+    "state": "Stato",
+    "product": "Prodotto",
+    "expires": "Scade",
+    "graceEnds": "Fine grazia",
+    "refreshUntil": "Aggiornamento online fino al",
+    "clock": "Orologio di sistema",
+    "clockOk": "OK",
+    "clockBad": "Rollback rilevato",
+    "refresh": "Verifica con CRM",
+    "refreshed": "Stato licenza aggiornato",
+    "refreshFailed": "Impossibile aggiornare lo stato",
+    "manage": "Schermata di attivazione",
+    "states": {
+      "ok": "Attiva",
+      "grace": "Periodo di grazia",
+      "locked": "Bloccata",
+      "missing": "Non attivata",
+      "invalid": "Non valida"
+    },
+    "reason": "Motivo",
+    "alert": {
+      "lockedTitle": "Licenza bloccata — {{state}}",
+      "graceTitle": "Licenza in periodo di grazia",
+      "clockTitle": "Problema orologio di sistema",
+      "afterCheckTitle": "Verifica CRM completata — ancora non utilizzabile",
+      "activeBody": "Questa installazione può usare il POS normalmente."
+    }
+  }
+}

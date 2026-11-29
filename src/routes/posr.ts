@@ -1,4 +1,5 @@
 export const LOGIN = '/';
+export const LICENSE = '/license';
 export const MENU = '/menu';
 export const QUICK = '/quick';
 export const ORDERS = '/orders';
