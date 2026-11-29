@@ -29,6 +29,8 @@ import {AppToolbar} from "./components/common/app-toolbar.tsx";
 import {PosStoreProvider} from "@/providers/pos-store.provider.tsx";
 import {TerminalSyncProvider} from "@/providers/terminal-sync.provider.tsx";
 import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
+import {LicenseProvider} from "@/providers/license.provider.tsx";
+import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
 
 const queryClient = new QueryClient();
 
@@ -95,21 +97,24 @@ function App() {
                         <PrintProvider>
                           <TableLockProvider>
                             <SecurityProvider>
-                              <BrowserRouter>
-                                <SessionExpiryBridge />
-                                <AppToolbar />
-                                <I18nProvider>
-                                  <SessionIdleProvider>
-                                    <AutoClockOutProvider>
-                                      <GlobalDeliveryOrderPopup/>
-                                      <MasterNotificationCenter/>
-                                      <AiAssistantWidget/>
-                                      <AppRoutes/>
-                                    </AutoClockOutProvider>
-                                  </SessionIdleProvider>
-                                </I18nProvider>
-                              </BrowserRouter>
-                              <SecurityModal/>
+                              <LicenseProvider>
+                                <BrowserRouter>
+                                  <SessionExpiryBridge />
+                                  <AppToolbar />
+                                  <I18nProvider>
+                                    <LicenseGraceBanner />
+                                    <SessionIdleProvider>
+                                      <AutoClockOutProvider>
+                                        <GlobalDeliveryOrderPopup/>
+                                        <MasterNotificationCenter/>
+                                        <AiAssistantWidget/>
+                                        <AppRoutes/>
+                                      </AutoClockOutProvider>
+                                    </SessionIdleProvider>
+                                  </I18nProvider>
+                                </BrowserRouter>
+                                <SecurityModal/>
+                              </LicenseProvider>
                             </SecurityProvider>
                           </TableLockProvider>
                         </PrintProvider>

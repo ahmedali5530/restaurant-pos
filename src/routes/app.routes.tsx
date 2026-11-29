@@ -1,6 +1,7 @@
 import type {ComponentType, LazyExoticComponent} from "react";
 import {Route, Routes} from "react-router";
 import {Login} from "@/screens/login.tsx";
+import {LicenseScreen} from "@/screens/license.tsx";
 import {NotFound} from "@/screens/not-found.tsx";
 import {Clock} from "@/screens/clock.tsx";
 import {ProtectedRoute} from "@/routes/protected-route.tsx";
@@ -16,6 +17,7 @@ import {
   KITCHEN,
   ORDER_DISPLAY,
   CUSTOMER_DISPLAY,
+  LICENSE,
   LOGIN,
   QUICK,
   MENU,
@@ -159,6 +161,7 @@ function gated(
 export const AppRoutes = () => (
   <Routes>
     <Route path={LOGIN} element={<Login/>}/>
+    <Route path={LICENSE} element={<LicenseScreen/>}/>
     {/* Public pairing URL — polls gateway; no POS/Surreal session required. */}
     <Route element={<SuspenseOutlet/>}>
       {gated(__BUILD_MODULE_menu__, CustomerDisplayScreen, CUSTOMER_DISPLAY)}

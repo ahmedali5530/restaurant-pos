@@ -7,6 +7,17 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-11-28',
+    title: 'Product license checker',
+    items: [
+      'Gateway verifies Ed25519-signed POSR CRM licenses, stores the activation offline, and heartbeats for revoke/suspend/renew updates.',
+      'When a license expires past grace (or is revoked/suspended), protected POS routes show a hard lock screen; grace period shows a warning banner.',
+      'Activate at /license with the CRM license key and secret. Set LICENSE_API_BASE_URL on the gateway to enable enforcement.',
+      'Durable clock watermark blocks POS when the system clock is rolled back (license bypass or weak CMOS battery), so sales cannot be posted on past dates.',
+      'License status re-checks CRM about once a minute so suspend/revoke/renew apply without waiting for the long heartbeat; Settings shows a license card when enforcement is on.',
+    ],
+  },
+  {
     date: '2026-11-15',
     title: 'KRA item overrides stay in Integrations',
     items: [

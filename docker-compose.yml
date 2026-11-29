@@ -229,6 +229,12 @@ services:
       - SURREAL_PASS=${SURREAL_PASS:?Set SURREAL_PASS in .env}
       - SURREAL_BIN=/surreal
       - BACKUP_MAX_UPLOAD_BYTES=${BACKUP_MAX_UPLOAD_BYTES:-536870912}
+      # Product licensing (optional). Enforcement ON only when LICENSE_API_BASE_URL is set.
+      - LICENSE_API_BASE_URL=${LICENSE_API_BASE_URL:-}
+      - LICENSE_PUBLIC_KEY=${LICENSE_PUBLIC_KEY:-}
+      - LICENSE_DATA_DIR=${LICENSE_DATA_DIR:-}
+      - LICENSE_PRODUCT_CODE=${LICENSE_PRODUCT_CODE:-}
+      - LICENSE_CLOCK_SKEW_TOLERANCE_MS=${LICENSE_CLOCK_SKEW_TOLERANCE_MS:-}
     command: sh -c "npm install && node server.js"
     ports:
       # Bind to loopback only: nginx (and the Vite dev proxy) reach the

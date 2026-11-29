@@ -1,0 +1,67 @@
+{
+  "title": "Produktlizenz",
+  "activate": {
+    "subtitle": "Aktivieren Sie dieses POS mit Schlüssel und Geheimnis aus POSR CRM.",
+    "licenseKey": "Lizenzschlüssel",
+    "licenseSecret": "Lizenzgeheimnis",
+    "label": "Gerätebezeichnung (optional)",
+    "submit": "Aktivieren",
+    "renew": "Verlängerung prüfen"
+  },
+  "banner": {
+    "grace": "Ihre Produktlizenz ist abgelaufen. Die App wird gesperrt, wenn die Karenzzeit endet ({{date}}).",
+    "staleRefresh": "Die Lizenzaktualisierung ist überfällig. Stellen Sie die Verbindung wieder her, um vor Ablauf der Karenzzeit zu erneuern.",
+    "dismiss": "Schließen"
+  },
+  "lock": {
+    "notActivated": "Diese Installation ist nicht aktiviert. Geben Sie Ihre Lizenzdaten ein.",
+    "revoked": "Diese Lizenz wurde widerrufen. Wenden Sie sich an Ihren Administrator.",
+    "suspended": "Diese Lizenz wurde gesperrt. Wenden Sie sich an Ihren Administrator.",
+    "expired": "Diese Lizenz ist über die Karenzzeit hinaus abgelaufen.",
+    "invalidSignature": "Die gespeicherte Lizenz konnte nicht verifiziert werden.",
+    "notConfigured": "Die Lizenzprüfung ist am Gateway nicht konfiguriert.",
+    "generic": "Die Produktlizenz ist gesperrt.",
+    "clockRollback": "Die Systemuhr wurde zurückgestellt. Korrigieren Sie Datum/Uhrzeit (CMOS-Batterie / NTP), bevor Sie fortfahren — Verkäufe können mit zurückgestellter Uhr nicht gebucht werden.",
+    "clockBehindServer": "Die Uhr dieses Computers liegt hinter dem Lizenzserver. Korrigieren Sie Datum/Uhrzeit und versuchen Sie es erneut."
+  },
+  "meta": {
+    "expires": "Läuft ab: {{date}}",
+    "graceEnds": "Karenz endet: {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Aktivierung fehlgeschlagen",
+    "renewFailed": "Verlängerung fehlgeschlagen",
+    "alertTitle": "Lizenzproblem"
+  },
+  "settingsCard": {
+    "title": "Produktlizenz",
+    "description": "Status der POSR-CRM-Lizenz dieser Installation.",
+    "state": "Status",
+    "product": "Produkt",
+    "expires": "Läuft ab",
+    "graceEnds": "Karenz endet",
+    "refreshUntil": "Online-Aktualisierung bis",
+    "clock": "Systemuhr",
+    "clockOk": "OK",
+    "clockBad": "Rückstellung erkannt",
+    "refresh": "Beim CRM prüfen",
+    "refreshed": "Lizenzstatus aktualisiert",
+    "refreshFailed": "Status konnte nicht aktualisiert werden",
+    "manage": "Aktivierungsbildschirm",
+    "states": {
+      "ok": "Aktiv",
+      "grace": "Karenzzeit",
+      "locked": "Gesperrt",
+      "missing": "Nicht aktiviert",
+      "invalid": "Ungültig"
+    },
+    "reason": "Grund",
+    "alert": {
+      "lockedTitle": "Lizenz gesperrt — {{state}}",
+      "graceTitle": "Lizenz in der Karenzzeit",
+      "clockTitle": "Problem mit der Systemuhr",
+      "afterCheckTitle": "CRM-Prüfung abgeschlossen — weiterhin nicht nutzbar",
+      "activeBody": "Diese Installation kann den POS normal nutzen."
+    }
+  }
+}
