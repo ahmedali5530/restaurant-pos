@@ -2,7 +2,7 @@ import {useAtom} from "jotai";
 import {appAlert, appPage, appSettings, appState, closingEnforcementAtom} from "@/store/jotai.ts";
 import {CSSProperties, useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {Button} from "@/components/common/input/button.tsx";
-import {cn} from "@/lib/utils.ts";
+import {cn, toRecordId} from "@/lib/utils.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {Table} from "@/api/model/table.ts";
 import {FloorTable} from "@/components/settings/floors/layout/table.tsx";
@@ -23,6 +23,12 @@ import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {PosStoreError, type TableLockRecord} from "@/infrastructure/pos-store/types.ts";
 import {getSyncStatus, subscribeSyncStatus} from "@/infrastructure/sync/sync-status.ts";
 import {isCategoryShownOnMenu} from "@/lib/menu.resolver.ts";
+import {detectMimeType, toUint8Array} from "@/utils/files.ts";
+import {
+  FLOOR_BG_IMAGE_OPACITY,
+  FLOOR_BG_IMAGE_TILE_PX,
+  isAllowedFloorBackgroundMime,
+} from "@/api/model/floor.ts";
 
 
 export const FloorLayout = () => {
@@ -51,10 +57,21 @@ export const FloorLayout = () => {
       const catalog = await posStore.loadHydratedCatalog();
       const nextFloors = Array.isArray(catalog.floors) ? catalog.floors : [];
       const nextTables = Array.isArray(catalog.tables) ? catalog.tables : [];
+      const floorImageSig = (floor: any) => {
+        const img = floor?.background_image;
+        if (img == null) return '0';
+        try {
+          return String(toUint8Array(img).byteLength);
+        } catch {
+          return '1';
+        }
+      };
       const snap = [
         cursor.catalogReady ? 1 : 0,
         cursor.hydrated ? 1 : 0,
-        nextFloors.map((floor: any) => `${floor?.id}:${floor?.name ?? ''}`).join(','),
+        nextFloors.map((floor: any) =>
+          `${floor?.id}:${floor?.name ?? ''}:${floor?.background ?? ''}:${floorImageSig(floor)}`,
+        ).join(','),
         nextTables.map((table: any) =>
           `${table?.id}:${table?.is_locked ? 1 : 0}:${table?.locked_by ?? ''}:${table?.x}:${table?.y}:${table?.width}:${table?.height}:${table?.name ?? ''}:${table?.number ?? ''}:${table?.background ?? ''}`,
         ).join(','),
@@ -265,11 +282,91 @@ export const FloorLayout = () => {
     }
   }, [isClosingLocked, closingLockMessage, setAlert]);
 
+  const activeFloor = useMemo(() => {
+    if (!state.floor) return null;
+    const floorId = String(state.floor.id ?? '');
+    return floors.find((floor) => String(floor?.id ?? '') === floorId) ?? state.floor;
+  }, [floors, state.floor]);
+
+  const [floorBgImageUrl, setFloorBgImageUrl] = useState<string | null>(null);
+
   useEffect(() => {
-    if (!state.floor && floors?.length > 0) {
+    let cancelled = false;
+    let objectUrl: string | null = null;
+
+    const decodeImage = (image: unknown, mimeHint?: string | null): string | null => {
+      if (image == null) return null;
+      try {
+        const bytes = toUint8Array(image);
+        if (!bytes.byteLength) return null;
+        const mime = mimeHint && isAllowedFloorBackgroundMime(mimeHint)
+          ? mimeHint
+          : detectMimeType(bytes, 'image/png');
+        return URL.createObjectURL(new Blob([bytes], {type: mime}));
+      } catch {
+        return null;
+      }
+    };
+
+    const load = async () => {
+      let url = decodeImage(
+        activeFloor?.background_image,
+        activeFloor?.background_image_mime,
+      );
+
+      // Catalog/Dexie may lack usable bytes (gateway JSON mangling or stale row).
+      // Fall back to Surreal like dish photos do for document blobs.
+      if (!url && activeFloor?.id && isEffectivelyConnected) {
+        try {
+          const [row] = await db.query(
+            `SELECT background_image, background_image_mime FROM ONLY $id`,
+            { id: toRecordId(String(activeFloor.id)) },
+          );
+          const floorRow = Array.isArray(row) ? row[0] : row;
+          url = decodeImage(
+            floorRow?.background_image,
+            floorRow?.background_image_mime,
+          );
+        } catch {
+          // Keep null — solid background color still applies.
+        }
+      }
+
+      if (cancelled) {
+        if (url) URL.revokeObjectURL(url);
+        return;
+      }
+      objectUrl = url;
+      setFloorBgImageUrl(url);
+    };
+
+    void load();
+    return () => {
+      cancelled = true;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [
+    activeFloor?.id,
+    activeFloor?.background_image,
+    activeFloor?.background_image_mime,
+    isEffectivelyConnected,
+  ]);
+
+  useEffect(() => {
+    if (!floors?.length) return;
+    if (!state.floor) {
       setState(prev => ({
         ...prev,
         floor: floors[0]
+      }));
+      return;
+    }
+    const floorId = String(state.floor.id ?? '');
+    const match = floors.find((floor) => String(floor?.id ?? '') === floorId);
+    if (match && match !== state.floor) {
+      setState(prev => ({
+        ...prev,
+        floor: match
       }));
     }
   }, [floors, state.floor]);
@@ -511,10 +608,24 @@ export const FloorLayout = () => {
 
   return (
     <>
-      <div className="flex flex-col h-full min-h-0 transition-all delay-75" data-testid="menu-floor" style={{
-        background: state.floor?.background
-      }}>
-        <div className="h-[80px] bg-surface-elevated p-3 flex items-center">
+      <div
+        className="relative flex flex-col h-full min-h-0 transition-all delay-75"
+        data-testid="menu-floor"
+        style={{backgroundColor: activeFloor?.background}}
+      >
+        {floorBgImageUrl && (
+          <div
+            className="pointer-events-none absolute inset-0"
+            aria-hidden
+            style={{
+              backgroundImage: `url(${floorBgImageUrl})`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: `${FLOOR_BG_IMAGE_TILE_PX}px ${FLOOR_BG_IMAGE_TILE_PX}px`,
+              opacity: FLOOR_BG_IMAGE_OPACITY,
+            }}
+          />
+        )}
+        <div className="relative h-[80px] bg-surface-elevated p-3 flex items-center">
           {state.switchTable && <div className="text-xl"><FontAwesomeIcon icon={faChair}/> {t('floor.switchTable', {
             table: `${state?.table?.name ?? ''}${state?.table?.number ?? ''}`
           })}</div>}
@@ -531,7 +642,7 @@ export const FloorLayout = () => {
             </div>
           )}
         </div>
-        <div className="layout relative flex-1 min-h-0 p-3 overflow-hidden" data-testid="menu-floor-tables">
+        <div className="layout relative z-[1] flex-1 min-h-0 p-3 overflow-hidden" data-testid="menu-floor-tables">
           {catalogLoading && (
             <div className="flex items-center justify-center text-2xl text-muted">
               {t('common:offline.syncing', { count: 0, defaultValue: 'Loading floors…' })}
@@ -558,7 +669,7 @@ export const FloorLayout = () => {
             </>
           )}
         </div>
-        <div className="floor-btns flex gap-3 p-3" data-testid="menu-floor-switcher">
+        <div className="floor-btns relative z-[1] flex gap-3 p-3" data-testid="menu-floor-switcher">
           {floors?.map(item => (
             <Button
               variant="custom"

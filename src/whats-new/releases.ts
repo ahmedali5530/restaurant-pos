@@ -7,6 +7,15 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-11-30',
+    title: 'Floor background images',
+    items: [
+      'Floors can use a tiled background image in addition to background color — upload PNG/JPEG/GIF/WebP in Admin → Floors.',
+      'The image tiles at 100px and 40% opacity across the floor plan on the POS floor view and in the layout editor.',
+      'POS menu floor view loads the image from catalog (with Surreal fallback); saving a floor refreshes the local catalog so the tile shows without Refresh catalog.',
+    ],
+  },
+  {
     date: '2026-11-28',
     title: 'Product license checker',
     items: [

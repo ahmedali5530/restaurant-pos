@@ -130,13 +130,27 @@ export const toUint8Array = (value: unknown): Uint8Array => {
   if (Array.isArray(value) && value.every((n) => typeof n === 'number')) {
     return Uint8Array.from(value);
   }
-  if (
-    value &&
-    typeof value === 'object' &&
-    Array.isArray((value as { data?: unknown }).data) &&
-    ((value as { data: unknown[] }).data.every((n) => typeof n === 'number'))
-  ) {
-    return Uint8Array.from((value as { data: number[] }).data);
+  if (value && typeof value === 'object') {
+    const obj = value as { data?: unknown; type?: unknown };
+    if (
+      Array.isArray(obj.data) &&
+      obj.data.every((n) => typeof n === 'number')
+    ) {
+      return Uint8Array.from(obj.data as number[]);
+    }
+    // JSON.stringify(Uint8Array) → { "0": n, "1": n, ... } (gateway snapshot).
+    const keys = Object.keys(obj);
+    if (
+      keys.length > 0 &&
+      keys.every((k) => /^\d+$/.test(k)) &&
+      keys.every((k) => typeof (obj as Record<string, unknown>)[k] === 'number')
+    ) {
+      const arr = keys
+        .map((k) => Number(k))
+        .sort((a, b) => a - b)
+        .map((k) => (obj as Record<number, number>)[k]);
+      return Uint8Array.from(arr);
+    }
   }
   throw new Error('Invalid value type for binary conversion');
 };

@@ -155,7 +155,7 @@ export function LicenseScreen() {
         {(blocking || formError) && (
           <div
             role="alert"
-            className="mb-4 flex items-start gap-3 rounded-lg border-l-4 border-danger-500 bg-danger-50 px-3 py-3 text-sm text-danger-900 dark:bg-danger-950 dark:text-danger-100"
+            className="mb-4 flex flex-col items-start gap-3 rounded-lg border-l-4 border-danger-500 bg-danger-50 px-3 py-3 text-sm text-danger-900 dark:bg-danger-950 dark:text-danger-100"
           >
             <span className="font-semibold shrink-0">{t('errors.alertTitle')}</span>
             <span>{formError || reasonMessage(t, status?.reason)}</span>

@@ -713,6 +713,8 @@ DEFINE FIELD `value` ON extras TYPE any PERMISSIONS FULL;
 DEFINE TABLE floor TYPE ANY SCHEMAFULL PERMISSIONS NONE;
 
 DEFINE FIELD background ON floor TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD background_image ON floor TYPE none | bytes | null PERMISSIONS FULL;
+DEFINE FIELD background_image_mime ON floor TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD color ON floor TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD deleted_at ON floor TYPE none | datetime | null PERMISSIONS FULL;
 DEFINE FIELD name ON floor TYPE string PERMISSIONS FULL;
