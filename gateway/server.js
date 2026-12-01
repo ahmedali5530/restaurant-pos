@@ -16,6 +16,8 @@ const syncRoutes = require('./src/sync.routes');
 const selfOrderRoutes = require('./src/self-order/routes');
 const customerDisplayRoutes = require('./src/customer-display.routes');
 const { router: backupRoutes } = require('./src/backup.routes');
+const licenseRoutes = require('./src/license/routes');
+const { startLicenseService } = require('./src/license/service');
 const { getUserRoleModules, hasSecurityAlertsAccess } = require('./src/auth.service');
 const { attachRpcRelay } = require('./src/ws-relay');
 const { getClient, initSurrealClient } = require('./src/surreal-client');
@@ -95,6 +97,7 @@ app.use('/self-order', selfOrderRoutes);
 // Distinct from the SPA route /customer-display so nginx/vite can proxy safely.
 app.use('/customer-display-api', customerDisplayRoutes);
 app.use('/backup', backupRoutes);
+app.use('/license', licenseRoutes);
 
 /** Shared verify endpoint for other services (optional). */
 app.post('/auth/verify', async (req, res) => {
@@ -216,7 +219,16 @@ server.listen(PORT, HOST, () => {
   console.log('POST /alerts/:id/acknowledge (admin-only)');
   console.log('GET  /backup/database     (settings.database — surreal export)');
   console.log('POST /backup/database     (settings.database — surreal import)');
+  console.log('GET  /license/status');
+  console.log('GET  /license/clock');
+  console.log('POST /license/activate');
+  console.log('POST /license/heartbeat');
+  console.log('POST /license/renew');
   console.log('WS   /rpc (session JWT required)');
+
+  void startLicenseService().catch((err) => {
+    console.warn('[license] service start failed:', err.message || err);
+  });
 });
 
 void initSurrealClient()

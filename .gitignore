@@ -52,6 +52,9 @@ docs-automation/playwright-report
 printing/data
 # API AI usage counters (written at runtime)
 api/data
+# Gateway product license blob + instance_token (written at runtime)
+gateway/data/*
+!gateway/data/.gitkeep
 backups/surrealdb
 .qwen
 .commandcode

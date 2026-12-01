@@ -197,6 +197,49 @@ function resolveSnapshotScope(raw) {
   return String(raw ?? '').trim().toLowerCase() === 'catalog' ? 'catalog' : 'full';
 }
 
+/**
+ * Express res.json cannot preserve Surreal `bytes` (Uint8Array) — they become
+ * { "0": n, "1": n } objects that some clients fail to decode. Convert binary
+ * leaves to base64 strings (client toUint8Array already accepts those).
+ */
+function encodeBinaryForJson(value, depth = 0) {
+  if (value == null || depth > 8) return value;
+  if (typeof Buffer !== 'undefined' && Buffer.isBuffer(value)) {
+    return value.length ? value.toString('base64') : value;
+  }
+  if (value instanceof Uint8Array) {
+    return value.byteLength
+      ? Buffer.from(value).toString('base64')
+      : value;
+  }
+  if (value instanceof ArrayBuffer) {
+    return value.byteLength
+      ? Buffer.from(value).toString('base64')
+      : value;
+  }
+  if (ArrayBuffer.isView?.(value) && !(value instanceof DataView)) {
+    const view = value;
+    return view.byteLength
+      ? Buffer.from(view.buffer, view.byteOffset, view.byteLength).toString('base64')
+      : value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => encodeBinaryForJson(item, depth + 1));
+  }
+  if (typeof value === 'object') {
+    // Leave RecordId-like / Date alone when they stringify usefully via toJSON.
+    if (typeof value.toJSON === 'function' && value.constructor?.name === 'RecordId') {
+      return value;
+    }
+    const out = {};
+    for (const [key, child] of Object.entries(value)) {
+      out[key] = encodeBinaryForJson(child, depth + 1);
+    }
+    return out;
+  }
+  return value;
+}
+
 async function snapshotPage(db, body) {
   const terminalId = String(body.terminalId || '');
   const limit = Math.min(Number(body.limit || 200), 500);
@@ -269,7 +312,11 @@ async function snapshotPage(db, body) {
       ok: true,
       schemaVersion: SCHEMA_VERSION,
       highWatermark: hw,
-      page: { kind: 'records', table, records },
+      page: {
+        kind: 'records',
+        table,
+        records: records.map((record) => encodeBinaryForJson(record)),
+      },
       complete: finishedTables,
       catalogComplete,
       resumeToken: finishedTables

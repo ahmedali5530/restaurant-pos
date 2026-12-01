@@ -32,6 +32,8 @@ import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
 import {InlineReportNavigation} from "@/components/reports/inline-report-navigation.tsx";
 import {isTauriDesktop} from "@/lib/desktop.ts";
 import {DesktopZoomController} from "@/components/desktop/desktop-zoom.tsx";
+import {LicenseProvider} from "@/providers/license.provider.tsx";
+import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
 
 const queryClient = new QueryClient();
 
@@ -121,23 +123,26 @@ function App() {
                         <PrintProvider>
                           <TableLockProvider>
                             <SecurityProvider>
-                              <BrowserRouter>
-                                <InlineReportNavigation />
-                                <DesktopZoomController />
-                                <SessionExpiryBridge />
-                                <AppToolbar />
-                                <I18nProvider>
-                                  <SessionIdleProvider>
-                                    <AutoClockOutProvider>
-                                      <GlobalDeliveryOrderPopup/>
-                                      <MasterNotificationCenter/>
-                                      <AiAssistantWidget/>
-                                      <AppRoutes/>
-                                    </AutoClockOutProvider>
-                                  </SessionIdleProvider>
-                                </I18nProvider>
-                              </BrowserRouter>
-                              <SecurityModal/>
+                              <LicenseProvider>
+                                <BrowserRouter>
+                                  <InlineReportNavigation />
+                                  <DesktopZoomController />
+                                  <SessionExpiryBridge />
+                                  <AppToolbar />
+                                  <I18nProvider>
+                                    <LicenseGraceBanner />
+                                    <SessionIdleProvider>
+                                      <AutoClockOutProvider>
+                                        <GlobalDeliveryOrderPopup/>
+                                        <MasterNotificationCenter/>
+                                        <AiAssistantWidget/>
+                                        <AppRoutes/>
+                                      </AutoClockOutProvider>
+                                    </SessionIdleProvider>
+                                  </I18nProvider>
+                                </BrowserRouter>
+                                <SecurityModal/>
+                              </LicenseProvider>
                             </SecurityProvider>
                           </TableLockProvider>
                         </PrintProvider>

@@ -1,0 +1,67 @@
+{
+  "title": "Ürün lisansı",
+  "activate": {
+    "subtitle": "Bu POS'u POSR CRM'den aldığınız anahtar ve gizli kod ile etkinleştirin.",
+    "licenseKey": "Lisans anahtarı",
+    "licenseSecret": "Lisans gizli kodu",
+    "label": "Cihaz etiketi (isteğe bağlı)",
+    "submit": "Etkinleştir",
+    "renew": "Yenilemeyi kontrol et"
+  },
+  "banner": {
+    "grace": "Ürün lisansınızın süresi doldu. Ek süre bittiğinde uygulama kilitlenecek ({{date}}).",
+    "staleRefresh": "Lisans yenilemesi gecikti. Ek süre bitmeden yenilemek için yeniden bağlanın.",
+    "dismiss": "Kapat"
+  },
+  "lock": {
+    "notActivated": "Bu kurulum etkinleştirilmedi. Lisans bilgilerinizi girin.",
+    "revoked": "Bu lisans iptal edildi. Yöneticinizle iletişime geçin.",
+    "suspended": "Bu lisans askıya alındı. Yöneticinizle iletişime geçin.",
+    "expired": "Bu lisans ek süre bitiminden sonra süresi dolmuş durumda.",
+    "invalidSignature": "Kayıtlı lisans doğrulanamadı.",
+    "notConfigured": "Lisans doğrulama gateway üzerinde yapılandırılmamış.",
+    "generic": "Ürün lisansı kilitli.",
+    "clockRollback": "Sistem saati geri alındı. Devam etmeden önce tarih/saati düzeltin (CMOS pili / NTP) — geri alınmış saatle satış kaydedilemez.",
+    "clockBehindServer": "Bu bilgisayarın saati lisans sunucusunun gerisinde. Tarih/saati düzeltip tekrar deneyin."
+  },
+  "meta": {
+    "expires": "Bitiş: {{date}}",
+    "graceEnds": "Ek süre bitişi: {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Etkinleştirme başarısız",
+    "renewFailed": "Yenileme başarısız",
+    "alertTitle": "Lisans sorunu"
+  },
+  "settingsCard": {
+    "title": "Ürün lisansı",
+    "description": "Bu kurulumun POSR CRM lisans durumu.",
+    "state": "Durum",
+    "product": "Ürün",
+    "expires": "Bitiş",
+    "graceEnds": "Ek süre bitişi",
+    "refreshUntil": "Çevrimiçi yenileme sonu",
+    "clock": "Sistem saati",
+    "clockOk": "Tamam",
+    "clockBad": "Geri alma algılandı",
+    "refresh": "CRM ile kontrol et",
+    "refreshed": "Lisans durumu yenilendi",
+    "refreshFailed": "Durum yenilenemedi",
+    "manage": "Etkinleştirme ekranı",
+    "states": {
+      "ok": "Aktif",
+      "grace": "Ek süre",
+      "locked": "Kilitli",
+      "missing": "Etkinleştirilmedi",
+      "invalid": "Geçersiz"
+    },
+    "reason": "Neden",
+    "alert": {
+      "lockedTitle": "Lisans kilitli — {{state}}",
+      "graceTitle": "Lisans ek sürede",
+      "clockTitle": "Sistem saati sorunu",
+      "afterCheckTitle": "CRM kontrolü tamam — hâlâ kullanılamıyor",
+      "activeBody": "Bu kurulum POS’u normal kullanabilir."
+    }
+  }
+}

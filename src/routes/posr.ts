@@ -1,6 +1,7 @@
 export const LOGIN = '/';
 export const DESKTOP_SETUP = '/desktop-setup';
 export const DESKTOP_LOGS = '/desktop-logs';
+export const LICENSE = '/license';
 export const MENU = '/menu';
 export const QUICK = '/quick';
 export const ORDERS = '/orders';

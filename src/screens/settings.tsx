@@ -28,9 +28,11 @@ import {AutoClockOutSettingsCard} from "@/components/user_settings/auto_clock_ou
 import {DesktopSurqlImportCard} from "@/components/user_settings/desktop_surql_import.tsx";
 import {DesktopZoomCard} from "@/components/desktop/desktop-zoom.tsx";
 import {BackupRestoreSettings} from "@/components/user_settings/backup_restore.tsx";
+import {LicenseSettingsCard} from "@/components/user_settings/license.tsx";
 import {useTranslation} from "react-i18next";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {PropsWithChildren} from "react";
+import {useLicense} from "@/providers/license.provider.tsx";
 
 function MasonryItem({ children }: PropsWithChildren) {
   return <div className="break-inside-avoid mb-5 [overflow-anchor:none]">{children}</div>;
@@ -38,6 +40,7 @@ function MasonryItem({ children }: PropsWithChildren) {
 
 export const Settings = () => {
   const {t: tNav} = useTranslation('navigation');
+  const { status: licenseStatus } = useLicense();
 
   return (
     <Layout containerClassName="p-5 [overflow-anchor:none]">
@@ -56,6 +59,9 @@ export const Settings = () => {
         <MasonryItem><WhatsNewSettingsCard /></MasonryItem>
         <MasonryItem><DesktopSurqlImportCard /></MasonryItem>
         <MasonryItem><DesktopZoomCard /></MasonryItem>
+        {licenseStatus?.enforcement && (
+          <MasonryItem><LicenseSettingsCard /></MasonryItem>
+        )}
         <MasonryItem><CacheSettings /></MasonryItem>
         <MasonryItem><CatalogSyncSettingsCard /></MasonryItem>
         <MasonryItem><LanguageSettings /></MasonryItem>

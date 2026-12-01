@@ -1,0 +1,67 @@
+{
+  "title": "Productlicentie",
+  "activate": {
+    "subtitle": "Activeer deze POS met de sleutel en secret uit POSR CRM.",
+    "licenseKey": "Licentiesleutel",
+    "licenseSecret": "Licentiesecret",
+    "label": "Apparaatlabel (optioneel)",
+    "submit": "Activeren",
+    "renew": "Vernieuwing controleren"
+  },
+  "banner": {
+    "grace": "Uw productlicentie is verlopen. De app wordt vergrendeld wanneer de respijtperiode eindigt ({{date}}).",
+    "staleRefresh": "Licentieverversing is te laat. Maak opnieuw verbinding om te vernieuwen vóór het einde van de respijtperiode.",
+    "dismiss": "Sluiten"
+  },
+  "lock": {
+    "notActivated": "Deze installatie is niet geactiveerd. Voer uw licentiegegevens in.",
+    "revoked": "Deze licentie is ingetrokken. Neem contact op met uw beheerder.",
+    "suspended": "Deze licentie is opgeschort. Neem contact op met uw beheerder.",
+    "expired": "Deze licentie is verlopen na de respijtperiode.",
+    "invalidSignature": "De opgeslagen licentie kon niet worden geverifieerd.",
+    "notConfigured": "Licentiecontrole is niet geconfigureerd op de gateway.",
+    "generic": "De productlicentie is vergrendeld.",
+    "clockRollback": "De systeemklok is teruggedraaid. Corrigeer datum/tijd (CMOS-batterij / NTP) voordat u doorgaat — verkopen kunnen niet worden geboekt met een teruggedraaide klok.",
+    "clockBehindServer": "De klok van deze computer loopt achter op de licentieserver. Corrigeer de datum/tijd en probeer het opnieuw."
+  },
+  "meta": {
+    "expires": "Verloopt: {{date}}",
+    "graceEnds": "Respijt eindigt: {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Activering mislukt",
+    "renewFailed": "Vernieuwing mislukt",
+    "alertTitle": "Licentieprobleem"
+  },
+  "settingsCard": {
+    "title": "Productlicentie",
+    "description": "Status van de POSR CRM-licentie van deze installatie.",
+    "state": "Status",
+    "product": "Product",
+    "expires": "Verloopt",
+    "graceEnds": "Respijt eindigt",
+    "refreshUntil": "Online vernieuwen tot",
+    "clock": "Systeemklok",
+    "clockOk": "OK",
+    "clockBad": "Terugdraaien gedetecteerd",
+    "refresh": "Controleren bij CRM",
+    "refreshed": "Licentiestatus vernieuwd",
+    "refreshFailed": "Status kon niet worden vernieuwd",
+    "manage": "Activeringsscherm",
+    "states": {
+      "ok": "Actief",
+      "grace": "Respijtperiode",
+      "locked": "Vergrendeld",
+      "missing": "Niet geactiveerd",
+      "invalid": "Ongeldig"
+    },
+    "reason": "Reden",
+    "alert": {
+      "lockedTitle": "Licentie vergrendeld — {{state}}",
+      "graceTitle": "Licentie in respijtperiode",
+      "clockTitle": "Probleem met systeemklok",
+      "afterCheckTitle": "CRM-controle voltooid — nog steeds niet bruikbaar",
+      "activeBody": "Deze installatie kan de POS normaal gebruiken."
+    }
+  }
+}

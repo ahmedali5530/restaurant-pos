@@ -1,0 +1,67 @@
+{
+  "title": "Licence produit",
+  "activate": {
+    "subtitle": "Activez ce POS avec la clé et le secret fournis par POSR CRM.",
+    "licenseKey": "Clé de licence",
+    "licenseSecret": "Secret de licence",
+    "label": "Libellé de l'appareil (optionnel)",
+    "submit": "Activer",
+    "renew": "Vérifier le renouvellement"
+  },
+  "banner": {
+    "grace": "Votre licence produit a expiré. L'application se verrouillera à la fin de la période de grâce ({{date}}).",
+    "staleRefresh": "Le rafraîchissement de la licence est en retard. Reconnectez-vous pour renouveler avant la fin de la période de grâce.",
+    "dismiss": "Fermer"
+  },
+  "lock": {
+    "notActivated": "Cette installation n'est pas activée. Saisissez vos identifiants de licence.",
+    "revoked": "Cette licence a été révoquée. Contactez votre administrateur.",
+    "suspended": "Cette licence a été suspendue. Contactez votre administrateur.",
+    "expired": "Cette licence a expiré au-delà de la période de grâce.",
+    "invalidSignature": "La licence enregistrée n'a pas pu être vérifiée.",
+    "notConfigured": "La vérification de licence n'est pas configurée sur la passerelle.",
+    "generic": "La licence produit est verrouillée.",
+    "clockRollback": "L'horloge système a reculé. Corrigez la date/heure (pile CMOS / NTP) avant de continuer — les ventes ne peuvent pas être enregistrées avec une horloge reculée.",
+    "clockBehindServer": "L'horloge de cet ordinateur est en retard sur le serveur de licences. Corrigez la date/heure, puis réessayez."
+  },
+  "meta": {
+    "expires": "Expire : {{date}}",
+    "graceEnds": "Fin de grâce : {{date}}"
+  },
+  "errors": {
+    "activateFailed": "Échec de l'activation",
+    "renewFailed": "Échec du renouvellement",
+    "alertTitle": "Problème de licence"
+  },
+  "settingsCard": {
+    "title": "Licence produit",
+    "description": "État de la licence POSR CRM de cette installation.",
+    "state": "État",
+    "product": "Produit",
+    "expires": "Expire",
+    "graceEnds": "Fin de grâce",
+    "refreshUntil": "Rafraîchissement en ligne jusqu’au",
+    "clock": "Horloge système",
+    "clockOk": "OK",
+    "clockBad": "Retour en arrière détecté",
+    "refresh": "Vérifier auprès du CRM",
+    "refreshed": "État de licence actualisé",
+    "refreshFailed": "Impossible d’actualiser l’état",
+    "manage": "Écran d’activation",
+    "states": {
+      "ok": "Active",
+      "grace": "Période de grâce",
+      "locked": "Verrouillée",
+      "missing": "Non activée",
+      "invalid": "Invalide"
+    },
+    "reason": "Motif",
+    "alert": {
+      "lockedTitle": "Licence verrouillée — {{state}}",
+      "graceTitle": "Licence en période de grâce",
+      "clockTitle": "Problème d’horloge système",
+      "afterCheckTitle": "Vérification CRM terminée — toujours inutilisable",
+      "activeBody": "Cette installation peut utiliser le POS normalement."
+    }
+  }
+}

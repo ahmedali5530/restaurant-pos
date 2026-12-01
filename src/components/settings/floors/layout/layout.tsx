@@ -1,4 +1,9 @@
-import { Floor } from "@/api/model/floor.ts";
+import {
+  Floor,
+  FLOOR_BG_IMAGE_OPACITY,
+  FLOOR_BG_IMAGE_TILE_PX,
+  isAllowedFloorBackgroundMime,
+} from "@/api/model/floor.ts";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Table } from "@/api/model/table.ts";
 import { Tables } from "@/api/db/tables.ts";
@@ -15,6 +20,7 @@ import {useTranslation} from 'react-i18next';
 import { DialogTrigger } from "react-aria-components";
 import { Popover } from "@/components/common/react-aria/popover.tsx";
 import { toRecordId } from "@/lib/utils";
+import { detectMimeType, toUint8Array } from "@/utils/files.ts";
 
 interface Props {
   floor: Floor;
@@ -294,11 +300,52 @@ export const AdminFloorLayout = ({
     toast.success(t('toast:admin.tablesUpdated', { count: selectedTableIds.length }));
   }, [bulkSettings.background, bulkSettings.color, bulkSettings.height, bulkSettings.rounded, bulkSettings.width, db, fetchTables, selectedTableIds]);
 
+  const [floorBgImageUrl, setFloorBgImageUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let objectUrl: string | null = null;
+    const image = floor?.background_image;
+    if (image != null) {
+      try {
+        const bytes = toUint8Array(image);
+        if (bytes.byteLength > 0) {
+          const mimeHint = floor?.background_image_mime;
+          const mime = mimeHint && isAllowedFloorBackgroundMime(mimeHint)
+            ? mimeHint
+            : detectMimeType(bytes, 'image/png');
+          objectUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+        }
+      } catch {
+        objectUrl = null;
+      }
+    }
+    setFloorBgImageUrl(objectUrl);
+    return () => {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [floor?.id, floor?.background_image, floor?.background_image_mime]);
+
   return (
     <div className="flex justify-center items-center">
       <div
-        className="h-[calc(100vh_-_80px_-_100px_-_var(--app-toolbar-h))] bg-surface w-[calc(100vw_-_100px)] relative bg-grid overflow-hidden">
-        <div className="bg-surface-elevated/90 rounded-lg p-3 flex items-end gap-3">
+        className="h-[calc(100vh_-_80px_-_100px_-_var(--app-toolbar-h))] bg-surface w-[calc(100vw_-_100px)] relative bg-grid overflow-hidden"
+        style={{
+          backgroundColor: floor?.background || undefined,
+        }}
+      >
+        {floorBgImageUrl && (
+          <div
+            className="pointer-events-none absolute inset-0 z-0"
+            aria-hidden
+            style={{
+              backgroundImage: `url(${floorBgImageUrl})`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: `${FLOOR_BG_IMAGE_TILE_PX}px ${FLOOR_BG_IMAGE_TILE_PX}px`,
+              opacity: FLOOR_BG_IMAGE_OPACITY,
+            }}
+          />
+        )}
+        <div className="relative z-[1] bg-surface-elevated/90 rounded-lg p-3 flex items-end gap-3">
           <div className="w-[100px]">
             <label className="text-sm block mb-1">{t('forms.gap')}</label>
             <Input
@@ -423,7 +470,7 @@ export const AdminFloorLayout = ({
             </Popover>
           </DialogTrigger>
         </div>
-        <div className="w-full h-full relative" style={{
+        <div className="w-full h-full relative z-[1]" style={{
           'transform': `scale(${zoom})`
         }}>
           <div
