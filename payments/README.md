@@ -15,7 +15,7 @@ npm install
 npm start
 ```
 
-Server listens on `http://localhost:3133` by default.
+Server listens on `http://localhost:3134` by default.
 
 From project root:
 
@@ -33,7 +33,10 @@ All gateway keys remain server-side. Do not add these secrets to frontend env fi
 |----------|---------|
 | `PAYMENT_HOST` / `PAYMENT_PORT` | Bind address |
 | `PAYMENT_BASE_URL` | Base URL for checkout links and default API URL |
-| `PAYMENT_CALLBACK_BASE_URL` | Public base URL for gateway webhooks (M-Pesa STK `CallBackURL`). Optional; defaults to `PAYMENT_BASE_URL` |
+| `PAYMENT_CALLBACK_BASE_URL` | Public base URL for gateway webhooks (M-Pesa STK `CallBackURL`, Telebirr notify). Falls back to `VITE_PAYMENT_CALLBACK_SERVER_URL`, then `PAYMENT_BASE_URL` |
+| `PAYMENT_ALLOW_LOCALHOST_CALLBACKS` | Set `true` only for tunnel/dev if callback base is loopback (default rejects localhost for M-Pesa/Telebirr) |
+| `PAYMENT_WEBHOOK_TOKEN_SECRET` | Optional HMAC secret for order webhook path tokens; defaults to `GATEWAY_JWT_SECRET` (must match local + hosted) |
+| `GATEWAY_JWT_SECRET` | Session JWT + default webhook token secret |
 | `PAYMENT_LOG_LEVEL` | `debug`, `info`, `warn`, `error` |
 | `SURREAL_*` | SurrealDB connection for per–payment-type gateway config |
 
@@ -380,16 +383,28 @@ Poll with `intentId` (CheckoutRequestID) and the same `metadata.paymentTypeId`:
 
 ### STK callback
 
-Daraja posts async results to `POST /webhooks/mpesa` (URL set as `CallBackURL` on STK push). The POS app uses poll verify; webhooks are logged/acknowledged.
+Daraja posts async results to the STK `CallBackURL`. The POS SPA polls `GET /webhooks/mpesa/:orderKey` (session JWT) on the **callback** host; create-intent/verify can stay on localhost.
 
-**Callback URL vs API URL:** `PAYMENT_BASE_URL` is used for checkout links and local API access. When the payment server runs on `localhost` but Safaricom must reach your webhooks, set a separate public base URL:
+**Callback URL vs API URL:** `PAYMENT_BASE_URL` is used for checkout links and local API access. When the payment server runs on `localhost` but Safaricom must reach your webhooks, set a separate public base URL (and align the SPA poll host):
 
 ```env
+# payments/.env
 PAYMENT_BASE_URL=http://localhost:3134
 PAYMENT_CALLBACK_BASE_URL=https://payments.example.com
+GATEWAY_JWT_SECRET=<same on local and hosted>
+
+# SPA (.env.local)
+VITE_PAYMENT_SERVER_URL=http://localhost:3134
+VITE_PAYMENT_CALLBACK_SERVER_URL=https://payments.example.com
 ```
 
-STK `CallBackURL` becomes `{PAYMENT_CALLBACK_BASE_URL}/webhooks/mpesa`. If `PAYMENT_CALLBACK_BASE_URL` is empty, `PAYMENT_BASE_URL` is used.
+STK `CallBackURL` shape (HMAC path token required):
+
+```text
+{PAYMENT_CALLBACK_BASE_URL}/webhooks/mpesa/{orderKey}/{token}
+```
+
+`token = hex(HMAC-SHA256(secret, "v1:mpesa:{orderKey}"))` where `secret` is `PAYMENT_WEBHOOK_TOKEN_SECRET` or `GATEWAY_JWT_SECRET`. Untokenized `POST /webhooks/mpesa/:orderKey` is rejected. Loopback callback bases are rejected unless `PAYMENT_ALLOW_LOCALHOST_CALLBACKS=true`.
 
 ### Sandbox
 
@@ -461,7 +476,7 @@ Poll with `intentId` (merchant order id) and the same `metadata.paymentTypeId`:
 
 ### Notify webhook
 
-Telebirr posts async results to `POST /webhooks/telebirr`. Set `PAYMENT_CALLBACK_BASE_URL` to a publicly reachable host when running locally.
+Telebirr posts async results to `POST /webhooks/telebirr/{orderKey}/{token}` (same HMAC path token as M-Pesa). Set `PAYMENT_CALLBACK_BASE_URL` to a publicly reachable host when running locally.
 
 ### Sandbox test flow
 

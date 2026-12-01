@@ -7,6 +7,15 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-01',
+    title: 'M-Pesa callback security',
+    items: [
+      'M-Pesa and Telebirr order webhooks require an HMAC path token so guessing an order id alone cannot forge a paid callback.',
+      'STK CallBackURL uses PAYMENT_CALLBACK_BASE_URL (or VITE_PAYMENT_CALLBACK_SERVER_URL), not the local payment API URL; localhost callbacks are rejected unless explicitly allowed.',
+      'Local create-intent can stay on localhost while Safaricom posts to a hosted callback host that the SPA polls.',
+    ],
+  },
+  {
     date: '2026-11-30',
     title: 'Floor background images',
     items: [
