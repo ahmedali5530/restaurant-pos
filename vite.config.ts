@@ -28,7 +28,11 @@ export default defineConfig(({ mode }) => {
         '/customer-display-api': { target: gatewayTarget, changeOrigin: true },
         '/backup': { target: gatewayTarget, changeOrigin: true },
       },
-      allowedHosts: ['ahmed-pc.tailnet.ahmedali5530.xyz']
+      // QR ordering and kitchen screens are opened from phones / other PCs on
+      // the LAN (and Tailscale). A fixed hostname list blocks those Host
+      // headers with a plain-text 403 that the self-order page shows as
+      // "Something went wrong" with nothing in the console.
+      allowedHosts: true,
     },
     preview: {
       proxy: {
