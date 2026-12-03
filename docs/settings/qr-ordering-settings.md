@@ -50,5 +50,39 @@ Let guests order and pay from their own phone. Each table gets its own QR code; 
 ## Technical notes
 
 - Customer page: `order.html` (`src/self-order/`)
-- API: gateway `/self-order/*` (`gateway/src/self-order/`), proxied on the web origin (Vite dev proxy / `nginx.conf`)
+- API: gateway `/self-order/*` (`gateway/src/self-order/`), proxied on the **same origin** as the web app (Vite dev proxy / `nginx.conf` / Caddy `handle`)
 - Data: `setting:self_order` (settings), `self_order_table` (QR tokens), `self_order_checkout` (checkouts); orders are pushed as the virtual terminal `self-order`
+
+### Cloud / reverse proxy
+
+The phone always calls `/self-order/...` on the QR base URL. If that path is not proxied to the gateway, the static SPA fallback returns `index.html` (HTTP 200 HTML) and the page shows “Could not load the menu”.
+
+Caddy example (web app on `:8480`, gateway on `:8441`):
+
+```caddy
+example.com {
+    handle /self-order/* {
+        reverse_proxy 127.0.0.1:8441
+    }
+    handle /auth/* {
+        reverse_proxy 127.0.0.1:8441
+    }
+    handle /customer-display-api/* {
+        reverse_proxy 127.0.0.1:8441
+    }
+    handle /backup/* {
+        reverse_proxy 127.0.0.1:8441
+    }
+    handle /alerts* {
+        reverse_proxy 127.0.0.1:8441
+    }
+    handle /rpc* {
+        reverse_proxy 127.0.0.1:8441
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8480
+    }
+}
+```
+
+Set **Address customers’ phones use** to the public HTTPS origin (e.g. `https://posr.example.com`), not `localhost`.

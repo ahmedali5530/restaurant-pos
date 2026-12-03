@@ -101,7 +101,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`/self-order/public/${path}`, {
       ...init,
-      headers: { 'content-type': 'application/json', ...(init?.headers ?? {}) },
+      // Prefer JSON so a misconfigured static host / Vite SPA fallback cannot
+      // silently return index.html (Accept */* would allow that).
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        ...(init?.headers ?? {}),
+      },
     });
   } catch {
     throw new ApiError('Could not reach the restaurant. Check your connection and try again.', 'NETWORK');
@@ -111,14 +117,15 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     json = raw ? JSON.parse(raw) : null;
   } catch {
-    // Proxy / host-block pages often return plain text or HTML — surface that
-    // instead of the generic message (and log it; guests won't open DevTools).
+    const looksLikeHtml = /^\s*</.test(raw);
     const snippet = raw.replace(/\s+/g, ' ').trim().slice(0, 180);
     console.error('[self-order]', response.status, snippet || '(empty response)');
     throw new ApiError(
-      snippet
-        ? `Could not load the menu (${response.status}): ${snippet}`
-        : `Could not load the menu (HTTP ${response.status}). Please try again.`,
+      looksLikeHtml
+        ? 'Ordering API is not reachable (got a web page instead of data). Make sure the gateway is running and /self-order is proxied.'
+        : snippet
+          ? `Could not load the menu (${response.status}): ${snippet}`
+          : `Could not load the menu (HTTP ${response.status}). Please try again.`,
       'BAD_RESPONSE',
       response.status,
     );

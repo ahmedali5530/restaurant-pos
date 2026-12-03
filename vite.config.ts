@@ -42,6 +42,39 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [
+      // Post-hook only: runs after Vite's proxy. If /self-order still reaches
+      // here, the proxy missed and SPA fallback would return index.html (200).
+      {
+        name: 'posr-self-order-no-spa-fallback',
+        configureServer(server) {
+          return () => {
+            server.middlewares.use((req, res, next) => {
+              if (!req.url?.startsWith('/self-order')) return next()
+              res.setHeader('Content-Type', 'application/json')
+              res.statusCode = 502
+              res.end(JSON.stringify({
+                ok: false,
+                error: 'Self-order proxy did not reach the gateway. Is the gateway container running?',
+                code: 'PROXY_MISS',
+              }))
+            })
+          }
+        },
+        configurePreviewServer(server) {
+          return () => {
+            server.middlewares.use((req, res, next) => {
+              if (!req.url?.startsWith('/self-order')) return next()
+              res.setHeader('Content-Type', 'application/json')
+              res.statusCode = 502
+              res.end(JSON.stringify({
+                ok: false,
+                error: 'Self-order proxy did not reach the gateway. Is the gateway container running?',
+                code: 'PROXY_MISS',
+              }))
+            })
+          }
+        },
+      },
       react(),
       VitePWA({
         registerType: 'autoUpdate',
