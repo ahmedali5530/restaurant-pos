@@ -227,9 +227,16 @@ function encodeBinaryForJson(value, depth = 0) {
     return value.map((item) => encodeBinaryForJson(item, depth + 1));
   }
   if (typeof value === 'object') {
-    // Leave RecordId-like / Date alone when they stringify usefully via toJSON.
-    if (typeof value.toJSON === 'function' && value.constructor?.name === 'RecordId') {
-      return value;
+    // Surreal RecordId / Date / DateTime stringify via toJSON but often have
+    // zero enumerable keys (and SDK may rename the class to RecordId$1).
+    // Walking Object.entries would emit {} and collapse Dexie catalog keys.
+    if (typeof value.toJSON === 'function') {
+      if (
+        value instanceof Date ||
+        Object.keys(value).length === 0
+      ) {
+        return value;
+      }
     }
     const out = {};
     for (const [key, child] of Object.entries(value)) {
@@ -603,6 +610,7 @@ module.exports = {
   resolveSnapshotDurations,
   resolveSnapshotScope,
   buildSnapshotFilters,
+  encodeBinaryForJson,
   handshake,
   snapshotPage,
   reserveNumberRange,

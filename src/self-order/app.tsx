@@ -56,7 +56,16 @@ const fromPrice = (dish: MenuDish) =>
 const optionNames = (dish: MenuDish, modifiers: Record<string, string[]>) =>
   dish.modifierGroups.flatMap((g) => (modifiers[g.id] ?? []).map((id) => g.options.find((o) => o.id === id)?.name).filter(Boolean) as string[]);
 
-const tableLabel = (menu: PublicMenu) => [menu.table.floor, `Table ${menu.table.number || menu.table.name}`].filter(Boolean).join(' · ');
+const floorTableLabel = (table: { name?: string | null; number?: string | number | null }) => {
+  const name = table.name != null ? String(table.name) : '';
+  const number = table.number != null && table.number !== '' ? String(table.number) : '';
+  return `${name}${number}`.trim();
+};
+
+const tableLabel = (menu: PublicMenu) => {
+  const label = floorTableLabel(menu.table);
+  return [menu.table.floor, label ? `Table ${label}` : null].filter(Boolean).join(' · ');
+};
 
 /** A checkout that is paid and on its way to the kitchen. */
 const isSettled = (status: CheckoutStatus) =>
@@ -323,7 +332,7 @@ function MenuView({
         <div className="flex items-center justify-between">
           <span className="so-eyebrow text-[color:var(--so-gold-soft)]">{menu.table.floor || 'Welcome'}</span>
           <span className="rounded-full border border-[color:var(--so-on-ink)] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[color:var(--so-gold-soft)]">
-            Table {menu.table.number || menu.table.name}
+            Table {floorTableLabel(menu.table) || menu.table.name || menu.table.number}
           </span>
         </div>
         <h1 className="so-serif mt-8 text-[2.3rem] font-bold leading-[1.05] tracking-tight">{menu.restaurant.name || 'Our Menu'}</h1>

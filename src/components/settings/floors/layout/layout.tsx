@@ -35,7 +35,7 @@ export const AdminFloorLayout = ({
   const {
     data: tables,
     fetchData: fetchTables
-  } = useApi<SettingsData<Table>>(Tables.tables, [`floor = ${floor.id}`], ['priority asc'], 0, 99999, ['floor']);
+  } = useApi<SettingsData<Table>>(Tables.tables, [`floor = ${floor.id} and deleted_at = none`], ['priority asc'], 0, 99999, ['floor']);
 
   const [zoom, setZoom] = useState(1);
   const [layoutGap, setLayoutGap] = useState<number>(20);
