@@ -1,6 +1,8 @@
 import type {ComponentType, LazyExoticComponent} from "react";
 import {Route, Routes} from "react-router";
 import {Login} from "@/screens/login.tsx";
+import {DesktopSetup} from "@/screens/desktop-setup.tsx";
+import {DesktopLogs} from "@/screens/desktop-logs.tsx";
 import {LicenseScreen} from "@/screens/license.tsx";
 import {NotFound} from "@/screens/not-found.tsx";
 import {Clock} from "@/screens/clock.tsx";
@@ -16,6 +18,8 @@ import {
   HR,
   KITCHEN,
   ORDER_DISPLAY,
+  DESKTOP_SETUP,
+  DESKTOP_LOGS,
   CUSTOMER_DISPLAY,
   LICENSE,
   LOGIN,
@@ -161,6 +165,8 @@ function gated(
 export const AppRoutes = () => (
   <Routes>
     <Route path={LOGIN} element={<Login/>}/>
+    <Route path={DESKTOP_SETUP} element={<DesktopSetup/>}/>
+    <Route path={DESKTOP_LOGS} element={<DesktopLogs/>}/>
     <Route path={LICENSE} element={<LicenseScreen/>}/>
     {/* Public pairing URL — polls gateway; no POS/Surreal session required. */}
     <Route element={<SuspenseOutlet/>}>

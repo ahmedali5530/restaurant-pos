@@ -25,6 +25,8 @@ import {InventorySettingsCard} from "@/components/user_settings/inventory_settin
 import {WhatsNewSettingsCard} from "@/components/user_settings/whats_new.tsx";
 import {SessionSecuritySettingsCard} from "@/components/user_settings/session_security.tsx";
 import {AutoClockOutSettingsCard} from "@/components/user_settings/auto_clock_out.tsx";
+import {DesktopSurqlImportCard} from "@/components/user_settings/desktop_surql_import.tsx";
+import {DesktopZoomCard} from "@/components/desktop/desktop-zoom.tsx";
 import {BackupRestoreSettings} from "@/components/user_settings/backup_restore.tsx";
 import {LicenseSettingsCard} from "@/components/user_settings/license.tsx";
 import {useTranslation} from "react-i18next";
@@ -55,6 +57,8 @@ export const Settings = () => {
         data-testid="settings-page"
       >
         <MasonryItem><WhatsNewSettingsCard /></MasonryItem>
+        <MasonryItem><DesktopSurqlImportCard /></MasonryItem>
+        <MasonryItem><DesktopZoomCard /></MasonryItem>
         {licenseStatus?.enforcement && (
           <MasonryItem><LicenseSettingsCard /></MasonryItem>
         )}
