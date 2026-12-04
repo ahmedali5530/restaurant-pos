@@ -54,12 +54,16 @@ function start() {
     console.log(`Payment server listening on http://${HOST}:${PORT}`);
     console.log(`Payment base URL: ${getPaymentBaseUrl()}`);
     console.log(`Webhook callback base URL: ${getPaymentCallbackBaseUrl()}`);
-    console.log(`M-Pesa STK callback pattern: ${buildMpesaWebhookCallbackUrl('order:example')}`);
+    try {
+      console.log(`M-Pesa STK callback pattern: ${buildMpesaWebhookCallbackUrl('order:example')}`);
+    } catch (err) {
+      console.warn(`M-Pesa STK callback URL not ready: ${err.message}`);
+    }
     console.log('POST /payments/create-intent');
     console.log('POST /payments/verify');
     console.log('POST /payments/credentials/:paymentTypeId  (encrypts at rest)');
     console.log('DELETE /payments/credentials/:paymentTypeId  (revokes)');
-    console.log('POST /webhooks/:gateway/:orderKey');
+    console.log('POST /webhooks/:gateway/:orderKey/:token');
     console.log('GET /webhooks/:gateway/:orderKey');
   });
 

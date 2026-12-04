@@ -23,6 +23,7 @@ import {
   selfOrderAdmin,
   selfOrderLink,
 } from "@/lib/self-order.service.ts";
+import { formatFloorTableLabel } from "@/api/reports/shared/records.ts";
 
 type Option = { label: string; value: string };
 
@@ -60,8 +61,13 @@ export const AdminSelfOrder = () => {
   const [customHexDraft, setCustomHexDraft] = useState(DEFAULT_CUSTOM_PRIMARY);
   const qrRefs = useRef(new Map<string, HTMLDivElement>());
   const { t } = useTranslation(["admin", "settings"]);
-  const tableName = (table: SelfOrderTable) =>
-    t("qrOrdering.tableName", { defaultValue: "Table {{name}}", name: table.number || table.name });
+  const tableName = (table: SelfOrderTable) => {
+    const label = formatFloorTableLabel(table);
+    return t("qrOrdering.tableName", {
+      defaultValue: "Table {{name}}",
+      name: label || table.id,
+    });
+  };
 
   const load = useCallback(async () => {
     setLoadError(null);

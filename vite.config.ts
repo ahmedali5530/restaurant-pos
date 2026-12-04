@@ -31,7 +31,11 @@ export default defineConfig(({ mode }) => {
         '/customer-display-api': { target: gatewayTarget, changeOrigin: true },
         '/backup': { target: gatewayTarget, changeOrigin: true },
       },
-      allowedHosts: ['ahmed-pc.tailnet.ahmedali5530.xyz']
+      // QR ordering and kitchen screens are opened from phones / other PCs on
+      // the LAN (and Tailscale). A fixed hostname list blocks those Host
+      // headers with a plain-text 403 that the self-order page shows as
+      // "Something went wrong" with nothing in the console.
+      allowedHosts: true,
     },
     preview: {
       proxy: {
@@ -41,6 +45,39 @@ export default defineConfig(({ mode }) => {
       },
     },
     plugins: [
+      // Post-hook only: runs after Vite's proxy. If /self-order still reaches
+      // here, the proxy missed and SPA fallback would return index.html (200).
+      {
+        name: 'posr-self-order-no-spa-fallback',
+        configureServer(server) {
+          return () => {
+            server.middlewares.use((req, res, next) => {
+              if (!req.url?.startsWith('/self-order')) return next()
+              res.setHeader('Content-Type', 'application/json')
+              res.statusCode = 502
+              res.end(JSON.stringify({
+                ok: false,
+                error: 'Self-order proxy did not reach the gateway. Is the gateway container running?',
+                code: 'PROXY_MISS',
+              }))
+            })
+          }
+        },
+        configurePreviewServer(server) {
+          return () => {
+            server.middlewares.use((req, res, next) => {
+              if (!req.url?.startsWith('/self-order')) return next()
+              res.setHeader('Content-Type', 'application/json')
+              res.statusCode = 502
+              res.end(JSON.stringify({
+                ok: false,
+                error: 'Self-order proxy did not reach the gateway. Is the gateway container running?',
+                code: 'PROXY_MISS',
+              }))
+            })
+          }
+        },
+      },
       react(),
       VitePWA({
         registerType: 'autoUpdate',

@@ -170,8 +170,6 @@ async function stkPush({
     TransactionDesc: String(description || 'POS Payment').slice(0, 13),
   };
 
-  console.log(payload)
-
   const url = `${getBaseUrl(credentials.mode)}/mpesa/stkpush/v1/processrequest`;
   const { res, body } = await darajaFetch(
     'stk_push',

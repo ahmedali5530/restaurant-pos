@@ -3,7 +3,11 @@
 const { getGatewayDriver } = require('../gateways/gateway.factory');
 const { sendSuccess, sendError } = require('../lib/response');
 const { normalizeGateway, parseWebhookBody } = require('../lib/validation');
-const { normalizeOrderKey } = require('../lib/intent.utils');
+const {
+  normalizeOrderKey,
+  requiresWebhookCallbackToken,
+  verifyWebhookCallbackToken,
+} = require('../lib/intent.utils');
 const { savePaymentWebhook, consumePaymentWebhook } = require('../lib/payment-webhook.store');
 const { mapStoredWebhookToVerifyResponse } = require('../lib/webhook-result.mapper');
 const { WebhookStatus } = require('../gateways/gateway.types');
@@ -76,12 +80,24 @@ async function handleOrderWebhook(req, res, next) {
   try {
     const gateway = normalizeGateway(req.params.gateway);
     const orderKey = normalizeOrderKey(decodeURIComponent(req.params.orderKey));
+    const pathToken = req.params.token;
     const signature =
       req.get('x-signature') ||
       req.get('stripe-signature') ||
       req.get('x-razorpay-signature') ||
       null;
     const rawBody = req.body;
+
+    if (requiresWebhookCallbackToken(gateway)) {
+      if (!verifyWebhookCallbackToken(gateway, orderKey, pathToken)) {
+        logger.warn('webhook', 'Invalid or missing webhook callback token', {
+          gateway,
+          orderKey,
+          hasToken: Boolean(pathToken),
+        });
+        return sendError(res, 401, 'Invalid webhook callback token');
+      }
+    }
 
     const driverResult = await processWebhook(gateway, rawBody, req.headers, signature);
 

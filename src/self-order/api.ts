@@ -101,14 +101,39 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`/self-order/public/${path}`, {
       ...init,
-      headers: { 'content-type': 'application/json', ...(init?.headers ?? {}) },
+      // Prefer JSON so a misconfigured static host / Vite SPA fallback cannot
+      // silently return index.html (Accept */* would allow that).
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        ...(init?.headers ?? {}),
+      },
     });
   } catch {
     throw new ApiError('Could not reach the restaurant. Check your connection and try again.', 'NETWORK');
   }
-  const json = await response.json().catch(() => null);
+  const raw = await response.text();
+  let json: any = null;
+  try {
+    json = raw ? JSON.parse(raw) : null;
+  } catch {
+    const looksLikeHtml = /^\s*</.test(raw);
+    const snippet = raw.replace(/\s+/g, ' ').trim().slice(0, 180);
+    console.error('[self-order]', response.status, snippet || '(empty response)');
+    throw new ApiError(
+      looksLikeHtml
+        ? 'Ordering API is not reachable (got a web page instead of data). Make sure the gateway is running and /self-order is proxied.'
+        : snippet
+          ? `Could not load the menu (${response.status}): ${snippet}`
+          : `Could not load the menu (HTTP ${response.status}). Please try again.`,
+      'BAD_RESPONSE',
+      response.status,
+    );
+  }
   if (!response.ok || !json?.ok) {
-    throw new ApiError(json?.error || 'Something went wrong. Please try again.', json?.code, response.status);
+    const message = json?.error || `Something went wrong. Please try again. (HTTP ${response.status})`;
+    console.error('[self-order]', response.status, message, json?.code);
+    throw new ApiError(message, json?.code, response.status);
   }
   return json as T;
 }

@@ -7,6 +7,24 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-03',
+    title: 'Catalog refresh, floor editor, QR table names',
+    items: [
+      'Refresh catalog no longer collapses floors/tables (and other record ids) when the gateway encodes snapshot pages for floor background images — Surreal RecordId values stay as floor:id strings instead of empty objects.',
+      'Admin floor layout edit mode hides soft-deleted tables.',
+      'QR Ordering settings (and the guest QR header) show the same table label as the floor plan — name and number together, e.g. Patio12.',
+    ],
+  },
+  {
+    date: '2026-12-01',
+    title: 'M-Pesa callback security',
+    items: [
+      'M-Pesa and Telebirr order webhooks require an HMAC path token so guessing an order id alone cannot forge a paid callback.',
+      'STK CallBackURL uses PAYMENT_CALLBACK_BASE_URL (or VITE_PAYMENT_CALLBACK_SERVER_URL), not the local payment API URL; localhost callbacks are rejected unless explicitly allowed.',
+      'Local create-intent can stay on localhost while Safaricom posts to a hosted callback host that the SPA polls.',
+    ],
+  },
+  {
     date: '2026-11-30',
     title: 'Floor background images',
     items: [

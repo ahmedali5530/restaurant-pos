@@ -149,7 +149,9 @@ async function listTables(db) {
   await ensureSchema(db);
   const [tables, tokens] = await Promise.all([
     db.query(`SELECT id, name, number, priority, floor.id AS floor_id, floor.name AS floor_name, floor.priority AS floor_priority
-              FROM floor_table WHERE deleted_at = NONE OR deleted_at = NULL`),
+              FROM floor_table
+              WHERE (deleted_at = NONE OR deleted_at = NULL)
+                AND (is_block = false OR is_block = NONE OR is_block = NULL)`),
     db.query(`SELECT * FROM self_order_table`),
   ]);
   const tokenByTable = new Map(rows(tokens).map((row) => [idOf(row.table), row]));

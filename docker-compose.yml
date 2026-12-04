@@ -98,6 +98,10 @@ services:
       - PAYMENT_PORT=3134
       - PAYMENT_HOST=0.0.0.0
       - PAYMENT_BASE_URL=${VITE_PAYMENT_SERVER_URL:-http://localhost:3134}
+      # Pass SPA callback URL into the container (intent.utils prefers PAYMENT_CALLBACK_BASE_URL
+      # from env_file, then this). Do not override PAYMENT_CALLBACK_BASE_URL here — an empty
+      # compose default would wipe the value loaded from payments/.env.
+      - VITE_PAYMENT_CALLBACK_SERVER_URL=${VITE_PAYMENT_CALLBACK_SERVER_URL:-}
       - SURREAL_URL=ws://surrealdb:8000/rpc
       - SURREAL_NS=posr
       - SURREAL_DB=posr
