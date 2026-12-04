@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-04',
+    title: 'Desktop product licensing via CRM',
+    items: [
+      'POSR Desktop enables CRM product licensing against https://crm.ahmedali5530.xyz. Enter the license key and secret on the license screen when prompted.',
+      'Change installer-settings.json license.enabled, license.api_base_url, license.public_key, or license.product_code. License files are stored under the app data license folder.',
+    ],
+  },
+  {
     date: '2026-12-03',
     title: 'Catalog refresh, floor editor, QR table names',
     items: [

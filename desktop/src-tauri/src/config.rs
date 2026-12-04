@@ -186,6 +186,45 @@ impl Default for InstallerBackup {
   }
 }
 
+fn default_license_enabled() -> bool {
+  true
+}
+
+fn default_license_api_base_url() -> String {
+  "https://crm.ahmedali5530.xyz".to_string()
+}
+
+fn default_license_product_code() -> String {
+  "posr".to_string()
+}
+
+/// CRM product licensing for the local gateway. Enforcement is on when
+/// `enabled` is true and `api_base_url` is set.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InstallerLicense {
+  #[serde(default = "default_license_enabled")]
+  pub enabled: bool,
+  /// CRM base URL, for example `https://crm.ahmedali5530.xyz`.
+  #[serde(default = "default_license_api_base_url")]
+  pub api_base_url: String,
+  /// Optional embedded Ed25519 public key (base64). Empty = fetch from CRM.
+  #[serde(default)]
+  pub public_key: String,
+  #[serde(default = "default_license_product_code")]
+  pub product_code: String,
+}
+
+impl Default for InstallerLicense {
+  fn default() -> Self {
+    Self {
+      enabled: default_license_enabled(),
+      api_base_url: default_license_api_base_url(),
+      public_key: String::new(),
+      product_code: default_license_product_code(),
+    }
+  }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct InstallerSettings {
   #[serde(default)]
@@ -200,6 +239,8 @@ pub struct InstallerSettings {
   pub server: InstallerServer,
   #[serde(default)]
   pub backup: InstallerBackup,
+  #[serde(default)]
+  pub license: InstallerLicense,
   #[serde(default)]
   pub applied: bool,
 }

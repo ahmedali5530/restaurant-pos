@@ -17,7 +17,7 @@ use tauri::{AppHandle, Manager};
 use std::os::windows::process::CommandExt;
 
 use crate::backup;
-use crate::config::{self, DesktopConfig, InstallerSettings};
+use crate::config::{self, DesktopConfig, InstallerLicense, InstallerSettings};
 use crate::lan_ui;
 use crate::logging::LogHub;
 use crate::paths;
@@ -266,11 +266,33 @@ fn apply_ai_env(cmd: &mut Command, ai: &config::InstallerAi) {
   }
 }
 
+fn apply_license_env(cmd: &mut Command, license: &InstallerLicense, app_data: &Path) {
+  if !license.enabled {
+    return;
+  }
+  let url = license.api_base_url.trim();
+  if url.is_empty() {
+    return;
+  }
+  cmd.env("LICENSE_API_BASE_URL", url);
+  let key = license.public_key.trim();
+  if !key.is_empty() {
+    cmd.env("LICENSE_PUBLIC_KEY", key);
+  }
+  let code = license.product_code.trim();
+  if !code.is_empty() {
+    cmd.env("LICENSE_PRODUCT_CODE", code);
+  }
+  // Keep license.json beside app data (packaged resources may be read-only).
+  cmd.env("LICENSE_DATA_DIR", app_data.join("license"));
+}
+
 fn apply_common_env(
   cmd: &mut Command,
   cfg: &DesktopConfig,
   origins: &str,
   installer: Option<&InstallerSettings>,
+  app_data: &Path,
 ) {
   cmd
     .env("SURREAL_USER", &cfg.surreal_user)
@@ -312,6 +334,7 @@ fn apply_common_env(
       cmd.env("TZ", timezone);
     }
     apply_ai_env(cmd, &inst.ai);
+    apply_license_env(cmd, &inst.license, app_data);
     let integ = &inst.integrations;
     if !integ.qbo_client_id.is_empty() {
       cmd.env("QBO_CLIENT_ID", &integ.qbo_client_id);
@@ -325,6 +348,9 @@ fn apply_common_env(
     if !integ.qbo_env.is_empty() {
       cmd.env("QBO_ENV", &integ.qbo_env);
     }
+  } else {
+    // No installer file yet — still enforce against the default CRM URL.
+    apply_license_env(cmd, &InstallerLicense::default(), app_data);
   }
 }
 
@@ -375,7 +401,10 @@ fn spawn_node_service(
     .stdout(Stdio::piped())
     .stderr(Stdio::piped());
   configure_no_window(&mut cmd);
-  apply_common_env(&mut cmd, cfg, origins, installer);
+  let app_data = paths::resolve_app_data(app).unwrap_or_else(|_| {
+    std::env::temp_dir().join("posr-desktop-fallback")
+  });
+  apply_common_env(&mut cmd, cfg, origins, installer, &app_data);
   for (k, v) in extra_env {
     cmd.env(k, v);
   }

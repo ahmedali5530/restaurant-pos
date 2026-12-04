@@ -34,5 +34,11 @@
     "keep": 14,
     "directory": ""
   },
+  "license": {
+    "enabled": true,
+    "api_base_url": "https://crm.ahmedali5530.xyz",
+    "public_key": "",
+    "product_code": "posr"
+  },
   "applied": false
 }
