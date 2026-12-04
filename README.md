@@ -154,7 +154,7 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 
 - **Internal ledger** — chart of accounts, journals, GL / TB / BS / P&L style reporting
 - **Closing & reconciliation** — checks, shifts, days; audit-ready payment trail
-- **Payment gateways** — Stripe, PayPal, JazzCash, M-Pesa, Telebirr, Razorpay (sandbox/live, webhooks)
+- **Payment gateways** — Stripe, PayPal, JazzCash, M-Pesa, Telebirr, Razorpay (sandbox/live, webhooks), Nano/XNO (receive-only, node-verified)
 - **QuickBooks Online** — OAuth; sync sales, payments, customers, refunds; journals for inventory/payroll/waste; import COA / vendors / tax codes
 - **Fiscal (Pakistan)** — **FBR** and **PRA** invoice submission at settlement (API-proxied); receipt logos / QR
 
