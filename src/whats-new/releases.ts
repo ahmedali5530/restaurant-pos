@@ -8,6 +8,15 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-05',
+    title: 'Nano (XNO) receive-only payments',
+    items: [
+      'New remote payment gateway: Nano / XNO. Merchants set a nano_ receive address, an HTTPS node RPC URL, and an optional XNO price in POS currency.',
+      'POS shows a nano: QR for an exact raw amount (unique per intent) and polls the payment server, which confirms by reading the configured node — no private key, no send, no webhook.',
+      'Remote payment settle is deduped by intent id so poll + Verify cannot add the same payment twice.',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: 'QR ordering: all payment types, coupons, customers',
     items: [
       'Manage → QR Ordering can enable any payment types (Cash, Card, Points, and all remote gateways), not only Stripe/PayPal — multi-select which ones guests see.',

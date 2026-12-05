@@ -7,6 +7,7 @@ const PaymentGateway = Object.freeze({
   JAZZCASH: 'jazzcash',
   MPESA: 'mpesa',
   TELEBIRR: 'telebirr',
+  NANO: 'nano',
 });
 
 const PaymentStatus = Object.freeze({

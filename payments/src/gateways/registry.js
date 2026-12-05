@@ -6,6 +6,7 @@ const { RazorpayGateway } = require('./drivers/razorpay.gateway');
 const { JazzcashGateway } = require('./drivers/jazzcash.gateway');
 const { MpesaGateway } = require('./drivers/mpesa.gateway');
 const { TelebirrGateway } = require('./drivers/telebirr.gateway');
+const { NanoGateway } = require('./drivers/nano.gateway');
 
 const GATEWAY_REGISTRY = Object.freeze({
   stripe: () => new StripeGateway(),
@@ -14,6 +15,7 @@ const GATEWAY_REGISTRY = Object.freeze({
   jazzcash: () => new JazzcashGateway(),
   mpesa: () => new MpesaGateway(),
   telebirr: () => new TelebirrGateway(),
+  nano: () => new NanoGateway(),
 });
 
 function listGateways() {

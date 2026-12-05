@@ -167,6 +167,31 @@ export const GATEWAY_CATALOG: GatewayDescriptor[] = [
     helpText:
       "Creates a Telebirr checkout URL shown as QR on POS. Set gateway mode to sandbox or live.",
   },
+  {
+    id: "nano",
+    label: "Nano (XNO)",
+    fields: [
+      {
+        configKey: "public_key",
+        label: "Receive address",
+        placeholder: "nano_...",
+        required: true,
+      },
+      {
+        configKey: "client_id",
+        label: "Node RPC URL",
+        placeholder: "https://your-node.example/rpc",
+        required: true,
+      },
+      {
+        configKey: "merchant_id",
+        label: "Price of 1 XNO in POS currency",
+        placeholder: "e.g. 0.85",
+      },
+    ],
+    helpText:
+      "Receive-only: no private key is stored. The POS shows a nano: QR for an exact raw amount and confirms by querying the HTTPS node you configure (private/local URLs are rejected). The XNO price is set by you (no price feed) and is required unless the POS currency is XNO.",
+  },
 ];
 
 export const GATEWAY_IDS = GATEWAY_CATALOG.map((gateway) => gateway.id) as [

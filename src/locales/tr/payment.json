@@ -135,7 +135,10 @@
     "verifyFailed": "Uzaktan ödeme doğrulanamadı",
     "paymentReceived": "{{gateway}} ödemesi alındı.",
     "payWithCard": "Kartla öde",
-    "payWithRazorpay": "Razorpay ile öde"
+    "payWithRazorpay": "Razorpay ile öde",
+    "nanoAmountXno": "Tutar: {{amount}} XNO",
+    "nanoAmountRaw": "Tam tutar (raw): {{amount}}",
+    "nanoScanHint": "Bir Nano cüzdanıyla tarayın. Gösterilen tutarı tam gönderin; bu ödeme bununla tanımlanır."
   },
   "invoiceAssigning": "Sipariş kaydedildi — fatura numarası hâlâ atanıyor…",
   "quickCheckout": {

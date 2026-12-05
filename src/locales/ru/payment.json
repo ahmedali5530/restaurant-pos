@@ -135,7 +135,10 @@
     "verifyFailed": "Не удалось проверить удалённую оплату",
     "paymentReceived": "Оплата через {{gateway}} получена.",
     "payWithCard": "Оплатить картой",
-    "payWithRazorpay": "Оплатить через Razorpay"
+    "payWithRazorpay": "Оплатить через Razorpay",
+    "nanoAmountXno": "Сумма: {{amount}} XNO",
+    "nanoAmountRaw": "Точная сумма (raw): {{amount}}",
+    "nanoScanHint": "Отсканируйте кошельком Nano. Отправьте точную сумму — она идентифицирует этот платёж."
   },
   "invoiceAssigning": "Заказ сохранён — номер счёта ещё назначается…",
   "quickCheckout": {
