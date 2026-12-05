@@ -117,7 +117,7 @@ router.post('/public/:token/checkout', publicLimit(15), handle((db, req) => serv
 router.post(
   '/public/:token/checkout/:checkoutId/confirm',
   publicLimit(30),
-  handle((db, req) => service.confirmCheckout(db, req.params.checkoutId, req.params.token)),
+  handle((db, req) => service.confirmCheckout(db, req.params.checkoutId, req.params.token, req.body || {})),
 );
 
 router.get(

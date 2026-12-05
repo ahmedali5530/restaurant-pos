@@ -27,8 +27,6 @@ import { formatFloorTableLabel } from "@/api/reports/shared/records.ts";
 
 type Option = { label: string; value: string };
 
-const ONLINE_GATEWAYS = ["stripe", "paypal"];
-
 const isLocalHost = (url: string) => /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url);
 
 /** Where phones should open the menu: this page's origin, or — when opened as
@@ -132,8 +130,18 @@ export const AdminSelfOrder = () => {
     normalizeHex(draft?.themeCustomPrimary) ?? normalizeHex(customHexDraft) ?? DEFAULT_CUSTOM_PRIMARY;
   const customPreview = resolveBrandPalette("custom", "light", customPrimaryValue);
 
-  const onlineTypes = config.paymentTypes.filter((pt) => pt.gateway && ONLINE_GATEWAYS.includes(pt.gateway));
   const toOption = (item: { id: string; name: string }): Option => ({ label: item.name, value: item.id });
+  const paymentTypeKey = (id: string) => {
+    let raw = String(id || "").trim();
+    if (raw.includes(":")) raw = raw.slice(raw.indexOf(":") + 1);
+    if (raw.startsWith("⟨") && raw.endsWith("⟩")) raw = raw.slice(1, -1);
+    return raw;
+  };
+  const paymentTypeOptions = config.paymentTypes.map((pt) => {
+    const bits = [pt.type, pt.gateway, pt.mode].filter(Boolean);
+    return { label: bits.length ? `${pt.name} (${bits.join(", ")})` : pt.name, value: pt.id };
+  });
+  const selectedPaymentKeys = new Set((draft.paymentTypeIds || []).map(paymentTypeKey));
   const hiddenIds = draft.hiddenCategoryIds ?? config.defaultHiddenCategoryIds;
   const paymentReady = draft.paymentTypeIds.length > 0 || draft.testMode;
 
@@ -245,19 +253,23 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.paymentMethods", { defaultValue: "Online payment methods" })}</label>
+            <label className="mb-1 block">{t("qrOrdering.paymentMethods", { defaultValue: "Payment methods" })}</label>
             <ReactSelect
               isMulti
-              value={onlineTypes.map(toOption).filter((o) => draft.paymentTypeIds.includes(o.value))}
-              options={onlineTypes.map((pt) => ({ label: `${pt.name} (${pt.gateway}${pt.mode ? `, ${pt.mode}` : ""})`, value: pt.id }))}
+              value={paymentTypeOptions.filter((o) => selectedPaymentKeys.has(paymentTypeKey(o.value)))}
+              options={paymentTypeOptions}
               onChange={(opts: readonly Option[] | null) => set("paymentTypeIds", (opts ?? []).map((o) => o.value))}
-              placeholder={onlineTypes.length
-                ? t("qrOrdering.choosePaymentTypes", { defaultValue: "Choose Stripe / PayPal payment types" })
+              placeholder={paymentTypeOptions.length
+                ? t("qrOrdering.choosePaymentTypes", { defaultValue: "Choose one or more payment types" })
                 : t("qrOrdering.noneSetUp", { defaultValue: "None set up yet" })}
             />
-            {onlineTypes.length === 0 && (
+            {paymentTypeOptions.length === 0 ? (
               <p className="mt-1 text-sm text-muted">
-                {t("qrOrdering.paymentHelp", { defaultValue: "To take real payments, add a payment type with the Stripe or PayPal gateway under Manage → Payment types, then pick it here." })}
+                {t("qrOrdering.paymentHelp", { defaultValue: "Add payment types under Manage → Payment types (Cash, Card, or Remote gateways), then pick them here. Customers can select any of the ones you enable." })}
+              </p>
+            ) : (
+              <p className="mt-1 text-sm text-muted">
+                {t("qrOrdering.paymentHelpMulti", { defaultValue: "Guests see every method you select. Cash/Card complete without an online charge; Remote types use their gateway (Stripe, PayPal, M-Pesa, etc.). Payment-type taxes and auto discounts apply when they pay." })}
               </p>
             )}
           </div>
@@ -273,9 +285,11 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div className="lg:col-span-2 rounded-xl border border-warning p-4">
-            <Switch checked={draft.testMode} onChange={(e) => set("testMode", e.target.checked)}>
-              {t("qrOrdering.testMode", { defaultValue: "Test payments — lets you try the whole flow without charging a card. Turn this off before real customers use it." })}
-            </Switch>
+            <div>
+              <Switch checked={draft.testMode} onChange={(e) => set("testMode", e.target.checked)}>
+                {t("qrOrdering.testMode", { defaultValue: "Test payments — lets you try the whole flow without charging a card. Turn this off before real customers use it." })}
+              </Switch>
+            </div>
             {draft.testMode && (
               <div className="mt-3 max-w-md">
                 <label className="mb-1 block text-sm">{t("qrOrdering.testPaymentType", { defaultValue: "Record test payments as" })}</label>
@@ -402,7 +416,7 @@ export const AdminSelfOrder = () => {
         </div>
 
         {!draft.orderTypeId && <p className="text-sm text-danger">{t("qrOrdering.orderTypeRequired", { defaultValue: "Choose an order type (e.g. Dine In) before turning QR ordering on." })}</p>}
-        {!paymentReady && <p className="text-sm text-danger">{t("qrOrdering.paymentRequired", { defaultValue: "Pick at least one online payment method (or turn on test payments) — customers must pay before the order is sent." })}</p>}
+        {!paymentReady && <p className="text-sm text-danger">{t("qrOrdering.paymentRequired", { defaultValue: "Pick at least one payment method (or turn on test payments) — customers must pay before the order is sent." })}</p>}
 
         <div>
           <Button variant="primary" onClick={save} isLoading={saving} disabled={saving}>{t("qrOrdering.saveSettings", { defaultValue: "Save settings" })}</Button>
