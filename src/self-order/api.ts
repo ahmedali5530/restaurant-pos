@@ -34,10 +34,23 @@ export interface MenuDish {
   modifierGroups: ModifierGroup[];
 }
 
+export type PaymentGateway =
+  | 'local'
+  | 'test'
+  | 'stripe'
+  | 'paypal'
+  | 'mpesa'
+  | 'telebirr'
+  | 'razorpay'
+  | 'jazzcash'
+  | string;
+
 export interface PaymentMethod {
   id: string;
   name: string;
-  gateway: 'stripe' | 'paypal' | 'test';
+  gateway: PaymentGateway;
+  type?: string;
+  requiresPhone?: boolean;
 }
 
 export interface PublicMenu {
@@ -64,12 +77,16 @@ export interface Quote {
   subtotal: number;
   taxes: Array<{ name: string; rate: number; amount: number }>;
   taxAmount: number;
+  discountAmount?: number;
+  discounts?: Array<{ name: string; amount: number }>;
+  couponAmount?: number;
+  couponCode?: string | null;
   total: number;
 }
 
 export interface CheckoutStart {
   checkoutId: string;
-  gateway: PaymentMethod['gateway'];
+  gateway: PaymentGateway;
   quote: Quote;
   payment: {
     intentId: string;
@@ -77,6 +94,8 @@ export interface CheckoutStart {
     publishableKey: string | null;
     clientId: string | null;
     mode: string | null;
+    paymentUrl?: string | null;
+    gatewayPayload?: Record<string, unknown> | null;
   } | null;
 }
 
@@ -141,15 +160,39 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 const post = <T>(path: string, body: unknown) =>
   request<T>(path, { method: 'POST', body: JSON.stringify(body) });
 
+export type QuoteBody = {
+  items: CartItemInput[];
+  paymentMethodId?: string;
+  gateway?: string;
+  couponCode?: string;
+};
+
+export type CheckoutBody = {
+  items: CartItemInput[];
+  paymentMethodId: string;
+  gateway: string;
+  customerName?: string;
+  customerPhone?: string;
+  notes?: string;
+  couponCode?: string;
+  returnUrl?: string;
+  idempotencyKey?: string;
+};
+
 export const api = {
   menu: (token: string) => request<PublicMenu>(encodeURIComponent(token)),
-  quote: (token: string, items: CartItemInput[]) => post<Quote>(`${encodeURIComponent(token)}/quote`, { items }),
-  checkout: (
+  quote: (token: string, body: QuoteBody) => post<Quote>(`${encodeURIComponent(token)}/quote`, body),
+  checkout: (token: string, body: CheckoutBody) =>
+    post<CheckoutStart>(`${encodeURIComponent(token)}/checkout`, body),
+  confirm: (
     token: string,
-    body: { items: CartItemInput[]; paymentMethodId: string; gateway: string; customerName?: string; notes?: string; idempotencyKey?: string },
-  ) => post<CheckoutStart>(`${encodeURIComponent(token)}/checkout`, body),
-  confirm: (token: string, checkoutId: string) =>
-    post<CheckoutStatus>(`${encodeURIComponent(token)}/checkout/${encodeURIComponent(checkoutId)}/confirm`, {}),
+    checkoutId: string,
+    body?: { paymentId?: string; payload?: Record<string, unknown> },
+  ) =>
+    post<CheckoutStatus>(
+      `${encodeURIComponent(token)}/checkout/${encodeURIComponent(checkoutId)}/confirm`,
+      body ?? {},
+    ),
   status: (token: string, checkoutId: string) =>
     request<CheckoutStatus>(`${encodeURIComponent(token)}/checkout/${encodeURIComponent(checkoutId)}`),
 };
@@ -166,5 +209,28 @@ export function formatMoney(value: number, currency: string): string {
     }).format(value);
   } catch {
     return `${currency} ${value.toFixed(2)}`;
+  }
+}
+
+export function gatewayLabel(gateway: PaymentGateway): string {
+  switch (gateway) {
+    case 'local':
+      return 'Pay here';
+    case 'test':
+      return 'Demo';
+    case 'paypal':
+      return 'PayPal';
+    case 'stripe':
+      return 'Card · Wallet';
+    case 'mpesa':
+      return 'M-Pesa';
+    case 'telebirr':
+      return 'Telebirr';
+    case 'razorpay':
+      return 'Razorpay';
+    case 'jazzcash':
+      return 'JazzCash';
+    default:
+      return String(gateway);
   }
 }

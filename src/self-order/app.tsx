@@ -6,6 +6,7 @@ import {
   CheckoutStart,
   CheckoutStatus,
   formatMoney,
+  gatewayLabel,
   MenuDish,
   PaymentMethod,
   PublicMenu,
@@ -15,6 +16,7 @@ import { watchSelfOrderTheme } from './theme.ts';
 
 const StripePay = lazy(() => import('./payment.tsx').then((m) => ({ default: m.StripePay })));
 const PaypalPay = lazy(() => import('./payment.tsx').then((m) => ({ default: m.PaypalPay })));
+const RemotePay = lazy(() => import('./payment.tsx').then((m) => ({ default: m.RemotePay })));
 
 interface CartLine extends CartItemInput {
   key: string;
@@ -203,14 +205,7 @@ export function SelfOrderApp({ token, returningCheckoutId }: { token: string; re
 
   return (
     <div className="mx-auto min-h-screen max-w-xl pb-32">
-      {error && (
-        <div className="sticky top-0 z-30 flex items-start justify-between gap-3 border-b border-[#e2b8a3] bg-[#f8e9e1] px-4 py-3 text-sm text-[#7a3517]">
-          <p>{error}</p>
-          <button className="shrink-0 font-semibold underline" onClick={() => setError(null)}>
-            Dismiss
-          </button>
-        </div>
-      )}
+      {error && <AlertModal message={error} onClose={() => setError(null)} />}
 
       <MenuView
         menu={menu}
@@ -443,6 +438,63 @@ function MenuView({
         <p className="so-serif mt-3 text-lg italic text-[color:var(--so-muted)]">Thank you for dining with us</p>
       </footer>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ alerts */
+
+function AlertModal({
+  title = 'Something went wrong',
+  message,
+  onClose,
+  action,
+}: {
+  title?: string;
+  message: string;
+  onClose: () => void;
+  action?: { label: string; onClick: () => void };
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className="so-backdrop fixed inset-0 z-[60] flex items-center justify-center bg-[#17140f]/55 px-4 backdrop-blur-[2px]"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        className="so-modal-card"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="so-alert-title"
+        aria-describedby="so-alert-body"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <p className="so-eyebrow text-[color:var(--so-gold-ink)]">Notice</p>
+        <h2 id="so-alert-title" className="so-serif mt-1 text-[1.35rem] font-bold leading-tight tracking-tight">
+          {title}
+        </h2>
+        <p id="so-alert-body" className="mt-3 text-[0.95rem] leading-relaxed text-[color:var(--so-muted)]">
+          {message}
+        </p>
+        <div className="so-modal-actions">
+          {action && (
+            <button type="button" className="so-btn-primary justify-center" onClick={action.onClick}>
+              <span>{action.label}</span>
+            </button>
+          )}
+          <button type="button" className={action ? 'so-btn-ghost' : 'so-btn-primary justify-center'} onClick={onClose}>
+            <span>{action ? 'Dismiss' : 'OK'}</span>
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -706,7 +758,11 @@ function CheckoutSheet({
   const [quote, setQuote] = useState<Quote | null>(null);
   const [error, setError] = useState<{ message: string; code?: string } | null>(null);
   const [name, setName] = useState(() => storage.get<string>('so-name') ?? '');
+  const [phone, setPhone] = useState(() => storage.get<string>('so-phone') ?? '');
   const [notes, setNotes] = useState('');
+  const [couponDraft, setCouponDraft] = useState('');
+  const [couponCode, setCouponCode] = useState<string | null>(null);
+  const [couponBusy, setCouponBusy] = useState(false);
   const [method, setMethod] = useState<PaymentMethod | null>(menu.paymentMethods[0] ?? null);
   const [checkout, setCheckout] = useState<CheckoutStart | null>(null);
   const [busy, setBusy] = useState(false);
@@ -715,37 +771,97 @@ function CheckoutSheet({
   const idempotencyKey = useRef(`${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 
   useEffect(() => {
-    api.quote(token, items).then(setQuote, (err: ApiError) => setError({ message: err.message, code: err.code }));
-  }, [token, items]);
+    let cancelled = false;
+    api
+      .quote(token, {
+        items,
+        paymentMethodId: method?.id,
+        gateway: method?.gateway,
+        couponCode: couponCode || undefined,
+      })
+      .then(
+        (q) => {
+          if (!cancelled) {
+            setQuote(q);
+            setError(null);
+          }
+        },
+        (err: ApiError) => {
+          if (!cancelled) {
+            setQuote(null);
+            setError({ message: err.message, code: err.code });
+            if (err.code?.startsWith('COUPON_')) setCouponCode(null);
+          }
+        },
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [token, items, method, couponCode]);
 
-  const confirm = async (checkoutId: string) => {
+  const confirm = async (
+    checkoutId: string,
+    extra?: { paymentId?: string; payload?: Record<string, unknown> },
+  ) => {
     setBusy(true);
     setError(null);
     try {
-      onDone(await api.confirm(token, checkoutId));
+      onDone(await api.confirm(token, checkoutId, extra));
+      return true;
     } catch (err) {
       setError({ message: (err as ApiError).message, code: (err as ApiError).code });
+      return false;
     } finally {
       setBusy(false);
     }
   };
 
+  const applyCoupon = async () => {
+    const code = couponDraft.trim();
+    if (!code) return;
+    setCouponBusy(true);
+    setError(null);
+    try {
+      const q = await api.quote(token, {
+        items,
+        paymentMethodId: method?.id,
+        gateway: method?.gateway,
+        couponCode: code,
+      });
+      setQuote(q);
+      setCouponCode(q.couponCode || code);
+    } catch (err) {
+      setError({ message: (err as ApiError).message, code: (err as ApiError).code });
+    } finally {
+      setCouponBusy(false);
+    }
+  };
+
   const start = async () => {
     if (!method) return;
+    if (method.gateway === 'mpesa' && !phone.trim()) {
+      setError({ message: 'Enter the phone number for the M-Pesa prompt.', code: 'PHONE_REQUIRED' });
+      return;
+    }
     setBusy(true);
     setError(null);
     storage.set('so-name', name.trim());
+    storage.set('so-phone', phone.trim());
     try {
+      const returnUrl = new URL(window.location.href);
       const started = await api.checkout(token, {
         items,
         paymentMethodId: method.id,
         gateway: method.gateway,
         customerName: name.trim() || undefined,
+        customerPhone: phone.trim() || undefined,
         notes: notes.trim() || undefined,
+        couponCode: couponCode || undefined,
+        returnUrl: returnUrl.toString(),
         idempotencyKey: idempotencyKey.current,
       });
       setQuote(started.quote);
-      if (started.gateway === 'test') {
+      if (started.gateway === 'test' || started.gateway === 'local') {
         await confirm(started.checkoutId);
         return;
       }
@@ -764,12 +880,20 @@ function CheckoutSheet({
   };
 
   const noMethods = menu.paymentMethods.length === 0;
+  const needsPhone = method?.gateway === 'mpesa' || method?.requiresPhone;
   // Whether the current order includes any tax-inclusive item, so the tax rows
   // are only labelled "(included)" when that's actually true for this order.
   const hasInclusive = useMemo(() => {
     const dishes = new Map(menu.dishes.map((d) => [d.id, d]));
     return lines.some((l) => dishes.get(l.dishId)?.taxMode === 'inclusive');
   }, [menu, lines]);
+
+  const placeLabel =
+    method?.gateway === 'test'
+      ? 'Place order · test'
+      : method?.gateway === 'local'
+        ? 'Place order'
+        : 'Continue to payment';
 
   return (
     <Sheet
@@ -779,7 +903,7 @@ function CheckoutSheet({
       footer={
         checkout ? undefined : (
           <button disabled={!quote || !method || busy} onClick={start} className="so-btn-primary mb-1">
-            <span>{busy ? 'One moment…' : method?.gateway === 'test' ? 'Place order · test' : 'Continue to payment'}</span>
+            <span>{busy ? 'One moment…' : placeLabel}</span>
             {quote && <span className="tabular-nums text-[color:var(--so-gold-soft)]">{formatMoney(quote.total, quote.currency)}</span>}
           </button>
         )
@@ -802,6 +926,18 @@ function CheckoutSheet({
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-1.5 border-t border-[color:var(--so-line)] pt-4 text-sm">
+            {(quote.discounts || []).map((d, i) => (
+              <div key={`d-${i}`} className="flex justify-between text-[color:var(--so-muted)]">
+                <span>{d.name}</span>
+                <span className="tabular-nums">−{formatMoney(d.amount, quote.currency)}</span>
+              </div>
+            ))}
+            {!!quote.couponAmount && (
+              <div className="flex justify-between text-[color:var(--so-muted)]">
+                <span>Coupon{quote.couponCode ? ` · ${quote.couponCode}` : ''}</span>
+                <span className="tabular-nums">−{formatMoney(quote.couponAmount, quote.currency)}</span>
+              </div>
+            )}
             {quote.taxes.map((tax, i) => (
               <div key={i} className="flex justify-between text-[color:var(--so-muted)]">
                 <span>
@@ -821,14 +957,16 @@ function CheckoutSheet({
       )}
 
       {error && (
-        <div className="mt-4 rounded-2xl border border-[#e2b8a3] bg-[#f8e9e1] p-4 text-sm text-[#7a3517]">
-          <p>{error.message}</p>
-          {(error.code === 'UNAVAILABLE' || error.code === 'MODIFIERS') && (
-            <button className="mt-2 font-semibold underline" onClick={onMenuChanged}>
-              Back to the menu
-            </button>
-          )}
-        </div>
+        <AlertModal
+          title={error.code?.startsWith('COUPON_') ? 'Coupon' : error.code === 'PHONE_REQUIRED' ? 'Phone needed' : 'Couldn’t continue'}
+          message={error.message}
+          onClose={() => setError(null)}
+          action={
+            error.code === 'UNAVAILABLE' || error.code === 'MODIFIERS'
+              ? { label: 'Back to the menu', onClick: onMenuChanged }
+              : undefined
+          }
+        />
       )}
 
       {!checkout && (
@@ -838,16 +976,62 @@ function CheckoutSheet({
               <span className="so-eyebrow mb-2 block text-[color:var(--so-muted)]">Your name · optional</span>
               <input value={name} onChange={(e) => setName(e.target.value.slice(0, 60))} placeholder="So we know who ordered" className="so-field" />
             </label>
+            {needsPhone && (
+              <label className="block">
+                <span className="so-eyebrow mb-2 block text-[color:var(--so-muted)]">Phone for M-Pesa</span>
+                <input
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.slice(0, 32))}
+                  placeholder="07…"
+                  inputMode="tel"
+                  className="so-field"
+                />
+              </label>
+            )}
             <label className="block">
               <span className="so-eyebrow mb-2 block text-[color:var(--so-muted)]">Note for the kitchen · optional</span>
               <input value={notes} onChange={(e) => setNotes(e.target.value.slice(0, 300))} placeholder="Allergies, timing…" className="so-field" />
             </label>
+            <div>
+              <span className="so-eyebrow mb-2 block text-[color:var(--so-muted)]">Coupon · optional</span>
+              <div className="flex items-stretch gap-2">
+                <input
+                  value={couponDraft}
+                  onChange={(e) => setCouponDraft(e.target.value.slice(0, 40))}
+                  placeholder="Code"
+                  className="so-field min-w-0 flex-1"
+                  disabled={!!couponCode}
+                />
+                {couponCode ? (
+                  <button
+                    type="button"
+                    className="so-btn-inline"
+                    disabled={busy || couponBusy}
+                    onClick={() => {
+                      setCouponCode(null);
+                      setCouponDraft('');
+                    }}
+                  >
+                    Remove
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="so-btn-inline"
+                    disabled={busy || couponBusy || !couponDraft.trim()}
+                    onClick={applyCoupon}
+                  >
+                    {couponBusy ? '…' : 'Apply'}
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
           <p className="so-eyebrow mb-3 mt-7 text-[color:var(--so-muted)]">Pay with</p>
           {noMethods ? (
             <p className="rounded-2xl border border-[color:var(--so-line)] bg-[color:var(--so-card)] p-4 text-sm text-[color:var(--so-muted)]">
-              Online payment isn’t available right now. Please order with our staff.
+              Payment isn’t available right now. Please order with our staff.
             </p>
           ) : (
             <div className="flex flex-col gap-2.5">
@@ -862,9 +1046,7 @@ function CheckoutSheet({
                   >
                     <input type="radio" name="pay" checked={on} onChange={() => setMethod(m)} className="so-choice" />
                     <span className="flex-1 font-semibold">{m.name}</span>
-                    <span className="so-eyebrow !text-[0.58rem] text-[color:var(--so-muted)]">
-                      {m.gateway === 'test' ? 'Demo' : m.gateway === 'paypal' ? 'PayPal' : 'Card · Wallet'}
-                    </span>
+                    <span className="so-eyebrow !text-[0.58rem] text-[color:var(--so-muted)]">{gatewayLabel(m.gateway)}</span>
                   </label>
                 );
               })}
@@ -879,34 +1061,60 @@ function CheckoutSheet({
 
       {checkout && (
         <div className="mt-6">
-          {!checkout.payment || (checkout.gateway !== 'stripe' && checkout.gateway !== 'paypal') ? (
-            <div className="rounded-2xl border border-[#e2b8a3] bg-[#f8e9e1] p-4 text-sm text-[#7a3517]">
-              <p>We couldn’t start this payment. Please choose another method, or ask a staff member to take your order.</p>
-            </div>
-          ) : (
-            <Suspense fallback={<p className="so-serif py-8 text-center text-lg italic text-[color:var(--so-muted)]">Loading secure payment…</p>}>
-              {checkout.gateway === 'stripe' && checkout.payment && (
-                <StripePay
-                  publishableKey={checkout.payment.publishableKey ?? ''}
-                  clientSecret={checkout.payment.clientToken ?? ''}
-                  returnUrl={returnUrl(checkout.checkoutId)}
-                  amountLabel={formatMoney(checkout.quote.total, checkout.quote.currency)}
-                  busy={busy}
-                  onPaid={() => confirm(checkout.checkoutId)}
-                  onError={(message) => setError({ message })}
-                />
-              )}
-              {checkout.gateway === 'paypal' && checkout.payment && (
-                <PaypalPay
-                  clientId={checkout.payment.clientId ?? ''}
-                  orderId={checkout.payment.intentId}
-                  currency={checkout.quote.currency}
-                  onApproved={() => confirm(checkout.checkoutId)}
-                  onError={(message) => setError({ message })}
-                />
-              )}
-            </Suspense>
-          )}
+          <Suspense fallback={<p className="so-serif py-8 text-center text-lg italic text-[color:var(--so-muted)]">Loading secure payment…</p>}>
+            {checkout.gateway === 'stripe' && checkout.payment && (
+              <StripePay
+                publishableKey={checkout.payment.publishableKey ?? ''}
+                clientSecret={checkout.payment.clientToken ?? ''}
+                returnUrl={returnUrl(checkout.checkoutId)}
+                amountLabel={formatMoney(checkout.quote.total, checkout.quote.currency)}
+                busy={busy}
+                onPaid={() => void confirm(checkout.checkoutId)}
+                onError={(message) => setError({ message })}
+              />
+            )}
+            {checkout.gateway === 'paypal' && checkout.payment && (
+              <PaypalPay
+                clientId={checkout.payment.clientId ?? ''}
+                orderId={checkout.payment.intentId}
+                currency={checkout.quote.currency}
+                onApproved={() => void confirm(checkout.checkoutId)}
+                onError={(message) => setError({ message })}
+              />
+            )}
+            {checkout.gateway !== 'stripe' && checkout.gateway !== 'paypal' && checkout.payment && (
+              <RemotePay
+                gateway={String(checkout.gateway)}
+                payment={checkout.payment}
+                amountLabel={formatMoney(checkout.quote.total, checkout.quote.currency)}
+                busy={busy}
+                onPaid={(extra) => void confirm(checkout.checkoutId, extra)}
+                onError={(message) => setError({ message })}
+                onPollConfirm={async () => {
+                  try {
+                    const status = await api.confirm(token, checkout.checkoutId);
+                    if (status.status === 'submitted' || status.status === 'paid') {
+                      onDone(status);
+                      return true;
+                    }
+                  } catch {
+                    /* still pending */
+                  }
+                  return false;
+                }}
+              />
+            )}
+            {checkout.gateway !== 'stripe' && checkout.gateway !== 'paypal' && !checkout.payment && !error && (
+              <AlertModal
+                title="Payment unavailable"
+                message="We couldn’t start this payment. Please choose another method, or ask a staff member to take your order."
+                onClose={() => {
+                  setCheckout(null);
+                  idempotencyKey.current = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+                }}
+              />
+            )}
+          </Suspense>
           {busy && <p className="so-serif mt-4 text-center text-lg italic text-[color:var(--so-muted)]">Sending your order to the kitchen…</p>}
           {!busy && (
             <button
@@ -914,18 +1122,21 @@ function CheckoutSheet({
               onClick={() => {
                 setCheckout(null);
                 setError(null);
+                idempotencyKey.current = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
               }}
             >
               Choose another payment method
             </button>
           )}
-          <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-[color:var(--so-muted)]">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="5" y="11" width="14" height="10" rx="2" />
-              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-            </svg>
-            Secure payment — card details never touch our system
-          </p>
+          {(checkout.gateway === 'stripe' || checkout.gateway === 'paypal') && (
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-[color:var(--so-muted)]">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              Secure payment — card details never touch our system
+            </p>
+          )}
         </div>
       )}
     </Sheet>

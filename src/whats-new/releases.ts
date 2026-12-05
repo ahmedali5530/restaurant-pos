@@ -16,6 +16,15 @@ export const RELEASES: ReleaseNotes[] = [
     ],
   },
   {
+    date: '2026-12-05',
+    title: 'QR ordering: all payment types, coupons, customers',
+    items: [
+      'Manage → QR Ordering can enable any payment types (Cash, Card, Points, and all remote gateways), not only Stripe/PayPal — multi-select which ones guests see.',
+      'Guest checkout applies payment-type tax and automatic discounts tied to the selected tender, supports coupon codes, and links the guest name to a customer on the order.',
+      'Local Cash/Card complete without an online charge; remote methods (Stripe, PayPal, M-Pesa, Telebirr, Razorpay, JazzCash, …) use their payment flow.',
+    ],
+  },
+  {
     date: '2026-12-03',
     title: 'Catalog refresh, floor editor, QR table names',
     items: [

@@ -118,6 +118,43 @@ body {
     color: var(--so-muted);
   }
 
+  /* Compact action beside a field (coupon Apply / Remove) — not full-width. */
+  .so-btn-inline {
+    flex: 0 0 auto;
+    width: auto;
+    align-self: stretch;
+    border-radius: 14px;
+    border: 1px solid var(--so-line);
+    background: var(--so-card);
+    padding: 0 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--so-ink);
+    white-space: nowrap;
+  }
+  .so-btn-inline:disabled {
+    opacity: 0.5;
+  }
+
+  .so-modal-card {
+    width: min(100% - 2rem, 22rem);
+    border-radius: 22px;
+    background: var(--so-paper);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
+    padding: 1.35rem 1.35rem 1.15rem;
+  }
+  .so-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
+  }
+  .so-modal-actions .so-btn-primary {
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.85rem 1.25rem;
+  }
+
   .so-field {
     width: 100%;
     border-radius: 14px;

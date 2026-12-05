@@ -56,3 +56,110 @@ test('tax rows aggregate per tax across lines', () => {
 test('normalizeUnitPrice leaves exclusive prices alone', () => {
   assert.equal(normalizeUnitPrice(499, 'exclusive', [gst17]), 499);
 });
+
+const {
+  applyAutoDiscounts,
+  validateCoupon,
+  finalizePayable,
+} = require('./pricing-extras');
+
+test('payment-type auto discount applies percent on subtotal', () => {
+  const now = new Date('2026-06-15T12:00:00');
+  const result = applyAutoDiscounts(
+    [
+      {
+        id: 'discount:cash10',
+        name: 'Cash 10%',
+        application_mode: 'automatic',
+        value_type: 'percent',
+        value: 10,
+        is_active: true,
+        targets: { payment_type_ids: ['pt:cash'] },
+        stackable: true,
+      },
+    ],
+    {
+      now,
+      paymentTypeId: 'pt:cash',
+      orderTypeId: 'ot:dine',
+      floorId: null,
+      itemsTotal: 1000,
+      lines: [{ dishId: 'item:1', categoryId: 'cat:1', lineNet: 1000, orderItemId: 'oi:1' }],
+    },
+  );
+  assert.equal(result.discountAmount, 100);
+  assert.equal(result.lines[0].name, 'Cash 10%');
+});
+
+test('auto discount skips when payment type does not match', () => {
+  const now = new Date('2026-06-15T12:00:00');
+  const result = applyAutoDiscounts(
+    [
+      {
+        id: 'discount:cash10',
+        name: 'Cash 10%',
+        application_mode: 'automatic',
+        value_type: 'percent',
+        value: 10,
+        is_active: true,
+        targets: { payment_type_ids: ['pt:cash'] },
+      },
+    ],
+    {
+      now,
+      paymentTypeId: 'pt:card',
+      orderTypeId: null,
+      floorId: null,
+      itemsTotal: 1000,
+      lines: [{ dishId: 'item:1', categoryId: 'cat:1', lineNet: 1000, orderItemId: 'oi:1' }],
+    },
+  );
+  assert.equal(result.discountAmount, 0);
+});
+
+test('coupon percent computes and finalizePayable reduces total', () => {
+  const now = new Date('2026-06-15T12:00:00');
+  const coupon = {
+    id: 'coupon:save',
+    code: 'SAVE10',
+    coupon_type: 'order',
+    discount_type: 'percent',
+    discount_value: 10,
+    is_active: true,
+    stackable: true,
+  };
+  const checked = validateCoupon(coupon, {
+    now,
+    itemsTotal: 500,
+    discountAmount: 0,
+    blocksCoupon: false,
+    redemptionCount: 0,
+  });
+  assert.equal(checked.ok, true);
+  assert.equal(checked.amount, 50);
+  const payable = finalizePayable({
+    subtotal: 500,
+    taxAmount: 25,
+    discountAmount: 0,
+    couponAmount: checked.amount,
+  });
+  assert.equal(payable.total, 475);
+});
+
+test('non-stackable coupon rejected when discounts exist', () => {
+  const now = new Date('2026-06-15T12:00:00');
+  const checked = validateCoupon(
+    {
+      id: 'coupon:solo',
+      code: 'SOLO',
+      coupon_type: 'order',
+      discount_type: 'fixed',
+      discount_value: 20,
+      is_active: true,
+      stackable: false,
+    },
+    { now, itemsTotal: 100, discountAmount: 10, blocksCoupon: false, redemptionCount: 0 },
+  );
+  assert.equal(checked.ok, false);
+  assert.equal(checked.code, 'COUPON_STACK');
+});
