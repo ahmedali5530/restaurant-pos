@@ -7,9 +7,49 @@ const HISTORY_COUNT = '100';
 const RECEIVABLE_COUNT = '100';
 
 /**
- * Validates the merchant-supplied node RPC URL. Only http(s) is allowed.
- * The URL is chosen by the merchant admin on the payment type; this service
- * never picks a node on its own.
+ * True when the hostname is loopback, link-local, private, or otherwise unsafe
+ * for the payments service to call (SSRF).
+ */
+function isBlockedHostname(hostname) {
+  const host = String(hostname || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, '');
+
+  if (!host) return true;
+  if (host === 'localhost' || host.endsWith('.localhost')) return true;
+  if (host === 'metadata.google.internal' || host.endsWith('.internal')) return true;
+
+  // IPv4 literal
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
+    const parts = host.split('.').map((p) => Number(p));
+    if (parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+    const [a, b] = parts;
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true; // link-local / cloud metadata
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+    return false;
+  }
+
+  // IPv6 literal (coarse: loopback, ULA, link-local)
+  if (host.includes(':')) {
+    if (host === '::1' || host === '::' || host === '0:0:0:0:0:0:0:1') return true;
+    if (host.startsWith('fc') || host.startsWith('fd')) return true; // ULA
+    if (host.startsWith('fe8') || host.startsWith('fe9') || host.startsWith('fea') || host.startsWith('feb')) {
+      return true; // link-local fe80::/10
+    }
+    return false;
+  }
+
+  return false;
+}
+
+/**
+ * Validates the merchant-supplied node RPC URL.
+ * Only https is allowed, and private / loopback / link-local hosts are rejected
+ * so verify polling cannot be pointed at internal network targets.
  */
 function normalizeNodeUrl(value) {
   const text = String(value || '').trim();
@@ -19,8 +59,14 @@ function normalizeNodeUrl(value) {
   } catch {
     throw new Error('Nano node RPC URL is not a valid URL');
   }
-  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    throw new Error('Nano node RPC URL must use http or https');
+  if (url.protocol !== 'https:') {
+    throw new Error('Nano node RPC URL must use https');
+  }
+  if (url.username || url.password) {
+    throw new Error('Nano node RPC URL must not include credentials');
+  }
+  if (isBlockedHostname(url.hostname)) {
+    throw new Error('Nano node RPC URL must not target a private or local host');
   }
   return url.toString();
 }
@@ -37,6 +83,8 @@ async function rpcCall(nodeUrl, body, { fetchImpl = globalThis.fetch, timeoutMs 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
       signal: controller ? controller.signal : undefined,
+      // Refuse redirects so a public URL cannot bounce into a private target.
+      redirect: 'error',
     });
     if (!res.ok) {
       throw new Error(`Nano node HTTP ${res.status}`);
@@ -93,7 +141,8 @@ function receivableEntries(response) {
  *   wallet (the RPC is scoped to `address`, confirmed-only).
  * - history: `account_history` of `address`; only `receive` entries count,
  *   the response's `account` must equal `address`, entries explicitly marked
- *   unconfirmed are skipped, and entries older than `notBeforeMs` are skipped.
+ *   unconfirmed are skipped, and entries older than `notBeforeMs` (or missing
+ *   a timestamp when notBeforeMs is set) are skipped.
  */
 function findMatchingPayment({ address, expectedRaw, notBeforeMs, receivable, history }) {
   for (const entry of receivableEntries(receivable)) {
@@ -106,9 +155,10 @@ function findMatchingPayment({ address, expectedRaw, notBeforeMs, receivable, hi
     for (const item of history.history) {
       if (!item || item.type !== 'receive') continue;
       if (item.confirmed === false || item.confirmed === 'false') continue;
-      if (notBeforeMs && item.local_timestamp) {
+      if (notBeforeMs) {
+        if (!item.local_timestamp) continue;
         const tsMs = Number(item.local_timestamp) * 1000;
-        if (Number.isFinite(tsMs) && tsMs < notBeforeMs) continue;
+        if (!Number.isFinite(tsMs) || tsMs < notBeforeMs) continue;
       }
       if (amountPaysIntent(item.amount, expectedRaw)) {
         return { hash: item.hash, amount: String(item.amount), source: item.account || null, via: 'account_history' };
@@ -169,6 +219,7 @@ async function checkNanoPayment({ nodeUrl, address, expectedRaw, notBeforeMs, fe
 
 module.exports = {
   normalizeNodeUrl,
+  isBlockedHostname,
   rpcCall,
   amountPaysIntent,
   findMatchingPayment,

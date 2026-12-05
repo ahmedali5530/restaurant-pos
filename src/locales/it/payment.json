@@ -135,7 +135,10 @@
     "verifyFailed": "Verifica pagamento remoto non riuscita",
     "paymentReceived": "Pagamento {{gateway}} ricevuto.",
     "payWithCard": "Paga con carta",
-    "payWithRazorpay": "Paga con Razorpay"
+    "payWithRazorpay": "Paga con Razorpay",
+    "nanoAmountXno": "Importo: {{amount}} XNO",
+    "nanoAmountRaw": "Importo esatto (raw): {{amount}}",
+    "nanoScanHint": "Scansiona con un wallet Nano. Invia l'importo esatto mostrato; identifica questo pagamento."
   },
   "invoiceAssigning": "Ordine salvato — numero fattura ancora in assegnazione…",
   "quickCheckout": {

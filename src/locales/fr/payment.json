@@ -135,7 +135,10 @@
     "verifyFailed": "Échec de la vérification du paiement à distance",
     "paymentReceived": "Paiement {{gateway}} reçu.",
     "payWithCard": "Payer par carte",
-    "payWithRazorpay": "Payer avec Razorpay"
+    "payWithRazorpay": "Payer avec Razorpay",
+    "nanoAmountXno": "Montant : {{amount}} XNO",
+    "nanoAmountRaw": "Montant exact (raw) : {{amount}}",
+    "nanoScanHint": "Scannez avec un portefeuille Nano. Envoyez le montant exact affiché ; il identifie ce paiement."
   },
   "invoiceAssigning": "Commande enregistrée — numéro de facture encore en cours d'attribution…",
   "quickCheckout": {

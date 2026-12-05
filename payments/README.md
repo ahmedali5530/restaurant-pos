@@ -490,14 +490,14 @@ Telebirr posts async results to `POST /webhooks/telebirr/{orderKey}/{token}` (sa
 
 ## Nano (XNO, receive-only)
 
-Nano has no provider account, API key or webhook. The payment server never holds a private key and never signs or sends anything: it only reads the merchant's chosen node over RPC to see whether the receive address got the expected amount.
+Nano has no provider account, API key or webhook. The payment server never holds a private key and never signs or sends anything: it only reads the merchant's chosen node over HTTPS RPC to see whether the receive address got the expected amount. Private, loopback and link-local node URLs are rejected.
 
 ### Admin setup
 
 1. Create a **Remote** payment type with gateway `nano` (gateway mode is not used).
 2. Fill the gateway fields:
    - **Receive address** (`public_key`) → a `nano_...` address you control. It is validated (format and BLAKE2b checksum) when the server loads the config.
-   - **Node RPC URL** (`client_id`) → an `http(s)` URL of a node you run or trust that allows the `receivable` and `account_history` actions.
+   - **Node RPC URL** (`client_id`) → an `https` URL of a node you run or trust that allows the `receivable` and `account_history` actions. Private, loopback and link-local hosts are rejected (SSRF).
    - **Price of 1 XNO in POS currency** (`merchant_id`) → e.g. `0.85`. Required unless the POS currency is `XNO`. No price feed is consulted; update it yourself.
 
 ### Create intent (Nano)

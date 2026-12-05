@@ -135,7 +135,10 @@
     "verifyFailed": "Betaling op afstand verifiëren mislukt",
     "paymentReceived": "{{gateway}}-betaling ontvangen.",
     "payWithCard": "Betalen met kaart",
-    "payWithRazorpay": "Betalen met Razorpay"
+    "payWithRazorpay": "Betalen met Razorpay",
+    "nanoAmountXno": "Bedrag: {{amount}} XNO",
+    "nanoAmountRaw": "Exact bedrag (raw): {{amount}}",
+    "nanoScanHint": "Scan met een Nano-wallet. Stuur het exacte getoonde bedrag; daarmee wordt deze betaling herkend."
   },
   "invoiceAssigning": "Bestelling opgeslagen — factuurnummer wordt nog toegekend…",
   "quickCheckout": {

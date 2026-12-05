@@ -135,7 +135,10 @@
     "verifyFailed": "Failed to verify remote payment",
     "paymentReceived": "{{gateway}} payment received.",
     "payWithCard": "Pay with card",
-    "payWithRazorpay": "Pay with Razorpay"
+    "payWithRazorpay": "Pay with Razorpay",
+    "nanoAmountXno": "Amount: {{amount}} XNO",
+    "nanoAmountRaw": "Exact amount (raw): {{amount}}",
+    "nanoScanHint": "Scan with a Nano wallet. Send the exact amount shown; it identifies this payment."
   },
   "invoiceAssigning": "Order saved — invoice number still assigning…",
   "quickCheckout": {

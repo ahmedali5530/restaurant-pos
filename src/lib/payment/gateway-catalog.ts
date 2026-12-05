@@ -190,7 +190,7 @@ export const GATEWAY_CATALOG: GatewayDescriptor[] = [
       },
     ],
     helpText:
-      "Receive-only: no private key is stored. The POS shows a nano: QR for an exact raw amount and confirms by querying the node you configure. The XNO price is set by you (no price feed) and is required unless the POS currency is XNO.",
+      "Receive-only: no private key is stored. The POS shows a nano: QR for an exact raw amount and confirms by querying the HTTPS node you configure (private/local URLs are rejected). The XNO price is set by you (no price feed) and is required unless the POS currency is XNO.",
   },
 ];
 

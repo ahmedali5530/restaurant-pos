@@ -135,7 +135,10 @@
     "verifyFailed": "فشل التحقق من الدفع عن بُعد",
     "paymentReceived": "تم استلام دفع {{gateway}}.",
     "payWithCard": "الدفع بالبطاقة",
-    "payWithRazorpay": "الدفع عبر Razorpay"
+    "payWithRazorpay": "الدفع عبر Razorpay",
+    "nanoAmountXno": "المبلغ: {{amount}} XNO",
+    "nanoAmountRaw": "المبلغ الدقيق (خام): {{amount}}",
+    "nanoScanHint": "امسح بمحفظة Nano. أرسل المبلغ الظاهر بالضبط؛ فهو يحدد هذه الدفعة."
   },
   "invoiceAssigning": "تم حفظ الطلب — رقم الفاتورة قيد التعيين…",
   "quickCheckout": {

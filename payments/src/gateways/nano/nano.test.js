@@ -176,6 +176,16 @@ test('findMatchingPayment ignores sends, other accounts and old blocks', () => {
     }),
     null
   );
+  // Missing timestamp must not match when a notBefore window is active.
+  assert.equal(
+    findMatchingPayment({
+      address: GENESIS,
+      expectedRaw: EXPECTED,
+      notBeforeMs: now - 60_000,
+      history: historyResponse(GENESIS, [receiveItem(EXPECTED, { local_timestamp: undefined })]),
+    }),
+    null
+  );
 });
 
 function mockFetch(handler) {
@@ -255,10 +265,16 @@ test('checkNanoPayment: node errors -> not paid, error reported', async () => {
   assert.match(r3.error, /ECONNREFUSED/);
 });
 
-test('normalizeNodeUrl only allows http(s)', () => {
+test('normalizeNodeUrl requires https and blocks private/local hosts', () => {
   assert.equal(normalizeNodeUrl('https://node.example.invalid/rpc'), 'https://node.example.invalid/rpc');
+  assert.throws(() => normalizeNodeUrl('http://node.example.invalid/rpc'), /https/);
   assert.throws(() => normalizeNodeUrl('file:///etc/passwd'));
   assert.throws(() => normalizeNodeUrl('not a url'));
+  assert.throws(() => normalizeNodeUrl('https://127.0.0.1/rpc'), /private or local/);
+  assert.throws(() => normalizeNodeUrl('https://localhost/rpc'), /private or local/);
+  assert.throws(() => normalizeNodeUrl('https://169.254.169.254/latest/meta-data'), /private or local/);
+  assert.throws(() => normalizeNodeUrl('https://192.168.1.10/rpc'), /private or local/);
+  assert.throws(() => normalizeNodeUrl('https://user:pass@node.example.invalid/rpc'), /credentials/);
 });
 
 // ---------------------------------------------------------------- driver
@@ -304,4 +320,14 @@ test('NanoGateway: create -> verify round trip with signed intentId', async () =
   const parts = intent.intentId.split('.');
   parts[1] = '1';
   await assert.rejects(gw.verify({ ...verifyPayload, intentId: parts.join('.') }), /signature/);
+
+  // Length-prefixed HMAC: shifting `:` across paymentTypeId/orderId must not verify.
+  await assert.rejects(
+    gw.verify({
+      ...verifyPayload,
+      orderId: '1',
+      metadata: { paymentTypeId: 'payment_type:x:order' },
+    }),
+    /signature/
+  );
 });

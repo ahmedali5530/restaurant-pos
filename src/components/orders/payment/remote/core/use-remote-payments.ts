@@ -39,6 +39,8 @@ export function useRemotePayments({
   const [verifyingIntentId, setVerifyingIntentId] = useState<string | null>(null);
   const [pendingIntents, setPendingIntents] = useState<PendingRemoteIntent[]>([]);
   const pollStopRefs = useRef<Map<string, () => void>>(new Map());
+  /** Prevents poll + Verify from both appending the same remote payment. */
+  const settledIntentIdsRef = useRef<Set<string>>(new Set());
   const onPaymentRequestFinishedRef = useRef(onPaymentRequestFinished);
 
   useEffect(() => {
@@ -62,6 +64,14 @@ export function useRemotePayments({
 
   const completeRemotePayment = useCallback(
     (pendingIntent: PendingRemoteIntent, result: VerifyPaymentResponse) => {
+      const settleKey = pendingIntent.intentId || pendingIntent.id;
+      if (settledIntentIdsRef.current.has(settleKey)) {
+        stopPolling(pendingIntent.id);
+        setPendingIntents((prev) => prev.filter((item) => item.id !== pendingIntent.id));
+        return;
+      }
+      settledIntentIdsRef.current.add(settleKey);
+
       const adapter = getRemoteGatewayAdapter(pendingIntent.gateway);
       const comments = JSON.stringify({
         provider: pendingIntent.gateway,

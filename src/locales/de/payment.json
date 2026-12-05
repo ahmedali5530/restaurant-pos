@@ -135,7 +135,10 @@
     "verifyFailed": "Remote-Zahlung konnte nicht geprüft werden",
     "paymentReceived": "{{gateway}}-Zahlung erhalten.",
     "payWithCard": "Mit Karte bezahlen",
-    "payWithRazorpay": "Mit Razorpay bezahlen"
+    "payWithRazorpay": "Mit Razorpay bezahlen",
+    "nanoAmountXno": "Betrag: {{amount}} XNO",
+    "nanoAmountRaw": "Exakter Betrag (raw): {{amount}}",
+    "nanoScanHint": "Mit einer Nano-Wallet scannen. Senden Sie den angezeigten genauen Betrag; er kennzeichnet diese Zahlung."
   },
   "invoiceAssigning": "Bestellung gespeichert — Rechnungsnummer wird noch vergeben…",
   "quickCheckout": {

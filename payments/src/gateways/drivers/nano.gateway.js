@@ -60,10 +60,18 @@ function amountInputToString(amount) {
   return String(amount);
 }
 
+/**
+ * Length-prefixed parts so Surreal ids that contain `:` cannot shift field
+ * boundaries in the HMAC payload (e.g. payment_type:a + order:b vs payment_type:a:order + b).
+ */
 function signIntent(parts) {
+  const payload = parts.map((part) => {
+    const text = String(part);
+    return `${Buffer.byteLength(text, 'utf8')}:${text}`;
+  }).join('|');
   return crypto
     .createHmac('sha256', getWebhookTokenSecret())
-    .update(`v1:nano:${parts.join(':')}`)
+    .update(`v1:nano:${payload}`)
     .digest('hex')
     .slice(0, 32);
 }
