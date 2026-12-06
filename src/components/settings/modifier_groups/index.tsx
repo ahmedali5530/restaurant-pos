@@ -46,6 +46,10 @@ export const AdminModifierGroups = () => {
     }),
     columnHelper.accessor("modifiers", {
       header: t('columns.modifiers'),
+      meta: {
+        searchPredicate:
+          `array::any(modifiers ?? [], |$m| string::lowercase($m.modifier.name ?? '') contains $q)`,
+      },
       cell: info => <div className="flex gap-2 flex-wrap">
         {info.getValue()?.map((item, index) => (
           <span className="tag" key={`${item.id}-${index}`}>
@@ -59,7 +63,8 @@ export const AdminModifierGroups = () => {
       enableSorting: false
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

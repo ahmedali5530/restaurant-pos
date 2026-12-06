@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-06',
+    title: 'Unified list search',
+    items: [
+      'Manage, Accounts, HR, and Inventory list screens use one search box that matches across relevant fields — no column picker.',
+      'Search uses the same style as Dishes: case-insensitive contains across name, codes, related labels, and other text fields for that list.',
+    ],
+  },
+  {
     date: '2026-12-05',
     title: 'Nano (XNO) receive-only payments',
     items: [

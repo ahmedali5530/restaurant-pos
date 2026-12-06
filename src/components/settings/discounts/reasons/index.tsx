@@ -33,10 +33,12 @@ export const DiscountReasonsAdmin = () => {
     columnHelper.accessor('code', { header: t('discountEngine.columns.code') }),
     columnHelper.accessor('is_active', {
       header: t('discountEngine.columns.active'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? t('columns.yes') : t('columns.no'),
     }),
     columnHelper.accessor('requires_approval', {
       header: t('discountEngine.columns.requiresApproval'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? t('columns.yes') : t('columns.no'),
     }),
   ]

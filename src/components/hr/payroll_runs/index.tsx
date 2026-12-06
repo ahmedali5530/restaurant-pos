@@ -99,10 +99,14 @@ export const HrPayrollRuns = () => {
   };
 
   const columns: any = [
-    columnHelper.accessor("run_number", {header: t("columns.runNumber")}),
+    columnHelper.accessor("run_number", {
+      header: t("columns.runNumber"),
+      meta: {filterField: "<string>run_number"},
+    }),
     columnHelper.accessor((row) => row.payroll_period?.name ?? "", {
       id: "period",
       header: t("tabs.payrollPeriods"),
+      meta: {filterField: "payroll_period.name"},
     }),
     columnHelper.accessor("status", {
       header: t("columns.status"),
@@ -113,6 +117,7 @@ export const HrPayrollRuns = () => {
     }),
     columnHelper.accessor("generated_at", {
       header: t("columns.generatedAt"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("id", {

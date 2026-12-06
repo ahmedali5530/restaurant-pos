@@ -51,18 +51,22 @@ export const InventoryItems = () => {
     columnHelper.accessor((row) => row.category?.name ?? "", {
       id: "category",
       header: t("columns.category"),
+      meta: {filterField: "category.name"},
     }),
     columnHelper.accessor("uom", {
       header: t("columns.uom"),
     }),
     columnHelper.accessor("price", {
       header: t("columns.price"),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("average_price", {
       header: t("columns.averagePrice"),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("reorder_levels", {
       header: t("columns.reorderLevels"),
+      enableColumnFilter: false,
       cell: (info) => {
         const item = info.row.original;
         const locs = item.locations ?? item.stores ?? [];
@@ -90,10 +94,18 @@ export const InventoryItems = () => {
     }),
     columnHelper.accessor("item_types", {
       header: t("itemType.label"),
+      meta: {
+        searchPredicate:
+          `array::any(item_types ?? [], |$t| string::lowercase($t ?? '') contains $q)`,
+      },
     }),
     columnHelper.accessor((row) => row.locations ?? row.stores ?? [], {
       id: "locations",
       header: t("tabs.locations"),
+      meta: {
+        searchPredicate:
+          `array::any(locations ?? stores ?? [], |$loc| string::lowercase($loc.name ?? '') contains $q)`,
+      },
       cell: (info) => (
         <div className="flex flex-wrap gap-2">
           {info.getValue()?.map((loc, index) => (
@@ -106,6 +118,10 @@ export const InventoryItems = () => {
     }),
     columnHelper.accessor("suppliers", {
       header: t("tabs.suppliers"),
+      meta: {
+        searchPredicate:
+          `array::any(suppliers ?? [], |$s| string::lowercase($s.name ?? '') contains $q)`,
+      },
       cell: (info) => (
         <div className="flex flex-wrap gap-2">
           {info.getValue()?.map((item, index) => (
