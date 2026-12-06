@@ -6,12 +6,24 @@ POSR is a **source-available restaurant POS and restaurant management system** b
 
 React · TypeScript · Vite · Bun · SurrealDB · Tauri · WebSockets · IndexedDB
 
+## Product pages
+
+- **[English](https://ahmedali5530.xyz/posr)**
+- **[Español](https://ahmedali5530.xyz/posr/es)**
+- **[Türkçe](https://ahmedali5530.xyz/posr/tr)**
+- **[Português (Brasil)](https://ahmedali5530.xyz/posr/pt-br)**
+- **[Français](https://ahmedali5530.xyz/posr/fr)**
+- **[Nederlands](https://ahmedali5530.xyz/posr/nl)**
+- **[Deutsch](https://ahmedali5530.xyz/posr/de)**
+- **[Italiano](https://ahmedali5530.xyz/posr/it)**
+- **[العربية](https://ahmedali5530.xyz/posr/ar)**
+- **[Русский](https://ahmedali5530.xyz/posr/ru)**
+
 ## Links
 
 - **[Documentation](https://ahmedali5530.xyz/posr/docs)**
 - **[Get started — Installation & first sale](https://ahmedali5530.xyz/posr/docs)**
 - **[Live demo](https://ahmedali5530.xyz/posr)** — pins `1234`, `0000`, `5555` (super admin)
-- **[Landing / product](https://ahmedali5530.xyz/posr)**
 - **Integrations framework (dev):** [docs/integrations/framework.md](docs/integrations/framework.md)
 - **Auth gateway:** [docs/security/GATEWAY.md](docs/security/GATEWAY.md)
 
@@ -110,10 +122,11 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 - **Multiple menus** — breakfast/lunch/dinner, dynamic pricing, delivery menu link
 - **Extras & service charges** — fixed/%, rule-based by order type / payment / table
 - **Discounts & coupons** — fixed/%, Buy X Get Y, payment-type promos, delivery coupons
-- **QR table ordering** — guests scan a per-table QR, order from the live menu, pay online; paid orders go to kitchen; print QR sheets; QR tenders stay out of the drawer
+- **QR table ordering** — guests scan a per-table QR, order from the live menu, and pay with any enabled tender (Cash, Card, Points, Stripe, PayPal, M-Pesa, Telebirr, Razorpay, JazzCash, Nano/XNO, and more); coupons and payment-type tax/discounts apply; guest name links to a customer; paid remote orders go to kitchen; print QR sheets; QR tenders stay out of the drawer
 - **Customer display** — second-monitor cart and large total from Quick Order or Menu
 - **Closing cycles** — auto check close; restaurant drawer close (cash float, drop, over/short); per-shift closings for the same business day
 - **Tips** — pooling, staff rules, shift allocation
+- **Floor backgrounds** — optional tiled floor image (PNG/JPEG/GIF/WebP) on the POS floor plan and layout editor, in addition to background color
 - **Branding & appearance** — login logo; light / dark / system theme; brand color packs (Classic, Ocean, Forest, Cream, Ruby, Sapphire)
 - **Waiter app** — mobile order entry, table select, touch-optimized
 - **Manager app** — dashboard, analytics, config, branch reporting
@@ -154,7 +167,7 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 
 - **Internal ledger** — chart of accounts, journals, GL / TB / BS / P&L style reporting
 - **Closing & reconciliation** — checks, shifts, days; audit-ready payment trail
-- **Payment gateways** — Stripe, PayPal, JazzCash, M-Pesa, Telebirr, Razorpay (sandbox/live, webhooks), Nano/XNO (receive-only, node-verified)
+- **Payment gateways** — Stripe, PayPal, JazzCash, M-Pesa, Telebirr, Razorpay (sandbox/live, webhooks); **Nano / XNO** receive-only (merchant `nano_` address + HTTPS node RPC, exact raw QR, no private key); signed webhook path tokens for M-Pesa/Telebirr callbacks
 - **QuickBooks Online** — OAuth; sync sales, payments, customers, refunds; journals for inventory/payroll/waste; import COA / vendors / tax codes
 - **Fiscal (Pakistan)** — **FBR** and **PRA** invoice submission at settlement (API-proxied); receipt logos / QR
 
@@ -184,10 +197,11 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 - **Offline-first** — IndexedDB + realtime WebSocket sync; automatic cloud backups
 - **Installable PWA** — caches the UI shell so a hard refresh still loads after the network drops; cold start offline mounts from local PosStore
 - **Auth gateway** — session JWT; Surreal credentials not shipped to browser ([GATEWAY.md](docs/security/GATEWAY.md))
-- **Catalog sync** — HQ catalog publish, per-branch price overrides, Sync now; Refresh catalog without wiping open checks; local-to-cloud sales upload stamped with branch id
+- **Product license** — optional CRM license activation on the gateway (Ed25519-signed); offline store + heartbeat; grace/lock screens; clock-rollback watermark so sales cannot post on rolled-back dates
+- **Catalog sync** — HQ catalog publish, per-branch price overrides, Sync now; Refresh catalog without wiping open checks; Surreal record ids preserved across snapshot pages (e.g. floor background images); local-to-cloud sales upload stamped with branch id
 - **Build-time modules** — `VITE_APP_MODULES` / `VITE_APP_MODULES_EXCLUDE` filter sidebar routes and tabs for HQ vs branch bundles
 - **ESC/POS printing** — USB, Serial, Network, Bluetooth; kitchen tickets, receipts, delivery slips, pre-sale bills, sales summaries; custom logos; text ESC/POS or raster image (58/80 mm) per ticket type and optional per printer
-- **Multi-lingual** — English, Español, Türkçe, Português, Français, Nederlands, Deutsch, Italiano, العربية (RTL), Русский (Cyrillic); live language switch
+- **Multi-lingual** — English, Español, Türkçe, Português, Français, Nederlands, Deutsch, Italiano, العربية (RTL), Русский (Cyrillic); live language switch; localized product pages at `/posr` and `/posr/{lang}`
 - **Tech stack** — React + TypeScript, Bun + Vite, SurrealDB, Tauri, WebSockets
 
 ---
