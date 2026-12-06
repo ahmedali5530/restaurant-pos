@@ -7,6 +7,25 @@ const HISTORY_COUNT = '100';
 const RECEIVABLE_COUNT = '100';
 
 /**
+ * IPv4 address carried inside an IPv6 literal, as a dotted quad, or null.
+ * Covers IPv4-mapped (::ffff:a.b.c.d), IPv4-compatible (::a.b.c.d) and the
+ * NAT64 well-known prefix (64:ff9b::a.b.c.d). WHATWG URL parsing rewrites the
+ * dotted tail to hex (`[::ffff:127.0.0.1]` -> `::ffff:7f00:1`), so both forms
+ * are read.
+ */
+function embeddedIPv4(host) {
+  const dotted = /^(?:::ffff:|::|64:ff9b::)(\d{1,3}(?:\.\d{1,3}){3})$/.exec(host);
+  if (dotted) return dotted[1];
+  const hex = /^(?:::ffff:|::|64:ff9b::)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(host);
+  if (hex) {
+    const hi = parseInt(hex[1], 16);
+    const lo = parseInt(hex[2], 16);
+    return [hi >> 8, hi & 0xff, lo >> 8, lo & 0xff].join('.');
+  }
+  return null;
+}
+
+/**
  * True when the hostname is loopback, link-local, private, or otherwise unsafe
  * for the payments service to call (SSRF).
  */
@@ -14,7 +33,10 @@ function isBlockedHostname(hostname) {
   const host = String(hostname || '')
     .trim()
     .toLowerCase()
-    .replace(/^\[|\]$/g, '');
+    .replace(/^\[|\]$/g, '')
+    // `localhost.` and `metadata.google.internal.` resolve like the names
+    // without the root dot.
+    .replace(/\.+$/, '');
 
   if (!host) return true;
   if (host === 'localhost' || host.endsWith('.localhost')) return true;
@@ -35,7 +57,9 @@ function isBlockedHostname(hostname) {
 
   // IPv6 literal (coarse: loopback, ULA, link-local)
   if (host.includes(':')) {
-    if (host === '::1' || host === '::' || host === '0:0:0:0:0:0:0:1') return true;
+    const v4 = embeddedIPv4(host);
+    if (v4) return isBlockedHostname(v4);
+    if (host === '::1'|| host === '::' || host === '0:0:0:0:0:0:0:1') return true;
     if (host.startsWith('fc') || host.startsWith('fd')) return true; // ULA
     if (host.startsWith('fe8') || host.startsWith('fe9') || host.startsWith('fea') || host.startsWith('feb')) {
       return true; // link-local fe80::/10

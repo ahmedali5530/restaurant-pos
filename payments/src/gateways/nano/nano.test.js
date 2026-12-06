@@ -277,6 +277,25 @@ test('normalizeNodeUrl requires https and blocks private/local hosts', () => {
   assert.throws(() => normalizeNodeUrl('https://user:pass@node.example.invalid/rpc'), /credentials/);
 });
 
+test('normalizeNodeUrl blocks private IPv4 hidden in IPv6 literals and trailing-dot names', () => {
+  for (const url of [
+    'https://[::ffff:127.0.0.1]/rpc',
+    'https://[::ffff:169.254.169.254]/latest/meta-data',
+    'https://[::ffff:10.0.0.5]/rpc',
+    'https://[::ffff:7f00:1]/rpc',
+    'https://[::127.0.0.1]/rpc',
+    'https://[64:ff9b::a9fe:a9fe]/rpc',
+    'https://localhost./rpc',
+    'https://metadata.google.internal./computeMetadata/v1',
+  ]) {
+    assert.throws(() => normalizeNodeUrl(url), /private or local/, url);
+  }
+  // Public addresses in the same shapes stay allowed.
+  assert.equal(normalizeNodeUrl('https://[::ffff:8.8.8.8]/rpc'), 'https://[::ffff:808:808]/rpc');
+  assert.equal(normalizeNodeUrl('https://[2001:db8::1]/rpc'), 'https://[2001:db8::1]/rpc');
+  assert.equal(normalizeNodeUrl('https://node.example.invalid./rpc'), 'https://node.example.invalid./rpc');
+});
+
 // ---------------------------------------------------------------- driver
 
 test('NanoGateway: create -> verify round trip with signed intentId', async () => {
