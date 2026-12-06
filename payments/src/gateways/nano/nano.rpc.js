@@ -6,22 +6,92 @@ const DEFAULT_TIMEOUT_MS = 8000;
 const HISTORY_COUNT = '100';
 const RECEIVABLE_COUNT = '100';
 
+function ipv4FromHextets(hi, lo) {
+  return [(hi >> 8) & 0xff, hi & 0xff, (lo >> 8) & 0xff, lo & 0xff].join('.');
+}
+
+/**
+ * Expands an IPv6 literal (no zone id, no dotted IPv4 tail) into 8 hextet
+ * numbers, or null if the form is invalid.
+ */
+function expandIpv6(host) {
+  if (!host || host.includes('.') || host.includes('%')) return null;
+  const sides = host.split('::');
+  if (sides.length > 2) return null;
+  const parseSide = (side) => {
+    if (!side) return [];
+    return side.split(':').map((h) => {
+      if (!/^[0-9a-f]{1,4}$/.test(h)) return NaN;
+      return parseInt(h, 16);
+    });
+  };
+  if (sides.length === 1) {
+    const parts = parseSide(sides[0]);
+    if (parts.length !== 8 || parts.some((n) => !Number.isInteger(n))) return null;
+    return parts;
+  }
+  const left = parseSide(sides[0]);
+  const right = parseSide(sides[1]);
+  if (left.some((n) => !Number.isInteger(n)) || right.some((n) => !Number.isInteger(n))) return null;
+  const missing = 8 - left.length - right.length;
+  if (missing < 0) return null;
+  return [...left, ...Array(missing).fill(0), ...right];
+}
+
 /**
  * IPv4 address carried inside an IPv6 literal, as a dotted quad, or null.
- * Covers IPv4-mapped (::ffff:a.b.c.d), IPv4-compatible (::a.b.c.d) and the
- * NAT64 well-known prefix (64:ff9b::a.b.c.d). WHATWG URL parsing rewrites the
- * dotted tail to hex (`[::ffff:127.0.0.1]` -> `::ffff:7f00:1`), so both forms
- * are read.
+ * Covers:
+ * - IPv4-mapped (::ffff:a.b.c.d / ::ffff:7f00:1 / ::ffff:0:7f00:1)
+ * - IPv4-compatible (::a.b.c.d / ::7f)
+ * - NAT64 well-known prefix (64:ff9b::…)
+ * - 6to4 (2002:aabb:ccdd::…)
+ * WHATWG URL parsing rewrites dotted tails to hex, so both forms are read.
  */
 function embeddedIPv4(host) {
   const dotted = /^(?:::ffff:|::|64:ff9b::)(\d{1,3}(?:\.\d{1,3}){3})$/.exec(host);
   if (dotted) return dotted[1];
-  const hex = /^(?:::ffff:|::|64:ff9b::)([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(host);
-  if (hex) {
-    const hi = parseInt(hex[1], 16);
-    const lo = parseInt(hex[2], 16);
-    return [hi >> 8, hi & 0xff, lo >> 8, lo & 0xff].join('.');
+
+  const parts = expandIpv6(host);
+  if (!parts) return null;
+
+  // 6to4 2002::/16 embeds IPv4 in hextets 1 and 2.
+  if (parts[0] === 0x2002) {
+    return ipv4FromHextets(parts[1], parts[2]);
   }
+
+  // IPv4-mapped ::ffff:0:0/96
+  if (
+    parts[0] === 0 && parts[1] === 0 && parts[2] === 0 && parts[3] === 0
+    && parts[4] === 0 && parts[5] === 0xffff
+  ) {
+    return ipv4FromHextets(parts[6], parts[7]);
+  }
+
+  // Occasional ::ffff:0:a.b.c.d spelling (hextet 4 = ffff, 5 = 0).
+  if (
+    parts[0] === 0 && parts[1] === 0 && parts[2] === 0 && parts[3] === 0
+    && parts[4] === 0xffff && parts[5] === 0
+  ) {
+    return ipv4FromHextets(parts[6], parts[7]);
+  }
+
+  // NAT64 64:ff9b::/96
+  if (
+    parts[0] === 0x64 && parts[1] === 0xff9b
+    && parts[2] === 0 && parts[3] === 0 && parts[4] === 0 && parts[5] === 0
+  ) {
+    return ipv4FromHextets(parts[6], parts[7]);
+  }
+
+  // Deprecated IPv4-compatible ::/96 (includes one-hextet forms like ::7f).
+  if (
+    parts[0] === 0 && parts[1] === 0 && parts[2] === 0 && parts[3] === 0
+    && parts[4] === 0 && parts[5] === 0
+    && (parts[6] !== 0 || parts[7] !== 0)
+  ) {
+    return ipv4FromHextets(parts[6], parts[7]);
+  }
+
   return null;
 }
 
@@ -40,7 +110,10 @@ function isBlockedHostname(hostname) {
 
   if (!host) return true;
   if (host === 'localhost' || host.endsWith('.localhost')) return true;
-  if (host === 'metadata.google.internal' || host.endsWith('.internal')) return true;
+  if (host === 'metadata' || host === 'metadata.google.internal' || host.endsWith('.internal')) {
+    return true;
+  }
+  if (host === 'local' || host.endsWith('.local') || host.endsWith('.localdomain')) return true;
 
   // IPv4 literal
   if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
@@ -55,11 +128,11 @@ function isBlockedHostname(hostname) {
     return false;
   }
 
-  // IPv6 literal (coarse: loopback, ULA, link-local)
+  // IPv6 literal (coarse: loopback, ULA, link-local, and embedded IPv4)
   if (host.includes(':')) {
     const v4 = embeddedIPv4(host);
     if (v4) return isBlockedHostname(v4);
-    if (host === '::1'|| host === '::' || host === '0:0:0:0:0:0:0:1') return true;
+    if (host === '::1' || host === '::' || host === '0:0:0:0:0:0:0:1') return true;
     if (host.startsWith('fc') || host.startsWith('fd')) return true; // ULA
     if (host.startsWith('fe8') || host.startsWith('fe9') || host.startsWith('fea') || host.startsWith('feb')) {
       return true; // link-local fe80::/10

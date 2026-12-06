@@ -283,16 +283,24 @@ test('normalizeNodeUrl blocks private IPv4 hidden in IPv6 literals and trailing-
     'https://[::ffff:169.254.169.254]/latest/meta-data',
     'https://[::ffff:10.0.0.5]/rpc',
     'https://[::ffff:7f00:1]/rpc',
+    'https://[::ffff:0:7f00:1]/rpc',
     'https://[::127.0.0.1]/rpc',
+    'https://[::7f]/rpc',
     'https://[64:ff9b::a9fe:a9fe]/rpc',
+    'https://[64:ff9b::7f]/rpc',
+    'https://[2002:7f00:1::1]/rpc',
+    'https://[2002:a9fe:a9fe::1]/rpc',
     'https://localhost./rpc',
     'https://metadata.google.internal./computeMetadata/v1',
+    'https://metadata/latest',
+    'https://printer.local/rpc',
   ]) {
     assert.throws(() => normalizeNodeUrl(url), /private or local/, url);
   }
   // Public addresses in the same shapes stay allowed.
   assert.equal(normalizeNodeUrl('https://[::ffff:8.8.8.8]/rpc'), 'https://[::ffff:808:808]/rpc');
   assert.equal(normalizeNodeUrl('https://[2001:db8::1]/rpc'), 'https://[2001:db8::1]/rpc');
+  assert.equal(normalizeNodeUrl('https://[2002:808:808::1]/rpc'), 'https://[2002:808:808::1]/rpc');
   assert.equal(normalizeNodeUrl('https://node.example.invalid./rpc'), 'https://node.example.invalid./rpc');
 });
 
