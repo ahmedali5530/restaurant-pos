@@ -123,9 +123,11 @@ export const JournalEntries = () => {
   const columns = useMemo(() => [
     columnHelper.accessor("entry_number", {
       header: t('columns.entryNumber'),
+      meta: {filterField: "<string>entry_number"},
     }),
     columnHelper.accessor("date", {
       header: t('columns.date'),
+      enableColumnFilter: false,
       cell: (info) => {
         const date = info.getValue();
         if (!date) {
@@ -184,6 +186,7 @@ export const JournalEntries = () => {
     columnHelper.display({
       id: "actions",
       header: t('columns.actions'),
+      enableColumnFilter: false,
       cell: (info) => (
         <div className="flex gap-2 justify-end">
           <IconTooltipButton label={t('common:actions.view')}

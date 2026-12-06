@@ -57,10 +57,12 @@ export const AdminPaymentTypes = () => {
     }),
     columnHelper.accessor("tax", {
       header: t('columns.tax'),
+      meta: {filterField: "tax.name"},
       cell: info => info.getValue() && <div className="flex gap-2 flex-wrap"><span className="tag">{info.getValue()?.name} {info.getValue()?.rate}%</span></div>
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

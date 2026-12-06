@@ -50,6 +50,8 @@ export const AdminCategories = () => {
   const columns: any = [
     {
       id: 'select-col',
+      enableColumnFilter: false,
+      enableSorting: false,
       header: ({table}) => (
         <Checkbox
           checked={table.getIsAllRowsSelected()}
@@ -70,11 +72,13 @@ export const AdminCategories = () => {
     }),
     columnHelper.accessor("show_in_menu", {
       header: t('columns.showInMenu'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500"/> :
         <FontAwesomeIcon icon={faTimes} className="text-danger-500"/>
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

@@ -64,10 +64,12 @@ export const HrDocuments = () => {
     }),
     columnHelper.accessor("expires_at", {
       header: t("columns.expiresAt"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("uploaded_at", {
       header: t("columns.uploadedAt"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("id", {

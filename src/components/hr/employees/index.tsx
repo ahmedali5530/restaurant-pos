@@ -65,6 +65,7 @@ export const HrEmployees = () => {
     }),
     columnHelper.accessor("hire_date", {
       header: t("columns.hireDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("id", {

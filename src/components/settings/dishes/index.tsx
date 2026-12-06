@@ -86,6 +86,8 @@ export const AdminDishes = () => {
   const columns: any = [
     {
       id: 'select-col',
+      enableColumnFilter: false,
+      enableSorting: false,
       header: ({ table }) => (
         <Checkbox
           checked={table.getIsAllRowsSelected()}
@@ -119,6 +121,11 @@ export const AdminDishes = () => {
     }),
     columnHelper.accessor("barcode", {
       header: t('columns.barcode'),
+      meta: {
+        searchPredicate:
+          `string::lowercase(barcode ?? '') contains $q
+           or array::any(barcodes ?? [], |$b| string::lowercase($b ?? '') contains $q)`,
+      },
       cell: (info) => {
         const primary = info.getValue();
         const extras = info.row.original.barcodes;
@@ -140,26 +147,35 @@ export const AdminDishes = () => {
     }),
     columnHelper.accessor("available", {
       header: t('columns.available'),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() === false ? t('common:actions.no') : t('common:actions.yes')),
     }),
     columnHelper.accessor("available_qty", {
       header: t('columns.availableQty'),
+      enableColumnFilter: false,
       cell: (info) => {
         const v = info.getValue();
-        return v == null || v === "" ? "—" : String(v);
+        return v == null ? "—" : String(v);
       },
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("price", {
-      header: t('columns.salePrice')
+      header: t('columns.salePrice'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("cost", {
-      header: t('columns.costPrice')
+      header: t('columns.costPrice'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("categories", {
       header: t('columns.categories'),
+      meta: {
+        searchPredicate:
+          `array::any(categories ?? [], |$var| string::lowercase($var.name ?? '') contains $q)`,
+      },
       cell: info => <div className="flex gap-2 flex-wrap">
         {info.getValue()?.map((item, index) => (
           <span className="tag" key={`${item.id}-${index}`}>{item.name}</span>
@@ -365,26 +381,6 @@ export const AdminDishes = () => {
             });
           }} icon={faPlus} data-testid="admin-add-dishes">{t('buttons.dish')}</Button></HqCatalogBaseOnlyAction>
         ]}
-        customSearch
-        customSearchHandler={(value) => {
-          loadHook.resetFilters();
-
-          const q = String(value ?? '').trim().toLowerCase();
-          if (!q) {
-            loadHook.handleParameterChange({});
-            return;
-          }
-
-          loadHook.addFilter(
-            `string::lowercase(name ?? '') contains $q
-             or string::lowercase(number ?? '') contains $q
-             or string::lowercase(barcode ?? '') contains $q
-             or array::any(barcodes ?? [], |$b| string::lowercase($b ?? '') contains $q)
-             or array::any(categories ?? [], |$var| string::lowercase($var.name ?? '') contains $q)`,
-            'and',
-          );
-          loadHook.handleParameterChange({q});
-        }}
         enableSelection
         rowSelection={rowSelection}
         onRowSelectionChange={(selectionState, selectedRows) => {

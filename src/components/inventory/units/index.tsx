@@ -45,6 +45,7 @@ export const InventoryUnits = () => {
     }),
     columnHelper.accessor("base_factor", {
       header: t("uom.columns.baseFactor"),
+      enableColumnFilter: false,
       cell: (info) => {
         const row = info.row.original;
         const base = UOM_FAMILY_BASE_CODE[row.family];
@@ -53,10 +54,12 @@ export const InventoryUnits = () => {
     }),
     columnHelper.accessor("is_active", {
       header: t("uom.columns.active"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("common:yes") : t("common:no")),
     }),
     columnHelper.accessor("is_system", {
       header: t("uom.columns.system"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("common:yes") : t("common:no")),
     }),
     columnHelper.accessor("code", {

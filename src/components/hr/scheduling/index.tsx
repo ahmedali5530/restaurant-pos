@@ -177,10 +177,12 @@ export const HrScheduling = () => {
     scheduleHelper.accessor("name", {header: t("columns.name")}),
     scheduleHelper.accessor("period_start", {
       header: t("columns.periodStart"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     scheduleHelper.accessor("period_end", {
       header: t("columns.periodEnd"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     scheduleHelper.accessor("status", {
@@ -259,10 +261,12 @@ export const HrScheduling = () => {
     }),
     shiftHelper.accessor("start_at", {
       header: t("columns.startAt"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     shiftHelper.accessor("end_at", {
       header: t("columns.endAt"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     shiftHelper.accessor((row) => entityLabel(row.department), {
@@ -325,6 +329,7 @@ export const HrScheduling = () => {
     }),
     templateHelper.accessor("is_active", {
       header: t("columns.status"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() !== false ? t("status.employment.active") : t("status.employment.inactive")),
     }),
     templateHelper.accessor("id", {
@@ -354,7 +359,11 @@ export const HrScheduling = () => {
       header: t("forms.swap.targetEmployee"),
       meta: {filterField: "string::concat(target_employee.first_name, ' ', target_employee.last_name ?? '')"},
     }),
-    swapHelper.accessor((row) => formatDisplayDate(row.scheduled_shift?.start_at), {id: "shift", header: t("columns.startAt")}),
+    swapHelper.accessor((row) => formatDisplayDate(row.scheduled_shift?.start_at), {
+      id: "shift",
+      header: t("columns.startAt"),
+      enableColumnFilter: false,
+    }),
     swapHelper.accessor("status", {
       header: t("columns.status"),
       cell: (info) => {

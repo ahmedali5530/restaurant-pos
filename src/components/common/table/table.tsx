@@ -31,6 +31,8 @@ interface DropdownFilter {
   options: LabelValue[]
 }
 
+const NON_SEARCHABLE_COLUMN_IDS = new Set(["select-col", "actions"]);
+
 interface TableComponentProps {
   columns: any;
   defaultSort?: SortingState;
@@ -113,7 +115,6 @@ export const TableComponent: FC<TableComponentProps> = ({
     handlePageSizeChange: handleLimitChange,
     handleSortChange,
     fetchData,
-    resetFilters,
     isLoading
   } = loaderHook;
 
@@ -185,47 +186,47 @@ export const TableComponent: FC<TableComponentProps> = ({
     getValues
   } = useForm();
 
-  const filterOptions = table
-    .getAllColumns()
-    .filter((column) => column.getCanFilter())
-    .map((column) => ({ label: column.columnDef.header, value: column.id }));
+  const getSearchableColumns = () =>
+    table.getAllColumns().filter((column) => {
+      if (!column.getCanFilter()) return false;
+      if (NON_SEARCHABLE_COLUMN_IDS.has(column.id)) return false;
+      return true;
+    });
 
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    if( !loaded ) {
-      setValue("column", filterOptions[0]); // set first column as default
-      setLoaded(true);
-    }
-  }, [table.getAllColumns()]);
-
-  // Builds the search-box condition (if any) and ANDs it onto whatever the
-  // parent owns via externalFilters (e.g. a date-range picker in `buttons`),
-  // so neither one wipes out the other.
-  const handleColumnFilter = (values: any) => {
+  // Builds a dishes-style free-text OR across every filterable column and ANDs
+  // it onto whatever the parent owns via externalFilters (e.g. a date-range
+  // picker in `buttons`), so neither one wipes out the other.
+  const handleMultiFieldSearch = (values: any) => {
     const searchFilters: string[] = [];
     let searchParams: Record<string, any> = {};
 
-    if (values?.value && String(values.value).trim() !== '') {
-      // Columns whose id is a record-link field (e.g. "employee", "department")
-      // hold a record reference, not a string — $this[$column] on those throws
-      // a SurrealDB type error. Such columns can set meta.filterField to a
-      // literal SurrealQL expression (e.g. "employee.first_name") to search
-      // instead; it's embedded directly since it comes from our own column
-      // definitions, never from user input.
-      const column = table.getColumn(values.column.value);
-      const filterField = column?.columnDef.meta?.filterField;
+    const q = String(values?.searchValue ?? "").trim().toLowerCase();
+    if (q) {
+      const predicates = getSearchableColumns()
+        .map((column) => {
+          const searchPredicate = column.columnDef.meta?.searchPredicate;
+          if (searchPredicate) {
+            return `(${searchPredicate})`;
+          }
 
-      if (filterField) {
-        searchFilters.push(
-          `string::similarity::fuzzy(string::lowercase(${filterField} ?? ''), string::lowercase($value ?? '')) > 0`
-        );
-        searchParams = { value: values.value.toString().toLowerCase() };
-      } else {
-        searchFilters.push(
-          `string::similarity::fuzzy(string::lowercase($this[$column] ?? ''), string::lowercase($value ?? '')) > 0`
-        );
-        searchParams = { column: values.column.value, value: values.value.toString().toLowerCase() };
+          // Columns whose id is a record-link field (e.g. "employee",
+          // "department") hold a record reference, not a string — $this[id]
+          // on those throws a SurrealDB type error. Such columns set
+          // meta.filterField to a literal SurrealQL expression (e.g.
+          // "employee.first_name"); it's embedded directly since it comes
+          // from our own column definitions, never from user input.
+          const filterField = column.columnDef.meta?.filterField;
+          // Column ids come from our own definitions (never user input). Bare
+          // field names match dishes-style search; use meta.filterField when
+          // the id is a record link or computed label instead of a string field.
+          const expr = filterField ?? column.id;
+          return `string::lowercase(${expr} ?? '') contains $q`;
+        })
+        .filter(Boolean);
+
+      if (predicates.length > 0) {
+        searchFilters.push(predicates.join("\n             or "));
+        searchParams = { q };
       }
     }
 
@@ -245,12 +246,24 @@ export const TableComponent: FC<TableComponentProps> = ({
       isFirstExternalFilterRun.current = false;
       return;
     }
-    handleColumnFilter(getValues());
+    if (customSearch) {
+      return;
+    }
+    handleMultiFieldSearch(getValues());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(externalFilters), JSON.stringify(externalParameters)]);
 
   const handleCustomSearch = (values: any) => {
-    customSearchHandler?.(values?.customSearchValue);
+    customSearchHandler?.(values?.searchValue);
+  };
+
+  const clearSearch = () => {
+    setValue("searchValue", "");
+    if (customSearch) {
+      customSearchHandler?.("");
+      return;
+    }
+    handleMultiFieldSearch({ searchValue: "" });
   };
 
   return (
@@ -260,67 +273,38 @@ export const TableComponent: FC<TableComponentProps> = ({
           {(customSearch || enableSearch !== false) && (
             <form
               className="flex gap-3"
-              onSubmit={handleSubmit(customSearch ? handleCustomSearch : handleColumnFilter)}>
-              {customSearch ? (
+              onSubmit={handleSubmit(customSearch ? handleCustomSearch : handleMultiFieldSearch)}>
+              <Controller
+                render={({ field }) => (
+                  <div className="relative w-72">
+                    <Input
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder={t('actions.search')}
+                      type="search"
+                      className="pr-10"
+                    />
+                  </div>
+                )}
+                name="searchValue"
+                control={control}
+              />
+
+              {dropdownFilters && dropdownFilters.map(item => (
                 <Controller
+                  key={item.name}
+                  name={item.name}
                   render={({ field }) => (
-                    <div className="relative w-72">
-                      <Input
-                        value={field.value}
-                        onChange={field.onChange}
-                        placeholder={t('actions.search')}
-                        type="search"
-                        className="pr-10"
-                      />
-                    </div>
+                    <ReactSelect
+                      onChange={field.onChange}
+                      options={item.options}
+                      className="w-72"
+                      value={field.value}
+                    />
                   )}
-                  name="customSearchValue"
                   control={control}
                 />
-              ) : (
-                <>
-                  <Controller
-                    render={({ field }) => (
-                      <Input
-                        value={field.value}
-                        onChange={field.onChange}
-                        placeholder={t('actions.search')}
-                        type="search"
-                      />
-                    )}
-                    name="value"
-                    control={control}
-                  />
-
-                  <Controller
-                    name="column"
-                    render={({ field }) => (
-                      <ReactSelect
-                        onChange={field.onChange}
-                        options={filterOptions}
-                        className="w-72"
-                        value={field.value}
-                      />
-                    )}
-                    control={control}
-                  />
-
-                  {dropdownFilters && dropdownFilters.map(item => (
-                    <Controller
-                      name={item.name}
-                      render={({ field }) => (
-                        <ReactSelect
-                          onChange={field.onChange}
-                          options={item.options}
-                          className="w-72"
-                          value={field.value}
-                        />
-                      )}
-                      control={control}
-                    />
-                  ))}
-                </>
-              )}
+              ))}
 
               <button className="btn btn-primary w-12" type="submit">
                 <FontAwesomeIcon icon={faSearch}/>
@@ -329,13 +313,7 @@ export const TableComponent: FC<TableComponentProps> = ({
                 <button
                   className="btn btn-danger"
                   type="button"
-                  onClick={() => {
-                    // Clear only the search box's condition — resetFilters()
-                    // would also wipe externalFilters (e.g. the date picker)
-                    // and reset sort/pagination, which the user didn't ask for.
-                    setValue('value', '')
-                    handleColumnFilter({ ...getValues(), value: '' })
-                  }}>
+                  onClick={clearSearch}>
                   <FontAwesomeIcon icon={faClose}/>
                 </button>
               )}

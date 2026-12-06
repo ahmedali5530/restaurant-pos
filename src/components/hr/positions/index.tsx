@@ -42,6 +42,7 @@ export const HrPositions = () => {
     }),
     columnHelper.accessor("is_active", {
       header: t("columns.isActive"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() !== false ? t("status.employment.active") : t("status.employment.inactive")),
     }),
     columnHelper.accessor("id", {

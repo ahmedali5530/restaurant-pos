@@ -76,9 +76,13 @@ export const HrLeave = () => {
     typeHelper.accessor("name", {header: t("columns.name")}),
     typeHelper.accessor("paid", {
       header: t("columns.paid"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("columns.paid") : "—"),
     }),
-    typeHelper.accessor("max_days_per_year", {header: t("columns.maxDaysPerYear")}),
+    typeHelper.accessor("max_days_per_year", {
+      header: t("columns.maxDaysPerYear"),
+      enableColumnFilter: false,
+    }),
     typeHelper.accessor("id", {
       id: "actions",
       header: t("columns.actions"),
@@ -108,13 +112,18 @@ export const HrLeave = () => {
     }),
     requestHelper.accessor("start_date", {
       header: t("columns.startDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     requestHelper.accessor("end_date", {
       header: t("columns.endDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
-    requestHelper.accessor("days", {header: t("columns.days")}),
+    requestHelper.accessor("days", {
+      header: t("columns.days"),
+      enableColumnFilter: false,
+    }),
     requestHelper.accessor("status", {
       header: t("columns.status"),
       cell: (info) => {

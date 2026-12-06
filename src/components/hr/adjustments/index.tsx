@@ -45,11 +45,13 @@ export const HrAdjustments = () => {
     }),
     columnHelper.accessor("amount", {
       header: t("columns.amount"),
+      enableColumnFilter: false,
       cell: (info) => formatNumber(info.getValue()),
     }),
     columnHelper.accessor("currency", {header: t("columns.currency")}),
     columnHelper.accessor("effective_date", {
       header: t("columns.effectiveDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("description", {header: t("columns.description")}),

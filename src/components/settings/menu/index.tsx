@@ -51,22 +51,27 @@ export const AdminMenus = () => {
     }),
     columnHelper.accessor("start_from", {
       header: t('columns.startTime'),
+      enableColumnFilter: false,
       cell: info => formatTime(info.getValue())
     }),
     columnHelper.accessor("end_time", {
       header: t('columns.endTime'),
+      enableColumnFilter: false,
       cell: info => formatTime(info.getValue())
     }),
     columnHelper.accessor("ends_on_next_day", {
       header: t('columns.endsNextDay'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? t('columns.yes') : t('columns.no')
     }),
     columnHelper.accessor("active", {
       header: t('columns.active'),
+      enableColumnFilter: false,
       cell: info => info.getValue() !== false ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />
     }),
     columnHelper.accessor("items", {
       header: t('columns.itemsCount'),
+      enableColumnFilter: false,
       cell: info => {
         const inactiveItems = info.getValue()?.filter(item => item.active === true)?.length || 0;
         const total = info.getValue()?.length || 0;

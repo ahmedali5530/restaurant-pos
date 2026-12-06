@@ -37,6 +37,7 @@ export const InventoryCategories = () => {
     }),
     columnHelper.accessor("priority", {
       header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

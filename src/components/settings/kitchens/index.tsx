@@ -42,10 +42,15 @@ export const AdminKitchens = () => {
     }),
     columnHelper.accessor("printers", {
       header: t('columns.printers'),
+      meta: {
+        searchPredicate:
+          `array::any(printers ?? [], |$p| string::lowercase($p.name ?? '') contains $q)`,
+      },
       cell: info => info.getValue()?.filter(Boolean).map(item => <span className="tag" key={item.id}>{item.name}</span>)
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

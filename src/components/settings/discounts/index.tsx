@@ -76,7 +76,7 @@ export const AdminDiscounts = () => {
       header: t('columns.type'),
       cell: info => translateType(info.getValue()),
     }),
-    columnHelper.accessor("priority", {header: t('columns.priority')}),
+    columnHelper.accessor("priority", {header: t('columns.priority'), enableColumnFilter: false}),
     columnHelper.accessor("id", {
       id: "actions",
       header: t('columns.actions'),

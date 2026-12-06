@@ -32,10 +32,12 @@ export const HrPayrollPeriods = () => {
     columnHelper.accessor("period_type", {header: t("columns.periodType")}),
     columnHelper.accessor("start_date", {
       header: t("columns.startDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("end_date", {
       header: t("columns.endDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("status", {

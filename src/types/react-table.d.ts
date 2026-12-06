@@ -9,5 +9,11 @@ declare module "@tanstack/react-table" {
      * computed from a related record instead.
      */
     filterField?: string;
+    /**
+     * Full SurrealQL predicate fragment that already references `$q`.
+     * Used for array / nested searches that cannot be expressed as a
+     * single string-producing field (e.g. `array::any(barcodes ?? [], ...)`).
+     */
+    searchPredicate?: string;
   }
 }

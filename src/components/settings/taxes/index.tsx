@@ -45,10 +45,12 @@ export const AdminTaxes = () => {
       header: t('columns.name')
     }),
     columnHelper.accessor("rate", {
-      header: t('columns.ratePercent')
+      header: t('columns.ratePercent'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",
