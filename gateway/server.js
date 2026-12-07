@@ -210,6 +210,7 @@ server.listen(PORT, HOST, () => {
   console.log(`Gateway listening on http://${HOST}:${PORT}`);
   console.log('POST /auth/login');
   console.log('POST /auth/logout');
+  console.log('POST /auth/refresh');
   console.log('GET  /auth/session');
   console.log('GET  /auth/branding');
   console.log('POST /auth/db-token');

@@ -29,6 +29,7 @@ import {AppToolbar} from "./components/common/app-toolbar.tsx";
 import {PosStoreProvider} from "@/providers/pos-store.provider.tsx";
 import {TerminalSyncProvider} from "@/providers/terminal-sync.provider.tsx";
 import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
+import {SessionRefreshProvider} from "@/providers/session-refresh.provider.tsx";
 import {LicenseProvider} from "@/providers/license.provider.tsx";
 import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
 
@@ -100,18 +101,20 @@ function App() {
                               <LicenseProvider>
                                 <BrowserRouter>
                                   <SessionExpiryBridge />
-                                  <AppToolbar />
-                                  <I18nProvider>
-                                    <LicenseGraceBanner />
-                                    <SessionIdleProvider>
-                                      <AutoClockOutProvider>
-                                        <GlobalDeliveryOrderPopup/>
-                                        <MasterNotificationCenter/>
-                                        <AiAssistantWidget/>
-                                        <AppRoutes/>
-                                      </AutoClockOutProvider>
-                                    </SessionIdleProvider>
-                                  </I18nProvider>
+                                  <SessionRefreshProvider>
+                                    <AppToolbar />
+                                    <I18nProvider>
+                                      <LicenseGraceBanner />
+                                      <SessionIdleProvider>
+                                        <AutoClockOutProvider>
+                                          <GlobalDeliveryOrderPopup/>
+                                          <MasterNotificationCenter/>
+                                          <AiAssistantWidget/>
+                                          <AppRoutes/>
+                                        </AutoClockOutProvider>
+                                      </SessionIdleProvider>
+                                    </I18nProvider>
+                                  </SessionRefreshProvider>
                                 </BrowserRouter>
                                 <SecurityModal/>
                               </LicenseProvider>

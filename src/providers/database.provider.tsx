@@ -15,7 +15,9 @@ import {
   invalidateGatewaySession,
   isJwtExpiredOrNearExpiry,
   isSurrealAuthError,
+  refreshSessionToken,
   refreshSurrealToken,
+  shouldRefreshSessionToken,
 } from "@/lib/session.ts";
 import { PageLoader } from "@/components/common/loader/page-loader.tsx";
 import { useTranslation } from "react-i18next";
@@ -192,6 +194,14 @@ export const DatabaseProvider: React.FC<DatabaseProviderProps> = ({
 
       try {
         console.log("Connecting to SurrealDB...");
+
+        if (gatewayMode && shouldRefreshSessionToken(getSessionToken())) {
+          const slid = await refreshSessionToken();
+          if (slid && slid.ok === false && readBrowserOnline() && isJwtExpiredOrNearExpiry(getSessionToken(), 0)) {
+            invalidateGatewaySession();
+            throw new Error("Session expired — please log in again");
+          }
+        }
 
         if (gatewayMode && isJwtExpiredOrNearExpiry(getSurrealToken())) {
           const refreshed = await refreshSurrealToken();

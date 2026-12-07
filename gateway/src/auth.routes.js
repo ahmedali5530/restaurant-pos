@@ -233,4 +233,47 @@ router.post('/db-token', loginRateLimit(), async (req, res) => {
   }
 });
 
+/**
+ * Sliding session refresh: re-issue a POS session JWT (and Surreal token) from
+ * a still-valid session without re-entering credentials. Rotates the jti so the
+ * previous session token is revoked.
+ */
+router.post('/refresh', loginRateLimit(), async (req, res) => {
+  try {
+    const payload = await verifySession(extractBearer(req));
+    const session = await signSession({
+      userId: payload.sub,
+      login: payload.login,
+    });
+
+    // Rotate: revoke the previous jti so stolen/old tokens cannot keep sliding.
+    if (payload.jti) {
+      await revokeSession(payload.jti, payload.exp);
+    }
+
+    let surrealToken = null;
+    try {
+      surrealToken = await issueSurrealAccessToken();
+    } catch (err) {
+      console.error('Failed to issue Surreal access token on refresh', err);
+      return res.status(503).json({
+        ok: false,
+        error: 'Database session unavailable',
+      });
+    }
+
+    return res.json({
+      ok: true,
+      token: session.token,
+      expiresIn: session.expiresIn,
+      surrealToken,
+    });
+  } catch (err) {
+    return res.status(err.status || 500).json({
+      ok: false,
+      error: err.message || 'Failed to refresh session',
+    });
+  }
+});
+
 module.exports = router;

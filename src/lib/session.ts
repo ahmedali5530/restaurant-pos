@@ -1,5 +1,7 @@
 const SESSION_TOKEN_KEY = 'posr_session_token';
 const SURREAL_TOKEN_KEY = 'posr_surreal_token';
+const SESSION_REFRESH_LOCK_KEY = 'posr_session_refresh_lock';
+const SESSION_REFRESH_LOCK_MS = 15_000;
 
 function readStorage(key: string): string | null {
   try {
@@ -163,21 +165,121 @@ export async function refreshSurrealToken(): Promise<string | null> {
   }
 }
 
+export type GatewayRefreshResponse = {
+  ok: boolean;
+  token?: string;
+  surrealToken?: string;
+  expiresIn?: number;
+  error?: string;
+};
+
+function tryAcquireSessionRefreshLock(): boolean {
+  try {
+    const now = Date.now();
+    const raw = localStorage.getItem(SESSION_REFRESH_LOCK_KEY);
+    if (raw) {
+      const ts = Number(raw);
+      if (Number.isFinite(ts) && now - ts < SESSION_REFRESH_LOCK_MS) {
+        return false;
+      }
+    }
+    localStorage.setItem(SESSION_REFRESH_LOCK_KEY, String(now));
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+function releaseSessionRefreshLock(): void {
+  try {
+    localStorage.removeItem(SESSION_REFRESH_LOCK_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+/**
+ * Sliding POS session refresh. Re-issues session + Surreal tokens while the
+ * current session JWT is still valid — no re-login. Returns null offline or
+ * when the session is already dead (401). Cross-tab lock avoids two tills
+ * rotating the same jti at once.
+ */
+export async function refreshSessionToken(): Promise<GatewayRefreshResponse | null> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return null;
+  }
+  const current = getSessionToken();
+  if (!current) {
+    return null;
+  }
+  if (!tryAcquireSessionRefreshLock()) {
+    // Another tab is refreshing; treat as soft skip.
+    return null;
+  }
+  try {
+    const res = await fetch(`${getGatewayBaseUrl()}/auth/refresh`, {
+      method: 'POST',
+      headers: authHeaders(),
+    });
+    const data = (await res.json().catch(() => ({}))) as GatewayRefreshResponse;
+    if (!res.ok || !data?.token || !data?.surrealToken) {
+      return { ok: false, error: data?.error || `Refresh failed (${res.status})` };
+    }
+    setSessionTokens(data.token, data.surrealToken);
+    try {
+      window.dispatchEvent(new Event('posr-session'));
+    } catch {
+      // ignore
+    }
+    return { ...data, ok: true };
+  } catch {
+    // Offline / DNS / CORS — do not treat as session revoke.
+    return null;
+  } finally {
+    releaseSessionRefreshLock();
+  }
+}
+
+function decodeJwtPayload(token: string): any | null {
+  try {
+    const parts = token.split('.');
+    if (parts.length < 2) return null;
+    return JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+  } catch {
+    return null;
+  }
+}
+
 /** Decode JWT `exp` without verifying — used only for proactive refresh. */
 export function isJwtExpiredOrNearExpiry(
   token: string | null | undefined,
   skewSeconds = 120
 ): boolean {
   if (!token) return true;
-  try {
-    const parts = token.split('.');
-    if (parts.length < 2) return true;
-    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-    if (typeof payload.exp !== 'number') return false;
-    return payload.exp * 1000 <= Date.now() + skewSeconds * 1000;
-  } catch {
-    return false;
-  }
+  const payload = decodeJwtPayload(token);
+  if (!payload || typeof payload.exp !== 'number') return !payload;
+  return payload.exp * 1000 <= Date.now() + skewSeconds * 1000;
+}
+
+/**
+ * True when remaining lifetime is at or below `fraction` of total lifetime
+ * (from iat→exp). Used for sliding session refresh while the till is in use.
+ */
+export function shouldRefreshSessionToken(
+  token: string | null | undefined,
+  fraction = 0.5
+): boolean {
+  if (!token) return false;
+  const payload = decodeJwtPayload(token);
+  if (!payload || typeof payload.exp !== 'number') return false;
+  const now = Date.now();
+  const expMs = payload.exp * 1000;
+  if (now >= expMs) return true;
+  const iatMs =
+    typeof payload.iat === 'number' ? payload.iat * 1000 : expMs - 7 * 24 * 60 * 60 * 1000;
+  const lifetime = Math.max(expMs - iatMs, 1);
+  const remaining = expMs - now;
+  return remaining <= lifetime * fraction;
 }
 
 export function isSurrealAuthError(error: unknown): boolean {

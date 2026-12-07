@@ -11,7 +11,7 @@ if (SECRET.length < 32) {
 }
 
 const { SignJWT, jwtVerify } = require('jose');
-const TTL = process.env.GATEWAY_JWT_TTL || '12h';
+const TTL = process.env.GATEWAY_JWT_TTL || '7d';
 const key = crypto.createSecretKey(Buffer.from(SECRET, 'utf8'));
 
 // Durable revocation store. Was previously an in-memory `Set` that was lost on
@@ -20,9 +20,9 @@ const key = crypto.createSecretKey(Buffer.from(SECRET, 'utf8'));
 const revocation = require('./revocation-store');
 
 function parseTtlSeconds(ttl) {
-  if (!ttl) return 12 * 60 * 60;
+  if (!ttl) return 7 * 24 * 60 * 60;
   const m = String(ttl).trim().match(/^(\d+)([smhd])?$/i);
-  if (!m) return 12 * 60 * 60;
+  if (!m) return 7 * 24 * 60 * 60;
   const n = Number(m[1]);
   const unit = (m[2] || 's').toLowerCase();
   if (unit === 'm') return n * 60;

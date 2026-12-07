@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-07',
+    title: 'Longer POS sessions',
+    items: [
+      'POS session JWT lifetime defaults to 7 days (GATEWAY_JWT_TTL).',
+      'Active tills can extend the session without re-login via POST /auth/refresh (slides JWT + database token; old session id is revoked).',
+    ],
+  },
+  {
     date: '2026-12-06',
     title: 'Unified list search',
     items: [
