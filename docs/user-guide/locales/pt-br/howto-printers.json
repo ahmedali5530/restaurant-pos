@@ -1,0 +1,82 @@
+{
+  "title": "Como: Impressoras de ponta a ponta",
+  "intro": "Crie impressoras in Manage, define print layouts, attach impressoras to cozinhas, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Impressoras and print settings, Cozinhas, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Passo 1 — Adicione a impressora in Manage",
+      "steps": [
+        "Abra o Manage → Impressoras.",
+        "Adicione a impressora with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Impressoras — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored impressora record reused by cozinhas and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Passo 2 — Print settings (document types)",
+      "steps": [
+        "Abra o Manage → Print settings.",
+        "Configure Temp, Final, Cozinha, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Passo 3 — Attach impressora to a cozinha",
+      "steps": [
+        "Abra o Manage → Cozinhas and edit (or create) a cozinha.",
+        "Assign the impressora for cozinha tickets.",
+        "Confirme categories/dishes route to this cozinha."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Cozinha form with impressora attached.",
+      "fields": [
+        {
+          "name": "Impressora",
+          "effect": "Cozinha KOT device; uses the Manage impressora record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Passo 4 — Assign print types in Settings",
+      "steps": [
+        "Abra Configurações → Default impressoras.",
+        "Optionally enable system impressoras for this browser.",
+        "Assign impressoras for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Salve."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → impressoras assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical impressora handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Passo 5 — Verify with KOT or bill",
+      "steps": [
+        "Abra Menu, add a dish that routes to the cozinha, tap To cozinha — confirm KOT prints.",
+        "Or open Payment and print temp / complete for recibo final.",
+        "If nothing prints, re-check cozinha impressora, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to cozinha or print bill.",
+      "fields": []
+    }
+  ]
+}

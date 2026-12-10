@@ -1,0 +1,30 @@
+{
+  "title": "How-to: Remote betalingen",
+  "intro": "Configureer a Remote betaaltype with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "Stap 1 — Betaaltype + gateway",
+      "steps": [
+        "Manage → Betaaltypes → Voeg toe kind Remote.",
+        "Kies gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/kortings if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "Remote betaaltype in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "Stap 2 — Take payment on a check",
+      "steps": [
+        "Open Betaling on an order.",
+        "Selecteer the Remote type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "Remote tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

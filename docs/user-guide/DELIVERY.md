@@ -8,9 +8,7 @@ Delivery helps managers track outbound orders on a map, manage delivery areas, a
 2. Tabs at the top switch between Delivery orders, Areas, and Settings.
 3. The Delivery tab shows a map and a list of active delivery orders.
 
-![Delivery screen with tabs.](images/en/delivery-overview.png)
-
-*Delivery screen with tabs.*
+> _Screenshot pending: `delivery-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Map and order list
 
@@ -18,9 +16,7 @@ Delivery helps managers track outbound orders on a map, manage delivery areas, a
 2. Click a marker or list row to open the order popup.
 3. When no delivery orders are open, the list shows an empty state.
 
-![Delivery map and order sidebar.](images/en/delivery-map.png)
-
-*Delivery map and order sidebar.*
+> _Screenshot pending: `delivery-map.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Delivery areas
 
@@ -30,9 +26,7 @@ Define geographic zones used for delivery routing and reporting.
 2. Draw or manage polygons on the map for each delivery zone.
 3. Save area changes when your role allows editing.
 
-![Delivery areas tab.](images/en/delivery-areas.png)
-
-*Delivery areas tab.*
+> _Screenshot pending: `delivery-areas.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Delivery settings
 
@@ -40,6 +34,4 @@ Define geographic zones used for delivery routing and reporting.
 2. Configure map center, fees, and other delivery options for the venue.
 3. Save when finished (manager approval may be required).
 
-![Delivery settings tab.](images/en/delivery-settings.png)
-
-*Delivery settings tab.*
+> _Screenshot pending: `delivery-settings.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

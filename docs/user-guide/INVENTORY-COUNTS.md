@@ -8,9 +8,7 @@ Reconcile physical counts with system stock using adjustments, and move stock be
 2. Enter counted quantities by item and location.
 3. Submit, approve, and post according to your role so variances update inventory.
 
-![Adjustments (stock count) list.](images/en/inventory-counts-adjustments.png)
-
-*Adjustments (stock count) list.*
+> _Screenshot pending: `inventory-counts-adjustments.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Stock transfers
 
@@ -20,6 +18,4 @@ Move stock from one location to another without changing total company quantity.
 2. Choose source and destination locations and transfer lines.
 3. Save to decrease source and increase destination quantities.
 
-![Stock transfers tab.](images/en/inventory-counts-transfers.png)
-
-*Stock transfers tab.*
+> _Screenshot pending: `inventory-counts-transfers.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

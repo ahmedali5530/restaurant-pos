@@ -1,0 +1,40 @@
+{
+  "title": "Nasıl: Katlar ve masa servisi",
+  "intro": "Build floors and tables, enable table selection, take a dine-in order, and pay.",
+  "sections": [
+    {
+      "id": "step-floor",
+      "title": "Adım 1 — Floors and tables",
+      "steps": [
+        "Manage → Floors → add a floor.",
+        "Manage → Tables → add tables with covers capacity.",
+        "Önbelleği yenile."
+      ],
+      "image": "howto-floors-setup.png",
+      "caption": "Floors and tables in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-settings",
+      "title": "Adım 2 — Table selection Settings",
+      "steps": [
+        "Settings → ensure table selection is not hidden.",
+        "Staff open Menu to the floor plan."
+      ],
+      "image": "howto-floors-settings.png",
+      "caption": "Table selection visible for dine-in.",
+      "fields": []
+    },
+    {
+      "id": "step-order-pay",
+      "title": "Adım 3 — Order and pay",
+      "steps": [
+        "Dokunun: a table, enter covers if prompted, add dishes.",
+        "To mutfak and/or Pay now → Complete."
+      ],
+      "image": "howto-floors-order.png",
+      "caption": "Dine-in order on a table.",
+      "fields": []
+    }
+  ]
+}

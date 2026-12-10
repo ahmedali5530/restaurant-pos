@@ -8,9 +8,7 @@ Dine-in service starts on the floor plan: pick a floor, select a table, optional
 2. The floor plan shows tables for the active floor.
 3. Occupied or locked tables may look different from free tables.
 
-![Floor plan with table tiles.](images/en/tables-floor.png)
-
-*Floor plan with table tiles.*
+> _Screenshot pending: `tables-floor.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Switch floors
 
@@ -20,9 +18,7 @@ Venues with multiple dining areas use floor buttons at the bottom of the plan.
 2. The active floor uses the primary highlight.
 3. Each floor can have its own background and table layout.
 
-![Floor switcher buttons.](images/en/tables-floor-switcher.png)
-
-*Floor switcher buttons.*
+> _Screenshot pending: `tables-floor-switcher.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Select a table
 
@@ -30,9 +26,7 @@ Venues with multiple dining areas use floor buttons at the bottom of the plan.
 2. If the table is locked by another user, you may need manager approval or wait.
 3. Selecting a table moves you toward covers and the ordering screen.
 
-![A table tile on the floor plan.](images/en/tables-table-tile.png)
-
-*A table tile on the floor plan.*
+> _Screenshot pending: `tables-table-tile.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Covers (guests)
 
@@ -42,9 +36,7 @@ When covers are required, enter how many guests are seated before ordering.
 2. Tap OK to continue to the menu.
 3. Covers can appear later on checks and kitchen tickets.
 
-![Covers / persons screen.](images/en/tables-covers.png)
-
-*Covers / persons screen.*
+> _Screenshot pending: `tables-covers.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Active table on the menu
 

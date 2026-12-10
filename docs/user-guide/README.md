@@ -12,11 +12,15 @@ POSR Documentation
 ├── 📘 Employee Guide
 │   ├── Login
 │   ├── Menu
+│   ├── Quick Order
 │   ├── Cart
 │   ├── Payment
 │   ├── Orders
+│   ├── Customer display
+│   ├── AI assistant
 │   ├── Session
 │   ├── Settings
+│   ├── License
 │   ├── Tables and dine-in
 │   └── Security re-authentication
 │
@@ -31,6 +35,7 @@ POSR Documentation
 │
 ├── 📙 Inventory Guide
 │   ├── Inventory overview
+│   ├── Units and suppliers
 │   ├── Items and stock master data
 │   ├── Purchases
 │   ├── Issues and returns
@@ -43,7 +48,7 @@ POSR Documentation
 ├── 📕 Accounts Guide
 │   ├── Accounts overview
 │   ├── Journal entries and account groups
-│   └── Ledgers, P&L, and cash flow
+│   └── Ledgers, P&L, cash flow, and statements
 │
 ├── 📒 HR Guide
 │   ├── HR overview
@@ -57,18 +62,38 @@ POSR Documentation
 │   ├── Performance
 │   └── Tip distribution
 │
-└── 📓 Administrator Guide
-    ├── Manage overview
-    ├── Menus, categories, dishes
-    ├── Floors and tables
-    ├── Discounts and coupons
-    ├── Kitchens and workflows
-    ├── Printers and print settings
-    ├── Payment types, taxes, and order types
+├── 📓 Administrator Guide
+│   ├── Manage overview
+│   ├── Menus, categories, dishes
+│   ├── Floors and tables
+│   ├── Discounts and coupons
+│   ├── Kitchens and workflows
+│   ├── Printers and print settings
+│   ├── Payment types, taxes, and order types
+│   ├── Users and roles
+│   ├── QR / self ordering
+│   ├── Item availability
+│   ├── Security alerts
+│   ├── Catalog publish
+│   ├── Reports hub (administrator packs)
+│   ├── Integrations
+│   └── Advanced device settings
+│
+└── 🧭 How-to Guide
+    ├── Printers end-to-end
+    ├── Kitchen stations
+    ├── Floors and dine-in
     ├── Users and roles
-    ├── Reports hub (administrator packs)
-    ├── Integrations
-    └── Advanced device settings
+    ├── Remote payments
+    ├── Discounts and coupons
+    ├── QR ordering
+    ├── Closing cycle
+    ├── Tips and distribution
+    ├── Delivery
+    ├── Fiscal integrations
+    ├── Recipe to production
+    ├── Hire to payroll
+    └── Customer display
 ```
 
 See also [`STRUCTURE.md`](STRUCTURE.md) (refreshed on every `docs:guide:assemble`).
@@ -137,6 +162,13 @@ Guide titles/intros: `locales/{lang}/guides.json`. Chapter body: `locales/{lang}
 | 10 | Inventory | Kitchen reconciliation, recipes/production, buffet menus/sessions | Done |
 | 10 | Admin | All Manage Add/Edit forms (22 modals + tips definition panel) | Done |
 | 10 | HR | Cost centers, pay, payroll, documents, performance + all HR forms | Done |
+| 11 | Employee | Quick Order, customer display, AI assistant, license; cart hold/fire/seats; payment points/remote | Done |
+| 11 | Admin | QR ordering, availability, security alerts, catalog publish; payments points/remote deepen | Done |
+| 11 | Inventory | Units and suppliers master | Done |
+| 11 | Accounts / Ops | Customer + supplier statements; closing QR; clock notes; reports category map | Done |
+| 11 | Integrations | FBR, PRA, KRA, QuickBooks, queue deepen | Done |
+| 11 | How-to | End-to-end recipes (printers → kitchen → Settings, and 13 other workflows) | Done |
+| 12 | All | Automated guide videos with localized captions | Deferred |
 
 ## Contents
 
@@ -182,12 +214,51 @@ Guide titles/intros: `locales/{lang}/guides.json`. Chapter body: `locales/{lang}
 # Capture screenshots (can take ~30–60+ minutes for all languages)
 DOCS_LOGIN_PIN=5555 npm run docs:guide:capture
 
-# Assemble hub + 6 role guides (MD/HTML) and print PDFs
+# Assemble hub + 7 guides (MD/HTML) and print PDFs
 npm run docs:guide
 # same as: npm run docs:guide:assemble && npm run docs:guide:pdf
 ```
 
-Open: `docs/user-guide/dist/en/index.html` (hub). Role PDFs: `dist/en/employee/posr-employee-guide.pdf`, etc.
+Open: `docs/user-guide/dist/en/index.html` (hub). Role PDFs: `dist/en/employee/posr-employee-guide.pdf`, etc. How-to: `dist/en/howto/posr-howto-guide.pdf`.
+
+### Wave 11 — missing features + how-tos
+
+Regenerate Wave 11 locales from masters:
+
+```bash
+node docs-automation/build-wave11-translations.mjs
+node docs-automation/generate-wave11-locales.mjs
+```
+
+Capture Wave 11 stories (example — EN only):
+
+```bash
+DOCS_LOGIN_PIN=5555 DOCS_GUIDE_LANG=en npm run docs:guide:capture -- \
+  docs-automation/stories/quick-order.guide.ts \
+  docs-automation/stories/customer-display.guide.ts \
+  docs-automation/stories/ai-assistant.guide.ts \
+  docs-automation/stories/license.guide.ts \
+  docs-automation/stories/admin-qr-ordering.guide.ts \
+  docs-automation/stories/admin-availability.guide.ts \
+  docs-automation/stories/admin-security.guide.ts \
+  docs-automation/stories/admin-catalog-publish.guide.ts \
+  docs-automation/stories/inventory-master.guide.ts \
+  docs-automation/stories/cart-actions.guide.ts \
+  docs-automation/stories/payment-wave11.guide.ts \
+  docs-automation/stories/settings-wave11.guide.ts \
+  docs-automation/stories/accounts-statements.guide.ts \
+  docs-automation/stories/closing-qr.guide.ts \
+  docs-automation/stories/session-notes.guide.ts \
+  docs-automation/stories/reports-wave11.guide.ts \
+  docs-automation/stories/integrations-wave11.guide.ts \
+  docs-automation/stories/admin-overview-wave11.guide.ts \
+  docs-automation/stories/admin-payments-wave11.guide.ts \
+  docs-automation/stories/howto-printers.guide.ts \
+  docs-automation/stories/howto-kitchen.guide.ts \
+  docs-automation/stories/howto-remaining.guide.ts
+```
+
+**Videos** (Wave 12) are deferred — Playwright `recordVideo` + localized captions later.
 
 If capture fails with “No floor tables”, “No dishes”, or “No payment types”, fix demo data and reload cache, then re-run. Until a language is re-captured, assemble falls back to English UI images and notes that in the PDF.
 

@@ -1,0 +1,41 @@
+{
+  "title": "How-to: Keukenstations",
+  "intro": "Maak a keuken, define workflow stages, assign menu routing and printers, then run a ticket on the Keuken board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Stap 1 — Maak keuken and workflow",
+      "steps": [
+        "Manage → Keukens → Voeg toe keuken (name, printer).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the workflow to the keuken."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Keuken and workflow setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Stap 2 — Route categories or dishes",
+      "steps": [
+        "On the keuken (or dish/category), assign which items print/route here.",
+        "Cache herladen on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the keuken.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Stap 3 — Voltooi a ticket on the board",
+      "steps": [
+        "From Menu, send an item To keuken.",
+        "Open Keuken in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Keuken board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

@@ -124,7 +124,7 @@ export const SupplierStatement = () => {
   }, [selectedAccount?.value]);
 
   return (
-    <>
+    <div data-testid="accounts-supplier-statement">
       <form className="grid grid-cols-8 gap-4 mb-4" onSubmit={loadStatement}>
         <div className="col-span-2">
           <Controller
@@ -212,6 +212,6 @@ export const SupplierStatement = () => {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };

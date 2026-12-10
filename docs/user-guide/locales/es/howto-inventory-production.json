@@ -1,0 +1,28 @@
+{
+  "title": "Cómo: De receta a producción",
+  "intro": "Unidades/proveedors/items → receta → producción run → cocina conciliación.",
+  "sections": [
+    {
+      "id": "step-master",
+      "title": "Paso 1 — Master data and receta",
+      "steps": [
+        "Inventory → Unidades / Proveedores / Items.",
+        "Recipes → create receta linking finished item to ingredients."
+      ],
+      "image": "howto-inv-recipe.png",
+      "caption": "Recipe setup from master data.",
+      "fields": []
+    },
+    {
+      "id": "step-produce",
+      "title": "Paso 2 — Production and conciliación",
+      "steps": [
+        "Production → run a batch; review history.",
+        "Cocina conciliación → generate, count, verify."
+      ],
+      "image": "howto-inv-production.png",
+      "caption": "Production run and conciliación.",
+      "fields": []
+    }
+  ]
+}

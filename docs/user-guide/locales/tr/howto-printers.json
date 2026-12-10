@@ -1,0 +1,82 @@
+{
+  "title": "Nasıl: Uçtan uca yazıcılar",
+  "intro": "Oluşturun: yazıcıs in Manage, define print layouts, attach yazıcıs to mutfaks, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Yazıcıs and print settings, Mutfaks, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Adım 1 — Ekleyin: a yazıcı in Manage",
+      "steps": [
+        "Manage’i açın → Yazıcıs.",
+        "Ekleyin: a yazıcı with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Yazıcıs — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored yazıcı record reused by mutfaks and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Adım 2 — Print settings (document types)",
+      "steps": [
+        "Manage’i açın → Print settings.",
+        "Yapılandırın: Temp, Final, Mutfak, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Adım 3 — Attach yazıcı to a mutfak",
+      "steps": [
+        "Manage’i açın → Mutfaks and edit (or create) a mutfak.",
+        "Assign the yazıcı for mutfak tickets.",
+        "Onaylayın: categories/dishes route to this mutfak."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Mutfak form with yazıcı attached.",
+      "fields": [
+        {
+          "name": "Yazıcı",
+          "effect": "Mutfak KOT device; uses the Manage yazıcı record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Adım 4 — Assign print types in Settings",
+      "steps": [
+        "Ayarlar’ı açın → Default yazıcıs.",
+        "Optionally enable system yazıcıs for this browser.",
+        "Assign yazıcıs for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Kaydedin."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → yazıcıs assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical yazıcı handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Adım 5 — Verify with KOT or bill",
+      "steps": [
+        "Menü’yü açın, add a dish that routes to the mutfak, tap To mutfak — confirm KOT prints.",
+        "Or open Payment and print temp / complete for son fiş.",
+        "If nothing prints, re-check mutfak yazıcı, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to mutfak or print bill.",
+      "fields": []
+    }
+  ]
+}

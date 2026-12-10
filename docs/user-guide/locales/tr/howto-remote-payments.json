@@ -1,0 +1,30 @@
+{
+  "title": "Nasıl: Uzaktan ödemeler",
+  "intro": "Yapılandırın: a Uzaktan ödeme türü with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "Adım 1 — Ödeme türü + gateway",
+      "steps": [
+        "Manage → Ödeme türüs → Ekleyin: kind Uzaktan.",
+        "Seçin: gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/indirims if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "Uzaktan ödeme türü in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "Adım 2 — Take payment on a check",
+      "steps": [
+        "Ödeme’yi açın on an order.",
+        "Seçin: the Uzaktan type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "Uzaktan tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

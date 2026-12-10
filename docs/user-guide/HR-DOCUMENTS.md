@@ -8,9 +8,7 @@ Store contracts, IDs, licenses, and other files against employee records with ex
 2. Filter by employee or category.
 3. Upload new files or update metadata on existing documents.
 
-![Employee documents tab.](images/en/hr-documents-list.png)
-
-*Employee documents tab.*
+> _Screenshot pending: `hr-documents-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Document form
 
@@ -27,6 +25,4 @@ Store contracts, IDs, licenses, and other files against employee records with ex
 - **Expires at** — Optional date for renewal alerts.
 - **Attach file** — Required on create; stores the binary in the document library.
 
-![Employee document upload form.](images/en/hr-form-document.png)
-
-*Employee document upload form.*
+> _Screenshot pending: `hr-form-document.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

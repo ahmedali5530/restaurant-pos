@@ -192,6 +192,49 @@
           "effect": "Links to order types, payment types, or floors."
         }
       ]
+    },
+    {
+      "id": "points-type",
+      "title": "Points payment type",
+      "steps": [
+        "Open Manage → Payment types → Add.",
+        "Set kind to Points and configure conversion / naming.",
+        "Save — Points appears on Payment and Quick Order."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "Payment type form with Points kind.",
+      "fields": [
+        {
+          "name": "Kind: Points",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "Remote gateway credentials",
+      "intro": "Remote kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "Add or edit a payment type with kind Remote.",
+        "Choose gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "Remote payment type credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "Remote adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the payment type."
+        }
+      ]
     }
   ]
 }

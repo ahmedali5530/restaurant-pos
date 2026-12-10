@@ -1,0 +1,30 @@
+{
+  "title": "Как: Удалённые платежи",
+  "intro": "Настройте a Удалённый тип оплаты with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "Шаг 1 — Тип оплаты + gateway",
+      "steps": [
+        "Manage → Тип оплатыs → Добавьте kind Удалённый.",
+        "Выберите gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/скидкаs if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "Удалённый тип оплаты in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "Шаг 2 — Take payment on a check",
+      "steps": [
+        "Откройте Оплату on an order.",
+        "Выберите the Удалённый type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "Удалённый tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Cómo: Impresoras de extremo a extremo",
+  "intro": "Cree impresoras in Manage, define print layouts, attach impresoras to cocinas, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Impresoras and print settings, Cocinas, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Paso 1 — Agregue a impresora in Manage",
+      "steps": [
+        "Abra Manage → Impresoras.",
+        "Agregue a impresora with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Impresoras — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored impresora record reused by cocinas and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Paso 2 — Print settings (document types)",
+      "steps": [
+        "Abra Manage → Print settings.",
+        "Configure Temp, Final, Cocina, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Paso 3 — Attach impresora to a cocina",
+      "steps": [
+        "Abra Manage → Cocinas and edit (or create) a cocina.",
+        "Assign the impresora for cocina tickets.",
+        "Confirme categories/dishes route to this cocina."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Cocina form with impresora attached.",
+      "fields": [
+        {
+          "name": "Impresora",
+          "effect": "Cocina KOT device; uses the Manage impresora record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Paso 4 — Assign print types in Settings",
+      "steps": [
+        "Abra Ajustes → Default impresoras.",
+        "Optionally enable system impresoras for this browser.",
+        "Assign impresoras for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Guarde."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → impresoras assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical impresora handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Paso 5 — Verify with KOT or bill",
+      "steps": [
+        "Abra Menú, add a dish that routes to the cocina, tap To cocina — confirm KOT prints.",
+        "Or open Payment and print temp / complete for recibo final.",
+        "If nothing prints, re-check cocina impresora, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to cocina or print bill.",
+      "fields": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "POSR-Dokumentation",
-  "intro": "Rollenbasierte Anleitungen für POSR. Wählen Sie den Leitfaden zu Ihrer Rolle: Service, Management, Lager, Buchhaltung, HR oder Administrator.",
+  "intro": "Rollenbasierte Leitfäden für POSR. Wählen Sie den passenden Leitfaden: Service, Manager, Lager, Buchhaltung, HR, Administrator oder How-tos.",
   "toc": "Anleitungen",
   "openGuide": "Anleitung öffnen",
   "statusReady": "Fertig",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Administratorleitfaden",
       "intro": "Standortkonfiguration: Manage, Integrationen und erweiterte Einstellungen."
+    },
+    "howto": {
+      "title": "How-to-Leitfaden",
+      "intro": "End-to-end Einrichtungsrezepte über Manage, Einstellungen und den Tagesbetrieb."
     }
   }
 }

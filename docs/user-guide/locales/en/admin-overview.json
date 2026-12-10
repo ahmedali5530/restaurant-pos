@@ -36,6 +36,19 @@
       ],
       "image": "admin-dishes.png",
       "caption": "Dishes maintenance table."
+    },
+    {
+      "id": "new-tabs",
+      "title": "Additional Manage tabs",
+      "intro": "Beyond menus and users, Manage includes Availability, QR Ordering, Security alerts, and Catalog publish (when enabled).",
+      "steps": [
+        "Scroll the Manage tab bar to find Availability, QR Ordering, Security alerts.",
+        "Open Catalog publish only when your build shows the tab.",
+        "See the dedicated chapters for each tab."
+      ],
+      "image": "admin-tabs-wave11.png",
+      "caption": "Manage tab bar including Wave 11 tabs.",
+      "fields": []
     }
   ]
 }

@@ -77,7 +77,7 @@ export async function applyDocsAppLanguage(page: Page): Promise<void> {
 async function waitForLoginOrApp(page: Page): Promise<void> {
   const loginPage = page.getByTestId('login-page');
   const pinPad = page.getByTestId('login-pin-pad');
-  const appRoute = /\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display)/;
+  const appRoute = /\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display|quick|customer-display|license)/;
 
   for (let attempt = 0; attempt < 3; attempt++) {
     if (await loginPage.isVisible().catch(() => false)) return;
@@ -177,7 +177,7 @@ export async function loginWithPin(page: Page, pin = docsLoginPin()): Promise<vo
       (await page.getByTestId('login-page').isVisible().catch(() => false)) ||
       (await page.getByTestId('login-pin-pad').isVisible().catch(() => false));
     if (onLogin) break;
-    if (page.url().match(/\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display)/)) {
+    if (page.url().match(/\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display|quick|customer-display|license)/)) {
       // Logged in already — keep language and continue
       await applyDocsAppLanguage(page);
       await dismissWhatsNewIfPresent(page);
@@ -209,7 +209,7 @@ export async function loginWithPin(page: Page, pin = docsLoginPin()): Promise<vo
   }
 
   await dismissClockInIfPresent(page);
-  await page.waitForURL(/\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display)/, { timeout: 60_000 });
+  await page.waitForURL(/\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display|quick|customer-display|license)/, { timeout: 60_000 });
   await dismissWhatsNewIfPresent(page);
   await ensureFloorMenuMode(page);
   await applyDocsAppLanguage(page);
@@ -238,7 +238,7 @@ export async function loginWithForm(
   await page.getByTestId('login-password').fill(password);
   await page.getByTestId('login-submit').click();
   await dismissClockInIfPresent(page);
-  await page.waitForURL(/\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display)/, { timeout: 60_000 });
+  await page.waitForURL(/\/(menu|settings|orders|admin|inventory|accounts|hr|integrations|clock|summary|kitchen|delivery|closing|reports|tip-distribution|order-display|quick|customer-display|license)/, { timeout: 60_000 });
   await dismissWhatsNewIfPresent(page);
   await ensureFloorMenuMode(page);
   await applyDocsAppLanguage(page);
@@ -415,6 +415,42 @@ export async function openTipDistributionPage(page: Page): Promise<void> {
 export async function openAdminPage(page: Page): Promise<void> {
   await clickSidebarNav(page, 'nav-admin');
   await expect(page.getByTestId('admin-page')).toBeVisible({ timeout: 45_000 });
+}
+
+/** Open Quick Order (/quick) via sidebar or direct navigation. */
+export async function openQuickOrder(page: Page): Promise<void> {
+  await dismissWhatsNewIfPresent(page);
+  const nav = page.getByTestId('nav-quick');
+  if (await nav.isVisible({ timeout: 5_000 }).catch(() => false)) {
+    await nav.click();
+  } else {
+    await page.goto('/quick');
+    await applyDocsAppLanguage(page);
+  }
+  await expect(page.getByTestId('quick-order-screen')).toBeVisible({ timeout: 45_000 });
+}
+
+/** Open customer display pairing page (may be empty cart). */
+export async function openCustomerDisplay(page: Page): Promise<void> {
+  await page.goto('/customer-display');
+  await applyDocsAppLanguage(page);
+  await expect(page.getByTestId('customer-display-screen')).toBeVisible({ timeout: 45_000 });
+}
+
+/** Open license activation screen. */
+export async function openLicenseScreen(page: Page): Promise<void> {
+  await page.goto('/license');
+  await applyDocsAppLanguage(page);
+  await expect(page.getByTestId('license-screen')).toBeVisible({ timeout: 45_000 });
+}
+
+/** Open AI assistant panel from toolbar (when slot is present). */
+export async function openAiAssistant(page: Page): Promise<void> {
+  await dismissWhatsNewIfPresent(page);
+  const openBtn = page.getByTestId('ai-assistant-toolbar-open');
+  await expect(openBtn).toBeVisible({ timeout: 30_000 });
+  await openBtn.click();
+  await expect(page.getByTestId('ai-assistant-panel')).toBeVisible({ timeout: 15_000 });
 }
 
 export async function openAdminTab(page: Page, tabKey: string): Promise<void> {

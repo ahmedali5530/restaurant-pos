@@ -1,75 +1,100 @@
 {
-  "title": "Hub de relatórios (pacotes de administrador)",
-  "intro": "Administradores usam o mesmo hub de Relatórios, com pacotes mais profundos: estoque, mão de obra, produtos e impostos.",
+  "title": "Reports hub (administrator packs)",
+  "intro": "Administrators use the same Reports hub as managers, with access to deeper packs: inventory, labor, products, and tax. Open a category, pick a report, set filters, then run or export.",
   "sections": [
     {
       "id": "overview",
-      "title": "Layout de relatórios do administrador",
+      "title": "Administrator reports layout",
       "steps": [
-        "Toque em Relatórios na barra lateral.",
-        "Categorias incluem Estoque, Mão de obra, Produtos e Vendas.",
-        "A coluna do meio lista relatórios; o painel direito tem filtros."
+        "Tap Reports in the sidebar.",
+        "Categories on the left include Inventory, Labor, Products, Sales, and more.",
+        "The middle column lists reports in the selected pack; the right panel holds filters."
       ],
       "image": "reports-admin-overview.png",
-      "caption": "Hub de relatórios para pacotes de administrador."
+      "caption": "Reports hub for administrator packs."
     },
     {
       "id": "inventory",
-      "title": "Pacote Estoque",
-      "intro": "Cobre saldo, compras, saídas, perdas, consumo, produção e buffet.",
+      "title": "Inventory pack",
+      "intro": "Inventory reports cover stock on hand, purchases, issues, wastes, consumption, production, and buffet.",
       "steps": [
-        "Selecione Estoque.",
-        "Escolha Estoque atual ou Compras.",
-        "Defina local e datas e execute."
+        "Select the Inventory category.",
+        "Choose a report such as Current inventory or Purchase.",
+        "Set location and date filters, then run the report."
       ],
       "image": "reports-admin-inventory.png",
-      "caption": "Pacote de relatórios de estoque."
+      "caption": "Inventory report pack."
     },
     {
       "id": "inventory-filters",
-      "title": "Filtros de estoque",
+      "title": "Inventory filters",
       "steps": [
-        "Após escolher o relatório, o painel mostra filtros.",
-        "Ajuste datas, locais ou itens.",
-        "Execute ou exporte quando os filtros responderem."
+        "After choosing a report, the right panel shows its filters.",
+        "Adjust dates, locations, or item filters as needed.",
+        "Run or export when the filter set matches the question you need answered."
       ],
       "image": "reports-admin-inventory-filters.png",
-      "caption": "Painel de filtros de estoque."
+      "caption": "Filter panel for an inventory report."
     },
     {
       "id": "labor",
-      "title": "Pacote Mão de obra",
-      "intro": "Resume custo, hora extra, ponto, folha e planejado vs real.",
+      "title": "Labor pack",
+      "intro": "Labor reports summarize cost, overtime, attendance, payroll, and scheduled vs actual hours.",
       "steps": [
-        "Selecione Mão de obra.",
-        "Abra Painel ou Custo diário.",
-        "Use Ponto ou Resumo da folha para detalhe."
+        "Select the Labor category.",
+        "Open Labor dashboard or Daily labor cost for high-level views.",
+        "Use Attendance or Payroll summary for people-cost detail."
       ],
       "image": "reports-admin-labor.png",
-      "caption": "Pacote de relatórios de mão de obra."
+      "caption": "Labor report pack."
     },
     {
       "id": "products",
-      "title": "Pacote Produtos",
+      "title": "Products pack",
       "steps": [
-        "Selecione Produtos.",
-        "Use mix semanal ou resumo.",
-        "Produtos por hora mostra velocidade."
+        "Select the Products category.",
+        "Use Product mix summary or weekly mix for item performance.",
+        "Products hourly shows velocity by hour for staffing and prep planning."
       ],
       "image": "reports-admin-products.png",
-      "caption": "Pacote de relatórios de produtos."
+      "caption": "Products report pack."
     },
     {
       "id": "tax",
-      "title": "Filtros de impostos",
-      "intro": "Impostos fica em Vendas; use para reconciliar impostos cobrados.",
+      "title": "Tax report filters",
+      "intro": "Tax sits under Sales. Administrators use it to reconcile collected tax by period.",
       "steps": [
-        "Abra Vendas e depois Impostos.",
-        "Defina o período.",
-        "Execute para auditoria."
+        "Open Sales, then Tax.",
+        "Set the date range and any venue filters.",
+        "Run the report for filing or audit checks."
       ],
       "image": "reports-admin-tax-filters.png",
-      "caption": "Painel de filtros de impostos."
+      "caption": "Tax report filter panel."
+    },
+    {
+      "id": "admin-category-map",
+      "title": "Administrator report packs",
+      "intro": "Admin packs include fiscal, inventory valuation, and compliance-oriented reports.",
+      "steps": [
+        "Abra Relatórios with an admin role.",
+        "Browse administrator categories (Orders fiscal, inventory, audit).",
+        "Open one pack, filter, and export/print."
+      ],
+      "image": "reports-admin-categories.png",
+      "caption": "Administrator reports categories.",
+      "fields": []
+    },
+    {
+      "id": "sample-fiscal",
+      "title": "Sample: Order fiscal report",
+      "steps": [
+        "Open Order Fiscal (or equivalent) under Orders.",
+        "Filter by date and provider (FBR/PRA/KRA).",
+        "Inspect fiscal invoice numbers, status, and errors."
+      ],
+      "image": "reports-admin-fiscal.png",
+      "caption": "Order fiscal report sample.",
+      "fields": []
     }
   ]
 }

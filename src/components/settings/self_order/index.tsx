@@ -212,7 +212,7 @@ export const AdminSelfOrder = () => {
   const selectedTables = (config.tables ?? []).filter((t) => selected.has(t.id));
 
   return (
-    <div className="flex flex-col gap-6 p-5">
+    <div className="flex flex-col gap-6 p-5" data-testid="admin-qr-ordering">
       <section className="flex flex-col gap-4 rounded-2xl border border-border p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

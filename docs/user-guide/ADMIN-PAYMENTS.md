@@ -8,9 +8,7 @@ Configure how orders are classified and settled: payment methods, tax rules, and
 2. Define Cash, Card, and custom tenders shown on the payment screen.
 3. Set sort order and whether a type requires reference or change calculation.
 
-![Payment types tab.](images/en/admin-payments-types.png)
-
-*Payment types tab.*
+> _Screenshot pending: `admin-payments-types.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Taxes
 
@@ -20,9 +18,7 @@ Taxes apply to dishes and appear on receipts and reports.
 2. Create tax rates and link them to applicable items or order types.
 3. Save so new orders calculate tax correctly.
 
-![Taxes tab.](images/en/admin-payments-taxes.png)
-
-*Taxes tab.*
+> _Screenshot pending: `admin-payments-taxes.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Order types
 
@@ -30,9 +26,7 @@ Taxes apply to dishes and appear on receipts and reports.
 2. Configure dine-in, takeaway, delivery, and other service modes.
 3. Order types drive kitchen routing, reporting, and default behaviors.
 
-![Order types tab.](images/en/admin-payments-order-types.png)
-
-*Order types tab.*
+> _Screenshot pending: `admin-payments-order-types.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Extras
 
@@ -42,9 +36,7 @@ Extras are automatic surcharges linked to payment types, order types, or tables 
 2. Create extras with name, amount, and applicability rules.
 3. Save so qualifying orders include the surcharge on payment.
 
-![Extras tab.](images/en/admin-extras.png)
-
-*Extras tab.*
+> _Screenshot pending: `admin-extras.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Payment type form
 
@@ -71,9 +63,7 @@ Payment types include local methods and Remote gateway types that delegate to St
 - **Tax** — Default tax rule applied when this type is used.
 - **Discounts** — Auto-applied discount rules tied to the payment method.
 
-![Payment type form with remote gateway.](images/en/admin-payments-type-form.png)
-
-*Payment type form with remote gateway.*
+> _Screenshot pending: `admin-payments-type-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tax form
 
@@ -87,9 +77,7 @@ Payment types include local methods and Remote gateway types that delegate to St
 - **Rate** — Percentage applied to taxable amounts.
 - **Inclusive** — When true, tax is embedded in displayed prices.
 
-![Tax form.](images/en/admin-payments-tax-form.png)
-
-*Tax form.*
+> _Screenshot pending: `admin-payments-tax-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Order type form
 
@@ -103,9 +91,7 @@ Payment types include local methods and Remote gateway types that delegate to St
 - **Priority** — Sort order in selectors.
 - **Default** — Pre-selected type for new orders when applicable.
 
-![Order type form.](images/en/admin-payments-order-type-form.png)
-
-*Order type form.*
+> _Screenshot pending: `admin-payments-order-type-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Extra (service charge) form
 
@@ -123,6 +109,36 @@ Extras add automatic surcharges (service charge, coperto) by payment or order co
 - **Taxable** — Whether tax is calculated on the surcharge.
 - **Auto apply rules** — Links to order types, payment types, or floors.
 
-![Extra surcharge form.](images/en/admin-payments-extra-form.png)
+> _Screenshot pending: `admin-payments-extra-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
-*Extra surcharge form.*
+### Points payment type
+
+1. Open Manage → Payment types → Add.
+2. Set kind to Points and configure conversion / naming.
+3. Save — Points appears on Payment and Quick Order.
+
+**Fields**
+
+- **Kind: Points** — Enables loyalty points tender behavior.
+- **Name** — Label on the tender panel.
+
+![Payment type form with Points kind.](images/en/admin-payments-points-form.png)
+
+*Payment type form with Points kind.*
+
+### Remote gateway credentials
+
+Remote kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).
+
+1. Add or edit a payment type with kind Remote.
+2. Choose gateway (Nano, Stripe, M-Pesa, …).
+3. Fill credentials and test on a low-value order.
+
+**Fields**
+
+- **Gateway** — Remote adapter used at payment time.
+- **API keys / account** — Provider secrets stored on the payment type.
+
+![Remote payment type credentials.](images/en/admin-payments-remote-form.png)
+
+*Remote payment type credentials.*

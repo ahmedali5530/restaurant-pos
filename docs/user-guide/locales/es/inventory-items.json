@@ -1,40 +1,62 @@
 {
-  "title": "Artículos y datos maestros",
-  "intro": "Mantenga artículos, categorías y ubicaciones que impulsan valoración y documentos.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Artículos",
+      "title": "Items",
       "steps": [
-        "Abra la pestaña Artículos.",
-        "Cree o edite artículos con código, unidad, niveles de reorden y proveedores.",
-        "Los artículos aparecen en compras, salidas, recetas y el resumen."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Tabla de mantenimiento de artículos."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Categorías de artículos",
-      "intro": "Las categorías agrupan artículos para filtros e informes.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Abra la pestaña Categorías de artículos.",
-        "Agregue categorías según cocina y almacén.",
-        "Asigne categorías en el formulario de cada artículo."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Pestaña Categorías de artículos."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Ubicaciones",
+      "title": "Locations",
       "steps": [
-        "Abra la pestaña Ubicaciones.",
-        "Defina almacenes, neveras o cocinas donde se guarda stock.",
-        "Los documentos siempre referencian una ubicación."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Pestaña Ubicaciones."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and proveedors",
+      "intro": "Item forms depend on Unidades and Proveedores master data. Cree those first (Inventory → Unidades / Proveedores).",
+      "steps": [
+        "Ensure units and proveedors exist (see Unidades and proveedors chapter).",
+        "On the item form, pick stock unit and default proveedor when purchasing.",
+        "Save — purchases and recetas resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/proveedors.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Unidades master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Proveedores master."
+        }
+      ]
     }
   ]
 }

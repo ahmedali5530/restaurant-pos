@@ -249,6 +249,116 @@
       ],
       "image": "settings-items-visibility.png",
       "caption": "Menu, cart, and orders visibility toggles."
+    },
+    {
+      "id": "backup",
+      "title": "Backup and restore",
+      "steps": [
+        "Open Settings → Backup / restore.",
+        "Create a backup download or restore from a file when your role allows.",
+        "Treat restore as destructive — confirm before overwriting."
+      ],
+      "image": "settings-backup-restore.png",
+      "caption": "Backup and restore card.",
+      "fields": [
+        {
+          "name": "Backup",
+          "effect": "Exports a restore package for this venue/database scope."
+        },
+        {
+          "name": "Restore",
+          "effect": "Imports a package; requires confirmation and appropriate permissions."
+        }
+      ]
+    },
+    {
+      "id": "branding-theme",
+      "title": "Branding and theme",
+      "steps": [
+        "Open Branding to set logo and guest-facing brand assets.",
+        "Open Theme to pick light/dark or accent preferences for this terminal.",
+        "Save each card when finished."
+      ],
+      "image": "settings-branding-theme.png",
+      "caption": "Branding and theme cards.",
+      "fields": [
+        {
+          "name": "Logo",
+          "effect": "Uploaded mark used on receipts and customer display when enabled."
+        },
+        {
+          "name": "Theme",
+          "effect": "Terminal UI theme preference."
+        }
+      ]
+    },
+    {
+      "id": "catalog-sync",
+      "title": "Catalog sync",
+      "steps": [
+        "Open Catalog sync when HQ/branch sync is enabled.",
+        "Pull or push catalog updates per your topology.",
+        "Reload cache after sync so Menu reflects changes."
+      ],
+      "image": "settings-catalog-sync.png",
+      "caption": "Catalog sync card.",
+      "fields": []
+    },
+    {
+      "id": "pos-mode",
+      "title": "POS mode",
+      "steps": [
+        "Open POS mode.",
+        "Choose restaurant (floor) vs retail/quick preferences when offered.",
+        "Save so this terminal opens the intended selling screen."
+      ],
+      "image": "settings-pos-mode.png",
+      "caption": "POS mode card.",
+      "fields": [
+        {
+          "name": "Mode",
+          "effect": "Controls default selling UX (floor menu vs quick order emphasis)."
+        }
+      ]
+    },
+    {
+      "id": "scale-barcode",
+      "title": "Scale barcode",
+      "steps": [
+        "Open Scale barcode.",
+        "Configure PLU length, weight/price embedded barcode rules for Quick Order scans.",
+        "Save and test with a sample scale label."
+      ],
+      "image": "settings-scale-barcode.png",
+      "caption": "Scale barcode parsing card.",
+      "fields": [
+        {
+          "name": "PLU length / format",
+          "effect": "How embedded scale barcodes map to dishes and quantities."
+        }
+      ]
+    },
+    {
+      "id": "customer-display-card",
+      "title": "Customer display",
+      "steps": [
+        "Open Customer display (see Customer display chapter for full pairing steps).",
+        "Enable and copy the pairing URL for the second screen."
+      ],
+      "image": "settings-customer-display.png",
+      "caption": "Customer display Settings card.",
+      "fields": []
+    },
+    {
+      "id": "license-card",
+      "title": "License",
+      "steps": [
+        "Open License (see License chapter).",
+        "Activate with CRM key and secret when enforcement is enabled."
+      ],
+      "image": "settings-license.png",
+      "caption": "License Settings card.",
+      "fields": []
     }
   ]
 }

@@ -1,41 +1,54 @@
 {
-  "title": "Verwalten Übersicht",
-  "intro": "Verwalten ist das Konfigurationszentrum für Gerichte, Menüs, Etagen, Benutzer, Steuern, Rabatte, Küchen und Drucker.",
+  "title": "Manage overview",
+  "intro": "Manage is the administrator hub for venue configuration. Open it from the sidebar to maintain dishes, menus, floors, users, taxes, discounts, kitchens, printers, and more.",
   "sections": [
     {
       "id": "open",
-      "title": "Verwalten öffnen",
+      "title": "Open Manage",
       "steps": [
-        "Mit Administratorzugang anmelden.",
-        "Verwalten in der Seitenleiste tippen.",
-        "Standardmäßig öffnet sich der Tab Gerichte."
+        "Sign in with a user that has administrator access.",
+        "Tap Manage in the sidebar (gear icon area for admin roles).",
+        "The screen opens on the Dishes tab by default."
       ],
       "image": "admin-overview.png",
-      "caption": "Verwalten-Bildschirm mit Tabs."
+      "caption": "Manage screen with tab bar and content panel."
     },
     {
       "id": "tabs",
-      "title": "Tab-Navigation",
-      "intro": "Tabs gruppieren Einstellungen. Wechsel kann Manager-PIN erfordern.",
+      "title": "Tab navigation",
+      "intro": "Tabs group related settings. Switching tabs may require manager PIN approval depending on your role.",
       "steps": [
-        "Bei vielen Tabs horizontal scrollen.",
-        "Tabs decken Menüs, Saal, Aktionen, Küche, Druck, Zahlung und Benutzer ab.",
-        "Jeder Tab öffnet seine Tabelle.",
-        "Aktiver Tab ist hervorgehoben."
+        "Scroll the tab bar horizontally when many tabs are visible.",
+        "Tabs cover menus, floor plan, promotions, kitchen routing, printing, payments, and users.",
+        "Each tab opens its own maintenance table or form list.",
+        "The selected tab is highlighted with the primary gradient."
       ],
       "image": "admin-tabs.png",
-      "caption": "Verwalten-Tableiste."
+      "caption": "Manage tab bar."
     },
     {
       "id": "dishes",
-      "title": "Tab Gerichte (Standard)",
+      "title": "Dishes tab (default)",
       "steps": [
-        "Gerichte listet verkaufbare Artikel.",
-        "Hinzufügen, Bearbeiten, Import bei Berechtigung.",
-        "Suche und Paginierung für große Menüs."
+        "Dishes lists every sellable item with number, name, and price.",
+        "Use Add, Edit, Import, or bulk actions when your role allows.",
+        "Search and pagination help find items in large menus."
       ],
       "image": "admin-dishes.png",
-      "caption": "Gerichte-Wartungstabelle."
+      "caption": "Dishes maintenance table."
+    },
+    {
+      "id": "new-tabs",
+      "title": "Additional Manage tabs",
+      "intro": "Beyond menus and users, Manage includes Verfügbarkeit, QR Ordering, Sicherheitswarnungen, and Katalog veröffentlichen (when enabled).",
+      "steps": [
+        "Scroll the Manage tab bar to find Verfügbarkeit, QR Ordering, Sicherheitswarnungen.",
+        "Open Katalog veröffentlichen only when your build shows the tab.",
+        "See the dedicated chapters for each tab."
+      ],
+      "image": "admin-tabs-wave11.png",
+      "caption": "Manage tab bar including Wave 11 tabs.",
+      "fields": []
     }
   ]
 }

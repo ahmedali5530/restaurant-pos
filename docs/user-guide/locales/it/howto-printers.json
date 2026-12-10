@@ -1,0 +1,82 @@
+{
+  "title": "Come fare: Stampanti end-to-end",
+  "intro": "Crea stampantes in Manage, define print layouts, attach stampantes to cucinas, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Stampantes and print settings, Cucinas, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Passo 1 — Aggiungi a stampante in Manage",
+      "steps": [
+        "Apri Manage → Stampantes.",
+        "Aggiungi a stampante with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Stampantes — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored stampante record reused by cucinas and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Passo 2 — Print settings (document types)",
+      "steps": [
+        "Apri Manage → Print settings.",
+        "Configura Temp, Final, Cucina, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Passo 3 — Attach stampante to a cucina",
+      "steps": [
+        "Apri Manage → Cucinas and edit (or create) a cucina.",
+        "Assign the stampante for cucina tickets.",
+        "Conferma categories/dishes route to this cucina."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Cucina form with stampante attached.",
+      "fields": [
+        {
+          "name": "Stampante",
+          "effect": "Cucina KOT device; uses the Manage stampante record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Passo 4 — Assign print types in Settings",
+      "steps": [
+        "Apri Impostazioni → Default stampantes.",
+        "Optionally enable system stampantes for this browser.",
+        "Assign stampantes for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Salva."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → stampantes assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical stampante handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Passo 5 — Verify with KOT or bill",
+      "steps": [
+        "Apri Menu, add a dish that routes to the cucina, tap To cucina — confirm KOT prints.",
+        "Or open Payment and print temp / complete for scontrino finale.",
+        "If nothing prints, re-check cucina stampante, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to cucina or print bill.",
+      "fields": []
+    }
+  ]
+}

@@ -8,9 +8,7 @@ Record warnings, compliments, reviews, and incidents on employee files.
 2. Browse notes by employee, type, and severity.
 3. Add entries after incidents or scheduled reviews.
 
-![Performance notes tab.](images/en/hr-performance-list.png)
-
-*Performance notes tab.*
+> _Screenshot pending: `hr-performance-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Performance note form
 
@@ -28,6 +26,4 @@ Record warnings, compliments, reviews, and incidents on employee files.
 - **Severity** — Low, medium, high, or critical — mainly for warnings and incidents.
 - **Visible to employee** — When enabled, the note may be shown to the employee user.
 
-![Performance note form.](images/en/hr-form-performance.png)
-
-*Performance note form.*
+> _Screenshot pending: `hr-form-performance.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

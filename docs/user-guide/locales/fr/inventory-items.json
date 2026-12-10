@@ -1,40 +1,62 @@
 {
-  "title": "Articles et données de base",
-  "intro": "Maintenez articles, catégories et emplacements pour la valorisation et les documents.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Articles",
+      "title": "Items",
       "steps": [
-        "Ouvrez l'onglet Articles.",
-        "Créez ou modifiez articles avec code, unité et fournisseurs.",
-        "Les articles apparaissent dans achats, sorties et résumé."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Table des articles."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Catégories d'articles",
-      "intro": "Les catégories regroupent les articles pour filtres et rapports.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Ouvrez Catégories d'articles.",
-        "Ajoutez des catégories adaptées cuisine et entrepôt.",
-        "Assignez-les sur chaque fiche article."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Onglet Catégories."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Emplacements",
+      "title": "Locations",
       "steps": [
-        "Ouvrez Emplacements.",
-        "Définissez magasins, frigos ou cuisines.",
-        "Les documents référencent toujours un emplacement."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Onglet Emplacements."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and fournisseurs",
+      "intro": "Item forms depend on Unités and Fournisseurs master data. Créez those first (Inventory → Unités / Fournisseurs).",
+      "steps": [
+        "Ensure units and fournisseurs exist (see Unités and fournisseurs chapter).",
+        "On the item form, pick stock unit and default fournisseur when purchasing.",
+        "Save — purchases and recettes resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/fournisseurs.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Unités master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Fournisseurs master."
+        }
+      ]
     }
   ]
 }

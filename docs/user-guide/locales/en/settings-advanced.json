@@ -101,6 +101,61 @@
       ],
       "image": "settings-adv-printers.png",
       "caption": "Printers card."
+    },
+    {
+      "id": "backup-adv",
+      "title": "Backup and restore (admin)",
+      "steps": [
+        "Administrators use Backup / restore for venue-wide disaster recovery.",
+        "Schedule offline copies; restore only with change control."
+      ],
+      "image": "settings-adv-backup.png",
+      "caption": "Backup card for administrators.",
+      "fields": []
+    },
+    {
+      "id": "branding-adv",
+      "title": "Branding / theme (admin)",
+      "steps": [
+        "Set venue branding used on prints and guest display.",
+        "Align theme with brand guidelines for front-of-house terminals."
+      ],
+      "image": "settings-adv-branding.png",
+      "caption": "Branding for administrators.",
+      "fields": []
+    },
+    {
+      "id": "number-policy",
+      "title": "Number policy",
+      "intro": "Controls invoice / order number sequences and formatting.",
+      "steps": [
+        "Open Number policy.",
+        "Set prefixes, padding, and reset rules for document numbers.",
+        "Save before go-live so fiscal and accounting sequences stay stable."
+      ],
+      "image": "settings-adv-number-policy.png",
+      "caption": "Number policy card.",
+      "fields": [
+        {
+          "name": "Prefix / padding",
+          "effect": "How new invoice numbers are generated."
+        },
+        {
+          "name": "Reset rule",
+          "effect": "When sequences reset (never, daily, yearly)."
+        }
+      ]
+    },
+    {
+      "id": "pos-mode-adv",
+      "title": "POS mode and scale barcode",
+      "steps": [
+        "Confirm POS mode and scale barcode for retail terminals.",
+        "Document which devices use Quick Order vs floor Menu."
+      ],
+      "image": "settings-adv-pos-mode.png",
+      "caption": "POS mode / scale settings for admins.",
+      "fields": []
     }
   ]
 }

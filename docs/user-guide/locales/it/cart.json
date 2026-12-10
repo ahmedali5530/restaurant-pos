@@ -1,29 +1,86 @@
 {
-  "title": "Carrello",
-  "intro": "Il carrello contiene gli articoli del posto o dell’ordine. Da qui in cucina o al pagamento.",
+  "title": "Cart",
+  "intro": "The cart holds items for the current seat or guest. From the cart you send lines to the kitchen or open the full payment screen.",
   "sections": [
     {
       "id": "panel",
-      "title": "Pannello carrello",
-      "intro": "Righe nuove e già inviate.",
+      "title": "Cart panel",
+      "intro": "The right-hand cart lists new lines (not yet sent) and previously ordered lines for the open check.",
       "steps": [
-        "Nuove in alto; inviate sotto il separatore.",
-        "Tocca una riga per le azioni.",
-        "Usa i posti per dividere."
+        "New lines appear at the top; sent (old) lines appear below a separator.",
+        "Tap a line to select it for cart actions (quantity, hold, void new lines, etc.).",
+        "Use seats when splitting one table check across guests."
       ],
       "image": "cart-panel.png",
-      "caption": "Carrello."
+      "caption": "Cart panel with payment actions."
     },
     {
       "id": "actions",
-      "title": "Cucina, Paga, Annulla",
+      "title": "To kitchen, Pay now, Cancel",
       "steps": [
-        "In cucina salva e invia.",
-        "Paga ora apre il pagamento (capitolo Pagamento).",
-        "Annulla rimuove le righe nuove."
+        "To kitchen saves the order and sends new items to kitchen workflows/print when configured, then returns to the floor when tables are used.",
+        "Pay now saves the order if needed and opens the full payment screen (see the Payment chapter).",
+        "Cancel drops new cart lines (or returns) according to current cart rules."
       ],
       "image": "cart-payment-actions.png",
-      "caption": "Pulsanti azione."
+      "caption": "Cart action buttons (highlighted)."
+    },
+    {
+      "id": "hold-fire",
+      "title": "Trattieni and fire",
+      "intro": "Trattieni keeps selected new lines from cucina until you fire them. Invia sends held lines to cucina flusso di lavoros/print.",
+      "steps": [
+        "Seleziona one or more new cart lines.",
+        "Tocca Trattieni to mark them held (they stay on the check but are not sent).",
+        "When ready, select held lines and tap Invia to send to cucina."
+      ],
+      "image": "cart-hold-fire.png",
+      "caption": "Cart hold and fire actions.",
+      "fields": [
+        {
+          "name": "Trattieni",
+          "effect": "Marks selected new lines as held; skips cucina send until fire."
+        },
+        {
+          "name": "Invia",
+          "effect": "Sends held lines to cucina stages / KOT print."
+        }
+      ]
+    },
+    {
+      "id": "seats-copy",
+      "title": "Seats and copy",
+      "intro": "Seats split one table check across guests. Copy duplicates selected lines onto the current seat.",
+      "steps": [
+        "Use the Seat control to switch seats or add a new seat.",
+        "Seleziona lines and tap Copy to duplicate them on the active seat.",
+        "Send or pay when all seats are ready."
+      ],
+      "image": "cart-seats-copy.png",
+      "caption": "Seat selector and copy action.",
+      "fields": [
+        {
+          "name": "Seat",
+          "effect": "Active guest seat; new lines attach to this seat."
+        },
+        {
+          "name": "Copy",
+          "effect": "Duplicates selected cart lines onto the current seat."
+        }
+      ]
+    },
+    {
+      "id": "kot",
+      "title": "Send to cucina (KOT)",
+      "intro": "To cucina saves the order and routes new (non-held) lines to cucina stampantes and boards.",
+      "steps": [
+        "Conferma lines and seats.",
+        "Tocca To cucina.",
+        "New lines print/route per cucina assignment; you return to the floor when tables are used."
+      ],
+      "image": "cart-to-kitchen.png",
+      "caption": "To cucina action on the cart.",
+      "fields": []
     }
   ]
 }

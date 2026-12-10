@@ -1,0 +1,28 @@
+{
+  "title": "Cómo: Pantalla del cliente",
+  "intro": "Active customer display in Settings, launch/pair the second screen, show live cart totals.",
+  "sections": [
+    {
+      "id": "step-enable",
+      "title": "Paso 1 — Settings and ads",
+      "steps": [
+        "Settings → Pantalla del cliente → enable, configure idle ads.",
+        "Copy URL de emparejamiento."
+      ],
+      "image": "howto-cd-settings.png",
+      "caption": "Pantalla del cliente settings.",
+      "fields": []
+    },
+    {
+      "id": "step-pair",
+      "title": "Paso 2 — Pair and show cart",
+      "steps": [
+        "Open URL de emparejamiento on the second browser/monitor.",
+        "Agregue items on POS — display updates lines and total."
+      ],
+      "image": "howto-cd-paired.png",
+      "caption": "Paired customer display with live cart.",
+      "fields": []
+    }
+  ]
+}

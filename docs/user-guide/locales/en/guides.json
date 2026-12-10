@@ -1,6 +1,6 @@
 {
   "title": "POSR Documentation",
-  "intro": "Role-based guides for POSR. Choose a guide that matches your job: floor staff, manager, inventory, accounts, HR, or administrator.",
+  "intro": "Role-based guides for POSR. Choose a guide that matches your job: floor staff, manager, inventory, accounts, HR, administrator, or end-to-end how-tos.",
   "toc": "Guides",
   "openGuide": "Open guide",
   "statusReady": "Ready",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Administrator Guide",
       "intro": "Venue configuration: Manage, integrations, and advanced settings."
+    },
+    "howto": {
+      "title": "How-to Guide",
+      "intro": "End-to-end setup and reuse recipes that span Manage, Settings, and day-to-day screens."
     }
   }
 }

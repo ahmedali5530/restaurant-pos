@@ -1,0 +1,29 @@
+{
+  "title": "Как: От найма до зарплаты",
+  "intro": "Cost center → сотрудник → pay profile/rules → посещаемость → зарплата period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Шаг 1 — Organization and сотрудник",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Добавьте with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Шаг 2 — Attendance to зарплата run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

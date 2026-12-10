@@ -8,9 +8,7 @@ Maintain employee records and the organizational structure: departments and posi
 2. Add or edit employees with role, department, and contact details.
 3. Employee records feed attendance, leave, and payroll tabs.
 
-![Employees tab.](images/en/hr-employees-list.png)
-
-*Employees tab.*
+> _Screenshot pending: `hr-employees-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Departments
 
@@ -20,9 +18,7 @@ Departments group staff for reporting and cost allocation.
 2. Create departments that match how the venue organizes teams.
 3. Assign employees to departments on their employee form.
 
-![Departments tab.](images/en/hr-employees-departments.png)
-
-*Departments tab.*
+> _Screenshot pending: `hr-employees-departments.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Positions
 
@@ -30,9 +26,7 @@ Departments group staff for reporting and cost allocation.
 2. Define job titles used on employee records and schedules.
 3. Keep positions aligned with pay profiles when payroll is enabled.
 
-![Positions tab.](images/en/hr-employees-positions.png)
-
-*Positions tab.*
+> _Screenshot pending: `hr-employees-positions.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Employee form
 
@@ -56,9 +50,7 @@ Core HR record linking POS user, org structure, and employment dates.
 - **Employment type** — Hourly, salary, contract, etc. — aligns with pay profiles.
 - **Hire / termination date** — Service dates for tenure and eligibility.
 
-![Employee create/edit modal.](images/en/hr-form-employee.png)
-
-*Employee create/edit modal.*
+> _Screenshot pending: `hr-form-employee.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Department form
 
@@ -73,9 +65,7 @@ Core HR record linking POS user, org structure, and employment dates.
 - **Description** — Optional admin notes.
 - **Is active** — Inactive departments are hidden from new assignments.
 
-![Department form.](images/en/hr-form-department.png)
-
-*Department form.*
+> _Screenshot pending: `hr-form-department.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Position form
 
@@ -91,6 +81,4 @@ Core HR record linking POS user, org structure, and employment dates.
 - **Default cost center** — Pre-filled on schedules for this position.
 - **Is active** — Retire titles no longer hired against.
 
-![Position form.](images/en/hr-form-position.png)
-
-*Position form.*
+> _Screenshot pending: `hr-form-position.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

@@ -1,0 +1,28 @@
+{
+  "title": "Как: От рецепта к производству",
+  "intro": "Единицы/поставщикs/items → рецепт → производство run → кухня сверка.",
+  "sections": [
+    {
+      "id": "step-master",
+      "title": "Шаг 1 — Master data and рецепт",
+      "steps": [
+        "Inventory → Единицы / Поставщики / Items.",
+        "Recipes → create рецепт linking finished item to ingredients."
+      ],
+      "image": "howto-inv-recipe.png",
+      "caption": "Recipe setup from master data.",
+      "fields": []
+    },
+    {
+      "id": "step-produce",
+      "title": "Шаг 2 — Production and сверка",
+      "steps": [
+        "Production → run a batch; review history.",
+        "Кухня сверка → generate, count, verify."
+      ],
+      "image": "howto-inv-production.png",
+      "caption": "Production run and сверка.",
+      "fields": []
+    }
+  ]
+}

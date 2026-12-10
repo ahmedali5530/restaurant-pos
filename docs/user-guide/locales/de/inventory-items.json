@@ -1,40 +1,62 @@
 {
-  "title": "Artikel und Stammdaten",
-  "intro": "Artikel, Kategorien und Standorte für Bewertung und Belege pflegen.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Artikel",
+      "title": "Items",
       "steps": [
-        "Tab Artikel öffnen.",
-        "Artikel mit Code, Einheit und Lieferanten anlegen.",
-        "Artikel erscheinen in Einkäufen, Ausgaben und Übersicht."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Artikel-Wartungstabelle."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Artikelkategorien",
-      "intro": "Kategorien gruppieren Artikel für Filter und Berichte.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Tab Artikelkategorien öffnen.",
-        "Kategorien für Küche und Lager anlegen.",
-        "Im Artikelformular zuweisen."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Tab Artikelkategorien."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Standorte",
+      "title": "Locations",
       "steps": [
-        "Tab Standorte öffnen.",
-        "Lager, Kühlschränke oder Küchen definieren.",
-        "Belege referenzieren immer einen Standort."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Tab Standorte."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and Lieferants",
+      "intro": "Item forms depend on Einheiten and Lieferanten master data. Erstellen Sie those first (Inventory → Einheiten / Lieferanten).",
+      "steps": [
+        "Ensure units and Lieferants exist (see Einheiten and Lieferants chapter).",
+        "On the item form, pick stock unit and default Lieferant when purchasing.",
+        "Save — purchases and Rezepts resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/Lieferants.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Einheiten master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Lieferanten master."
+        }
+      ]
     }
   ]
 }

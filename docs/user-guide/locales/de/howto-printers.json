@@ -1,0 +1,82 @@
+{
+  "title": "How-to: Drucker end-to-end",
+  "intro": "Erstellen Sie Druckers in Manage, define print layouts, attach Druckers to Küches, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Druckers and print settings, Küches, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Schritt 1 — Fügen Sie hinzu a Drucker in Manage",
+      "steps": [
+        "Öffnen Sie Manage → Druckers.",
+        "Fügen Sie hinzu a Drucker with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Druckers — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored Drucker record reused by Küches and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Schritt 2 — Print settings (document types)",
+      "steps": [
+        "Öffnen Sie Manage → Print settings.",
+        "Konfigurieren Sie Temp, Final, Küche, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Schritt 3 — Attach Drucker to a Küche",
+      "steps": [
+        "Öffnen Sie Manage → Küches and edit (or create) a Küche.",
+        "Assign the Drucker for Küche tickets.",
+        "Bestätigen Sie categories/dishes route to this Küche."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Küche form with Drucker attached.",
+      "fields": [
+        {
+          "name": "Drucker",
+          "effect": "Küche KOT device; uses the Manage Drucker record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Schritt 4 — Assign print types in Settings",
+      "steps": [
+        "Öffnen Sie Einstellungen → Default Druckers.",
+        "Optionally enable system Druckers for this browser.",
+        "Assign Druckers for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Speichern."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → Druckers assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical Drucker handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Schritt 5 — Verify with KOT or bill",
+      "steps": [
+        "Öffnen Sie Menü, add a dish that routes to the Küche, tap To Küche — confirm KOT prints.",
+        "Or open Payment and print temp / complete for Endbeleg.",
+        "If nothing prints, re-check Küche Drucker, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to Küche or print bill.",
+      "fields": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Comment : Étages et service à table",
+  "intro": "Build floors and tables, enable table selection, take a dine-in order, and pay.",
+  "sections": [
+    {
+      "id": "step-floor",
+      "title": "Étape 1 — Floors and tables",
+      "steps": [
+        "Manage → Floors → add a floor.",
+        "Manage → Tables → add tables with covers capacity.",
+        "Recharger le cache."
+      ],
+      "image": "howto-floors-setup.png",
+      "caption": "Floors and tables in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-settings",
+      "title": "Étape 2 — Table selection Settings",
+      "steps": [
+        "Settings → ensure table selection is not hidden.",
+        "Staff open Menu to the floor plan."
+      ],
+      "image": "howto-floors-settings.png",
+      "caption": "Table selection visible for dine-in.",
+      "fields": []
+    },
+    {
+      "id": "step-order-pay",
+      "title": "Étape 3 — Order and pay",
+      "steps": [
+        "Touchez a table, enter covers if prompted, add dishes.",
+        "To cuisine and/or Pay now → Complete."
+      ],
+      "image": "howto-floors-order.png",
+      "caption": "Dine-in order on a table.",
+      "fields": []
+    }
+  ]
+}

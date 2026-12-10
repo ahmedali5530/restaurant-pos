@@ -1,40 +1,62 @@
 {
-  "title": "Artikelen en stamgegevens",
-  "intro": "Beheer artikelen, categorieën en locaties voor waardering en documenten.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Artikelen",
+      "title": "Items",
       "steps": [
-        "Open tabblad Artikelen.",
-        "Maak of bewerk artikelen met code, eenheid en leveranciers.",
-        "Artikelen verschijnen in inkopen, uitgiftes en samenvatting."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Artikelen onderhoudstabel."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Artikelcategorieën",
-      "intro": "Categorieën groeperen artikelen voor filters en rapporten.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Open Artikelcategorieën.",
-        "Voeg categorieën toe voor keuken en magazijn.",
-        "Wijs toe op het artikelformulier."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Tabblad Artikelcategorieën."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Locaties",
+      "title": "Locations",
       "steps": [
-        "Open Locaties.",
-        "Definieer magazijnen, koelkasten of keukens.",
-        "Documenten verwijzen altijd naar een locatie."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Tabblad Locaties."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and leveranciers",
+      "intro": "Item forms depend on Eenheden and Leveranciers master data. Maak those first (Inventory → Eenheden / Leveranciers).",
+      "steps": [
+        "Ensure units and leveranciers exist (see Eenheden and leveranciers chapter).",
+        "On the item form, pick stock unit and default leverancier when purchasing.",
+        "Save — purchases and recepts resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/leveranciers.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Eenheden master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Leveranciers master."
+        }
+      ]
     }
   ]
 }

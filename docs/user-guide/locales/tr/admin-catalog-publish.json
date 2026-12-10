@@ -1,0 +1,28 @@
+{
+  "title": "Katalog yayınlama",
+  "intro": "Manage → Katalog yayınlama (env-gated) pushes HQ catalog changes to branches. The tab appears only when the build includes catalog_publish.",
+  "sections": [
+    {
+      "id": "panel",
+      "title": "Publish panel",
+      "steps": [
+        "Manage’i açın → Katalog yayınlama when the tab is visible.",
+        "Gözden geçirin: pending catalog changes.",
+        "Publish to selected branches or environments.",
+        "If the tab is missing, catalog publish is disabled for this build — skip this chapter."
+      ],
+      "image": "admin-catalog-publish.png",
+      "caption": "Katalog yayınlama panel (when enabled).",
+      "fields": [
+        {
+          "name": "Target branches",
+          "effect": "Which venues receive the published catalog snapshot."
+        },
+        {
+          "name": "Publish",
+          "effect": "Pushes HQ menu/master data to selected branches."
+        }
+      ]
+    }
+  ]
+}

@@ -1,41 +1,54 @@
 {
-  "title": "نظرة عامة على الإدارة",
-  "intro": "الإدارة هي مركز إعداد المكان: أطباق وقوائم وطوابق ومستخدمين وضرائب وخصومات ومطابخ وطابعات.",
+  "title": "Manage overview",
+  "intro": "Manage is the administrator hub for venue configuration. Open it from the sidebar to maintain dishes, menus, floors, users, taxes, discounts, kitchens, printers, and more.",
   "sections": [
     {
       "id": "open",
-      "title": "فتح الإدارة",
+      "title": "Open Manage",
       "steps": [
-        "سجّل الدخول بمستخدم له صلاحية مدير.",
-        "اضغط الإدارة في الشريط الجانبي.",
-        "تفتح الشاشة على تبويب الأطباق افتراضياً."
+        "Sign in with a user that has administrator access.",
+        "Tap Manage in the sidebar (gear icon area for admin roles).",
+        "The screen opens on the Dishes tab by default."
       ],
       "image": "admin-overview.png",
-      "caption": "شاشة الإدارة مع شريط التبويب."
+      "caption": "Manage screen with tab bar and content panel."
     },
     {
       "id": "tabs",
-      "title": "التنقل بين التبويبات",
-      "intro": "التبويبات تجمع الإعدادات ذات الصلة. قد يتطلب التبديل PIN مدير.",
+      "title": "Tab navigation",
+      "intro": "Tabs group related settings. Switching tabs may require manager PIN approval depending on your role.",
       "steps": [
-        "مرّر شريط التبويب أفقياً.",
-        "التبويبات تشمل القوائم والصالة والعروض والمطبخ والطباعة والدفع والمستخدمين.",
-        "كل تبويب يفتح جدول صيانته.",
-        "التبويب المحدد مميّز."
+        "Scroll the tab bar horizontally when many tabs are visible.",
+        "Tabs cover menus, floor plan, promotions, kitchen routing, printing, payments, and users.",
+        "Each tab opens its own maintenance table or form list.",
+        "The selected tab is highlighted with the primary gradient."
       ],
       "image": "admin-tabs.png",
-      "caption": "شريط تبويبات الإدارة."
+      "caption": "Manage tab bar."
     },
     {
       "id": "dishes",
-      "title": "تبويب الأطباق (افتراضي)",
+      "title": "Dishes tab (default)",
       "steps": [
-        "الأطباق يعرض كل صنف قابل للبيع.",
-        "استخدم إضافة أو تعديل أو استيراد عند السماح.",
-        "البحث والترقيم يساعدان في القوائم الكبيرة."
+        "Dishes lists every sellable item with number, name, and price.",
+        "Use Add, Edit, Import, or bulk actions when your role allows.",
+        "Search and pagination help find items in large menus."
       ],
       "image": "admin-dishes.png",
-      "caption": "جدول صيانة الأطباق."
+      "caption": "Dishes maintenance table."
+    },
+    {
+      "id": "new-tabs",
+      "title": "Additional Manage tabs",
+      "intro": "Beyond menus and users, Manage includes التوفر, QR Ordering, تنبيهات الأمان, and نشر الكتالوج (when enabled).",
+      "steps": [
+        "Scroll the Manage tab bar to find التوفر, QR Ordering, تنبيهات الأمان.",
+        "Open نشر الكتالوج only when your build shows the tab.",
+        "See the dedicated chapters for each tab."
+      ],
+      "image": "admin-tabs-wave11.png",
+      "caption": "Manage tab bar including Wave 11 tabs.",
+      "fields": []
     }
   ]
 }

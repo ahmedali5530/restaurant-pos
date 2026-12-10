@@ -1,0 +1,30 @@
+{
+  "title": "How-to: Remote-Zahlungen",
+  "intro": "Konfigurieren Sie a Remote Zahlungsart with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "Schritt 1 — Zahlungsart + gateway",
+      "steps": [
+        "Manage → Zahlungsarts → Fügen Sie hinzu kind Remote.",
+        "Wählen Sie gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/Rabatts if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "Remote Zahlungsart in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "Schritt 2 — Take payment on a check",
+      "steps": [
+        "Öffnen Sie Zahlung on an order.",
+        "Wählen Sie the Remote type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "Remote tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

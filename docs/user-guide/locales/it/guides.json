@@ -1,6 +1,6 @@
 {
   "title": "Documentazione POSR",
-  "intro": "Guide per ruolo in POSR. Scegli la guida adatta al tuo lavoro: sala, manager, magazzino, contabilità, HR o amministratore.",
+  "intro": "Guide per ruolo di POSR. Scegli la guida del tuo ruolo: sala, manager, magazzino, contabilità, HR, amministratore o guide pratiche.",
   "toc": "Guide",
   "openGuide": "Apri guida",
   "statusReady": "Pronta",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Guida amministratore",
       "intro": "Configurazione del locale: Manage, integrazioni e impostazioni avanzate."
+    },
+    "howto": {
+      "title": "Guida pratica",
+      "intro": "Ricette di configurazione end-to-end tra Manage, Impostazioni e schermate quotidiane."
     }
   }
 }

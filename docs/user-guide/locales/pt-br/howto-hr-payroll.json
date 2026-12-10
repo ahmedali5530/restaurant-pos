@@ -1,0 +1,29 @@
+{
+  "title": "Como: Da contratação à folha",
+  "intro": "Cost center → funcionário → pay profile/rules → frequência → folha de pagamento period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Passo 1 — Organization and funcionário",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Adicione with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Passo 2 — Attendance to folha de pagamento run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

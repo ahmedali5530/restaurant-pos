@@ -8,9 +8,7 @@ Configure what appears on the ordering screen: dishes, menu groupings, and categ
 2. Create or edit dishes with price, categories, modifiers, and recipes.
 3. Import CSV files for bulk dish or ingredient updates when needed.
 
-![Dishes tab.](images/en/admin-menus-dishes.png)
-
-*Dishes tab.*
+> _Screenshot pending: `admin-menus-dishes.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Menus
 
@@ -20,9 +18,7 @@ Menus control which dishes are visible on each service period or channel.
 2. Assign dishes to menus and set availability windows.
 3. Save changes so floor staff see updated items on the Menu screen.
 
-![Menus tab.](images/en/admin-menus-menus.png)
-
-*Menus tab.*
+> _Screenshot pending: `admin-menus-menus.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Categories
 
@@ -30,9 +26,7 @@ Menus control which dishes are visible on each service period or channel.
 2. Group dishes for navigation on the ordering screen.
 3. Reorder categories to match how staff browse the menu.
 
-![Categories tab.](images/en/admin-menus-categories.png)
-
-*Categories tab.*
+> _Screenshot pending: `admin-menus-categories.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Modifier groups
 
@@ -42,9 +36,7 @@ Modifier groups define optional add-ons, sizes, and nested choices shown when st
 2. Create groups with modifiers, prices, and optional next-group rules.
 3. Assign groups to dishes so the cart shows the correct customization flow.
 
-![Modifier groups tab.](images/en/admin-modifier-groups.png)
-
-*Modifier groups tab.*
+> _Screenshot pending: `admin-modifier-groups.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Dish form
 
@@ -64,9 +56,7 @@ Dishes are sellable items with price, categories, modifiers, recipes, and kitche
 - **Recipe lines** — Inventory depletion when the dish is sold.
 - **Kitchen / workflow** — Routes KOT printing and prep stages.
 
-![Dish maintenance form.](images/en/admin-menus-dish-form.png)
-
-*Dish maintenance form.*
+> _Screenshot pending: `admin-menus-dish-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Menu form
 
@@ -84,9 +74,7 @@ Menus time-box which categories appear on POS (e.g. lunch vs. dinner).
 - **Ends on next day** — Allows service past midnight into the next calendar day.
 - **Active** — Inactive menus are hidden from POS.
 
-![Menu form with service hours.](images/en/admin-menus-menu-form.png)
-
-*Menu form with service hours.*
+> _Screenshot pending: `admin-menus-menu-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Category form
 
@@ -100,9 +88,7 @@ Menus time-box which categories appear on POS (e.g. lunch vs. dinner).
 - **Priority** — Sort order among sibling categories.
 - **Show in menu** — When off, category is hidden from customer-facing menu views.
 
-![Category form.](images/en/admin-menus-category-form.png)
-
-*Category form.*
+> _Screenshot pending: `admin-menus-category-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Modifier group form
 
@@ -122,6 +108,4 @@ Groups define modifiers, prices, and nested follow-up groups per choice.
 - **Allowed next groups** — Which modifier groups open after this choice (nested flow).
 - **Next group overrides** — Per nested group: override nested modifier price or hide items.
 
-![Modifier group form with nested groups.](images/en/admin-menus-modifier-group-form.png)
-
-*Modifier group form with nested groups.*
+> _Screenshot pending: `admin-menus-modifier-group-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

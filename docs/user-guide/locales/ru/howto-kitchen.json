@@ -1,0 +1,41 @@
+{
+  "title": "Как: Кухонные станции",
+  "intro": "Создайте a кухня, define workflow stages, assign menu routing and принтерs, then run a ticket on the Кухня board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Шаг 1 — Создайте кухня and workflow",
+      "steps": [
+        "Manage → Кухняs → Добавьте кухня (name, принтер).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the workflow to the кухня."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Кухня and workflow setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Шаг 2 — Route categories or dishes",
+      "steps": [
+        "On the кухня (or dish/category), assign which items print/route here.",
+        "Обновить кэш on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the кухня.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Шаг 3 — Завершите a ticket on the board",
+      "steps": [
+        "From Menu, send an item To кухня.",
+        "Open Кухня in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Кухня board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

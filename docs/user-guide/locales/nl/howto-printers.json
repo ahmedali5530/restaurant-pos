@@ -1,0 +1,82 @@
+{
+  "title": "How-to: Printers end-to-end",
+  "intro": "Maak printers in Manage, define print layouts, attach printers to keukens, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Printers and print settings, Keukens, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Stap 1 — Voeg toe a printer in Manage",
+      "steps": [
+        "Open Manage → Printers.",
+        "Voeg toe a printer with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Printers — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored printer record reused by keukens and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Stap 2 — Print settings (document types)",
+      "steps": [
+        "Open Manage → Print settings.",
+        "Configureer Temp, Final, Keuken, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Stap 3 — Attach printer to a keuken",
+      "steps": [
+        "Open Manage → Keukens and edit (or create) a keuken.",
+        "Assign the printer for keuken tickets.",
+        "Bevestig categories/dishes route to this keuken."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Keuken form with printer attached.",
+      "fields": [
+        {
+          "name": "Printer",
+          "effect": "Keuken KOT device; uses the Manage printer record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Stap 4 — Assign print types in Settings",
+      "steps": [
+        "Open Instellingen → Default printers.",
+        "Optionally enable system printers for this browser.",
+        "Assign printers for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Opslaan."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → printers assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical printer handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Stap 5 — Verify with KOT or bill",
+      "steps": [
+        "Open Menu, add a dish that routes to the keuken, tap To keuken — confirm KOT prints.",
+        "Or open Payment and print temp / complete for eindbon.",
+        "If nothing prints, re-check keuken printer, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to keuken or print bill.",
+      "fields": []
+    }
+  ]
+}

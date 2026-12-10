@@ -1,41 +1,54 @@
 {
-  "title": "Panoramica Gestione",
-  "intro": "Gestione è l'hub per piatti, menu, piani, utenti, tasse, sconti, cucine e stampanti.",
+  "title": "Manage overview",
+  "intro": "Manage is the administrator hub for venue configuration. Open it from the sidebar to maintain dishes, menus, floors, users, taxes, discounts, kitchens, printers, and more.",
   "sections": [
     {
       "id": "open",
-      "title": "Apri Gestione",
+      "title": "Open Manage",
       "steps": [
-        "Accedi con accesso amministratore.",
-        "Tocca Gestione nella barra laterale.",
-        "Si apre sulla scheda Piatti."
+        "Sign in with a user that has administrator access.",
+        "Tap Manage in the sidebar (gear icon area for admin roles).",
+        "The screen opens on the Dishes tab by default."
       ],
       "image": "admin-overview.png",
-      "caption": "Schermata Gestione con schede."
+      "caption": "Manage screen with tab bar and content panel."
     },
     {
       "id": "tabs",
-      "title": "Navigazione schede",
-      "intro": "Le schede raggruppano impostazioni correlate. Il cambio può richiedere PIN manager.",
+      "title": "Tab navigation",
+      "intro": "Tabs group related settings. Switching tabs may require manager PIN approval depending on your role.",
       "steps": [
-        "Scorri orizzontalmente con molte schede.",
-        "Le schede coprono menu, sala, promozioni, cucina, stampa, pagamenti e utenti.",
-        "Ogni scheda apre la sua tabella.",
-        "La scheda attiva è evidenziata."
+        "Scroll the tab bar horizontally when many tabs are visible.",
+        "Tabs cover menus, floor plan, promotions, kitchen routing, printing, payments, and users.",
+        "Each tab opens its own maintenance table or form list.",
+        "The selected tab is highlighted with the primary gradient."
       ],
       "image": "admin-tabs.png",
-      "caption": "Barra schede Gestione."
+      "caption": "Manage tab bar."
     },
     {
       "id": "dishes",
-      "title": "Scheda Piatti (predefinita)",
+      "title": "Dishes tab (default)",
       "steps": [
-        "Piatti elenca articoli vendibili.",
-        "Usa Aggiungi, Modifica, Importa se consentito.",
-        "Ricerca e paginazione per menu grandi."
+        "Dishes lists every sellable item with number, name, and price.",
+        "Use Add, Edit, Import, or bulk actions when your role allows.",
+        "Search and pagination help find items in large menus."
       ],
       "image": "admin-dishes.png",
-      "caption": "Tabella manutenzione piatti."
+      "caption": "Dishes maintenance table."
+    },
+    {
+      "id": "new-tabs",
+      "title": "Additional Manage tabs",
+      "intro": "Beyond menus and users, Manage includes Disponibilità, QR Ordering, Avvisi di sicurezza, and Pubblicazione catalogo (when enabled).",
+      "steps": [
+        "Scroll the Manage tab bar to find Disponibilità, QR Ordering, Avvisi di sicurezza.",
+        "Open Pubblicazione catalogo only when your build shows the tab.",
+        "See the dedicated chapters for each tab."
+      ],
+      "image": "admin-tabs-wave11.png",
+      "caption": "Manage tab bar including Wave 11 tabs.",
+      "fields": []
     }
   ]
 }

@@ -8,9 +8,7 @@ Review posted activity and period balances: general ledger detail, trial balance
 2. Filter by account and date range to inspect posted lines.
 3. Use this view to drill into journal activity for an account.
 
-![General ledger tab.](images/en/accounts-ledger.png)
-
-*General ledger tab.*
+> _Screenshot pending: `accounts-ledger.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Trial balance
 
@@ -20,9 +18,7 @@ Trial balance lists debit and credit totals by account for a period.
 2. Choose the period or as-of date your venue uses.
 3. Confirm debits equal credits before relying on statements.
 
-![Trial balance tab.](images/en/accounts-trial-balance.png)
-
-*Trial balance tab.*
+> _Screenshot pending: `accounts-trial-balance.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Balance sheet
 
@@ -30,9 +26,7 @@ Trial balance lists debit and credit totals by account for a period.
 2. Review assets, liabilities, and equity for the selected date.
 3. Other statement tabs (Profit & loss, Cash flow) follow the same pattern.
 
-![Balance sheet tab.](images/en/accounts-balance-sheet.png)
-
-*Balance sheet tab.*
+> _Screenshot pending: `accounts-balance-sheet.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Profit & loss
 
@@ -43,9 +37,7 @@ Income statement for the selected period: revenue, cost of sales, and operating 
 3. Expand account groups to review category totals.
 4. Export or print when the period is closed.
 
-![Profit & loss statement tab.](images/en/accounts-profit-loss.png)
-
-*Profit & loss statement tab.*
+> _Screenshot pending: `accounts-profit-loss.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Cash flow
 
@@ -56,6 +48,38 @@ Summarizes cash movement from operations, investing, and financing for the perio
 3. Review opening balance, net change, and closing cash position.
 4. Use alongside P&L to explain cash vs. accrual differences.
 
-![Cash flow statement tab.](images/en/accounts-cash-flow.png)
+> _Screenshot pending: `accounts-cash-flow.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
-*Cash flow statement tab.*
+### Customer statement
+
+AR statement for a customer account: opening balance, movements, closing balance.
+
+1. Open Accounts → Customer statement.
+2. Select account code / customer and date range.
+3. Review lines and print or export when needed.
+
+**Fields**
+
+- **Account** — Customer / AR account to statement.
+- **Date range** — Period for opening/closing balance and lines.
+
+![Customer statement tab.](images/en/accounts-customer-statement.png)
+
+*Customer statement tab.*
+
+### Supplier statement
+
+AP statement for a supplier account.
+
+1. Open Accounts → Supplier statement.
+2. Select supplier account and period.
+3. Reconcile against vendor invoices and payments.
+
+**Fields**
+
+- **Account** — Supplier / AP account to statement.
+- **Date range** — Statement period.
+
+![Supplier statement tab.](images/en/accounts-supplier-statement.png)
+
+*Supplier statement tab.*

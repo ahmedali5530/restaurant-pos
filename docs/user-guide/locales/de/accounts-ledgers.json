@@ -1,5 +1,5 @@
 {
-  "title": "Konten, GuV und Cashflow",
+  "title": "Ledgers, P&L, and cash flow",
   "intro": "Review posted activity and period balances: general ledger detail, trial balance, and balance sheet.",
   "sections": [
     {
@@ -38,31 +38,75 @@
     },
     {
       "id": "profit-loss",
-      "title": "Gewinn- und Verlustrechnung",
-      "intro": "Ergebnisrechnung für den gewählten Zeitraum: Umsatz, Wareneinsatz und Betriebsaufwendungen.",
+      "title": "Profit & loss",
+      "intro": "Income statement for the selected period: revenue, cost of sales, and operating expenses.",
       "steps": [
-        "Öffnen Sie Konten und die GuV-Registerkarte.",
-        "Setzen Sie Datumsbereich oder Periode für Ihren Berichtszyklus.",
-        "Klappen Sie Kontogruppen auf für Kategorien-Summen.",
-        "Exportieren oder drucken Sie nach Periodenabschluss."
+        "Open Accounts and the Profit & loss tab.",
+        "Set the date range or period to match your reporting cycle.",
+        "Expand account groups to review category totals.",
+        "Export or print when the period is closed."
       ],
       "image": "accounts-profit-loss.png",
-      "caption": "Registerkarte Gewinn- und Verlustrechnung.",
+      "caption": "Profit & loss statement tab.",
       "fields": []
     },
     {
       "id": "cash-flow",
-      "title": "Kapitalflussrechnung",
-      "intro": "Fasst operative, Investitions- und Finanzierungs-Cashflows der Periode zusammen.",
+      "title": "Cash flow",
+      "intro": "Summarizes cash movement from operations, investing, and financing for the period.",
       "steps": [
-        "Öffnen Sie die Kapitalfluss-Registerkarte in Konten.",
-        "Wählen Sie dieselbe Periode wie andere Berichte.",
-        "Prüfen Sie Anfangsbestand, Nettoänderung und Endbestand.",
-        "Nutzen Sie neben GuV zur Erklärung von Cash vs. Accrual."
+        "Open the Cash flow tab in Accounts.",
+        "Choose the same period used for other statements.",
+        "Review opening balance, net change, and closing cash position.",
+        "Use alongside P&L to explain cash vs. accrual differences."
       ],
       "image": "accounts-cash-flow.png",
-      "caption": "Registerkarte Kapitalflussrechnung.",
+      "caption": "Cash flow statement tab.",
       "fields": []
+    },
+    {
+      "id": "customer-statement",
+      "title": "Customer statement",
+      "intro": "AR statement for a customer account: opening balance, movements, closing balance.",
+      "steps": [
+        "Öffnen Sie Buchhaltung → Customer statement.",
+        "Wählen Sie account code / customer and date range.",
+        "Prüfen Sie lines and print or export when needed."
+      ],
+      "image": "accounts-customer-statement.png",
+      "caption": "Customer statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Customer / AR account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Period for opening/closing balance and lines."
+        }
+      ]
+    },
+    {
+      "id": "supplier-statement",
+      "title": "Supplier statement",
+      "intro": "AP statement for a Lieferant account.",
+      "steps": [
+        "Öffnen Sie Buchhaltung → Supplier statement.",
+        "Wählen Sie Lieferant account and period.",
+        "Reconcile against vendor invoices and payments."
+      ],
+      "image": "accounts-supplier-statement.png",
+      "caption": "Supplier statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Supplier / AP account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Statement period."
+        }
+      ]
     }
   ]
 }

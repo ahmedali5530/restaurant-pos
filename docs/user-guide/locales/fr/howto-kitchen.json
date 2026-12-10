@@ -1,0 +1,41 @@
+{
+  "title": "Comment : Stations cuisine",
+  "intro": "Créez a cuisine, define workflow stages, assign menu routing and imprimantes, then run a ticket on the Cuisine board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Étape 1 — Créez cuisine and workflow",
+      "steps": [
+        "Manage → Cuisines → Ajoutez cuisine (name, imprimante).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the workflow to the cuisine."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Cuisine and workflow setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Étape 2 — Route categories or dishes",
+      "steps": [
+        "On the cuisine (or dish/category), assign which items print/route here.",
+        "Recharger le cache on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the cuisine.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Étape 3 — Terminez a ticket on the board",
+      "steps": [
+        "From Menu, send an item To cuisine.",
+        "Open Cuisine in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Cuisine board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

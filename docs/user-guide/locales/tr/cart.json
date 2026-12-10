@@ -1,29 +1,86 @@
 {
-  "title": "Sepet",
-  "intro": "Sepet mevcut misafirin kalemlerini tutar. Mutfağa gönderin veya ödeme ekranını açın.",
+  "title": "Cart",
+  "intro": "The cart holds items for the current seat or guest. From the cart you send lines to the kitchen or open the full payment screen.",
   "sections": [
     {
       "id": "panel",
-      "title": "Sepet paneli",
-      "intro": "Yeni ve gönderilmiş satırlar.",
+      "title": "Cart panel",
+      "intro": "The right-hand cart lists new lines (not yet sent) and previously ordered lines for the open check.",
       "steps": [
-        "Yeniler üstte; gönderilenler ayırıcının altında.",
-        "Eylem için satıra dokunun.",
-        "Bölmek için koltukları kullanın."
+        "New lines appear at the top; sent (old) lines appear below a separator.",
+        "Tap a line to select it for cart actions (quantity, hold, void new lines, etc.).",
+        "Use seats when splitting one table check across guests."
       ],
       "image": "cart-panel.png",
-      "caption": "Sepet."
+      "caption": "Cart panel with payment actions."
     },
     {
       "id": "actions",
-      "title": "Mutfak, Öde, İptal",
+      "title": "To kitchen, Pay now, Cancel",
       "steps": [
-        "Mutfağa kaydeder ve gönderir.",
-        "Şimdi öde ödeme ekranını açar (Ödeme bölümü).",
-        "İptal yeni satırları kurallara göre siler."
+        "To kitchen saves the order and sends new items to kitchen workflows/print when configured, then returns to the floor when tables are used.",
+        "Pay now saves the order if needed and opens the full payment screen (see the Payment chapter).",
+        "Cancel drops new cart lines (or returns) according to current cart rules."
       ],
       "image": "cart-payment-actions.png",
-      "caption": "Eylem düğmeleri."
+      "caption": "Cart action buttons (highlighted)."
+    },
+    {
+      "id": "hold-fire",
+      "title": "Beklet and fire",
+      "intro": "Beklet keeps selected new lines from mutfak until you fire them. Gönder sends held lines to mutfak iş akışıs/print.",
+      "steps": [
+        "Seçin: one or more new cart lines.",
+        "Dokunun: Beklet to mark them held (they stay on the check but are not sent).",
+        "When ready, select held lines and tap Gönder to send to mutfak."
+      ],
+      "image": "cart-hold-fire.png",
+      "caption": "Cart hold and fire actions.",
+      "fields": [
+        {
+          "name": "Beklet",
+          "effect": "Marks selected new lines as held; skips mutfak send until fire."
+        },
+        {
+          "name": "Gönder",
+          "effect": "Sends held lines to mutfak stages / KOT print."
+        }
+      ]
+    },
+    {
+      "id": "seats-copy",
+      "title": "Seats and copy",
+      "intro": "Seats split one table check across guests. Copy duplicates selected lines onto the current seat.",
+      "steps": [
+        "Use the Seat control to switch seats or add a new seat.",
+        "Seçin: lines and tap Copy to duplicate them on the active seat.",
+        "Send or pay when all seats are ready."
+      ],
+      "image": "cart-seats-copy.png",
+      "caption": "Seat selector and copy action.",
+      "fields": [
+        {
+          "name": "Seat",
+          "effect": "Active guest seat; new lines attach to this seat."
+        },
+        {
+          "name": "Copy",
+          "effect": "Duplicates selected cart lines onto the current seat."
+        }
+      ]
+    },
+    {
+      "id": "kot",
+      "title": "Send to mutfak (KOT)",
+      "intro": "To mutfak saves the order and routes new (non-held) lines to mutfak yazıcıs and boards.",
+      "steps": [
+        "Onaylayın: lines and seats.",
+        "Dokunun: To mutfak.",
+        "New lines print/route per mutfak assignment; you return to the floor when tables are used."
+      ],
+      "image": "cart-to-kitchen.png",
+      "caption": "To mutfak action on the cart.",
+      "fields": []
     }
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "title": "Как: Скидки и купоны",
+  "intro": "Создайте скидка rules and permissions, add a купон, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "Шаг 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "Создайте a скидка category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "Шаг 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → Добавьте code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "Завершите payment; check скидка reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

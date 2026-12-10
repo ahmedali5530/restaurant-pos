@@ -10,9 +10,7 @@ Kitchens group dishes and link to printers for kitchen tickets.
 2. Create kitchen stations (e.g. Grill, Bar, Pastry).
 3. Assign dishes and printers so tickets route to the correct station.
 
-![Kitchens maintenance table.](images/en/admin-kitchens.png)
-
-*Kitchens maintenance table.*
+> _Screenshot pending: `admin-kitchens.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Workflows
 
@@ -22,9 +20,7 @@ Workflows define order-status steps used by kitchen and order-display screens.
 2. Create or edit workflow steps and transitions.
 3. Link workflows to order types or kitchens as required by your venue setup.
 
-![Workflows tab.](images/en/admin-workflows.png)
-
-*Workflows tab.*
+> _Screenshot pending: `admin-workflows.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Kitchen form
 
@@ -41,9 +37,7 @@ Kitchens route dishes to printers and inventory locations.
 - **Printers** — Devices that print tickets for this kitchen.
 - **Items (dishes)** — Dishes routed to this station.
 
-![Kitchen station form.](images/en/admin-kitchen-kitchen-form.png)
-
-*Kitchen station form.*
+> _Screenshot pending: `admin-kitchen-kitchen-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Workflow form
 
@@ -60,6 +54,4 @@ Workflows chain kitchen stages for order display and bump bars.
 - **Stages** — Ordered prep steps (e.g. Grill → Expo).
 - **Stage kitchen** — Which station owns each stage for routing and KPIs.
 
-![Workflow stages editor.](images/en/admin-kitchen-workflow-form.png)
-
-*Workflow stages editor.*
+> _Screenshot pending: `admin-kitchen-workflow-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

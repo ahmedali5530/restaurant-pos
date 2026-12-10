@@ -1,0 +1,29 @@
+{
+  "title": "Comment : De l’embauche à la paie",
+  "intro": "Cost center → employé → pay profile/rules → présence → paie period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Étape 1 — Organization and employé",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Ajoutez with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Étape 2 — Attendance to paie run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

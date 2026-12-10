@@ -1,134 +1,134 @@
 {
-  "title": "Ajustes",
-  "intro": "Las preferencias operativas del dispositivo y del local están en Ajustes. Ábralos con el icono de llave inglesa al final de la barra lateral izquierda tras iniciar sesión. Algunas tarjetas solo afectan a este navegador; otras son globales y pueden requerir PIN de gerente al guardar.",
+  "title": "Settings",
+  "intro": "Device and venue operational preferences live on Settings. Open Settings with the wrench button at the bottom of the left sidebar after you sign in. Some cards apply only to this browser; others are global and may require manager PIN approval when saving.",
   "sections": [
     {
       "id": "open",
-      "title": "Abrir Ajustes",
+      "title": "Open Settings",
       "steps": [
-        "Inicie sesión con un usuario que pueda acceder a Ajustes.",
-        "En la barra lateral izquierda, pulse el botón de llave inglesa.",
-        "La página muestra tarjetas de configuración en varias columnas."
+        "Sign in with a user who can access Settings.",
+        "On the left sidebar, tap the wrench button.",
+        "The Settings page shows configuration cards in a multi-column layout."
       ],
       "image": "settings-nav.png",
-      "caption": "Control de llave que abre Ajustes (resaltado)."
+      "caption": "Wrench control that opens Settings (highlighted)."
     },
     {
       "id": "overview",
-      "title": "Vista general de Ajustes",
-      "intro": "Cada tarjeta controla un área. Pueden vaciarse o restringirse según permisos.",
+      "title": "Settings overview",
+      "intro": "Each card controls one area. Cards may be empty or restricted based on your role permissions.",
       "steps": [
-        "Desplácese para encontrar la tarjeta que necesita.",
-        "Cambie valores y guarde cuando la tarjeta tenga Guardar.",
-        "Algunas tarjetas son solo de este dispositivo; otras son globales o de su usuario."
+        "Scroll through the page to find the card you need.",
+        "Change values on a card, then save when the card provides a Save action.",
+        "Some cards apply only to this browser or device; others apply globally or to your user profile."
       ],
       "image": "settings-overview.png",
-      "caption": "Página de Ajustes con tarjetas."
+      "caption": "Settings page with configuration cards."
     },
     {
       "id": "whats-new",
-      "title": "Novedades",
+      "title": "What's new",
       "steps": [
-        "Abra la tarjeta Novedades para ver la fecha de la última versión.",
-        "Pulse Abrir para mostrar de nuevo las notas de actualización."
+        "Open the What's new card to see the latest release date in the app.",
+        "Tap Open to show the full product update notes again (useful after dismissing them at login)."
       ],
       "image": "settings-whats-new.png",
-      "caption": "Tarjeta Novedades — reabrir notas de versión."
+      "caption": "What's new card — re-open release notes."
     },
     {
       "id": "cache",
-      "title": "Caché",
+      "title": "Cache",
       "steps": [
-        "Abra Caché si menús u otros datos parecen desactualizados.",
-        "Pulse Recargar caché para refrescar el catálogo desde la base de datos."
+        "Open the Cache card if menus or related data look stale.",
+        "Tap Reload cache to refresh cached catalog data from the database."
       ],
       "image": "settings-cache.png",
-      "caption": "Tarjeta de recarga de caché."
+      "caption": "Cache reload card."
     },
     {
       "id": "language",
-      "title": "Idioma y dirección del texto",
+      "title": "Language and text direction",
       "steps": [
-        "Abra la tarjeta Idioma.",
-        "Elija el idioma de visualización de este dispositivo.",
-        "Elija LTR o RTL si hace falta (por ejemplo árabe).",
-        "El cambio se aplica de inmediato en este terminal."
+        "Open the Language card.",
+        "Select the display language for this device.",
+        "Choose LTR or RTL text direction when needed (for example Arabic).",
+        "The change applies immediately for this terminal."
       ],
       "image": "settings-language.png",
-      "caption": "Tarjeta de idioma y dirección."
+      "caption": "Language and direction card."
     },
     {
       "id": "translate-receipts",
-      "title": "Traducir tickets",
-      "intro": "Si está activo, el texto impreso sigue el idioma del terminal cuando es posible.",
+      "title": "Translate receipts",
+      "intro": "When enabled, printed receipt text follows the terminal language settings where supported.",
       "steps": [
-        "Abra Traducir tickets.",
-        "Active o desactive Habilitado.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Translate receipts card.",
+        "Toggle Enabled on or off.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-translate-receipts.png",
-      "caption": "Tarjeta Traducir tickets."
+      "caption": "Translate receipts card."
     },
     {
       "id": "printers",
-      "title": "Impresoras predeterminadas",
+      "title": "Default printers",
       "steps": [
-        "Abra Impresoras predeterminadas.",
-        "Opcionalmente active impresoras del sistema en este navegador.",
-        "Asigne impresoras para temp, final, reembolso, delivery y resumen.",
-        "Guarde al terminar."
+        "Open the Default printers card.",
+        "Optionally enable system printers for this browser/terminal.",
+        "Assign printers for temp, final, refund, delivery, and summary prints.",
+        "Save printer settings when finished."
       ],
       "image": "settings-printers.png",
-      "caption": "Tarjeta de impresoras predeterminadas."
+      "caption": "Default printers configuration card."
     },
     {
       "id": "print-options",
-      "title": "Opciones de impresión",
+      "title": "Print options",
       "steps": [
-        "Abra Opciones de impresión.",
-        "Indique cuántas copias físicas produce cada tipo de impresión.",
-        "Defina intentos máximos de impresión temp/final por pedido (0 = ilimitado).",
-        "Guarde al terminar."
+        "Open the Print options card.",
+        "Set how many physical copies each print type should produce.",
+        "Set max temp/final print attempts per order (0 means unlimited).",
+        "Save print options when finished."
       ],
       "image": "settings-print-options.png",
-      "caption": "Copias e intentos máximos."
+      "caption": "Print copies and max attempts card."
     },
     {
       "id": "menus",
-      "title": "Menús activos",
-      "intro": "Elija qué menús puede vender este local/dispositivo. Solo los menús seleccionados aparecen al tomar pedidos.",
+      "title": "Active menus",
+      "intro": "Choose which menus this venue/device can sell from. Only selected menus appear while taking orders.",
       "steps": [
-        "Abra la tarjeta Menús.",
-        "Seleccione uno o más menús activos.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Menus card.",
+        "Select one or more active menus from the multi-select list.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-menus.png",
-      "caption": "Menús disponibles para pedidos."
+      "caption": "Menus available for ordering."
     },
     {
       "id": "service-charges",
-      "title": "Cargos por servicio",
-      "intro": "Cargo de servicio predeterminado en el pago (porcentaje o fijo).",
+      "title": "Service charges",
+      "intro": "Default service charge applied in payment when service is used (percent or fixed).",
       "steps": [
-        "Abra Cargos por servicio.",
-        "Elija tipo (Porcentaje o Fijo) e ingrese el valor.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Service charges card.",
+        "Choose type (Percent or Fixed) and enter the value.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-service-charges.png",
-      "caption": "Tipo y valor del cargo de servicio."
+      "caption": "Service charge default type and value."
     },
     {
       "id": "closing-cycle",
-      "title": "Ciclo de cierre",
-      "intro": "Define la ventana del día de negocio para cierres y rangos diarios (p. ej. locales que operan pasada medianoche).",
+      "title": "Closing cycle",
+      "intro": "Defines the business day window used for closing and day-range operations (for example overnight venues that run past midnight).",
       "steps": [
-        "Abra Ciclo de cierre.",
-        "Active o desactive el ciclo personalizado.",
-        "Defina hora de inicio y fin del día de negocio.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Closing cycle card.",
+        "Enable or disable the custom cycle.",
+        "Set start time and end time of the business day.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-closing-cycle.png",
-      "caption": "Ventana horaria del ciclo de cierre."
+      "caption": "Closing cycle time window."
     },
     {
       "id": "invoice-numbers",
@@ -153,102 +153,212 @@
     },
     {
       "id": "auto-check-close",
-      "title": "Cierre automático de cuentas",
-      "intro": "Cierra automáticamente cuentas abiertas al final del ciclo con un tipo de pago predeterminado.",
+      "title": "Auto check close",
+      "intro": "Automatically settle open checks at the end of a cycle using a default payment type.",
       "steps": [
-        "Abra Cierre automático de cuentas.",
-        "Active la función y elija si imprimir al cerrar.",
-        "Seleccione el tipo de pago del cierre automático.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Auto check close card.",
+        "Enable the feature and choose whether to print on close.",
+        "Select the payment type used when auto-closing.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-auto-check-close.png",
-      "caption": "Opciones de cierre automático."
+      "caption": "Auto check close options."
     },
     {
       "id": "session-security",
-      "title": "Seguridad de sesión",
+      "title": "Session security",
       "steps": [
-        "Abra Seguridad de sesión.",
-        "Active la protección por inactividad si el terminal debe bloquearse o cerrar sesión.",
-        "Defina minutos de inactividad y si la acción es bloquear o cerrar sesión.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Session security card.",
+        "Enable idle protection if the terminal should lock or log out after inactivity.",
+        "Set idle minutes and whether the action is lock or logout.",
+        "Save the settings (manager approval may be required)."
       ],
       "image": "settings-session-security.png",
-      "caption": "Bloqueo/cierre por inactividad."
+      "caption": "Session security (idle lock/logout) card."
     },
     {
       "id": "auto-clock-out",
-      "title": "Fichaje de salida automático",
-      "intro": "Ficha la salida del personal al acabar el turno y/o a una hora definida.",
+      "title": "Auto clock-out",
+      "intro": "Automatically clocks out staff when the shift ends and/or at a defined clock time.",
       "steps": [
-        "Abra Fichaje de salida automático.",
-        "Active la función.",
-        "Elija disparadores: fin de turno, hora definida, o ambos.",
-        "Si usa hora definida, indíquela.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Auto clock-out card.",
+        "Enable automatic clock-out.",
+        "Choose triggers: on shift end, at a defined time, or both.",
+        "If using a defined time, set the time of day.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-auto-clock-out.png",
-      "caption": "Disparadores de salida automática."
+      "caption": "Auto clock-out triggers."
     },
     {
       "id": "show-inclusive-prices",
-      "title": "Mostrar precios con impuestos",
-      "intro": "Cuando está activo, la UI puede mostrar precios con impuestos incluidos según la configuración fiscal.",
+      "title": "Show inclusive prices",
+      "intro": "When enabled, menu and order UI can display tax-inclusive prices according to venue tax configuration.",
       "steps": [
-        "Abra Mostrar precios con impuestos.",
-        "Active o desactive.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Show inclusive prices card.",
+        "Toggle Enabled on or off.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-show-inclusive-prices.png",
-      "caption": "Mostrar precios inclusivos."
+      "caption": "Inclusive price display toggle."
     },
     {
       "id": "currency-symbol",
-      "title": "Símbolo de moneda",
-      "intro": "Controla si se muestra el símbolo de moneda en pantalla y en tickets.",
+      "title": "Currency symbol",
+      "intro": "Control whether the currency symbol is shown on screen and on printed receipts.",
       "steps": [
-        "Abra Símbolo de moneda.",
-        "Active mostrar en UI y/o en tickets.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Currency symbol card.",
+        "Toggle show in UI and/or show on receipts.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-currency-symbol.png",
-      "caption": "Símbolo en UI y tickets."
+      "caption": "Currency symbol on UI and receipts."
     },
     {
       "id": "touch",
-      "title": "Teclado en pantalla",
+      "title": "On-screen keyboard",
       "steps": [
-        "Abra Teclado en pantalla.",
-        "Active o desactive el teclado virtual en este dispositivo."
+        "Open the On screen keyboard card.",
+        "Toggle enabled/disabled for the virtual keyboard on this device."
       ],
       "image": "settings-touch.png",
-      "caption": "Teclado virtual."
+      "caption": "On-screen keyboard toggle card."
     },
     {
       "id": "inventory",
-      "title": "Ajustes de inventario",
-      "intro": "Comportamiento global de inventario: libro mayor, lotes/caducidad, coste, descuentos/impuestos de compra y valores por defecto. Usado con módulos de inventario activos.",
+      "title": "Inventory settings",
+      "intro": "Global inventory behavior: ledger, batch/expiry, costing method, purchase discounts/taxes, and allocation defaults. Mostly used when inventory modules are active.",
       "steps": [
-        "Abra Ajustes de inventario.",
-        "Configure libro mayor, lotes, caducidad, fechas de fabricación y opciones de compra.",
-        "Elija método de coste y valores por defecto de asignación e impuestos.",
-        "Guarde (puede pedirse aprobación)."
+        "Open the Inventory settings card.",
+        "Toggle ledger, batch tracking, expiry, manufacturing dates, and purchase options as needed.",
+        "Choose costing method and default allocation / tax behavior.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-inventory.png",
-      "caption": "Tarjeta de configuración de inventario."
+      "caption": "Inventory configuration card."
     },
     {
       "id": "items-visibility",
-      "title": "Visibilidad de elementos",
-      "intro": "Opciones de visualización del menú, carrito y pedidos en este terminal. Los cambios son inmediatos.",
+      "title": "Items visibility",
+      "intro": "Per-terminal display options for menu search, cart totals, and order cards. Changes apply immediately on this device.",
       "steps": [
-        "Abra Visibilidad de elementos.",
-        "En Menú: búsqueda de platos, tipo de búsqueda y números de plato.",
-        "En Carrito: totales del carrito.",
-        "En Pedidos: totales y campos de la tarjeta de pedido."
+        "Open the Items visibility card.",
+        "Under Menu: enable dish search, search type (number vs both), and show dish numbers.",
+        "Under Cart: show or hide totals in the cart.",
+        "Under Orders: show or hide totals and other order-card fields as listed."
       ],
       "image": "settings-items-visibility.png",
-      "caption": "Opciones de menú, carrito y pedidos."
+      "caption": "Menu, cart, and orders visibility toggles."
+    },
+    {
+      "id": "backup",
+      "title": "Backup and restore",
+      "steps": [
+        "Abra Ajustes → Backup / restore.",
+        "Cree a backup download or restore from a file when your role allows.",
+        "Treat restore as destructive — confirm before overwriting."
+      ],
+      "image": "settings-backup-restore.png",
+      "caption": "Backup and restore card.",
+      "fields": [
+        {
+          "name": "Backup",
+          "effect": "Exports a restore package for this venue/database scope."
+        },
+        {
+          "name": "Restore",
+          "effect": "Imports a package; requires confirmation and appropriate permissions."
+        }
+      ]
+    },
+    {
+      "id": "branding-theme",
+      "title": "Branding and theme",
+      "steps": [
+        "Open Branding to set logo and guest-facing brand assets.",
+        "Open Theme to pick light/dark or accent preferences for this terminal.",
+        "Save each card when finished."
+      ],
+      "image": "settings-branding-theme.png",
+      "caption": "Branding and theme cards.",
+      "fields": [
+        {
+          "name": "Logo",
+          "effect": "Uploaded mark used on receipts and customer display when enabled."
+        },
+        {
+          "name": "Theme",
+          "effect": "Terminal UI theme preference."
+        }
+      ]
+    },
+    {
+      "id": "catalog-sync",
+      "title": "Catalog sync",
+      "steps": [
+        "Open Catalog sync when HQ/branch sync is enabled.",
+        "Pull or push catalog updates per your topology.",
+        "Recargar caché after sync so Menu reflects changes."
+      ],
+      "image": "settings-catalog-sync.png",
+      "caption": "Catalog sync card.",
+      "fields": []
+    },
+    {
+      "id": "pos-mode",
+      "title": "POS mode",
+      "steps": [
+        "Open POS mode.",
+        "Elija restaurant (floor) vs retail/quick preferences when offered.",
+        "Save so this terminal opens the intended selling screen."
+      ],
+      "image": "settings-pos-mode.png",
+      "caption": "POS mode card.",
+      "fields": [
+        {
+          "name": "Mode",
+          "effect": "Controls default selling UX (floor menu vs quick order emphasis)."
+        }
+      ]
+    },
+    {
+      "id": "scale-barcode",
+      "title": "Scale barcode",
+      "steps": [
+        "Open Scale barcode.",
+        "Configure PLU length, weight/price embedded barcode rules for Pedido rápido scans.",
+        "Save and test with a sample scale label."
+      ],
+      "image": "settings-scale-barcode.png",
+      "caption": "Scale barcode parsing card.",
+      "fields": [
+        {
+          "name": "PLU length / format",
+          "effect": "How embedded scale barcodes map to dishes and quantities."
+        }
+      ]
+    },
+    {
+      "id": "customer-display-card",
+      "title": "Pantalla del cliente",
+      "steps": [
+        "Open Pantalla del cliente (see Pantalla del cliente chapter for full pairing steps).",
+        "Active and copy the URL de emparejamiento for the second screen."
+      ],
+      "image": "settings-customer-display.png",
+      "caption": "Pantalla del cliente Settings card.",
+      "fields": []
+    },
+    {
+      "id": "license-card",
+      "title": "License",
+      "steps": [
+        "Open License (see License chapter).",
+        "Activate with CRM key and secret when enforcement is enabled."
+      ],
+      "image": "settings-license.png",
+      "caption": "License Settings card.",
+      "fields": []
     }
   ]
 }

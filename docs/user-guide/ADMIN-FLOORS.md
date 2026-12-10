@@ -8,9 +8,7 @@ Floors and tables define the dine-in layout used when staff select a table befor
 2. Create floor plans for each dining area (e.g. Main, Patio).
 3. Floors appear on the table-selection step when floor mode is enabled.
 
-![Floors tab.](images/en/admin-floors-floors.png)
-
-*Floors tab.*
+> _Screenshot pending: `admin-floors-floors.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tables
 
@@ -20,9 +18,7 @@ Each table belongs to a floor and carries a name or number used on checks and ki
 2. Add tables with capacity and floor assignment.
 3. Edit or deactivate tables when the floor plan changes.
 
-![Tables tab.](images/en/admin-floors-tables.png)
-
-*Tables tab.*
+> _Screenshot pending: `admin-floors-tables.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Floor form
 
@@ -36,9 +32,7 @@ Each table belongs to a floor and carries a name or number used on checks and ki
 - **Priority** — Sort order in the floor list.
 - **Background / color** — Default tile styling on the floor plan canvas.
 
-![Floor form.](images/en/admin-floors-floor-form.png)
-
-*Floor form.*
+> _Screenshot pending: `admin-floors-floor-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Table form
 
@@ -57,6 +51,4 @@ Tables belong to a floor and may restrict categories, order types, and payment t
 - **Categories / order types / payment types** — Optional restrictions for this table.
 - **Ask for covers** — Prompts for guest count when opening the table.
 
-![Table form.](images/en/admin-floors-table-form.png)
-
-*Table form.*
+> _Screenshot pending: `admin-floors-table-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

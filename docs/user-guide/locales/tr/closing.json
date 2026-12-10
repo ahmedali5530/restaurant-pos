@@ -46,6 +46,19 @@
       ],
       "image": "closing-actions.png",
       "caption": "Save, close, print, and reopen actions."
+    },
+    {
+      "id": "qr-self-order",
+      "title": "QR / self-order in closing",
+      "intro": "When QR ordering is enabled, closing can include self-order sales in payment summaries and alerts.",
+      "steps": [
+        "Tamamlayın: the normal cash and payment sections.",
+        "Gözden geçirin: any QR / self-order totals called out on Closing.",
+        "Ensure open guest orders are paid or voided before Complete."
+      ],
+      "image": "closing-qr-section.png",
+      "caption": "Closing screen with QR / self-order consideration.",
+      "fields": []
     }
   ]
 }

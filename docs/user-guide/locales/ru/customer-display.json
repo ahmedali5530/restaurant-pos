@@ -1,0 +1,46 @@
+{
+  "title": "Экран клиента",
+  "intro": "The customer display shows the live cart and totals on a second screen or browser. Настройте ads and pairing in Settings, then open /customer-display with the URL сопряжения.",
+  "sections": [
+    {
+      "id": "settings",
+      "title": "Settings card",
+      "intro": "Включите the display, set idle ads, and copy the pairing link for another browser.",
+      "steps": [
+        "Откройте Настройки and find the Экран клиента card.",
+        "Включите the display and optionally configure idle media / ads.",
+        "Copy the URL сопряжения (terminal + pair token) for the guest-facing browser.",
+        "Launch the display from the toolbar or Menu/Быстрый заказ when available."
+      ],
+      "image": "customer-display-settings.png",
+      "caption": "Экран клиента Settings card.",
+      "fields": [
+        {
+          "name": "Enabled",
+          "effect": "Turns customer-display broadcasting on for this terminal."
+        },
+        {
+          "name": "Idle ads / media",
+          "effect": "Playlist shown when the cart is empty."
+        },
+        {
+          "name": "Pairing URL",
+          "effect": "Opens /customer-display with terminal and pair query params for a second browser without Surreal login."
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "Display screen",
+      "intro": "The guest screen lists lines, modifiers, adjustments, and the grand total.",
+      "steps": [
+        "Open the URL сопряжения on the second monitor or tablet.",
+        "Добавьте items on the POS — lines and totals update live.",
+        "After pay, the display clears (thank-you briefly when configured)."
+      ],
+      "image": "customer-display-screen.png",
+      "caption": "Customer-facing cart and total.",
+      "fields": []
+    }
+  ]
+}

@@ -50,145 +50,189 @@
     },
     {
       "id": "payment-type-form",
-      "title": "Modulo tipo pagamento",
-      "intro": "Locale e Remote Stripe, PayPal.",
+      "title": "Payment type form",
+      "intro": "Payment types include local methods and Remote gateway types that delegate to Stripe, PayPal, etc.",
       "steps": [
-        "Admin → Pagamenti → Tipi.",
-        "Nome, priorità, tipo.",
-        "Remote: gateway, modalità, chiavi.",
-        "Salva."
+        "Open Admin → Payments → Types.",
+        "Add name, priority, and type (Cash, Card, Remote, …).",
+        "For Remote: pick gateway provider, mode (test/live), and API keys.",
+        "Optionally link tax and automatic discounts.",
+        "Save — type appears on payment screen and table restrictions."
       ],
       "image": "admin-payments-type-form.png",
-      "caption": "Modulo gateway remote.",
+      "caption": "Payment type form with remote gateway.",
       "fields": [
         {
-          "name": "Nome",
-          "effect": "Etichetta pulsanti."
+          "name": "Name",
+          "effect": "Label on payment screen buttons."
         },
         {
-          "name": "Priorità",
-          "effect": "Ordine."
+          "name": "Priority",
+          "effect": "Sort order among payment methods."
         },
         {
-          "name": "Tipo",
-          "effect": "Remote abilita gateway."
+          "name": "Type",
+          "effect": "Behavior profile — choose Remote to enable gateway fields."
         },
         {
-          "name": "Provider gateway",
-          "effect": "Stripe, PayPal etc."
+          "name": "Gateway provider",
+          "effect": "Stripe, PayPal, or other integrated processor."
         },
         {
-          "name": "Modalità gateway",
-          "effect": "Test vs live."
+          "name": "Gateway mode",
+          "effect": "Test vs. live credentials."
         },
         {
           "name": "public_key",
-          "effect": "Chiave pubblicabile client."
+          "effect": "Client-side or publishable API key for the gateway."
         },
         {
           "name": "secret_key",
-          "effect": "Secret server."
+          "effect": "Server-side secret used to capture charges."
         },
         {
           "name": "webhook_secret",
-          "effect": "Valida callback."
+          "effect": "Validates asynchronous payment callbacks."
         },
         {
           "name": "client_id / client_secret",
-          "effect": "Gateway OAuth."
+          "effect": "OAuth-style gateways that use paired credentials."
         },
         {
           "name": "merchant_id / integrity_salt",
-          "effect": "Campi merchant."
+          "effect": "Provider-specific merchant and hash fields."
         },
         {
-          "name": "Tassa",
-          "effect": "Regola fiscale default."
+          "name": "Tax",
+          "effect": "Default tax rule applied when this type is used."
         },
         {
-          "name": "Sconti",
-          "effect": "Regole auto."
+          "name": "Discounts",
+          "effect": "Auto-applied discount rules tied to the payment method."
         }
       ]
     },
     {
       "id": "tax-form",
-      "title": "Modulo tassa",
+      "title": "Tax form",
       "steps": [
-        "Pagamenti → Tasse.",
-        "Nome, aliquota, inclusive/exclusive.",
-        "Salva."
+        "Open Payments → Taxes.",
+        "Define name, rate, and inclusive/exclusive behavior.",
+        "Save — assign to payment types or order defaults."
       ],
       "image": "admin-payments-tax-form.png",
-      "caption": "Modulo tassa.",
+      "caption": "Tax form.",
       "fields": [
         {
-          "name": "Nome",
-          "effect": "Etichetta scontrino."
+          "name": "Name",
+          "effect": "Tax label on receipts."
         },
         {
-          "name": "Aliquota",
-          "effect": "Percentuale imponibile."
+          "name": "Rate",
+          "effect": "Percentage applied to taxable amounts."
         },
         {
           "name": "Inclusive",
-          "effect": "Se true, nel prezzo."
+          "effect": "When true, tax is embedded in displayed prices."
         }
       ]
     },
     {
       "id": "order-type-form",
-      "title": "Modulo tipo ordine",
+      "title": "Order type form",
       "steps": [
-        "Pagamenti → Tipi ordine.",
-        "Nome e flag.",
-        "Salva."
+        "Open Payments → Order types.",
+        "Set name and behavior flags (dine-in, takeaway, delivery).",
+        "Save — used on tables, POS, and reporting."
       ],
       "image": "admin-payments-order-type-form.png",
-      "caption": "Modulo tipo ordine.",
+      "caption": "Order type form.",
       "fields": [
         {
-          "name": "Nome",
-          "effect": "Tipo su scontrini."
+          "name": "Name",
+          "effect": "Order type shown on checks and filters."
         },
         {
-          "name": "Priorità",
-          "effect": "Ordine selettori."
+          "name": "Priority",
+          "effect": "Sort order in selectors."
         },
         {
           "name": "Default",
-          "effect": "Preselezionato nuovi ordini."
+          "effect": "Pre-selected type for new orders when applicable."
         }
       ]
     },
     {
       "id": "extra-form",
-      "title": "Modulo extra (servizio)",
-      "intro": "Aggiunge maggiorazioni automatiche.",
+      "title": "Extra (service charge) form",
+      "intro": "Extras add automatic surcharges (service charge, coperto) by payment or order context.",
       "steps": [
-        "Pagamenti → Extra.",
-        "Nome e importo/tasso.",
-        "Regole applicazione.",
-        "Salva."
+        "Open Payments → Extras.",
+        "Name the charge and set amount or percent.",
+        "Configure when it applies (order type, payment type, etc.).",
+        "Save — qualifying orders include the surcharge."
       ],
       "image": "admin-payments-extra-form.png",
-      "caption": "Modulo maggiorazione.",
+      "caption": "Extra surcharge form.",
       "fields": [
         {
-          "name": "Nome",
-          "effect": "Etichetta scontrino."
+          "name": "Name",
+          "effect": "Surcharge label on guest receipt."
         },
         {
-          "name": "Importo / tasso",
-          "effect": "Fisso o percentuale."
+          "name": "Amount / rate",
+          "effect": "Fixed currency or percent of eligible total."
         },
         {
-          "name": "Tassabile",
-          "effect": "IVA su maggiorazione."
+          "name": "Taxable",
+          "effect": "Whether tax is calculated on the surcharge."
         },
         {
-          "name": "Regole auto apply",
-          "effect": "Tipi ordine/pagamento."
+          "name": "Auto apply rules",
+          "effect": "Links to order types, payment types, or floors."
+        }
+      ]
+    },
+    {
+      "id": "points-type",
+      "title": "Punti tipo di pagamento",
+      "steps": [
+        "Apri Manage → Tipo di pagamentos → Add.",
+        "Set kind to Punti and configure conversion / naming.",
+        "Save — Punti appears on Payment and Ordine rapido."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "Tipo di pagamento form with Punti kind.",
+      "fields": [
+        {
+          "name": "Kind: Punti",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "Remoto gateway credentials",
+      "intro": "Remoto kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "Aggiungi or edit a tipo di pagamento with kind Remoto.",
+        "Scegli gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "Remoto tipo di pagamento credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "Remoto adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the tipo di pagamento."
         }
       ]
     }

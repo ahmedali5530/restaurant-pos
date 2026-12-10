@@ -216,6 +216,59 @@
       ],
       "image": "payment-complete-ready.png",
       "caption": "Complete enabled after balance is covered."
+    },
+    {
+      "id": "points",
+      "title": "Points tender",
+      "intro": "When a Points payment type exists, redeem loyalty points as tender on the check.",
+      "steps": [
+        "Open Payment and select the Points payment type.",
+        "Enter or confirm the points amount / value to redeem.",
+        "Complete remaining balance with another tender if needed."
+      ],
+      "image": "payment-points.png",
+      "caption": "Points payment type on the tender panel.",
+      "fields": [
+        {
+          "name": "Points type",
+          "effect": "Payment type with kind Points; converts points to currency per configuration."
+        }
+      ]
+    },
+    {
+      "id": "remote-nano",
+      "title": "Remote / Nano payments",
+      "intro": "Remote payment types open a gateway flow (Stripe, Nano, M-Pesa, etc.). Guest pays on phone or wallet; POS verifies before completing.",
+      "steps": [
+        "Select a Remote payment type configured with a gateway.",
+        "Start the remote intent; show QR or phone prompt to the guest.",
+        "Wait for paid status or tap Verify, then complete the check."
+      ],
+      "image": "payment-remote.png",
+      "caption": "Remote payment / Nano QR flow.",
+      "fields": [
+        {
+          "name": "Remote type",
+          "effect": "Payment type kind Remote with gateway credentials from Manage."
+        },
+        {
+          "name": "Verify",
+          "effect": "Polls gateway and appends payment when status is paid."
+        }
+      ]
+    },
+    {
+      "id": "skip-final-receipt",
+      "title": "Skip final receipt",
+      "intro": "Print options can skip the final receipt print on complete when the venue prefers digital-only or temp bills.",
+      "steps": [
+        "Configure Settings → Print options (skip final receipt) if available.",
+        "Complete payment as usual.",
+        "Final receipt does not print when the option is enabled; temp/kitchen prints still follow their rules."
+      ],
+      "image": "payment-skip-receipt.png",
+      "caption": "Complete payment with print-options affecting final receipt.",
+      "fields": []
     }
   ]
 }

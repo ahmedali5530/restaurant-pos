@@ -1,0 +1,42 @@
+{
+  "title": "Cómo: Usuarios y roles",
+  "intro": "Define a role module matrix, create a user with PIN, assign a shift, then log in and confirm permissions.",
+  "sections": [
+    {
+      "id": "step-role",
+      "title": "Paso 1 — Role and modules",
+      "steps": [
+        "Manage → Users → Roles → Add.",
+        "Active modules/tabs the role may access.",
+        "Save the role."
+      ],
+      "image": "howto-users-role.png",
+      "caption": "Role form with module matrix.",
+      "fields": []
+    },
+    {
+      "id": "step-user",
+      "title": "Paso 2 — User, PIN, shift",
+      "steps": [
+        "Users tab → Agregue user; set role, PIN/password.",
+        "Shifts tab → create shift hours if used.",
+        "Assign shift on the user when required."
+      ],
+      "image": "howto-users-user.png",
+      "caption": "User form and shift assignment.",
+      "fields": []
+    },
+    {
+      "id": "step-login",
+      "title": "Paso 3 — Login and confirm",
+      "steps": [
+        "Log out and sign in with the new PIN.",
+        "Confirme sidebar only shows allowed modules.",
+        "Attempt a restricted action to verify PIN gates."
+      ],
+      "image": "howto-users-login.png",
+      "caption": "Login as the new user.",
+      "fields": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Unità e fornitori",
+  "intro": "Inventory master data: units of measure and fornitores used on items, purchases, and produzione. Crea these before building item records.",
+  "sections": [
+    {
+      "id": "units",
+      "title": "Unità",
+      "steps": [
+        "Apri Magazzino → Unità.",
+        "Aggiungi units (e.g. kg, L, each) with symbols as needed.",
+        "Use units on items, ricettas, and purchase lines."
+      ],
+      "image": "inventory-units.png",
+      "caption": "Unità master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Unit label shown on forms and reports."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Short display symbol (kg, ml, ea)."
+        }
+      ]
+    },
+    {
+      "id": "unit-form",
+      "title": "Unit form",
+      "steps": [
+        "Tocca Aggiungi on the Unità tab.",
+        "Enter name and symbol, then save."
+      ],
+      "image": "inventory-unit-form.png",
+      "caption": "Add/edit unit modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required unique unit name."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Optional short code for dense grids."
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "title": "Fornitori",
+      "steps": [
+        "Apri Magazzino → Fornitori.",
+        "Aggiungi vendor name and contact details.",
+        "Link fornitores on purchase orders and items."
+      ],
+      "image": "inventory-suppliers.png",
+      "caption": "Fornitori master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Vendor display name on POs and statements."
+        },
+        {
+          "name": "Contact / phone / email",
+          "effect": "Optional contact fields for purchasing."
+        }
+      ]
+    },
+    {
+      "id": "supplier-form",
+      "title": "Supplier form",
+      "steps": [
+        "Tocca Aggiungi on the Fornitori tab.",
+        "Fill name and optional contacts, then save."
+      ],
+      "image": "inventory-supplier-form.png",
+      "caption": "Add/edit fornitore modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required fornitore name."
+        },
+        {
+          "name": "Address / tax id",
+          "effect": "Optional purchasing and AP reference fields."
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,28 @@
       ],
       "image": "inventory-items-locations.png",
       "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and suppliers",
+      "intro": "Item forms depend on Units and Suppliers master data. Create those first (Inventory → Units / Suppliers).",
+      "steps": [
+        "Ensure units and suppliers exist (see Units and suppliers chapter).",
+        "On the item form, pick stock unit and default supplier when purchasing.",
+        "Save — purchases and recipes resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/suppliers.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Units master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Suppliers master."
+        }
+      ]
     }
   ]
 }

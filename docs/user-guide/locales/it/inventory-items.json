@@ -1,40 +1,62 @@
 {
-  "title": "Articoli e anagrafiche",
-  "intro": "Mantieni articoli, categorie e ubicazioni per valorizzazione e documenti.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Articoli",
+      "title": "Items",
       "steps": [
-        "Apri scheda Articoli.",
-        "Crea o modifica articoli con codice, unità e fornitori.",
-        "Gli articoli compaiono in acquisti, uscite e riepilogo."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Tabella articoli."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Categorie articoli",
-      "intro": "Le categorie raggruppano articoli per filtri e report.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Apri Categorie articoli.",
-        "Aggiungi categorie per cucina e magazzino.",
-        "Assegna nel form articolo."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Scheda Categorie articoli."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Ubicazioni",
+      "title": "Locations",
       "steps": [
-        "Apri Ubicazioni.",
-        "Definisci magazzini, frigoriferi o cucine.",
-        "I documenti referenziano sempre un'ubicazione."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Scheda Ubicazioni."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and fornitores",
+      "intro": "Item forms depend on Unità and Fornitori master data. Crea those first (Inventory → Unità / Fornitori).",
+      "steps": [
+        "Ensure units and fornitores exist (see Unità and fornitores chapter).",
+        "On the item form, pick stock unit and default fornitore when purchasing.",
+        "Save — purchases and ricettas resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/fornitores.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Unità master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Fornitori master."
+        }
+      ]
     }
   ]
 }

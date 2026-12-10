@@ -8,9 +8,7 @@ HR covers people operations: employees, attendance, leave, scheduling, and payro
 2. Tap HR in the sidebar.
 3. The screen opens on the Dashboard tab by default.
 
-![HR screen with tab bar and dashboard.](images/en/hr-overview.png)
-
-*HR screen with tab bar and dashboard.*
+> _Screenshot pending: `hr-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tab navigation
 
@@ -20,9 +18,7 @@ Tabs group workforce setup and day-to-day people processes. Switching may requir
 2. People tabs include Employees, Departments, and Positions.
 3. Time tabs include Attendance, Scheduling, Leave, and Holidays.
 
-![HR tab bar.](images/en/hr-tabs.png)
-
-*HR tab bar.*
+> _Screenshot pending: `hr-tabs.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Dashboard
 
@@ -30,6 +26,4 @@ Tabs group workforce setup and day-to-day people processes. Switching may requir
 2. Use it as a starting point before opening detailed tabs.
 3. Other tabs manage master data and transactional HR work.
 
-![HR dashboard panel.](images/en/hr-dashboard.png)
-
-*HR dashboard panel.*
+> _Screenshot pending: `hr-dashboard.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

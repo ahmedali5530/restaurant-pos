@@ -117,7 +117,10 @@ export function LicenseScreen() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-100 via-neutral-50 to-primary-50 dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950 px-4 py-10">
+    <div
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-100 via-neutral-50 to-primary-50 dark:from-neutral-950 dark:via-neutral-900 dark:to-neutral-950 px-4 py-10"
+      data-testid="license-screen"
+    >
       <div className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white/90 p-6 shadow-xl backdrop-blur dark:border-neutral-700 dark:bg-neutral-900/90">
         <div className="mb-6 flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900 dark:text-primary-200">

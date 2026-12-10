@@ -36,6 +36,31 @@
       ],
       "image": "reports-subreports.png",
       "caption": "Sub-report list and filter panel."
+    },
+    {
+      "id": "category-map",
+      "title": "Operations report categories",
+      "intro": "Reports hub groups operational packs: sales, products, payments, staff, and more.",
+      "steps": [
+        "Raporlar’ı açın from the sidebar.",
+        "Pick a category tile (e.g. Sales, Product mix, Payments).",
+        "Open a sub-report, set filters, and run/print."
+      ],
+      "image": "reports-ops-categories.png",
+      "caption": "Operations reports category hub.",
+      "fields": []
+    },
+    {
+      "id": "sample-sales",
+      "title": "Sample: sales report",
+      "steps": [
+        "Open a Sales category report.",
+        "Set business date or range.",
+        "Run and review totals before printing."
+      ],
+      "image": "reports-ops-sales.png",
+      "caption": "Sample sales report view.",
+      "fields": []
     }
   ]
 }

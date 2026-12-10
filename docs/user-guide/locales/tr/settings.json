@@ -1,134 +1,134 @@
 {
-  "title": "Ayarlar",
-  "intro": "Cihaz ve işletme tercihleri Ayarlar’dadır. Girişten sonra sol kenar çubuğunun altındaki anahtar düğmesiyle açın. Bazı kartlar yalnızca bu tarayıcıyı etkiler; diğerleri geneldir ve kaydederken yönetici PIN’i gerekebilir.",
+  "title": "Settings",
+  "intro": "Device and venue operational preferences live on Settings. Open Settings with the wrench button at the bottom of the left sidebar after you sign in. Some cards apply only to this browser; others are global and may require manager PIN approval when saving.",
   "sections": [
     {
       "id": "open",
-      "title": "Ayarları aç",
+      "title": "Open Settings",
       "steps": [
-        "Ayarlara erişimi olan kullanıcıyla giriş yapın.",
-        "Sol kenar çubuğunda anahtar düğmesine dokunun.",
-        "Ayarlar sayfası çok sütunlu yapılandırma kartlarını gösterir."
+        "Sign in with a user who can access Settings.",
+        "On the left sidebar, tap the wrench button.",
+        "The Settings page shows configuration cards in a multi-column layout."
       ],
       "image": "settings-nav.png",
-      "caption": "Ayarları açan anahtar kontrolü (vurgulu)."
+      "caption": "Wrench control that opens Settings (highlighted)."
     },
     {
       "id": "overview",
-      "title": "Ayarlara genel bakış",
-      "intro": "Her kart bir alanı kontrol eder. Rol izinlerine göre kartlar kısıtlanabilir.",
+      "title": "Settings overview",
+      "intro": "Each card controls one area. Cards may be empty or restricted based on your role permissions.",
       "steps": [
-        "İhtiyacınız olan kartı bulmak için kaydırın.",
-        "Değerleri değiştirin; kartta Kaydet varsa kaydedin.",
-        "Bazı kartlar yalnızca bu cihaza, diğerleri genel veya kullanıcıya aittir."
+        "Scroll through the page to find the card you need.",
+        "Change values on a card, then save when the card provides a Save action.",
+        "Some cards apply only to this browser or device; others apply globally or to your user profile."
       ],
       "image": "settings-overview.png",
-      "caption": "Yapılandırma kartlarıyla Ayarlar sayfası."
+      "caption": "Settings page with configuration cards."
     },
     {
       "id": "whats-new",
-      "title": "Yenilikler",
+      "title": "What's new",
       "steps": [
-        "Uygulamadaki son sürüm tarihini görmek için Yenilikler kartını açın.",
-        "Güncelleme notlarını yeniden göstermek için Aç’a dokunun."
+        "Open the What's new card to see the latest release date in the app.",
+        "Tap Open to show the full product update notes again (useful after dismissing them at login)."
       ],
       "image": "settings-whats-new.png",
-      "caption": "Yenilikler kartı — sürüm notlarını yeniden açın."
+      "caption": "What's new card — re-open release notes."
     },
     {
       "id": "cache",
-      "title": "Önbellek",
+      "title": "Cache",
       "steps": [
-        "Menüler veya veriler eski görünüyorsa Önbellek kartını açın.",
-        "Katalog verisini veritabanından yenilemek için Önbelleği yeniden yükle’ye dokunun."
+        "Open the Cache card if menus or related data look stale.",
+        "Tap Reload cache to refresh cached catalog data from the database."
       ],
       "image": "settings-cache.png",
-      "caption": "Önbellek yenileme kartı."
+      "caption": "Cache reload card."
     },
     {
       "id": "language",
-      "title": "Dil ve metin yönü",
+      "title": "Language and text direction",
       "steps": [
-        "Dil kartını açın.",
-        "Bu cihazın görüntüleme dilini seçin.",
-        "Gerekirse LTR veya RTL yönünü seçin (ör. Arapça).",
-        "Değişiklik bu terminalde hemen uygulanır."
+        "Open the Language card.",
+        "Select the display language for this device.",
+        "Choose LTR or RTL text direction when needed (for example Arabic).",
+        "The change applies immediately for this terminal."
       ],
       "image": "settings-language.png",
-      "caption": "Dil ve yön kartı."
+      "caption": "Language and direction card."
     },
     {
       "id": "translate-receipts",
-      "title": "Fişleri çevir",
-      "intro": "Etkin olduğunda, desteklenen yerlerde basılı fiş metni terminal dilini izler.",
+      "title": "Translate receipts",
+      "intro": "When enabled, printed receipt text follows the terminal language settings where supported.",
       "steps": [
-        "Fişleri çevir kartını açın.",
-        "Etkin’i açın veya kapatın.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Translate receipts card.",
+        "Toggle Enabled on or off.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-translate-receipts.png",
-      "caption": "Fişleri çevir kartı."
+      "caption": "Translate receipts card."
     },
     {
       "id": "printers",
-      "title": "Varsayılan yazıcılar",
+      "title": "Default printers",
       "steps": [
-        "Varsayılan yazıcılar kartını açın.",
-        "İsteğe bağlı olarak bu tarayıcı/terminal için sistem yazıcılarını etkinleştirin.",
-        "Geçici, final, iade, teslimat ve özet yazdırmaları için yazıcı atayın.",
-        "Bitince kaydedin."
+        "Open the Default printers card.",
+        "Optionally enable system printers for this browser/terminal.",
+        "Assign printers for temp, final, refund, delivery, and summary prints.",
+        "Save printer settings when finished."
       ],
       "image": "settings-printers.png",
-      "caption": "Varsayılan yazıcı yapılandırması."
+      "caption": "Default printers configuration card."
     },
     {
       "id": "print-options",
-      "title": "Yazdırma seçenekleri",
+      "title": "Print options",
       "steps": [
-        "Yazdırma seçenekleri kartını açın.",
-        "Her yazdırma türü için kopya sayısını ayarlayın.",
-        "Sipariş başına en fazla geçici/final yazdırma denemesini ayarlayın (0 = sınırsız).",
-        "Bitince kaydedin."
+        "Open the Print options card.",
+        "Set how many physical copies each print type should produce.",
+        "Set max temp/final print attempts per order (0 means unlimited).",
+        "Save print options when finished."
       ],
       "image": "settings-print-options.png",
-      "caption": "Kopya ve deneme sayısı kartı."
+      "caption": "Print copies and max attempts card."
     },
     {
       "id": "menus",
-      "title": "Aktif menüler",
-      "intro": "Bu işletme/cihazın satış yapabileceği menüleri seçin. Yalnızca seçilen menüler sipariş alırken görünür.",
+      "title": "Active menus",
+      "intro": "Choose which menus this venue/device can sell from. Only selected menus appear while taking orders.",
       "steps": [
-        "Menüler kartını açın.",
-        "Çoklu seçim listesinden bir veya daha fazla menü seçin.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Menus card.",
+        "Select one or more active menus from the multi-select list.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-menus.png",
-      "caption": "Sipariş için kullanılabilir menüler."
+      "caption": "Menus available for ordering."
     },
     {
       "id": "service-charges",
-      "title": "Servis ücretleri",
-      "intro": "Ödemede kullanılan varsayılan servis ücreti (yüzde veya sabit).",
+      "title": "Service charges",
+      "intro": "Default service charge applied in payment when service is used (percent or fixed).",
       "steps": [
-        "Servis ücretleri kartını açın.",
-        "Tür (Yüzde veya Sabit) seçin ve değeri girin.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Service charges card.",
+        "Choose type (Percent or Fixed) and enter the value.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-service-charges.png",
-      "caption": "Servis ücreti türü ve değeri."
+      "caption": "Service charge default type and value."
     },
     {
       "id": "closing-cycle",
-      "title": "Kapanış döngüsü",
-      "intro": "Kapanış ve gün aralığı işlemleri için iş günü penceresini tanımlar (ör. gece yarısını aşan işletmeler).",
+      "title": "Closing cycle",
+      "intro": "Defines the business day window used for closing and day-range operations (for example overnight venues that run past midnight).",
       "steps": [
-        "Kapanış döngüsü kartını açın.",
-        "Özel döngüyü açın veya kapatın.",
-        "İş gününün başlangıç ve bitiş saatlerini ayarlayın.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Closing cycle card.",
+        "Enable or disable the custom cycle.",
+        "Set start time and end time of the business day.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-closing-cycle.png",
-      "caption": "Kapanış döngüsü zaman penceresi."
+      "caption": "Closing cycle time window."
     },
     {
       "id": "invoice-numbers",
@@ -153,102 +153,212 @@
     },
     {
       "id": "auto-check-close",
-      "title": "Otomatik adisyon kapatma",
-      "intro": "Döngü sonunda açık adisyonları varsayılan ödeme türüyle otomatik kapatır.",
+      "title": "Auto check close",
+      "intro": "Automatically settle open checks at the end of a cycle using a default payment type.",
       "steps": [
-        "Otomatik adisyon kapatma kartını açın.",
-        "Özelliği etkinleştirin ve kapatırken yazdırma seçin.",
-        "Otomatik kapanış için ödeme türünü seçin.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Auto check close card.",
+        "Enable the feature and choose whether to print on close.",
+        "Select the payment type used when auto-closing.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-auto-check-close.png",
-      "caption": "Otomatik adisyon kapatma seçenekleri."
+      "caption": "Auto check close options."
     },
     {
       "id": "session-security",
-      "title": "Oturum güvenliği",
+      "title": "Session security",
       "steps": [
-        "Oturum güvenliği kartını açın.",
-        "Terminal hareketsizlikten sonra kilitlenecek veya oturum kapatılacaksa boşta kalma korumasını etkinleştirin.",
-        "Boşta kalma dakikalarını ve kilitleme veya oturumu kapatma eylemini ayarlayın.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Session security card.",
+        "Enable idle protection if the terminal should lock or log out after inactivity.",
+        "Set idle minutes and whether the action is lock or logout.",
+        "Save the settings (manager approval may be required)."
       ],
       "image": "settings-session-security.png",
-      "caption": "Oturum güvenliği (boşta kilitle/oturumu kapat) kartı."
+      "caption": "Session security (idle lock/logout) card."
     },
     {
       "id": "auto-clock-out",
-      "title": "Otomatik çıkış",
-      "intro": "Vardiya bittiğinde ve/veya tanımlı saatte personeli otomatik çıkış yapar.",
+      "title": "Auto clock-out",
+      "intro": "Automatically clocks out staff when the shift ends and/or at a defined clock time.",
       "steps": [
-        "Otomatik çıkış kartını açın.",
-        "Otomatik çıkışı etkinleştirin.",
-        "Tetikleyicileri seçin: vardiya sonu, tanımlı saat veya her ikisi.",
-        "Tanımlı saat kullanıyorsanız günün saatini ayarlayın.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Auto clock-out card.",
+        "Enable automatic clock-out.",
+        "Choose triggers: on shift end, at a defined time, or both.",
+        "If using a defined time, set the time of day.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-auto-clock-out.png",
-      "caption": "Otomatik çıkış tetikleyicileri."
+      "caption": "Auto clock-out triggers."
     },
     {
       "id": "show-inclusive-prices",
-      "title": "Vergi dahil fiyatlar",
-      "intro": "Etkinse menü ve sipariş arayüzü vergi konfigürasyonuna göre vergi dahil fiyat gösterebilir.",
+      "title": "Show inclusive prices",
+      "intro": "When enabled, menu and order UI can display tax-inclusive prices according to venue tax configuration.",
       "steps": [
-        "Vergi dahil fiyatlar kartını açın.",
-        "Etkin’i açın veya kapatın.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Show inclusive prices card.",
+        "Toggle Enabled on or off.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-show-inclusive-prices.png",
-      "caption": "Vergi dahil fiyat gösterimi."
+      "caption": "Inclusive price display toggle."
     },
     {
       "id": "currency-symbol",
-      "title": "Para birimi simgesi",
-      "intro": "Para birimi simgesinin ekranda ve basılı fişlerde gösterilip gösterilmeyeceğini kontrol eder.",
+      "title": "Currency symbol",
+      "intro": "Control whether the currency symbol is shown on screen and on printed receipts.",
       "steps": [
-        "Para birimi simgesi kartını açın.",
-        "UI’da ve/veya fişlerde gösterimi değiştirin.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Currency symbol card.",
+        "Toggle show in UI and/or show on receipts.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-currency-symbol.png",
-      "caption": "UI ve fişlerde para birimi simgesi."
+      "caption": "Currency symbol on UI and receipts."
     },
     {
       "id": "touch",
-      "title": "Ekran klavyesi",
+      "title": "On-screen keyboard",
       "steps": [
-        "Ekran klavyesi kartını açın.",
-        "Bu cihazdaki sanal klavyeyi etkinleştirin veya devre dışı bırakın."
+        "Open the On screen keyboard card.",
+        "Toggle enabled/disabled for the virtual keyboard on this device."
       ],
       "image": "settings-touch.png",
-      "caption": "Ekran klavyesi anahtarı."
+      "caption": "On-screen keyboard toggle card."
     },
     {
       "id": "inventory",
-      "title": "Envanter ayarları",
-      "intro": "Genel envanter davranışı: defter, parti/son kullanma, maliyetleme, satınalma ve varsayılanlar.",
+      "title": "Inventory settings",
+      "intro": "Global inventory behavior: ledger, batch/expiry, costing method, purchase discounts/taxes, and allocation defaults. Mostly used when inventory modules are active.",
       "steps": [
-        "Envanter ayarları kartını açın.",
-        "Defter, parti, son kullanma ve satınalma seçeneklerini ayarlayın.",
-        "Maliyet yöntemini ve varsayılan tahsis/vergi davranışını seçin.",
-        "Kaydedin (yönetici onayı gerekebilir)."
+        "Open the Inventory settings card.",
+        "Toggle ledger, batch tracking, expiry, manufacturing dates, and purchase options as needed.",
+        "Choose costing method and default allocation / tax behavior.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-inventory.png",
-      "caption": "Envanter yapılandırma kartı."
+      "caption": "Inventory configuration card."
     },
     {
       "id": "items-visibility",
-      "title": "Öğe görünürlüğü",
-      "intro": "Menü araması, sepet toplamları ve sipariş kartları için bu terminale özel görünüm seçenekleri. Değişiklikler hemen uygulanır.",
+      "title": "Items visibility",
+      "intro": "Per-terminal display options for menu search, cart totals, and order cards. Changes apply immediately on this device.",
       "steps": [
-        "Öğe görünürlüğü kartını açın.",
-        "Menü altında: ürün araması, arama türü ve ürün numaralarını ayarlayın.",
-        "Sepet altında: sepet toplamlarını gösterin veya gizleyin.",
-        "Siparişler altında: sipariş kartı toplamlarını ve alanlarını ayarlayın."
+        "Open the Items visibility card.",
+        "Under Menu: enable dish search, search type (number vs both), and show dish numbers.",
+        "Under Cart: show or hide totals in the cart.",
+        "Under Orders: show or hide totals and other order-card fields as listed."
       ],
       "image": "settings-items-visibility.png",
-      "caption": "Menü, sepet ve sipariş görünürlük anahtarları."
+      "caption": "Menu, cart, and orders visibility toggles."
+    },
+    {
+      "id": "backup",
+      "title": "Backup and restore",
+      "steps": [
+        "Ayarlar’ı açın → Backup / restore.",
+        "Oluşturun: a backup download or restore from a file when your role allows.",
+        "Treat restore as destructive — confirm before overwriting."
+      ],
+      "image": "settings-backup-restore.png",
+      "caption": "Backup and restore card.",
+      "fields": [
+        {
+          "name": "Backup",
+          "effect": "Exports a restore package for this venue/database scope."
+        },
+        {
+          "name": "Restore",
+          "effect": "Imports a package; requires confirmation and appropriate permissions."
+        }
+      ]
+    },
+    {
+      "id": "branding-theme",
+      "title": "Branding and theme",
+      "steps": [
+        "Open Branding to set logo and guest-facing brand assets.",
+        "Open Theme to pick light/dark or accent preferences for this terminal.",
+        "Save each card when finished."
+      ],
+      "image": "settings-branding-theme.png",
+      "caption": "Branding and theme cards.",
+      "fields": [
+        {
+          "name": "Logo",
+          "effect": "Uploaded mark used on receipts and customer display when enabled."
+        },
+        {
+          "name": "Theme",
+          "effect": "Terminal UI theme preference."
+        }
+      ]
+    },
+    {
+      "id": "catalog-sync",
+      "title": "Catalog sync",
+      "steps": [
+        "Open Catalog sync when HQ/branch sync is enabled.",
+        "Pull or push catalog updates per your topology.",
+        "Önbelleği yenile after sync so Menu reflects changes."
+      ],
+      "image": "settings-catalog-sync.png",
+      "caption": "Catalog sync card.",
+      "fields": []
+    },
+    {
+      "id": "pos-mode",
+      "title": "POS mode",
+      "steps": [
+        "Open POS mode.",
+        "Seçin: restaurant (floor) vs retail/quick preferences when offered.",
+        "Save so this terminal opens the intended selling screen."
+      ],
+      "image": "settings-pos-mode.png",
+      "caption": "POS mode card.",
+      "fields": [
+        {
+          "name": "Mode",
+          "effect": "Controls default selling UX (floor menu vs quick order emphasis)."
+        }
+      ]
+    },
+    {
+      "id": "scale-barcode",
+      "title": "Scale barcode",
+      "steps": [
+        "Open Scale barcode.",
+        "Yapılandırın: PLU length, weight/price embedded barcode rules for Hızlı sipariş scans.",
+        "Save and test with a sample scale label."
+      ],
+      "image": "settings-scale-barcode.png",
+      "caption": "Scale barcode parsing card.",
+      "fields": [
+        {
+          "name": "PLU length / format",
+          "effect": "How embedded scale barcodes map to dishes and quantities."
+        }
+      ]
+    },
+    {
+      "id": "customer-display-card",
+      "title": "Müşteri ekranı",
+      "steps": [
+        "Open Müşteri ekranı (see Müşteri ekranı chapter for full pairing steps).",
+        "Etkinleştirin: and copy the eşleme URL’si for the second screen."
+      ],
+      "image": "settings-customer-display.png",
+      "caption": "Müşteri ekranı Settings card.",
+      "fields": []
+    },
+    {
+      "id": "license-card",
+      "title": "License",
+      "steps": [
+        "Open License (see License chapter).",
+        "Activate with CRM key and secret when enforcement is enabled."
+      ],
+      "image": "settings-license.png",
+      "caption": "License Settings card.",
+      "fields": []
     }
   ]
 }

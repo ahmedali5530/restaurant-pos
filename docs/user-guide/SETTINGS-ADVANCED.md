@@ -8,9 +8,7 @@ Administrators use Settings for venue-wide operational controls: closing cycle, 
 2. Open Settings from the wrench control.
 3. Focus on cards that affect the whole venue, not only this browser's language or touch preference.
 
-![Settings page — advanced / venue cards.](images/en/settings-adv-overview.png)
-
-*Settings page — advanced / venue cards.*
+> _Screenshot pending: `settings-adv-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Closing cycle
 
@@ -20,9 +18,7 @@ Defines the business-day window used for closing and day-range operations.
 2. Set start and end times for the business day.
 3. Save (manager approval may be required).
 
-![Closing cycle card.](images/en/settings-adv-closing-cycle.png)
-
-*Closing cycle card.*
+> _Screenshot pending: `settings-adv-closing-cycle.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Auto check close
 
@@ -30,9 +26,7 @@ Defines the business-day window used for closing and day-range operations.
 2. Choose whether to print and which payment type to use.
 3. Save when finished.
 
-![Auto check close card.](images/en/settings-adv-auto-check-close.png)
-
-*Auto check close card.*
+> _Screenshot pending: `settings-adv-auto-check-close.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Session security
 
@@ -40,9 +34,7 @@ Defines the business-day window used for closing and day-range operations.
 2. Set idle minutes and the action (lock vs logout).
 3. Save (manager approval may be required).
 
-![Session security card.](images/en/settings-adv-session-security.png)
-
-*Session security card.*
+> _Screenshot pending: `settings-adv-session-security.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Auto clock-out
 
@@ -50,9 +42,7 @@ Defines the business-day window used for closing and day-range operations.
 2. Choose triggers: shift end, defined time, or both.
 3. Save when finished.
 
-![Auto clock-out card.](images/en/settings-adv-auto-clock-out.png)
-
-*Auto clock-out card.*
+> _Screenshot pending: `settings-adv-auto-clock-out.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Service charges
 
@@ -60,9 +50,7 @@ Defines the business-day window used for closing and day-range operations.
 2. These defaults apply when service charge is used on payment.
 3. Save (manager approval may be required).
 
-![Service charges card.](images/en/settings-adv-service-charges.png)
-
-*Service charges card.*
+> _Screenshot pending: `settings-adv-service-charges.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Active menus
 
@@ -70,9 +58,7 @@ Defines the business-day window used for closing and day-range operations.
 2. Save so floor staff see the correct categories and dishes.
 3. Combine with Manage → Menus for full menu maintenance.
 
-![Menus card.](images/en/settings-adv-menus.png)
-
-*Menus card.*
+> _Screenshot pending: `settings-adv-menus.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Inventory settings
 
@@ -80,9 +66,7 @@ Defines the business-day window used for closing and day-range operations.
 2. Save when finished.
 3. Deep inventory documents live under the Inventory sidebar.
 
-![Inventory settings card.](images/en/settings-adv-inventory.png)
-
-*Inventory settings card.*
+> _Screenshot pending: `settings-adv-inventory.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Printers
 
@@ -90,6 +74,48 @@ Defines the business-day window used for closing and day-range operations.
 2. Save so tickets and receipts print to the correct hardware.
 3. Print options on neighboring cards control what is printed.
 
-![Printers card.](images/en/settings-adv-printers.png)
+> _Screenshot pending: `settings-adv-printers.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
-*Printers card.*
+### Backup and restore (admin)
+
+1. Administrators use Backup / restore for venue-wide disaster recovery.
+2. Schedule offline copies; restore only with change control.
+
+![Backup card for administrators.](images/en/settings-adv-backup.png)
+
+*Backup card for administrators.*
+
+### Branding / theme (admin)
+
+1. Set venue branding used on prints and guest display.
+2. Align theme with brand guidelines for front-of-house terminals.
+
+![Branding for administrators.](images/en/settings-adv-branding.png)
+
+*Branding for administrators.*
+
+### Number policy
+
+Controls invoice / order number sequences and formatting.
+
+1. Open Number policy.
+2. Set prefixes, padding, and reset rules for document numbers.
+3. Save before go-live so fiscal and accounting sequences stay stable.
+
+**Fields**
+
+- **Prefix / padding** — How new invoice numbers are generated.
+- **Reset rule** — When sequences reset (never, daily, yearly).
+
+![Number policy card.](images/en/settings-adv-number-policy.png)
+
+*Number policy card.*
+
+### POS mode and scale barcode
+
+1. Confirm POS mode and scale barcode for retail terminals.
+2. Document which devices use Quick Order vs floor Menu.
+
+![POS mode / scale settings for admins.](images/en/settings-adv-pos-mode.png)
+
+*POS mode / scale settings for admins.*

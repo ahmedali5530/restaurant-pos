@@ -1,0 +1,88 @@
+{
+  "title": "الوحدات والمورّدون",
+  "intro": "Inventory master data: units of measure and مورّدs used on items, purchases, and إنتاج. أنشئ these before building item records.",
+  "sections": [
+    {
+      "id": "units",
+      "title": "وحدات",
+      "steps": [
+        "افتح المخزون → وحدات.",
+        "أضف units (e.g. kg, L, each) with symbols as needed.",
+        "Use units on items, وصفةs, and purchase lines."
+      ],
+      "image": "inventory-units.png",
+      "caption": "وحدات master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Unit label shown on forms and reports."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Short display symbol (kg, ml, ea)."
+        }
+      ]
+    },
+    {
+      "id": "unit-form",
+      "title": "Unit form",
+      "steps": [
+        "المس أضف on the وحدات tab.",
+        "Enter name and symbol, then save."
+      ],
+      "image": "inventory-unit-form.png",
+      "caption": "Add/edit unit modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required unique unit name."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Optional short code for dense grids."
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "title": "مورّدون",
+      "steps": [
+        "افتح المخزون → مورّدون.",
+        "أضف vendor name and contact details.",
+        "Link مورّدs on purchase orders and items."
+      ],
+      "image": "inventory-suppliers.png",
+      "caption": "مورّدون master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Vendor display name on POs and statements."
+        },
+        {
+          "name": "Contact / phone / email",
+          "effect": "Optional contact fields for purchasing."
+        }
+      ]
+    },
+    {
+      "id": "supplier-form",
+      "title": "Supplier form",
+      "steps": [
+        "المس أضف on the مورّدون tab.",
+        "Fill name and optional contacts, then save."
+      ],
+      "image": "inventory-supplier-form.png",
+      "caption": "Add/edit مورّد modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required مورّد name."
+        },
+        {
+          "name": "Address / tax id",
+          "effect": "Optional purchasing and AP reference fields."
+        }
+      ]
+    }
+  ]
+}

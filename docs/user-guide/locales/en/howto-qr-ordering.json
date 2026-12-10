@@ -1,0 +1,29 @@
+{
+  "title": "How to: QR ordering",
+  "intro": "Configure QR Ordering, share table URLs, take a guest order, see it on Orders, and include it in closing.",
+  "sections": [
+    {
+      "id": "step-config",
+      "title": "Step 1 — Configure QR Ordering",
+      "steps": [
+        "Manage → QR Ordering → enable and set menu/options.",
+        "Copy a table QR URL."
+      ],
+      "image": "howto-qr-config.png",
+      "caption": "QR Ordering configuration.",
+      "fields": []
+    },
+    {
+      "id": "step-guest",
+      "title": "Step 2 — Guest order → Orders → Closing",
+      "steps": [
+        "Open the URL as a guest and place an order.",
+        "On POS Orders, fulfill/pay the check.",
+        "On Closing, confirm self-order totals before Complete."
+      ],
+      "image": "howto-qr-flow.png",
+      "caption": "Guest order appearing on Orders.",
+      "fields": []
+    }
+  ]
+}

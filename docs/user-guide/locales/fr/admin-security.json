@@ -1,0 +1,19 @@
+{
+  "title": "Alertes de sécurité",
+  "intro": "Manage → Alertes de sécurité lists sensitive actions (voids, refunds, overrides) for audit. Filter by date and user to investigate incidents.",
+  "sections": [
+    {
+      "id": "panel",
+      "title": "Alertes de sécurité panel",
+      "steps": [
+        "Ouvrez Manage → Alertes de sécurité.",
+        "Filter by date range, user, or alert type.",
+        "Open a row to see context (order, amount, reason).",
+        "Use findings with Reports and Orders history for follow-up."
+      ],
+      "image": "admin-security-alerts.png",
+      "caption": "Alertes de sécurité list.",
+      "fields": []
+    }
+  ]
+}

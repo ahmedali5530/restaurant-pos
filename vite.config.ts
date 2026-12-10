@@ -33,6 +33,11 @@ export default defineConfig(({ mode }) => {
       // headers with a plain-text 403 that the self-order page shows as
       // "Something went wrong" with nothing in the console.
       allowedHosts: true,
+      // Gateway license heartbeat writes *.tmp under gateway/data; watching those
+      // paths crashes Vite's FSWatcher (EINVAL) and takes down the dev server.
+      watch: {
+        ignored: ['**/gateway/data/**', '**/database/**'],
+      },
     },
     preview: {
       proxy: {

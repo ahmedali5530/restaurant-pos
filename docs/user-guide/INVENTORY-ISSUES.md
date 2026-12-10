@@ -8,9 +8,7 @@ Issue stock from storage to kitchens or cost centers, and return unused stock ba
 2. Create an issue document with destination (kitchen or department) and lines.
 3. Saving removes quantity from the source location.
 
-![Issues list.](images/en/inventory-issues-list.png)
-
-*Issues list.*
+> _Screenshot pending: `inventory-issues-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Issue returns
 
@@ -20,6 +18,4 @@ Return unused issued items so stock is available again.
 2. Select the original issue or enter return lines.
 3. Saving adds quantity back to the inventory location.
 
-![Issue returns tab.](images/en/inventory-issues-returns.png)
-
-*Issue returns tab.*
+> _Screenshot pending: `inventory-issues-returns.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

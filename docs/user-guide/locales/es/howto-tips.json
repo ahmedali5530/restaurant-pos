@@ -1,0 +1,28 @@
+{
+  "title": "Cómo: Propinas y distribución",
+  "intro": "Define tip weights, take tip at payment, then settle on Tip distribution.",
+  "sections": [
+    {
+      "id": "step-define",
+      "title": "Paso 1 — Tips definition",
+      "steps": [
+        "Manage → Users → Tips definition.",
+        "Set role (and optional user) weights."
+      ],
+      "image": "howto-tips-define.png",
+      "caption": "Tips definition panel.",
+      "fields": []
+    },
+    {
+      "id": "step-pay-distribute",
+      "title": "Paso 2 — Tip at payment and distribute",
+      "steps": [
+        "On Payment, set Tip and Complete.",
+        "Open Tip distribution — filter shift/date and settle."
+      ],
+      "image": "howto-tips-distribute.png",
+      "caption": "Tip distribution screen.",
+      "fields": []
+    }
+  ]
+}

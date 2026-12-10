@@ -8,9 +8,7 @@ Inventory is the warehouse hub for stock levels, items, purchases, issues, waste
 2. Tap Inventory in the sidebar.
 3. The screen opens on the current stock summary tab by default.
 
-![Inventory screen with tab bar and summary panel.](images/en/inventory-overview.png)
-
-*Inventory screen with tab bar and summary panel.*
+> _Screenshot pending: `inventory-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tab navigation
 
@@ -20,9 +18,7 @@ Tabs group master data and stock documents. Switching tabs may require manager P
 2. Each tab opens its own list or form for that inventory process.
 3. The selected tab is highlighted with the primary gradient.
 
-![Inventory tab bar.](images/en/inventory-tabs.png)
-
-*Inventory tab bar.*
+> _Screenshot pending: `inventory-tabs.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Current inventory summary
 
@@ -30,6 +26,4 @@ Tabs group master data and stock documents. Switching tabs may require manager P
 2. Use search and filters to find low-stock or specific items.
 3. Other tabs handle purchases, issues, wastes, and adjustments.
 
-![Current inventory summary table.](images/en/inventory-summary.png)
-
-*Current inventory summary table.*
+> _Screenshot pending: `inventory-summary.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

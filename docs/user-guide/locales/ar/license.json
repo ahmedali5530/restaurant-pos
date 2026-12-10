@@ -1,0 +1,45 @@
+{
+  "title": "الترخيص",
+  "intro": "POSR licensing activates the venue against the CRM license service. Activate on /license or from Settings; a grace banner or lock appears when the license is missing or expired.",
+  "sections": [
+    {
+      "id": "settings",
+      "title": "License Settings card",
+      "steps": [
+        "افتح الإعدادات → License.",
+        "راجع status (active, grace, locked) and expiry when shown.",
+        "Enter license key and secret from your CRM, then Activate.",
+        "If the gateway LICENSE_API_BASE_URL is unset, activation may be unavailable in this environment."
+      ],
+      "image": "license-settings.png",
+      "caption": "License card on Settings.",
+      "fields": [
+        {
+          "name": "License key",
+          "effect": "Venue key issued by CRM."
+        },
+        {
+          "name": "Secret",
+          "effect": "Paired secret for activation."
+        },
+        {
+          "name": "Activate",
+          "effect": "Calls the license API and stores status locally for enforcement."
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "title": "License screen and lock",
+      "intro": "When enforcement blocks the app, /license (or the lock overlay) is the only path until activation succeeds.",
+      "steps": [
+        "Open /license or follow the lock overlay prompt.",
+        "Enter key and secret, then activate.",
+        "After success, continue to the normal POS routes."
+      ],
+      "image": "license-screen.png",
+      "caption": "License activation screen / lock overlay.",
+      "fields": []
+    }
+  ]
+}

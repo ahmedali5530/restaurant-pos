@@ -1,0 +1,29 @@
+{
+  "title": "Nasıl: İşe alımdan bordroya",
+  "intro": "Cost center → çalışan → pay profile/rules → devam → bordro period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Adım 1 — Organization and çalışan",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Ekleyin: with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Adım 2 — Attendance to bordro run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

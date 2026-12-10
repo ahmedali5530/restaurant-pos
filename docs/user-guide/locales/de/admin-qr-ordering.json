@@ -1,0 +1,32 @@
+{
+  "title": "QR- / Self-Ordering",
+  "intro": "Manage → QR Ordering configures guest self-order links for tables. Guests order from a phone browser; tickets appear on Orders for the floor to fulfill and close.",
+  "sections": [
+    {
+      "id": "config",
+      "title": "QR Ordering tab",
+      "steps": [
+        "Öffnen Sie Manage → QR Ordering.",
+        "Aktivieren Sie self-order and set menu, payment, and table binding options.",
+        "Copy or print table QR URLs for guests.",
+        "Test by opening a table URL and placing a guest order."
+      ],
+      "image": "admin-qr-ordering.png",
+      "caption": "QR Ordering configuration in Manage.",
+      "fields": [
+        {
+          "name": "Enabled",
+          "effect": "Turns guest QR ordering on for configured tables."
+        },
+        {
+          "name": "Menu / order type",
+          "effect": "Which catalog and order type guest orders use."
+        },
+        {
+          "name": "Table QR URL",
+          "effect": "Per-table link guests scan to start an order."
+        }
+      ]
+    }
+  ]
+}

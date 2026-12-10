@@ -24,6 +24,63 @@
       ],
       "image": "cart-payment-actions.png",
       "caption": "Cart action buttons (highlighted)."
+    },
+    {
+      "id": "hold-fire",
+      "title": "Hold and fire",
+      "intro": "Hold keeps selected new lines from kitchen until you fire them. Fire sends held lines to kitchen workflows/print.",
+      "steps": [
+        "Select one or more new cart lines.",
+        "Tap Hold to mark them held (they stay on the check but are not sent).",
+        "When ready, select held lines and tap Fire to send to kitchen."
+      ],
+      "image": "cart-hold-fire.png",
+      "caption": "Cart hold and fire actions.",
+      "fields": [
+        {
+          "name": "Hold",
+          "effect": "Marks selected new lines as held; skips kitchen send until fire."
+        },
+        {
+          "name": "Fire",
+          "effect": "Sends held lines to kitchen stages / KOT print."
+        }
+      ]
+    },
+    {
+      "id": "seats-copy",
+      "title": "Seats and copy",
+      "intro": "Seats split one table check across guests. Copy duplicates selected lines onto the current seat.",
+      "steps": [
+        "Use the Seat control to switch seats or add a new seat.",
+        "Select lines and tap Copy to duplicate them on the active seat.",
+        "Send or pay when all seats are ready."
+      ],
+      "image": "cart-seats-copy.png",
+      "caption": "Seat selector and copy action.",
+      "fields": [
+        {
+          "name": "Seat",
+          "effect": "Active guest seat; new lines attach to this seat."
+        },
+        {
+          "name": "Copy",
+          "effect": "Duplicates selected cart lines onto the current seat."
+        }
+      ]
+    },
+    {
+      "id": "kot",
+      "title": "Send to kitchen (KOT)",
+      "intro": "To kitchen saves the order and routes new (non-held) lines to kitchen printers and boards.",
+      "steps": [
+        "Confirm lines and seats.",
+        "Tap To kitchen.",
+        "New lines print/route per kitchen assignment; you return to the floor when tables are used."
+      ],
+      "image": "cart-to-kitchen.png",
+      "caption": "To kitchen action on the cart.",
+      "fields": []
     }
   ]
 }

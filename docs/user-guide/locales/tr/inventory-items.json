@@ -1,40 +1,62 @@
 {
-  "title": "Ürünler ve ana veri",
-  "intro": "Stok değerlemesi ve belgeleri için ürünler, kategoriler ve lokasyonları yönetin.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Ürünler",
+      "title": "Items",
       "steps": [
-        "Ürünler sekmesini açın.",
-        "Kod, birim, yeniden sipariş seviyesi ve tedarikçilerle ürün oluşturun.",
-        "Ürünler satın alma, çıkış, reçete ve özette görünür."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Ürün bakım tablosu."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Ürün kategorileri",
-      "intro": "Kategoriler filtre ve raporlar için ürünleri gruplar.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Ürün Kategorileri sekmesini açın.",
-        "Mutfak ve depoya uygun kategoriler ekleyin.",
-        "Her ürün formunda kategori atayın."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Ürün kategorileri sekmesi."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Lokasyonlar",
+      "title": "Locations",
       "steps": [
-        "Lokasyonlar sekmesini açın.",
-        "Depo, buzdolabı veya mutfakları tanımlayın.",
-        "Belgeler her zaman bir lokasyona bağlıdır."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Lokasyonlar sekmesi."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and tedarikçis",
+      "intro": "Item forms depend on Birimler and Tedarikçiler master data. Oluşturun: those first (Inventory → Birimler / Tedarikçiler).",
+      "steps": [
+        "Ensure units and tedarikçis exist (see Birimler and tedarikçis chapter).",
+        "On the item form, pick stock unit and default tedarikçi when purchasing.",
+        "Save — purchases and tarifs resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/tedarikçis.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Birimler master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Tedarikçiler master."
+        }
+      ]
     }
   ]
 }

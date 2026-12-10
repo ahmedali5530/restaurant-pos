@@ -1,75 +1,152 @@
 {
-  "title": "Integraciones",
-  "intro": "Las integraciones conectan POSR con proveedores externos de contabilidad, fiscalidad, logging e inventario. Active proveedores, configure credenciales y supervise salud y cola.",
+  "title": "Integrations",
+  "intro": "Integrations connect POSR to external accounting, fiscal, logging, and inventory providers. Enable providers, configure credentials, and monitor health and the outbound queue.",
   "sections": [
     {
       "id": "open",
-      "title": "Abrir Integraciones",
+      "title": "Open Integrations",
       "steps": [
-        "Inicie sesión con acceso a integraciones.",
-        "Pulse Integraciones en la barra lateral.",
-        "Se abre en la pestaña Proveedores por defecto."
+        "Sign in with a user that has integrations access.",
+        "Tap Integrations in the sidebar.",
+        "The screen opens on the Providers tab by default."
       ],
       "image": "integrations-overview.png",
-      "caption": "Pantalla Integraciones con pestañas y lista de proveedores."
+      "caption": "Integrations screen with tabs and providers list."
     },
     {
       "id": "tabs",
-      "title": "Navegación por pestañas",
-      "intro": "Las pestañas cubren lista, configuración, salud y cola. Cambiar puede requerir PIN de gerente.",
+      "title": "Tab navigation",
+      "intro": "Tabs cover provider list, configuration, health checks, and the sync queue. Switching tabs may require manager PIN approval.",
       "steps": [
-        "Proveedores lista conectores y switches.",
-        "Configuración guarda credenciales y opciones.",
-        "Salud y Cola muestran estado y trabajos pendientes."
+        "Providers lists available connectors and enable/disable switches.",
+        "Configuration holds credentials and provider-specific settings.",
+        "Health and Queue show runtime status and pending jobs."
       ],
       "image": "integrations-tabs.png",
-      "caption": "Barra de pestañas de Integraciones."
+      "caption": "Integrations tab bar."
     },
     {
       "id": "providers",
-      "title": "Proveedores",
+      "title": "Providers",
       "steps": [
-        "Revise cada tarjeta: nombre, categoría, versión y estado.",
-        "Use el switch para activar o desactivar (puede pedir aprobación).",
-        "Pulse Configurar para abrir ese proveedor en Configuración."
+        "Review each provider card: name, category, version, and enabled state.",
+        "Use the switch to enable or disable a provider (approval may be required).",
+        "Tap Configure to open that provider on the Configuration tab."
       ],
       "image": "integrations-providers.png",
-      "caption": "Lista de proveedores con switches."
+      "caption": "Providers list with enable switches."
     },
     {
       "id": "configuration",
-      "title": "Configuración",
-      "intro": "Guarda secretos y opciones de mapeo del proveedor seleccionado.",
+      "title": "Configuration",
+      "intro": "Configuration stores secrets and mapping options for the selected provider.",
       "steps": [
-        "Seleccione un proveedor o llegue vía Configurar.",
-        "Complete campos requeridos (API keys, IDs, mapeos).",
-        "Conecte o ejecute sincronización inicial si aplica."
+        "Select a provider from the dropdown or arrive via Configure.",
+        "Fill required fields (API keys, company IDs, account mappings, etc.).",
+        "Connect or run initial sync when the provider supports OAuth or bulk sync."
       ],
       "image": "integrations-configuration.png",
-      "caption": "Panel de configuración de un proveedor."
+      "caption": "Configuration panel for a provider."
     },
     {
       "id": "health",
-      "title": "Salud",
+      "title": "Health",
       "steps": [
-        "Abra Salud para ver estados de proveedores.",
-        "Los sanos pueden enviar eventos; los fallidos necesitan revisión.",
-        "Se actualiza al abrir Integraciones o al activar/desactivar."
+        "Open the Health tab to see provider status snapshots.",
+        "Healthy providers can send events; failing ones need configuration or network checks.",
+        "Refresh happens when you open Integrations or after enable/disable."
       ],
       "image": "integrations-health.png",
-      "caption": "Panel de estado de salud."
+      "caption": "Health status panel."
     },
     {
       "id": "queue",
-      "title": "Cola",
-      "intro": "La cola guarda trabajos salientes hacia sistemas externos.",
+      "title": "Queue",
+      "intro": "The queue holds outbound jobs waiting to sync to external systems.",
       "steps": [
-        "Abra Cola para ver pendientes, reintentos o fallidos.",
-        "Los trabajos se actualizan con la pestaña abierta.",
-        "Los fallidos suelen limpiarse tras corregir la configuración."
+        "Open the Queue tab to inspect pending, retrying, or failed jobs.",
+        "Jobs update automatically while the tab is open.",
+        "Failed jobs usually clear after fixing configuration and retrying."
       ],
       "image": "integrations-queue.png",
-      "caption": "Panel de cola de integración."
+      "caption": "Integration queue panel."
+    },
+    {
+      "id": "fbr",
+      "title": "FBR (fiscal)",
+      "intro": "Pakistan FBR fiscal invoice integration. Enable, configure device/credentials, then pay orders to submit fiscal invoices.",
+      "steps": [
+        "Abra Integraciones → Providers and enable FBR.",
+        "Configure credentials and device mapping on Configuration.",
+        "Pay a test order and confirm fiscal invoice / QR on the receipt path.",
+        "Use Queue to retry failed submissions."
+      ],
+      "image": "integrations-fbr.png",
+      "caption": "FBR provider configuration.",
+      "fields": [
+        {
+          "name": "Credentials / POS ID",
+          "effect": "FBR device and auth fields required for submission."
+        }
+      ]
+    },
+    {
+      "id": "pra",
+      "title": "PRA (fiscal)",
+      "steps": [
+        "Active PRA on Providers.",
+        "Enter PRA credentials and mappings.",
+        "Settle an order and verify fiscal status; retry from Queue if needed."
+      ],
+      "image": "integrations-pra.png",
+      "caption": "PRA provider configuration.",
+      "fields": []
+    },
+    {
+      "id": "kra",
+      "title": "KRA (fiscal)",
+      "intro": "Kenya KRA fiscal device integration, including item sync and overrides when configured.",
+      "steps": [
+        "Active KRA and open Configuration.",
+        "Sync items/devices as required by the provider panel.",
+        "Pay an order and confirm fiscal response; use overrides only when policy allows."
+      ],
+      "image": "integrations-kra.png",
+      "caption": "KRA provider configuration.",
+      "fields": [
+        {
+          "name": "Item sync",
+          "effect": "Pushes sellable items to the fiscal device catalog."
+        },
+        {
+          "name": "Overrides",
+          "effect": "Admin-only adjustments when the device requires manual correction."
+        }
+      ]
+    },
+    {
+      "id": "quickbooks",
+      "title": "QuickBooks",
+      "steps": [
+        "Active QuickBooks and connect OAuth / company.",
+        "Map accounts and tax codes.",
+        "Run sync and monitor Health / Queue."
+      ],
+      "image": "integrations-quickbooks.png",
+      "caption": "QuickBooks configuration.",
+      "fields": []
+    },
+    {
+      "id": "internals-queue",
+      "title": "Internal providers and queue",
+      "steps": [
+        "Revise internal logging / accounting event providers on Providers.",
+        "Open Queue for pending, retrying, and failed outbound jobs.",
+        "Fix configuration, then retry failed jobs."
+      ],
+      "image": "integrations-queue-deep.png",
+      "caption": "Integration queue detail.",
+      "fields": []
     }
   ]
 }

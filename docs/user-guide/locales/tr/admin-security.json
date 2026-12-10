@@ -1,0 +1,19 @@
+{
+  "title": "Güvenlik uyarıları",
+  "intro": "Manage → Güvenlik uyarıları lists sensitive actions (voids, refunds, overrides) for audit. Filter by date and user to investigate incidents.",
+  "sections": [
+    {
+      "id": "panel",
+      "title": "Güvenlik uyarıları panel",
+      "steps": [
+        "Manage’i açın → Güvenlik uyarıları.",
+        "Filter by date range, user, or alert type.",
+        "Open a row to see context (order, amount, reason).",
+        "Use findings with Reports and Orders history for follow-up."
+      ],
+      "image": "admin-security-alerts.png",
+      "caption": "Güvenlik uyarıları list.",
+      "fields": []
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Eenheden en leveranciers",
+  "intro": "Inventory master data: units of measure and leveranciers used on items, purchases, and productie. Maak these before building item records.",
+  "sections": [
+    {
+      "id": "units",
+      "title": "Eenheden",
+      "steps": [
+        "Open Voorraad → Eenheden.",
+        "Voeg toe units (e.g. kg, L, each) with symbols as needed.",
+        "Use units on items, recepts, and purchase lines."
+      ],
+      "image": "inventory-units.png",
+      "caption": "Eenheden master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Unit label shown on forms and reports."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Short display symbol (kg, ml, ea)."
+        }
+      ]
+    },
+    {
+      "id": "unit-form",
+      "title": "Unit form",
+      "steps": [
+        "Tik op Voeg toe on the Eenheden tab.",
+        "Enter name and symbol, then save."
+      ],
+      "image": "inventory-unit-form.png",
+      "caption": "Add/edit unit modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required unique unit name."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Optional short code for dense grids."
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "title": "Leveranciers",
+      "steps": [
+        "Open Voorraad → Leveranciers.",
+        "Voeg toe vendor name and contact details.",
+        "Link leveranciers on purchase orders and items."
+      ],
+      "image": "inventory-suppliers.png",
+      "caption": "Leveranciers master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Vendor display name on POs and statements."
+        },
+        {
+          "name": "Contact / phone / email",
+          "effect": "Optional contact fields for purchasing."
+        }
+      ]
+    },
+    {
+      "id": "supplier-form",
+      "title": "Supplier form",
+      "steps": [
+        "Tik op Voeg toe on the Leveranciers tab.",
+        "Fill name and optional contacts, then save."
+      ],
+      "image": "inventory-supplier-form.png",
+      "caption": "Add/edit leverancier modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required leverancier name."
+        },
+        {
+          "name": "Address / tax id",
+          "effect": "Optional purchasing and AP reference fields."
+        }
+      ]
+    }
+  ]
+}

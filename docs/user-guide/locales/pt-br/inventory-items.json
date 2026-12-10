@@ -1,40 +1,62 @@
 {
-  "title": "Itens e cadastros",
-  "intro": "Mantenha itens, categorias e locais que alimentam valorização e documentos.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Itens",
+      "title": "Items",
       "steps": [
-        "Abra a aba Itens.",
-        "Crie ou edite itens com código, unidade e fornecedores.",
-        "Itens aparecem em compras, saídas e no resumo."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Tabela de itens."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Categorias de itens",
-      "intro": "Categorias agrupam itens para filtros e relatórios.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Abra Categorias de itens.",
-        "Adicione categorias alinhadas à cozinha e ao depósito.",
-        "Atribua no formulário do item."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Aba Categorias de itens."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Locais",
+      "title": "Locations",
       "steps": [
-        "Abra a aba Locais.",
-        "Defina depósitos, geladeiras ou cozinhas.",
-        "Documentos sempre referenciam um local."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Aba Locais."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and fornecedors",
+      "intro": "Item forms depend on Unidades and Fornecedores master data. Crie those first (Inventory → Unidades / Fornecedores).",
+      "steps": [
+        "Ensure units and fornecedors exist (see Unidades and fornecedors chapter).",
+        "On the item form, pick stock unit and default fornecedor when purchasing.",
+        "Save — purchases and receitas resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/fornecedors.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Unidades master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Fornecedores master."
+        }
+      ]
     }
   ]
 }

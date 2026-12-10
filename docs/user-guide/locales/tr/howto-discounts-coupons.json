@@ -1,0 +1,29 @@
+{
+  "title": "Nasıl: İndirimler ve kuponlar",
+  "intro": "Oluşturun: indirim rules and permissions, add a kupon, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "Adım 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "Oluşturun: a indirim category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "Adım 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → Ekleyin: code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "Tamamlayın: payment; check indirim reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

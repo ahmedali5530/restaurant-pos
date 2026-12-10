@@ -1,0 +1,88 @@
+{
+  "title": "Units and suppliers",
+  "intro": "Inventory master data: units of measure and suppliers used on items, purchases, and production. Create these before building item records.",
+  "sections": [
+    {
+      "id": "units",
+      "title": "Units",
+      "steps": [
+        "Open Inventory → Units.",
+        "Add units (e.g. kg, L, each) with symbols as needed.",
+        "Use units on items, recipes, and purchase lines."
+      ],
+      "image": "inventory-units.png",
+      "caption": "Units master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Unit label shown on forms and reports."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Short display symbol (kg, ml, ea)."
+        }
+      ]
+    },
+    {
+      "id": "unit-form",
+      "title": "Unit form",
+      "steps": [
+        "Tap Add on the Units tab.",
+        "Enter name and symbol, then save."
+      ],
+      "image": "inventory-unit-form.png",
+      "caption": "Add/edit unit modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required unique unit name."
+        },
+        {
+          "name": "Symbol",
+          "effect": "Optional short code for dense grids."
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "title": "Suppliers",
+      "steps": [
+        "Open Inventory → Suppliers.",
+        "Add vendor name and contact details.",
+        "Link suppliers on purchase orders and items."
+      ],
+      "image": "inventory-suppliers.png",
+      "caption": "Suppliers master list.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Vendor display name on POs and statements."
+        },
+        {
+          "name": "Contact / phone / email",
+          "effect": "Optional contact fields for purchasing."
+        }
+      ]
+    },
+    {
+      "id": "supplier-form",
+      "title": "Supplier form",
+      "steps": [
+        "Tap Add on the Suppliers tab.",
+        "Fill name and optional contacts, then save."
+      ],
+      "image": "inventory-supplier-form.png",
+      "caption": "Add/edit supplier modal.",
+      "fields": [
+        {
+          "name": "Name",
+          "effect": "Required supplier name."
+        },
+        {
+          "name": "Address / tax id",
+          "effect": "Optional purchasing and AP reference fields."
+        }
+      ]
+    }
+  ]
+}

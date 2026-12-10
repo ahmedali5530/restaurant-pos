@@ -1,0 +1,29 @@
+{
+  "title": "Come fare: Dall’assunzione al payroll",
+  "intro": "Cost center → dipendente → pay profile/rules → presenze → payroll period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Passo 1 — Organization and dipendente",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Aggiungi with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Passo 2 — Attendance to payroll run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

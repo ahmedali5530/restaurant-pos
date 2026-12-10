@@ -26,7 +26,8 @@
     "docs:guide:capture:one": "playwright test --config docs-automation/playwright.config.ts",
     "docs:guide:assemble": "node docs-automation/assemble.mjs",
     "docs:guide:pdf": "node docs-automation/print-pdf.mjs",
-    "docs:guide": "npm run docs:guide:assemble && npm run docs:guide:pdf"
+    "docs:guide": "npm run docs:guide:assemble && npm run docs:guide:pdf",
+    "docs:wave11:locales": "node docs-automation/build-wave11-translations.mjs && node docs-automation/generate-wave11-locales.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.1.2",

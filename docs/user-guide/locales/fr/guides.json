@@ -1,6 +1,6 @@
 {
   "title": "Documentation POSR",
-  "intro": "Guides par rôle dans POSR. Choisissez le guide adapté : personnel de salle, manager, stocks, comptabilité, RH ou administrateur.",
+  "intro": "Guides par rôle pour POSR. Choisissez le guide adapté : salle, manager, stocks, comptabilité, RH, administrateur ou guides pratiques.",
   "toc": "Guides",
   "openGuide": "Ouvrir le guide",
   "statusReady": "Prêt",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Guide administrateur",
       "intro": "Configuration de l’établissement : Manage, intégrations et paramètres avancés."
+    },
+    "howto": {
+      "title": "Guide pratique",
+      "intro": "Recettes de configuration de bout en bout couvrant Manage, Paramètres et les écrans du quotidien."
     }
   }
 }
