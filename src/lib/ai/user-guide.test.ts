@@ -36,6 +36,10 @@ describe("suggestUserGuideChapterForPath", () => {
     expect(suggestUserGuideChapterForPath("/admin")).toBe("admin-overview");
     expect(suggestUserGuideChapterForPath("/reports")).toBe("reports-ops");
     expect(suggestUserGuideChapterForPath("/reports/sales-dashboard")).toBe("reports-ops");
+    expect(suggestUserGuideChapterForPath("/quick")).toBe("quick-order");
+    expect(suggestUserGuideChapterForPath("/customer-display")).toBe("customer-display");
+    expect(suggestUserGuideChapterForPath("/license")).toBe("license");
+    expect(suggestUserGuideChapterForPath("/settings")).toBe("settings");
   });
 
   it("returns null for unknown paths", () => {
