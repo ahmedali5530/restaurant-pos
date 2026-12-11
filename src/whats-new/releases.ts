@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-11',
+    title: 'Faster payment complete',
+    items: [
+      'Completing payment no longer waits on a full terminal sync when fiscal does not block settlement (including when no fiscal integration is enabled).',
+      'Final bills still print from the local settled order (items, payments, tax, tip); Surreal drain remains only for blocking fiscal authority invoices and for background fiscal after Paid.',
+    ],
+  },
+  {
     date: '2026-12-07',
     title: 'Longer POS sessions',
     items: [

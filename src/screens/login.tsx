@@ -425,7 +425,7 @@ export const Login = () => {
             </>
           )}
           <img
-            src="/pwa-512.png"
+            src="/default-image.png"
             alt={t('login.posrLogoAlt')}
             className="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-2xl"
             data-testid="login-posr-logo"

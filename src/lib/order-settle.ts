@@ -68,7 +68,8 @@ export type SettlePaidOrderResult =
 
 /**
  * Full paid-settle path shared by OrderPayment receiving and Quick Complete:
- * fiscal pre-check → settleOrder → tracking → background fiscal/accounting publishes.
+ * optional blocking-fiscal sync → settleOrder → tracking → background fiscal/accounting.
+ * Final bill prints from local Dexie hydrate after settle — not from this Surreal drain.
  */
 export async function settlePaidOrder(
   input: SettlePaidOrderInput,
@@ -108,7 +109,8 @@ export async function settlePaidOrder(
   let settledOrder = order;
 
   try {
-    const syncState = await ensureOrderSyncedForFiscal(String(settledOrder.id));
+    // Invoice number + final bill come from local Dexie; only blocking fiscal
+    // needs a Surreal drain before Paid (authority invoice lines/addons).
     if (settledOrder.invoice_number == null) {
       const local = await posStore.getOrder(String(settledOrder.id));
       if (local?.invoice_number != null) {
@@ -117,6 +119,7 @@ export async function settlePaidOrder(
     }
     blockBeforePaid = await fiscalShouldBlockBeforePaid(integrationManager, db);
     if (blockBeforePaid) {
+      const syncState = await ensureOrderSyncedForFiscal(String(settledOrder.id));
       fiscalOrderSnapshot = await loadOrderForFiscal(db, String(settledOrder.id));
       if (fiscalOrderSnapshot && settledOrder.invoice_number != null) {
         fiscalOrderSnapshot = {
