@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Sicurezza sessione",
-    "description": "Blocca o disconnetti automaticamente questo utente dopo un periodo di inattività. Scegli un'azione.",
+    "description": "Blocca o disconnetti automaticamente dopo inattività. Vale per tutti gli utenti su tutti i terminali. Scegli un'azione.",
     "idleMinutes": "Minuti di inattività (es. 0,1 ≈ 6 secondi)",
     "action": "Azione",
     "actionLock": "Blocca",

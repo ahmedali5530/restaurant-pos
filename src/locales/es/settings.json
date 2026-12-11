@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Seguridad de sesión",
-    "description": "Bloquear o cerrar sesión automáticamente tras un período de inactividad. Elija una acción.",
+    "description": "Bloquear o cerrar sesión automáticamente tras inactividad. Aplica a todos los usuarios en todos los terminales. Elija una acción.",
     "idleMinutes": "Minutos de inactividad (p. ej. 0,1 ≈ 6 segundos)",
     "action": "Acción",
     "actionLock": "Bloquear",

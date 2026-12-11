@@ -12,6 +12,9 @@ export const RELEASES: ReleaseNotes[] = [
     items: [
       'Completing payment no longer waits on a full terminal sync when fiscal does not block settlement (including when no fiscal integration is enabled).',
       'Final bills still print from the local settled order (items, payments, tax, tip); Surreal drain remains only for blocking fiscal authority invoices and for background fiscal after Paid.',
+      'Session security is now a global setting (all users/terminals), keeps working when Surreal briefly fails, and the enabled switch saves true/false correctly.',
+      'Auto clock-out finds the open time entry with a proper user: record id (same as Clock) and its toggles save true/false correctly.',
+      'Auto clock-out no longer logs you out immediately on login when the shift/defined time already passed hours ago; it only catches the end within a short window. Session security ignores legacy per-user rows and only enables on strict true.',
     ],
   },
   {

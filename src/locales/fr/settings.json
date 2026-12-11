@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Sécurité de session",
-    "description": "Verrouiller ou déconnecter automatiquement cet utilisateur après une période d'inactivité. Choisissez une action.",
+    "description": "Verrouiller ou déconnecter automatiquement après inactivité. S'applique à tous les utilisateurs sur tous les terminaux. Choisissez une action.",
     "idleMinutes": "Minutes d'inactivité (ex. 0,1 ≈ 6 secondes)",
     "action": "Action",
     "actionLock": "Verrouiller",

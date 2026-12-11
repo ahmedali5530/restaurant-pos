@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Sessiebeveiliging",
-    "description": "Vergrendel of log deze gebruiker automatisch uit na een periode van inactiviteit. Kies één actie.",
+    "description": "Automatisch vergrendelen of uitloggen na inactiviteit. Geldt voor alle gebruikers op alle terminals. Kies één actie.",
     "idleMinutes": "Minuten inactiviteit (bijv. 0,1 ≈ 6 seconden)",
     "action": "Actie",
     "actionLock": "Vergrendelen",

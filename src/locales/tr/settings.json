@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Oturum güvenliği",
-    "description": "Bu kullanıcıyı bir süre işlem yapılmadığında otomatik kilitle veya çıkış yaptır. Bir eylem seçin.",
+    "description": "Hareketsizlikten sonra otomatik kilitle veya çıkış yaptır. Tüm terminallerdeki tüm kullanıcılara uygulanır. Bir eylem seçin.",
     "idleMinutes": "Boşta kalma dakikası (örn. 0,1 ≈ 6 saniye)",
     "action": "Eylem",
     "actionLock": "Kilitle",

@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Segurança da sessão",
-    "description": "Bloquear ou sair automaticamente após um período de inatividade. Escolha uma ação.",
+    "description": "Bloquear ou sair automaticamente após inatividade. Aplica-se a todos os usuários em todos os terminais. Escolha uma ação.",
     "idleMinutes": "Minutos de inatividade (ex.: 0,1 ≈ 6 segundos)",
     "action": "Ação",
     "actionLock": "Bloquear",

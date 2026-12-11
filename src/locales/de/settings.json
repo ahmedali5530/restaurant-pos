@@ -249,7 +249,7 @@
   },
   "sessionSecurity": {
     "title": "Sitzungssicherheit",
-    "description": "Diesen Benutzer nach einer Inaktivitätsdauer automatisch sperren oder abmelden. Wählen Sie eine Aktion.",
+    "description": "Nach Inaktivität automatisch sperren oder abmelden. Gilt für alle Benutzer auf allen Terminals. Wählen Sie eine Aktion.",
     "idleMinutes": "Minuten Inaktivität (z. B. 0,1 ≈ 6 Sekunden)",
     "action": "Aktion",
     "actionLock": "Sperren",
