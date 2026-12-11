@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "El registro está deshabilitado hasta que se cierre el ciclo actual, o elimine el cierre del ciclo actual.",
-    "cycleEnded": "El ciclo de cierre terminó a las {{time}}. Complete el cierre del día si aún no lo ha hecho."
+    "cycleEnded": "El ciclo de cierre terminó a las {{time}}. Complete el cierre del día si aún no lo ha hecho.",
+    "betweenCycles": "Entre ciclos de cierre. Las tomas de pedidos se reanudan a las {{time}}."
   },
   "window": {
     "cycle": "Ciclo",

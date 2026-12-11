@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "Punching is disabled until current cycle is closed, or delete current cycle closing.",
-    "cycleEnded": "Closing cycle ended at {{time}}. Please complete day closing if not already done."
+    "cycleEnded": "Closing cycle ended at {{time}}. Please complete day closing if not already done.",
+    "betweenCycles": "Between closing cycles. Order taking resumes at {{time}}."
   },
   "window": {
     "cycle": "Cycle",

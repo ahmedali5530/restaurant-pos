@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "Erfassung ist deaktiviert, bis der aktuelle Zyklus abgeschlossen ist oder der aktuelle Zyklusabschluss gelöscht wird.",
-    "cycleEnded": "Abschlusszyklus endete um {{time}}. Bitte Tagesabschluss durchführen, falls noch nicht geschehen."
+    "cycleEnded": "Abschlusszyklus endete um {{time}}. Bitte Tagesabschluss durchführen, falls noch nicht geschehen.",
+    "betweenCycles": "Zwischen Closing-Zyklen. Bestellungen wieder ab {{time}}."
   },
   "window": {
     "cycle": "Zyklus",

@@ -268,9 +268,15 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
     let orderObj: any;
 
     try {
-      // Closing gate comes from local enforcement atom; optional remote assert when online.
+      // Closing gate: atom is primary; Surreal assert when online must not be swallowed.
+      if (orderTakingBlocked) {
+        toast.warning(enforcement.message ?? t("payment:errors.orderTakingDisabled", {
+          defaultValue: "Order taking is disabled for the current closing cycle.",
+        }));
+        return;
+      }
       if (isEffectivelyConnected) {
-        await assertOrderTakingAllowed(db).catch(() => undefined);
+        await assertOrderTakingAllowed(db);
       }
 
       {

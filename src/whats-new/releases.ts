@@ -15,6 +15,8 @@ export const RELEASES: ReleaseNotes[] = [
       'Session security is now a global setting (all users/terminals), keeps working when Surreal briefly fails, and the enabled switch saves true/false correctly.',
       'Auto clock-out finds the open time entry with a proper user: record id (same as Clock) and its toggles save true/false correctly.',
       'Auto clock-out no longer logs you out immediately on login when the shift/defined time already passed hours ago; it only catches the end within a short window. Session security ignores legacy per-user rows and only enables on strict true.',
+      'Closing cycle no longer nags “complete closing” in the gap after a cycle that is already closed; completed closings match on a tolerant date_from window, and within-cycle checks use the same config source.',
+      'Closing cycle Settings saves apply immediately (Surreal preferred over stale PosStore catalog; Dexie mirrored on save) so a same-day end like 20:21 actually blocks orders after that time.',
     ],
   },
   {

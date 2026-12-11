@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "La saisie est désactivée jusqu'à la clôture du cycle en cours, ou supprimez la clôture du cycle actuel.",
-    "cycleEnded": "Le cycle de clôture s'est terminé à {{time}}. Veuillez effectuer la clôture de journée si ce n'est pas déjà fait."
+    "cycleEnded": "Le cycle de clôture s'est terminé à {{time}}. Veuillez effectuer la clôture de journée si ce n'est pas déjà fait.",
+    "betweenCycles": "Entre deux cycles de clôture. La prise de commandes reprend à {{time}}."
   },
   "window": {
     "cycle": "Cycle",

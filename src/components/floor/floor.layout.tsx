@@ -409,7 +409,17 @@ export const FloorLayout = () => {
       return;
     }
 
-    // PosStore settings only — do not hit Surreal on table select.
+    // Prefer the live enforcement atom (Surreal-backed when online). PosStore-only
+    // recompute can lag behind Settings saves and wrongly keep the default overnight window.
+    if (enforcement.orderTakingBlocked) {
+      setAlert(prev => ({
+        ...prev,
+        message: enforcement.message ?? i18n.t('closing:orderTakingDisabled'),
+        type: "warning",
+        opened: true
+      }));
+      return;
+    }
     const enforcementState = await getClosingEnforcementStateLocal(
       new Date(),
       enforcement.dayClosingCompleted,

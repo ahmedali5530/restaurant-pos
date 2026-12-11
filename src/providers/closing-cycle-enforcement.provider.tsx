@@ -7,6 +7,7 @@ import {
   getClosingEnforcementState,
   getClosingEnforcementStateLocal,
 } from "@/lib/closing.guard.ts";
+import { CLOSING_CYCLE_CHANGED_EVENT } from "@/lib/closing-cycle.ts";
 import { CLOSING } from "@/routes/posr.ts";
 import {useTranslation} from "react-i18next";
 
@@ -65,12 +66,14 @@ export const ClosingCycleEnforcementProvider: React.FC<ClosingCycleEnforcementPr
 
         setEnforcement(state);
 
-        const showCycleEndedWarning =
+        // Only nag "go complete closing" when the ended cycle still needs a closing.
+        // If it's already completed (gap until next start), don't send cashiers to an empty Closing screen.
+        const showCompleteClosingWarning =
           state.cycleEndedAt !== null &&
           !state.dayClosingCompleted &&
           state.message !== null;
 
-        if (showCycleEndedWarning) {
+        if (showCompleteClosingWarning) {
           toast.warning(state.message!, {
             id: CYCLE_ENDED_TOAST_ID,
             duration: Infinity,
@@ -107,12 +110,18 @@ export const ClosingCycleEnforcementProvider: React.FC<ClosingCycleEnforcementPr
 
     void runLoop();
 
+    const onSettingsChanged = () => {
+      void tick();
+    };
+    window.addEventListener(CLOSING_CYCLE_CHANGED_EVENT, onSettingsChanged);
+
     return () => {
       isActive = false;
       dismissCycleEndedToast();
       if (timeoutId) {
         clearTimeout(timeoutId);
       }
+      window.removeEventListener(CLOSING_CYCLE_CHANGED_EVENT, onSettingsChanged);
     };
   }, [page?.user?.id, setEnforcement]);
 
