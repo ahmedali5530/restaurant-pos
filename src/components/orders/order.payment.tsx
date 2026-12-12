@@ -55,6 +55,11 @@ import {nowSurrealDateTime, toJsDate} from "@/lib/datetime.ts";
 import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {useTranslation} from "react-i18next";
 import {OrderItemName} from "@/components/common/order/order.item.tsx";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+} from "@/lib/own-open-orders.guard.ts";
 
 interface Props {
   order: Order
@@ -82,12 +87,22 @@ export const OrderPayment = ({
   const [page] = useAtom(appPage);
   const [settings] = useAtom(appSettings);
   const [skipFinalPrint] = useAtom(skipFinalPrintOnPayment);
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
 
   // Parent often passes a snapshot taken before gateway mint; keep invoice fields live.
   const [order, setOrder] = useState(orderProp);
   useEffect(() => {
     setOrder(orderProp);
   }, [orderProp]);
+
+  // Block payment modal for someone else's open check when the global setting is on.
+  useEffect(() => {
+    if (!canAccessOpenOrder(orderProp, currentUserId, showOnlyOwnOpenOrders)) {
+      toast.error(getOwnOpenOrderBlockedMessage());
+      onClose();
+    }
+  }, [orderProp, currentUserId, showOnlyOwnOpenOrders, onClose]);
 
   useEffect(() => {
     let cancelled = false;

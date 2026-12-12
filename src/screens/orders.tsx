@@ -42,6 +42,8 @@ import {
 } from "@/lib/closing-cycle.ts";
 import {resolveReportDayWindow} from "@/lib/kitchen/business-date.ts";
 import {useCustomerDisplayPublisher} from "@/hooks/useCustomerDisplayPublisher.ts";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {toRecordId} from "@/lib/utils.ts";
 
 const ORDERS_LIST_LIMIT = 500;
 const ORDERS_LIVE_DEBOUNCE_MS = 1000;
@@ -63,6 +65,10 @@ const matchesOrdersListFilters = (
     statuses: LabelValue[];
     orderTypes: LabelValue[];
   },
+  options?: {
+    showOnlyOwnOpenOrders?: boolean;
+    currentUserId?: string;
+  },
 ): boolean => {
   if (filters.statuses.length > 0) {
     if (!filters.statuses.some((status) => status.value === order.status)) {
@@ -82,6 +88,16 @@ const matchesOrdersListFilters = (
   if (filters.users.length > 0) {
     const userId = orderRefId(order.user);
     if (!filters.users.some((user) => String(user.value) === userId)) {
+      return false;
+    }
+  }
+
+  if (
+    options?.showOnlyOwnOpenOrders
+    && options.currentUserId
+    && order.status === OrderStatus['In Progress']
+  ) {
+    if (orderRefId(order.user) !== options.currentUserId) {
       return false;
     }
   }
@@ -123,6 +139,8 @@ export const Orders = () => {
 
   const [, setAlert] = useAtom(appAlert);
   const [app,] = useAtom(appPage);
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = app?.user?.id ? String(app.user.id) : '';
 
   // Surreal history (older / other-terminal closed checks) — optional enrichment.
   const [orders, setOrders] = useState<OrderModel[]>([]);
@@ -200,9 +218,12 @@ export const Orders = () => {
       byId.set(key, remote ? (mergeRemoteRelations(local, remote) as OrderModel) : local);
     }
     return [...byId.values()]
-      .filter((order) => matchesOrdersListFilters(order, selectedOrderFilters))
+      .filter((order) => matchesOrdersListFilters(order, selectedOrderFilters, {
+        showOnlyOwnOpenOrders,
+        currentUserId,
+      }))
       .sort((a, b) => String(b.created_at ?? '').localeCompare(String(a.created_at ?? '')));
-  }, [orders, localOrders, selectedOrderFilters]);
+  }, [orders, localOrders, selectedOrderFilters, showOnlyOwnOpenOrders, currentUserId]);
 
   const updateOrderFilter = useCallback((key: keyof AppStateInterface['ordersFilters'], value: LabelValue[]) => {
     setState(prev => ({
@@ -267,8 +288,15 @@ export const Orders = () => {
       params.dayEnd = toSurrealDateTime(reportDayWindow.date_to);
     }
 
+    if (showOnlyOwnOpenOrders && currentUserId) {
+      f.push(
+        `(status != "${OrderStatus["In Progress"]}" OR user = $ownOpenOrdersUserId)`
+      );
+      params.ownOpenOrdersUserId = toRecordId(currentUserId);
+    }
+
     return {orderFilters: f, orderFilterParams: params};
-  }, [selectedOrderFilters, reportDayWindow]);
+  }, [selectedOrderFilters, reportDayWindow, showOnlyOwnOpenOrders, currentUserId]);
 
   const ordersQb = useQueryBuilder(
     Tables.orders, '*', orderFilters.map(item => `and ${item}`), ORDERS_LIST_LIMIT, 0, ['created_at desc'],

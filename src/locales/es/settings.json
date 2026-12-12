@@ -169,6 +169,18 @@
     "updated": "Configuración de precios inclusivos actualizada",
     "saveDescription": "Guardar configuración de precios inclusivos"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Mostrar solo pedidos abiertos propios",
+    "description": "Si está activado, el personal solo puede listar, abrir, editar y cobrar sus propios checks abiertos (En progreso): Pedidos, plano, Pagar ahora y mutaciones relacionadas. Cerrados/historial del día sin cambios. Aplica en todos los terminales. Independiente del bloqueo de propiedad offline del terminal.",
+    "updated": "Ajustes de solo pedidos abiertos propios actualizados",
+    "saveDescription": "Guardar ajustes de solo pedidos abiertos propios"
+  },
+  "showFloorTableAmount": {
+    "title": "Mostrar importe en mesa del plano",
+    "description": "Si está activado, las mesas ocupadas en el plano muestran el importe actual. Desactívelo para ocultar importes y mantener cuenta atrás, camarero y número de pedidos. Aplica en todos los terminales.",
+    "updated": "Ajustes de importe en mesa del plano actualizados",
+    "saveDescription": "Guardar ajustes de importe en mesa del plano"
+  },
   "currencySymbol": {
     "title": "Símbolo de moneda",
     "description": "Controla si el símbolo de moneda aparece junto a los importes en la aplicación y en los recibos impresos. Al desactivarlo solo se muestran números (p. ej. 1.250 en lugar de Rs 1.250). Es solo de visualización y no cambia los valores almacenados.",

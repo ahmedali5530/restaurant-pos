@@ -169,6 +169,18 @@
     "updated": "Show inclusive prices settings updated",
     "saveDescription": "Save show inclusive prices settings"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Show only own open orders",
+    "description": "When enabled, staff can only list, open, edit, and pay their own open (In Progress) checks — Orders screen, floor, menu Pay Now, and related mutations. Closed/history checks for the selected day are unchanged. Applies on all terminals. Independent of offline terminal ownership locks.",
+    "updated": "Show only own open orders settings updated",
+    "saveDescription": "Save show only own open orders settings"
+  },
+  "showFloorTableAmount": {
+    "title": "Show floor table amount",
+    "description": "When enabled, occupied tables on the floor layout show the current bill amount. Turn off to hide amounts while keeping countdown, server name, and order count. This applies on all terminals.",
+    "updated": "Show floor table amount settings updated",
+    "saveDescription": "Save show floor table amount settings"
+  },
   "currencySymbol": {
     "title": "Currency symbol",
     "description": "Control whether the currency symbol appears next to amounts in the app and on printed receipts. Turning these off shows numbers only (e.g. 1,250 instead of Rs 1,250). This is display-only and does not change stored values.",

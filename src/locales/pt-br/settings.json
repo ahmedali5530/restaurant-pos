@@ -169,6 +169,18 @@
     "updated": "Configurações de preços inclusivos atualizadas",
     "saveDescription": "Salvar configurações de preços inclusivos"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Mostrar apenas pedidos abertos próprios",
+    "description": "Quando ativado, a equipe só pode listar, abrir, editar e pagar os próprios checks abertos (Em andamento) — Pedidos, mapa, Pagar agora e mutações relacionadas. Fechados/histórico do dia sem mudança. Vale em todos os terminais. Independente dos locks de propriedade offline do terminal.",
+    "updated": "Configurações de apenas pedidos abertos próprios atualizadas",
+    "saveDescription": "Salvar configurações de apenas pedidos abertos próprios"
+  },
+  "showFloorTableAmount": {
+    "title": "Mostrar valor na mesa do mapa",
+    "description": "Quando ativado, mesas ocupadas no mapa do salão mostram o valor atual. Desative para ocultar valores mantendo contagem regressiva, garçom e quantidade de pedidos. Vale em todos os terminais.",
+    "updated": "Configurações de valor na mesa do mapa atualizadas",
+    "saveDescription": "Salvar configurações de valor na mesa do mapa"
+  },
   "currencySymbol": {
     "title": "Símbolo da moeda",
     "description": "Controla se o símbolo da moeda aparece ao lado dos valores no app e nos recibos impressos. Desativado, mostra apenas números (ex.: 1.250 em vez de Rs 1.250). É apenas exibição e não altera os valores armazenados.",

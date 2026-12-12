@@ -19,6 +19,8 @@ import {CustomerDisplaySettingsCard} from "@/components/user_settings/customer_d
 import {TranslateReceiptsSettingsCard} from "@/components/user_settings/translate_receipts.tsx";
 import {ItemsVisibilityConfig} from "@/components/user_settings/items_visibility_config.tsx";
 import {ShowInclusivePricesSettingsCard} from "@/components/user_settings/show_inclusive_prices.tsx";
+import {ShowOnlyOwnOpenOrdersSettingsCard} from "@/components/user_settings/show_only_own_open_orders.tsx";
+import {ShowFloorTableAmountSettingsCard} from "@/components/user_settings/show_floor_table_amount.tsx";
 import {CurrencySymbolSettingsCard} from "@/components/user_settings/currency_symbol.tsx";
 import {DishCommentTagsSettingsCard} from "@/components/user_settings/dish_comment_tags.tsx";
 import {InventorySettingsCard} from "@/components/user_settings/inventory_settings.tsx";
@@ -75,6 +77,8 @@ export const Settings = () => {
         <MasonryItem><SessionSecuritySettingsCard /></MasonryItem>
         <MasonryItem><AutoClockOutSettingsCard /></MasonryItem>
         <MasonryItem><ShowInclusivePricesSettingsCard /></MasonryItem>
+        <MasonryItem><ShowOnlyOwnOpenOrdersSettingsCard /></MasonryItem>
+        <MasonryItem><ShowFloorTableAmountSettingsCard /></MasonryItem>
         <MasonryItem><CurrencySymbolSettingsCard /></MasonryItem>
         <MasonryItem><DishCommentTagsSettingsCard /></MasonryItem>
         <MasonryItem><TouchSettings /></MasonryItem>

@@ -116,6 +116,9 @@
     "syncFailed": "Sync fehlgeschlagen: {{message}}",
     "syncFailedGeneric": "Sync fehlgeschlagen — tippen zum erneuten Versuch"
   },
+  "ownOpenOrders": {
+    "notYours": "Dieser offene Auftrag gehört einem anderen Benutzer"
+  },
   "lock": {
     "lockedBy": "Gesperrt von {{name}}",
     "onlyUserCanLogin": "Nur {{name}} kann sich jetzt anmelden",

@@ -29,6 +29,12 @@ import {
   FLOOR_BG_IMAGE_TILE_PX,
   isAllowedFloorBackgroundMime,
 } from "@/api/model/floor.ts";
+import { useShowOnlyOwnOpenOrders } from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+  orderUsersMatch,
+} from "@/lib/own-open-orders.guard.ts";
 
 
 export const FloorLayout = () => {
@@ -38,6 +44,8 @@ export const FloorLayout = () => {
   const db = useDB();
   const { isEffectivelyConnected } = useDatabase();
   const [page] = useAtom(appPage);
+  const { enabled: showOnlyOwnOpenOrders } = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
   const [, setAlert] = useAtom(appAlert);
   const [settings] = useAtom(appSettings);
   const [enforcement] = useAtom(closingEnforcementAtom);
@@ -453,8 +461,36 @@ export const FloorLayout = () => {
             : String(tableRef ?? '');
         return tableId === item.id.toString();
       });
+
+      // User-scoped open orders (independent of terminal ownership below).
+      if (showOnlyOwnOpenOrders && currentUserId && ordersForTable.length > 0) {
+        const ownOrders = ordersForTable.filter((orderItem) =>
+          orderUsersMatch(orderItem.user, currentUserId),
+        );
+        if (ownOrders.length === 0) {
+          setAlert(prev => ({
+            ...prev,
+            message: getOwnOpenOrderBlockedMessage(),
+            type: 'error',
+            opened: true,
+          }));
+          return;
+        }
+        ordersForTable = ownOrders;
+      }
+
       let order = ordersForTable[0];
       let cart = state.cart;
+
+      if (order && !canAccessOpenOrder(order, currentUserId, showOnlyOwnOpenOrders)) {
+        setAlert(prev => ({
+          ...prev,
+          message: getOwnOpenOrderBlockedMessage(),
+          type: 'error',
+          opened: true,
+        }));
+        return;
+      }
 
       if (order?.owner_terminal_id && terminalId && order.owner_terminal_id !== terminalId) {
         // Offline-only hard lock — online terminals may open any check.
@@ -482,6 +518,15 @@ export const FloorLayout = () => {
             setAlert(prev => ({
               ...prev,
               message: t('common:offline.ownedElsewhere'),
+              type: 'error',
+              opened: true,
+            }));
+            return;
+          }
+          if (error instanceof PosStoreError && error.code === 'NOT_ORDER_USER') {
+            setAlert(prev => ({
+              ...prev,
+              message: getOwnOpenOrderBlockedMessage(),
               type: 'error',
               opened: true,
             }));

@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-12',
+    title: 'Orders and floor display settings',
+    items: [
+      'Settings → Show only own open orders (global): when enabled, staff can only list, open, edit, and pay their own In Progress checks (Orders, floor, menu Pay Now, delivery payment, split/merge/void). Closed/history for the selected day stays unchanged. Enforced in PosStore cashier mutations as well as the UI. Independent of offline terminal ownership locks. Applies on all terminals.',
+      'Settings → Show floor table amount (global): turn off to hide bill amounts on occupied floor tables while keeping countdown, server name, and order count. Default stays on. Applies on all terminals.',
+    ],
+  },
+  {
     date: '2026-12-11',
     title: 'Faster payment complete',
     items: [

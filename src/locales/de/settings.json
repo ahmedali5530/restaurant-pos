@@ -169,6 +169,18 @@
     "updated": "Einstellungen für inklusive Preise aktualisiert",
     "saveDescription": "Einstellungen für inklusive Preise speichern"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Nur eigene offene Bestellungen anzeigen",
+    "description": "Wenn aktiviert, können Mitarbeiter nur eigene offene (In Bearbeitung) Checks listen, öffnen, bearbeiten und bezahlen — Bestellbildschirm, Floor, Pay Now und zugehörige Änderungen. Geschlossene/Tagesverlauf bleiben unverändert. Gilt für alle Terminals. Unabhängig von Offline-Terminal-Sperren.",
+    "updated": "Einstellungen für nur eigene offene Bestellungen aktualisiert",
+    "saveDescription": "Einstellungen für nur eigene offene Bestellungen speichern"
+  },
+  "showFloorTableAmount": {
+    "title": "Tischbetrag im Floor-Layout anzeigen",
+    "description": "Wenn aktiviert, zeigen belegte Tische im Floor-Layout den aktuellen Rechnungsbetrag. Deaktivieren, um Beträge auszublenden, während Countdown, Servername und Bestellanzahl bleiben. Gilt für alle Terminals.",
+    "updated": "Einstellungen für Tischbetrag im Floor-Layout aktualisiert",
+    "saveDescription": "Einstellungen für Tischbetrag im Floor-Layout speichern"
+  },
   "currencySymbol": {
     "title": "Währungssymbol",
     "description": "Steuern Sie, ob das Währungssymbol neben Beträgen in der App und auf gedruckten Belegen erscheint. Bei Deaktivierung werden nur Zahlen angezeigt (z. B. 1.250 statt Rs 1.250). Dies betrifft nur die Anzeige und ändert keine gespeicherten Werte.",

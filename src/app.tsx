@@ -27,6 +27,7 @@ import {AiAssistantWidget} from "@/components/ai-assistant/assistant-widget.tsx"
 import {MasterNotificationCenter} from "@/components/notifications/master-notification-banner.tsx";
 import {AppToolbar} from "./components/common/app-toolbar.tsx";
 import {PosStoreProvider} from "@/providers/pos-store.provider.tsx";
+import {OwnOpenOrdersAccessBridge} from "@/providers/own-open-orders-access.bridge.tsx";
 import {TerminalSyncProvider} from "@/providers/terminal-sync.provider.tsx";
 import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
 import {SessionRefreshProvider} from "@/providers/session-refresh.provider.tsx";
@@ -104,6 +105,7 @@ function App() {
                                   <SessionRefreshProvider>
                                     <AppToolbar />
                                     <I18nProvider>
+                                      <OwnOpenOrdersAccessBridge />
                                       <LicenseGraceBanner />
                                       <SessionIdleProvider>
                                         <AutoClockOutProvider>

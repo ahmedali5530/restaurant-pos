@@ -169,6 +169,18 @@
     "updated": "Paramètres d'affichage des prix TTC mis à jour",
     "saveDescription": "Enregistrer les paramètres d'affichage des prix TTC"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Afficher uniquement ses commandes ouvertes",
+    "description": "Lorsque activé, le personnel ne peut lister, ouvrir, modifier et encaisser que ses propres checks ouverts (En cours) — Commandes, plan, Payer maintenant et mutations associées. Fermés/historique du jour inchangés. S'applique à tous les terminaux. Indépendant des verrous d'appartenance terminal hors ligne.",
+    "updated": "Paramètres des commandes ouvertes personnelles mis à jour",
+    "saveDescription": "Enregistrer les paramètres des commandes ouvertes personnelles"
+  },
+  "showFloorTableAmount": {
+    "title": "Afficher le montant sur les tables du plan",
+    "description": "Lorsque activé, les tables occupées sur le plan de salle affichent le montant actuel. Désactivez pour masquer les montants tout en gardant le compte à rebours, le serveur et le nombre de commandes. S'applique à tous les terminaux.",
+    "updated": "Paramètres du montant sur les tables mis à jour",
+    "saveDescription": "Enregistrer les paramètres du montant sur les tables"
+  },
   "currencySymbol": {
     "title": "Symbole monétaire",
     "description": "Contrôlez l'affichage du symbole monétaire à côté des montants dans l'application et sur les reçus imprimés. En le désactivant, seuls les nombres s'affichent (par ex. 1 250 au lieu de Rs 1 250). Ceci est uniquement d'affichage et ne modifie pas les valeurs stockées.",

@@ -1,5 +1,5 @@
 import {useAtom} from "jotai";
-import {appSettings, appState, closingEnforcementAtom} from "@/store/jotai.ts";
+import {appPage, appSettings, appState, closingEnforcementAtom} from "@/store/jotai.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import {faArrowLeft, faPlus, faTable, faTimes, faUser, faUsers} from "@fortawesome/free-solid-svg-icons";
 import {cn} from "@/lib/utils.ts";
@@ -14,13 +14,21 @@ import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {toast} from "sonner";
 import {useTranslation} from "react-i18next";
 import i18n from "@/lib/i18n.ts";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+} from "@/lib/own-open-orders.guard.ts";
 
 export const MenuHeader = () => {
   const { t } = useTranslation('menu');
 
   const [state, setState] = useAtom(appState);
   const [setting] = useAtom(appSettings);
+  const [page] = useAtom(appPage);
   const [enforcement] = useAtom(closingEnforcementAtom);
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
   const orderTakingBlocked = enforcement.orderTakingBlocked;
   const [customerModal, setCustomerModal] = useState(false);
   const [confirmCartAction, setConfirmCartAction] = useState(false);
@@ -124,6 +132,10 @@ export const MenuHeader = () => {
       }))
     } else {
       const order = state.orders.find(item => item.id === key);
+      if (order && !canAccessOpenOrder(order, currentUserId, showOnlyOwnOpenOrders)) {
+        toast.error(getOwnOpenOrderBlockedMessage());
+        return;
+      }
       const seats = new Map();
       order?.items.forEach(item => {
         if (item.seat) {

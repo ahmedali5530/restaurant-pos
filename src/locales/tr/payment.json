@@ -94,7 +94,8 @@
     "exactCardAmount": "Kart tabanlı ödeme için tam tutar eklendi",
     "tempAlreadyPrinted": "Geçici fatura zaten yazdırıldı",
     "alreadyClosed": "Bu sipariş zaten kapatıldı.",
-    "notOwner": "Bu sipariş başka bir terminal tarafından işleniyor."
+    "notOwner": "Bu sipariş başka bir terminal tarafından işleniyor.",
+    "notOrderUser": "Bu açık sipariş başka bir kullanıcıya ait"
   },
   "remote": {
     "remoteLabel": "{{name}} (Uzaktan)",

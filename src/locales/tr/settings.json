@@ -169,6 +169,18 @@
     "updated": "Dahil fiyat ayarları güncellendi",
     "saveDescription": "Dahil fiyat ayarlarını kaydet"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Yalnızca kendi açık siparişlerini göster",
+    "description": "Etkinleştirildiğinde personel yalnızca kendi açık (Devam ediyor) hesaplarını listeleyebilir, açabilir, düzenleyebilir ve ödeyebilir — Siparişler, kat planı, Şimdi öde ve ilgili işlemler. Kapatılmış/gün geçmişi değişmez. Tüm terminallerde geçerlidir. Çevrimdışı terminal sahiplik kilitlerinden bağımsızdır.",
+    "updated": "Yalnızca kendi açık siparişler ayarları güncellendi",
+    "saveDescription": "Yalnızca kendi açık siparişler ayarlarını kaydet"
+  },
+  "showFloorTableAmount": {
+    "title": "Kat planında masa tutarını göster",
+    "description": "Etkinleştirildiğinde dolu masalar kat planında güncel tutarı gösterir. Tutarı gizleyip geri sayım, garson adı ve sipariş sayısını korumak için kapatın. Tüm terminallerde geçerlidir.",
+    "updated": "Kat planında masa tutarı ayarları güncellendi",
+    "saveDescription": "Kat planında masa tutarı ayarlarını kaydet"
+  },
   "currencySymbol": {
     "title": "Para birimi simgesi",
     "description": "Uygulamadaki tutarların ve yazdırılan fişlerin yanında para birimi simgesinin görünüp görünmeyeceğini kontrol eder. Kapatıldığında yalnızca sayılar gösterilir (ör. Rs 1.250 yerine 1.250). Bu yalnızca görüntülemedir ve saklanan değerleri değiştirmez.",

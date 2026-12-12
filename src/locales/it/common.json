@@ -116,6 +116,9 @@
     "syncFailed": "Sincronizzazione non riuscita: {{message}}",
     "syncFailedGeneric": "Sincronizzazione non riuscita — tocca per riprovare"
   },
+  "ownOpenOrders": {
+    "notYours": "Questo ordine aperto appartiene a un altro utente"
+  },
   "lock": {
     "lockedBy": "Bloccato da {{name}}",
     "onlyUserCanLogin": "Solo {{name}} può accedere ora",

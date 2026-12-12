@@ -5,6 +5,7 @@ import {
   recordId,
 } from './identity.ts';
 import { assertCashierOwner, canStealOrder } from './ownership.ts';
+import { assertOwnOpenOrderAccess } from './own-open-orders-access.ts';
 import { isPosStoreEffectivelyConnected } from './connectivity.ts';
 import { getGlobalSetting, reconcileOrderItemLinks } from './catalog.ts';
 import { shouldMaterializeNewOrder } from './order-validity.ts';
@@ -374,6 +375,8 @@ export function orderKey(orderId: string): string {
  * records the new owner too.
  */
 export function ownerPatchFor(existing: OrderRecord, terminalId: string): { owner_terminal_id: string } | null {
+  // User-scoped open-order setting (independent of terminal ownership below).
+  assertOwnOpenOrderAccess(existing);
   if (!existing.owner_terminal_id) return { owner_terminal_id: terminalId };
   if (existing.owner_terminal_id === terminalId) return null;
   // Online: transfer ownership to this terminal instead of blocking.
@@ -844,6 +847,8 @@ export async function claimOrder(orderId: string, options?: { seed?: { order: an
   return db.transaction('rw', [db.orders, db.domainOperations, db.syncOutbox, db.identity], async () => {
       const existing = await db.orders.get(key);
       if (!existing) throw new PosStoreError('NOT_FOUND', `Order ${key} not found`);
+      // User-scoped setting — separate from terminal claim/transfer below.
+      assertOwnOpenOrderAccess(existing);
       if (existing.owner_terminal_id && existing.owner_terminal_id !== identity.terminalId) {
         if (!isPosStoreEffectivelyConnected()) {
           throw new PosStoreError('NOT_OWNER', 'Order already has an owner — use steal if stale');
@@ -922,6 +927,8 @@ export async function stealOrder(orderId: string): Promise<OrderRecord> {
   return db.transaction('rw', [db.orders, db.domainOperations, db.syncOutbox, db.identity], async () => {
       const existing = await db.orders.get(orderId);
       if (!existing) throw new PosStoreError('NOT_FOUND', `Order ${orderId} not found`);
+      // User-scoped setting — separate from terminal steal eligibility below.
+      assertOwnOpenOrderAccess(existing);
       if (!canStealOrder(existing, identity.terminalId)) {
         throw new PosStoreError(
           'NOT_OWNER',

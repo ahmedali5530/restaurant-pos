@@ -116,6 +116,9 @@
     "syncFailed": "فشلت المزامنة: {{message}}",
     "syncFailedGeneric": "فشلت المزامنة — اضغط لإعادة المحاولة"
   },
+  "ownOpenOrders": {
+    "notYours": "هذا الطلب المفتوح يخص مستخدماً آخر"
+  },
   "lock": {
     "lockedBy": "مقفل بواسطة {{name}}",
     "onlyUserCanLogin": "يمكن لـ {{name}} فقط تسجيل الدخول الآن",

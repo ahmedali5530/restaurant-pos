@@ -169,6 +169,18 @@
     "updated": "Impostazioni prezzi inclusivi aggiornate",
     "saveDescription": "Salva impostazioni prezzi inclusivi"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Mostra solo i propri ordini aperti",
+    "description": "Se abilitato, il personale può solo elencare, aprire, modificare e pagare i propri check aperti (In corso) — Ordini, piano, Paga ora e relative modifiche. Chiusi/storico del giorno invariati. Vale per tutti i terminali. Indipendente dai lock di proprietà terminal offline.",
+    "updated": "Impostazioni solo ordini aperti propri aggiornate",
+    "saveDescription": "Salva impostazioni solo ordini aperti propri"
+  },
+  "showFloorTableAmount": {
+    "title": "Mostra importo sul tavolo nel piano",
+    "description": "Se abilitato, i tavoli occupati nel piano sala mostrano l'importo attuale. Disattiva per nascondere gli importi mantenendo conto alla rovescia, cameriere e numero ordini. Vale per tutti i terminali.",
+    "updated": "Impostazioni importo tavolo nel piano aggiornate",
+    "saveDescription": "Salva impostazioni importo tavolo nel piano"
+  },
   "currencySymbol": {
     "title": "Simbolo valuta",
     "description": "Controlla se il simbolo della valuta appare accanto agli importi nell'app e sulle ricevute stampate. Se disattivato vengono mostrati solo i numeri (es. 1.250 invece di Rs 1.250). È solo visualizzazione e non modifica i valori memorizzati.",

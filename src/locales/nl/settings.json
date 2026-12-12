@@ -169,6 +169,18 @@
     "updated": "Instellingen voor inclusieve prijzen bijgewerkt",
     "saveDescription": "Instellingen voor inclusieve prijzen opslaan"
   },
+  "showOnlyOwnOpenOrders": {
+    "title": "Alleen eigen openstaande orders tonen",
+    "description": "Indien ingeschakeld kunnen medewerkers alleen eigen openstaande (In uitvoering) checks tonen, openen, bewerken en afrekenen — Orders, plattegrond, Pay Now en gerelateerde mutaties. Gesloten/daghistorie ongewijzigd. Geldt voor alle terminals. Los van offline terminal-eigendomssloten.",
+    "updated": "Instellingen alleen eigen openstaande orders bijgewerkt",
+    "saveDescription": "Instellingen alleen eigen openstaande orders opslaan"
+  },
+  "showFloorTableAmount": {
+    "title": "Tafelbedrag op plattegrond tonen",
+    "description": "Indien ingeschakeld tonen bezette tafels op de plattegrond het huidige bedrag. Schakel uit om bedragen te verbergen terwijl countdown, bediende en orderaantal blijven. Geldt voor alle terminals.",
+    "updated": "Instellingen tafelbedrag op plattegrond bijgewerkt",
+    "saveDescription": "Instellingen tafelbedrag op plattegrond opslaan"
+  },
   "currencySymbol": {
     "title": "Valutasymbool",
     "description": "Bepaal of het valutasymbool naast bedragen in de app en op geprinte bonnen verschijnt. Uitgeschakeld toont alleen getallen (bijv. 1.250 in plaats van Rs 1.250). Dit is alleen weergave en wijzigt geen opgeslagen waarden.",

@@ -116,6 +116,9 @@
     "syncFailed": "Falha na sincronização: {{message}}",
     "syncFailedGeneric": "Falha na sincronização — toque para tentar de novo"
   },
+  "ownOpenOrders": {
+    "notYours": "Este pedido aberto pertence a outro usuário"
+  },
   "lock": {
     "lockedBy": "Bloqueado por {{name}}",
     "onlyUserCanLogin": "Somente {{name}} pode fazer login agora",

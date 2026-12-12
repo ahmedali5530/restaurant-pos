@@ -24,6 +24,7 @@ import { DateTime } from "luxon";
 import { Input } from "@/components/common/input/input.tsx";
 import {useTranslation} from 'react-i18next';
 import { toLuxonDateTime } from "@/lib/datetime.ts";
+import { useShowFloorTableAmount } from "@/hooks/useShowFloorTableAmount.ts";
 
 interface Props {
   table: Table
@@ -59,6 +60,7 @@ export const FloorTable = ({
   onGroupMoveEnd,
 }: Props) => {
   const { t } = useTranslation(['admin', 'common', 'validation', 'toast']);
+  const { enabled: showFloorTableAmount } = useShowFloorTableAmount();
 
   const db = useDB();
   const canMove = canMoveProp ?? isEditing;
@@ -167,7 +169,9 @@ export const FloorTable = ({
     onRemove && onRemove();
   }
 
-  const total = order ? getOrderSettlementFigures(order).grandTotalDue : 0;
+  const total = order && showFloorTableAmount
+    ? getOrderSettlementFigures(order).grandTotalDue
+    : 0;
   const isLateOrder = useMemo(() => {
     if( order ) {
       const diff = DateTime.now().diff(toLuxonDateTime(order.created_at)).as('hours');
@@ -244,7 +248,7 @@ export const FloorTable = ({
         </>
       )}
       <span className="text-2xl">{table.name}{table.number}</span>
-      {order && (
+      {order && showFloorTableAmount && (
         <span className="text-lg font-bold rounded-2xl py-[2px] px-2" style={{
           color: table.background,
           background: table.color
