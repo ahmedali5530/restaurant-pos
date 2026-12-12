@@ -20,7 +20,8 @@ import {
   getOrderCartDiscountAmount,
   getOrderFilteredItems,
 } from "@/lib/order.ts";
-import {safeNumber, toRecordId} from "@/lib/utils.ts";
+import {safeNumber} from "@/lib/utils.ts";
+import {RecordId} from "surrealdb";
 
 export const CUSTOMER_DISPLAY_CHANNEL = "posr-customer-display";
 export const CUSTOMER_DISPLAY_STORAGE_KEY = "posr-customer-display-snapshot";
@@ -557,8 +558,13 @@ export const publishCustomerDisplayIdle = (options?: {thankYou?: boolean}): Cust
   return snapshot;
 };
 
+/**
+ * Hyphenated terminal ids (e.g. terminal-abc-xyz) must use RecordId(table, key).
+ * StringRecordId("customer_display:terminal-abc") is parsed by Surreal as
+ * subtraction and collapses to customer_display:terminal — breaking pair lookup.
+ */
 export const customerDisplayRecordId = (terminalId: string) =>
-  toRecordId(`${Tables.customer_display}:${terminalId}`);
+  new RecordId(Tables.customer_display, terminalId);
 
 /** Stable pairing secret for public gateway polling (per terminal, localStorage). */
 export const getOrCreateCustomerDisplayPairToken = (terminalId: string): string => {

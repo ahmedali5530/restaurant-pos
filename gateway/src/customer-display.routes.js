@@ -13,9 +13,53 @@
  */
 
 const express = require('express');
+const { RecordId, StringRecordId } = require('surrealdb');
 const { getClient } = require('./surreal-client');
 
 const router = express.Router();
+
+/** Surreal query results are either `[rows]` or a bare row object at `[0]`. */
+function firstQueryRow(result) {
+  if (!Array.isArray(result) || result.length === 0) return null;
+  const top = result[0];
+  if (Array.isArray(top)) return top[0] ?? null;
+  if (top && typeof top === 'object') return top;
+  return null;
+}
+
+function asRecordIdString(value) {
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value?.toString === 'function') {
+    const text = value.toString();
+    if (text && text !== '[object Object]') return text;
+  }
+  if (typeof value === 'object' && value.tb != null && value.id != null) {
+    return `${value.tb}:${value.id}`;
+  }
+  return String(value);
+}
+
+function toDocumentRecordId(raw) {
+  const value = asRecordIdString(raw).trim();
+  if (!value) return null;
+  if (value.includes(':')) {
+    const idx = value.indexOf(':');
+    const tb = value.slice(0, idx);
+    const key = value.slice(idx + 1);
+    if (!tb || !key) return null;
+    try {
+      return new RecordId(tb, key);
+    } catch {
+      return new StringRecordId(value);
+    }
+  }
+  try {
+    return new RecordId('document', value);
+  } catch {
+    return new StringRecordId(`document:${value}`);
+  }
+}
 
 const WINDOW_MS = 60_000;
 const MAX_TRACKED_CLIENTS = 10_000;
@@ -119,26 +163,34 @@ function normalizeMediaSettings(raw) {
   const values = raw && typeof raw === 'object' ? raw : {};
   const itemsRaw = Array.isArray(values.items) ? values.items : [];
   const items = itemsRaw
-    .filter(
-      (item) =>
-        item &&
-        typeof item.id === 'string' &&
-        typeof item.name === 'string' &&
-        typeof item.mimeType === 'string' &&
-        typeof item.documentId === 'string',
-    )
-    .map((item, index) => ({
-      id: item.id,
-      name: item.name,
-      mimeType: item.mimeType,
-      documentId: item.documentId,
-      sort: typeof item.sort === 'number' ? item.sort : index,
-    }))
+    .map((item, index) => {
+      if (!item || typeof item !== 'object') return null;
+      const documentId = asRecordIdString(item.documentId).trim();
+      const id = typeof item.id === 'string' ? item.id : asRecordIdString(item.id);
+      const name = typeof item.name === 'string' ? item.name : '';
+      const mimeType = typeof item.mimeType === 'string' ? item.mimeType : '';
+      if (!id || !name || !mimeType || !documentId) return null;
+      return {
+        id,
+        name,
+        mimeType,
+        documentId,
+        sort: typeof item.sort === 'number' ? item.sort : index,
+      };
+    })
+    .filter(Boolean)
     .sort((a, b) => a.sort - b.sort);
 
   const rotation = Number(values.rotationIntervalSec);
+  // Accept legacy non-boolean truthy values from older Switch saves.
+  const enabledRaw = values.enabled;
+  const enabled =
+    enabledRaw === true ||
+    enabledRaw === 'true' ||
+    enabledRaw === 1 ||
+    enabledRaw === '1';
   return {
-    enabled: values.enabled === true,
+    enabled,
     rotationIntervalSec:
       Number.isFinite(rotation) && rotation > 0
         ? Math.min(120, Math.max(2, Math.round(rotation)))
@@ -156,13 +208,33 @@ function sanitizeDocumentId(raw) {
   return value;
 }
 
-async function assertPair(db, terminalId, pair) {
-  const result = await db.query(
-    `SELECT pair_token FROM ONLY type::record('customer_display', $tid)`,
+/**
+ * Resolve the customer_display row for a terminal.
+ * Use RecordId(table, key) — StringRecordId/type::record string forms with
+ * hyphens (terminal-abc) collapse in Surreal. Also match terminal_id for
+ * legacy rows that were written as customer_display:terminal.
+ */
+async function findDisplayRow(db, terminalId) {
+  try {
+    const byId = await db.query(`SELECT * FROM ONLY $id`, {
+      id: new RecordId('customer_display', terminalId),
+    });
+    const row = firstQueryRow(byId);
+    if (row && typeof row === 'object') return row;
+  } catch {
+    // fall through to terminal_id lookup
+  }
+  const byField = await db.query(
+    `SELECT * FROM customer_display WHERE terminal_id = $tid LIMIT 1`,
     { tid: terminalId },
   );
-  const row = Array.isArray(result) ? result[0] : result;
-  if (!row || typeof row !== 'object') {
+  const row = firstQueryRow(byField);
+  return row && typeof row === 'object' ? row : null;
+}
+
+async function assertPair(db, terminalId, pair) {
+  const row = await findDisplayRow(db, terminalId);
+  if (!row) {
     return { ok: false, status: 404, error: 'Display not found.' };
   }
   if (String(row.pair_token || '') !== pair) {
@@ -183,12 +255,8 @@ router.get(
       }
 
       const db = await getClient();
-      const result = await db.query(
-        `SELECT * FROM ONLY type::record('customer_display', $tid)`,
-        { tid: terminalId },
-      );
-      const row = Array.isArray(result) ? result[0] : result;
-      if (!row || typeof row !== 'object') {
+      const row = await findDisplayRow(db, terminalId);
+      if (!row) {
         res.set('Cache-Control', 'no-store');
         return res.status(404).json({ ok: false, error: 'Display not found.' });
       }
@@ -234,8 +302,8 @@ router.get(
         `SELECT values FROM setting WHERE key = $key LIMIT 1`,
         { key: 'customer_display_media' },
       );
-      const rows = Array.isArray(result?.[0]) ? result[0] : [];
-      const settings = normalizeMediaSettings(rows[0]?.values);
+      const row = firstQueryRow(result);
+      const settings = normalizeMediaSettings(row?.values);
 
       res.set('Cache-Control', 'no-store');
       return res.json({
@@ -270,14 +338,15 @@ router.get(
         return res.status(gate.status).json({ ok: false, error: gate.error });
       }
 
-      const id = documentId.includes(':')
-        ? documentId
-        : `document:${documentId}`;
+      const recordId = toDocumentRecordId(documentId);
+      if (!recordId) {
+        return res.status(400).json({ ok: false, error: 'Invalid terminal, pair, or document.' });
+      }
       const result = await db.query(
-        `SELECT content, type FROM ONLY type::record($id)`,
-        { id },
+        `SELECT content, type FROM ONLY $id`,
+        { id: recordId },
       );
-      const row = Array.isArray(result) ? result[0] : result;
+      const row = firstQueryRow(result);
       if (!row || typeof row !== 'object' || row.content == null) {
         res.set('Cache-Control', 'no-store');
         return res.status(404).json({ ok: false, error: 'Media not found.' });

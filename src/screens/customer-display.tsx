@@ -244,7 +244,7 @@ export const CustomerDisplayScreen = () => {
                 ? {terminalId: terminalParam, pairToken: pairParam}
                 : null
             }
-            enableSurrealMedia={hasSession && !usePublicPoll}
+            enableSurrealMedia={hasSession}
             thankYouNode={
               <div className="flex-1 flex flex-col items-center justify-center text-center gap-3">
                 <div className="text-3xl md:text-5xl font-bold text-success-700">

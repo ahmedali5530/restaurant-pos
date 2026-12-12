@@ -12,6 +12,8 @@ export const RELEASES: ReleaseNotes[] = [
     items: [
       'Settings → Show only own open orders (global): when enabled, staff can only list, open, edit, and pay their own In Progress checks (Orders, floor, menu Pay Now, delivery payment, split/merge/void). Closed/history for the selected day stays unchanged. Enforced in PosStore cashier mutations as well as the UI. Independent of offline terminal ownership locks. Applies on all terminals.',
       'Settings → Show floor table amount (global): turn off to hide bill amounts on occupied floor tables while keeping countdown, server name, and order count. Default stays on. Applies on all terminals.',
+      'Customer display idle advertisements load again on the pairing URL: gateway media settings/document unwrap is fixed, and a logged-in POS window can fall back to Surreal if the public playlist is empty.',
+      'Customer display pairing no longer 404s for hyphenated terminal ids — records use RecordId(table, key) and the gateway also matches terminal_id (legacy rows that collapsed to customer_display:terminal still work).',
     ],
   },
   {

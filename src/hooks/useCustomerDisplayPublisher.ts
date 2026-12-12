@@ -161,8 +161,13 @@ export async function openCustomerDisplayWindow(
   }
 
   const pairToken = terminalId ? getOrCreateCustomerDisplayPairToken(terminalId) : "";
+  // Await upsert so the pairing URL does not 404 before the Surreal row exists.
   if (db && terminalId) {
-    void upsertCustomerDisplayToSurreal(db, snapshot, terminalId, pairToken);
+    try {
+      await upsertCustomerDisplayToSurreal(db, snapshot, terminalId, pairToken);
+    } catch {
+      // local BroadcastChannel still works same-browser
+    }
   }
 
   const path = terminalId
