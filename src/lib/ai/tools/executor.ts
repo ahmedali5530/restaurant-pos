@@ -321,7 +321,12 @@ export const executeAiReportTool = async (
       });
 
     case "get_sale_vs_consumption":
-      return getSaleVsConsumption(db, parseOptionalDateRangeArgs(args));
+      return getSaleVsConsumption(db, {
+        ...parseOptionalDateRangeArgs(args),
+        locationId: args.locationId ? String(args.locationId) : undefined,
+        itemIds: Array.isArray(args.itemIds) ? args.itemIds.map(String) : undefined,
+        limit: args.limit != null ? Number(args.limit) : 30,
+      });
 
     case "get_kitchen_reconciliation":
       return getKitchenReconciliationSummary(db, {

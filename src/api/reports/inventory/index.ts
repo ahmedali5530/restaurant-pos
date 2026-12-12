@@ -30,6 +30,11 @@ export type {
   RecipeConsumptionItem,
   RecipeConsumptionOptions,
   RecipeConsumptionSummary,
+  RecipeConsumptionDishBreakdown,
+  MissingRecipeDish,
+  SaleVsConsumptionItemRow,
+  SaleVsConsumptionOptions,
+  SaleVsConsumptionMovementLine,
 } from "@/api/reports/inventory/consumption.ts";
 export {
   getPerItemDailyConsumption,
@@ -290,9 +295,85 @@ export const listInventoryItems = async (
     .filter(item => !search || item.name.toLowerCase().includes(search));
 };
 
-/** Same metrics as the Sale vs Consumption report UI (top items for AI brevity). */
-export const getSaleVsConsumption = async (db: DbClient, options: DateRangeFilter) => {
-  return getSaleVsConsumptionReport(db, {...options, limit: 30});
+/** Compact Sale vs Consumption stock-flow payload for AI assistant / AI Report. */
+export const getSaleVsConsumption = async (
+  db: DbClient,
+  options: DateRangeFilter & {
+    limit?: number;
+    locationId?: string;
+    itemIds?: string[];
+  } = {},
+) => {
+  const report = await getSaleVsConsumptionReport(db, {
+    ...options,
+    limit: options.limit ?? 30,
+    includeDrilldown: false,
+  });
+
+  return {
+    saleTotal: report.saleTotal,
+    consumptionTotalPeriod: report.consumptionTotalPeriod,
+    consumptionTotalAvg: report.consumptionTotalAvg,
+    consumptionProfitPeriod: report.consumptionProfitPeriod,
+    consumptionProfitAvg: report.consumptionProfitAvg,
+    consumptionProfitPercentPeriod: report.consumptionProfitPercentPeriod,
+    consumptionProfitPercentAvg: report.consumptionProfitPercentAvg,
+    // Backward-compatible aliases
+    consumptionTotal: report.consumptionTotal,
+    consumptionProfit: report.consumptionProfit,
+    consumptionProfitPercent: report.consumptionProfitPercent,
+    issuanceTotal: report.issuanceTotal,
+    issuanceProfit: report.issuanceProfit,
+    issuanceProfitPercent: report.issuanceProfitPercent,
+    purchaseTotal: report.purchaseTotal,
+    purchaseProfit: report.purchaseProfit,
+    purchaseProfitPercent: report.purchaseProfitPercent,
+    wasteTotal: report.wasteTotal,
+    allocatedSaleTotal: report.allocatedSaleTotal,
+    openingTotalQty: report.openingTotalQty,
+    purchasedTotalQty: report.purchasedTotalQty,
+    issuedTotalQty: report.issuedTotalQty,
+    consumedTotalQty: report.consumedTotalQty,
+    wasteTotalQty: report.wasteTotalQty,
+    expectedClosingTotalQty: report.expectedClosingTotalQty,
+    actualClosingTotalQty: report.actualClosingTotalQty,
+    usageQtyVarianceTotal: report.usageQtyVarianceTotal,
+    stockQtyVarianceTotal: report.stockQtyVarianceTotal,
+    orderCount: report.orderCount,
+    byItem: report.byItem.map((row) => ({
+      name: row.name,
+      code: row.code,
+      uom: row.uom,
+      openingQty: row.openingQty,
+      purchasedQty: row.purchasedQty,
+      purchasedCost: row.purchasedCost,
+      periodUnitCost: row.periodUnitCost,
+      averageUnitCost: row.averageUnitCost,
+      issuedQty: row.issuedQty,
+      issuedCost: row.issuedCost,
+      consumedQty: row.consumedQty,
+      consumedCostPeriod: row.consumedCostPeriod,
+      consumedCostAvg: row.consumedCostAvg,
+      wasteQty: row.wasteQty,
+      otherNetQty: row.otherNetQty,
+      expectedClosingQty: row.expectedClosingQty,
+      actualClosingQty: row.actualClosingQty,
+      allocatedSale: row.allocatedSale,
+      marginPeriod: row.marginPeriod,
+      marginAvg: row.marginAvg,
+      usageQtyVariance: row.usageQtyVariance,
+      usageCostVariance: row.usageCostVariance,
+      stockQtyVariance: row.stockQtyVariance,
+      // Backward-compatible aliases
+      consumedCost: row.consumedCost,
+      qtyVariance: row.qtyVariance,
+      costVariance: row.costVariance,
+    })),
+    note:
+      "Items sorted by consumed qty desc. Consumed = recipe×Paid dishes. "
+      + "Period cost uses same-period purchase unit cost when purchases exist, else catalog average. "
+      + "Usage variance = issued − consumed. Stock variance = actual closing − expected closing.",
+  };
 };
 
 export const getKitchenReconciliationSummary = async (db: DbClient, options: DateRangeFilter & {limit?: number}) => {

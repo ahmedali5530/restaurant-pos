@@ -251,7 +251,8 @@
     "branchViewCombined": "Combinée",
     "branchViewByBranch": "Par établissement",
     "taxPercent": "Pourcentage de taxe",
-    "paymentTypes": "Types de paiement"
+    "paymentTypes": "Types de paiement",
+    "allLocations": "Tous les emplacements"
   },
   "datePresets": {
     "today": "Aujourd'hui",
@@ -405,7 +406,29 @@
     "consumedQty": "Qté consommée",
     "consumedCost": "Coût consommé",
     "qtyVariance": "Écart qté",
-    "costVariance": "Écart coût"
+    "costVariance": "Écart coût",
+    "openingQty": "Ouverture",
+    "periodUnitCost": "Coût unitaire période",
+    "averageUnitCost": "Coût unitaire moyen",
+    "consumedCostPeriod": "Coût consommé (période)",
+    "consumedCostAvg": "Coût consommé (moy.)",
+    "wasteQty": "Qté gaspillage",
+    "otherNetQty": "Net autres",
+    "wasteOther": "Gaspillage / Autres",
+    "expectedClosingQty": "Clôture attendue",
+    "actualClosingQty": "Clôture réelle",
+    "lastPhysicalCount": "Inventaire physique",
+    "allocatedSale": "Vente allouée",
+    "marginPeriod": "Marge (période)",
+    "marginAvg": "Marge (moy.)",
+    "usageQtyVariance": "Écart qté usage",
+    "usageCostVariance": "Écart coût usage",
+    "stockQtyVariance": "Écart qté stock",
+    "dish": "Plat",
+    "qtySold": "Qté vendue",
+    "saleAmount": "Montant des ventes",
+    "ingredientQty": "Qté ingrédient",
+    "type": "Type"
   },
   "labels": {
     "modifiers": "Modificateurs",
@@ -622,7 +645,25 @@
     "purchaseTotal": "Total des achats",
     "profitPercent": "Pourcentage de profit",
     "byItem": "Par article",
-    "qtyVarianceHelp": "Écart qté = émis − consommation recette (positif = plus émis que la recette). Le coût consommé utilise le coût unitaire d’achat de la période s’il y a des achats, sinon le prix moyen du catalogue."
+    "qtyVarianceHelp": "Écart qté = émis − consommation recette (positif = plus émis que la recette). Le coût consommé utilise le coût unitaire d’achat de la période s’il y a des achats, sinon le prix moyen du catalogue.",
+    "saleVsConsumptionPeriod": "Vente vs Consommation (coût période)",
+    "saleVsConsumptionAvg": "Vente vs Consommation (coût moyen)",
+    "consumptionTotalPeriod": "Consommation totale (coût période)",
+    "consumptionTotalAvg": "Consommation totale (coût moyen)",
+    "purchasedTotalQty": "Qté achetée",
+    "issuedTotalQty": "Qté émise",
+    "consumedTotalQty": "Qté consommée",
+    "wasteTotal": "Coût gaspillage",
+    "usageQtyVarianceTotal": "Écart qté usage total",
+    "stockQtyVarianceTotal": "Écart qté stock total",
+    "stockFlowHelp": "Flux de stock : Ouverture + Achats − Consommé (recette) − Gaspillage + Autres = Clôture attendue. Clôture réelle du grand livre. Écart usage = Émis − Consommé. Écart stock = Réel − Attendu.",
+    "varianceLegend": "Surlignage : avertissement = écart usage, info = écart stock, danger = les deux. Coût unitaire période marqué * utilise la moyenne catalogue sans achats.",
+    "periodUnitCostFallback": "Aucun achat sur la période — moyenne catalogue utilisée",
+    "physicalCountBadge": "Dernier inventaire physique : {{count}}",
+    "missingRecipesAlert": "{{count}} plat(s) vendu(s) sans recette — consommation sous-estimée",
+    "missingRecipesHelp": "Ces plats payés n’ont pas de recette inventaire. Ajoutez des recettes pour compléter la consommation théorique et les ventes allouées.",
+    "drivingDishes": "Plats moteurs",
+    "periodMovements": "Achats et émissions de la période"
   },
   "metrics": {
     "gross": "Brut",
@@ -734,6 +775,13 @@
     "noEmployeeSales": "Aucune donnée de ventes par employé disponible",
     "noScheduleRoster": "Aucun quart planifié pour la période sélectionnée",
     "noData": "Aucune donnée disponible",
-    "noItemActivity": "Aucune activité d’achat, d’émission ou de consommation de recette pour la période sélectionnée."
+    "noItemActivity": "Aucune activité d’achat, d’émission ou de consommation de recette pour la période sélectionnée.",
+    "noDrivingDishes": "Aucune vente de plat liée à une recette pour cet article sur la période.",
+    "noPeriodMovements": "Aucun mouvement d’achat ou d’émission pour cet article sur la période."
+  },
+  "actions": {
+    "downloadCsv": "Télécharger CSV",
+    "collapse": "Réduire",
+    "expand": "Développer"
   }
 }

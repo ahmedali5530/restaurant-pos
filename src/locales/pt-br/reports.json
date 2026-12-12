@@ -251,7 +251,8 @@
     "branchViewCombined": "Combinada",
     "branchViewByBranch": "Por filial",
     "taxPercent": "Percentual de imposto",
-    "paymentTypes": "Tipos de pagamento"
+    "paymentTypes": "Tipos de pagamento",
+    "allLocations": "Todos os locais"
   },
   "datePresets": {
     "today": "Hoje",
@@ -405,7 +406,29 @@
     "consumedQty": "Qtd consumida",
     "consumedCost": "Custo consumido",
     "qtyVariance": "Variação qtd",
-    "costVariance": "Variação custo"
+    "costVariance": "Variação custo",
+    "openingQty": "Abertura",
+    "periodUnitCost": "Custo unitário do período",
+    "averageUnitCost": "Custo unitário médio",
+    "consumedCostPeriod": "Custo consumido (período)",
+    "consumedCostAvg": "Custo consumido (méd.)",
+    "wasteQty": "Qtd desperdício",
+    "otherNetQty": "Líquido outros",
+    "wasteOther": "Desperdício / Outros",
+    "expectedClosingQty": "Fechamento esperado",
+    "actualClosingQty": "Fechamento real",
+    "lastPhysicalCount": "Contagem física",
+    "allocatedSale": "Venda alocada",
+    "marginPeriod": "Margem (período)",
+    "marginAvg": "Margem (méd.)",
+    "usageQtyVariance": "Var. qtd uso",
+    "usageCostVariance": "Var. custo uso",
+    "stockQtyVariance": "Var. qtd estoque",
+    "dish": "Prato",
+    "qtySold": "Qtd vendida",
+    "saleAmount": "Valor da venda",
+    "ingredientQty": "Qtd ingrediente",
+    "type": "Tipo"
   },
   "labels": {
     "modifiers": "Modificadores",
@@ -622,7 +645,25 @@
     "purchaseTotal": "Total de compras",
     "profitPercent": "Percentual de lucro",
     "byItem": "Por item",
-    "qtyVarianceHelp": "Variação de qtd = emitido − consumo da receita (positivo = mais emitido que a receita). O custo consumido usa o custo unitário de compra do período quando há compras; senão, o preço médio do catálogo."
+    "qtyVarianceHelp": "Variação de qtd = emitido − consumo da receita (positivo = mais emitido que a receita). O custo consumido usa o custo unitário de compra do período quando há compras; senão, o preço médio do catálogo.",
+    "saleVsConsumptionPeriod": "Venda vs Consumo (custo do período)",
+    "saleVsConsumptionAvg": "Venda vs Consumo (custo médio)",
+    "consumptionTotalPeriod": "Consumo total (custo do período)",
+    "consumptionTotalAvg": "Consumo total (custo médio)",
+    "purchasedTotalQty": "Qtd comprada",
+    "issuedTotalQty": "Qtd emitida",
+    "consumedTotalQty": "Qtd consumida",
+    "wasteTotal": "Custo de desperdício",
+    "usageQtyVarianceTotal": "Var. qtd uso total",
+    "stockQtyVarianceTotal": "Var. qtd estoque total",
+    "stockFlowHelp": "Fluxo de estoque: Abertura + Comprado − Consumido (receita) − Desperdício + Outros = Fechamento esperado. Fechamento real do ledger. Var. uso = Emitido − Consumido. Var. estoque = Real − Esperado.",
+    "varianceLegend": "Destaque: aviso = var. uso, info = var. estoque, perigo = ambas. Custo unitário do período com * usa a média do catálogo sem compras.",
+    "periodUnitCostFallback": "Sem compras no período — usando média do catálogo",
+    "physicalCountBadge": "Última contagem física: {{count}}",
+    "missingRecipesAlert": "{{count}} prato(s) vendido(s) sem receita — consumo subestimado",
+    "missingRecipesHelp": "Estes pratos pagos não têm receita de inventário. Adicione receitas para completar o consumo teórico e as vendas alocadas.",
+    "drivingDishes": "Pratos impulsionadores",
+    "periodMovements": "Compras e emissões do período"
   },
   "metrics": {
     "gross": "Bruto",
@@ -734,6 +775,13 @@
     "noEmployeeSales": "Nenhum dado de vendas por funcionário disponível",
     "noScheduleRoster": "Nenhum turno agendado para o período selecionado",
     "noData": "Nenhum dado disponível",
-    "noItemActivity": "Nenhuma atividade de compra, emissão ou consumo de receita no intervalo selecionado."
+    "noItemActivity": "Nenhuma atividade de compra, emissão ou consumo de receita no intervalo selecionado.",
+    "noDrivingDishes": "Nenhuma venda de prato com receita para este item no intervalo selecionado.",
+    "noPeriodMovements": "Nenhum movimento de compra ou emissão para este item no intervalo selecionado."
+  },
+  "actions": {
+    "downloadCsv": "Baixar CSV",
+    "collapse": "Recolher",
+    "expand": "Expandir"
   }
 }

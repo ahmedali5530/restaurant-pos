@@ -251,7 +251,8 @@
     "branchViewCombined": "Birleşik",
     "branchViewByBranch": "Şubeye göre",
     "taxPercent": "Vergi yüzdesi",
-    "paymentTypes": "Ödeme türleri"
+    "paymentTypes": "Ödeme türleri",
+    "allLocations": "Tüm lokasyonlar"
   },
   "datePresets": {
     "today": "Bugün",
@@ -405,7 +406,29 @@
     "consumedQty": "Tüketilen miktar",
     "consumedCost": "Tüketim maliyeti",
     "qtyVariance": "Miktar farkı",
-    "costVariance": "Maliyet farkı"
+    "costVariance": "Maliyet farkı",
+    "openingQty": "Açılış",
+    "periodUnitCost": "Dönem birim maliyeti",
+    "averageUnitCost": "Ort. birim maliyet",
+    "consumedCostPeriod": "Tüketim maliyeti (dönem)",
+    "consumedCostAvg": "Tüketim maliyeti (ort.)",
+    "wasteQty": "Fire miktarı",
+    "otherNetQty": "Diğer net",
+    "wasteOther": "Fire / Diğer",
+    "expectedClosingQty": "Beklenen kapanış",
+    "actualClosingQty": "Gerçek kapanış",
+    "lastPhysicalCount": "Fiziksel sayım",
+    "allocatedSale": "Dağıtılan satış",
+    "marginPeriod": "Marj (dönem)",
+    "marginAvg": "Marj (ort.)",
+    "usageQtyVariance": "Kullanım miktar farkı",
+    "usageCostVariance": "Kullanım maliyet farkı",
+    "stockQtyVariance": "Stok miktar farkı",
+    "dish": "Yemek",
+    "qtySold": "Satılan miktar",
+    "saleAmount": "Satış tutarı",
+    "ingredientQty": "Malzeme miktarı",
+    "type": "Tür"
   },
   "labels": {
     "modifiers": "Değiştiriciler",
@@ -622,7 +645,25 @@
     "purchaseTotal": "Satın alma toplamı",
     "profitPercent": "Kâr yüzdesi",
     "byItem": "Kaleme göre",
-    "qtyVarianceHelp": "Miktar farkı = çıkış − tarif tüketimi (pozitif = tariften fazla çıkış). Tüketim maliyeti, satın alma varsa dönem birim satın alma maliyetini, yoksa katalog ortalama fiyatını kullanır."
+    "qtyVarianceHelp": "Miktar farkı = çıkış − tarif tüketimi (pozitif = tariften fazla çıkış). Tüketim maliyeti, satın alma varsa dönem birim satın alma maliyetini, yoksa katalog ortalama fiyatını kullanır.",
+    "saleVsConsumptionPeriod": "Satış vs Tüketim (dönem maliyeti)",
+    "saleVsConsumptionAvg": "Satış vs Tüketim (ort. maliyet)",
+    "consumptionTotalPeriod": "Toplam tüketim (dönem maliyeti)",
+    "consumptionTotalAvg": "Toplam tüketim (ort. maliyet)",
+    "purchasedTotalQty": "Satın alınan miktar",
+    "issuedTotalQty": "Çıkış miktarı",
+    "consumedTotalQty": "Tüketilen miktar",
+    "wasteTotal": "Fire maliyeti",
+    "usageQtyVarianceTotal": "Toplam kullanım miktar farkı",
+    "stockQtyVarianceTotal": "Toplam stok miktar farkı",
+    "stockFlowHelp": "Stok akışı: Açılış + Satın alınan − Tüketilen (tarif) − Fire + Diğer = Beklenen kapanış. Gerçek kapanış ledger’dan. Kullanım farkı = Çıkış − Tüketim. Stok farkı = Gerçek − Beklenen.",
+    "varianceLegend": "Satır vurgusu: uyarı = kullanım farkı, bilgi = stok farkı, tehlike = ikisi. Dönem birim maliyeti * işareti, satın alma yoksa katalog ortalamasını kullanır.",
+    "periodUnitCostFallback": "Dönemde satın alma yok — katalog ortalaması kullanılıyor",
+    "physicalCountBadge": "Son fiziksel sayım: {{count}}",
+    "missingRecipesAlert": "{{count}} satılan yemeğin tarifi yok — tüketim eksik hesaplanır",
+    "missingRecipesHelp": "Bu ödenmiş yemeklerin envanter tarifi yok. Teorik tüketim ve dağıtılan satışların tamamlanması için tarif ekleyin.",
+    "drivingDishes": "Sürükleyen yemekler",
+    "periodMovements": "Dönem satın almaları ve çıkışları"
   },
   "metrics": {
     "gross": "Brüt",
@@ -734,6 +775,13 @@
     "noEmployeeSales": "Çalışan satış verisi yok",
     "noScheduleRoster": "Seçilen aralıkta planlanmış vardiya yok",
     "noData": "Veri yok",
-    "noItemActivity": "Seçilen aralıkta satın alma, çıkış veya tarif tüketim etkinliği yok."
+    "noItemActivity": "Seçilen aralıkta satın alma, çıkış veya tarif tüketim etkinliği yok.",
+    "noDrivingDishes": "Seçilen aralıkta bu kalem için tarifli yemek satışı yok.",
+    "noPeriodMovements": "Seçilen aralıkta bu kalem için satın alma veya çıkış hareketi yok."
+  },
+  "actions": {
+    "downloadCsv": "CSV indir",
+    "collapse": "Daralt",
+    "expand": "Genişlet"
   }
 }

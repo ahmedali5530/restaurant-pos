@@ -8,6 +8,16 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-12',
+    title: 'Sale vs Consumption stock flow',
+    items: [
+      'Sale vs Consumption is now a full stock-flow report: Opening → Purchased → Issued → Consumed (recipe) → Waste/Other → Expected vs Actual Closing, with usage and stock variances. Items and dishes are sorted by consumed quantity.',
+      'Dual costing shows same-period purchase unit cost alongside catalog average cost, plus recipe-allocated sales and margins under both cost bases.',
+      'Filter by inventory location and items; expand a row for driving dishes and period purchase/issue movements; missing-recipe alert for Paid dishes without recipes; CSV export.',
+      'AI Assistant and AI Report get_sale_vs_consumption now return the same stock-flow + dual-cost metrics (optional location/item filters).',
+    ],
+  },
+  {
+    date: '2026-12-12',
     title: 'Orders and floor display settings',
     items: [
       'Settings → Show only own open orders (global): when enabled, staff can only list, open, edit, and pay their own In Progress checks (Orders, floor, menu Pay Now, delivery payment, split/merge/void). Closed/history for the selected day stays unchanged. Enforced in PosStore cashier mutations as well as the UI. Independent of offline terminal ownership locks. Applies on all terminals.',
