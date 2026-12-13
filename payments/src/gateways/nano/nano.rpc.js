@@ -113,7 +113,7 @@ function isBlockedHostname(hostname) {
   if (host === 'metadata' || host === 'metadata.google.internal' || host.endsWith('.internal')) {
     return true;
   }
-  if (host === 'local' || host.endsWith('.local') || host.endsWith('.localdomain')) return true;
+  if (host === 'local' || host.endsWith('.local') || /\.localdomain[46]?$/.test(host)) return true;
 
   // IPv4 literal
   if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) {
@@ -139,6 +139,12 @@ function isBlockedHostname(hostname) {
     }
     return false;
   }
+
+  // A single-label name never comes from public DNS; it resolves through a
+  // hosts file (Docker's ip6-localhost/ip6-loopback -> ::1, RHEL's
+  // localhost4/localhost6), a search domain or a container network
+  // (docker-compose service names).
+  if (!host.includes('.')) return true;
 
   return false;
 }

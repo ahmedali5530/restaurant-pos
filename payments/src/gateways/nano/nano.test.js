@@ -304,6 +304,25 @@ test('normalizeNodeUrl blocks private IPv4 hidden in IPv6 literals and trailing-
   assert.equal(normalizeNodeUrl('https://node.example.invalid./rpc'), 'https://node.example.invalid./rpc');
 });
 
+test('normalizeNodeUrl blocks hosts-file loopback aliases and single-label names', () => {
+  for (const url of [
+    // Docker's container /etc/hosts maps these to ::1.
+    'https://ip6-localhost/rpc',
+    'https://ip6-loopback/rpc',
+    // RHEL/Fedora /etc/hosts maps these to 127.0.0.1 / ::1.
+    'https://localhost4/rpc',
+    'https://localhost6/rpc',
+    'https://localhost4.localdomain4/rpc',
+    'https://localhost6.localdomain6./rpc',
+    // Single-label names only resolve via hosts files, search domains or a
+    // container network (e.g. docker-compose service names).
+    'https://surrealdb:8000/rpc',
+  ]) {
+    assert.throws(() => normalizeNodeUrl(url), /private or local/, url);
+  }
+  assert.equal(normalizeNodeUrl('https://rpc.nano.to/'), 'https://rpc.nano.to/');
+});
+
 // ---------------------------------------------------------------- driver
 
 test('NanoGateway: create -> verify round trip with signed intentId', async () => {
