@@ -9,6 +9,17 @@ const parseTimeToMinutes = (time?: string): number | undefined => {
   return hh * 60 + mm
 }
 
+/**
+ * Schedule dates are saved as `YYYY-MM-DD` calendar days (schedule-dates.ts).
+ * `new Date('2026-06-15')` reads that as UTC midnight, which is the previous
+ * evening west of UTC, so parse it as a local date instead.
+ */
+const parseScheduleDate = (value: string): Date => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (match) return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+  return new Date(value)
+}
+
 const isScheduleActive = (schedule: DiscountSchedule, now: Date): boolean => {
   const day = now.getDay()
   const month = now.getMonth() + 1
@@ -21,12 +32,12 @@ const isScheduleActive = (schedule: DiscountSchedule, now: Date): boolean => {
     return false
   }
   if (schedule.start_date) {
-    const start = new Date(schedule.start_date)
+    const start = parseScheduleDate(schedule.start_date)
     start.setHours(0, 0, 0, 0)
     if (now < start) return false
   }
   if (schedule.end_date) {
-    const end = new Date(schedule.end_date)
+    const end = parseScheduleDate(schedule.end_date)
     end.setHours(23, 59, 59, 999)
     if (now > end) return false
   }
