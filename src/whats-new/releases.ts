@@ -7,6 +7,13 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-13',
+    title: 'Gateway clock check',
+    items: [
+      'License/sales clock-rollback lock is less twitchy: default skew tolerance is 30 minutes (was 5), and the CRM Date header no longer pulls the watermark ahead of the local clock — fewer false locks from normal NTP/VM drift.',
+    ],
+  },
+  {
     date: '2026-12-12',
     title: 'Sale vs Consumption stock flow',
     items: [

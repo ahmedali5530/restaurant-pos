@@ -20,11 +20,11 @@ const { resolveDataDir } = require('./store');
 
 const WATERMARK_FILE = 'clock-watermark.json';
 
-/** Default 5 minutes — absorbs NTP step / timezone quirks without allowing day-scale rollback. */
+/** Default 30 minutes — absorbs NTP step / VM suspend / CMOS drift without allowing day-scale rollback. */
 function skewToleranceMs() {
   const raw = Number(process.env.LICENSE_CLOCK_SKEW_TOLERANCE_MS);
   if (Number.isFinite(raw) && raw >= 0) return raw;
-  return 5 * 60 * 1000;
+  return 30 * 60 * 1000;
 }
 
 let processAnchorWallMs = Date.now();
@@ -127,7 +127,6 @@ function observeClock(options = {}) {
 
   const existing = loadWatermark();
   const watermarkMs = existing ? toMs(existing.watermark_utc) : null;
-  const previousTrustedMs = existing ? toMs(existing.trusted_utc) : null;
 
   const monoExpected = monotonicExpectedWallMs(nowMs);
 
@@ -170,13 +169,11 @@ function observeClock(options = {}) {
     };
   }
 
-  // Advance watermark to the highest credible instant (never move backward).
-  const nextMs = Math.max(
-    watermarkMs ?? nowMs,
-    nowMs,
-    trustedMs ?? nowMs,
-    previousTrustedMs ?? nowMs
-  );
+  // Advance watermark from local wall time only (never move backward).
+  // Do not let CRM Date pull the watermark ahead of local — that left POS clocks
+  // sitting on the edge of tolerance and false-locked on normal NTP jitter.
+  // Trusted time still gates via clock_behind_server above.
+  const nextMs = Math.max(watermarkMs ?? nowMs, nowMs);
   const source = trustedMs != null && trustedMs >= nowMs - tolerance ? 'crm' : 'local';
   const next = {
     watermark_utc: new Date(nextMs).toISOString(),
