@@ -23,10 +23,14 @@ export const HrPayRules = () => {
   const columns: any = [
     columnHelper.accessor("code", {header: t("columns.code")}),
     columnHelper.accessor("name", {header: t("columns.name")}),
-    columnHelper.accessor("priority", {header: t("columns.priority")}),
+    columnHelper.accessor("priority", {
+      header: t("columns.priority"),
+      enableColumnFilter: false,
+    }),
     columnHelper.accessor((row) => row.effects?.length ?? 0, {
       id: "effects",
       header: t("forms.payRule.effects"),
+      enableColumnFilter: false,
       cell: (info) => {
         const count = info.getValue() as number;
         const first = info.row.original.effects?.[0];
@@ -40,10 +44,12 @@ export const HrPayRules = () => {
     columnHelper.accessor("stacking_mode", {header: t("columns.stackingMode")}),
     columnHelper.accessor("exclusive", {
       header: t("columns.exclusive"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("buttons.yes", {defaultValue: "Yes"}) : "No"),
     }),
     columnHelper.accessor("is_active", {
       header: t("columns.isActive"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() !== false ? t("status.employment.active") : t("status.employment.inactive")),
     }),
     columnHelper.accessor("id", {

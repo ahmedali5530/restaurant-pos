@@ -10,6 +10,13 @@ import {useOrderCardHydrate} from "@/hooks/useOrderCardHydrate.ts";
 import {useDB} from "@/api/db/db.ts";
 import {fetchOrderFull} from "@/lib/order-fetch.ts";
 import {toast} from "sonner";
+import {useAtomValue} from "jotai";
+import {appPage} from "@/store/jotai.ts";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+} from "@/lib/own-open-orders.guard.ts";
 
 interface Props {
   order: OrderModel
@@ -20,6 +27,9 @@ export const OrderRow = ({
 }: Props) => {
   const {t} = useTranslation('orders');
   const db = useDB();
+  const page = useAtomValue(appPage);
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
   const {rootRef, displayOrder: order, cardReady, isHydrating, retryHydrate} = useOrderCardHydrate(snapshot);
   const itemsTotal = cardReady ? calculateOrderTotal(order) : 0;
   const [paymentOrder, setPaymentOrder] = useState<OrderModel | null>(null);
@@ -46,6 +56,10 @@ export const OrderRow = ({
       return;
     }
     const initial = (cardReady ? order : snapshot) as OrderModel;
+    if (!canAccessOpenOrder(initial, currentUserId, showOnlyOwnOpenOrders)) {
+      toast.error(getOwnOpenOrderBlockedMessage());
+      return;
+    }
     setPaymentOrder(initial);
     const openId = String(snapshot.id);
     void fetchOrderFull(db, snapshot.id)

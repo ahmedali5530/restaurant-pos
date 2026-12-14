@@ -1,5 +1,5 @@
 {
-  "title": "دفاتر الأستاذ والربح والخسارة والتدفقات النقدية",
+  "title": "Ledgers, P&L, and cash flow",
   "intro": "Review posted activity and period balances: general ledger detail, trial balance, and balance sheet.",
   "sections": [
     {
@@ -38,31 +38,75 @@
     },
     {
       "id": "profit-loss",
-      "title": "الأرباح والخسائر",
-      "intro": "قائمة الدخل للفترة: الإيرادات وتكلفة المبيعات والمصروفات.",
+      "title": "Profit & loss",
+      "intro": "Income statement for the selected period: revenue, cost of sales, and operating expenses.",
       "steps": [
-        "افتح الحسابات → الأرباح والخسائر.",
-        "حدد نطاق التاريخ أو الفترة.",
-        "وسّع مجموعات الحسابات.",
-        "صدّر عند إغلاق الفترة."
+        "Open Accounts and the Profit & loss tab.",
+        "Set the date range or period to match your reporting cycle.",
+        "Expand account groups to review category totals.",
+        "Export or print when the period is closed."
       ],
       "image": "accounts-profit-loss.png",
-      "caption": "تبويب الأرباح والخسائر.",
+      "caption": "Profit & loss statement tab.",
       "fields": []
     },
     {
       "id": "cash-flow",
-      "title": "التدفق النقدي",
-      "intro": "يلخص حركة النقد التشغيلية والاستثمارية والتمويلية.",
+      "title": "Cash flow",
+      "intro": "Summarizes cash movement from operations, investing, and financing for the period.",
       "steps": [
-        "افتح تبويب التدفق النقدي.",
-        "استخدم نفس فترة البيانات الأخرى.",
-        "راجع الرصيد الافتتاحي والتغير والختام.",
-        "استخدمه مع الأرباح والخسائر لفروق النقد والاستحقاق."
+        "Open the Cash flow tab in Accounts.",
+        "Choose the same period used for other statements.",
+        "Review opening balance, net change, and closing cash position.",
+        "Use alongside P&L to explain cash vs. accrual differences."
       ],
       "image": "accounts-cash-flow.png",
-      "caption": "تبويب التدفق النقدي.",
+      "caption": "Cash flow statement tab.",
       "fields": []
+    },
+    {
+      "id": "customer-statement",
+      "title": "Customer statement",
+      "intro": "AR statement for a customer account: opening balance, movements, closing balance.",
+      "steps": [
+        "افتح الحسابات → Customer statement.",
+        "اختر account code / customer and date range.",
+        "راجع lines and print or export when needed."
+      ],
+      "image": "accounts-customer-statement.png",
+      "caption": "Customer statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Customer / AR account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Period for opening/closing balance and lines."
+        }
+      ]
+    },
+    {
+      "id": "supplier-statement",
+      "title": "Supplier statement",
+      "intro": "AP statement for a مورّد account.",
+      "steps": [
+        "افتح الحسابات → Supplier statement.",
+        "اختر مورّد account and period.",
+        "Reconcile against vendor invoices and payments."
+      ],
+      "image": "accounts-supplier-statement.png",
+      "caption": "Supplier statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Supplier / AP account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Statement period."
+        }
+      ]
     }
   ]
 }

@@ -16,12 +16,14 @@ import { ScheduledShift } from '@/api/model/scheduled_shift.ts';
 import { findEmployeeByUser } from '@/lib/labor-engine/employee.resolver.ts';
 import { isOvernightShift } from '@/lib/shift.utils.ts';
 import { getAppTimezone, nowInAppTimezone, toLuxonDateTime } from '@/lib/datetime.ts';
-import { toRecordId } from '@/lib/utils.ts';
+import { recordIdToString, toQueryRecordId } from '@/api/reports/shared/records.ts';
 import { DateTime as LuxonDateTime } from 'luxon';
 import type { DbClient } from '@/lib/labor-engine/types.ts';
 
 export const AUTO_CLOCK_OUT_WARNING_TOAST_ID = 'auto-clock-out-warning';
 export const WARNING_SECONDS = 60;
+/** Only force clock-out/logout if end was this recently — avoids instant logout on late login. */
+export const CLOCK_OUT_CATCH_WINDOW_SECONDS = 120;
 
 const unwrapRows = <T>(raw: unknown): T[] => {
   if (!raw) return [];
@@ -34,37 +36,17 @@ const unwrapRows = <T>(raw: unknown): T[] => {
   return [];
 };
 
-const recordIdString = (value: unknown): string => {
-  if (value == null) return '';
-  if (typeof value === 'string') return value.includes(':') ? value.split(':').pop() || value : value;
-  if (typeof value === 'object' && value !== null) {
-    if ('id' in value && (value as { id?: unknown }).id != null) {
-      const inner = (value as { id: unknown }).id;
-      return recordIdString(inner);
-    }
-    if ('toString' in value) {
-      const s = String((value as { toString: () => string }).toString());
-      return s.includes(':') ? s.split(':').pop() || s : s;
-    }
-  }
-  const s = String(value);
-  return s.includes(':') ? s.split(':').pop() || s : s;
-};
-
+/** Global session security only (per-user legacy rows are ignored). */
 export const loadSessionSecuritySettings = async (
   db: DbClient,
-  userId: string
 ): Promise<SessionSecuritySettings> => {
   const [raw] = await db.query(
-    `SELECT * FROM ${Tables.settings} WHERE key = $key`,
-    { key: SESSION_SECURITY_KEY }
+    `SELECT * FROM ${Tables.settings} WHERE key = $key AND is_global = true LIMIT 1`,
+    { key: SESSION_SECURITY_KEY },
   );
-  const rows = unwrapRows<Setting>(raw);
-  const userRow = rows.find(
-    (r) => recordIdString(r?.user) === recordIdString(userId)
-  );
+  const globalRows = unwrapRows<Setting>(raw);
   return normalizeSessionSecurity(
-    (userRow?.values ?? {}) as Partial<SessionSecuritySettings>
+    (globalRows[0]?.values ?? {}) as Partial<SessionSecuritySettings>,
   );
 };
 
@@ -76,9 +58,18 @@ export const loadAutoClockOutSettings = async (
     { key: AUTO_CLOCK_OUT_KEY }
   );
   const rows = unwrapRows<Setting>(raw);
+  const values = (rows[0]?.values ?? {}) as Partial<AutoClockOutSettings>;
   return {
     ...DEFAULT_AUTO_CLOCK_OUT,
-    ...((rows[0]?.values ?? {}) as Partial<AutoClockOutSettings>),
+    ...values,
+    // Strict true — old checkbox-event payloads must not turn the policy on.
+    enabled: values.enabled === true,
+    on_shift_end: values.on_shift_end === true,
+    on_defined_time: values.on_defined_time === true,
+    defined_time:
+      typeof values.defined_time === 'string' && values.defined_time
+        ? values.defined_time
+        : DEFAULT_AUTO_CLOCK_OUT.defined_time,
   };
 };
 
@@ -173,7 +164,7 @@ export const findOpenTimeEntry = async (
      WHERE user = $userId AND clock_out = NONE
      ORDER BY clock_in DESC
      LIMIT 1`,
-    { userId: toRecordId(userId) }
+    { userId: toQueryRecordId(userId, 'user') },
   );
   return unwrapRows<TimeEntry>(raw)[0];
 };
@@ -201,7 +192,7 @@ export const findCurrentScheduledShiftEnd = async (
      ORDER BY end_at ASC
      LIMIT 1`,
     {
-      employeeId: toRecordId(employee.id),
+      employeeId: toQueryRecordId(employee.id, 'employee'),
       now: nowJs,
     }
   );
@@ -219,7 +210,7 @@ export const findCurrentScheduledShiftEnd = async (
      ORDER BY end_at DESC
      LIMIT 1`,
     {
-      employeeId: toRecordId(employee.id),
+      employeeId: toQueryRecordId(employee.id, 'employee'),
       now: nowJs,
       clockIn: clockInJs,
     }
@@ -258,7 +249,7 @@ export const evaluateAutoClockOut = async (
     return empty;
   }
 
-  const userId = recordIdString(user.id);
+  const userId = recordIdToString(user.id);
   if (!userId) {
     return empty;
   }
@@ -300,7 +291,9 @@ export const evaluateAutoClockOut = async (
   const applicable = ends.filter((e) => e >= clockIn.minus({ minutes: 1 }));
   const endAt = (applicable.length > 0 ? applicable : ends)[0];
   const secondsUntilEnd = Math.floor(endAt.diff(now, 'seconds').seconds);
-  const shouldClockOut = secondsUntilEnd <= 0;
+  // Catch the boundary while the till is open; do not logout hours after the fact.
+  const shouldClockOut =
+    secondsUntilEnd <= 0 && secondsUntilEnd >= -CLOCK_OUT_CATCH_WINDOW_SECONDS;
   const shouldWarn =
     !shouldClockOut && secondsUntilEnd > 0 && secondsUntilEnd <= WARNING_SECONDS;
 

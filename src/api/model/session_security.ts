@@ -42,7 +42,8 @@ export const normalizeSessionSecurity = (
 ): SessionSecuritySettings => {
   const raw = values ?? {};
   return {
-    enabled: Boolean(raw.enabled),
+    // Strict true — truthy junk (e.g. old checkbox event payloads) must not enable logout.
+    enabled: raw.enabled === true,
     idle_minutes: normalizeIdleMinutes(raw.idle_minutes),
     idle_action: normalizeSessionAction(raw.idle_action ?? raw.action),
   };

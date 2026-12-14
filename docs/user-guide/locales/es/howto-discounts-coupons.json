@@ -1,0 +1,29 @@
+{
+  "title": "Cómo: Descuentos y cupones",
+  "intro": "Cree descuento rules and permissions, add a cupón, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "Paso 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "Cree a descuento category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "Paso 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → Agregue code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "Complete payment; check descuento reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

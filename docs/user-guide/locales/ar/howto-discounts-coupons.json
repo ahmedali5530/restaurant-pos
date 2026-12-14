@@ -1,0 +1,29 @@
+{
+  "title": "كيف: الخصومات والقسائم",
+  "intro": "أنشئ خصم rules and permissions, add a قسيمة, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "الخطوة 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "أنشئ a خصم category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "الخطوة 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → أضف code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "أكمل payment; check خصم reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

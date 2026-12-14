@@ -223,7 +223,7 @@ services:
     environment:
       - GATEWAY_HOST=0.0.0.0
       - GATEWAY_PORT=3142
-      - GATEWAY_JWT_TTL=${GATEWAY_JWT_TTL:-12h}
+      - GATEWAY_JWT_TTL=${GATEWAY_JWT_TTL:-7d}
       - GATEWAY_ALLOWED_ORIGINS=${GATEWAY_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       - SURREAL_URL=ws://surrealdb:8000/rpc
       - SURREAL_HTTP_ENDPOINT=http://surrealdb:8000

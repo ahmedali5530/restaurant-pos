@@ -1,0 +1,29 @@
+{
+  "title": "How to: Discounts and coupons",
+  "intro": "Create discount rules and permissions, add a coupon, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "Step 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "Create a discount category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "Step 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → Add code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "Complete payment; check discount reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

@@ -132,6 +132,7 @@ Webhook receiver for Stripe, PayPal, Razorpay, and JazzCash (fixed dashboard URL
 - `jazzcash`
 - `mpesa` (Safaricom Daraja Lipa na M-Pesa STK Push)
 - `telebirr` (Ethio Telecom Fabric C2B checkout with POS QR display)
+- `nano` (Nano / XNO, receive-only; POS shows a `nano:` QR, payment confirmed by querying a merchant-chosen node)
 
 Each gateway has its own driver under `src/gateways/drivers`.
 
@@ -486,3 +487,51 @@ Telebirr posts async results to `POST /webhooks/telebirr/{orderKey}/{token}` (sa
 4. In POS, select the Telebirr payment type and enter an amount — a QR code appears in the pending payments panel.
 5. Scan the QR with the Telebirr app (sandbox) and complete payment.
 6. The POS polls automatically; tap **Verify** if polling times out.
+
+## Nano (XNO, receive-only)
+
+Nano has no provider account, API key or webhook. The payment server never holds a private key and never signs or sends anything: it only reads the merchant's chosen node over HTTPS RPC to see whether the receive address got the expected amount. Private, loopback and link-local node URLs are rejected.
+
+### Admin setup
+
+1. Create a **Remote** payment type with gateway `nano` (gateway mode is not used).
+2. Fill the gateway fields:
+   - **Receive address** (`public_key`) → a `nano_...` address you control. It is validated (format and BLAKE2b checksum) when the server loads the config.
+   - **Node RPC URL** (`client_id`) → an `https` URL of a node you run or trust that allows the `receivable` and `account_history` actions. Private, loopback and link-local hosts are rejected (SSRF).
+   - **Price of 1 XNO in POS currency** (`merchant_id`) → e.g. `0.85`. Required unless the POS currency is `XNO`. No price feed is consulted; update it yourself.
+
+### Create intent (Nano)
+
+- `gateway`: `nano`
+- `metadata.paymentTypeId`: Surreal `payment_type` record id
+
+The server converts the amount to raw (1 XNO = 10^30 raw) with integer math, rounds up to a multiple of 10^24 raw (0.000001 XNO) and adds a random tail below that, so every intent asks for a distinct raw amount (it is at most 0.000001 XNO above the converted price). Response:
+
+- `paymentUrl`: `nano:<address>?amount=<raw>` (shown as QR on POS)
+- `intentId`: `xno1.<expectedRaw>.<createdAtMs>.<hmac>`; the HMAC (keyed by `PAYMENT_WEBHOOK_TOKEN_SECRET` or `GATEWAY_JWT_SECRET`) binds the amount to the payment type, order and address, so a client cannot change the amount the server looks for.
+- `gatewayPayload`: `address`, `amountRaw`, `amountXno`, `uri`, `xnoPrice`, `currency`
+
+### Verify
+
+```json
+{
+  "gateway": "nano",
+  "intentId": "xno1....",
+  "orderId": "order-123",
+  "metadata": { "paymentTypeId": "payment_type:abc123" }
+}
+```
+
+The server calls the node:
+
+1. `receivable` for the address (`source: true`, `include_only_confirmed: true`, `threshold` = expected raw)
+2. if nothing matched, `account_history` for the address (receive entries only, not older than the intent minus 5 minutes, entries flagged unconfirmed skipped)
+
+A block pays the intent when its amount is `>=` the expected raw **and** has the same tail (`amount mod 10^24`). Result: `paid` (with `reference` = block hash), otherwise `pending`, or `failed` once the 30-minute intent window has passed. Node or network errors are reported in `gatewayPayload.nodeError` and never count as paid.
+
+### Tests
+
+```bash
+cd payments
+node --test src/gateways/nano/nano.test.js
+```

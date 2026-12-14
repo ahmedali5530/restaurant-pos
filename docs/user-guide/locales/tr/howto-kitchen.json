@@ -1,0 +1,41 @@
+{
+  "title": "Nasıl: Mutfak istasyonları",
+  "intro": "Oluşturun: a mutfak, define iş akışı stages, assign menu routing and yazıcıs, then run a ticket on the Mutfak board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Adım 1 — Oluşturun: mutfak and iş akışı",
+      "steps": [
+        "Manage → Mutfaks → Ekleyin: mutfak (name, yazıcı).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the iş akışı to the mutfak."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Mutfak and iş akışı setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Adım 2 — Route categories or dishes",
+      "steps": [
+        "On the mutfak (or dish/category), assign which items print/route here.",
+        "Önbelleği yenile on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the mutfak.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Adım 3 — Tamamlayın: a ticket on the board",
+      "steps": [
+        "From Menu, send an item To mutfak.",
+        "Open Mutfak in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Mutfak board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

@@ -9,9 +9,7 @@ The Reports hub lists operational and sales reports by category. Pick a category
 3. The middle column lists reports inside the selected category.
 4. The right panel shows filters for the chosen report.
 
-![Reports hub three-column layout.](images/en/reports-overview.png)
-
-*Reports hub three-column layout.*
+> _Screenshot pending: `reports-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Categories
 
@@ -21,9 +19,7 @@ Categories group related reports: dashboards, sales, orders, cash closing, opera
 2. A check mark shows the active category.
 3. Opening some reports may require manager PIN approval.
 
-![Report category list.](images/en/reports-categories.png)
-
-*Report category list.*
+> _Screenshot pending: `reports-categories.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Choose a report
 
@@ -31,6 +27,26 @@ Categories group related reports: dashboards, sales, orders, cash closing, opera
 2. The filter panel on the right updates for that report.
 3. Common operational reports include Sales dashboard, Activity, Expense, and Cash closing.
 
-![Sub-report list and filter panel.](images/en/reports-subreports.png)
+> _Screenshot pending: `reports-subreports.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
-*Sub-report list and filter panel.*
+### Operations report categories
+
+Reports hub groups operational packs: sales, products, payments, staff, and more.
+
+1. Open Reports from the sidebar.
+2. Pick a category tile (e.g. Sales, Product mix, Payments).
+3. Open a sub-report, set filters, and run/print.
+
+![Operations reports category hub.](images/en/reports-ops-categories.png)
+
+*Operations reports category hub.*
+
+### Sample: sales report
+
+1. Open a Sales category report.
+2. Set business date or range.
+3. Run and review totals before printing.
+
+![Sample sales report view.](images/en/reports-ops-sales.png)
+
+*Sample sales report view.*

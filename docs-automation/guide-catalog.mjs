@@ -9,7 +9,8 @@
  *   ├── Inventory Guide
  *   ├── Accounts Guide
  *   ├── HR Guide
- *   └── Administrator Guide
+ *   ├── Administrator Guide
+ *   └── How-to Guide
  *
  * Chapters with key present map to locales/{lang}/{key}.json when the file exists.
  * Planned keys without a locale file render as “Coming soon” in the guide PDF/HTML.
@@ -55,11 +56,15 @@ export const GUIDES = [
     chapters: [
       { key: 'login' },
       { key: 'menu' },
+      { key: 'quick-order' },
       { key: 'cart' },
       { key: 'payment' },
       { key: 'orders' },
+      { key: 'customer-display' },
+      { key: 'ai-assistant' },
       { key: 'session' },
       { key: 'settings' },
+      { key: 'license' },
       { key: 'tables' },
       { key: 'security-auth' },
     ],
@@ -91,6 +96,7 @@ export const GUIDES = [
     defaultIntro: 'Stock, purchases, issues, wastes, counts, kitchen reconciliation, production, and buffet.',
     chapters: [
       { key: 'inventory-overview' },
+      { key: 'inventory-master' },
       { key: 'inventory-items' },
       { key: 'inventory-purchases' },
       { key: 'inventory-issues' },
@@ -151,9 +157,38 @@ export const GUIDES = [
       { key: 'admin-printing' },
       { key: 'admin-payments' },
       { key: 'admin-users' },
+      { key: 'admin-qr-ordering' },
+      { key: 'admin-availability' },
+      { key: 'admin-security' },
+      { key: 'admin-catalog-publish' },
       { key: 'reports-admin' },
       { key: 'integrations' },
       { key: 'settings-advanced' },
+    ],
+  },
+  {
+    id: 'howto',
+    emoji: '🧭',
+    folder: 'howto',
+    pdfName: 'posr-howto-guide.pdf',
+    defaultTitle: 'How-to Guide',
+    defaultIntro:
+      'End-to-end setup and reuse recipes that span Manage, Settings, and day-to-day screens. Each chapter is a numbered path across modules.',
+    chapters: [
+      { key: 'howto-printers' },
+      { key: 'howto-kitchen' },
+      { key: 'howto-floors-dinein' },
+      { key: 'howto-users-roles' },
+      { key: 'howto-remote-payments' },
+      { key: 'howto-discounts-coupons' },
+      { key: 'howto-qr-ordering' },
+      { key: 'howto-closing-cycle' },
+      { key: 'howto-tips' },
+      { key: 'howto-delivery' },
+      { key: 'howto-fiscal' },
+      { key: 'howto-inventory-production' },
+      { key: 'howto-hr-payroll' },
+      { key: 'howto-customer-display' },
     ],
   },
 ];

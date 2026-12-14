@@ -37,14 +37,17 @@ export const HrPayProfiles = () => {
     columnHelper.accessor("pay_type", {header: t("columns.payType")}),
     columnHelper.accessor("base_rate", {
       header: t("columns.baseRate"),
+      enableColumnFilter: false,
       cell: (info) => withCurrency(info.getValue(), undefined, info.row.original.currency),
     }),
     columnHelper.accessor("effective_from", {
       header: t("columns.effectiveFrom"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("effective_to", {
       header: t("columns.effectiveTo"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("id", {

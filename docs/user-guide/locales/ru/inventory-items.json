@@ -1,40 +1,62 @@
 {
-  "title": "Номенклатура и справочники",
-  "intro": "Ведите позиции, категории и места хранения для оценки и документов.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "Позиции",
+      "title": "Items",
       "steps": [
-        "Откройте вкладку Позиции.",
-        "Создайте или измените позиции с кодом, ед. изм. и поставщиками.",
-        "Позиции используются в закупках, выдачах и сводке."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "Таблица позиций."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "Категории позиций",
-      "intro": "Категории группируют позиции для фильтров и отчётов.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "Откройте Категории позиций.",
-        "Добавьте категории для кухни и склада.",
-        "Назначьте в карточке позиции."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "Вкладка Категории позиций."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "Места хранения",
+      "title": "Locations",
       "steps": [
-        "Откройте Места хранения.",
-        "Определите склады, холодильники или кухни.",
-        "Документы всегда ссылаются на место."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "Вкладка Места хранения."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and поставщикs",
+      "intro": "Item forms depend on Единицы and Поставщики master data. Создайте those first (Inventory → Единицы / Поставщики).",
+      "steps": [
+        "Ensure units and поставщикs exist (see Единицы and поставщикs chapter).",
+        "On the item form, pick stock unit and default поставщик when purchasing.",
+        "Save — purchases and рецептs resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/поставщикs.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from Единицы master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from Поставщики master."
+        }
+      ]
     }
   ]
 }

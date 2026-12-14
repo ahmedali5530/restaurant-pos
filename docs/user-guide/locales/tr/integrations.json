@@ -1,75 +1,152 @@
 {
-  "title": "Entegrasyonlar",
-  "intro": "Entegrasyonlar POSR'yi muhasebe, mali, günlük ve envanter sağlayıcılarına bağlar. Sağlayıcıları etkinleştirin, kimlik bilgilerini yapılandırın, sağlık ve kuyruğu izleyin.",
+  "title": "Integrations",
+  "intro": "Integrations connect POSR to external accounting, fiscal, logging, and inventory providers. Enable providers, configure credentials, and monitor health and the outbound queue.",
   "sections": [
     {
       "id": "open",
-      "title": "Entegrasyonları aç",
+      "title": "Open Integrations",
       "steps": [
-        "Entegrasyon erişimiyle giriş yapın.",
-        "Yan menüde Entegrasyonlar'a dokunun.",
-        "Varsayılan olarak Sağlayıcılar sekmesi açılır."
+        "Sign in with a user that has integrations access.",
+        "Tap Integrations in the sidebar.",
+        "The screen opens on the Providers tab by default."
       ],
       "image": "integrations-overview.png",
-      "caption": "Entegrasyonlar ekranı."
+      "caption": "Integrations screen with tabs and providers list."
     },
     {
       "id": "tabs",
-      "title": "Sekme gezinmesi",
-      "intro": "Sekmeler liste, yapılandırma, sağlık ve kuyruğu kapsar.",
+      "title": "Tab navigation",
+      "intro": "Tabs cover provider list, configuration, health checks, and the sync queue. Switching tabs may require manager PIN approval.",
       "steps": [
-        "Sağlayıcılar bağlayıcıları listeler.",
-        "Yapılandırma kimlik bilgilerini tutar.",
-        "Sağlık ve Kuyruk durum ve işleri gösterir."
+        "Providers lists available connectors and enable/disable switches.",
+        "Configuration holds credentials and provider-specific settings.",
+        "Health and Queue show runtime status and pending jobs."
       ],
       "image": "integrations-tabs.png",
-      "caption": "Entegrasyonlar sekme çubuğu."
+      "caption": "Integrations tab bar."
     },
     {
       "id": "providers",
-      "title": "Sağlayıcılar",
+      "title": "Providers",
       "steps": [
-        "Her kartı inceleyin: ad, kategori, sürüm.",
-        "Anahtarla etkinleştirin veya kapatın.",
-        "Yapılandır ile Yapılandırma sekmesine gidin."
+        "Review each provider card: name, category, version, and enabled state.",
+        "Use the switch to enable or disable a provider (approval may be required).",
+        "Tap Configure to open that provider on the Configuration tab."
       ],
       "image": "integrations-providers.png",
-      "caption": "Sağlayıcı listesi."
+      "caption": "Providers list with enable switches."
     },
     {
       "id": "configuration",
-      "title": "Yapılandırma",
-      "intro": "Seçili sağlayıcı için gizli anahtarlar ve eşlemeler.",
+      "title": "Configuration",
+      "intro": "Configuration stores secrets and mapping options for the selected provider.",
       "steps": [
-        "Sağlayıcı seçin.",
-        "Gerekli alanları doldurun.",
-        "OAuth veya ilk senkronizasyonu çalıştırın."
+        "Select a provider from the dropdown or arrive via Configure.",
+        "Fill required fields (API keys, company IDs, account mappings, etc.).",
+        "Connect or run initial sync when the provider supports OAuth or bulk sync."
       ],
       "image": "integrations-configuration.png",
-      "caption": "Yapılandırma paneli."
+      "caption": "Configuration panel for a provider."
     },
     {
       "id": "health",
-      "title": "Sağlık",
+      "title": "Health",
       "steps": [
-        "Sağlık sekmesini açın.",
-        "Sağlıklı sağlayıcılar olay gönderebilir.",
-        "Açılışta veya etkinleştirmede yenilenir."
+        "Open the Health tab to see provider status snapshots.",
+        "Healthy providers can send events; failing ones need configuration or network checks.",
+        "Refresh happens when you open Integrations or after enable/disable."
       ],
       "image": "integrations-health.png",
-      "caption": "Sağlık paneli."
+      "caption": "Health status panel."
     },
     {
       "id": "queue",
-      "title": "Kuyruk",
-      "intro": "Dış sistemlere giden işleri tutar.",
+      "title": "Queue",
+      "intro": "The queue holds outbound jobs waiting to sync to external systems.",
       "steps": [
-        "Kuyruk sekmesini açın.",
-        "Sekme açıkken işler güncellenir.",
-        "Başarısız işler yapılandırma sonrası düzelir."
+        "Open the Queue tab to inspect pending, retrying, or failed jobs.",
+        "Jobs update automatically while the tab is open.",
+        "Failed jobs usually clear after fixing configuration and retrying."
       ],
       "image": "integrations-queue.png",
-      "caption": "Kuyruk paneli."
+      "caption": "Integration queue panel."
+    },
+    {
+      "id": "fbr",
+      "title": "FBR (fiscal)",
+      "intro": "Pakistan FBR fiscal invoice integration. Enable, configure device/credentials, then pay orders to submit fiscal invoices.",
+      "steps": [
+        "Entegrasyonlar’ı açın → Providers and enable FBR.",
+        "Yapılandırın: credentials and device mapping on Configuration.",
+        "Pay a test order and confirm fiscal invoice / QR on the receipt path.",
+        "Use Queue to retry failed submissions."
+      ],
+      "image": "integrations-fbr.png",
+      "caption": "FBR provider configuration.",
+      "fields": [
+        {
+          "name": "Credentials / POS ID",
+          "effect": "FBR device and auth fields required for submission."
+        }
+      ]
+    },
+    {
+      "id": "pra",
+      "title": "PRA (fiscal)",
+      "steps": [
+        "Etkinleştirin: PRA on Providers.",
+        "Enter PRA credentials and mappings.",
+        "Settle an order and verify fiscal status; retry from Queue if needed."
+      ],
+      "image": "integrations-pra.png",
+      "caption": "PRA provider configuration.",
+      "fields": []
+    },
+    {
+      "id": "kra",
+      "title": "KRA (fiscal)",
+      "intro": "Kenya KRA fiscal device integration, including item sync and overrides when configured.",
+      "steps": [
+        "Etkinleştirin: KRA and open Configuration.",
+        "Sync items/devices as required by the provider panel.",
+        "Pay an order and confirm fiscal response; use overrides only when policy allows."
+      ],
+      "image": "integrations-kra.png",
+      "caption": "KRA provider configuration.",
+      "fields": [
+        {
+          "name": "Item sync",
+          "effect": "Pushes sellable items to the fiscal device catalog."
+        },
+        {
+          "name": "Overrides",
+          "effect": "Admin-only adjustments when the device requires manual correction."
+        }
+      ]
+    },
+    {
+      "id": "quickbooks",
+      "title": "QuickBooks",
+      "steps": [
+        "Etkinleştirin: QuickBooks and connect OAuth / company.",
+        "Map accounts and tax codes.",
+        "Run sync and monitor Health / Queue."
+      ],
+      "image": "integrations-quickbooks.png",
+      "caption": "QuickBooks configuration.",
+      "fields": []
+    },
+    {
+      "id": "internals-queue",
+      "title": "Internal providers and queue",
+      "steps": [
+        "Gözden geçirin: internal logging / accounting event providers on Providers.",
+        "Open Queue for pending, retrying, and failed outbound jobs.",
+        "Fix configuration, then retry failed jobs."
+      ],
+      "image": "integrations-queue-deep.png",
+      "caption": "Integration queue detail.",
+      "fields": []
     }
   ]
 }

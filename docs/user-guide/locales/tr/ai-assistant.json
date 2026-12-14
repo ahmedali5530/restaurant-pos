@@ -1,0 +1,45 @@
+{
+  "title": "YZ asistanı",
+  "intro": "The toolbar AI assistant answers operational questions, runs read-only tools (reports, inventory, accounts), and can propose writes that you must confirm.",
+  "sections": [
+    {
+      "id": "open",
+      "title": "Open the assistant",
+      "steps": [
+        "Oturum açın on a screen where the assistant widget is allowed.",
+        "Dokunun: the assistant icon in the app toolbar.",
+        "The panel opens with chat history, examples, and settings."
+      ],
+      "image": "ai-assistant-panel.png",
+      "caption": "AI assistant panel open from the toolbar.",
+      "fields": []
+    },
+    {
+      "id": "ask",
+      "title": "Ask and review answers",
+      "intro": "Type a question or pick an example prompt. The assistant may call tools; review results before acting.",
+      "steps": [
+        "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
+        "Wait for the answer; expand the panel for long responses.",
+        "If a write proposal appears, review the preview and confirm or reject.",
+        "Use Settings in the panel to adjust persona or preferences when available."
+      ],
+      "image": "ai-assistant-chat.png",
+      "caption": "Assistant conversation with tool-backed answer.",
+      "fields": [
+        {
+          "name": "Prompt",
+          "effect": "Natural-language request; drives tool selection within your role permissions."
+        },
+        {
+          "name": "Write proposal",
+          "effect": "Suggested create/update/delete; only applied after you confirm."
+        },
+        {
+          "name": "Examples",
+          "effect": "Starter prompts grouped by category (orders, inventory, accounts, HR)."
+        }
+      ]
+    }
+  ]
+}

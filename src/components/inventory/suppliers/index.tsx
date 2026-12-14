@@ -66,7 +66,7 @@ export const InventorySuppliers = () => {
   ];
 
   return (
-    <>
+    <div data-testid="inventory-suppliers">
       <TableComponent
         columns={columns}
         loaderHook={loadHook}
@@ -75,6 +75,7 @@ export const InventorySuppliers = () => {
           <Button
             key="supplier-create"
             variant="primary"
+            data-testid="inventory-add-supplier"
             onClick={() => {
               setFormModal(true);
             }}
@@ -128,6 +129,6 @@ export const InventorySuppliers = () => {
           onDone={() => loadHook.fetchData()}
         />
       )}
-    </>
+    </div>
   );
 };

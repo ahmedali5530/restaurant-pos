@@ -8,9 +8,7 @@ Manage staff accounts, PINs, role permissions, shifts, and tip-pool definitions 
 2. Browse active users with name, role, and contact fields.
 3. Use Add user to create a new account or Edit to update an existing one.
 
-![Users maintenance table.](images/en/admin-users-list.png)
-
-*Users maintenance table.*
+> _Screenshot pending: `admin-users-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Roles
 
@@ -20,9 +18,7 @@ Roles bundle permission modules that gate sidebar screens, Manage tabs, and prot
 2. Create roles and open the module list to enable or disable access.
 3. Assign roles to users so permissions stay consistent across staff.
 
-![Roles sub-tab.](images/en/admin-users-roles.png)
-
-*Roles sub-tab.*
+> _Screenshot pending: `admin-users-roles.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Shifts
 
@@ -32,9 +28,7 @@ Shifts define work windows used for labor reporting and automatic clock-out rule
 2. Add shift names with start and end times.
 3. Assign shifts to users for scheduling and tip-distribution context.
 
-![Shifts sub-tab.](images/en/admin-users-shifts.png)
-
-*Shifts sub-tab.*
+> _Screenshot pending: `admin-users-shifts.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tip definition
 
@@ -44,9 +38,7 @@ Tip definition sets pool weights and rules used when managers run tip distributi
 2. Configure how tips are pooled and weighted by role or shift.
 3. Save so tip distribution calculations use the latest rules.
 
-![Tip definition sub-tab.](images/en/admin-users-tips-definition.png)
-
-*Tip definition sub-tab.*
+> _Screenshot pending: `admin-users-tips-definition.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### User form
 
@@ -67,9 +59,7 @@ POS operators log in with PIN or password and inherit role permissions.
 - **User shift** — Default work shift for labor reporting.
 - **Create employee** — Auto-creates linked HR employee with employee number.
 
-![User account form.](images/en/admin-users-user-form.png)
-
-*User account form.*
+> _Screenshot pending: `admin-users-user-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Role form
 
@@ -85,9 +75,7 @@ Roles grant module and action access checked by protectAction throughout the app
 - **Name** — Role label on user form.
 - **Module permissions** — Hierarchical checkboxes for screens and sub-actions.
 
-![Role permissions editor.](images/en/admin-users-role-form.png)
-
-*Role permissions editor.*
+> _Screenshot pending: `admin-users-role-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Shift template form
 
@@ -104,6 +92,4 @@ Shifts in Admin → Users define named time windows for user default shift and s
 - **Start time** — Scheduled shift start.
 - **End time** — Scheduled shift end; may roll to next calendar day.
 
-![Shift template form.](images/en/admin-users-shift-form.png)
-
-*Shift template form.*
+> _Screenshot pending: `admin-users-shift-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

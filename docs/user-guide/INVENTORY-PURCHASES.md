@@ -8,9 +8,7 @@ Bring stock in with purchase orders, receiving documents, and purchase returns t
 2. Create a PO against a supplier with expected lines and quantities.
 3. Submit and approve according to your role before receiving goods.
 
-![Purchase orders list.](images/en/inventory-purchases-orders.png)
-
-*Purchase orders list.*
+> _Screenshot pending: `inventory-purchases-orders.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Purchases (receiving)
 
@@ -20,9 +18,7 @@ Purchases post stock into a location and update average cost.
 2. Record the supplier invoice and received lines.
 3. Link to a purchase order when one exists, then save to update inventory.
 
-![Purchases list.](images/en/inventory-purchases-list.png)
-
-*Purchases list.*
+> _Screenshot pending: `inventory-purchases-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Purchase returns
 
@@ -30,6 +26,4 @@ Purchases post stock into a location and update average cost.
 2. Return damaged or incorrect goods to the supplier.
 3. Saving a return reduces on-hand quantity at the location.
 
-![Purchase returns tab.](images/en/inventory-purchases-returns.png)
-
-*Purchase returns tab.*
+> _Screenshot pending: `inventory-purchases-returns.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

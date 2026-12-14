@@ -87,6 +87,7 @@ export const ChartOfAccounts = () => {
     columnHelper.accessor("group", {
       header: t('columns.group'),
       enableSorting: false,
+      meta: {filterField: "string::concat(group.code ?? '', ' ', group.name ?? '')"},
       cell: (info) => {
         const group = info.getValue();
         if (!group) {
@@ -102,6 +103,7 @@ export const ChartOfAccounts = () => {
     columnHelper.accessor("parent", {
       header: t('columns.parent'),
       enableSorting: false,
+      meta: {filterField: "string::concat(parent.code ?? '', ' ', parent.name ?? '')"},
       cell: (info) => {
         const parent = info.getValue();
         if (!parent) {
@@ -112,6 +114,7 @@ export const ChartOfAccounts = () => {
     }),
     columnHelper.accessor("is_active", {
       header: t('columns.status'),
+      enableColumnFilter: false,
       cell: (info) => (
         <span className={info.getValue() ? "text-success-600" : "text-danger-600"}>
           {info.getValue() ? t('status.active') : t('status.inactive')}
@@ -119,6 +122,7 @@ export const ChartOfAccounts = () => {
       ),
     }),
     columnHelper.accessor("id", {
+      id: "actions",
       header: t('columns.actions'),
       enableSorting: false,
       enableColumnFilter: false,

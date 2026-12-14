@@ -1,0 +1,28 @@
+{
+  "title": "How to: Fiscal integrations",
+  "intro": "Enable FBR/PRA/KRA, sync devices/items, pay an order, and retry via the queue. Degrades gracefully when providers are off.",
+  "sections": [
+    {
+      "id": "step-enable",
+      "title": "Step 1 — Enable and configure",
+      "steps": [
+        "Integrations → enable FBR, PRA, or KRA.",
+        "Configuration → credentials and item/device sync."
+      ],
+      "image": "howto-fiscal-config.png",
+      "caption": "Fiscal provider configuration.",
+      "fields": []
+    },
+    {
+      "id": "step-pay-queue",
+      "title": "Step 2 — Pay and queue retry",
+      "steps": [
+        "Pay an order; confirm fiscal invoice/QR when required.",
+        "Integrations → Queue → retry failures after fixing config."
+      ],
+      "image": "howto-fiscal-queue.png",
+      "caption": "Fiscal queue retry.",
+      "fields": []
+    }
+  ]
+}

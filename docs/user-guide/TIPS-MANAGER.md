@@ -8,9 +8,7 @@ Tip distribution calculates how pooled tips for a shift should be split across s
 2. Select a shift and business date at the top.
 3. Load tips calculates totals from paid orders in that shift window.
 
-![Tip distribution screen.](images/en/tips-overview.png)
-
-*Tip distribution screen.*
+> _Screenshot pending: `tips-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Shift and date
 
@@ -18,9 +16,7 @@ Tip distribution calculates how pooled tips for a shift should be split across s
 2. Pick the date — cannot be in the future.
 3. Tap Load tips to fetch tip totals and build the distribution table.
 
-![Shift, date, and load controls.](images/en/tips-filters.png)
-
-*Shift, date, and load controls.*
+> _Screenshot pending: `tips-filters.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Distribution table
 
@@ -28,6 +24,4 @@ Tip distribution calculates how pooled tips for a shift should be split across s
 2. Each row lists a user, role, weight, and calculated share.
 3. Submit saves the distribution after you review amounts (weights come from global tip settings).
 
-![Tip totals and per-user distribution table.](images/en/tips-table.png)
-
-*Tip totals and per-user distribution table.*
+> _Screenshot pending: `tips-table.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

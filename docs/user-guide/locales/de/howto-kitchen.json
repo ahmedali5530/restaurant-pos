@@ -1,0 +1,41 @@
+{
+  "title": "How-to: Küchenstationen",
+  "intro": "Erstellen Sie a Küche, define Workflow stages, assign menu routing and Druckers, then run a ticket on the Küche board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Schritt 1 — Erstellen Sie Küche and Workflow",
+      "steps": [
+        "Manage → Küches → Fügen Sie hinzu Küche (name, Drucker).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the Workflow to the Küche."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Küche and Workflow setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Schritt 2 — Route categories or dishes",
+      "steps": [
+        "On the Küche (or dish/category), assign which items print/route here.",
+        "Cache neu laden on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the Küche.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Schritt 3 — Schließen Sie ab a ticket on the board",
+      "steps": [
+        "From Menu, send an item To Küche.",
+        "Open Küche in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Küche board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

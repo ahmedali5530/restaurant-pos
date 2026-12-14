@@ -54,14 +54,14 @@ export const AutoClockOutSettingsCard = () => {
     }
 
     const payload: AutoClockOutSettings = {
-      enabled: Boolean(values.enabled),
-      on_shift_end: Boolean(values.on_shift_end),
-      on_defined_time: Boolean(values.on_defined_time),
+      enabled: values.enabled === true,
+      on_shift_end: values.on_shift_end === true,
+      on_defined_time: values.on_defined_time === true,
       defined_time: values.defined_time || DEFAULT_AUTO_CLOCK_OUT.defined_time,
     };
 
     if (settings?.id) {
-      await db.merge(settings.id, { values: payload });
+      await db.merge(settings.id, { values: payload, is_global: true });
     } else {
       await db.create(Tables.settings, {
         key: AUTO_CLOCK_OUT_KEY,
@@ -108,7 +108,10 @@ export const AutoClockOutSettingsCard = () => {
             name="enabled"
             control={control}
             render={({ field }) => (
-              <Switch checked={!!field.value} onChange={field.onChange}>
+              <Switch
+                checked={!!field.value}
+                onChange={(e) => field.onChange(e.target.checked)}
+              >
                 {t('common:actions.enabled')}
               </Switch>
             )}
@@ -119,7 +122,7 @@ export const AutoClockOutSettingsCard = () => {
             render={({ field }) => (
               <Switch
                 checked={!!field.value}
-                onChange={field.onChange}
+                onChange={(e) => field.onChange(e.target.checked)}
                 disabled={!enabled}
               >
                 {t('settings:autoClockOut.onShiftEnd')}
@@ -132,7 +135,7 @@ export const AutoClockOutSettingsCard = () => {
             render={({ field }) => (
               <Switch
                 checked={!!field.value}
-                onChange={field.onChange}
+                onChange={(e) => field.onChange(e.target.checked)}
                 disabled={!enabled}
               >
                 {t('settings:autoClockOut.onDefinedTime')}

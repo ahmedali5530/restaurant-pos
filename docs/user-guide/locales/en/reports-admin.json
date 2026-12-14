@@ -70,6 +70,31 @@
       ],
       "image": "reports-admin-tax-filters.png",
       "caption": "Tax report filter panel."
+    },
+    {
+      "id": "admin-category-map",
+      "title": "Administrator report packs",
+      "intro": "Admin packs include fiscal, inventory valuation, and compliance-oriented reports.",
+      "steps": [
+        "Open Reports with an admin role.",
+        "Browse administrator categories (Orders fiscal, inventory, audit).",
+        "Open one pack, filter, and export/print."
+      ],
+      "image": "reports-admin-categories.png",
+      "caption": "Administrator reports categories.",
+      "fields": []
+    },
+    {
+      "id": "sample-fiscal",
+      "title": "Sample: Order fiscal report",
+      "steps": [
+        "Open Order Fiscal (or equivalent) under Orders.",
+        "Filter by date and provider (FBR/PRA/KRA).",
+        "Inspect fiscal invoice numbers, status, and errors."
+      ],
+      "image": "reports-admin-fiscal.png",
+      "caption": "Order fiscal report sample.",
+      "fields": []
     }
   ]
 }

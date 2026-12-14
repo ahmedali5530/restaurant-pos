@@ -1,0 +1,28 @@
+{
+  "title": "How-to: Rezept zu Produktion",
+  "intro": "Einheiten/Lieferants/items → Rezept → Produktion run → Küche Abstimmung.",
+  "sections": [
+    {
+      "id": "step-master",
+      "title": "Schritt 1 — Master data and Rezept",
+      "steps": [
+        "Inventory → Einheiten / Lieferanten / Items.",
+        "Recipes → create Rezept linking finished item to ingredients."
+      ],
+      "image": "howto-inv-recipe.png",
+      "caption": "Recipe setup from master data.",
+      "fields": []
+    },
+    {
+      "id": "step-produce",
+      "title": "Schritt 2 — Production and Abstimmung",
+      "steps": [
+        "Production → run a batch; review history.",
+        "Küche Abstimmung → generate, count, verify."
+      ],
+      "image": "howto-inv-production.png",
+      "caption": "Production run and Abstimmung.",
+      "fields": []
+    }
+  ]
+}

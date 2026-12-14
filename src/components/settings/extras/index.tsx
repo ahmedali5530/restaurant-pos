@@ -50,26 +50,32 @@ export const AdminExtras = () => {
     }),
     columnHelper.accessor("value", {
       header: t('columns.value'),
+      enableColumnFilter: false,
       cell: info => withCurrency(Number(info.getValue() || 0)),
     }),
     columnHelper.accessor("payment_types", {
       header: "Payment types",
+      enableColumnFilter: false,
       cell: info => info.getValue()?.length || "-",
     }),
     columnHelper.accessor("order_types", {
       header: "Order types",
+      enableColumnFilter: false,
       cell: info => info.getValue()?.length || "-",
     }),
     columnHelper.accessor("tables", {
       header: t('columns.tables'),
+      enableColumnFilter: false,
       cell: info => info.getValue()?.length || "-",
     }),
     columnHelper.accessor("delivery", {
       header: t('columns.delivery'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />,
     }),
     columnHelper.accessor("apply_to_all", {
       header: t('columns.applyToAll'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />,
     }),
     columnHelper.accessor("id", {

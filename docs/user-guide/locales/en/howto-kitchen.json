@@ -1,0 +1,41 @@
+{
+  "title": "How to: Kitchen stations",
+  "intro": "Create a kitchen, define workflow stages, assign menu routing and printers, then run a ticket on the Kitchen board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Step 1 — Create kitchen and workflow",
+      "steps": [
+        "Manage → Kitchens → Add kitchen (name, printer).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the workflow to the kitchen."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Kitchen and workflow setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Step 2 — Route categories or dishes",
+      "steps": [
+        "On the kitchen (or dish/category), assign which items print/route here.",
+        "Reload cache on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the kitchen.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Step 3 — Complete a ticket on the board",
+      "steps": [
+        "From Menu, send an item To kitchen.",
+        "Open Kitchen in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Kitchen board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

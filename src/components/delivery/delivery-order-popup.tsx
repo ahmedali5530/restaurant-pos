@@ -29,6 +29,13 @@ import {assertOrderTakingAllowed} from "@/lib/closing.guard.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import { runtimeTimeFormat } from "@/lib/runtime-config.ts";
+import {useAtomValue} from "jotai";
+import {appPage} from "@/store/jotai.ts";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+} from "@/lib/own-open-orders.guard.ts";
 
 interface DeliveryOrderPopupProps {
   order: Order;
@@ -45,6 +52,9 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
 }) => {
   const { t } = useTranslation('delivery');
   const db = useDB();
+  const page = useAtomValue(appPage);
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
   const {deliveryOrders, openOrderPopup, selectedOrder: contextSelectedOrder, isPopupOpen} = useDeliveryOrders();
   const [riders, setRiders] = useState<User[]>([]);
   const [loadingRiders, setLoadingRiders] = useState(false);
@@ -302,7 +312,13 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
             {order.status === OrderStatus["In Progress"] && delivery?.state === 'on_the_way' && (
               <Button
                 variant="success"
-                onClick={() => setPayment(true)}
+                onClick={() => {
+                  if (!canAccessOpenOrder(order, currentUserId, showOnlyOwnOpenOrders)) {
+                    toast.error(getOwnOpenOrderBlockedMessage());
+                    return;
+                  }
+                  setPayment(true);
+                }}
                 icon={faCreditCard}
                 size="lg"
               >

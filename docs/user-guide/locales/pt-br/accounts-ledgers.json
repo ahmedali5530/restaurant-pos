@@ -1,5 +1,5 @@
 {
-  "title": "Razões, DRE e fluxo de caixa",
+  "title": "Ledgers, P&L, and cash flow",
   "intro": "Review posted activity and period balances: general ledger detail, trial balance, and balance sheet.",
   "sections": [
     {
@@ -38,31 +38,75 @@
     },
     {
       "id": "profit-loss",
-      "title": "Lucros e perdas",
-      "intro": "DRE do período: receita, CMV e despesas operacionais.",
+      "title": "Profit & loss",
+      "intro": "Income statement for the selected period: revenue, cost of sales, and operating expenses.",
       "steps": [
-        "Abra Contas → Lucros e perdas.",
-        "Defina intervalo ou período.",
-        "Expanda grupos de contas.",
-        "Exporte ao fechar o período."
+        "Open Accounts and the Profit & loss tab.",
+        "Set the date range or period to match your reporting cycle.",
+        "Expand account groups to review category totals.",
+        "Export or print when the period is closed."
       ],
       "image": "accounts-profit-loss.png",
-      "caption": "Aba de lucros e perdas.",
+      "caption": "Profit & loss statement tab.",
       "fields": []
     },
     {
       "id": "cash-flow",
-      "title": "Fluxo de caixa",
-      "intro": "Resume movimentos operacionais, investimento e financiamento.",
+      "title": "Cash flow",
+      "intro": "Summarizes cash movement from operations, investing, and financing for the period.",
       "steps": [
-        "Abra Fluxo de caixa em Contas.",
-        "Use o mesmo período dos demais.",
-        "Revise saldo inicial, variação e final.",
-        "Use com DRE para diferenças caixa vs. competência."
+        "Open the Cash flow tab in Accounts.",
+        "Choose the same period used for other statements.",
+        "Review opening balance, net change, and closing cash position.",
+        "Use alongside P&L to explain cash vs. accrual differences."
       ],
       "image": "accounts-cash-flow.png",
-      "caption": "Aba fluxo de caixa.",
+      "caption": "Cash flow statement tab.",
       "fields": []
+    },
+    {
+      "id": "customer-statement",
+      "title": "Customer statement",
+      "intro": "AR statement for a customer account: opening balance, movements, closing balance.",
+      "steps": [
+        "Abra Contas → Customer statement.",
+        "Selecione account code / customer and date range.",
+        "Revise lines and print or export when needed."
+      ],
+      "image": "accounts-customer-statement.png",
+      "caption": "Customer statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Customer / AR account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Period for opening/closing balance and lines."
+        }
+      ]
+    },
+    {
+      "id": "supplier-statement",
+      "title": "Supplier statement",
+      "intro": "AP statement for a fornecedor account.",
+      "steps": [
+        "Abra Contas → Supplier statement.",
+        "Selecione fornecedor account and period.",
+        "Reconcile against vendor invoices and payments."
+      ],
+      "image": "accounts-supplier-statement.png",
+      "caption": "Supplier statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Supplier / AP account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Statement period."
+        }
+      ]
     }
   ]
 }

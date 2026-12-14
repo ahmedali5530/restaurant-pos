@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "L'inserimento ordini è disabilitato finché il ciclo corrente non è chiuso, oppure elimina la chiusura del ciclo corrente.",
-    "cycleEnded": "Il ciclo di chiusura è terminato alle {{time}}. Completa la chiusura giornaliera se non l'hai già fatto."
+    "cycleEnded": "Il ciclo di chiusura è terminato alle {{time}}. Completa la chiusura giornaliera se non l'hai già fatto.",
+    "betweenCycles": "Tra cicli di chiusura. La presa ordini riprende alle {{time}}."
   },
   "window": {
     "cycle": "Ciclo",

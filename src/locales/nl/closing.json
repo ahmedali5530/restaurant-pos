@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "Invoeren is uitgeschakeld totdat de huidige cyclus is afgesloten, of verwijder de huidige cyclusafsluiting.",
-    "cycleEnded": "Afsluitingscyclus beëindigd om {{time}}. Voltooi de dagafsluiting als dit nog niet is gedaan."
+    "cycleEnded": "Afsluitingscyclus beëindigd om {{time}}. Voltooi de dagafsluiting als dit nog niet is gedaan.",
+    "betweenCycles": "Tussen afsluitcycli. Orderopname hervat om {{time}}."
   },
   "window": {
     "cycle": "Cyclus",

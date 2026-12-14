@@ -247,10 +247,10 @@ export const CartActions = () => {
       {hasNewItems && (
         <>
           <span className="bg-neutral-400 h-[48px] w-[2px]"></span>
-          <IconTooltipButton label={t('common:actions.copy')} size="lg" variant="primary" onClick={copySelectedCartItems}>
+          <IconTooltipButton label={t('common:actions.copy')} size="lg" variant="primary" onClick={copySelectedCartItems} data-testid="cart-copy">
             <FontAwesomeIcon icon={faCopy} size="lg"/>
           </IconTooltipButton>
-          <IconTooltipButton label={t('common:actions.remove')} size="lg" variant="danger" onClick={deleteSelectedCartItems}>
+          <IconTooltipButton label={t('common:actions.remove')} size="lg" variant="danger" onClick={deleteSelectedCartItems} data-testid="cart-remove">
             <FontAwesomeIcon icon={faTrash} size="lg"/>
           </IconTooltipButton>
         </>
@@ -258,17 +258,17 @@ export const CartActions = () => {
 
 
       {hasHoldItems ? (
-        <IconTooltipButton label={t('common:actions.fire')} size="lg" variant="success" onClick={fireSelectedCartItems}>
+        <IconTooltipButton label={t('common:actions.fire')} size="lg" variant="success" onClick={fireSelectedCartItems} data-testid="cart-fire">
           <FontAwesomeIcon icon={faPlay} size="lg"/>
         </IconTooltipButton>
       ) : (
-        <IconTooltipButton label={t('common:actions.hold')} size="lg" variant="warning" onClick={toggleHoldSelectedCartItems}>
+        <IconTooltipButton label={t('common:actions.hold')} size="lg" variant="warning" onClick={toggleHoldSelectedCartItems} data-testid="cart-hold">
           <FontAwesomeIcon icon={faPause} size="lg"/>
         </IconTooltipButton>
       )}
 
       {hasNewItems && (
-        <Dropdown label={t('seats.seat')} btnSize="lg" onAction={onClickSeatItem}>
+        <Dropdown label={t('seats.seat')} btnSize="lg" onAction={onClickSeatItem} data-testid="cart-seat-dropdown">
           {state.seats.map((seat, index) => (
             <DropdownItem id={seat} key={seat} className="min-w-[50px]">{index + 1}</DropdownItem>
           ))}

@@ -8,6 +8,7 @@ import { stripeGatewayAdapter } from "@/components/orders/payment/remote/gateway
 import { paypalGatewayAdapter } from "@/components/orders/payment/remote/gateways/paypal/index.ts";
 import { razorpayGatewayAdapter } from "@/components/orders/payment/remote/gateways/razorpay/index.ts";
 import { jazzcashGatewayAdapter } from "@/components/orders/payment/remote/gateways/jazzcash/index.ts";
+import { nanoGatewayAdapter } from "@/components/orders/payment/remote/gateways/nano/index.ts";
 
 const customAdapters: Partial<Record<GatewayType, RemoteGatewayAdapter>> = {
   mpesa: mpesaGatewayAdapter,
@@ -16,6 +17,7 @@ const customAdapters: Partial<Record<GatewayType, RemoteGatewayAdapter>> = {
   paypal: paypalGatewayAdapter,
   razorpay: razorpayGatewayAdapter,
   jazzcash: jazzcashGatewayAdapter,
+  nano: nanoGatewayAdapter,
 };
 
 const adapters: Partial<Record<GatewayType, RemoteGatewayAdapter>> = Object.fromEntries(

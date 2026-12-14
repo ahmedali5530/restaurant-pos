@@ -8,9 +8,7 @@ Pay profiles store base rates per employee; pay rules apply premiums, bonuses, a
 2. Maintain effective-dated base pay per employee.
 3. Profiles feed payroll calculation for the active period.
 
-![Employee pay profiles list.](images/en/hr-pay-profiles.png)
-
-*Employee pay profiles list.*
+> _Screenshot pending: `hr-pay-profiles.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Pay profile form
 
@@ -27,9 +25,7 @@ Pay profiles store base rates per employee; pay rules apply premiums, bonuses, a
 - **Effective from** — First day this profile applies.
 - **Effective to** — Optional end date when superseded by a newer profile.
 
-![Pay profile form.](images/en/hr-form-pay-profile.png)
-
-*Pay profile form.*
+> _Screenshot pending: `hr-form-pay-profile.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Pay rules
 
@@ -37,9 +33,7 @@ Pay profiles store base rates per employee; pay rules apply premiums, bonuses, a
 2. Rules stack by priority with modes: allow, prevent, highest wins, or priority.
 3. Target employees, departments, holidays, or time windows.
 
-![Labor pay rules list.](images/en/hr-pay-rules.png)
-
-*Labor pay rules list.*
+> _Screenshot pending: `hr-pay-rules.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Pay rule form
 
@@ -64,6 +58,4 @@ Each rule has one or more effects (multiplier, fixed bonus/deduction, percent bo
 - **Holidays** — Apply only on selected public holidays.
 - **After hours (day/week)** — Triggers when daily or weekly hour thresholds are exceeded.
 
-![Pay rule form with effects and filters.](images/en/hr-form-pay-rule.png)
-
-*Pay rule form with effects and filters.*
+> _Screenshot pending: `hr-form-pay-rule.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

@@ -54,14 +54,25 @@ export const InventoryWastes = () => {
     }, {
       id: "location",
       header: t('columns.location'),
+      meta: {
+        searchPredicate:
+          `array::any(items ?? [], |$var| string::lowercase($var.location.name ?? $var.purchase_item.location.name ?? $var.issue_item.location.name ?? '') contains $q)
+           or string::lowercase(purchase.invoice_number ?? '') contains $q
+           or string::lowercase(issue.invoice_number ?? '') contains $q`,
+      },
       cell: info => info.getValue() || "—",
     }),
     columnHelper.accessor("created_at", {
       header: t('columns.createdAt'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? formatDateTime(info.getValue() as any) : ""
     }),
     columnHelper.accessor("items", {
       header: t('tabs.items'),
+      meta: {
+        searchPredicate:
+          `array::any(items ?? [], |$var| string::lowercase($var.item.name ?? '') contains $q)`,
+      },
       cell: info => (
         <div className="flex flex-wrap gap-2">
           {info.getValue()?.map((item, index) => (
@@ -75,6 +86,7 @@ export const InventoryWastes = () => {
     columnHelper.accessor(row => wasteListTotal(row.items), {
       id: "total",
       header: t('columns.total'),
+      enableColumnFilter: false,
       cell: info => withInventoryCurrency(info.getValue()),
     }),
     columnHelper.accessor("id", {

@@ -50,10 +50,12 @@ export const HrPerformance = () => {
     }),
     columnHelper.accessor("visible_to_employee", {
       header: t("columns.visibleToEmployee"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? "Yes" : "No"),
     }),
     columnHelper.accessor("created_at", {
       header: t("columns.createdAt"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("id", {

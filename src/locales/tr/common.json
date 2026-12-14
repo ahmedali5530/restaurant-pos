@@ -116,6 +116,9 @@
     "syncFailed": "Senkronizasyon başarısız: {{message}}",
     "syncFailedGeneric": "Senkronizasyon başarısız — yeniden denemek için dokunun"
   },
+  "ownOpenOrders": {
+    "notYours": "Bu açık sipariş başka bir kullanıcıya ait"
+  },
   "lock": {
     "lockedBy": "{{name}} tarafından kilitlendi",
     "onlyUserCanLogin": "Şu anda yalnızca {{name}} giriş yapabilir",

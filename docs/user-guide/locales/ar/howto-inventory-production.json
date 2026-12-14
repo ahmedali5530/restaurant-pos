@@ -1,0 +1,28 @@
+{
+  "title": "كيف: من الوصفة إلى الإنتاج",
+  "intro": "وحدات/مورّدs/items → وصفة → إنتاج run → مطبخ مطابقة.",
+  "sections": [
+    {
+      "id": "step-master",
+      "title": "الخطوة 1 — Master data and وصفة",
+      "steps": [
+        "Inventory → وحدات / مورّدون / Items.",
+        "Recipes → create وصفة linking finished item to ingredients."
+      ],
+      "image": "howto-inv-recipe.png",
+      "caption": "Recipe setup from master data.",
+      "fields": []
+    },
+    {
+      "id": "step-produce",
+      "title": "الخطوة 2 — Production and مطابقة",
+      "steps": [
+        "Production → run a batch; review history.",
+        "مطبخ مطابقة → generate, count, verify."
+      ],
+      "image": "howto-inv-production.png",
+      "caption": "Production run and مطابقة.",
+      "fields": []
+    }
+  ]
+}

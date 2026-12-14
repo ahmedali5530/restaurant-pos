@@ -1,0 +1,30 @@
+{
+  "title": "Cómo: Pagos remotos",
+  "intro": "Configure a Remoto tipo de pago with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "Paso 1 — Tipo de pago + gateway",
+      "steps": [
+        "Manage → Tipo de pagos → Agregue kind Remoto.",
+        "Elija gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/descuentos if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "Remoto tipo de pago in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "Paso 2 — Take payment on a check",
+      "steps": [
+        "Abra Pago on an order.",
+        "Seleccione the Remoto type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "Remoto tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

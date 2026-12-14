@@ -42,27 +42,36 @@ export const InventoryIssueReturns = () => {
   const columns: any = [
     columnHelper.accessor(row => row.issuance?.invoice_number ?? "", {
       id: "invoice_number",
-      header: t('columns.returnNumber')
+      header: t('columns.returnNumber'),
+      meta: {filterField: "issuance.invoice_number"},
     }),
     columnHelper.accessor(row => row.issuance?.invoice_number ?? "", {
       id: "issuance",
-      header: t('columns.issuance')
+      header: t('columns.issuance'),
+      meta: {filterField: "issuance.invoice_number"},
     }),
     columnHelper.accessor("created_at", {
       header: t('columns.createdAt'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? formatDateTime(info.getValue() as any) : ""
     }),
     columnHelper.accessor('issued_to', {
       id: "issued_to",
       header: t('columns.issuedTo'),
+      meta: {filterField: "string::concat(issued_to.first_name, ' ', issued_to.last_name ?? '')"},
       cell: info => `${info.getValue()?.first_name} ${info.getValue()?.last_name}`
     }),
     columnHelper.accessor(row => row.location?.name ?? row.issuance?.location?.name ?? "", {
       id: "location",
-      header: t('columns.location')
+      header: t('columns.location'),
+      meta: {filterField: "location.name ?? issuance.location.name"},
     }),
     columnHelper.accessor("items", {
       header: t('tabs.items'),
+      meta: {
+        searchPredicate:
+          `array::any(items ?? [], |$var| string::lowercase($var.item.name ?? '') contains $q)`,
+      },
       cell: info => (
         <div className="flex flex-wrap gap-2">
           {info.getValue()?.slice(0, 5)?.map((item, index) => (
@@ -76,6 +85,7 @@ export const InventoryIssueReturns = () => {
     columnHelper.accessor(row => issueReturnListTotal(row.items), {
       id: "total",
       header: t('columns.total'),
+      enableColumnFilter: false,
       cell: info => withInventoryCurrency(info.getValue()),
     }),
     columnHelper.accessor("id", {

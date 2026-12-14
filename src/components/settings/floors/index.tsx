@@ -43,7 +43,8 @@ export const AdminFloors = () => {
       header: t('columns.name')
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

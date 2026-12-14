@@ -94,7 +94,8 @@
     "exactCardAmount": "Exakter Betrag für Kartenzahlung hinzugefügt",
     "tempAlreadyPrinted": "Zwischenrechnung bereits gedruckt",
     "alreadyClosed": "Diese Bestellung ist bereits abgeschlossen.",
-    "notOwner": "Diese Bestellung wird von einem anderen Terminal bearbeitet."
+    "notOwner": "Diese Bestellung wird von einem anderen Terminal bearbeitet.",
+    "notOrderUser": "Dieser offene Auftrag gehört einem anderen Benutzer"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remote)",
@@ -135,7 +136,10 @@
     "verifyFailed": "Remote-Zahlung konnte nicht geprüft werden",
     "paymentReceived": "{{gateway}}-Zahlung erhalten.",
     "payWithCard": "Mit Karte bezahlen",
-    "payWithRazorpay": "Mit Razorpay bezahlen"
+    "payWithRazorpay": "Mit Razorpay bezahlen",
+    "nanoAmountXno": "Betrag: {{amount}} XNO",
+    "nanoAmountRaw": "Exakter Betrag (raw): {{amount}}",
+    "nanoScanHint": "Mit einer Nano-Wallet scannen. Senden Sie den angezeigten genauen Betrag; er kennzeichnet diese Zahlung."
   },
   "invoiceAssigning": "Bestellung gespeichert — Rechnungsnummer wird noch vergeben…",
   "quickCheckout": {

@@ -45,6 +45,7 @@ export const InventoryUnits = () => {
     }),
     columnHelper.accessor("base_factor", {
       header: t("uom.columns.baseFactor"),
+      enableColumnFilter: false,
       cell: (info) => {
         const row = info.row.original;
         const base = UOM_FAMILY_BASE_CODE[row.family];
@@ -53,10 +54,12 @@ export const InventoryUnits = () => {
     }),
     columnHelper.accessor("is_active", {
       header: t("uom.columns.active"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("common:yes") : t("common:no")),
     }),
     columnHelper.accessor("is_system", {
       header: t("uom.columns.system"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("common:yes") : t("common:no")),
     }),
     columnHelper.accessor("code", {
@@ -85,7 +88,7 @@ export const InventoryUnits = () => {
   };
 
   return (
-    <>
+    <div data-testid="inventory-units">
       <div className="p-3 mb-3 border-b border-neutral-200 dark:border-neutral-700">
         <p className="text-sm text-neutral-500">
           {t("uom.preview.toolbarHint", {
@@ -103,6 +106,7 @@ export const InventoryUnits = () => {
           <Button
             key="uom-create"
             variant="primary"
+            data-testid="inventory-add-unit"
             onClick={() => {
               setData(undefined);
               setFormModal(true);
@@ -123,6 +127,6 @@ export const InventoryUnits = () => {
         }}
         onSaved={onSaved}
       />
-    </>
+    </div>
   );
 };

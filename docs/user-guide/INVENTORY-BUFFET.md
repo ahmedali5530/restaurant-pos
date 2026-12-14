@@ -8,9 +8,7 @@ Plan per-guest recipes for buffet service and run sessions that forecast usage, 
 2. Maintain menu templates tied to breakfast, lunch, or dinner.
 3. Each menu lists recipes with per-guest quantities.
 
-![Buffet menus list.](images/en/inventory-buffet-menus.png)
-
-*Buffet menus list.*
+> _Screenshot pending: `inventory-buffet-menus.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Buffet menu form
 
@@ -26,9 +24,7 @@ Plan per-guest recipes for buffet service and run sessions that forecast usage, 
 - **Recipe lines** — Each line links a recipe and quantity expected per guest.
 - **Is active** — Only active menus appear in session setup.
 
-![Buffet menu form.](images/en/inventory-buffet-menu-form.png)
-
-*Buffet menu form.*
+> _Screenshot pending: `inventory-buffet-menu-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Buffet sessions
 
@@ -37,9 +33,7 @@ Plan per-guest recipes for buffet service and run sessions that forecast usage, 
 3. Monitor production vs. forecast during service.
 4. Close the session to record waste, leftovers, and final cost.
 
-![Buffet sessions dashboard.](images/en/inventory-buffet-sessions.png)
-
-*Buffet sessions dashboard.*
+> _Screenshot pending: `inventory-buffet-sessions.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Start buffet session
 
@@ -57,6 +51,4 @@ Plan per-guest recipes for buffet service and run sessions that forecast usage, 
 - **Expected guests** — Drives initial quantity forecasts for each recipe.
 - **Buffet price** — Revenue per guest used in session reporting.
 
-![New buffet session form.](images/en/inventory-buffet-session-form.png)
-
-*New buffet session form.*
+> _Screenshot pending: `inventory-buffet-session-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

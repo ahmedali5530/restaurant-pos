@@ -7,6 +7,80 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-13',
+    title: 'Gateway clock check',
+    items: [
+      'License/sales clock-rollback lock is less twitchy: default skew tolerance is 30 minutes (was 5), and the CRM Date header no longer pulls the watermark ahead of the local clock — fewer false locks from normal NTP/VM drift.',
+    ],
+  },
+  {
+    date: '2026-12-12',
+    title: 'Sale vs Consumption stock flow',
+    items: [
+      'Sale vs Consumption is now a full stock-flow report: Opening → Purchased → Issued → Consumed (recipe) → Waste/Other → Expected vs Actual Closing, with usage and stock variances. Items and dishes are sorted by consumed quantity.',
+      'Dual costing shows same-period purchase unit cost alongside catalog average cost, plus recipe-allocated sales and margins under both cost bases.',
+      'Filter by inventory location and items; expand a row for driving dishes and period purchase/issue movements; missing-recipe alert for Paid dishes without recipes; CSV export.',
+      'AI Assistant and AI Report get_sale_vs_consumption now return the same stock-flow + dual-cost metrics (optional location/item filters).',
+    ],
+  },
+  {
+    date: '2026-12-12',
+    title: 'Orders and floor display settings',
+    items: [
+      'Settings → Show only own open orders (global): when enabled, staff can only list, open, edit, and pay their own In Progress checks (Orders, floor, menu Pay Now, delivery payment, split/merge/void). Closed/history for the selected day stays unchanged. Enforced in PosStore cashier mutations as well as the UI. Independent of offline terminal ownership locks. Applies on all terminals.',
+      'Settings → Show floor table amount (global): turn off to hide bill amounts on occupied floor tables while keeping countdown, server name, and order count. Default stays on. Applies on all terminals.',
+      'Customer display idle advertisements load again on the pairing URL: gateway media settings/document unwrap is fixed, and a logged-in POS window can fall back to Surreal if the public playlist is empty.',
+      'Customer display pairing no longer 404s for hyphenated terminal ids — records use RecordId(table, key) and the gateway also matches terminal_id (legacy rows that collapsed to customer_display:terminal still work).',
+    ],
+  },
+  {
+    date: '2026-12-11',
+    title: 'Faster payment complete',
+    items: [
+      'Completing payment no longer waits on a full terminal sync when fiscal does not block settlement (including when no fiscal integration is enabled).',
+      'Final bills still print from the local settled order (items, payments, tax, tip); Surreal drain remains only for blocking fiscal authority invoices and for background fiscal after Paid.',
+      'Session security is now a global setting (all users/terminals), keeps working when Surreal briefly fails, and the enabled switch saves true/false correctly.',
+      'Auto clock-out finds the open time entry with a proper user: record id (same as Clock) and its toggles save true/false correctly.',
+      'Auto clock-out no longer logs you out immediately on login when the shift/defined time already passed hours ago; it only catches the end within a short window. Session security ignores legacy per-user rows and only enables on strict true.',
+      'Closing cycle no longer nags “complete closing” in the gap after a cycle that is already closed; completed closings match on a tolerant date_from window, and within-cycle checks use the same config source.',
+      'Closing cycle Settings saves apply immediately (Surreal preferred over stale PosStore catalog; Dexie mirrored on save) so a same-day end like 20:21 actually blocks orders after that time.',
+    ],
+  },
+  {
+    date: '2026-12-07',
+    title: 'Longer POS sessions',
+    items: [
+      'POS session JWT lifetime defaults to 7 days (GATEWAY_JWT_TTL).',
+      'Active tills can extend the session without re-login via POST /auth/refresh (slides JWT + database token; old session id is revoked).',
+    ],
+  },
+  {
+    date: '2026-12-06',
+    title: 'Unified list search',
+    items: [
+      'Manage, Accounts, HR, and Inventory list screens use one search box that matches across relevant fields — no column picker.',
+      'Search uses the same style as Dishes: case-insensitive contains across name, codes, related labels, and other text fields for that list.',
+    ],
+  },
+  {
+    date: '2026-12-05',
+    title: 'Nano (XNO) receive-only payments',
+    items: [
+      'New remote payment gateway: Nano / XNO. Merchants set a nano_ receive address, an HTTPS node RPC URL, and an optional XNO price in POS currency.',
+      'POS shows a nano: QR for an exact raw amount (unique per intent) and polls the payment server, which confirms by reading the configured node — no private key, no send, no webhook.',
+      'Remote payment settle is deduped by intent id so poll + Verify cannot add the same payment twice.',
+    ],
+  },
+  {
+    date: '2026-12-05',
+    title: 'QR ordering: all payment types, coupons, customers',
+    items: [
+      'Manage → QR Ordering can enable any payment types (Cash, Card, Points, and all remote gateways), not only Stripe/PayPal — multi-select which ones guests see.',
+      'Guest checkout applies payment-type tax and automatic discounts tied to the selected tender, supports coupon codes, and links the guest name to a customer on the order.',
+      'Local Cash/Card complete without an online charge; remote methods (Stripe, PayPal, M-Pesa, Telebirr, Razorpay, JazzCash, …) use their payment flow.',
+    ],
+  },
+  {
     date: '2026-12-04',
     title: 'Desktop product licensing via CRM',
     items: [

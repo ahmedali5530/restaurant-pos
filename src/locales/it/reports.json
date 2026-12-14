@@ -251,7 +251,8 @@
     "branchViewCombined": "Combinata",
     "branchViewByBranch": "Per sede",
     "taxPercent": "Percentuale tassa",
-    "paymentTypes": "Tipi di pagamento"
+    "paymentTypes": "Tipi di pagamento",
+    "allLocations": "Tutte le sedi"
   },
   "datePresets": {
     "today": "Oggi",
@@ -405,7 +406,29 @@
     "consumedQty": "Qtà consumata",
     "consumedCost": "Costo consumato",
     "qtyVariance": "Varianza qtà",
-    "costVariance": "Varianza costo"
+    "costVariance": "Varianza costo",
+    "openingQty": "Apertura",
+    "periodUnitCost": "Costo unitario periodo",
+    "averageUnitCost": "Costo unitario medio",
+    "consumedCostPeriod": "Costo consumato (periodo)",
+    "consumedCostAvg": "Costo consumato (medio)",
+    "wasteQty": "Qtà scarto",
+    "otherNetQty": "Netto altro",
+    "wasteOther": "Scarto / Altro",
+    "expectedClosingQty": "Chiusura attesa",
+    "actualClosingQty": "Chiusura reale",
+    "lastPhysicalCount": "Conteggio fisico",
+    "allocatedSale": "Vendita allocata",
+    "marginPeriod": "Margine (periodo)",
+    "marginAvg": "Margine (medio)",
+    "usageQtyVariance": "Var. qtà utilizzo",
+    "usageCostVariance": "Var. costo utilizzo",
+    "stockQtyVariance": "Var. qtà scorte",
+    "dish": "Piatto",
+    "qtySold": "Qtà venduta",
+    "saleAmount": "Importo vendita",
+    "ingredientQty": "Qtà ingrediente",
+    "type": "Tipo"
   },
   "labels": {
     "modifiers": "Modificatori",
@@ -622,7 +645,25 @@
     "purchaseTotal": "Totale acquisti",
     "profitPercent": "Percentuale di profitto",
     "byItem": "Per articolo",
-    "qtyVarianceHelp": "Varianza qtà = emesso − consumo ricetta (positivo = più emesso della ricetta). Il costo consumato usa il costo unitario di acquisto del periodo se ci sono acquisti, altrimenti il prezzo medio di catalogo."
+    "qtyVarianceHelp": "Varianza qtà = emesso − consumo ricetta (positivo = più emesso della ricetta). Il costo consumato usa il costo unitario di acquisto del periodo se ci sono acquisti, altrimenti il prezzo medio di catalogo.",
+    "saleVsConsumptionPeriod": "Vendita vs Consumo (costo periodo)",
+    "saleVsConsumptionAvg": "Vendita vs Consumo (costo medio)",
+    "consumptionTotalPeriod": "Consumo totale (costo periodo)",
+    "consumptionTotalAvg": "Consumo totale (costo medio)",
+    "purchasedTotalQty": "Qtà acquistata",
+    "issuedTotalQty": "Qtà emessa",
+    "consumedTotalQty": "Qtà consumata",
+    "wasteTotal": "Costo scarto",
+    "usageQtyVarianceTotal": "Var. qtà utilizzo totale",
+    "stockQtyVarianceTotal": "Var. qtà scorte totale",
+    "stockFlowHelp": "Flusso scorte: Apertura + Acquistato − Consumato (ricetta) − Scarto + Altro = Chiusura attesa. Chiusura reale dal ledger. Var. utilizzo = Emesso − Consumato. Var. scorte = Reale − Atteso.",
+    "varianceLegend": "Evidenziazione: avviso = var. utilizzo, info = var. scorte, pericolo = entrambe. Costo unitario periodo con * usa la media catalogo senza acquisti.",
+    "periodUnitCostFallback": "Nessun acquisto nel periodo — si usa la media catalogo",
+    "physicalCountBadge": "Ultimo conteggio fisico: {{count}}",
+    "missingRecipesAlert": "{{count}} piatto/i venduto/i senza ricetta — consumo sottostimato",
+    "missingRecipesHelp": "Questi piatti pagati non hanno ricetta inventario. Aggiungi ricette per completare consumo teorico e vendite allocate.",
+    "drivingDishes": "Piatti trainanti",
+    "periodMovements": "Acquisti ed emissioni del periodo"
   },
   "metrics": {
     "gross": "Lordo",
@@ -734,6 +775,13 @@
     "noEmployeeSales": "Nessun dato di vendita per dipendente disponibile",
     "noScheduleRoster": "Nessun turno programmato per l'intervallo selezionato",
     "noData": "Nessun dato disponibile",
-    "noItemActivity": "Nessuna attività di acquisto, emissione o consumo ricetta per l’intervallo selezionato."
+    "noItemActivity": "Nessuna attività di acquisto, emissione o consumo ricetta per l’intervallo selezionato.",
+    "noDrivingDishes": "Nessuna vendita di piatti con ricetta per questo articolo nell’intervallo selezionato.",
+    "noPeriodMovements": "Nessun movimento di acquisto o emissione per questo articolo nell’intervallo selezionato."
+  },
+  "actions": {
+    "downloadCsv": "Scarica CSV",
+    "collapse": "Comprimi",
+    "expand": "Espandi"
   }
 }

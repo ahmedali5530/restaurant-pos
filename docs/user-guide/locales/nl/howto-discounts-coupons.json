@@ -1,0 +1,29 @@
+{
+  "title": "How-to: Kortingen en coupons",
+  "intro": "Maak korting rules and permissions, add a coupon, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "Stap 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "Maak a korting category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "Stap 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → Voeg toe code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "Voltooi payment; check korting reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

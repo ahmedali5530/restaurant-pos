@@ -10,9 +10,7 @@ The screen is arranged in three zones so you can review the check, adjust charge
 2. Middle column: editor for the totals row you selected. Changes stay draft until you confirm with OK or Apply (except notes and extras).
 3. Right two columns: tendered amount, remaining/change, quick amounts, payment types, keypad, temp bill, Complete, and listed payments.
 
-![Full payment screen.](images/en/payment-overview.png)
-
-*Full payment screen.*
+> _Screenshot pending: `payment-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Order summary
 
@@ -22,9 +20,7 @@ The left card shows who ordered, when, and which items are on the check.
 2. Scroll the item list if the check is long.
 3. Tap a totals row (pencil icon) to open its editor in the middle column.
 
-![Order summary column.](images/en/payment-order-summary.png)
-
-*Order summary column.*
+> _Screenshot pending: `payment-order-summary.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Totals breakdown
 
@@ -35,9 +31,7 @@ Each line under the items feeds the grand total used for tendering.
 3. Selecting a draft value alone does not change the bill — you must confirm with OK or Apply where shown.
 4. Some rows may ask for a manager PIN if your security settings require it.
 
-![Totals rows under the order lines.](images/en/payment-totals.png)
-
-*Totals rows under the order lines.*
+> _Screenshot pending: `payment-totals.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 > Extras appear only when venue extras apply to this order; they toggle on the row itself (no middle panel).
 
@@ -51,9 +45,7 @@ Tax often opens by default. Pick no tax or a rate, then commit with OK — the l
 4. Closing without OK leaves the previous tax in effect.
 5. Payment types can still attach their own tax when you tender.
 
-![Tax panel with OK to apply.](images/en/payment-adjust-tax.png)
-
-*Tax panel with OK to apply.*
+> _Screenshot pending: `payment-adjust-tax.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Apply discounts
 
@@ -65,9 +57,7 @@ Manual discounts use the middle panel: choose a discount, set amount when needed
 4. If the discount is item-scoped, select which lines it covers; if a reason is required, pick one.
 5. Tap Apply so the discount appears on the left total. Draft selection alone does not update the total.
 
-![Discount editor; confirm with Apply.](images/en/payment-adjust-discount.png)
-
-*Discount editor; confirm with Apply.*
+> _Screenshot pending: `payment-adjust-discount.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Coupons
 
@@ -78,9 +68,7 @@ Enter a coupon code and confirm with Apply (not OK).
 3. Tap Apply to validate and attach the coupon discount.
 4. Use Clear to remove a coupon. Invalid codes show an error and leave the total unchanged.
 
-![Coupon code with Apply and Clear.](images/en/payment-adjust-coupon.png)
-
-*Coupon code with Apply and Clear.*
+> _Screenshot pending: `payment-adjust-coupon.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Service charges
 
@@ -92,9 +80,7 @@ Service charge is drafted with percent or fixed options, then applied with OK.
 4. Tap OK to put the charge on the left total — without OK the previous service charge stays.
 5. If the order type does not allow service charges, the venue policy may keep this row at zero.
 
-![Service charge panel; confirm with OK.](images/en/payment-adjust-service.png)
-
-*Service charge panel; confirm with OK.*
+> _Screenshot pending: `payment-adjust-service.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tips
 
@@ -106,9 +92,7 @@ Tips use the same draft-then-OK pattern as tax and service charges.
 4. Tap OK to apply. Leaving the panel without OK keeps the previous tip.
 5. Tip increases the payable total used for tendering.
 
-![Tip panel; confirm with OK.](images/en/payment-adjust-tip.png)
-
-*Tip panel; confirm with OK.*
+> _Screenshot pending: `payment-adjust-tip.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Extras
 
@@ -119,9 +103,7 @@ Configured extras (for example delivery fees tied to tables or payment types) sh
 3. Manager PIN may be required for extras. Changes take effect when the toggle succeeds — no OK button.
 4. If you see no extra rows, none are configured for this table, order type, or payment combination.
 
-![Extras rows on the totals list (when configured).](images/en/payment-extras.png)
-
-*Extras rows on the totals list (when configured).*
+> _Screenshot pending: `payment-extras.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Order notes
 
@@ -131,9 +113,7 @@ Notes are free text on the payment record. Typing updates the note immediately (
 2. Type in the middle panel (on-screen keyboard available).
 3. The note appears on the Notes row and is saved when the order is completed.
 
-![Notes editor.](images/en/payment-adjust-notes.png)
-
-*Notes editor.*
+> _Screenshot pending: `payment-adjust-notes.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Receive payment
 
@@ -143,9 +123,7 @@ After totals are correct (including any applied tax, discount, coupon, service c
 2. Below it, remaining (red) or change (green) updates as you add payments.
 3. Use quick amounts, the keypad, and payment type buttons to add tenders.
 
-![Tender panel and payment lines.](images/en/payment-receiving.png)
-
-*Tender panel and payment lines.*
+> _Screenshot pending: `payment-receiving.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tendered and remaining
 
@@ -154,9 +132,7 @@ After totals are correct (including any applied tax, discount, coupon, service c
 3. If you change tax, tip, or discounts after tendering, remaining updates — adjust payments as needed.
 4. Split payments by adding more than one line with different types or amounts.
 
-![Tendered amount and change/remaining.](images/en/payment-tender-display.png)
-
-*Tendered amount and change/remaining.*
+> _Screenshot pending: `payment-tender-display.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Payment types
 
@@ -166,9 +142,7 @@ Payment types come from Manage (or from the table’s allowed list). Cash, card,
 2. Quick amount chips (including the exact total) use the first available type.
 3. Card usually cannot exceed remaining; overpayment may be blocked or clipped.
 
-![Payment type buttons.](images/en/payment-types.png)
-
-*Payment type buttons.*
+> _Screenshot pending: `payment-types.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 > Remote types (Stripe, PayPal, M-Pesa, and similar) open their own flow instead of a simple cash line.
 
@@ -178,9 +152,7 @@ Payment types come from Manage (or from the table’s allowed list). Cash, card,
 2. Tap C to clear the entry.
 3. Exact remaining can also be taken with the currency chip equal to the total.
 
-![Numeric keypad.](images/en/payment-keypad.png)
-
-*Numeric keypad.*
+> _Screenshot pending: `payment-keypad.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Temp bill and Complete
 
@@ -188,9 +160,7 @@ Payment types come from Manage (or from the table’s allowed list). Cash, card,
 2. Complete finalizes the order as paid and closes the payment screen.
 3. Complete stays disabled while remaining is still due or a remote payment is processing.
 
-![Temp bill and Complete.](images/en/payment-finish-actions.png)
-
-*Temp bill and Complete.*
+> _Screenshot pending: `payment-finish-actions.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 > Closing the dialog with Escape or the modal close control leaves the check open if you have not completed payment.
 
@@ -202,9 +172,7 @@ Each tender appears in the list on the far right of the receiving panel.
 2. Tap a line (×) to remove it if you need to retender.
 3. When the balance is covered, Complete becomes available.
 
-![Tender lines after posting an exact amount.](images/en/payment-lines.png)
-
-*Tender lines after posting an exact amount.*
+> _Screenshot pending: `payment-lines.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Ready to complete
 
@@ -212,6 +180,49 @@ Each tender appears in the list on the far right of the receiving panel.
 2. Tap Complete (manager PIN may be required).
 3. The order moves to paid status; do not close early if the printer must fire.
 
-![Complete enabled after balance is covered.](images/en/payment-complete-ready.png)
+> _Screenshot pending: `payment-complete-ready.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
-*Complete enabled after balance is covered.*
+### Points tender
+
+When a Points payment type exists, redeem loyalty points as tender on the check.
+
+1. Open Payment and select the Points payment type.
+2. Enter or confirm the points amount / value to redeem.
+3. Complete remaining balance with another tender if needed.
+
+**Fields**
+
+- **Points type** — Payment type with kind Points; converts points to currency per configuration.
+
+![Points payment type on the tender panel.](images/en/payment-points.png)
+
+*Points payment type on the tender panel.*
+
+### Remote / Nano payments
+
+Remote payment types open a gateway flow (Stripe, Nano, M-Pesa, etc.). Guest pays on phone or wallet; POS verifies before completing.
+
+1. Select a Remote payment type configured with a gateway.
+2. Start the remote intent; show QR or phone prompt to the guest.
+3. Wait for paid status or tap Verify, then complete the check.
+
+**Fields**
+
+- **Remote type** — Payment type kind Remote with gateway credentials from Manage.
+- **Verify** — Polls gateway and appends payment when status is paid.
+
+![Remote payment / Nano QR flow.](images/en/payment-remote.png)
+
+*Remote payment / Nano QR flow.*
+
+### Skip final receipt
+
+Print options can skip the final receipt print on complete when the venue prefers digital-only or temp bills.
+
+1. Configure Settings → Print options (skip final receipt) if available.
+2. Complete payment as usual.
+3. Final receipt does not print when the option is enabled; temp/kitchen prints still follow their rules.
+
+![Complete payment with print-options affecting final receipt.](images/en/payment-skip-receipt.png)
+
+*Complete payment with print-options affecting final receipt.*

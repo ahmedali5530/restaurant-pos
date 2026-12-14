@@ -8,9 +8,7 @@ Track clock times and build schedules so labor hours stay accurate for payroll a
 2. Review clock-in and clock-out events for staff.
 3. Correct or approve exceptions when your role allows.
 
-![Attendance tab.](images/en/hr-attendance.png)
-
-*Attendance tab.*
+> _Screenshot pending: `hr-attendance.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Scheduling
 
@@ -20,9 +18,7 @@ Schedules plan who works which shifts.
 2. Build or adjust shifts for upcoming days.
 3. Published schedules guide floor staffing and attendance expectations.
 
-![Scheduling tab.](images/en/hr-scheduling.png)
-
-*Scheduling tab.*
+> _Screenshot pending: `hr-scheduling.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Manual attendance entry
 
@@ -39,9 +35,7 @@ Correct missing punches or backfill time when terminals were unavailable.
 - **Clock out** — End of the worked interval; must be after clock in.
 - **Notes** — Reason for manual entry on audit trail.
 
-![Manual attendance entry modal.](images/en/hr-form-attendance.png)
-
-*Manual attendance entry modal.*
+> _Screenshot pending: `hr-form-attendance.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Work schedule form
 
@@ -57,9 +51,7 @@ A schedule is a named date range containing draft or published shifts.
 - **Period start** — First datetime covered by the schedule.
 - **Period end** — Last datetime covered by the schedule.
 
-![Work schedule form.](images/en/hr-form-schedule.png)
-
-*Work schedule form.*
+> _Screenshot pending: `hr-form-schedule.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Scheduled shift form
 
@@ -78,9 +70,7 @@ Assigns one employee to a time block within a draft schedule.
 - **Department / position / cost center** — Override org tags for this shift.
 - **Start at / end at** — Scheduled clock window.
 
-![Scheduled shift form.](images/en/hr-form-shift.png)
-
-*Scheduled shift form.*
+> _Screenshot pending: `hr-form-shift.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Schedule template form
 
@@ -99,9 +89,7 @@ Reusable weekly pattern used to bulk-generate shifts.
 - **Break minutes** — Unpaid break duration subtracted from scheduled hours.
 - **Shift template** — Links to POS shift definition for reporting.
 
-![Schedule template form.](images/en/hr-form-schedule-template.png)
-
-*Schedule template form.*
+> _Screenshot pending: `hr-form-schedule-template.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Generate schedule from template
 
@@ -116,9 +104,7 @@ Reusable weekly pattern used to bulk-generate shifts.
 - **Template** — Weekly pattern defining days and times.
 - **Employees** — Staff who each get a copy of the template shifts.
 
-![Generate schedule dialog.](images/en/hr-form-schedule-generate.png)
-
-*Generate schedule dialog.*
+> _Screenshot pending: `hr-form-schedule-generate.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Shift swap request
 
@@ -134,6 +120,4 @@ Reusable weekly pattern used to bulk-generate shifts.
 - **Target employee** — Optional coworker to take or exchange the shift.
 - **Proposed shift** — Optional counter-shift offered in exchange.
 
-![Shift swap request form.](images/en/hr-form-schedule-swap.png)
-
-*Shift swap request form.*
+> _Screenshot pending: `hr-form-schedule-swap.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

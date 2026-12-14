@@ -8,9 +8,7 @@ Close labor into payroll periods, generate runs with previews, and post adjustme
 2. Create periods matching your pay cycle (weekly, biweekly, monthly, custom).
 3. Lock or close periods before final runs.
 
-![Payroll periods list.](images/en/hr-payroll-periods.png)
-
-*Payroll periods list.*
+> _Screenshot pending: `hr-payroll-periods.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Payroll period form
 
@@ -26,9 +24,7 @@ Close labor into payroll periods, generate runs with previews, and post adjustme
 - **End date** — Last day included in the period.
 - **Status** — Open allows edits; locked/closed restrict changes; paid marks completion.
 
-![Payroll period form.](images/en/hr-form-payroll-period.png)
-
-*Payroll period form.*
+> _Screenshot pending: `hr-form-payroll-period.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Payroll runs
 
@@ -36,9 +32,7 @@ Close labor into payroll periods, generate runs with previews, and post adjustme
 2. Generate a run to preview gross pay from attendance and rules.
 3. Review snapshots before marking the run complete.
 
-![Payroll runs for a period.](images/en/hr-payroll-runs.png)
-
-*Payroll runs for a period.*
+> _Screenshot pending: `hr-payroll-runs.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Generate payroll run
 
@@ -51,9 +45,7 @@ Close labor into payroll periods, generate runs with previews, and post adjustme
 - **Payroll period** — Date range and status governing which hours and adjustments are included.
 - **Run number** — Sequential identifier for multiple previews within the same period.
 
-![New payroll run form.](images/en/hr-form-payroll-run.png)
-
-*New payroll run form.*
+> _Screenshot pending: `hr-form-payroll-run.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Payroll adjustments
 
@@ -61,9 +53,7 @@ Close labor into payroll periods, generate runs with previews, and post adjustme
 2. Add bonuses, penalties, allowances, or corrections per employee.
 3. Link to a payroll period when the amount should appear on a run.
 
-![Labor adjustments list.](images/en/hr-payroll-adjustments.png)
-
-*Labor adjustments list.*
+> _Screenshot pending: `hr-payroll-adjustments.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Adjustment form
 
@@ -80,6 +70,4 @@ Close labor into payroll periods, generate runs with previews, and post adjustme
 - **Effective date** — Date used to determine which run picks up the adjustment.
 - **Description** — Explanation on payslip detail and audit trail.
 
-![Payroll adjustment form.](images/en/hr-form-adjustment.png)
-
-*Payroll adjustment form.*
+> _Screenshot pending: `hr-form-adjustment.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

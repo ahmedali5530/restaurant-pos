@@ -1,51 +1,64 @@
 {
-  "title": "Cierre",
-  "intro": "Cierre reconcilia efectivo y pagos al final del día. Cuente terminales, registre gastos y complete el ciclo.",
+  "title": "Closing",
+  "intro": "Closing is the end-of-day cash and payment reconciliation screen. Count terminal cash, record expenses, review payment totals, then save a draft or complete the closing cycle.",
   "sections": [
     {
       "id": "overview",
-      "title": "Vista general de cierre",
+      "title": "Closing overview",
       "steps": [
-        "Pulse Cierre en la barra lateral.",
-        "El título muestra la fecha y la ventana del ciclo.",
-        "Alertas si el ciclo está desactivado o completado."
+        "Tap Closing in the sidebar.",
+        "The title shows today’s date and the active closing window (business day cycle).",
+        "Alerts warn if the cycle is disabled or already completed."
       ],
       "image": "closing-overview.png",
-      "caption": "Encabezado y ventana de cierre."
+      "caption": "Closing screen header and cycle window."
     },
     {
       "id": "cash",
-      "title": "Saldos y efectivo en terminal",
+      "title": "Balances and terminal cash",
       "steps": [
-        "Ingrese saldo del día anterior y caja chica.",
-        "Cuente billetes y monedas por terminal.",
-        "Agregue o quite terminales según necesite."
+        "Enter previous day balance and petty cash added today.",
+        "For each terminal, count notes and coins or enter a total cash amount.",
+        "Add or remove terminals with the Add terminal control."
       ],
       "image": "closing-terminal-cash.png",
-      "caption": "Sección de conteo de efectivo."
+      "caption": "Terminal cash counting section."
     },
     {
       "id": "payments-expenses",
-      "title": "Pagos y gastos",
+      "title": "Payments and expenses",
       "steps": [
-        "Resumen de pagos lista cada tipo con totales del sistema.",
-        "Agregue gastos con descripción y monto.",
-        "Importe neto resume efectivo, otros pagos y gastos."
+        "Payment summary lists each payment type with system totals (editable when not completed).",
+        "Add expenses with description, category, and amount.",
+        "Net amount summarizes cash, other payments, expenses, and balances."
       ],
       "image": "closing-payments.png",
-      "caption": "Pagos y gastos."
+      "caption": "Payment summaries and expenses."
     },
     {
       "id": "actions",
-      "title": "Guardar, cerrar e imprimir",
+      "title": "Save, complete, and print",
       "steps": [
-        "Guardar cierre almacena borrador sin cerrar el día.",
-        "Cerrar cierre completa el ciclo (sin órdenes abiertas).",
-        "Imprimir cierre envía resumen a impresora.",
-        "Reabrir aparece tras completar si su rol permite."
+        "Save closing stores a draft without locking the day.",
+        "Close closing completes the cycle (open orders in the cycle must be settled first).",
+        "Print closing sends a summary slip to the printer.",
+        "Reopen appears after completion if your role can edit closings."
       ],
       "image": "closing-actions.png",
-      "caption": "Guardar, cerrar, imprimir y reabrir."
+      "caption": "Save, close, print, and reopen actions."
+    },
+    {
+      "id": "qr-self-order",
+      "title": "QR / self-order in closing",
+      "intro": "When QR ordering is enabled, closing can include self-order sales in payment summaries and alerts.",
+      "steps": [
+        "Complete the normal cash and payment sections.",
+        "Revise any QR / self-order totals called out on Closing.",
+        "Ensure open guest orders are paid or voided before Complete."
+      ],
+      "image": "closing-qr-section.png",
+      "caption": "Closing screen with QR / self-order consideration.",
+      "fields": []
     }
   ]
 }

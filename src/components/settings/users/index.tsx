@@ -48,7 +48,7 @@ const AdminUsersList = () => {
     }),
     columnHelper.accessor("user_role", {
       header: t('columns.role'),
-      enableColumnFilter: false,
+      meta: {filterField: "user_role.name"},
       cell: info => {
         const role = info.getValue();
         return role ? <div className="flex gap-2 flex-wrap"><span className="tag mr-2">{role?.name}</span></div> : '-';
@@ -56,7 +56,7 @@ const AdminUsersList = () => {
     }),
     columnHelper.accessor("user_shift", {
       header: t('columns.shift'),
-      enableColumnFilter: false,
+      meta: {filterField: "user_shift.name"},
       cell: info => {
         const shift = info.getValue();
         return shift ? <div className="flex gap-2 flex-wrap"><span className="tag mr-2">{shift.name} ({shiftDisplayTime(shift)})</span></div> : '-';

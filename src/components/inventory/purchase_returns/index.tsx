@@ -45,14 +45,20 @@ export const InventoryPurchaseReturns = () => {
     }),
     columnHelper.accessor(row => row.purchase?.invoice_number ?? "", {
       id: "purchase",
-      header: t('columns.purchaseInvoice')
+      header: t('columns.purchaseInvoice'),
+      meta: {filterField: "purchase.invoice_number"},
     }),
     columnHelper.accessor("created_at", {
       header: t('columns.createdAt'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? formatDateTime(info.getValue() as any) : ""
     }),
     columnHelper.accessor("items", {
       header: t('tabs.items'),
+      meta: {
+        searchPredicate:
+          `array::any(items ?? [], |$var| string::lowercase($var.item.name ?? '') contains $q)`,
+      },
       cell: info => (
         <div className="flex flex-wrap gap-2">
           {info.getValue()?.slice(0, 5)?.map((item, index) => (
@@ -66,6 +72,7 @@ export const InventoryPurchaseReturns = () => {
     columnHelper.accessor(row => purchaseReturnListTotal(row.items), {
       id: "total",
       header: t('columns.total'),
+      enableColumnFilter: false,
       cell: info => withInventoryCurrency(info.getValue()),
     }),
     columnHelper.accessor("id", {

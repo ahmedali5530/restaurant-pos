@@ -1,6 +1,6 @@
 {
   "title": "POSR Dokümantasyonu",
-  "intro": "POSR için role göre kılavuzlar. Görevinize uygun kılavuzu seçin: salon personeli, yönetici, stok, muhasebe, İK veya yönetici (admin).",
+  "intro": "POSR için role göre kılavuzlar. Görevinize uygun kılavuzu seçin: salon, yönetici, envanter, muhasebe, IK, yönetici veya nasıl yapılır.",
   "toc": "Kılavuzlar",
   "openGuide": "Kılavuzu aç",
   "statusReady": "Hazır",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Yönetici (Admin) Kılavuzu",
       "intro": "İşletme ayarları: Manage, entegrasyonlar ve gelişmiş ayarlar."
+    },
+    "howto": {
+      "title": "Nasıl yapılır kılavuzu",
+      "intro": "Manage, Ayarlar ve günlük ekranları kapsayan uçtan uca kurulum tarifleri."
     }
   }
 }

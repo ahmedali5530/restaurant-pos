@@ -56,6 +56,11 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {useIntegrationManager} from "@/providers/integration.provider.tsx";
 import {nanoid} from "nanoid";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+} from "@/lib/own-open-orders.guard.ts";
 
 type PaymentVariant = 'restaurant' | 'quick';
 
@@ -79,6 +84,8 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
   const [skipFinalPrint] = useAtom(skipFinalPrintOnPayment);
   const {protectAction} = useSecurity();
   const {manager: integrationManager} = useIntegrationManager();
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
   const orderTakingBlocked = enforcement.orderTakingBlocked;
   const isQuick = variant === 'quick';
 
@@ -268,9 +275,15 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
     let orderObj: any;
 
     try {
-      // Closing gate comes from local enforcement atom; optional remote assert when online.
+      // Closing gate: atom is primary; Surreal assert when online must not be swallowed.
+      if (orderTakingBlocked) {
+        toast.warning(enforcement.message ?? t("payment:errors.orderTakingDisabled", {
+          defaultValue: "Order taking is disabled for the current closing cycle.",
+        }));
+        return;
+      }
       if (isEffectivelyConnected) {
-        await assertOrderTakingAllowed(db).catch(() => undefined);
+        await assertOrderTakingAllowed(db);
       }
 
       {
@@ -583,6 +596,9 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
           defaultValue: 'This order is open on another terminal',
         }));
       }
+      if (e instanceof PosStoreError && e.code === 'NOT_ORDER_USER') {
+        toast.error(getOwnOpenOrderBlockedMessage());
+      }
       if (e instanceof PosStoreError && e.code === 'NUMBERS_EXHAUSTED') {
         toast.error(t('payment:errors.numbersExhausted', {
           defaultValue: 'No reserved order IDs left offline — reconnect to continue',
@@ -661,6 +677,16 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
 
   const openPayment = async () => {
     try {
+      const existingOrder =
+        state?.order?.id !== 'new' ? (state.order as Order | undefined) : undefined;
+      if (
+        existingOrder
+        && !canAccessOpenOrder(existingOrder, currentUserId, showOnlyOwnOpenOrders)
+      ) {
+        toast.error(getOwnOpenOrderBlockedMessage());
+        return;
+      }
+
       const isExistingOrderOnly =
         state?.order?.id !== 'new' && !hasNewCartItems() && !hasOrderTypeChange();
 
@@ -683,6 +709,14 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
           ? (state.order as Order)
           : undefined);
 
+      if (
+        snapshot
+        && !canAccessOpenOrder(snapshot, currentUserId, showOnlyOwnOpenOrders)
+      ) {
+        toast.error(getOwnOpenOrderBlockedMessage());
+        return;
+      }
+
       if (snapshot?.items?.length) {
         setPaymentOrder(snapshot);
         setOrder(snapshot);
@@ -698,12 +732,23 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
         return;
       }
 
+      if (!canAccessOpenOrder(freshOrder, currentUserId, showOnlyOwnOpenOrders)) {
+        setPaymentOpen(false);
+        setPaymentOrder(undefined);
+        toast.error(getOwnOpenOrderBlockedMessage());
+        return;
+      }
+
       setPaymentOrder((current) =>
         !current || String(current.id) === openId ? freshOrder : current,
       );
       setOrder(freshOrder);
       setPaymentOpen(true);
     } catch (error) {
+      if (error instanceof PosStoreError && error.code === 'NOT_ORDER_USER') {
+        toast.error(getOwnOpenOrderBlockedMessage());
+        return;
+      }
       const message = error instanceof Error ? error.message : t("payment:errors.openPayment");
       console.error(error);
       toast.error(message);
@@ -844,6 +889,10 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
           }
           if ((error as any)?.code === "NOT_OWNER") {
             toast.error(t("payment:receiving.notOwner"));
+            return;
+          }
+          if ((error as any)?.code === "NOT_ORDER_USER") {
+            toast.error(getOwnOpenOrderBlockedMessage());
             return;
           }
           const message =

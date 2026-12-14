@@ -82,8 +82,11 @@ const countPendingOutboxForOrder = async (orderId: string): Promise<number> => {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Force-drain Dexie→Surreal outbox ops for this order so pre-settle fiscal
+ * Force-drain Dexie→Surreal outbox ops for this order so fiscal submit
  * reads the latest items (addons included) from Surreal.
+ *
+ * No-ops when this order has nothing pending — avoid full push/pull that
+ * only existed to warm Surreal for paper receipts (those print from Dexie).
  */
 export const ensureOrderSyncedForFiscal = async (
   orderId: string,
@@ -92,21 +95,25 @@ export const ensureOrderSyncedForFiscal = async (
   const key = String(toRecordId(orderId));
   const maxPasses = options?.maxPasses ?? 4;
 
+  let pendingRelated = await countPendingOutboxForOrder(key);
+  if (pendingRelated === 0) {
+    return { ok: true, pendingRelated: 0 };
+  }
+
   for (let pass = 0; pass < maxPasses; pass += 1) {
-    const pendingRelated = await countPendingOutboxForOrder(key);
-    await terminalSyncService.synchronize({ force: true }).catch(() => undefined);
+    pendingRelated = await countPendingOutboxForOrder(key);
     if (pendingRelated === 0) {
-      // One more pass after a quiet outbox catches gateway append / pull catch-up.
-      if (pass === 0) {
-        await sleep(100);
-        await terminalSyncService.synchronize({ force: true }).catch(() => undefined);
-      }
+      return { ok: true, pendingRelated: 0 };
+    }
+    await terminalSyncService.synchronize({ force: true }).catch(() => undefined);
+    pendingRelated = await countPendingOutboxForOrder(key);
+    if (pendingRelated === 0) {
       return { ok: true, pendingRelated: 0 };
     }
     await sleep(150);
   }
 
-  const pendingRelated = await countPendingOutboxForOrder(key);
+  pendingRelated = await countPendingOutboxForOrder(key);
   return { ok: pendingRelated === 0, pendingRelated };
 };
 

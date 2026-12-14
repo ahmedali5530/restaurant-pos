@@ -1,5 +1,5 @@
 {
-  "title": "Defterler, kâr-zarar ve nakit akışı",
+  "title": "Ledgers, P&L, and cash flow",
   "intro": "Review posted activity and period balances: general ledger detail, trial balance, and balance sheet.",
   "sections": [
     {
@@ -38,31 +38,75 @@
     },
     {
       "id": "profit-loss",
-      "title": "Kar ve zarar",
-      "intro": "Seçilen dönem gelir tablosu: gelir, satış maliyeti, giderler.",
+      "title": "Profit & loss",
+      "intro": "Income statement for the selected period: revenue, cost of sales, and operating expenses.",
       "steps": [
-        "Hesaplar → Kar/Zarar sekmesi.",
-        "Tarih aralığı veya dönem seçin.",
-        "Hesap gruplarını genişletin.",
-        "Dönem kapandığında dışa aktarın."
+        "Open Accounts and the Profit & loss tab.",
+        "Set the date range or period to match your reporting cycle.",
+        "Expand account groups to review category totals.",
+        "Export or print when the period is closed."
       ],
       "image": "accounts-profit-loss.png",
-      "caption": "Kar/zarar tab sekmesi.",
+      "caption": "Profit & loss statement tab.",
       "fields": []
     },
     {
       "id": "cash-flow",
-      "title": "Nakit akışı",
-      "intro": "Dönem operasyonel, yatırım ve finansman nakit hareketlerini özetler.",
+      "title": "Cash flow",
+      "intro": "Summarizes cash movement from operations, investing, and financing for the period.",
       "steps": [
-        "Hesaplar → Nakit akışı sekmesi.",
-        "Diğer tablolarla aynı dönemi seçin.",
-        "Açılış, net değişim ve kapanışı inceleyin.",
-        "Tahakkuk farklarını açıklamak için K/Z ile kullanın."
+        "Open the Cash flow tab in Accounts.",
+        "Choose the same period used for other statements.",
+        "Review opening balance, net change, and closing cash position.",
+        "Use alongside P&L to explain cash vs. accrual differences."
       ],
       "image": "accounts-cash-flow.png",
-      "caption": "Nakit akışı sekmesi.",
+      "caption": "Cash flow statement tab.",
       "fields": []
+    },
+    {
+      "id": "customer-statement",
+      "title": "Customer statement",
+      "intro": "AR statement for a customer account: opening balance, movements, closing balance.",
+      "steps": [
+        "Hesaplar’ı açın → Customer statement.",
+        "Seçin: account code / customer and date range.",
+        "Gözden geçirin: lines and print or export when needed."
+      ],
+      "image": "accounts-customer-statement.png",
+      "caption": "Customer statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Customer / AR account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Period for opening/closing balance and lines."
+        }
+      ]
+    },
+    {
+      "id": "supplier-statement",
+      "title": "Supplier statement",
+      "intro": "AP statement for a tedarikçi account.",
+      "steps": [
+        "Hesaplar’ı açın → Supplier statement.",
+        "Seçin: tedarikçi account and period.",
+        "Reconcile against vendor invoices and payments."
+      ],
+      "image": "accounts-supplier-statement.png",
+      "caption": "Supplier statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Supplier / AP account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Statement period."
+        }
+      ]
     }
   ]
 }

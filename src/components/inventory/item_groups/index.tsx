@@ -24,13 +24,19 @@ export const InventoryItemGroups = () => {
     columnHelper.accessor('main_item', {
       id: "main_item",
       header: t('columns.mainItem'),
+      meta: {filterField: "string::concat(main_item.name, '-', main_item.code ?? '')"},
       cell: info => `${info.getValue().name}-${info.getValue().code}`
     }),
     columnHelper.accessor("base_quantity", {
       header: t('columns.baseQuantity'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("sub_items", {
       header: t('columns.subItems'),
+      meta: {
+        searchPredicate:
+          `array::any(sub_items ?? [], |$var| string::lowercase($var.item.name ?? '') contains $q)`,
+      },
       cell: info => (
         <div className="flex flex-wrap gap-2">
           {info.getValue().slice(0, 5)?.map((item, index) => (

@@ -6,7 +6,9 @@ import {
   CLOSING_CYCLE_KEY,
   closingCycleConfigFromSetting,
   formatClosingCycleTime,
+  getActiveClosingWindowFromConfig,
   getLastCycleEndTime,
+  getNextCycleStartTime,
   isClosingCycleEnabled,
   isWithinActiveClosingCycle,
   loadClosingCycleConfig,
@@ -18,6 +20,9 @@ import {OrderStatus} from "@/api/model/order.ts";
 import {getCatalogTable} from "@/infrastructure/pos-store/catalog.ts";
 import type {Setting} from "@/api/model/setting.ts";
 import {toRecordId} from "@/lib/utils.ts";
+
+/** Surreal datetime equality is brittle across SDK round-trips — match ±2s. */
+const DATE_FROM_TOLERANCE_MS = 2_000;
 
 type DBLike = {
   query: (sql: string, params?: Record<string, unknown>) => Promise<unknown[][]>;
@@ -39,6 +44,18 @@ export const getCycleEndedMessage = (cycleEndedAt: Date) => {
   return i18n.t("closing:guard.cycleEnded", {time: formatClosingCycleTime(cycleEndedAt)});
 };
 
+export const getBetweenCyclesMessage = (nextStartAt: Date) => {
+  return i18n.t("closing:guard.betweenCycles", {time: formatClosingCycleTime(nextStartAt)});
+};
+
+const dateFromToleranceParams = (window: ClosingCycleWindow) => {
+  const mid = window.date_from.getTime();
+  return {
+    dateFromMin: toSurrealDateTime(new Date(mid - DATE_FROM_TOLERANCE_MS)),
+    dateFromMax: toSurrealDateTime(new Date(mid + DATE_FROM_TOLERANCE_MS)),
+  };
+};
+
 /**
  * `shiftId` scopes the lookup to one shift's own closing within the window,
  * so a second shift starting a closing the same day gets its own record
@@ -56,14 +73,14 @@ export const getClosingRecordForWindow = async (
     `
       SELECT *
       FROM ${Tables.closings}
-      WHERE date_from = $dateFrom
+      WHERE date_from >= $dateFromMin AND date_from <= $dateFromMax
         ${scopeToShift ? (shiftId ? "AND shift = $shiftId" : "AND shift = NONE") : ""}
       ORDER BY created_at DESC
       LIMIT 1
       FETCH shift, closed_by
     `,
     {
-      dateFrom: toSurrealDateTime(window.date_from),
+      ...dateFromToleranceParams(window),
       ...(scopeToShift && shiftId ? {shiftId: toRecordId(shiftId)} : {}),
     }
   );
@@ -85,13 +102,11 @@ export const getClosingRecordsForWindow = async (
     `
       SELECT *
       FROM ${Tables.closings}
-      WHERE date_from = $dateFrom
+      WHERE date_from >= $dateFromMin AND date_from <= $dateFromMax
       ORDER BY created_at ASC
       FETCH shift
     `,
-    {
-      dateFrom: toSurrealDateTime(window.date_from),
-    }
+    dateFromToleranceParams(window),
   );
 
   return Array.isArray(result) ? (result as Closing[]) : [];
@@ -144,14 +159,23 @@ export const getPreviousClosingBalance = async (
  * business day for everyone, regardless of who closed it — intentionally
  * unscoped by shift (unlike getCurrentCycleClosing, used by the Closing
  * screen itself to find/create the current user's own record).
+ *
+ * Pass `config` from the same source as the within-cycle check so PosStore and
+ * Surreal cannot disagree on the active window.
  */
-export const isCurrentCycleClosed = async (db: DBLike, now: Date = new Date()): Promise<boolean> => {
-  const {config} = await loadClosingCycleConfig(db);
-  if (!isClosingCycleEnabled(config)) {
+export const isCurrentCycleClosed = async (
+  db: DBLike,
+  now: Date = new Date(),
+  config?: ClosingCycleConfig,
+): Promise<boolean> => {
+  const resolved =
+    config ??
+    (await loadClosingCycleConfig(db).then((row) => row.config));
+  if (!isClosingCycleEnabled(resolved)) {
     return false;
   }
 
-  const {window} = await resolveClosingWindow(db, now);
+  const window = getActiveClosingWindowFromConfig(resolved, now);
   const closings = await getClosingRecordsForWindow(db, window);
   return closings.some((closing) => closing.status === "completed");
 };
@@ -161,8 +185,13 @@ async function loadClosingCycleConfigLocal(): Promise<{
   config: ClosingCycleConfig;
 }> {
   const rows = await getCatalogTable<Setting>(Tables.settings);
+  // Match catalog getGlobalSetting: treat null is_global as global.
   const setting =
-    rows.find((row) => row?.key === CLOSING_CYCLE_KEY && row?.is_global === true) ?? null;
+    rows.find(
+      (row) =>
+        String(row?.key) === CLOSING_CYCLE_KEY &&
+        (row?.is_global === true || row?.is_global == null),
+    ) ?? null;
   return {
     setting,
     config: closingCycleConfigFromSetting(setting),
@@ -182,22 +211,22 @@ export async function getClosingEnforcementStateLocal(
 }
 
 async function resolveClosingCycleConfig(db: DBLike): Promise<ClosingCycleConfig> {
-  // Prefer PosStore so FOH / background ticks do not depend on Surreal for config.
+  // Prefer Surreal when reachable so Settings saves apply before the next catalog pull.
+  // Stale PosStore often still has the default 06:00→02:00 overnight window, which
+  // keeps order-taking open past a same-day end like 20:21.
   try {
-    const local = await loadClosingCycleConfigLocal();
-    if (local.setting) {
-      return local.config;
+    const {setting, config} = await loadClosingCycleConfig(db);
+    if (setting) {
+      return config;
     }
-  } catch {
-    // Dexie not ready yet — fall through to Surreal.
+  } catch (error) {
+    console.warn("Closing cycle: Surreal unavailable, using PosStore", error);
   }
   try {
-    const {config} = await loadClosingCycleConfig(db);
-    return config;
+    return (await loadClosingCycleConfigLocal()).config;
   } catch (error) {
-    console.warn("Closing cycle: Surreal unavailable, using PosStore defaults", error);
-    const {config} = await loadClosingCycleConfigLocal();
-    return config;
+    console.warn("Closing cycle: PosStore unavailable, using defaults", error);
+    return closingCycleConfigFromSetting(null);
   }
 }
 
@@ -216,20 +245,19 @@ function enforcementFromConfig(
     };
   }
 
-  if (dayClosingCompleted) {
-    const message = getOrderPunchDisabledMessage();
-    return {
-      orderTakingBlocked: true,
-      orderMutationsBlocked: true,
-      cycleEndedAt: null,
-      dayClosingCompleted: true,
-      message,
-    };
-  }
-
   const withinCycle = isWithinActiveClosingCycle(config, now);
 
   if (withinCycle) {
+    if (dayClosingCompleted) {
+      const message = getOrderPunchDisabledMessage();
+      return {
+        orderTakingBlocked: true,
+        orderMutationsBlocked: true,
+        cycleEndedAt: null,
+        dayClosingCompleted: true,
+        message,
+      };
+    }
     return {
       orderTakingBlocked: false,
       orderMutationsBlocked: false,
@@ -239,7 +267,19 @@ function enforcementFromConfig(
     };
   }
 
+  // Gap after cycle end (e.g. 02:00–06:00). Pointer window is the cycle that just ended.
   const cycleEndedAt = getLastCycleEndTime(config, now);
+  if (dayClosingCompleted) {
+    const nextStart = getNextCycleStartTime(config, now);
+    return {
+      orderTakingBlocked: true,
+      orderMutationsBlocked: true,
+      cycleEndedAt,
+      dayClosingCompleted: true,
+      message: getBetweenCyclesMessage(nextStart),
+    };
+  }
+
   const message = cycleEndedAt ? getCycleEndedMessage(cycleEndedAt) : getOrderPunchDisabledMessage();
 
   return {
@@ -259,7 +299,7 @@ export const getClosingEnforcementState = async (
 
   let dayClosingCompleted = false;
   try {
-    dayClosingCompleted = await isCurrentCycleClosed(db, now);
+    dayClosingCompleted = await isCurrentCycleClosed(db, now, config);
   } catch (error) {
     // Offline / Surreal down: keep taking orders based on local cycle window only.
     console.warn("Closing cycle: could not verify day closing record", error);

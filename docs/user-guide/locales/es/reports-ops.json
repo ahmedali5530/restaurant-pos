@@ -1,41 +1,66 @@
 {
-  "title": "Informes (operaciones)",
-  "intro": "El hub de Informes lista reportes por categoría. Elija categoría, reporte y filtros.",
+  "title": "Reports (operations)",
+  "intro": "The Reports hub lists operational and sales reports by category. Pick a category, choose a report, set filters, then run or export from the filter panel.",
   "sections": [
     {
       "id": "overview",
-      "title": "Hub de informes",
+      "title": "Reports hub",
       "steps": [
-        "Pulse Informes en la barra lateral.",
-        "Columna izquierda: categorías.",
-        "Centro: reportes de la categoría.",
-        "Derecha: filtros del reporte elegido."
+        "Tap Reports in the sidebar.",
+        "The left column lists report categories (Sales, Operations, Orders, etc.).",
+        "The middle column lists reports inside the selected category.",
+        "The right panel shows filters for the chosen report."
       ],
       "image": "reports-overview.png",
-      "caption": "Layout de tres columnas."
+      "caption": "Reports hub three-column layout."
     },
     {
       "id": "categories",
-      "title": "Categorías",
-      "intro": "Agrupan dashboards, ventas, órdenes, cierre, operaciones, productos, inventario y labor.",
+      "title": "Categories",
+      "intro": "Categories group related reports: dashboards, sales, orders, cash closing, operations, products, inventory, labor, and AI.",
       "steps": [
-        "Pulse una categoría para ver reportes.",
-        "Marca de verificación en la categoría activa.",
-        "Algunos reportes pueden pedir PIN de gerente."
+        "Click a category to load its report list.",
+        "A check mark shows the active category.",
+        "Opening some reports may require manager PIN approval."
       ],
       "image": "reports-categories.png",
-      "caption": "Lista de categorías."
+      "caption": "Report category list."
     },
     {
       "id": "subreports",
-      "title": "Elegir un reporte",
+      "title": "Choose a report",
       "steps": [
-        "Tras la categoría, elija un reporte en el centro.",
-        "El panel de filtros se actualiza.",
-        "Reportes operativos: dashboard de ventas, actividad, gastos, cierre de caja."
+        "After selecting a category, pick a report name in the middle column.",
+        "The filter panel on the right updates for that report.",
+        "Common operational reports include Sales dashboard, Activity, Expense, and Cash closing."
       ],
       "image": "reports-subreports.png",
-      "caption": "Sub-reportes y filtros."
+      "caption": "Sub-report list and filter panel."
+    },
+    {
+      "id": "category-map",
+      "title": "Operations report categories",
+      "intro": "Reports hub groups operational packs: sales, products, payments, staff, and more.",
+      "steps": [
+        "Abra Informes from the sidebar.",
+        "Pick a category tile (e.g. Sales, Product mix, Payments).",
+        "Open a sub-report, set filters, and run/print."
+      ],
+      "image": "reports-ops-categories.png",
+      "caption": "Operations reports category hub.",
+      "fields": []
+    },
+    {
+      "id": "sample-sales",
+      "title": "Sample: sales report",
+      "steps": [
+        "Open a Sales category report.",
+        "Set business date or range.",
+        "Run and review totals before printing."
+      ],
+      "image": "reports-ops-sales.png",
+      "caption": "Sample sales report view.",
+      "fields": []
     }
   ]
 }

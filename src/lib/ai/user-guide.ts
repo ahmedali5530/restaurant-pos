@@ -2,10 +2,14 @@ import {
   ACCOUNTS,
   ADMIN,
   CLOCK,
+  CUSTOMER_DISPLAY,
   HR,
   INTEGRATIONS,
   INVENTORY,
+  LICENSE,
+  QUICK,
   REPORTS,
+  SETTINGS,
   TIP_DISTRIBUTION,
 } from "@/routes/posr.ts";
 
@@ -13,11 +17,15 @@ import {
 export const USER_GUIDE_CHAPTER_KEYS = [
   "login",
   "menu",
+  "quick-order",
   "cart",
   "payment",
   "orders",
+  "customer-display",
+  "ai-assistant",
   "session",
   "settings",
+  "license",
   "tables",
   "security-auth",
   "summary",
@@ -28,6 +36,7 @@ export const USER_GUIDE_CHAPTER_KEYS = [
   "reports-ops",
   "tips-manager",
   "inventory-overview",
+  "inventory-master",
   "inventory-items",
   "inventory-purchases",
   "inventory-issues",
@@ -57,9 +66,27 @@ export const USER_GUIDE_CHAPTER_KEYS = [
   "admin-printing",
   "admin-payments",
   "admin-users",
+  "admin-qr-ordering",
+  "admin-availability",
+  "admin-security",
+  "admin-catalog-publish",
   "reports-admin",
   "integrations",
   "settings-advanced",
+  "howto-printers",
+  "howto-kitchen",
+  "howto-floors-dinein",
+  "howto-users-roles",
+  "howto-remote-payments",
+  "howto-discounts-coupons",
+  "howto-qr-ordering",
+  "howto-closing-cycle",
+  "howto-tips",
+  "howto-delivery",
+  "howto-fiscal",
+  "howto-inventory-production",
+  "howto-hr-payroll",
+  "howto-customer-display",
 ] as const;
 
 export type UserGuideChapterKey = (typeof USER_GUIDE_CHAPTER_KEYS)[number];
@@ -70,11 +97,15 @@ const CHAPTER_KEY_SET = new Set<string>(USER_GUIDE_CHAPTER_KEYS);
 export const USER_GUIDE_CHAPTER_TITLES: Record<UserGuideChapterKey, string> = {
   login: "Login",
   menu: "Menu and order taking",
+  "quick-order": "Quick Order",
   cart: "Cart",
   payment: "Payment screen",
   orders: "Orders",
+  "customer-display": "Customer display",
+  "ai-assistant": "AI assistant",
   session: "Session lock, logout, and clock",
   settings: "Settings",
+  license: "License",
   tables: "Tables and dine-in",
   "security-auth": "Security re-authentication",
   summary: "Summary",
@@ -85,6 +116,7 @@ export const USER_GUIDE_CHAPTER_TITLES: Record<UserGuideChapterKey, string> = {
   "reports-ops": "Reports (operations)",
   "tips-manager": "Tip oversight",
   "inventory-overview": "Inventory overview",
+  "inventory-master": "Units and suppliers",
   "inventory-items": "Items and stock master data",
   "inventory-purchases": "Purchases",
   "inventory-issues": "Issues and returns",
@@ -95,7 +127,7 @@ export const USER_GUIDE_CHAPTER_TITLES: Record<UserGuideChapterKey, string> = {
   "inventory-buffet": "Buffet menus & sessions",
   "accounts-overview": "Accounts overview",
   "accounts-expenses": "Journal entries and account groups",
-  "accounts-ledgers": "Ledgers, P&L, and cash flow",
+  "accounts-ledgers": "Ledgers, P&L, cash flow, and statements",
   "hr-overview": "HR overview",
   "hr-employees": "Employees",
   "hr-cost-centers": "Cost centers",
@@ -114,9 +146,27 @@ export const USER_GUIDE_CHAPTER_TITLES: Record<UserGuideChapterKey, string> = {
   "admin-printing": "Printers and print settings",
   "admin-payments": "Payment types, taxes, and order types",
   "admin-users": "Users and roles",
+  "admin-qr-ordering": "QR / self ordering",
+  "admin-availability": "Item availability",
+  "admin-security": "Security alerts",
+  "admin-catalog-publish": "Catalog publish",
   "reports-admin": "Reports hub (administrator packs)",
   integrations: "Integrations",
   "settings-advanced": "Advanced device settings",
+  "howto-printers": "How to: Printers end-to-end",
+  "howto-kitchen": "How to: Kitchen stations",
+  "howto-floors-dinein": "How to: Floors and dine-in",
+  "howto-users-roles": "How to: Users and roles",
+  "howto-remote-payments": "How to: Remote payments",
+  "howto-discounts-coupons": "How to: Discounts and coupons",
+  "howto-qr-ordering": "How to: QR ordering",
+  "howto-closing-cycle": "How to: Closing cycle",
+  "howto-tips": "How to: Tips and distribution",
+  "howto-delivery": "How to: Delivery",
+  "howto-fiscal": "How to: Fiscal integrations",
+  "howto-inventory-production": "How to: Recipe to production",
+  "howto-hr-payroll": "How to: Hire to payroll",
+  "howto-customer-display": "How to: Customer display",
 };
 
 export type UserGuideField = {name?: string; effect?: string};
@@ -254,6 +304,16 @@ export const suggestUserGuideChapterForPath = (pathname: string): UserGuideChapt
   if (!pathname) return null;
 
   if (pathname === CLOCK) return "session";
+  if (pathname === QUICK) return "quick-order";
+  if (
+    pathname === CUSTOMER_DISPLAY
+    || pathname.startsWith(`${CUSTOMER_DISPLAY}?`)
+    || pathname.startsWith(`${CUSTOMER_DISPLAY}/`)
+  ) {
+    return "customer-display";
+  }
+  if (pathname === LICENSE) return "license";
+  if (pathname === SETTINGS) return "settings";
   if (pathname === ADMIN) return "admin-overview";
   if (pathname === HR) return "hr-overview";
   if (pathname === TIP_DISTRIBUTION) return "tip-distribution";

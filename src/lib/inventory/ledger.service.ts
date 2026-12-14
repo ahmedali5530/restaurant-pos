@@ -205,6 +205,61 @@ export const fetchLedgerNetsByStore = async (
   }));
 };
 
+export type FetchLedgerOpeningNetsOpts = {
+  /** Exclusive upper bound (yyyy-MM-dd): nets for business_date < beforeDate. */
+  beforeDate: string;
+  locationId?: string;
+  itemIds?: string[];
+};
+
+/**
+ * Opening stock nets per inventory item for movements strictly before beforeDate.
+ * Reversals cancel originals via signed quantity_change, so all rows are included.
+ */
+export const fetchLedgerOpeningNets = async (
+  db: DatabaseClient,
+  opts: FetchLedgerOpeningNetsOpts
+): Promise<Map<string, number>> => {
+  const conditions: string[] = ["business_date < $beforeDate"];
+  const params: Record<string, unknown> = {
+    beforeDate: toBusinessDateBound(opts.beforeDate) ?? opts.beforeDate,
+  };
+
+  if (opts.locationId) {
+    conditions.push("inventory_location = $location");
+    params.location = toLocationRecordId(
+      recordIdToString(opts.locationId) || opts.locationId
+    );
+  }
+
+  const itemIds = (opts.itemIds ?? []).filter(Boolean);
+  if (itemIds.length === 1) {
+    conditions.push("inventory_item = $item");
+    params.item = toItemRecordId(itemIds[0]);
+  } else if (itemIds.length > 1) {
+    conditions.push("inventory_item INSIDE $items");
+    params.items = itemIds.map((id) => toItemRecordId(id));
+  }
+
+  const [rows] = await db.query(
+    `SELECT inventory_item, Math::sum(quantity_change) AS net
+     FROM ${Tables.inventory_ledger}
+     WHERE ${conditions.join(" AND ")}
+     GROUP BY inventory_item`,
+    params
+  );
+
+  const list = Array.isArray(rows) ? rows : [];
+  const result = new Map<string, number>();
+  for (const row of list as Array<{ inventory_item?: unknown; net?: number }>) {
+    const itemId =
+      recordIdToString(row.inventory_item) || String(row.inventory_item ?? "");
+    if (!itemId) continue;
+    result.set(itemId, roundInventory(Number(row.net ?? 0)));
+  }
+  return result;
+};
+
 export type LedgerMovementRow = {
   id: string;
   business_date: string;

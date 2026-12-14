@@ -50,146 +50,189 @@
     },
     {
       "id": "payment-type-form",
-      "title": "Formulario de tipo de pago",
-      "intro": "Incluye métodos locales y tipos Remote con Stripe, PayPal, etc.",
+      "title": "Payment type form",
+      "intro": "Payment types include local methods and Remote gateway types that delegate to Stripe, PayPal, etc.",
       "steps": [
-        "Admin → Pagos → Tipos.",
-        "Agregue nombre, prioridad y tipo (Efectivo, Tarjeta, Remote, …).",
-        "Para Remote: pasarela, modo test/live y claves API.",
-        "Opcionalmente vincule impuesto y descuentos.",
-        "Guarde — aparece en pantalla de pago y restricciones de mesa."
+        "Open Admin → Payments → Types.",
+        "Add name, priority, and type (Cash, Card, Remote, …).",
+        "For Remote: pick gateway provider, mode (test/live), and API keys.",
+        "Optionally link tax and automatic discounts.",
+        "Save — type appears on payment screen and table restrictions."
       ],
       "image": "admin-payments-type-form.png",
-      "caption": "Formulario con pasarela remota.",
+      "caption": "Payment type form with remote gateway.",
       "fields": [
         {
-          "name": "Nombre",
-          "effect": "Etiqueta en botones de pago."
+          "name": "Name",
+          "effect": "Label on payment screen buttons."
         },
         {
-          "name": "Prioridad",
-          "effect": "Orden entre métodos."
+          "name": "Priority",
+          "effect": "Sort order among payment methods."
         },
         {
-          "name": "Tipo",
-          "effect": "Perfil; Remote habilita campos de pasarela."
+          "name": "Type",
+          "effect": "Behavior profile — choose Remote to enable gateway fields."
         },
         {
-          "name": "Proveedor pasarela",
-          "effect": "Stripe, PayPal u otro procesador."
+          "name": "Gateway provider",
+          "effect": "Stripe, PayPal, or other integrated processor."
         },
         {
-          "name": "Modo pasarela",
-          "effect": "Credenciales test vs live."
+          "name": "Gateway mode",
+          "effect": "Test vs. live credentials."
         },
         {
           "name": "public_key",
-          "effect": "Clave publicable del lado cliente."
+          "effect": "Client-side or publishable API key for the gateway."
         },
         {
           "name": "secret_key",
-          "effect": "Secreto del servidor para capturar cargos."
+          "effect": "Server-side secret used to capture charges."
         },
         {
           "name": "webhook_secret",
-          "effect": "Valida callbacks asíncronos."
+          "effect": "Validates asynchronous payment callbacks."
         },
         {
           "name": "client_id / client_secret",
-          "effect": "Pasarelas OAuth."
+          "effect": "OAuth-style gateways that use paired credentials."
         },
         {
           "name": "merchant_id / integrity_salt",
-          "effect": "Campos específicos del comerciante."
+          "effect": "Provider-specific merchant and hash fields."
         },
         {
-          "name": "Impuesto",
-          "effect": "Regla fiscal predeterminada."
+          "name": "Tax",
+          "effect": "Default tax rule applied when this type is used."
         },
         {
-          "name": "Descuentos",
-          "effect": "Reglas auto-aplicadas al método."
+          "name": "Discounts",
+          "effect": "Auto-applied discount rules tied to the payment method."
         }
       ]
     },
     {
       "id": "tax-form",
-      "title": "Formulario de impuesto",
+      "title": "Tax form",
       "steps": [
-        "Abra Pagos → Impuestos.",
-        "Defina nombre, tasa y comportamiento inclusive/exclusive.",
-        "Guarde — asigne a tipos de pago o predeterminados."
+        "Open Payments → Taxes.",
+        "Define name, rate, and inclusive/exclusive behavior.",
+        "Save — assign to payment types or order defaults."
       ],
       "image": "admin-payments-tax-form.png",
-      "caption": "Formulario de impuesto.",
+      "caption": "Tax form.",
       "fields": [
         {
-          "name": "Nombre",
-          "effect": "Etiqueta en recibos."
+          "name": "Name",
+          "effect": "Tax label on receipts."
         },
         {
-          "name": "Tasa",
-          "effect": "Porcentaje sobre montos gravables."
+          "name": "Rate",
+          "effect": "Percentage applied to taxable amounts."
         },
         {
           "name": "Inclusive",
-          "effect": "Si true, impuesto incluido en precios mostrados."
+          "effect": "When true, tax is embedded in displayed prices."
         }
       ]
     },
     {
       "id": "order-type-form",
-      "title": "Formulario de tipo de pedido",
+      "title": "Order type form",
       "steps": [
-        "Abra Pagos → Tipos de pedido.",
-        "Defina nombre y banderas (local, para llevar, delivery).",
-        "Guarde — usado en mesas, POS e informes."
+        "Open Payments → Order types.",
+        "Set name and behavior flags (dine-in, takeaway, delivery).",
+        "Save — used on tables, POS, and reporting."
       ],
       "image": "admin-payments-order-type-form.png",
-      "caption": "Formulario de tipo de pedido.",
+      "caption": "Order type form.",
       "fields": [
         {
-          "name": "Nombre",
-          "effect": "Tipo mostrado en cuentas y filtros."
+          "name": "Name",
+          "effect": "Order type shown on checks and filters."
         },
         {
-          "name": "Prioridad",
-          "effect": "Orden en selectores."
+          "name": "Priority",
+          "effect": "Sort order in selectors."
         },
         {
-          "name": "Predeterminado",
-          "effect": "Preseleccionado en pedidos nuevos cuando aplique."
+          "name": "Default",
+          "effect": "Pre-selected type for new orders when applicable."
         }
       ]
     },
     {
       "id": "extra-form",
-      "title": "Formulario de extra (cargo de servicio)",
-      "intro": "Los extras agregan recargos automáticos (servicio, coperto) por contexto de pago o pedido.",
+      "title": "Extra (service charge) form",
+      "intro": "Extras add automatic surcharges (service charge, coperto) by payment or order context.",
       "steps": [
-        "Abra Pagos → Extras.",
-        "Nombre el cargo y defina monto o porcentaje.",
-        "Configure cuándo aplica (tipo pedido, pago, etc.).",
-        "Guarde — pedidos calificados incluyen el recargo."
+        "Open Payments → Extras.",
+        "Name the charge and set amount or percent.",
+        "Configure when it applies (order type, payment type, etc.).",
+        "Save — qualifying orders include the surcharge."
       ],
       "image": "admin-payments-extra-form.png",
-      "caption": "Formulario de recargo extra.",
+      "caption": "Extra surcharge form.",
       "fields": [
         {
-          "name": "Nombre",
-          "effect": "Etiqueta en recibo del cliente."
+          "name": "Name",
+          "effect": "Surcharge label on guest receipt."
         },
         {
-          "name": "Monto / tasa",
-          "effect": "Moneda fija o porcentaje del total elegible."
+          "name": "Amount / rate",
+          "effect": "Fixed currency or percent of eligible total."
         },
         {
-          "name": "Gravable",
-          "effect": "Si se calcula impuesto sobre el recargo."
+          "name": "Taxable",
+          "effect": "Whether tax is calculated on the surcharge."
         },
         {
-          "name": "Reglas auto-aplicar",
-          "effect": "Vínculos a tipos de pedido, pago o pisos."
+          "name": "Auto apply rules",
+          "effect": "Links to order types, payment types, or floors."
+        }
+      ]
+    },
+    {
+      "id": "points-type",
+      "title": "Puntos tipo de pago",
+      "steps": [
+        "Abra Manage → Tipo de pagos → Add.",
+        "Set kind to Puntos and configure conversion / naming.",
+        "Save — Puntos appears on Payment and Pedido rápido."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "Tipo de pago form with Puntos kind.",
+      "fields": [
+        {
+          "name": "Kind: Puntos",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "Remoto gateway credentials",
+      "intro": "Remoto kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "Agregue or edit a tipo de pago with kind Remoto.",
+        "Elija gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "Remoto tipo de pago credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "Remoto adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the tipo de pago."
         }
       ]
     }

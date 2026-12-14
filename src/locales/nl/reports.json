@@ -251,7 +251,8 @@
     "branchViewCombined": "Gecombineerd",
     "branchViewByBranch": "Per vestiging",
     "taxPercent": "Belastingpercentage",
-    "paymentTypes": "Betaalwijzen"
+    "paymentTypes": "Betaalwijzen",
+    "allLocations": "Alle locaties"
   },
   "datePresets": {
     "today": "Vandaag",
@@ -405,7 +406,29 @@
     "consumedQty": "Verbruikte qty",
     "consumedCost": "Verbruikskosten",
     "qtyVariance": "Qty-afwijking",
-    "costVariance": "Kostafwijking"
+    "costVariance": "Kostafwijking",
+    "openingQty": "Beginvoorraad",
+    "periodUnitCost": "Periode-eenheidskosten",
+    "averageUnitCost": "Gem. eenheidskosten",
+    "consumedCostPeriod": "Verbruikskosten (periode)",
+    "consumedCostAvg": "Verbruikskosten (gem.)",
+    "wasteQty": "Afvalhoeveelheid",
+    "otherNetQty": "Overig netto",
+    "wasteOther": "Afval / Overig",
+    "expectedClosingQty": "Verwachte eindvoorraad",
+    "actualClosingQty": "Werkelijke eindvoorraad",
+    "lastPhysicalCount": "Fysieke telling",
+    "allocatedSale": "Toegewezen verkoop",
+    "marginPeriod": "Marge (periode)",
+    "marginAvg": "Marge (gem.)",
+    "usageQtyVariance": "Verbruik qty-afwijking",
+    "usageCostVariance": "Verbruik kostenafwijking",
+    "stockQtyVariance": "Voorraad qty-afwijking",
+    "dish": "Gerecht",
+    "qtySold": "Verkocht aantal",
+    "saleAmount": "Verkoopbedrag",
+    "ingredientQty": "Ingrediënt qty",
+    "type": "Type"
   },
   "labels": {
     "modifiers": "Modifiers",
@@ -622,7 +645,25 @@
     "purchaseTotal": "Inkooptotaal",
     "profitPercent": "Winstpercentage",
     "byItem": "Per artikel",
-    "qtyVarianceHelp": "Qty-afwijking = uitgegeven − receptverbruik (positief = meer uitgegeven dan recept). Verbruikskosten gebruiken de periode-inkoopeenheidsprijs als er inkopen zijn, anders de catalogusgemiddelde prijs."
+    "qtyVarianceHelp": "Qty-afwijking = uitgegeven − receptverbruik (positief = meer uitgegeven dan recept). Verbruikskosten gebruiken de periode-inkoopeenheidsprijs als er inkopen zijn, anders de catalogusgemiddelde prijs.",
+    "saleVsConsumptionPeriod": "Verkoop vs Verbruik (periodekosten)",
+    "saleVsConsumptionAvg": "Verkoop vs Verbruik (gem. kosten)",
+    "consumptionTotalPeriod": "Totaal verbruik (periodekosten)",
+    "consumptionTotalAvg": "Totaal verbruik (gem. kosten)",
+    "purchasedTotalQty": "Ingekocht aantal",
+    "issuedTotalQty": "Uitgegeven aantal",
+    "consumedTotalQty": "Verbruikt aantal",
+    "wasteTotal": "Afvalkosten",
+    "usageQtyVarianceTotal": "Totaal verbruik qty-afwijking",
+    "stockQtyVarianceTotal": "Totaal voorraad qty-afwijking",
+    "stockFlowHelp": "Voorraadstroom: Opening + Ingekocht − Verbruikt (recept) − Afval + Overig = Verwachte eindvoorraad. Werkelijke eindvoorraad uit ledger. Verbruikafwijking = Uitgegeven − Verbruikt. Voorraadafwijking = Werkelijk − Verwacht.",
+    "varianceLegend": "Rijmarkering: waarschuwing = verbruikafwijking, info = voorraadafwijking, gevaar = beide. Periode-eenheidskosten met * gebruikt catalogusgemiddelde zonder inkopen.",
+    "periodUnitCostFallback": "Geen inkopen in de periode — catalogusgemiddelde gebruikt",
+    "physicalCountBadge": "Laatste fysieke telling: {{count}}",
+    "missingRecipesAlert": "{{count}} verkocht(e) gerecht(en) zonder recept — verbruik onderschat",
+    "missingRecipesHelp": "Deze betaalde gerechten hebben geen inventarisrecept. Voeg recepten toe voor volledig theoretisch verbruik en toegewezen verkopen.",
+    "drivingDishes": "Aanjagende gerechten",
+    "periodMovements": "Periode-inkopen & uitgiftes"
   },
   "metrics": {
     "gross": "Bruto",
@@ -734,6 +775,13 @@
     "noEmployeeSales": "Geen verkoopgegevens per medewerker beschikbaar",
     "noScheduleRoster": "Geen geplande diensten voor het geselecteerde bereik",
     "noData": "Geen gegevens beschikbaar",
-    "noItemActivity": "Geen inkoop-, uitgifte- of receptverbruiksactiviteit voor het geselecteerde bereik."
+    "noItemActivity": "Geen inkoop-, uitgifte- of receptverbruiksactiviteit voor het geselecteerde bereik.",
+    "noDrivingDishes": "Geen receptgedreven gerechtverkopen voor dit artikel in de geselecteerde periode.",
+    "noPeriodMovements": "Geen inkoop- of uitgiftebewegingen voor dit artikel in de geselecteerde periode."
+  },
+  "actions": {
+    "downloadCsv": "CSV downloaden",
+    "collapse": "Inklappen",
+    "expand": "Uitklappen"
   }
 }

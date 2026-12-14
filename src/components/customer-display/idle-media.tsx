@@ -81,19 +81,40 @@ export const CustomerDisplayIdleMedia = ({
     const load = async () => {
       try {
         let next: CustomerDisplayMediaSettings | null = null;
+        let source: "public" | "surreal" | null = null;
 
         if (usePublicMedia) {
-          const publicSettings = await fetchCustomerDisplayPublicMediaSettings(
-            pairTerminal,
-            pairToken,
-          );
-          if (publicSettings) {
-            next = publicSettings;
+          try {
+            const publicSettings = await fetchCustomerDisplayPublicMediaSettings(
+              pairTerminal,
+              pairToken,
+            );
+            // Prefer a usable playlist; empty/disabled public payload can fall
+            // through to Surreal when the POS session is still available.
+            if (publicSettings && publicSettings.enabled && publicSettings.items.length > 0) {
+              next = publicSettings;
+              source = "public";
+            } else if (publicSettings) {
+              next = publicSettings;
+              source = "public";
+            }
+          } catch {
+            // try Surreal below when allowed
           }
         }
 
-        if (!next && enableSurrealMedia) {
-          next = await loadCustomerDisplayMediaSettings(dbRef.current.query);
+        if (
+          enableSurrealMedia
+          && (!next || !next.enabled || next.items.length === 0)
+        ) {
+          const surrealSettings = await loadCustomerDisplayMediaSettings(dbRef.current.query);
+          if (surrealSettings.enabled && surrealSettings.items.length > 0) {
+            next = surrealSettings;
+            source = "surreal";
+          } else if (!next) {
+            next = surrealSettings;
+            source = "surreal";
+          }
         }
 
         if (cancelled) {
@@ -101,6 +122,7 @@ export const CustomerDisplayIdleMedia = ({
         }
 
         if (!next) {
+          revokeTracked();
           setSettings(null);
           setPlaylist([]);
           return;
@@ -108,13 +130,16 @@ export const CustomerDisplayIdleMedia = ({
 
         setSettings(next);
         if (!next.enabled || next.items.length === 0) {
+          revokeTracked();
           setPlaylist([]);
           return;
         }
 
         const loaded: PlayableItem[] = [];
+        const usePublicPlaylist = source === "public" && usePublicMedia;
+        const nextUrls: string[] = [];
 
-        if (usePublicMedia) {
+        if (usePublicPlaylist) {
           for (const item of next.items) {
             if (cancelled) {
               break;
@@ -141,7 +166,7 @@ export const CustomerDisplayIdleMedia = ({
               const mimeType = item.mimeType || detectMimeType(content, "image/jpeg");
               const blob = new Blob([new Uint8Array(content)], {type: mimeType});
               const url = URL.createObjectURL(blob);
-              urlsRef.current.push(url);
+              nextUrls.push(url);
               loaded.push({...item, mimeType, url});
             } catch {
               // skip broken document
@@ -150,13 +175,16 @@ export const CustomerDisplayIdleMedia = ({
         }
 
         if (cancelled) {
-          revokeTracked();
+          nextUrls.forEach((url) => URL.revokeObjectURL(url));
           return;
         }
+        revokeTracked();
+        urlsRef.current = nextUrls;
         setPlaylist(loaded);
         setIndex(0);
       } catch {
         if (!cancelled) {
+          revokeTracked();
           setSettings(null);
           setPlaylist([]);
         }
@@ -164,9 +192,14 @@ export const CustomerDisplayIdleMedia = ({
     };
 
     void load();
+    // Re-check periodically so Settings saves appear without reopening the window.
+    const refreshTimer = window.setInterval(() => {
+      void load();
+    }, 30_000);
 
     return () => {
       cancelled = true;
+      window.clearInterval(refreshTimer);
       revokeTracked();
     };
   }, [usePublicMedia, pairTerminal, pairToken, enableSurrealMedia]);

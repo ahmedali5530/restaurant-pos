@@ -1,0 +1,28 @@
+{
+  "title": "Comment : De la recette à la production",
+  "intro": "Unités/fournisseurs/items → recette → production run → cuisine réconciliation.",
+  "sections": [
+    {
+      "id": "step-master",
+      "title": "Étape 1 — Master data and recette",
+      "steps": [
+        "Inventory → Unités / Fournisseurs / Items.",
+        "Recipes → create recette linking finished item to ingredients."
+      ],
+      "image": "howto-inv-recipe.png",
+      "caption": "Recipe setup from master data.",
+      "fields": []
+    },
+    {
+      "id": "step-produce",
+      "title": "Étape 2 — Production and réconciliation",
+      "steps": [
+        "Production → run a batch; review history.",
+        "Cuisine réconciliation → generate, count, verify."
+      ],
+      "image": "howto-inv-production.png",
+      "caption": "Production run and réconciliation.",
+      "fields": []
+    }
+  ]
+}

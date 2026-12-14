@@ -46,10 +46,12 @@ export const AdminOrderTypes = () => {
     }),
     columnHelper.accessor("allow_service_charges", {
       header: t('columns.serviceCharges'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("id", {
       id: "actions",

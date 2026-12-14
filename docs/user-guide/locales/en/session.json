@@ -70,6 +70,24 @@
       ],
       "image": "session-idle-settings.png",
       "caption": "Session security card."
+    },
+    {
+      "id": "performance-notes",
+      "title": "Clock performance notes",
+      "intro": "Managers can record performance notes tied to a clock session for coaching and HR follow-up.",
+      "steps": [
+        "Open Clock for the user/session.",
+        "Add a performance note when the control is available.",
+        "Save — notes appear in HR performance views when linked."
+      ],
+      "image": "session-performance-notes.png",
+      "caption": "Performance notes on the clock screen.",
+      "fields": [
+        {
+          "name": "Note",
+          "effect": "Free-text coaching or incident note stored against the time entry / session."
+        }
+      ]
     }
   ]
 }

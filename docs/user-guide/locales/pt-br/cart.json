@@ -1,29 +1,86 @@
 {
-  "title": "Carrinho",
-  "intro": "O carrinho guarda itens do assento ou pedido. Daqui envie à cozinha ou abra o pagamento.",
+  "title": "Cart",
+  "intro": "The cart holds items for the current seat or guest. From the cart you send lines to the kitchen or open the full payment screen.",
   "sections": [
     {
       "id": "panel",
-      "title": "Painel do carrinho",
-      "intro": "Linhas novas e já enviadas.",
+      "title": "Cart panel",
+      "intro": "The right-hand cart lists new lines (not yet sent) and previously ordered lines for the open check.",
       "steps": [
-        "Novas em cima; enviadas abaixo do separador.",
-        "Toque numa linha para ações.",
-        "Use assentos para dividir."
+        "New lines appear at the top; sent (old) lines appear below a separator.",
+        "Tap a line to select it for cart actions (quantity, hold, void new lines, etc.).",
+        "Use seats when splitting one table check across guests."
       ],
       "image": "cart-panel.png",
-      "caption": "Carrinho."
+      "caption": "Cart panel with payment actions."
     },
     {
       "id": "actions",
-      "title": "Cozinha, Pagar, Cancelar",
+      "title": "To kitchen, Pay now, Cancel",
       "steps": [
-        "Para cozinha grava e envia.",
-        "Pagar agora abre o pagamento (capítulo Pagamento).",
-        "Cancelar remove linhas novas."
+        "To kitchen saves the order and sends new items to kitchen workflows/print when configured, then returns to the floor when tables are used.",
+        "Pay now saves the order if needed and opens the full payment screen (see the Payment chapter).",
+        "Cancel drops new cart lines (or returns) according to current cart rules."
       ],
       "image": "cart-payment-actions.png",
-      "caption": "Botões de ação."
+      "caption": "Cart action buttons (highlighted)."
+    },
+    {
+      "id": "hold-fire",
+      "title": "Reter and fire",
+      "intro": "Reter keeps selected new lines from cozinha until you fire them. Enviar sends held lines to cozinha fluxo de trabalhos/print.",
+      "steps": [
+        "Selecione one or more new cart lines.",
+        "Toque em Reter to mark them held (they stay on the check but are not sent).",
+        "When ready, select held lines and tap Enviar to send to cozinha."
+      ],
+      "image": "cart-hold-fire.png",
+      "caption": "Cart hold and fire actions.",
+      "fields": [
+        {
+          "name": "Reter",
+          "effect": "Marks selected new lines as held; skips cozinha send until fire."
+        },
+        {
+          "name": "Enviar",
+          "effect": "Sends held lines to cozinha stages / KOT print."
+        }
+      ]
+    },
+    {
+      "id": "seats-copy",
+      "title": "Seats and copy",
+      "intro": "Seats split one table check across guests. Copy duplicates selected lines onto the current seat.",
+      "steps": [
+        "Use the Seat control to switch seats or add a new seat.",
+        "Selecione lines and tap Copy to duplicate them on the active seat.",
+        "Send or pay when all seats are ready."
+      ],
+      "image": "cart-seats-copy.png",
+      "caption": "Seat selector and copy action.",
+      "fields": [
+        {
+          "name": "Seat",
+          "effect": "Active guest seat; new lines attach to this seat."
+        },
+        {
+          "name": "Copy",
+          "effect": "Duplicates selected cart lines onto the current seat."
+        }
+      ]
+    },
+    {
+      "id": "kot",
+      "title": "Send to cozinha (KOT)",
+      "intro": "To cozinha saves the order and routes new (non-held) lines to cozinha impressoras and boards.",
+      "steps": [
+        "Confirme lines and seats.",
+        "Toque em To cozinha.",
+        "New lines print/route per cozinha assignment; you return to the floor when tables are used."
+      ],
+      "image": "cart-to-kitchen.png",
+      "caption": "To cozinha action on the cart.",
+      "fields": []
     }
   ]
 }

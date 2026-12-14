@@ -1,0 +1,29 @@
+{
+  "title": "How-to: Rabatte und Coupons",
+  "intro": "Erstellen Sie Rabatt rules and permissions, add a Coupon, apply at payment, and review in reports.",
+  "sections": [
+    {
+      "id": "step-rules",
+      "title": "Schritt 1 — Discount rules and permissions",
+      "steps": [
+        "Manage → Discounts → Rules / Reasons / Permissions.",
+        "Erstellen Sie a Rabatt category/rule and who may apply it."
+      ],
+      "image": "howto-discounts-rules.png",
+      "caption": "Discount rules and permissions.",
+      "fields": []
+    },
+    {
+      "id": "step-coupon",
+      "title": "Schritt 2 — Coupon and apply",
+      "steps": [
+        "Manage → Coupons → Fügen Sie hinzu code and value.",
+        "On Payment, open Coupon, enter code, Apply.",
+        "Schließen Sie ab payment; check Rabatt reports."
+      ],
+      "image": "howto-discounts-apply.png",
+      "caption": "Coupon applied on payment.",
+      "fields": []
+    }
+  ]
+}

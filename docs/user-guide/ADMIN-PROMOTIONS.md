@@ -10,9 +10,7 @@ Discount rules define automatic or manual reductions by category, scope, and eli
 2. Select the Rules sub-tab.
 3. Add or edit rules; set type, value, scope, and when the discount applies.
 
-![Discount rules list.](images/en/admin-discounts-rules.png)
-
-*Discount rules list.*
+> _Screenshot pending: `admin-discounts-rules.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Discount reasons
 
@@ -22,9 +20,7 @@ Reasons appear when staff apply manual discounts so reporting can track why a re
 2. Create reasons staff can pick at the payment or cart screen.
 3. Deactivate reasons you no longer want offered.
 
-![Discount reasons maintenance.](images/en/admin-discounts-reasons.png)
-
-*Discount reasons maintenance.*
+> _Screenshot pending: `admin-discounts-reasons.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Discount permissions
 
@@ -34,9 +30,7 @@ Control which roles may apply each discount type or exceed limits without manage
 2. Review the matrix of roles versus discount capabilities.
 3. Adjust permissions so only authorized roles can grant large or sensitive discounts.
 
-![Discount permission matrix.](images/en/admin-discounts-permissions.png)
-
-*Discount permission matrix.*
+> _Screenshot pending: `admin-discounts-permissions.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Coupons
 
@@ -44,9 +38,7 @@ Control which roles may apply each discount type or exceed limits without manage
 2. Create coupon codes with value, validity window, and usage limits.
 3. Staff enter coupons on the payment screen when the order qualifies.
 
-![Coupons tab.](images/en/admin-coupons.png)
-
-*Coupons tab.*
+> _Screenshot pending: `admin-coupons.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Discount rule form
 
@@ -75,9 +67,7 @@ Categories classify rules for permissions and reporting: manager, staff, vip, co
 - **Conditions** — Buy X Get Y thresholds and free-item logic.
 - **Requires reason / approval** — Forces reason pick or manager PIN when applied manually.
 
-![Discount rule form with category and targets.](images/en/admin-promotions-discount-form.png)
-
-*Discount rule form with category and targets.*
+> _Screenshot pending: `admin-promotions-discount-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Coupon form
 
@@ -99,6 +89,4 @@ Categories classify rules for permissions and reporting: manager, staff, vip, co
 - **Start / end date** — Overall validity window.
 - **Stackable / first order only** — Combining rules with other discounts or new customers only.
 
-![Coupon form.](images/en/admin-promotions-coupon-form.png)
-
-*Coupon form.*
+> _Screenshot pending: `admin-promotions-coupon-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

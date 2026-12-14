@@ -36,10 +36,15 @@ export const InventorySummary = () => {
       }),
       columnHelper.accessor(row => row.category?.name ?? "", {
         id: "category",
-        header: t('columns.category')
+        header: t('columns.category'),
+        meta: {filterField: "category.name"},
       }),
       columnHelper.accessor("suppliers", {
         header: t('tabs.suppliers'),
+        meta: {
+          searchPredicate:
+            `array::any(suppliers ?? [], |$s| string::lowercase($s.name ?? '') contains $q)`,
+        },
         cell: info => (
           <div className="flex flex-wrap gap-2">
             {info.getValue()?.map((item, index) => (
@@ -51,6 +56,7 @@ export const InventorySummary = () => {
       columnHelper.accessor(row => resolveCatalogUnitCost(row), {
         id: "unit_cost",
         header: t('columns.averageCost', {defaultValue: t('columns.avgPrice')}),
+        enableColumnFilter: false,
         cell: info => withInventoryCurrency(info.getValue()),
       }),
     ];
@@ -60,6 +66,7 @@ export const InventorySummary = () => {
         c.push(columnHelper.accessor("id", {
           header: location.name,
           id: `location-${location.id}`,
+          enableColumnFilter: false,
           cell: (info) => {
             return <StoreInventoryCell item={info.row.original} locationId={String(location.id)} />;
           }

@@ -8,9 +8,7 @@ Manage time-off requests and public holidays that affect schedules and payroll.
 2. Review pending and approved leave for employees.
 3. Approve or reject requests according to your HR role.
 
-![Leave tab.](images/en/hr-leave.png)
-
-*Leave tab.*
+> _Screenshot pending: `hr-leave.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Holidays
 
@@ -20,9 +18,7 @@ Holidays mark non-working or premium-pay calendar days for the venue.
 2. Add venue holidays for the year.
 3. Holiday dates feed scheduling and pay-rule calculations when configured.
 
-![Holidays tab.](images/en/hr-holidays.png)
-
-*Holidays tab.*
+> _Screenshot pending: `hr-holidays.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Leave request form
 
@@ -41,9 +37,7 @@ Submit or edit time-off requests against configured leave types.
 - **Days** — Working days consumed (may auto-calculate).
 - **Reason** — Optional note for approvers.
 
-![Leave request form.](images/en/hr-form-leave.png)
-
-*Leave request form.*
+> _Screenshot pending: `hr-form-leave.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Public holiday form
 
@@ -62,6 +56,4 @@ Public holidays interact with pay rules and scheduling.
 - **Is recurring** — Repeats every year on the same month/day.
 - **Is active** — Inactive holidays are ignored by new rules.
 
-![Public holiday form.](images/en/hr-form-holiday.png)
-
-*Public holiday form.*
+> _Screenshot pending: `hr-form-holiday.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

@@ -1,0 +1,30 @@
+{
+  "title": "Comment : Paiements distants",
+  "intro": "Configurez a Distant type de paiement with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "Étape 1 — Type de paiement + gateway",
+      "steps": [
+        "Manage → Type de paiements → Ajoutez kind Distant.",
+        "Choisissez gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/remises if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "Distant type de paiement in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "Étape 2 — Take payment on a check",
+      "steps": [
+        "Ouvrez Paiement on an order.",
+        "Sélectionnez the Distant type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "Distant tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

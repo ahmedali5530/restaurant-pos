@@ -305,8 +305,28 @@ export const AI_REPORT_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "get_sale_vs_consumption",
-      description: "Compare sales vs recipe consumption vs issuance vs purchases, with per-item purchased/issued/consumed qty and cost variances (same as Sale vs Consumption report).",
-      parameters: {type: "object", properties: dateRangeProps},
+      description:
+        "Sale vs Consumption stock-flow report (same as the UI): opening, purchased, issued, recipe×Paid consumed, waste/other, expected vs actual closing, dual costing (period purchase unit cost + catalog average), allocated sales/margins, usage variance (issued−consumed) and stock variance (actual−expected). Items sorted by consumed qty desc.",
+      parameters: {
+        type: "object",
+        properties: {
+          ...dateRangeProps,
+          locationId: {
+            type: "string",
+            description: "Optional inventory_location id to scope opening/movements/closing",
+          },
+          itemIds: {
+            type: "array",
+            items: {type: "string"},
+            description: "Optional inventory item ids to filter",
+          },
+          limit: {
+            type: "number",
+            description: "Max items to return (sorted by consumed qty)",
+            default: 30,
+          },
+        },
+      },
     },
   },
   {

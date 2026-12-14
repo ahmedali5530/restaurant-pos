@@ -20,9 +20,7 @@ Generate a reconciliation grid from POS sales and recipe depletion, then enter o
 - **Actual quantity** — Physical count entered per item; drives variance vs. theoretical.
 - **Verify** — Locks the reconciliation after manager approval; prevents casual edits.
 
-![Kitchen reconciliation toolbar, grid, and variance panel.](images/en/inventory-reconciliation-overview.png)
-
-*Kitchen reconciliation toolbar, grid, and variance panel.*
+> _Screenshot pending: `inventory-reconciliation-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Manual count entry
 
@@ -41,6 +39,4 @@ Inline grid editing and CSV import share the same line structure.
 - **Variance** — Difference between actual and theoretical; highlights shrink or data issues.
 - **Notes** — Optional explanation stored on the line for audit.
 
-![Reconciliation grid with actual quantity editing.](images/en/inventory-reconciliation-form.png)
-
-*Reconciliation grid with actual quantity editing.*
+> _Screenshot pending: `inventory-reconciliation-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

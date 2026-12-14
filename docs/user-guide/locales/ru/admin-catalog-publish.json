@@ -1,0 +1,28 @@
+{
+  "title": "Публикация каталога",
+  "intro": "Manage → Публикация каталога (env-gated) pushes HQ catalog changes to branches. The tab appears only when the build includes catalog_publish.",
+  "sections": [
+    {
+      "id": "panel",
+      "title": "Publish panel",
+      "steps": [
+        "Откройте Manage → Публикация каталога when the tab is visible.",
+        "Проверьте pending catalog changes.",
+        "Publish to selected branches or environments.",
+        "If the tab is missing, catalog publish is disabled for this build — skip this chapter."
+      ],
+      "image": "admin-catalog-publish.png",
+      "caption": "Публикация каталога panel (when enabled).",
+      "fields": [
+        {
+          "name": "Target branches",
+          "effect": "Which venues receive the published catalog snapshot."
+        },
+        {
+          "name": "Publish",
+          "effect": "Pushes HQ menu/master data to selected branches."
+        }
+      ]
+    }
+  ]
+}

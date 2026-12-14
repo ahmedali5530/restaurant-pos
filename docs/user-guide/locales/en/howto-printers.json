@@ -1,0 +1,82 @@
+{
+  "title": "How to: Printers end-to-end",
+  "intro": "Create printers in Manage, define print layouts, attach printers to kitchens, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also Printers and print settings, Kitchens, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "Step 1 — Add a printer in Manage",
+      "steps": [
+        "Open Manage → Printers.",
+        "Add a printer with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → Printers — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored printer record reused by kitchens and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "Step 2 — Print settings (document types)",
+      "steps": [
+        "Open Manage → Print settings.",
+        "Configure Temp, Final, Kitchen, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "Step 3 — Attach printer to a kitchen",
+      "steps": [
+        "Open Manage → Kitchens and edit (or create) a kitchen.",
+        "Assign the printer for kitchen tickets.",
+        "Confirm categories/dishes route to this kitchen."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "Kitchen form with printer attached.",
+      "fields": [
+        {
+          "name": "Printer",
+          "effect": "Kitchen KOT device; uses the Manage printer record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "Step 4 — Assign print types in Settings",
+      "steps": [
+        "Open Settings → Default printers.",
+        "Optionally enable system printers for this browser.",
+        "Assign printers for temp, final, refund, delivery, and summary for this terminal/user.",
+        "Save."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → printers assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical printer handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "Step 5 — Verify with KOT or bill",
+      "steps": [
+        "Open Menu, add a dish that routes to the kitchen, tap To kitchen — confirm KOT prints.",
+        "Or open Payment and print temp / complete for final receipt.",
+        "If nothing prints, re-check kitchen printer, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to kitchen or print bill.",
+      "fields": []
+    }
+  ]
+}

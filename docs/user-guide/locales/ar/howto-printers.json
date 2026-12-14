@@ -1,0 +1,82 @@
+{
+  "title": "كيف: الطابعات من البداية للنهاية",
+  "intro": "أنشئ طابعةs in Manage, define print layouts, attach طابعةs to مطبخs, assign print types on this terminal in Settings, then verify with a KOT or final bill. See also طابعةs and print settings, مطبخs, and Settings chapters for field detail.",
+  "sections": [
+    {
+      "id": "step-add-printer",
+      "title": "الخطوة 1 — أضف a طابعة in Manage",
+      "steps": [
+        "افتح الإدارة → طابعةs.",
+        "أضف a طابعة with name, type, and connection (IP/port or USB).",
+        "Use Test print to confirm the device responds."
+      ],
+      "image": "howto-printers-manage.png",
+      "caption": "Manage → طابعةs — create and test.",
+      "fields": [
+        {
+          "name": "Name / Type / Address",
+          "effect": "Stored طابعة record reused by مطبخs and Settings."
+        }
+      ]
+    },
+    {
+      "id": "step-print-settings",
+      "title": "الخطوة 2 — Print settings (document types)",
+      "steps": [
+        "افتح الإدارة → Print settings.",
+        "هيئ Temp, Final, مطبخ, Summary, and Delivery templates as needed.",
+        "Save each type you use."
+      ],
+      "image": "howto-printers-print-settings.png",
+      "caption": "Manage → Print settings templates.",
+      "fields": []
+    },
+    {
+      "id": "step-kitchen-attach",
+      "title": "الخطوة 3 — Attach طابعة to a مطبخ",
+      "steps": [
+        "افتح الإدارة → مطبخs and edit (or create) a مطبخ.",
+        "Assign the طابعة for مطبخ tickets.",
+        "أكّد categories/dishes route to this مطبخ."
+      ],
+      "image": "howto-printers-kitchen.png",
+      "caption": "مطبخ form with طابعة attached.",
+      "fields": [
+        {
+          "name": "طابعة",
+          "effect": "مطبخ KOT device; uses the Manage طابعة record."
+        }
+      ]
+    },
+    {
+      "id": "step-settings-assign",
+      "title": "الخطوة 4 — Assign print types in Settings",
+      "steps": [
+        "افتح الإعدادات → Default طابعةs.",
+        "Optionally enable system طابعةs for this browser.",
+        "Assign طابعةs for temp, final, refund, delivery, and summary for this terminal/user.",
+        "احفظ."
+      ],
+      "image": "howto-printers-settings.png",
+      "caption": "Settings → طابعةs assignment card.",
+      "fields": [
+        {
+          "name": "Temp / Final / Refund / Delivery / Summary",
+          "effect": "Which physical طابعة handles each job type on this device."
+        }
+      ]
+    },
+    {
+      "id": "step-verify",
+      "title": "الخطوة 5 — Verify with KOT or bill",
+      "steps": [
+        "افتح القائمة, add a dish that routes to the مطبخ, tap To مطبخ — confirm KOT prints.",
+        "Or open Payment and print temp / complete for إيصال نهائي.",
+        "If nothing prints, re-check مطبخ طابعة, Settings assignment, and Test print."
+      ],
+      "image": "howto-printers-verify.png",
+      "caption": "FOH verify — send to مطبخ or print bill.",
+      "fields": []
+    }
+  ]
+}

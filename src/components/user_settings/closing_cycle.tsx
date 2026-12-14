@@ -7,7 +7,11 @@ import {Switch} from "@/components/common/input/switch.tsx";
 import {TimeField} from "@/components/common/form/rhf-fields.tsx";
 import {toast} from "sonner";
 import {useSecurity} from "@/hooks/useSecurity.ts";
-import {CLOSING_CYCLE_KEY} from "@/lib/closing-cycle.ts";
+import {
+  CLOSING_CYCLE_CHANGED_EVENT,
+  CLOSING_CYCLE_KEY,
+  upsertClosingCycleConfigLocal,
+} from "@/lib/closing-cycle.ts";
 import {useTranslation} from 'react-i18next';
 
 interface ClosingCycleValues {
@@ -42,22 +46,31 @@ export const ClosingCycleSettingsCard = () => {
 
   const saveSettings = async (values: ClosingCycleValues) => {
     const payload: ClosingCycleValues = {
-      enabled: Boolean(values.enabled),
+      enabled: values.enabled === true,
       start_time: values.start_time || DEFAULT_VALUES.start_time,
       end_time: values.end_time || DEFAULT_VALUES.end_time,
     };
 
+    let savedId = settings?.id;
     if (settings?.id) {
-      await db.merge(settings.id, {values: payload});
+      await db.merge(settings.id, {values: payload, is_global: true});
     } else {
-      await db.create(Tables.settings, {
+      const created = await db.create(Tables.settings, {
         key: CLOSING_CYCLE_KEY,
         is_global: true,
         values: payload,
       });
+      const row = Array.isArray(created) ? created[0] : created;
+      savedId = (row as Setting | undefined)?.id ?? savedId;
     }
 
+    // Keep Dexie catalog in sync so floor/offline gates see the new window immediately.
+    await upsertClosingCycleConfigLocal({id: savedId, values: payload}).catch((error) => {
+      console.warn("Closing cycle: failed to mirror setting into PosStore", error);
+    });
+
     toast.success(t('settings:closingCycle.updated'));
+    window.dispatchEvent(new Event(CLOSING_CYCLE_CHANGED_EVENT));
     await loadSettings();
   };
 
@@ -71,7 +84,7 @@ export const ClosingCycleSettingsCard = () => {
     }
     const values = settings.values as Partial<ClosingCycleValues>;
     reset({
-      enabled: values.enabled ?? DEFAULT_VALUES.enabled,
+      enabled: values.enabled === true,
       start_time: values.start_time ?? DEFAULT_VALUES.start_time,
       end_time: values.end_time ?? DEFAULT_VALUES.end_time,
     });
@@ -92,7 +105,10 @@ export const ClosingCycleSettingsCard = () => {
             name="enabled"
             control={control}
             render={({field}) => (
-              <Switch checked={!!field.value} onChange={field.onChange}>
+              <Switch
+                checked={!!field.value}
+                onChange={(e) => field.onChange(e.target.checked)}
+              >
                 {t('common:actions.enabled')}
               </Switch>
             )}

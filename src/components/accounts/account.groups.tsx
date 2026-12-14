@@ -46,6 +46,7 @@ export const AccountGroups = () => {
     }),
     columnHelper.accessor("is_active", {
       header: t('columns.status'),
+      enableColumnFilter: false,
       cell: (info) => (
         <span className={info.getValue() ? "text-success-600" : "text-danger-600"}>
           {info.getValue() ? t('status.active') : t('status.inactive')}
@@ -53,6 +54,7 @@ export const AccountGroups = () => {
       ),
     }),
     columnHelper.accessor("id", {
+      id: "actions",
       header: t('columns.actions'),
       enableSorting: false,
       enableColumnFilter: false,

@@ -1,0 +1,29 @@
+{
+  "title": "How-to: Von Einstellung bis Gehaltsabrechnung",
+  "intro": "Cost center → Mitarbeiter → pay profile/rules → Anwesenheit → Gehaltsabrechnung period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Schritt 1 — Organization and Mitarbeiter",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Fügen Sie hinzu with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Schritt 2 — Attendance to Gehaltsabrechnung run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

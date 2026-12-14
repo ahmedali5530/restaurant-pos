@@ -1,0 +1,41 @@
+{
+  "title": "كيف: محطات المطبخ",
+  "intro": "أنشئ a مطبخ, define سير العمل stages, assign menu routing and طابعةs, then run a ticket on the مطبخ board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "الخطوة 1 — أنشئ مطبخ and سير العمل",
+      "steps": [
+        "Manage → مطبخs → أضف مطبخ (name, طابعة).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the سير العمل to the مطبخ."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "مطبخ and سير العمل setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "الخطوة 2 — Route categories or dishes",
+      "steps": [
+        "On the مطبخ (or dish/category), assign which items print/route here.",
+        "أعد تحميل الذاكرة المؤقتة on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the مطبخ.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "الخطوة 3 — أكمل a ticket on the board",
+      "steps": [
+        "From Menu, send an item To مطبخ.",
+        "Open مطبخ in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "مطبخ board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

@@ -1,40 +1,62 @@
 {
-  "title": "الأصناف والبيانات الرئيسية",
-  "intro": "صيانة الأصناف والفئات والمواقع للتقييم والمستندات.",
+  "title": "Items and stock master data",
+  "intro": "Maintain inventory items, categories, and storage locations that drive stock valuation and documents.",
   "sections": [
     {
       "id": "items",
-      "title": "الأصناف",
+      "title": "Items",
       "steps": [
-        "افتح تبويب الأصناف.",
-        "أنشئ أو عدّل أصنافاً بالرمز والوحدة والموردين.",
-        "تظهر في المشتريات والصرف والملخص."
+        "Open the Items tab.",
+        "Create or edit items with code, unit of measure, reorder levels, and suppliers.",
+        "Items appear on purchases, issues, recipes, and the current inventory summary."
       ],
       "image": "inventory-items-list.png",
-      "caption": "جدول صيانة الأصناف."
+      "caption": "Items maintenance table."
     },
     {
       "id": "categories",
-      "title": "فئات الأصناف",
-      "intro": "الفئات تجمع الأصناف للفلاتر والتقارير.",
+      "title": "Item categories",
+      "intro": "Categories group items for filtering and reporting.",
       "steps": [
-        "افتح فئات الأصناف.",
-        "أضف فئات تناسب المطبخ والمستودع.",
-        "عيّن الفئة في نموذج الصنف."
+        "Open the Item Categories tab.",
+        "Add categories that match how the kitchen and warehouse organize stock.",
+        "Assign categories on each item form."
       ],
       "image": "inventory-items-categories.png",
-      "caption": "تبويب فئات الأصناف."
+      "caption": "Item categories tab."
     },
     {
       "id": "locations",
-      "title": "المواقع",
+      "title": "Locations",
       "steps": [
-        "افتح المواقع.",
-        "عرّف مخازن أو ثلاجات أو مطابخ.",
-        "المستندات تشير دائماً إلى موقع."
+        "Open the Locations tab.",
+        "Define stores, fridges, or kitchens where stock is held.",
+        "Documents (purchases, transfers, issues) always reference a location."
       ],
       "image": "inventory-items-locations.png",
-      "caption": "تبويب المواقع."
+      "caption": "Locations tab."
+    },
+    {
+      "id": "master-crosslink",
+      "title": "Link to units and مورّدs",
+      "intro": "Item forms depend on وحدات and مورّدون master data. أنشئ those first (Inventory → وحدات / مورّدون).",
+      "steps": [
+        "Ensure units and مورّدs exist (see وحدات and مورّدs chapter).",
+        "On the item form, pick stock unit and default مورّد when purchasing.",
+        "Save — purchases and وصفةs resolve against these references."
+      ],
+      "image": "inventory-items-master-link.png",
+      "caption": "Item form referencing units/مورّدs.",
+      "fields": [
+        {
+          "name": "Unit",
+          "effect": "Stock unit of measure from وحدات master."
+        },
+        {
+          "name": "Supplier",
+          "effect": "Optional default vendor from مورّدون master."
+        }
+      ]
     }
   ]
 }

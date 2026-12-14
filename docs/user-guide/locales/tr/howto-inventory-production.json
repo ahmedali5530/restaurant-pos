@@ -1,0 +1,28 @@
+{
+  "title": "Nasıl: Tarifeden üretime",
+  "intro": "Birimler/tedarikçis/items → tarif → üretim run → mutfak mutabakat.",
+  "sections": [
+    {
+      "id": "step-master",
+      "title": "Adım 1 — Master data and tarif",
+      "steps": [
+        "Inventory → Birimler / Tedarikçiler / Items.",
+        "Recipes → create tarif linking finished item to ingredients."
+      ],
+      "image": "howto-inv-recipe.png",
+      "caption": "Recipe setup from master data.",
+      "fields": []
+    },
+    {
+      "id": "step-produce",
+      "title": "Adım 2 — Production and mutabakat",
+      "steps": [
+        "Production → run a batch; review history.",
+        "Mutfak mutabakat → generate, count, verify."
+      ],
+      "image": "howto-inv-production.png",
+      "caption": "Production run and mutabakat.",
+      "fields": []
+    }
+  ]
+}

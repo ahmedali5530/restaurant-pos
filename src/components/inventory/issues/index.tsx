@@ -113,22 +113,30 @@ export const InventoryIssues = () => {
     }),
     columnHelper.accessor("created_at", {
       header: t('columns.createdAt'),
+      enableColumnFilter: false,
       cell: info => info.getValue() ? formatDateTime(info.getValue() as any) : ""
     }),
     columnHelper.accessor(row => row.created_by?.first_name ?? "", {
       id: "created_by",
-      header: t('columns.createdBy')
+      header: t('columns.createdBy'),
+      meta: {filterField: "string::concat(created_by.first_name, ' ', created_by.last_name ?? '')"},
     }),
     columnHelper.accessor(row => row.issued_to?.first_name ?? "", {
       id: "issued_to",
-      header: t('columns.issuedTo')
+      header: t('columns.issuedTo'),
+      meta: {filterField: "string::concat(issued_to.first_name, ' ', issued_to.last_name ?? '')"},
     }),
     columnHelper.accessor(row => row.location?.name ?? "", {
       id: "location",
-      header: t('columns.location')
+      header: t('columns.location'),
+      meta: {filterField: "location.name"},
     }),
     columnHelper.accessor("items", {
       header: t('tabs.items'),
+      meta: {
+        searchPredicate:
+          `array::any(items ?? [], |$var| string::lowercase($var.item.name ?? '') contains $q)`,
+      },
       cell: info => (
         <div className="flex flex-wrap gap-2">
           {info.getValue()?.slice(0, 5)?.map((item, index) => (
@@ -142,6 +150,7 @@ export const InventoryIssues = () => {
     columnHelper.accessor(row => issueListTotal(row.items), {
       id: "total",
       header: t('columns.total'),
+      enableColumnFilter: false,
       cell: info => withInventoryCurrency(info.getValue()),
     }),
     columnHelper.accessor("id", {

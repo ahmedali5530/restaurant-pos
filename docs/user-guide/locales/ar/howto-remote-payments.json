@@ -1,0 +1,30 @@
+{
+  "title": "كيف: المدفوعات عن بُعد",
+  "intro": "هيئ a عن بُعد نوع الدفع with gateway credentials, then take a remote payment on a check.",
+  "sections": [
+    {
+      "id": "step-type",
+      "title": "الخطوة 1 — نوع الدفع + gateway",
+      "steps": [
+        "Manage → نوع الدفعs → أضف kind عن بُعد.",
+        "اختر gateway (e.g. Nano, Stripe) and enter credentials.",
+        "Link taxes/خصمs if the type requires them."
+      ],
+      "image": "howto-remote-type.png",
+      "caption": "عن بُعد نوع الدفع in Manage.",
+      "fields": []
+    },
+    {
+      "id": "step-pay",
+      "title": "الخطوة 2 — Take payment on a check",
+      "steps": [
+        "افتح الدفع on an order.",
+        "اختر the عن بُعد type, start intent, show QR/prompt.",
+        "Verify paid status and Complete."
+      ],
+      "image": "howto-remote-pay.png",
+      "caption": "عن بُعد tender on the payment screen.",
+      "fields": []
+    }
+  ]
+}

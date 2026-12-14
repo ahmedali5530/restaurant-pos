@@ -10,9 +10,7 @@ You can sign in with a PIN pad or with a username and password form. Use the met
 2. Pin is best for terminals that staff share on the floor.
 3. Form is best when each person has a unique username and password.
 
-![Login screen with Pin selected (method toggle and PIN pad highlighted).](images/en/login-pin.png)
-
-*Login screen with Pin selected (method toggle and PIN pad highlighted).*
+> _Screenshot pending: `login-pin.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Sign in with PIN
 
@@ -22,9 +20,7 @@ You can sign in with a PIN pad or with a username and password form. Use the met
 4. Use the backspace key to correct a digit or C to clear the PIN.
 5. If a Clock in required dialog appears, tap Clock in to start your shift on this device.
 
-![Pin and Form method buttons.](images/en/login-method-toggle.png)
-
-*Pin and Form method buttons.*
+> _Screenshot pending: `login-method-toggle.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 > Demo environments often use PINs such as 1234, 0000, or 5555 (super admin). Your live PIN is set by your manager.
 
@@ -36,9 +32,7 @@ You can sign in with a PIN pad or with a username and password form. Use the met
 4. Tap Login.
 5. If prompted, complete Clock in to continue to the menu.
 
-![Form login with username, password, and Login highlighted.](images/en/login-form.png)
-
-*Form login with username, password, and Login highlighted.*
+> _Screenshot pending: `login-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### After a successful login
 

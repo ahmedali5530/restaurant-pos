@@ -74,7 +74,7 @@ test('allows small NTP jitter within tolerance', () => {
   resetProcessAnchor(t1.getTime());
   observeClock({ now: t1 });
 
-  // 2 minutes behind — within 5 minute tolerance
+  // 2 minutes behind — within skew tolerance
   const slightlyBehind = new Date(t1.getTime() - 2 * 60 * 1000);
   resetProcessAnchor(slightlyBehind.getTime());
   const result = observeClock({ now: slightlyBehind });
@@ -91,14 +91,22 @@ test('detects local clock behind trusted CRM Date', () => {
   assert.equal(result.reason, 'clock_behind_server');
 });
 
-test('uses CRM Date to raise watermark when within tolerance', () => {
+test('does not let CRM Date pull watermark ahead of local', () => {
   const { observeClock, loadWatermark, resetProcessAnchor } = clock();
   const local = new Date('2026-11-28T12:00:00Z');
   resetProcessAnchor(local.getTime());
-  // 2 minutes ahead — within skew tolerance, raises watermark to server time
+  // Server a few minutes ahead — within skew tolerance; watermark stays at local
   const server = new Date('2026-11-28T12:02:00Z');
   const result = observeClock({ now: local, trustedUtc: server });
   assert.equal(result.ok, true);
-  assert.equal(loadWatermark().watermark_utc, '2026-11-28T12:02:00.000Z');
+  assert.equal(loadWatermark().watermark_utc, '2026-11-28T12:00:00.000Z');
+  assert.equal(loadWatermark().trusted_utc, '2026-11-28T12:02:00.000Z');
   assert.equal(loadWatermark().source, 'crm');
+});
+
+test('default skew tolerance is 30 minutes when env unset', () => {
+  delete process.env.LICENSE_CLOCK_SKEW_TOLERANCE_MS;
+  delete require.cache[require.resolve('./clock')];
+  const { skewToleranceMs } = require('./clock');
+  assert.equal(skewToleranceMs(), 30 * 60 * 1000);
 });

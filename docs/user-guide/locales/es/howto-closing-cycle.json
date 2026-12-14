@@ -1,0 +1,30 @@
+{
+  "title": "Cómo: Ciclo de cierre",
+  "intro": "Set business-day cycle and number policy, operate the day, then complete Closing.",
+  "sections": [
+    {
+      "id": "step-settings",
+      "title": "Paso 1 — Cycle and number policy",
+      "steps": [
+        "Settings → Closing cycle — set start/end for overnight venues.",
+        "Settings → Number policy — invoice sequences.",
+        "Save both."
+      ],
+      "image": "howto-closing-settings.png",
+      "caption": "Closing cycle and number policy.",
+      "fields": []
+    },
+    {
+      "id": "step-complete",
+      "title": "Paso 2 — Operate and complete Closing",
+      "steps": [
+        "Sell through the business day.",
+        "Abra Cierre — count cash, expenses, payments.",
+        "Save draft or Complete when balanced."
+      ],
+      "image": "howto-closing-complete.png",
+      "caption": "Closing complete actions.",
+      "fields": []
+    }
+  ]
+}

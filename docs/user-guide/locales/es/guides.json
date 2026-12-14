@@ -1,6 +1,6 @@
 {
   "title": "Documentación POSR",
-  "intro": "Guías por rol para POSR. Elija la guía que coincida con su trabajo: personal de sala, gerente, inventario, contabilidad, RR. HH. o administrador.",
+  "intro": "Guías por rol para POSR. Elija la guía de su puesto: personal de sala, gerente, inventario, cuentas, RR. HH., administrador o guías prácticas.",
   "toc": "Guías",
   "openGuide": "Abrir guía",
   "statusReady": "Lista",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Guía del administrador",
       "intro": "Configuración del local: Gestión, integraciones y ajustes avanzados."
+    },
+    "howto": {
+      "title": "Guía práctica",
+      "intro": "Recetas de configuración de extremo a extremo que abarcan Manage, Ajustes y pantallas del día a día."
     }
   }
 }

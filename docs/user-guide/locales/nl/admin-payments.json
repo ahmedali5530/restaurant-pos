@@ -50,145 +50,189 @@
     },
     {
       "id": "payment-type-form",
-      "title": "Betaaltypeformulier",
-      "intro": "Lokaal en Remote Stripe, PayPal.",
+      "title": "Payment type form",
+      "intro": "Payment types include local methods and Remote gateway types that delegate to Stripe, PayPal, etc.",
       "steps": [
-        "Admin → Betalingen → Types.",
-        "Naam, prioriteit, type.",
-        "Remote: gateway, modus, keys.",
-        "Opslaan."
+        "Open Admin → Payments → Types.",
+        "Add name, priority, and type (Cash, Card, Remote, …).",
+        "For Remote: pick gateway provider, mode (test/live), and API keys.",
+        "Optionally link tax and automatic discounts.",
+        "Save — type appears on payment screen and table restrictions."
       ],
       "image": "admin-payments-type-form.png",
-      "caption": "Formulier remote gateway.",
+      "caption": "Payment type form with remote gateway.",
       "fields": [
         {
-          "name": "Naam",
-          "effect": "Label betaalknoppen."
+          "name": "Name",
+          "effect": "Label on payment screen buttons."
         },
         {
-          "name": "Prioriteit",
-          "effect": "Volgorde."
+          "name": "Priority",
+          "effect": "Sort order among payment methods."
         },
         {
           "name": "Type",
-          "effect": "Remote toont gateway."
+          "effect": "Behavior profile — choose Remote to enable gateway fields."
         },
         {
           "name": "Gateway provider",
-          "effect": "Stripe, PayPal etc."
+          "effect": "Stripe, PayPal, or other integrated processor."
         },
         {
-          "name": "Gateway modus",
-          "effect": "Test vs live."
+          "name": "Gateway mode",
+          "effect": "Test vs. live credentials."
         },
         {
           "name": "public_key",
-          "effect": "Client publishable key."
+          "effect": "Client-side or publishable API key for the gateway."
         },
         {
           "name": "secret_key",
-          "effect": "Server secret."
+          "effect": "Server-side secret used to capture charges."
         },
         {
           "name": "webhook_secret",
-          "effect": "Valideert callbacks."
+          "effect": "Validates asynchronous payment callbacks."
         },
         {
           "name": "client_id / client_secret",
-          "effect": "OAuth gateways."
+          "effect": "OAuth-style gateways that use paired credentials."
         },
         {
           "name": "merchant_id / integrity_salt",
-          "effect": "Merchant velden."
+          "effect": "Provider-specific merchant and hash fields."
         },
         {
-          "name": "Belasting",
-          "effect": "Standaard belastingregel."
+          "name": "Tax",
+          "effect": "Default tax rule applied when this type is used."
         },
         {
-          "name": "Kortingen",
-          "effect": "Auto-regels."
+          "name": "Discounts",
+          "effect": "Auto-applied discount rules tied to the payment method."
         }
       ]
     },
     {
       "id": "tax-form",
-      "title": "Belastingformulier",
+      "title": "Tax form",
       "steps": [
-        "Betalingen → Belastingen.",
-        "Naam, tarief, inclusief/exclusief.",
-        "Opslaan."
+        "Open Payments → Taxes.",
+        "Define name, rate, and inclusive/exclusive behavior.",
+        "Save — assign to payment types or order defaults."
       ],
       "image": "admin-payments-tax-form.png",
-      "caption": "Belastingformulier.",
+      "caption": "Tax form.",
       "fields": [
         {
-          "name": "Naam",
-          "effect": "Label bon."
+          "name": "Name",
+          "effect": "Tax label on receipts."
         },
         {
-          "name": "Tarief",
-          "effect": "Percentage belastbaar."
+          "name": "Rate",
+          "effect": "Percentage applied to taxable amounts."
         },
         {
-          "name": "Inclusief",
-          "effect": "Indien true, in prijs."
+          "name": "Inclusive",
+          "effect": "When true, tax is embedded in displayed prices."
         }
       ]
     },
     {
       "id": "order-type-form",
-      "title": "Ordertypeformulier",
+      "title": "Order type form",
       "steps": [
-        "Betalingen → Ordertypes.",
-        "Naam en flags.",
-        "Opslaan."
+        "Open Payments → Order types.",
+        "Set name and behavior flags (dine-in, takeaway, delivery).",
+        "Save — used on tables, POS, and reporting."
       ],
       "image": "admin-payments-order-type-form.png",
-      "caption": "Ordertypeformulier.",
+      "caption": "Order type form.",
       "fields": [
         {
-          "name": "Naam",
-          "effect": "Type op bonnen."
+          "name": "Name",
+          "effect": "Order type shown on checks and filters."
         },
         {
-          "name": "Prioriteit",
-          "effect": "Volgorde selectors."
+          "name": "Priority",
+          "effect": "Sort order in selectors."
         },
         {
-          "name": "Standaard",
-          "effect": "Vooraf geselecteerd nieuw."
+          "name": "Default",
+          "effect": "Pre-selected type for new orders when applicable."
         }
       ]
     },
     {
       "id": "extra-form",
-      "title": "Extra (servicekosten) formulier",
-      "intro": "Voegt automatische toeslagen toe.",
+      "title": "Extra (service charge) form",
+      "intro": "Extras add automatic surcharges (service charge, coperto) by payment or order context.",
       "steps": [
-        "Betalingen → Extras.",
-        "Naam en bedrag/tarief.",
-        "Toepassingsregels.",
-        "Opslaan."
+        "Open Payments → Extras.",
+        "Name the charge and set amount or percent.",
+        "Configure when it applies (order type, payment type, etc.).",
+        "Save — qualifying orders include the surcharge."
       ],
       "image": "admin-payments-extra-form.png",
-      "caption": "Toeslagformulier.",
+      "caption": "Extra surcharge form.",
       "fields": [
         {
-          "name": "Naam",
-          "effect": "Label gastbon."
+          "name": "Name",
+          "effect": "Surcharge label on guest receipt."
         },
         {
-          "name": "Bedrag / tarief",
-          "effect": "Vast of procent."
+          "name": "Amount / rate",
+          "effect": "Fixed currency or percent of eligible total."
         },
         {
-          "name": "Belastbaar",
-          "effect": "BTW op toeslag."
+          "name": "Taxable",
+          "effect": "Whether tax is calculated on the surcharge."
         },
         {
-          "name": "Auto-toepassen regels",
-          "effect": "Ordertype/betaaltype."
+          "name": "Auto apply rules",
+          "effect": "Links to order types, payment types, or floors."
+        }
+      ]
+    },
+    {
+      "id": "points-type",
+      "title": "Punten betaaltype",
+      "steps": [
+        "Open Manage → Betaaltypes → Add.",
+        "Set kind to Punten and configure conversion / naming.",
+        "Save — Punten appears on Payment and Snelle bestelling."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "Betaaltype form with Punten kind.",
+      "fields": [
+        {
+          "name": "Kind: Punten",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "Remote gateway credentials",
+      "intro": "Remote kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "Voeg toe or edit a betaaltype with kind Remote.",
+        "Kies gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "Remote betaaltype credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "Remote adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the betaaltype."
         }
       ]
     }

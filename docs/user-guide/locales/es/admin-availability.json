@@ -1,0 +1,28 @@
+{
+  "title": "Disponibilidad de artículos",
+  "intro": "Manage → Disponibilidad controls sold-out state and sale limits for dishes (and modifier options on a parent dish). Staff Settings can also surface availability shortcuts.",
+  "sections": [
+    {
+      "id": "panel",
+      "title": "Disponibilidad panel",
+      "steps": [
+        "Abra Manage → Disponibilidad.",
+        "Find a dish and set Available / Unavailable or a remaining sale limit.",
+        "Save so Menu and Pedido rápido hide or cap the item immediately after cache refresh.",
+        "For modifier-level limits, edit the dish form → modifier availability on that parent dish."
+      ],
+      "image": "admin-availability.png",
+      "caption": "Disponibilidad maintenance panel.",
+      "fields": [
+        {
+          "name": "Available",
+          "effect": "Dish can be sold; when off, POS shows unavailable."
+        },
+        {
+          "name": "Sale limit",
+          "effect": "Maximum remaining units that can be sold today (or until reset)."
+        }
+      ]
+    }
+  ]
+}

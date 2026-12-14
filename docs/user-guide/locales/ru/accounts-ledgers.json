@@ -1,5 +1,5 @@
 {
-  "title": "Книги, прибыли и убытки, денежный поток",
+  "title": "Ledgers, P&L, and cash flow",
   "intro": "Review posted activity and period balances: general ledger detail, trial balance, and balance sheet.",
   "sections": [
     {
@@ -38,31 +38,75 @@
     },
     {
       "id": "profit-loss",
-      "title": "Прибыли и убытки",
-      "intro": "Отчёт о прибылях и убытках за период: выручка, себестоимость и расходы.",
+      "title": "Profit & loss",
+      "intro": "Income statement for the selected period: revenue, cost of sales, and operating expenses.",
       "steps": [
-        "Откройте Счета → P&L.",
-        "Задайте диапазон или период.",
-        "Разверните группы счетов.",
-        "Экспортируйте после закрытия периода."
+        "Open Accounts and the Profit & loss tab.",
+        "Set the date range or period to match your reporting cycle.",
+        "Expand account groups to review category totals.",
+        "Export or print when the period is closed."
       ],
       "image": "accounts-profit-loss.png",
-      "caption": "Вкладка P&L.",
+      "caption": "Profit & loss statement tab.",
       "fields": []
     },
     {
       "id": "cash-flow",
-      "title": "Движение денежных средств",
-      "intro": "Сводка операционных, инвестиционных и финансовых потоков за период.",
+      "title": "Cash flow",
+      "intro": "Summarizes cash movement from operations, investing, and financing for the period.",
       "steps": [
-        "Откройте вкладку Cash flow в Счетах.",
-        "Выберите тот же период, что и для других отчётов.",
-        "Проверьте opening, net change и closing cash.",
-        "Используйте вместе с P&L для cash vs. accrual."
+        "Open the Cash flow tab in Accounts.",
+        "Choose the same period used for other statements.",
+        "Review opening balance, net change, and closing cash position.",
+        "Use alongside P&L to explain cash vs. accrual differences."
       ],
       "image": "accounts-cash-flow.png",
-      "caption": "Вкладка cash flow.",
+      "caption": "Cash flow statement tab.",
       "fields": []
+    },
+    {
+      "id": "customer-statement",
+      "title": "Customer statement",
+      "intro": "AR statement for a customer account: opening balance, movements, closing balance.",
+      "steps": [
+        "Откройте Учёт → Customer statement.",
+        "Выберите account code / customer and date range.",
+        "Проверьте lines and print or export when needed."
+      ],
+      "image": "accounts-customer-statement.png",
+      "caption": "Customer statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Customer / AR account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Period for opening/closing balance and lines."
+        }
+      ]
+    },
+    {
+      "id": "supplier-statement",
+      "title": "Supplier statement",
+      "intro": "AP statement for a поставщик account.",
+      "steps": [
+        "Откройте Учёт → Supplier statement.",
+        "Выберите поставщик account and period.",
+        "Reconcile against vendor invoices and payments."
+      ],
+      "image": "accounts-supplier-statement.png",
+      "caption": "Supplier statement tab.",
+      "fields": [
+        {
+          "name": "Account",
+          "effect": "Supplier / AP account to statement."
+        },
+        {
+          "name": "Date range",
+          "effect": "Statement period."
+        }
+      ]
     }
   ]
 }

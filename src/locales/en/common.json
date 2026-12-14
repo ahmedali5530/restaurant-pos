@@ -116,6 +116,9 @@
     "syncFailed": "Sync failed: {{message}}",
     "syncFailedGeneric": "Sync failed — tap to retry"
   },
+  "ownOpenOrders": {
+    "notYours": "This open order belongs to another user"
+  },
   "lock": {
     "lockedBy": "Locked by {{name}}",
     "onlyUserCanLogin": "Only {{name}} can login now",

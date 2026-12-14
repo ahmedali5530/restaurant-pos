@@ -24,15 +24,18 @@ export const HrHolidays = () => {
     columnHelper.accessor("name", {header: t("columns.name")}),
     columnHelper.accessor("date", {
       header: t("columns.holidayDate"),
+      enableColumnFilter: false,
       cell: (info) => formatDisplayDate(info.getValue()),
     }),
     columnHelper.accessor("country_code", {header: t("columns.countryCode")}),
     columnHelper.accessor("is_recurring", {
       header: t("columns.isRecurring"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? t("columns.isRecurring") : "—"),
     }),
     columnHelper.accessor("is_active", {
       header: t("columns.isActive"),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() !== false ? t("status.employment.active") : t("status.employment.inactive")),
     }),
     columnHelper.accessor("id", {

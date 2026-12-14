@@ -39,6 +39,11 @@ import { printDuplicateKotForOrder } from "@/lib/kitchen/print-duplicate-kot.ts"
 import {useOrderCardHydrate} from "@/hooks/useOrderCardHydrate.ts";
 import {fetchOrderFull} from "@/lib/order-fetch.ts";
 import {toast} from "sonner";
+import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {
+  canAccessOpenOrder,
+  getOwnOpenOrderBlockedMessage,
+} from "@/lib/own-open-orders.guard.ts";
 
 interface Props {
   order: OrderModel
@@ -63,6 +68,8 @@ export const OrderBox = ({
   const db = useDB();
   const [page] = useAtom(appPage);
   const [enforcement] = useAtom(closingEnforcementAtom);
+  const {enabled: showOnlyOwnOpenOrders} = useShowOnlyOwnOpenOrders();
+  const currentUserId = page?.user?.id != null ? String(page.user.id) : '';
   const mutationsBlocked = enforcement.orderMutationsBlocked;
   const {rootRef, displayOrder: order, cardReady, hydrateError, retryHydrate} = useOrderCardHydrate(snapshot);
   const [paymentOrder, setPaymentOrder] = useState<OrderModel | null>(null);
@@ -123,9 +130,20 @@ export const OrderBox = ({
     }
   };
 
+  const assertOwnOpenOrderOrToast = (target: OrderModel): boolean => {
+    if (canAccessOpenOrder(target, currentUserId, showOnlyOwnOpenOrders)) {
+      return true;
+    }
+    toast.error(getOwnOpenOrderBlockedMessage());
+    return false;
+  };
+
   /** Open pay modal on the card snapshot; refresh from Dexie/Surreal in the background. */
   const openPayment = () => {
     const initial = (cardReady ? order : snapshot) as OrderModel;
+    if (!assertOwnOpenOrderOrToast(initial)) {
+      return;
+    }
     setPaymentOrder(initial);
     const openId = String(snapshot.id);
     void fetchOrderFull(db, snapshot.id)
@@ -258,6 +276,7 @@ export const OrderBox = ({
                 disabled={!cardReady}
                 onChange={() => {
                   if (!cardReady) return;
+                  if (!assertOwnOpenOrderOrToast(order)) return;
                   if (mergingOrderIds.includes(order.id.toString())) {
                     onMergeSelect?.(order, false);
                   } else {
@@ -291,6 +310,7 @@ export const OrderBox = ({
 
                   if (key === 'split_by_seats' && hasSeats) {
                     protectAction(() => {
+                      if (!assertOwnOpenOrderOrToast(order)) return;
                       void withFullOrder(() => setSplitBySeats(true));
                     }, {
                       module: 'orders.split_by_seats',
@@ -303,6 +323,7 @@ export const OrderBox = ({
 
                   if (key === 'split_by_items') {
                     protectAction(() => {
+                      if (!assertOwnOpenOrderOrToast(order)) return;
                       void withFullOrder(() => setSplitByManually(true));
                     }, {
                       module: 'orders.split_by_items',
@@ -315,6 +336,7 @@ export const OrderBox = ({
 
                   if (key === 'split_by_amount') {
                     protectAction(() => {
+                      if (!assertOwnOpenOrderOrToast(order)) return;
                       void withFullOrder(() => setSplitByAmount(true));
                     }, {
                       module: 'orders.split_by_amount',
@@ -327,6 +349,7 @@ export const OrderBox = ({
 
                   if (key === 'cancel') {
                     protectAction(() => {
+                      if (!assertOwnOpenOrderOrToast(order)) return;
                       void withFullOrder(() => setCancelOrderOpen(true));
                     }, {
                       module: 'orders.cancel',
@@ -342,6 +365,7 @@ export const OrderBox = ({
                   if (key === 'merge') {
                     protectAction(() => {
                       if (!cardReady) return;
+                      if (!assertOwnOpenOrderOrToast(order)) return;
                       onMergeSelect?.(order, true);
                     }, {
                       module: 'orders.merge',
@@ -354,6 +378,7 @@ export const OrderBox = ({
 
                   if (key === 'refund') {
                     protectAction(() => {
+                      if (!assertOwnOpenOrderOrToast(order)) return;
                       void withFullOrder(() => setRefundOrderOpen(true));
                     }, {
                       module: 'orders.refund',

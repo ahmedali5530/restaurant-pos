@@ -1,6 +1,6 @@
 {
   "title": "Documentação POSR",
-  "intro": "Guias por função no POSR. Escolha o guia do seu papel: atendimento, gerente, estoque, contas, RH ou administrador.",
+  "intro": "Guias por função no POSR. Escolha o guia do seu papel: salão, gerente, estoque, contas, RH, administrador ou guias práticos.",
   "toc": "Guias",
   "openGuide": "Abrir guia",
   "statusReady": "Pronto",
@@ -31,6 +31,10 @@
     "admin": {
       "title": "Guia do administrador",
       "intro": "Configuração do estabelecimento: Manage, integrações e definições avançadas."
+    },
+    "howto": {
+      "title": "Guia prático",
+      "intro": "Receitas de configuração de ponta a ponta que abrangem Manage, Configurações e telas do dia a dia."
     }
   }
 }

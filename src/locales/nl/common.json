@@ -116,6 +116,9 @@
     "syncFailed": "Synchronisatie mislukt: {{message}}",
     "syncFailedGeneric": "Synchronisatie mislukt — tik om opnieuw te proberen"
   },
+  "ownOpenOrders": {
+    "notYours": "Deze openstaande order hoort bij een andere gebruiker"
+  },
   "lock": {
     "lockedBy": "Vergrendeld door {{name}}",
     "onlyUserCanLogin": "Alleen {{name}} kan nu inloggen",

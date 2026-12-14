@@ -8,9 +8,7 @@ Define batch recipes, run production to consume inputs and create outputs, and r
 2. Browse active recipes with batch size and output items.
 3. Add or edit recipes that drive kitchen prep and costing.
 
-![Recipes maintenance tab.](images/en/inventory-recipes.png)
-
-*Recipes maintenance tab.*
+> _Screenshot pending: `inventory-recipes.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Recipe form
 
@@ -32,9 +30,7 @@ A recipe defines input items, output yields, and how cost is allocated across ou
 - **Output items** — Items produced, with yield % and which output is primary.
 - **Is active** — Inactive recipes are hidden from new production runs.
 
-![Recipe form with inputs and outputs.](images/en/inventory-recipe-form.png)
-
-*Recipe form with inputs and outputs.*
+> _Screenshot pending: `inventory-recipe-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Production runs
 
@@ -42,9 +38,7 @@ A recipe defines input items, output yields, and how cost is allocated across ou
 2. Start a new batch from an active recipe.
 3. Preview scaled ingredients, then complete to post inventory movements.
 
-![Production tab with batch list.](images/en/inventory-production.png)
-
-*Production tab with batch list.*
+> _Screenshot pending: `inventory-production.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Production batch form
 
@@ -65,9 +59,7 @@ Completing a batch deducts inputs and adds outputs at the chosen location.
 - **Update item cost** — When checked, recalculates output item cost from batch totals.
 - **Notes** — Free-text note stored on the production record.
 
-![Production batch form with preview.](images/en/inventory-production-form.png)
-
-*Production batch form with preview.*
+> _Screenshot pending: `inventory-production-form.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Production history
 
@@ -75,6 +67,4 @@ Completing a batch deducts inputs and adds outputs at the chosen location.
 2. Filter by date, recipe, or location.
 3. Open a row to view inputs, outputs, and who posted the batch.
 
-![Production history list.](images/en/inventory-production-history.png)
-
-*Production history list.*
+> _Screenshot pending: `inventory-production-history.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

@@ -5,6 +5,9 @@ import {DateInput, getAppTimezone, toJsDate} from "@/lib/datetime.ts";
 
 export const CLOSING_CYCLE_KEY = "closing_cycle";
 
+/** Dispatched after Settings → Closing cycle is saved so enforcement reloads immediately. */
+export const CLOSING_CYCLE_CHANGED_EVENT = "posr:closing-cycle-changed";
+
 export type ClosingCycleConfig = {
   enabled: boolean;
   startHour: number;
@@ -13,7 +16,7 @@ export type ClosingCycleConfig = {
   endMinute: number;
 };
 
-type ClosingCycleValues = {
+export type ClosingCycleValues = {
   enabled?: boolean;
   start_time?: string;
   end_time?: string;
@@ -129,8 +132,9 @@ export const getLastCycleEndTime = (
     return null;
   }
 
-  const nowDt = DateTime.fromJSDate(now);
-  const windowStart = DateTime.fromJSDate(window.date_from);
+  const timezone = getAppTimezone();
+  const nowDt = DateTime.fromJSDate(now, {zone: timezone});
+  const windowStart = DateTime.fromJSDate(window.date_from, {zone: timezone});
 
   if (nowDt < windowStart) {
     const endOnStartDay = windowStart.set({
@@ -152,7 +156,25 @@ export const getLastCycleEndTime = (
     return endOnStartDay.minus({days: 1}).toJSDate();
   }
 
-  return DateTime.fromJSDate(window.date_to).toJSDate();
+  return DateTime.fromJSDate(window.date_to, {zone: timezone}).toJSDate();
+};
+
+/** Next cycle open time after the pointer window (gap → today's start; inside → tomorrow's). */
+export const getNextCycleStartTime = (
+  config: ClosingCycleConfig,
+  now: Date = new Date()
+): Date => {
+  const timezone = getAppTimezone();
+  const window = getActiveClosingWindowFromConfig(config, now);
+  return DateTime.fromJSDate(window.date_from, {zone: timezone})
+    .plus({days: 1})
+    .set({
+      hour: config.startHour,
+      minute: config.startMinute,
+      second: 0,
+      millisecond: 0,
+    })
+    .toJSDate();
 };
 
 export const formatClosingCycleTime = (date: Date): string => {
@@ -265,7 +287,11 @@ export const getAutoCloseCycleStateFromDb = async (
 export const closingCycleConfigFromSetting = (
   setting: Setting | null | undefined
 ): ClosingCycleConfig => {
-  const values = (setting?.values ?? {}) as ClosingCycleValues;
+  if (!setting) {
+    return {...DEFAULT_CLOSING_CYCLE_CONFIG};
+  }
+
+  const values = (setting.values ?? {}) as ClosingCycleValues;
   const {hour: startHour, minute: startMinute} = parseHHMM(
     values.start_time ?? DEFAULT_START_TIME,
     DEFAULT_START_TIME
@@ -276,7 +302,8 @@ export const closingCycleConfigFromSetting = (
   );
 
   return {
-    enabled: values.enabled ?? DEFAULT_CLOSING_CYCLE_CONFIG.enabled,
+    // Strict true — non-boolean junk from old checkbox saves must not toggle the cycle.
+    enabled: values.enabled === true,
     startHour,
     startMinute,
     endHour,
@@ -308,11 +335,40 @@ export const loadClosingCycleConfigFromCatalog = async (): Promise<{
   const {getCatalogTable} = await import("@/infrastructure/pos-store/catalog.ts");
   const rows = await getCatalogTable<Setting>(Tables.settings);
   const setting =
-    rows.find((row) => row?.key === CLOSING_CYCLE_KEY && row?.is_global === true) ?? null;
+    rows.find(
+      (row) =>
+        String(row?.key) === CLOSING_CYCLE_KEY &&
+        (row?.is_global === true || row?.is_global == null),
+    ) ?? null;
   return {
     setting,
     config: closingCycleConfigFromSetting(setting),
   };
+};
+
+/** Write closing-cycle settings into Dexie catalog so offline FOH gates match Surreal. */
+export const upsertClosingCycleConfigLocal = async (payload: {
+  id?: unknown;
+  values: ClosingCycleValues;
+}): Promise<void> => {
+  const {getPosStoreDatabase} = await import("@/infrastructure/pos-store/db.ts");
+  const db = getPosStoreDatabase();
+  const id = payload.id != null ? String(payload.id) : `setting:closing_cycle`;
+  const record = {
+    id,
+    key: CLOSING_CYCLE_KEY,
+    is_global: true,
+    values: {
+      enabled: payload.values.enabled === true,
+      start_time: payload.values.start_time,
+      end_time: payload.values.end_time,
+    },
+  };
+  await db.catalog.put({
+    id,
+    table: Tables.settings,
+    payload: record,
+  });
 };
 
 export const getActiveClosingWindowFromDb = async (db: DBLike, now: Date = new Date()): Promise<ClosingCycleWindow> => {

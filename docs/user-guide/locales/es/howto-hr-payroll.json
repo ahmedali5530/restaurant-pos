@@ -1,0 +1,29 @@
+{
+  "title": "Cómo: De contratación a nómina",
+  "intro": "Cost center → empleado → pay profile/rules → asistencia → nómina period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "Paso 1 — Organization and empleado",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → Agregue with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "Paso 2 — Attendance to nómina run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

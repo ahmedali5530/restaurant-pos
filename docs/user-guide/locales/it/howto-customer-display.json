@@ -1,0 +1,28 @@
+{
+  "title": "Come fare: Display cliente",
+  "intro": "Abilita customer display in Settings, launch/pair the second screen, show live cart totals.",
+  "sections": [
+    {
+      "id": "step-enable",
+      "title": "Passo 1 — Settings and ads",
+      "steps": [
+        "Settings → Display cliente → enable, configure idle ads.",
+        "Copy URL di abbinamento."
+      ],
+      "image": "howto-cd-settings.png",
+      "caption": "Display cliente settings.",
+      "fields": []
+    },
+    {
+      "id": "step-pair",
+      "title": "Passo 2 — Pair and show cart",
+      "steps": [
+        "Open URL di abbinamento on the second browser/monitor.",
+        "Aggiungi items on POS — display updates lines and total."
+      ],
+      "image": "howto-cd-paired.png",
+      "caption": "Paired customer display with live cart.",
+      "fields": []
+    }
+  ]
+}

@@ -10,7 +10,8 @@
   },
   "guard": {
     "punchDisabled": "O lançamento está desativado até que o ciclo atual seja fechado ou o fechamento do ciclo atual seja excluído.",
-    "cycleEnded": "O ciclo de fechamento terminou às {{time}}. Conclua o fechamento do dia se ainda não foi feito."
+    "cycleEnded": "O ciclo de fechamento terminou às {{time}}. Conclua o fechamento do dia se ainda não foi feito.",
+    "betweenCycles": "Entre ciclos de fechamento. A tomada de pedidos retoma às {{time}}."
   },
   "window": {
     "cycle": "Ciclo",

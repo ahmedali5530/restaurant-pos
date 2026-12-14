@@ -1,0 +1,19 @@
+{
+  "title": "تنبيهات الأمان",
+  "intro": "Manage → تنبيهات الأمان lists sensitive actions (voids, refunds, overrides) for audit. Filter by date and user to investigate incidents.",
+  "sections": [
+    {
+      "id": "panel",
+      "title": "تنبيهات الأمان panel",
+      "steps": [
+        "افتح الإدارة → تنبيهات الأمان.",
+        "Filter by date range, user, or alert type.",
+        "Open a row to see context (order, amount, reason).",
+        "Use findings with Reports and Orders history for follow-up."
+      ],
+      "image": "admin-security-alerts.png",
+      "caption": "تنبيهات الأمان list.",
+      "fields": []
+    }
+  ]
+}

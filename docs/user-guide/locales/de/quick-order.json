@@ -1,0 +1,85 @@
+{
+  "title": "Schnellbestellung",
+  "intro": "Schnellbestellung (/quick) is a counter-style selling screen: scan barcodes or browse items, build a cart, and pay without a floor plan. Use it for liquor stores, bakeries, and retail-style venues.",
+  "sections": [
+    {
+      "id": "open",
+      "title": "Open Schnellbestellung",
+      "intro": "Open from the sidebar when the quick module is enabled for your build and role.",
+      "steps": [
+        "Melden Sie sich an with a user that can access Schnellbestellung.",
+        "Tippen Sie auf Schnellbestellung in the sidebar (or go to /quick).",
+        "The screen shows scan status, browse catalog, cart, and checkout."
+      ],
+      "image": "quick-order-overview.png",
+      "caption": "Schnellbestellung screen with scan, browse, and cart.",
+      "fields": []
+    },
+    {
+      "id": "scan",
+      "title": "Barcode scan",
+      "intro": "USB wedge scanners type into the scan field. PLU, quantity, and scale barcodes are supported when configured.",
+      "steps": [
+        "Keep focus in the scan input (it refocuses after each scan).",
+        "Scan a product barcode or enter a PLU and press Enter.",
+        "Use quantity prefixes or scale barcodes when your venue uses them (see Settings → Scale barcode).",
+        "Prüfen Sie scan status for the last code and any unknown-PLU warnings."
+      ],
+      "image": "quick-order-scan.png",
+      "caption": "Scan status and barcode input.",
+      "fields": [
+        {
+          "name": "Scan input",
+          "effect": "Receives wedge scanner keystrokes; resolves dish by barcode/PLU and adds to cart."
+        },
+        {
+          "name": "Last scan",
+          "effect": "Shows the most recent code for troubleshooting mis-scans."
+        }
+      ]
+    },
+    {
+      "id": "browse",
+      "title": "Browse catalog",
+      "intro": "When scanning is not enough, browse categories and dishes like a simplified menu.",
+      "steps": [
+        "Expand Browse if it is collapsed.",
+        "Pick a category, then tap a dish to add it.",
+        "Modifiers open when the dish requires them; complete the modal to add the line."
+      ],
+      "image": "quick-order-browse.png",
+      "caption": "Browse panel for tap-to-add dishes.",
+      "fields": []
+    },
+    {
+      "id": "cart-pay",
+      "title": "Cart and quick checkout",
+      "intro": "The cart lists lines with qty edits. Quick checkout settles with a Zahlungsart without the full payment editor.",
+      "steps": [
+        "Adjust quantities on cart lines as needed.",
+        "Wählen Sie a Zahlungsart and amount in the quick checkout panel.",
+        "Tippen Sie auf Schließen Sie ab to settle, or open full Payment when you need tax/Rabatt/tip editors."
+      ],
+      "image": "quick-order-cart.png",
+      "caption": "Schnellbestellung cart and checkout panel.",
+      "fields": [
+        {
+          "name": "Zahlungsart",
+          "effect": "Tender method for this sale (Cash, Card, Punkte, Remote when configured)."
+        },
+        {
+          "name": "Amount",
+          "effect": "Tendered amount; change shows when overpaid on cash-like types."
+        },
+        {
+          "name": "Complete",
+          "effect": "Posts the sale and clears the cart for the next guest."
+        },
+        {
+          "name": "Full payment",
+          "effect": "Opens the standard payment screen for advanced adjustments."
+        }
+      ]
+    }
+  ]
+}

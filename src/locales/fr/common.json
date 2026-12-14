@@ -116,6 +116,9 @@
     "syncFailed": "Échec de la synchronisation : {{message}}",
     "syncFailedGeneric": "Échec de la synchronisation — appuyez pour réessayer"
   },
+  "ownOpenOrders": {
+    "notYours": "Cette commande ouverte appartient à un autre utilisateur"
+  },
   "lock": {
     "lockedBy": "Verrouillé par {{name}}",
     "onlyUserCanLogin": "Seul {{name}} peut se connecter pour le moment",

@@ -109,7 +109,8 @@ export const AdminPrinters = () => {
       header: t('columns.path')
     }),
     columnHelper.accessor("port", {
-      header: t('columns.port')
+      header: t('columns.port'),
+      enableColumnFilter: false,
     }),
     // columnHelper.accessor("priority", {
     //   header: t('columns.priority')

@@ -15,11 +15,11 @@ const { rows, first, toRecord } = require('../sync-store');
 const syncService = require('../sync-service');
 const { getCatalog, invalidateCatalog, kitchenStagesForDish, idOf } = require('./catalog');
 const { priceLine, summarize, round2 } = require('./pricing');
+const { applyAutoDiscounts, validateCoupon, finalizePayable } = require('./pricing-extras');
 const payments = require('./payment-client');
 
 const TERMINAL_ID = 'self-order';
 const SETTINGS_KEY = 'self_order';
-const ONLINE_GATEWAYS = ['stripe', 'paypal'];
 const THEME_BRANDS = ['classic', 'ocean', 'forest', 'cream', 'ruby', 'sapphire', 'custom'];
 const THEME_MODES = ['light', 'dark', 'system'];
 const MAX_LINES = 50;
@@ -226,11 +226,49 @@ async function resolveTable(db, token) {
 
 /* ------------------------------------------------------------ payment types */
 
+/** Bare record key so `payment_type:cash` and `cash` compare equal. */
+function paymentTypeKey(id) {
+  let raw = String(id ?? '').trim();
+  if (!raw) return '';
+  if (raw.includes(':')) raw = raw.slice(raw.indexOf(':') + 1);
+  if (raw.startsWith('⟨') && raw.endsWith('⟩')) raw = raw.slice(1, -1);
+  return raw;
+}
+
+function mapPaymentTypeTax(tax) {
+  if (tax == null || tax === '') return null;
+  // Unfetched link is just a record id; caller may resolve rate later.
+  if (typeof tax !== 'object') {
+    const id = paymentTypeKey(tax) ? idOf(tax) : '';
+    return id ? { id: paymentTypeKey(tax) || idOf(tax), name: 'Tax', rate: null } : null;
+  }
+  const id = paymentTypeKey(tax.id) || idOf(tax.id);
+  if (!id) return null;
+  return {
+    id,
+    name: String(tax.name ?? 'Tax'),
+    rate: tax.rate == null ? null : Number(tax.rate || 0),
+  };
+}
+
+function isRemotePaymentType(pt) {
+  return String(pt?.type || '').toLowerCase() === 'remote' && !!pt?.gateway;
+}
+
+/** Client-facing gateway key used to branch guest payment UI. */
+function methodGateway(pt) {
+  if (isRemotePaymentType(pt)) return String(pt.gateway).toLowerCase();
+  // Cash / Card / Points (and any non-remote tender) settle without a payment intent.
+  return 'local';
+}
+
 async function loadPaymentTypes(db) {
+  // Avoid FETCH here — a bad tax link must not wipe the whole tender list for guests.
   return rows(
     await db.query(
-      `SELECT id, name, type, gateway, gateway_mode, priority FROM payment_type
-       WHERE deleted_at = NONE OR deleted_at = NULL ORDER BY priority ASC`,
+      `SELECT id, name, type, gateway, gateway_mode, priority, tax FROM payment_type
+       WHERE deleted_at = NONE OR deleted_at = NULL
+       ORDER BY priority ASC`,
     ),
   ).map((pt) => ({
     id: idOf(pt.id),
@@ -238,19 +276,92 @@ async function loadPaymentTypes(db) {
     type: String(pt.type ?? ''),
     gateway: pt.gateway ? String(pt.gateway).toLowerCase() : null,
     mode: pt.gateway_mode ? String(pt.gateway_mode) : null,
+    tax: mapPaymentTypeTax(pt.tax),
   }));
 }
 
 async function paymentMethods(db, settings) {
   const types = await loadPaymentTypes(db);
+  const selected = new Set((settings.paymentTypeIds || []).map(paymentTypeKey).filter(Boolean));
   const methods = types
-    .filter((pt) => settings.paymentTypeIds.includes(pt.id) && ONLINE_GATEWAYS.includes(pt.gateway))
-    .map((pt) => ({ id: pt.id, name: pt.name, gateway: pt.gateway }));
+    .filter((pt) => selected.has(paymentTypeKey(pt.id)))
+    .map((pt) => ({
+      id: pt.id,
+      name: pt.name,
+      gateway: methodGateway(pt),
+      type: pt.type,
+      requiresPhone: methodGateway(pt) === 'mpesa',
+    }));
   if (settings.testMode) {
-    const testType = types.find((pt) => pt.id === settings.testPaymentTypeId) ?? types[0];
-    if (testType) methods.push({ id: testType.id, name: `${testType.name} (test payment)`, gateway: 'test' });
+    const testKey = paymentTypeKey(settings.testPaymentTypeId);
+    const testType = types.find((pt) => paymentTypeKey(pt.id) === testKey) ?? types[0];
+    if (testType) {
+      methods.push({
+        id: testType.id,
+        name: `${testType.name} (test payment)`,
+        gateway: 'test',
+        type: testType.type,
+        requiresPhone: false,
+      });
+    }
   }
   return methods;
+}
+
+async function loadActiveDiscounts(db) {
+  return rows(
+    await db.query(
+      `SELECT * FROM discount WHERE (deleted_at = NONE OR deleted_at = NULL)
+       AND (is_active = true OR is_active = NONE OR is_active = NULL)`,
+    ),
+  ).map((d) => ({
+    ...d,
+    id: idOf(d.id),
+  }));
+}
+
+async function findCouponByCode(db, code) {
+  const needle = String(code || '').trim();
+  if (!needle) return null;
+  const row = first(
+    await db.query(
+      `SELECT * FROM coupon WHERE string::lowercase(code) = string::lowercase($code)
+       AND (deleted_at = NONE OR deleted_at = NULL) LIMIT 1`,
+      { code: needle },
+    ),
+  );
+  if (!row) return null;
+  return { ...row, id: idOf(row.id) };
+}
+
+async function countCouponRedemptions(db, couponId) {
+  const result = first(
+    await db.query(`SELECT count() AS c FROM coupon_redemption WHERE coupon = $coupon GROUP ALL`, {
+      coupon: toRecord('coupon', couponId),
+    }),
+  );
+  return Number(result?.c || 0);
+}
+
+async function loadTaxById(db, taxId) {
+  if (!taxId) return null;
+  const orderTax = first(await db.query(`SELECT id, name, rate FROM $id`, { id: toRecord('tax', taxId) }));
+  return orderTax
+    ? { id: idOf(orderTax.id), name: String(orderTax.name ?? 'Tax'), rate: Number(orderTax.rate || 0) }
+    : null;
+}
+
+async function resolveOrderTax(db, settings, paymentType) {
+  const fromPayment = paymentType?.tax || null;
+  if (fromPayment?.id) {
+    if (fromPayment.rate != null && !Number.isNaN(Number(fromPayment.rate))) {
+      return { id: fromPayment.id, name: fromPayment.name || 'Tax', rate: Number(fromPayment.rate || 0) };
+    }
+    const loaded = await loadTaxById(db, fromPayment.id);
+    if (loaded) return loaded;
+  }
+  if (!settings.orderTaxId) return null;
+  return loadTaxById(db, settings.orderTaxId);
 }
 
 /* ------------------------------------------------------------------- menu */
@@ -310,7 +421,7 @@ async function getPublicMenu(db, token) {
  * Validate the cart against the catalog and price it. Returns the order_item
  * rows (with kitchen stages) exactly as `buildOrderItemRows` would.
  */
-async function priceCart(db, settings, table, cartItems) {
+async function priceCart(db, settings, table, cartItems, orderTaxRow = null) {
   if (!Array.isArray(cartItems) || cartItems.length === 0) {
     throw new SelfOrderError(400, 'Your cart is empty.', 'EMPTY_CART');
   }
@@ -318,10 +429,13 @@ async function priceCart(db, settings, table, cartItems) {
 
   const catalog = await getCatalog(db, settings.timezone);
   const { allowedCat } = visibleCatalog(catalog, settings, table);
-  const orderTax = settings.orderTaxId
-    ? first(await db.query(`SELECT id, name, rate FROM $id`, { id: toRecord('tax', settings.orderTaxId) }))
-    : null;
-  const orderTaxRow = orderTax ? { id: idOf(orderTax.id), name: String(orderTax.name ?? 'Tax'), rate: Number(orderTax.rate || 0) } : null;
+  let resolvedTax = orderTaxRow;
+  if (!resolvedTax && settings.orderTaxId) {
+    const orderTax = first(await db.query(`SELECT id, name, rate FROM $id`, { id: toRecord('tax', settings.orderTaxId) }));
+    resolvedTax = orderTax
+      ? { id: idOf(orderTax.id), name: String(orderTax.name ?? 'Tax'), rate: Number(orderTax.rate || 0) }
+      : null;
+  }
   const categoryName = new Map(catalog.categories.map((c) => [c.id, c.name]));
 
   const lines = cartItems.map((raw, index) => {
@@ -346,7 +460,7 @@ async function priceCart(db, settings, table, cartItems) {
       return { group, chosen };
     });
     const allChosen = groups.flatMap((g) => g.chosen);
-    const pricing = priceLine(dish, quantity, allChosen, orderTaxRow);
+    const pricing = priceLine(dish, quantity, allChosen, resolvedTax);
     const comments = String(raw?.comments ?? '').trim().slice(0, 200) || undefined;
     const firstCategory = dish.categoryIds.find(allowedCat) ?? dish.categoryIds[0] ?? null;
 
@@ -399,7 +513,7 @@ async function priceCart(db, settings, table, cartItems) {
   });
 
   const totals = summarize(lines.map((l) => l.pricing));
-  return { lines, totals, orderTax: orderTaxRow, kitchens: catalog.kitchens };
+  return { lines, totals, orderTax: resolvedTax, kitchens: catalog.kitchens };
 }
 
 function publicQuote(priced, currency) {
@@ -409,7 +523,87 @@ function publicQuote(priced, currency) {
     subtotal: priced.totals.subtotal,
     taxes: priced.totals.taxRows.map((row) => ({ name: row.tax.name, rate: row.tax.rate, amount: row.amount })),
     taxAmount: priced.totals.taxAmount,
+    discountAmount: Number(priced.discountAmount || 0),
+    discounts: (priced.discountLines || []).map((d) => ({ name: d.name, amount: d.appliedAmount })),
+    couponAmount: Number(priced.couponAmount || 0),
+    couponCode: priced.couponCode || null,
     total: priced.totals.total,
+  };
+}
+
+/**
+ * Price cart with payment-type tax, auto discounts, and optional coupon.
+ * `paymentMethodId` may be omitted on early quote — then falls back to settings.orderTaxId.
+ */
+async function priceCartWithExtras(db, settings, table, body) {
+  const types = await loadPaymentTypes(db);
+  const methods = await paymentMethods(db, settings);
+  const methodId = String(body?.paymentMethodId || '');
+  const gatewayHint = body?.gateway != null ? String(body.gateway) : '';
+  const method =
+    methods.find((m) => m.id === methodId && (!gatewayHint || m.gateway === gatewayHint)) ||
+    methods.find((m) => m.id === methodId) ||
+    null;
+  const paymentType = method ? types.find((pt) => pt.id === method.id) : null;
+  const orderTaxRow = await resolveOrderTax(db, settings, paymentType);
+  const priced = await priceCart(db, settings, table, body?.items, orderTaxRow);
+
+  const now = new Date();
+  const itemsTotal = priced.totals.subtotal;
+  const discountLinesForEngine = priced.lines.map((line, index) => ({
+    dishId: line.dish.id,
+    categoryId: line.categoryId,
+    lineNet: line.pricing.lineNet,
+    orderItemId: `pending:${index}`,
+  }));
+
+  const rules = await loadActiveDiscounts(db);
+  const auto = applyAutoDiscounts(rules, {
+    now,
+    paymentTypeId: method?.id || null,
+    orderTypeId: settings.orderTypeId,
+    floorId: table.floorId,
+    itemsTotal,
+    lines: discountLinesForEngine,
+  });
+
+  let couponAmount = 0;
+  let couponCode = null;
+  let couponId = null;
+  const rawCode = String(body?.couponCode ?? '').trim();
+  if (rawCode) {
+    const coupon = await findCouponByCode(db, rawCode);
+    const redemptionCount = coupon ? await countCouponRedemptions(db, coupon.id) : 0;
+    const checked = validateCoupon(coupon, {
+      now,
+      itemsTotal,
+      discountAmount: auto.discountAmount,
+      blocksCoupon: auto.blocksCoupon,
+      redemptionCount,
+    });
+    if (!checked.ok) throw new SelfOrderError(400, checked.error, checked.code);
+    couponAmount = checked.amount;
+    couponCode = checked.code;
+    couponId = checked.couponId;
+  }
+
+  const { total } = finalizePayable({
+    subtotal: priced.totals.subtotal,
+    taxAmount: priced.totals.taxAmount,
+    discountAmount: auto.discountAmount,
+    couponAmount,
+  });
+
+  return {
+    ...priced,
+    method,
+    paymentType,
+    discountLines: auto.lines,
+    discountAmount: auto.discountAmount,
+    couponAmount,
+    couponCode,
+    couponId,
+    totals: { ...priced.totals, total },
   };
 }
 
@@ -417,7 +611,7 @@ async function quote(db, token, body) {
   const settings = await loadSettings(db);
   if (!settings.enabled) throw new SelfOrderError(403, 'Ordering from the table is not available right now.', 'DISABLED');
   const table = await resolveTable(db, token);
-  const priced = await priceCart(db, settings, table, body?.items);
+  const priced = await priceCartWithExtras(db, settings, table, body || {});
   return publicQuote(priced, settings.currency);
 }
 
@@ -479,18 +673,81 @@ function checkoutKeyFromRecord(record) {
   return id.includes(':') ? id.slice(id.indexOf(':') + 1) : id;
 }
 
+function toCustomerRecordId(raw) {
+  const key = keyPart(idOf(raw) || String(raw || ''));
+  return key ? `customer:${key}` : null;
+}
+
+async function findOrCreateCustomer(db, name, phone) {
+  const trimmed = String(name || '').trim().slice(0, 80);
+  const phoneTrim = String(phone || '').trim().slice(0, 32);
+  if (!trimmed && !phoneTrim) return null;
+
+  if (phoneTrim) {
+    const byPhone = first(
+      await db.query(
+        `SELECT id, name, phone FROM customer WHERE phone = $phone AND (deleted_at = NONE OR deleted_at = NULL) LIMIT 1`,
+        { phone: phoneTrim },
+      ),
+    );
+    if (byPhone) {
+      const customerId = toCustomerRecordId(byPhone.id);
+      if (trimmed && String(byPhone.name || '') !== trimmed) {
+        await db.query(`UPDATE $id MERGE { name: $name }`, {
+          id: toRecord('customer', customerId),
+          name: trimmed,
+        });
+      }
+      return { id: customerId, name: trimmed || String(byPhone.name || ''), phone: phoneTrim };
+    }
+  }
+
+  if (trimmed) {
+    const byName = first(
+      await db.query(
+        `SELECT id, name, phone FROM customer WHERE string::lowercase(name) = string::lowercase($name)
+         AND (deleted_at = NONE OR deleted_at = NULL) LIMIT 1`,
+        { name: trimmed },
+      ),
+    );
+    if (byName) {
+      const customerId = toCustomerRecordId(byName.id);
+      if (phoneTrim && !byName.phone) {
+        await db.query(`UPDATE $id MERGE { phone: $phone }`, {
+          id: toRecord('customer', customerId),
+          phone: phoneTrim,
+        });
+      }
+      return { id: customerId, name: trimmed, phone: phoneTrim || String(byName.phone || '') || null };
+    }
+  }
+
+  const key = randomKey();
+  const customerId = `customer:${key}`;
+  // Do not put `id` in CONTENT — CREATE $id already sets the record id (Surreal rejects both).
+  // customer is SCHEMAFULL: only defined fields (no created_at / deleted_at).
+  await db.query(`CREATE $id CONTENT $data`, {
+    id: toRecord('customer', key),
+    data: {
+      name: trimmed || phoneTrim,
+      phone: phoneTrim || null,
+      email: null,
+      address: null,
+      tags: ['QR Order'],
+    },
+  });
+  return { id: customerId, name: trimmed || phoneTrim, phone: phoneTrim || null };
+}
+
 async function startCheckout(db, token, body) {
   const settings = await loadSettings(db);
   if (!settings.enabled) throw new SelfOrderError(403, 'Ordering from the table is not available right now.', 'DISABLED');
   if (!settings.orderTypeId) throw new SelfOrderError(503, 'Table ordering is not fully set up yet. Please ask a staff member.', 'NOT_CONFIGURED');
   const table = await resolveTable(db, token);
-  const priced = await priceCart(db, settings, table, body?.items);
+  const priced = await priceCartWithExtras(db, settings, table, body || {});
   if (!(priced.totals.total > 0)) throw new SelfOrderError(400, 'The order total must be more than zero.', 'ZERO_TOTAL');
 
-  const methods = await paymentMethods(db, settings);
-  const methodId = String(body?.paymentMethodId || '');
-  const method = methods.find((m) => m.id === methodId && m.gateway === String(body?.gateway || ''))
-    ?? methods.find((m) => m.id === methodId);
+  const method = priced.method;
   if (!method) throw new SelfOrderError(400, 'Please choose a payment method.', 'NO_PAYMENT_METHOD');
 
   const idempotencyKey = String(body?.idempotencyKey ?? '').trim().slice(0, 64);
@@ -519,10 +776,17 @@ async function startCheckout(db, token, body) {
   const createdAt = new Date().toISOString();
   const { items, kitchens } = buildOrderRows(orderId, priced, createdAt);
   const customerName = String(body?.customerName ?? '').trim().slice(0, 60);
+  const customerPhone = String(body?.customerPhone ?? '').trim().slice(0, 32);
   const note = String(body?.notes ?? '').trim().slice(0, 300);
+  const customer = await findOrCreateCustomer(db, customerName, customerPhone);
+
+  const needsRemoteIntent = method.gateway !== 'test' && method.gateway !== 'local';
+  if (method.gateway === 'mpesa' && !customerPhone) {
+    throw new SelfOrderError(400, 'Please enter the phone number that will receive the M-Pesa prompt.', 'PHONE_REQUIRED');
+  }
 
   let intent = null;
-  if (method.gateway !== 'test') {
+  if (needsRemoteIntent) {
     intent = await payments.createIntent({
       gateway: method.gateway,
       amount: priced.totals.total,
@@ -530,6 +794,8 @@ async function startCheckout(db, token, body) {
       orderId,
       paymentTypeId: method.id,
       checkoutId,
+      customer: customerPhone || customerName ? { name: customerName || undefined, phone: customerPhone || undefined } : undefined,
+      returnUrl: String(body?.returnUrl || '').trim().slice(0, 500) || undefined,
     });
   }
 
@@ -542,6 +808,8 @@ async function startCheckout(db, token, body) {
         publishableKey: intent.gatewayPayload?.publishableKey ?? null,
         clientId: intent.gatewayPayload?.clientId ?? null,
         mode: intent.gatewayPayload?.mode ?? null,
+        paymentUrl: intent.paymentUrl ?? null,
+        gatewayPayload: intent.gatewayPayload ?? null,
       }
     : null;
 
@@ -562,9 +830,23 @@ async function startCheckout(db, token, body) {
       total: priced.totals.total,
       tax_amount: priced.totals.taxAmount,
       tax_rows: priced.totals.taxRows.map((row) => ({ tax: row.tax.id, amount: row.amount })),
+      discount_amount: priced.discountAmount || 0,
+      discount_rows: (priced.discountLines || []).map((d) => ({
+        discount: d.discountId,
+        name: d.name,
+        scope: d.scope,
+        value_type: d.valueType,
+        applied_amount: d.appliedAmount,
+        applied_rate: d.appliedRate ?? null,
+      })),
+      coupon_id: priced.couponId || null,
+      coupon_code: priced.couponCode || null,
+      coupon_amount: priced.couponAmount || 0,
       currency: settings.currency,
       timezone: settings.timezone,
       customer_name: customerName,
+      customer_phone: customerPhone || null,
+      customer: customer?.id ?? null,
       notes: note,
       items,
       kitchens,
@@ -643,10 +925,29 @@ async function submitToPos(db, checkout) {
   const opBase = `self-order:${checkout.id}`;
   const seqBase = Date.now() * 10;
   const tags = ['Normal', 'QR Order', ...(checkout.gateway === 'test' ? ['Test Payment'] : [])];
-  const notes = [
-    checkout.customer_name ? `QR order — ${checkout.customer_name}` : 'QR order',
-    checkout.notes,
-  ].filter(Boolean).join('\n');
+  const notes = [checkout.notes].filter(Boolean).join('\n') || 'QR order';
+  const engineDiscountAmount = Number(checkout.discount_amount || 0);
+  const couponAmount = Number(checkout.coupon_amount || 0);
+  const discountRows = (checkout.discount_rows || []).map((row, index) => ({
+    id: `order_discount:${keyPart(orderId)}_${keyPart(row.discount)}_${index}`,
+    order: orderId,
+    discount: String(row.discount),
+    name: row.name,
+    scope: row.scope || 'cart',
+    value_type: row.value_type || 'percent',
+    applied_amount: Number(row.applied_amount || 0),
+    applied_rate: row.applied_rate ?? null,
+    base_amount: Number(row.applied_amount || 0),
+    tax_treatment: 'tax_before_discount',
+    application_type: 'automatic',
+    reason: null,
+    reason_text: null,
+    applied_by: null,
+    order_items: [],
+    line_allocations: [],
+    created_at: paidAt,
+  }));
+  const primaryDiscount = discountRows[0]?.discount ?? null;
 
   const order = {
     id: orderId,
@@ -655,7 +956,7 @@ async function submitToPos(db, checkout) {
     floor: checkout.floor ?? null,
     table: checkout.table,
     order_type: checkout.order_type,
-    customer: null,
+    customer: checkout.customer ?? null,
     user: null,
     items: checkout.items.map((item) => item.id),
     tags,
@@ -665,7 +966,10 @@ async function submitToPos(db, checkout) {
     service_charge_amount: 0,
     service_charge_type: 'Percent',
     tax_amount: 0,
-    discount_amount: 0,
+    discount_amount: engineDiscountAmount,
+    discount_rate: discountRows[0]?.applied_rate ?? 0,
+    discount: primaryDiscount,
+    coupon: null,
     created_at: createdAt,
     updated_at: createdAt,
     deleted_at: null,
@@ -682,6 +986,13 @@ async function submitToPos(db, checkout) {
     amount: Number(row.amount),
   }));
   const paymentId = `order_payment:${orderKey}_self`;
+  const paymentComment =
+    checkout.gateway === 'test'
+      ? 'QR self-order (TEST payment — no money collected)'
+      : checkout.gateway === 'local'
+        ? `QR self-order (${checkout.payment_type})`
+        : `QR self-order via ${checkout.gateway} ${checkout.intent_id ?? ''}`.trim();
+
   const operations = [
     {
       operationType: 'CREATE_RECORD',
@@ -709,14 +1020,94 @@ async function submitToPos(db, checkout) {
         orderId,
         recordId: orderId,
         rows: taxRows,
-        data: { tax_amount: Number(checkout.tax_amount || 0), updated_at: paidAt, owner_heartbeat_at: paidAt },
+        data: {
+          tax_amount: Number(checkout.tax_amount || 0),
+          discount_amount: engineDiscountAmount,
+          discount_rate: discountRows[0]?.applied_rate ?? 0,
+          discount: primaryDiscount,
+          updated_at: paidAt,
+          owner_heartbeat_at: paidAt,
+        },
       },
     },
+  ];
+
+  let expectedVersion = 2;
+  if (discountRows.length) {
+    operations.push({
+      operationType: 'REPLACE_ORDER_RELATION',
+      aggregateType: 'order',
+      aggregateId: orderId,
+      expectedVersion,
+      payload: {
+        table: 'order_discount',
+        relation: 'order_discounts',
+        orderId,
+        recordId: orderId,
+        rows: discountRows,
+        data: {
+          discount_amount: engineDiscountAmount,
+          discount_rate: discountRows[0]?.applied_rate ?? 0,
+          discount: primaryDiscount,
+          updated_at: paidAt,
+          owner_heartbeat_at: paidAt,
+        },
+      },
+    });
+    expectedVersion += 1;
+  }
+
+  if (checkout.coupon_id && couponAmount > 0) {
+    const orderCouponId = `order_coupon:${orderKey}_${keyPart(checkout.coupon_id)}`;
+    operations.push({
+      operationType: 'CREATE_RECORD',
+      aggregateType: 'order',
+      aggregateId: orderId,
+      expectedVersion,
+      payload: {
+        table: 'order_coupon',
+        recordId: orderCouponId,
+        linkField: 'coupon',
+        data: {
+          id: orderCouponId,
+          order: orderId,
+          coupon: String(checkout.coupon_id),
+          discount: couponAmount,
+          created_at: paidAt,
+        },
+      },
+    });
+    expectedVersion += 1;
+
+    const redemptionId = `coupon_redemption:${orderKey}_${keyPart(checkout.coupon_id)}`;
+    operations.push({
+      operationType: 'CREATE_RECORD',
+      aggregateType: 'order',
+      aggregateId: orderId,
+      expectedVersion,
+      payload: {
+        table: 'coupon_redemption',
+        recordId: redemptionId,
+        data: {
+          id: redemptionId,
+          coupon: String(checkout.coupon_id),
+          order: orderId,
+          customer: checkout.customer ?? null,
+          user: null,
+          discount_amount: couponAmount,
+          created_at: paidAt,
+        },
+      },
+    });
+    expectedVersion += 1;
+  }
+
+  operations.push(
     {
       operationType: 'CREATE_PAYMENT',
       aggregateType: 'order',
       aggregateId: orderId,
-      expectedVersion: 2,
+      expectedVersion,
       payload: {
         table: 'order_payment',
         recordId: paymentId,
@@ -727,9 +1118,7 @@ async function submitToPos(db, checkout) {
           amount: Number(checkout.total),
           payable: Number(checkout.total),
           payment_type: checkout.payment_type,
-          comments: checkout.gateway === 'test'
-            ? 'QR self-order (TEST payment — no money collected)'
-            : `QR self-order via ${checkout.gateway} ${checkout.intent_id ?? ''}`.trim(),
+          comments: paymentComment,
           created_at: paidAt,
         },
       },
@@ -738,7 +1127,7 @@ async function submitToPos(db, checkout) {
       operationType: 'MERGE_RECORD',
       aggregateType: 'order',
       aggregateId: orderId,
-      expectedVersion: 3,
+      expectedVersion: expectedVersion + 1,
       payload: {
         table: 'order',
         recordId: orderId,
@@ -753,7 +1142,9 @@ async function submitToPos(db, checkout) {
         },
       },
     },
-  ].map((op, index) => ({
+  );
+
+  const mappedOps = operations.map((op, index) => ({
     ...op,
     operationId: `${opBase}:${index}`,
     terminalId: TERMINAL_ID,
@@ -766,7 +1157,7 @@ async function submitToPos(db, checkout) {
     scopeId: day,
     actorId: 'system:self-order',
     metadata: { name: 'QR Self-Order', kind: 'self-order' },
-    operations,
+    operations: mappedOps,
   });
   if (result.conflicts?.length) {
     const reason = result.conflicts.map((c) => `${c.code}: ${c.message}`).join('; ');
@@ -781,7 +1172,7 @@ async function submitToPos(db, checkout) {
 
 const finalizing = new Map();
 
-async function confirmCheckout(db, checkoutId, token) {
+async function confirmCheckout(db, checkoutId, token, body = {}) {
   const checkout = await loadCheckout(db, checkoutId, token);
   if (checkout.status === 'submitted') return publicStatus(checkout);
   if (checkout.status === 'expired') throw new SelfOrderError(410, 'This checkout has expired. Please order again.', 'EXPIRED');
@@ -795,12 +1186,16 @@ async function confirmCheckout(db, checkoutId, token) {
         const settings = await loadSettings(db);
         if (!settings.testMode) throw new SelfOrderError(402, 'Test payments are turned off.', 'TEST_DISABLED');
         paid = true;
+      } else if (checkout.gateway === 'local') {
+        paid = true;
       } else {
         const ref = {
           gateway: checkout.gateway,
           intentId: checkout.intent_id,
           orderId: checkout.order_id,
           paymentTypeId: checkout.payment_type,
+          paymentId: body?.paymentId ? String(body.paymentId) : undefined,
+          payload: body?.payload && typeof body.payload === 'object' ? body.payload : undefined,
         };
         if (checkout.gateway === 'paypal') {
           await payments.capture(ref).catch(() => undefined); // already-captured orders still verify below

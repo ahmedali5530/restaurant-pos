@@ -70,6 +70,83 @@
       ],
       "image": "integrations-queue.png",
       "caption": "Integration queue panel."
+    },
+    {
+      "id": "fbr",
+      "title": "FBR (fiscal)",
+      "intro": "Pakistan FBR fiscal invoice integration. Enable, configure device/credentials, then pay orders to submit fiscal invoices.",
+      "steps": [
+        "Open Integrations → Providers and enable FBR.",
+        "Configure credentials and device mapping on Configuration.",
+        "Pay a test order and confirm fiscal invoice / QR on the receipt path.",
+        "Use Queue to retry failed submissions."
+      ],
+      "image": "integrations-fbr.png",
+      "caption": "FBR provider configuration.",
+      "fields": [
+        {
+          "name": "Credentials / POS ID",
+          "effect": "FBR device and auth fields required for submission."
+        }
+      ]
+    },
+    {
+      "id": "pra",
+      "title": "PRA (fiscal)",
+      "steps": [
+        "Enable PRA on Providers.",
+        "Enter PRA credentials and mappings.",
+        "Settle an order and verify fiscal status; retry from Queue if needed."
+      ],
+      "image": "integrations-pra.png",
+      "caption": "PRA provider configuration.",
+      "fields": []
+    },
+    {
+      "id": "kra",
+      "title": "KRA (fiscal)",
+      "intro": "Kenya KRA fiscal device integration, including item sync and overrides when configured.",
+      "steps": [
+        "Enable KRA and open Configuration.",
+        "Sync items/devices as required by the provider panel.",
+        "Pay an order and confirm fiscal response; use overrides only when policy allows."
+      ],
+      "image": "integrations-kra.png",
+      "caption": "KRA provider configuration.",
+      "fields": [
+        {
+          "name": "Item sync",
+          "effect": "Pushes sellable items to the fiscal device catalog."
+        },
+        {
+          "name": "Overrides",
+          "effect": "Admin-only adjustments when the device requires manual correction."
+        }
+      ]
+    },
+    {
+      "id": "quickbooks",
+      "title": "QuickBooks",
+      "steps": [
+        "Enable QuickBooks and connect OAuth / company.",
+        "Map accounts and tax codes.",
+        "Run sync and monitor Health / Queue."
+      ],
+      "image": "integrations-quickbooks.png",
+      "caption": "QuickBooks configuration.",
+      "fields": []
+    },
+    {
+      "id": "internals-queue",
+      "title": "Internal providers and queue",
+      "steps": [
+        "Review internal logging / accounting event providers on Providers.",
+        "Open Queue for pending, retrying, and failed outbound jobs.",
+        "Fix configuration, then retry failed jobs."
+      ],
+      "image": "integrations-queue-deep.png",
+      "caption": "Integration queue detail.",
+      "fields": []
     }
   ]
 }

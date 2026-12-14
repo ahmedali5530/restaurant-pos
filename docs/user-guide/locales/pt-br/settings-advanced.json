@@ -1,106 +1,161 @@
 {
-  "title": "Configurações avançadas do dispositivo",
-  "intro": "Administradores usam Configurações para ciclo de fechamento, fechamento automático, segurança de sessão, saída automática, taxas, menus, estoque e impressoras.",
+  "title": "Advanced device settings",
+  "intro": "Administrators use Settings for venue-wide operational controls: closing cycle, auto check close, session security, auto clock-out, service charges, active menus, inventory preferences, and printers. Open Settings with the wrench on the sidebar.",
   "sections": [
     {
       "id": "overview",
-      "title": "Configurações para administradores",
+      "title": "Settings for administrators",
       "steps": [
-        "Entre com permissão.",
-        "Abra Configurações pela chave.",
-        "Foque nos cartões do estabelecimento."
+        "Sign in with a user that can change venue settings.",
+        "Open Settings from the wrench control.",
+        "Focus on cards that affect the whole venue, not only this browser's language or touch preference."
       ],
       "image": "settings-adv-overview.png",
-      "caption": "Cartões avançados."
+      "caption": "Settings page — advanced / venue cards."
     },
     {
       "id": "closing-cycle",
-      "title": "Ciclo de fechamento",
-      "intro": "Define a janela do dia de negócio.",
+      "title": "Closing cycle",
+      "intro": "Defines the business-day window used for closing and day-range operations.",
       "steps": [
-        "Ative ciclo custom se operar de madrugada.",
-        "Defina início e fim.",
-        "Salve."
+        "Enable a custom cycle when the venue runs overnight.",
+        "Set start and end times for the business day.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-adv-closing-cycle.png",
-      "caption": "Cartão ciclo de fechamento."
+      "caption": "Closing cycle card."
     },
     {
       "id": "auto-check-close",
-      "title": "Fechamento automático de contas",
+      "title": "Auto check close",
       "steps": [
-        "Ative liquidação no fim do ciclo.",
-        "Escolha impressão e tipo de pagamento.",
-        "Salve."
+        "Enable automatic settlement of open checks at cycle end.",
+        "Choose whether to print and which payment type to use.",
+        "Save when finished."
       ],
       "image": "settings-adv-auto-check-close.png",
-      "caption": "Cartão fechamento automático."
+      "caption": "Auto check close card."
     },
     {
       "id": "session-security",
-      "title": "Segurança de sessão",
+      "title": "Session security",
       "steps": [
-        "Ative bloqueio ou logout ocioso.",
-        "Defina minutos e ação.",
-        "Salve."
+        "Enable idle lock or logout for unattended terminals.",
+        "Set idle minutes and the action (lock vs logout).",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-adv-session-security.png",
-      "caption": "Cartão segurança de sessão."
+      "caption": "Session security card."
     },
     {
       "id": "auto-clock-out",
-      "title": "Saída automática",
+      "title": "Auto clock-out",
       "steps": [
-        "Ative saída automática.",
-        "Escolha fim de turno, horário ou ambos.",
-        "Salve."
+        "Enable automatic clock-out for labor accuracy.",
+        "Choose triggers: shift end, defined time, or both.",
+        "Save when finished."
       ],
       "image": "settings-adv-auto-clock-out.png",
-      "caption": "Cartão saída automática."
+      "caption": "Auto clock-out card."
     },
     {
       "id": "service-charges",
-      "title": "Taxas de serviço",
+      "title": "Service charges",
       "steps": [
-        "Defina tipo e valor padrão.",
-        "Aplicam-se no pagamento.",
-        "Salve."
+        "Set default service charge type (percent or fixed) and value.",
+        "These defaults apply when service charge is used on payment.",
+        "Save (manager approval may be required)."
       ],
       "image": "settings-adv-service-charges.png",
-      "caption": "Cartão taxas."
+      "caption": "Service charges card."
     },
     {
       "id": "menus",
-      "title": "Menus ativos",
+      "title": "Active menus",
       "steps": [
-        "Selecione menus deste terminal.",
-        "Salve.",
-        "Combine com Gerenciar → Menus."
+        "Select which menus this terminal can sell from.",
+        "Save so floor staff see the correct categories and dishes.",
+        "Combine with Manage → Menus for full menu maintenance."
       ],
       "image": "settings-adv-menus.png",
-      "caption": "Cartão menus."
+      "caption": "Menus card."
     },
     {
       "id": "inventory",
-      "title": "Configurações de estoque",
+      "title": "Inventory settings",
       "steps": [
-        "Configure preferências de estoque.",
-        "Salve.",
-        "Documentos em Estoque."
+        "Configure inventory-related device preferences used by stock flows.",
+        "Save when finished.",
+        "Deep inventory documents live under the Inventory sidebar."
       ],
       "image": "settings-adv-inventory.png",
-      "caption": "Cartão estoque."
+      "caption": "Inventory settings card."
     },
     {
       "id": "printers",
-      "title": "Impressoras",
+      "title": "Printers",
       "steps": [
-        "Atribua impressoras do dispositivo.",
-        "Salve.",
-        "Opções de impressão em cartões vizinhos."
+        "Assign receipt, kitchen, and other printers for this device.",
+        "Save so tickets and receipts print to the correct hardware.",
+        "Print options on neighboring cards control what is printed."
       ],
       "image": "settings-adv-printers.png",
-      "caption": "Cartão impressoras."
+      "caption": "Printers card."
+    },
+    {
+      "id": "backup-adv",
+      "title": "Backup and restore (admin)",
+      "steps": [
+        "Administrators use Backup / restore for venue-wide disaster recovery.",
+        "Schedule offline copies; restore only with change control."
+      ],
+      "image": "settings-adv-backup.png",
+      "caption": "Backup card for administrators.",
+      "fields": []
+    },
+    {
+      "id": "branding-adv",
+      "title": "Branding / theme (admin)",
+      "steps": [
+        "Set venue branding used on prints and guest display.",
+        "Align theme with brand guidelines for front-of-house terminals."
+      ],
+      "image": "settings-adv-branding.png",
+      "caption": "Branding for administrators.",
+      "fields": []
+    },
+    {
+      "id": "number-policy",
+      "title": "Number policy",
+      "intro": "Controls invoice / order number sequences and formatting.",
+      "steps": [
+        "Open Number policy.",
+        "Set prefixes, padding, and reset rules for document numbers.",
+        "Save before go-live so fiscal and accounting sequences stay stable."
+      ],
+      "image": "settings-adv-number-policy.png",
+      "caption": "Number policy card.",
+      "fields": [
+        {
+          "name": "Prefix / padding",
+          "effect": "How new invoice numbers are generated."
+        },
+        {
+          "name": "Reset rule",
+          "effect": "When sequences reset (never, daily, yearly)."
+        }
+      ]
+    },
+    {
+      "id": "pos-mode-adv",
+      "title": "POS mode and scale barcode",
+      "steps": [
+        "Confirme POS mode and scale barcode for retail terminals.",
+        "Document which devices use Pedido rápido vs floor Menu."
+      ],
+      "image": "settings-adv-pos-mode.png",
+      "caption": "POS mode / scale settings for admins.",
+      "fields": []
     }
   ]
 }

@@ -45,6 +45,8 @@ export const AdminTables = () => {
   const columns: any = [
     {
       id: 'select-col',
+      enableColumnFilter: false,
+      enableSorting: false,
       header: ({ table }) => (
         <Checkbox
           checked={table.getIsAllRowsSelected()}
@@ -73,6 +75,7 @@ export const AdminTables = () => {
     }),
     columnHelper.accessor("floor", {
       header: t('columns.floor'),
+      meta: {filterField: "floor.name"},
       cell: info => info.getValue()?.name
     }),
     columnHelper.accessor('payment_types', {
@@ -96,7 +99,8 @@ export const AdminTables = () => {
       enableSorting: false
     }),
     columnHelper.accessor("priority", {
-      header: t('columns.priority')
+      header: t('columns.priority'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("is_locked", {
       header: t('columns.locked'),

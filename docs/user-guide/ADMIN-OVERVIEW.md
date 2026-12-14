@@ -8,9 +8,7 @@ Manage is the administrator hub for venue configuration. Open it from the sideba
 2. Tap Manage in the sidebar (gear icon area for admin roles).
 3. The screen opens on the Dishes tab by default.
 
-![Manage screen with tab bar and content panel.](images/en/admin-overview.png)
-
-*Manage screen with tab bar and content panel.*
+> _Screenshot pending: `admin-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tab navigation
 
@@ -21,9 +19,7 @@ Tabs group related settings. Switching tabs may require manager PIN approval dep
 3. Each tab opens its own maintenance table or form list.
 4. The selected tab is highlighted with the primary gradient.
 
-![Manage tab bar.](images/en/admin-tabs.png)
-
-*Manage tab bar.*
+> _Screenshot pending: `admin-tabs.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Dishes tab (default)
 
@@ -31,6 +27,16 @@ Tabs group related settings. Switching tabs may require manager PIN approval dep
 2. Use Add, Edit, Import, or bulk actions when your role allows.
 3. Search and pagination help find items in large menus.
 
-![Dishes maintenance table.](images/en/admin-dishes.png)
+> _Screenshot pending: `admin-dishes.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
-*Dishes maintenance table.*
+### Additional Manage tabs
+
+Beyond menus and users, Manage includes Availability, QR Ordering, Security alerts, and Catalog publish (when enabled).
+
+1. Scroll the Manage tab bar to find Availability, QR Ordering, Security alerts.
+2. Open Catalog publish only when your build shows the tab.
+3. See the dedicated chapters for each tab.
+
+![Manage tab bar including Wave 11 tabs.](images/en/admin-tabs-wave11.png)
+
+*Manage tab bar including Wave 11 tabs.*

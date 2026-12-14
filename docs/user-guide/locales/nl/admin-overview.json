@@ -1,41 +1,54 @@
 {
-  "title": "Beheer overzicht",
-  "intro": "Beheer is het configuratiehub voor menu's, vloeren, gebruikers, belastingen, kortingen, keukens en printers.",
+  "title": "Manage overview",
+  "intro": "Manage is the administrator hub for venue configuration. Open it from the sidebar to maintain dishes, menus, floors, users, taxes, discounts, kitchens, printers, and more.",
   "sections": [
     {
       "id": "open",
-      "title": "Beheer openen",
+      "title": "Open Manage",
       "steps": [
-        "Log in met beheerderstoegang.",
-        "Tik op Beheer in de zijbalk.",
-        "Het scherm opent standaard op het tabblad Gerechten."
+        "Sign in with a user that has administrator access.",
+        "Tap Manage in the sidebar (gear icon area for admin roles).",
+        "The screen opens on the Dishes tab by default."
       ],
       "image": "admin-overview.png",
-      "caption": "Beheerscherm met tabbladen."
+      "caption": "Manage screen with tab bar and content panel."
     },
     {
       "id": "tabs",
-      "title": "Tabnavigatie",
-      "intro": "Tabbladen groeperen gerelateerde instellingen. Wisselen kan een manager-PIN vereisen.",
+      "title": "Tab navigation",
+      "intro": "Tabs group related settings. Switching tabs may require manager PIN approval depending on your role.",
       "steps": [
-        "Scroll horizontaal bij veel tabbladen.",
-        "Tabbladen dekken menu, zaal, promoties, keuken, printen, betalingen en gebruikers.",
-        "Elk tabblad opent zijn tabel.",
-        "Geselecteerd tabblad is gemarkeerd."
+        "Scroll the tab bar horizontally when many tabs are visible.",
+        "Tabs cover menus, floor plan, promotions, kitchen routing, printing, payments, and users.",
+        "Each tab opens its own maintenance table or form list.",
+        "The selected tab is highlighted with the primary gradient."
       ],
       "image": "admin-tabs.png",
-      "caption": "Beheer tabbalk."
+      "caption": "Manage tab bar."
     },
     {
       "id": "dishes",
-      "title": "Tabblad Gerechten (standaard)",
+      "title": "Dishes tab (default)",
       "steps": [
-        "Gerechten toont verkoopbare items met nummer, naam en prijs.",
-        "Gebruik Toevoegen, Bewerken, Importeren indien toegestaan.",
-        "Zoeken en paginering helpen bij grote menu's."
+        "Dishes lists every sellable item with number, name, and price.",
+        "Use Add, Edit, Import, or bulk actions when your role allows.",
+        "Search and pagination help find items in large menus."
       ],
       "image": "admin-dishes.png",
-      "caption": "Gerechten onderhoudstabel."
+      "caption": "Dishes maintenance table."
+    },
+    {
+      "id": "new-tabs",
+      "title": "Additional Manage tabs",
+      "intro": "Beyond menus and users, Manage includes Beschikbaarheid, QR Ordering, Beveiligingswaarschuwingen, and Catalogus publiceren (when enabled).",
+      "steps": [
+        "Scroll the Manage tab bar to find Beschikbaarheid, QR Ordering, Beveiligingswaarschuwingen.",
+        "Open Catalogus publiceren only when your build shows the tab.",
+        "See the dedicated chapters for each tab."
+      ],
+      "image": "admin-tabs-wave11.png",
+      "caption": "Manage tab bar including Wave 11 tabs.",
+      "fields": []
     }
   ]
 }

@@ -251,7 +251,8 @@
     "branchViewCombined": "Kombiniert",
     "branchViewByBranch": "Nach Filiale",
     "taxPercent": "Steuerprozent",
-    "paymentTypes": "Zahlungsarten"
+    "paymentTypes": "Zahlungsarten",
+    "allLocations": "Alle Standorte"
   },
   "datePresets": {
     "today": "Heute",
@@ -405,7 +406,29 @@
     "consumedQty": "Verbrauchsmenge",
     "consumedCost": "Verbrauchskosten",
     "qtyVariance": "Mengenabweichung",
-    "costVariance": "Kostenabweichung"
+    "costVariance": "Kostenabweichung",
+    "openingQty": "Anfangsbestand",
+    "periodUnitCost": "Perioden-Stückkosten",
+    "averageUnitCost": "Durchschn. Stückkosten",
+    "consumedCostPeriod": "Verbrauchskosten (Periode)",
+    "consumedCostAvg": "Verbrauchskosten (Ø)",
+    "wasteQty": "Abfallmenge",
+    "otherNetQty": "Sonstige Netto",
+    "wasteOther": "Abfall / Sonstige",
+    "expectedClosingQty": "Erwarteter Endbestand",
+    "actualClosingQty": "Tatsächlicher Endbestand",
+    "lastPhysicalCount": "Inventur",
+    "allocatedSale": "Zugewiesener Umsatz",
+    "marginPeriod": "Marge (Periode)",
+    "marginAvg": "Marge (Ø)",
+    "usageQtyVariance": "Verbrauchs-Mengenabweichung",
+    "usageCostVariance": "Verbrauchs-Kostenabweichung",
+    "stockQtyVariance": "Bestands-Mengenabweichung",
+    "dish": "Gericht",
+    "qtySold": "Verkaufte Menge",
+    "saleAmount": "Verkaufsbetrag",
+    "ingredientQty": "Zutatenmenge",
+    "type": "Typ"
   },
   "labels": {
     "modifiers": "Modifikatoren",
@@ -622,7 +645,25 @@
     "purchaseTotal": "Einkauf gesamt",
     "profitPercent": "Gewinnprozent",
     "byItem": "Nach Artikel",
-    "qtyVarianceHelp": "Mengenabweichung = ausgegeben − Rezeptverbrauch (positiv = mehr ausgegeben als Rezept). Verbrauchskosten nutzen den Perioden-Einkaufseinheitspreis, sonst den Katalog-Durchschnittspreis."
+    "qtyVarianceHelp": "Mengenabweichung = ausgegeben − Rezeptverbrauch (positiv = mehr ausgegeben als Rezept). Verbrauchskosten nutzen den Perioden-Einkaufseinheitspreis, sonst den Katalog-Durchschnittspreis.",
+    "saleVsConsumptionPeriod": "Verkauf vs. Verbrauch (Periodenkosten)",
+    "saleVsConsumptionAvg": "Verkauf vs. Verbrauch (Ø-Kosten)",
+    "consumptionTotalPeriod": "Verbrauch gesamt (Periodenkosten)",
+    "consumptionTotalAvg": "Verbrauch gesamt (Ø-Kosten)",
+    "purchasedTotalQty": "Einkaufsmenge",
+    "issuedTotalQty": "Ausgabemenge",
+    "consumedTotalQty": "Verbrauchsmenge",
+    "wasteTotal": "Abfallkosten",
+    "usageQtyVarianceTotal": "Verbrauchs-Mengenabweichung gesamt",
+    "stockQtyVarianceTotal": "Bestands-Mengenabweichung gesamt",
+    "stockFlowHelp": "Bestandsfluss: Anfang + Einkauf − Verbrauch (Rezept) − Abfall + Sonstige = erwarteter Endbestand. Tatsächlicher Endbestand aus dem Ledger. Verbrauchsabweichung = Ausgabe − Verbrauch. Bestandsabweichung = Ist − Erwartet.",
+    "varianceLegend": "Zeilenhervorhebung: Warnung = Verbrauchsabweichung, Info = Bestandsabweichung, Gefahr = beides. Perioden-Stückkosten mit * nutzen den Katalogdurchschnitt ohne Einkäufe.",
+    "periodUnitCostFallback": "Keine Periodeneinkäufe — Katalogdurchschnitt wird verwendet",
+    "physicalCountBadge": "Letzte Inventur: {{count}}",
+    "missingRecipesAlert": "{{count}} verkaufte(s) Gericht(e) ohne Rezept — Verbrauch unterschätzt",
+    "missingRecipesHelp": "Diese bezahlten Gerichte haben kein Inventurrezept. Rezepte hinzufügen, damit theoretischer Verbrauch und zugewiesener Umsatz vollständig sind.",
+    "drivingDishes": "Treibende Gerichte",
+    "periodMovements": "Periodeneinkäufe & Ausgaben"
   },
   "metrics": {
     "gross": "Brutto",
@@ -734,6 +775,13 @@
     "noEmployeeSales": "Keine Mitarbeiterverkaufsdaten verfügbar",
     "noScheduleRoster": "Keine geplanten Schichten für den ausgewählten Zeitraum",
     "noData": "Keine Daten verfügbar",
-    "noItemActivity": "Keine Einkaufs-, Ausgabe- oder Rezeptverbrauchsaktivität für den ausgewählten Zeitraum."
+    "noItemActivity": "Keine Einkaufs-, Ausgabe- oder Rezeptverbrauchsaktivität für den ausgewählten Zeitraum.",
+    "noDrivingDishes": "Keine rezeptbasierten Gerichtsverkäufe für diesen Artikel im gewählten Zeitraum.",
+    "noPeriodMovements": "Keine Einkaufs- oder Ausgabe-Ledgerbewegungen für diesen Artikel im gewählten Zeitraum."
+  },
+  "actions": {
+    "downloadCsv": "CSV herunterladen",
+    "collapse": "Einklappen",
+    "expand": "Ausklappen"
   }
 }

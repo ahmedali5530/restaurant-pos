@@ -246,8 +246,16 @@ export const AI_REPORT_COMPACT_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "get_sale_vs_consumption",
-      description: "Sales vs recipe consumption vs issuance vs purchases.",
-      parameters: dateOnly,
+      description:
+        "Stock flow + dual costing: opening/purchased/issued/consumed/closing, period vs avg cost, usage & stock variance. Sorted by consumed qty.",
+      parameters: {
+        type: "object",
+        properties: {
+          ...dateParams,
+          locationId: {type: "string"},
+          itemIds: {type: "array", items: {type: "string"}},
+        },
+      },
     },
   },
   {

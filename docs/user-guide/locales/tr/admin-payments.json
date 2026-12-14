@@ -50,145 +50,189 @@
     },
     {
       "id": "payment-type-form",
-      "title": "Ödeme tipi formu",
-      "intro": "Yerel ve Remote (Stripe, PayPal) tipleri.",
+      "title": "Payment type form",
+      "intro": "Payment types include local methods and Remote gateway types that delegate to Stripe, PayPal, etc.",
       "steps": [
-        "Admin → Ödemeler → Tipler.",
-        "Ad, öncelik, tip.",
-        "Remote: gateway, mod, API anahtarları.",
-        "Kaydet."
+        "Open Admin → Payments → Types.",
+        "Add name, priority, and type (Cash, Card, Remote, …).",
+        "For Remote: pick gateway provider, mode (test/live), and API keys.",
+        "Optionally link tax and automatic discounts.",
+        "Save — type appears on payment screen and table restrictions."
       ],
       "image": "admin-payments-type-form.png",
-      "caption": "Remote gateway formu.",
+      "caption": "Payment type form with remote gateway.",
       "fields": [
         {
-          "name": "Ad",
-          "effect": "Ödeme ekranı etiketi."
+          "name": "Name",
+          "effect": "Label on payment screen buttons."
         },
         {
-          "name": "Öncelik",
-          "effect": "Sıralama."
+          "name": "Priority",
+          "effect": "Sort order among payment methods."
         },
         {
-          "name": "Tip",
-          "effect": "Remote gateway alanlarını açar."
+          "name": "Type",
+          "effect": "Behavior profile — choose Remote to enable gateway fields."
         },
         {
-          "name": "Gateway sağlayıcı",
-          "effect": "Stripe, PayPal vb."
+          "name": "Gateway provider",
+          "effect": "Stripe, PayPal, or other integrated processor."
         },
         {
-          "name": "Gateway modu",
-          "effect": "Test vs live."
+          "name": "Gateway mode",
+          "effect": "Test vs. live credentials."
         },
         {
           "name": "public_key",
-          "effect": "İstemci tarafı anahtar."
+          "effect": "Client-side or publishable API key for the gateway."
         },
         {
           "name": "secret_key",
-          "effect": "Sunucu gizli anahtarı."
+          "effect": "Server-side secret used to capture charges."
         },
         {
           "name": "webhook_secret",
-          "effect": "Asenkron callback doğrulama."
+          "effect": "Validates asynchronous payment callbacks."
         },
         {
           "name": "client_id / client_secret",
-          "effect": "OAuth gateway."
+          "effect": "OAuth-style gateways that use paired credentials."
         },
         {
           "name": "merchant_id / integrity_salt",
-          "effect": "Sağlayıcı alanları."
+          "effect": "Provider-specific merchant and hash fields."
         },
         {
-          "name": "Vergi",
-          "effect": "Varsayılan vergi kuralı."
+          "name": "Tax",
+          "effect": "Default tax rule applied when this type is used."
         },
         {
-          "name": "İndirimler",
-          "effect": "Otomatik indirim kuralları."
+          "name": "Discounts",
+          "effect": "Auto-applied discount rules tied to the payment method."
         }
       ]
     },
     {
       "id": "tax-form",
-      "title": "Vergi formu",
+      "title": "Tax form",
       "steps": [
-        "Ödemeler → Vergiler.",
-        "Ad, oran, inclusive/exclusive.",
-        "Kaydet."
+        "Open Payments → Taxes.",
+        "Define name, rate, and inclusive/exclusive behavior.",
+        "Save — assign to payment types or order defaults."
       ],
       "image": "admin-payments-tax-form.png",
-      "caption": "Vergi formu.",
+      "caption": "Tax form.",
       "fields": [
         {
-          "name": "Ad",
-          "effect": "Fiş etiketi."
+          "name": "Name",
+          "effect": "Tax label on receipts."
         },
         {
-          "name": "Oran",
-          "effect": "Vergilendirilebilir tutara yüzde."
+          "name": "Rate",
+          "effect": "Percentage applied to taxable amounts."
         },
         {
           "name": "Inclusive",
-          "effect": "True ise fiyata dahil."
+          "effect": "When true, tax is embedded in displayed prices."
         }
       ]
     },
     {
       "id": "order-type-form",
-      "title": "Sipariş tipi formu",
+      "title": "Order type form",
       "steps": [
-        "Ödemeler → Sipariş tipleri.",
-        "Ad ve bayraklar.",
-        "Kaydet."
+        "Open Payments → Order types.",
+        "Set name and behavior flags (dine-in, takeaway, delivery).",
+        "Save — used on tables, POS, and reporting."
       ],
       "image": "admin-payments-order-type-form.png",
-      "caption": "Sipariş tipi formu.",
+      "caption": "Order type form.",
       "fields": [
         {
-          "name": "Ad",
-          "effect": "Çeklerde görünen tip."
+          "name": "Name",
+          "effect": "Order type shown on checks and filters."
         },
         {
-          "name": "Öncelik",
-          "effect": "Seçici sırası."
+          "name": "Priority",
+          "effect": "Sort order in selectors."
         },
         {
-          "name": "Varsayılan",
-          "effect": "Yeni siparişlerde ön seçili."
+          "name": "Default",
+          "effect": "Pre-selected type for new orders when applicable."
         }
       ]
     },
     {
       "id": "extra-form",
-      "title": "Extra (servis ücreti) formu",
-      "intro": "Otomatik ek ücretler ekler.",
+      "title": "Extra (service charge) form",
+      "intro": "Extras add automatic surcharges (service charge, coperto) by payment or order context.",
       "steps": [
-        "Ödemeler → Extras.",
-        "Ad ve tutar/yüzde.",
-        "Ne zaman uygulanacağını ayarla.",
-        "Kaydet."
+        "Open Payments → Extras.",
+        "Name the charge and set amount or percent.",
+        "Configure when it applies (order type, payment type, etc.).",
+        "Save — qualifying orders include the surcharge."
       ],
       "image": "admin-payments-extra-form.png",
-      "caption": "Ek ücret formu.",
+      "caption": "Extra surcharge form.",
       "fields": [
         {
-          "name": "Ad",
-          "effect": "Misafir fişi etiketi."
+          "name": "Name",
+          "effect": "Surcharge label on guest receipt."
         },
         {
-          "name": "Tutar / oran",
-          "effect": "Sabit veya yüzde."
+          "name": "Amount / rate",
+          "effect": "Fixed currency or percent of eligible total."
         },
         {
-          "name": "Vergilendirilebilir",
-          "effect": "Ek ücrete vergi hesaplanır mı."
+          "name": "Taxable",
+          "effect": "Whether tax is calculated on the surcharge."
         },
         {
-          "name": "Otomatik uygulama kuralları",
-          "effect": "Sipariş/ödeme/kat bağlantıları."
+          "name": "Auto apply rules",
+          "effect": "Links to order types, payment types, or floors."
+        }
+      ]
+    },
+    {
+      "id": "points-type",
+      "title": "Puan ödeme türü",
+      "steps": [
+        "Manage’i açın → Ödeme türüs → Add.",
+        "Set kind to Puan and configure conversion / naming.",
+        "Save — Puan appears on Payment and Hızlı sipariş."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "Ödeme türü form with Puan kind.",
+      "fields": [
+        {
+          "name": "Kind: Puan",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "Uzaktan gateway credentials",
+      "intro": "Uzaktan kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "Ekleyin: or edit a ödeme türü with kind Uzaktan.",
+        "Seçin: gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "Uzaktan ödeme türü credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "Uzaktan adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the ödeme türü."
         }
       ]
     }

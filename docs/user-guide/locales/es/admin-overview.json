@@ -1,41 +1,54 @@
 {
-  "title": "Resumen de Administración",
-  "intro": "Administración es el centro de configuración del local. Ábralo desde la barra lateral para mantener platos, menús, pisos, usuarios, impuestos, descuentos, cocinas, impresoras y más.",
+  "title": "Manage overview",
+  "intro": "Manage is the administrator hub for venue configuration. Open it from the sidebar to maintain dishes, menus, floors, users, taxes, discounts, kitchens, printers, and more.",
   "sections": [
     {
       "id": "open",
-      "title": "Abrir Administración",
+      "title": "Open Manage",
       "steps": [
-        "Inicie sesión con un usuario con acceso de administrador.",
-        "Pulse Administración en la barra lateral.",
-        "La pantalla se abre en la pestaña Platos por defecto."
+        "Sign in with a user that has administrator access.",
+        "Tap Manage in the sidebar (gear icon area for admin roles).",
+        "The screen opens on the Dishes tab by default."
       ],
       "image": "admin-overview.png",
-      "caption": "Pantalla Administración con pestañas y panel."
+      "caption": "Manage screen with tab bar and content panel."
     },
     {
       "id": "tabs",
-      "title": "Navegación por pestañas",
-      "intro": "Las pestañas agrupan ajustes relacionados. Cambiar de pestaña puede requerir PIN de gerente según su rol.",
+      "title": "Tab navigation",
+      "intro": "Tabs group related settings. Switching tabs may require manager PIN approval depending on your role.",
       "steps": [
-        "Desplace la barra de pestañas horizontalmente cuando hay muchas.",
-        "Las pestañas cubren menús, plano de sala, promociones, cocina, impresión, pagos y usuarios.",
-        "Cada pestaña abre su tabla o lista de mantenimiento.",
-        "La pestaña seleccionada se resalta con el degradado principal."
+        "Scroll the tab bar horizontally when many tabs are visible.",
+        "Tabs cover menus, floor plan, promotions, kitchen routing, printing, payments, and users.",
+        "Each tab opens its own maintenance table or form list.",
+        "The selected tab is highlighted with the primary gradient."
       ],
       "image": "admin-tabs.png",
-      "caption": "Barra de pestañas de Administración."
+      "caption": "Manage tab bar."
     },
     {
       "id": "dishes",
-      "title": "Pestaña Platos (predeterminada)",
+      "title": "Dishes tab (default)",
       "steps": [
-        "Platos lista cada artículo vendible con número, nombre y precio.",
-        "Use Agregar, Editar, Importar o acciones masivas si su rol lo permite.",
-        "Búsqueda y paginación ayudan a encontrar artículos en menús grandes."
+        "Dishes lists every sellable item with number, name, and price.",
+        "Use Add, Edit, Import, or bulk actions when your role allows.",
+        "Search and pagination help find items in large menus."
       ],
       "image": "admin-dishes.png",
-      "caption": "Tabla de mantenimiento de platos."
+      "caption": "Dishes maintenance table."
+    },
+    {
+      "id": "new-tabs",
+      "title": "Additional Manage tabs",
+      "intro": "Beyond menus and users, Manage includes Disponibilidad, QR Ordering, Alertas de seguridad, and Publicación de catálogo (when enabled).",
+      "steps": [
+        "Scroll the Manage tab bar to find Disponibilidad, QR Ordering, Alertas de seguridad.",
+        "Open Publicación de catálogo only when your build shows the tab.",
+        "See the dedicated chapters for each tab."
+      ],
+      "image": "admin-tabs-wave11.png",
+      "caption": "Manage tab bar including Wave 11 tabs.",
+      "fields": []
     }
   ]
 }

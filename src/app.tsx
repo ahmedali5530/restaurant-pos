@@ -27,11 +27,13 @@ import {AiAssistantWidget} from "@/components/ai-assistant/assistant-widget.tsx"
 import {MasterNotificationCenter} from "@/components/notifications/master-notification-banner.tsx";
 import {AppToolbar} from "./components/common/app-toolbar.tsx";
 import {PosStoreProvider} from "@/providers/pos-store.provider.tsx";
+import {OwnOpenOrdersAccessBridge} from "@/providers/own-open-orders-access.bridge.tsx";
 import {TerminalSyncProvider} from "@/providers/terminal-sync.provider.tsx";
 import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
 import {InlineReportNavigation} from "@/components/reports/inline-report-navigation.tsx";
 import {isTauriDesktop} from "@/lib/desktop.ts";
 import {DesktopZoomController} from "@/components/desktop/desktop-zoom.tsx";
+import {SessionRefreshProvider} from "@/providers/session-refresh.provider.tsx";
 import {LicenseProvider} from "@/providers/license.provider.tsx";
 import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
 
@@ -128,18 +130,21 @@ function App() {
                                   <InlineReportNavigation />
                                   <DesktopZoomController />
                                   <SessionExpiryBridge />
-                                  <AppToolbar />
-                                  <I18nProvider>
-                                    <LicenseGraceBanner />
-                                    <SessionIdleProvider>
-                                      <AutoClockOutProvider>
-                                        <GlobalDeliveryOrderPopup/>
-                                        <MasterNotificationCenter/>
-                                        <AiAssistantWidget/>
-                                        <AppRoutes/>
-                                      </AutoClockOutProvider>
-                                    </SessionIdleProvider>
-                                  </I18nProvider>
+                                  <SessionRefreshProvider>
+                                    <AppToolbar />
+                                    <I18nProvider>
+                                      <OwnOpenOrdersAccessBridge />
+                                      <LicenseGraceBanner />
+                                      <SessionIdleProvider>
+                                        <AutoClockOutProvider>
+                                          <GlobalDeliveryOrderPopup/>
+                                          <MasterNotificationCenter/>
+                                          <AiAssistantWidget/>
+                                          <AppRoutes/>
+                                        </AutoClockOutProvider>
+                                      </SessionIdleProvider>
+                                    </I18nProvider>
+                                  </SessionRefreshProvider>
                                 </BrowserRouter>
                                 <SecurityModal/>
                               </LicenseProvider>

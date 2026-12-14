@@ -19,26 +19,50 @@ type DbMerge = (thing: string, data: Record<string, unknown>) => Promise<unknown
 type DbCreate = (table: string, data: Record<string, unknown>) => Promise<unknown>;
 type DbDelete = (thing: string) => Promise<unknown>;
 
+const asIdString = (value: unknown): string => {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  if (typeof (value as {toString?: () => string}).toString === "function") {
+    const text = String((value as {toString: () => string}).toString());
+    if (text && text !== "[object Object]") return text;
+  }
+  if (typeof value === "object" && value !== null && "tb" in value && "id" in value) {
+    return `${String((value as {tb: unknown}).tb)}:${String((value as {id: unknown}).id)}`;
+  }
+  return String(value);
+};
+
 const normalizeSettings = (raw: unknown): CustomerDisplayMediaSettings => {
   const values = (raw && typeof raw === "object" ? raw : {}) as any;
   const itemsRaw = Array.isArray(values.items) ? values.items : [];
   const items = itemsRaw
-    .filter(
-      (item: any): item is CustomerDisplayMediaItem =>
-        typeof item?.id === "string" &&
-        typeof item?.name === "string" &&
-        typeof item?.mimeType === "string" &&
-        typeof item?.documentId === "string",
-    )
-    .map((item: CustomerDisplayMediaItem, index: number) => ({
-      ...item,
-      sort: typeof item.sort === "number" ? item.sort : index,
-    }))
-    .sort((a, b) => a.sort - b.sort);
+    .map((item: any, index: number): CustomerDisplayMediaItem | null => {
+      if (!item || typeof item !== "object") return null;
+      const id = asIdString(item.id);
+      const name = typeof item.name === "string" ? item.name : "";
+      const mimeType = typeof item.mimeType === "string" ? item.mimeType : "";
+      const documentId = asIdString(item.documentId).trim();
+      if (!id || !name || !mimeType || !documentId) return null;
+      return {
+        id,
+        name,
+        mimeType,
+        documentId,
+        sort: typeof item.sort === "number" ? item.sort : index,
+      };
+    })
+    .filter((item: CustomerDisplayMediaItem | null): item is CustomerDisplayMediaItem => item != null)
+    .sort((a: CustomerDisplayMediaItem, b: CustomerDisplayMediaItem) => a.sort - b.sort);
 
   const rotation = Number(values.rotationIntervalSec);
+  const enabledRaw = values.enabled;
+  const enabled =
+    enabledRaw === true ||
+    enabledRaw === "true" ||
+    enabledRaw === 1 ||
+    enabledRaw === "1";
   return {
-    enabled: values.enabled === true,
+    enabled,
     rotationIntervalSec:
       Number.isFinite(rotation) && rotation > 0
         ? Math.min(120, Math.max(2, Math.round(rotation)))

@@ -1,0 +1,29 @@
+{
+  "title": "كيف: من التوظيف إلى الرواتب",
+  "intro": "Cost center → موظف → pay profile/rules → الحضور → الرواتب period/run.",
+  "sections": [
+    {
+      "id": "step-hire",
+      "title": "الخطوة 1 — Organization and موظف",
+      "steps": [
+        "HR → Cost centers, Departments/Positions as needed.",
+        "Employees → أضف with pay profile link.",
+        "Pay → profiles and rules."
+      ],
+      "image": "howto-hr-hire.png",
+      "caption": "Employee and pay profile setup.",
+      "fields": []
+    },
+    {
+      "id": "step-payroll",
+      "title": "الخطوة 2 — Attendance to الرواتب run",
+      "steps": [
+        "Attendance / leave as the period progresses.",
+        "Payroll → open period → create run → review adjustments → finalize."
+      ],
+      "image": "howto-hr-payroll.png",
+      "caption": "Payroll period and run.",
+      "fields": []
+    }
+  ]
+}

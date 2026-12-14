@@ -8,9 +8,7 @@ Accounts is the financial hub for the chart of accounts, journals, ledgers, and 
 2. Tap Accounts in the sidebar.
 3. The screen opens on Chart of accounts by default.
 
-![Accounts screen with tab bar and chart of accounts.](images/en/accounts-overview.png)
-
-*Accounts screen with tab bar and chart of accounts.*
+> _Screenshot pending: `accounts-overview.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Tab navigation
 
@@ -20,9 +18,7 @@ Tabs group setup, posting, and reporting. Switching tabs may require manager PIN
 2. Setup tabs: Chart of accounts and Account groups.
 3. Reporting tabs: General ledger, Trial balance, Balance sheet, and more.
 
-![Accounts tab bar.](images/en/accounts-tabs.png)
-
-*Accounts tab bar.*
+> _Screenshot pending: `accounts-tabs.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Chart of accounts
 
@@ -30,6 +26,4 @@ Tabs group setup, posting, and reporting. Switching tabs may require manager PIN
 2. Add or edit accounts with codes, names, and types.
 3. Account structure drives ledgers, trial balance, and statements.
 
-![Chart of accounts panel.](images/en/accounts-chart.png)
-
-*Chart of accounts panel.*
+> _Screenshot pending: `accounts-chart.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

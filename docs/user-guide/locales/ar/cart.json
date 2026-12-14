@@ -1,29 +1,86 @@
 {
-  "title": "السلة",
-  "intro": "تحتوي السلة على أصناف المقعد أو الطلب الحالي. أرسل للمطبخ أو افتح شاشة الدفع.",
+  "title": "Cart",
+  "intro": "The cart holds items for the current seat or guest. From the cart you send lines to the kitchen or open the full payment screen.",
   "sections": [
     {
       "id": "panel",
-      "title": "لوحة السلة",
-      "intro": "بنود جديدة ومرسلة.",
+      "title": "Cart panel",
+      "intro": "The right-hand cart lists new lines (not yet sent) and previously ordered lines for the open check.",
       "steps": [
-        "الجديدة في الأعلى؛ المرسلة تحت الفاصل.",
-        "اضغط بندًا للإجراءات.",
-        "استخدم المقاعد للتقسيم."
+        "New lines appear at the top; sent (old) lines appear below a separator.",
+        "Tap a line to select it for cart actions (quantity, hold, void new lines, etc.).",
+        "Use seats when splitting one table check across guests."
       ],
       "image": "cart-panel.png",
-      "caption": "السلة."
+      "caption": "Cart panel with payment actions."
     },
     {
       "id": "actions",
-      "title": "المطبخ، ادفع، إلغاء",
+      "title": "To kitchen, Pay now, Cancel",
       "steps": [
-        "إلى المطبخ يحفظ ويرسل.",
-        "ادفع الآن يفتح الدفع (فصل الدفع).",
-        "إلغاء يحذف البنود الجديدة."
+        "To kitchen saves the order and sends new items to kitchen workflows/print when configured, then returns to the floor when tables are used.",
+        "Pay now saves the order if needed and opens the full payment screen (see the Payment chapter).",
+        "Cancel drops new cart lines (or returns) according to current cart rules."
       ],
       "image": "cart-payment-actions.png",
-      "caption": "أزرار الإجراءات."
+      "caption": "Cart action buttons (highlighted)."
+    },
+    {
+      "id": "hold-fire",
+      "title": "تعليق and fire",
+      "intro": "تعليق keeps selected new lines from مطبخ until you fire them. إرسال sends held lines to مطبخ سير العملs/print.",
+      "steps": [
+        "اختر one or more new cart lines.",
+        "المس تعليق to mark them held (they stay on the check but are not sent).",
+        "When ready, select held lines and tap إرسال to send to مطبخ."
+      ],
+      "image": "cart-hold-fire.png",
+      "caption": "Cart hold and fire actions.",
+      "fields": [
+        {
+          "name": "تعليق",
+          "effect": "Marks selected new lines as held; skips مطبخ send until fire."
+        },
+        {
+          "name": "إرسال",
+          "effect": "Sends held lines to مطبخ stages / KOT print."
+        }
+      ]
+    },
+    {
+      "id": "seats-copy",
+      "title": "Seats and copy",
+      "intro": "Seats split one table check across guests. Copy duplicates selected lines onto the current seat.",
+      "steps": [
+        "Use the Seat control to switch seats or add a new seat.",
+        "اختر lines and tap Copy to duplicate them on the active seat.",
+        "Send or pay when all seats are ready."
+      ],
+      "image": "cart-seats-copy.png",
+      "caption": "Seat selector and copy action.",
+      "fields": [
+        {
+          "name": "Seat",
+          "effect": "Active guest seat; new lines attach to this seat."
+        },
+        {
+          "name": "Copy",
+          "effect": "Duplicates selected cart lines onto the current seat."
+        }
+      ]
+    },
+    {
+      "id": "kot",
+      "title": "Send to مطبخ (KOT)",
+      "intro": "To مطبخ saves the order and routes new (non-held) lines to مطبخ طابعةs and boards.",
+      "steps": [
+        "أكّد lines and seats.",
+        "المس To مطبخ.",
+        "New lines print/route per مطبخ assignment; you return to the floor when tables are used."
+      ],
+      "image": "cart-to-kitchen.png",
+      "caption": "To مطبخ action on the cart.",
+      "fields": []
     }
   ]
 }

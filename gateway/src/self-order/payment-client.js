@@ -41,7 +41,16 @@ async function call(path, body, idempotencyKey) {
   return json.data ?? json;
 }
 
-function createIntent({ gateway, amount, currency, orderId, paymentTypeId, checkoutId }) {
+function createIntent({
+  gateway,
+  amount,
+  currency,
+  orderId,
+  paymentTypeId,
+  checkoutId,
+  customer,
+  returnUrl,
+}) {
   return call(
     '/payments/create-intent',
     {
@@ -49,17 +58,21 @@ function createIntent({ gateway, amount, currency, orderId, paymentTypeId, check
       amount,
       currency,
       orderId,
+      ...(customer ? { customer } : {}),
+      ...(returnUrl ? { returnUrl } : {}),
       metadata: { paymentTypeId, orderId, source: 'posr-self-order', checkoutId },
     },
     `self-order-${checkoutId}`,
   );
 }
 
-function verify({ gateway, intentId, orderId, paymentTypeId }) {
+function verify({ gateway, intentId, orderId, paymentTypeId, paymentId, payload }) {
   return call('/payments/verify', {
     gateway,
     intentId,
     orderId,
+    ...(paymentId ? { paymentId } : {}),
+    ...(payload ? { payload } : {}),
     metadata: { paymentTypeId, orderId },
   });
 }

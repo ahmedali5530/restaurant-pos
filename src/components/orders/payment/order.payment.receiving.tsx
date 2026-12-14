@@ -251,6 +251,12 @@ const OrderPaymentReceivingContent = ({
         toast.error(t('receiving.notOwner'));
         return;
       }
+      if ((e as any)?.code === 'NOT_ORDER_USER') {
+        toast.error(t('receiving.notOrderUser', {
+          defaultValue: 'This open order belongs to another user',
+        }));
+        return;
+      }
       throw e;
     } finally {
       setClosing(false);

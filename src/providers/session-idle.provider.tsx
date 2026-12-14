@@ -107,9 +107,9 @@ export const SessionIdleProvider: React.FC<SessionIdleProviderProps> = ({ childr
       return;
     }
 
-    // Last-chance guard: if activity armed a deadline in the future, do not fire.
+    // Require an armed, expired deadline — never fire when deadline was cleared/raced.
     const deadline = deadlineRef.current;
-    if (deadline != null && Date.now() < deadline) {
+    if (deadline == null || Date.now() < deadline) {
       return;
     }
 
@@ -151,13 +151,12 @@ export const SessionIdleProvider: React.FC<SessionIdleProviderProps> = ({ childr
       }
 
       try {
-        const settings = await loadSessionSecuritySettings(dbRef.current, userId);
+        const settings = await loadSessionSecuritySettings(dbRef.current);
         if (cancelled) return;
         applySettings(settings, resetDeadline);
       } catch (error) {
+        // Keep last-known settings — a Surreal blip must not disarm idle logout/lock.
         console.error('Failed to load session security settings:', error);
-        if (cancelled) return;
-        applySettings(DEFAULT_SESSION_SECURITY, true);
       }
     };
 

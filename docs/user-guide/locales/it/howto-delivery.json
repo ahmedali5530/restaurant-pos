@@ -1,0 +1,28 @@
+{
+  "title": "Come fare: Delivery",
+  "intro": "Configura delivery settings and areas, take a delivery order, charge, and print.",
+  "sections": [
+    {
+      "id": "step-config",
+      "title": "Passo 1 — Delivery settings and areas",
+      "steps": [
+        "Open Delivery → Settings / Areas.",
+        "Define zones, fees, and map options."
+      ],
+      "image": "howto-delivery-config.png",
+      "caption": "Delivery areas and settings.",
+      "fields": []
+    },
+    {
+      "id": "step-order",
+      "title": "Passo 2 — Delivery order and print",
+      "steps": [
+        "Crea a delivery order type check with address/phone.",
+        "Apply delivery charges, pay, print delivery slip."
+      ],
+      "image": "howto-delivery-order.png",
+      "caption": "Delivery order flow.",
+      "fields": []
+    }
+  ]
+}

@@ -1,221 +1,274 @@
 {
-  "title": "Zahlungsbildschirm",
-  "intro": "Jetzt bezahlen öffnet die Vollbild-Zahlung: Übersicht links, Editor in der Mitte (Steuer/Rabatt/Gutschein/Service/Trinkgeld/Notizen), Kasse rechts.",
+  "title": "Payment screen",
+  "intro": "Pay now opens a full-screen payment layout: order summary and adjustable totals on the left, an editor in the middle for tax/discount/coupon/service charge/tip/notes, and tender tools on the right.",
   "sections": [
     {
       "id": "overview",
-      "title": "Zahlungs-Layout",
+      "title": "Payment layout",
+      "intro": "The screen is arranged in three zones so you can review the check, adjust charges, and collect money without leaving the dialog.",
       "steps": [
-        "Linke Spalte: Kopf, Positionen, Steuer, Rabatt, Gutschein, Service, Trinkgeld, Extras, Notizen, Summe.",
-        "Mitte: Editor der gewählten Zeile. Änderungen sind Entwurf bis OK oder Übernehmen (außer Notizen und Extras).",
-        "Rechts: Gegeben, Rest/Wechselgeld, Schnellbeträge, Zahlarten, Tastatur, Temp-Rechnung, Abschließen, Liste."
+        "Left column: invoice header, line items, tax, discount, coupon, service charge, tip, extras, notes, and grand total.",
+        "Middle column: editor for the totals row you selected. Changes stay draft until you confirm with OK or Apply (except notes and extras).",
+        "Right two columns: tendered amount, remaining/change, quick amounts, payment types, keypad, temp bill, Complete, and listed payments."
       ],
       "image": "payment-overview.png",
-      "caption": "Vollständiger Zahlungsbildschirm.",
-      "intro": "Drei Zonen: prüfen, anpassen, kassieren."
+      "caption": "Full payment screen."
     },
     {
       "id": "summary",
-      "title": "Bestellübersicht",
+      "title": "Order summary",
+      "intro": "The left card shows who ordered, when, and which items are on the check.",
       "steps": [
-        "Tisch, Gäste, Bestellart und Rechnung im Kopf prüfen.",
-        "Liste scrollen bei vielen Zeilen.",
-        "Total-Zeile tippen (Stift), um mittig zu bearbeiten."
+        "Confirm table, covers, order type, and invoice number in the header.",
+        "Scroll the item list if the check is long.",
+        "Tap a totals row (pencil icon) to open its editor in the middle column."
       ],
       "image": "payment-order-summary.png",
-      "caption": "Übersichtsspalte.",
-      "intro": "Linke Karte mit Tisch und Positionen."
+      "caption": "Order summary column."
     },
     {
       "id": "totals",
-      "title": "Total-Aufschlüsselung",
+      "title": "Totals breakdown",
+      "intro": "Each line under the items feeds the grand total used for tendering.",
       "steps": [
-        "Zuerst Positionssumme, dann Steuer, Rabatt, Gutschein, Service, Trinkgeld, Extras und Notizen.",
-        "Steuer, Rabatt, Gutschein, Service, Trinkgeld oder Notizen tippen für den Editor.",
-        "Entwurf allein ändert die Rechnung nicht — mit OK oder Übernehmen bestätigen.",
-        "Manche Zeilen fordern eine Manager-PIN."
+        "Items subtotal is shown first, then tax, discount, coupon, service charges, tip, extras (when configured), and notes.",
+        "Tap Tax, Discount, Coupon, Service charges, Tip, or Notes to open the middle editor.",
+        "Selecting a draft value alone does not change the bill — you must confirm with OK or Apply where shown.",
+        "Some rows may ask for a manager PIN if your security settings require it."
       ],
       "image": "payment-totals.png",
-      "caption": "Total-Zeilen.",
-      "intro": "Jede Zeile speist das Endtotal.",
-      "note": "Extras nur wenn konfiguriert; Umschalten auf der Zeile (kein Mittelpanel)."
+      "caption": "Totals rows under the order lines.",
+      "note": "Extras appear only when venue extras apply to this order; they toggle on the row itself (no middle panel)."
     },
     {
       "id": "adjust-tax",
-      "title": "Steuer anpassen",
+      "title": "Adjust tax",
+      "intro": "Tax often opens by default. Pick no tax or a rate, then commit with OK — the left amount does not change until OK.",
       "steps": [
-        "Steuer-Zeile tippen, falls das Panel nicht offen ist.",
-        "Keine Steuer oder Steuersatz wählen — nur Entwurf.",
-        "Unten OK tippen, um die Steuer zu übernehmen.",
-        "Ohne OK bleibt die bisherige Steuer.",
-        "Zahlarten können beim Tender ebenfalls Steuer setzen."
+        "Tap the Tax row if the tax panel is not already open.",
+        "Select No tax or a configured tax rate (name and %). That choice is only a draft.",
+        "Tap OK at the bottom of the middle panel to apply the tax to the bill.",
+        "Closing without OK leaves the previous tax in effect.",
+        "Payment types can still attach their own tax when you tender."
       ],
       "image": "payment-adjust-tax.png",
-      "caption": "Steuer-Panel mit OK.",
-      "intro": "Keine Steuer oder Satz wählen, dann OK. Links ändert sich erst nach OK."
+      "caption": "Tax panel with OK to apply."
     },
     {
       "id": "adjust-discount",
-      "title": "Rabatte anwenden",
+      "title": "Apply discounts",
+      "intro": "Manual discounts use the middle panel: choose a discount, set amount when needed, then Apply.",
       "steps": [
-        "Rabatt-Zeile tippen (ggf. PIN).",
-        "Optional Kein Rabatt zum Löschen manueller Rabatte.",
-        "Rabatt wählen; bei Bereich Tastatur für % oder Festbetrag nutzen.",
-        "Bei Positionsumfang Zeilen wählen; bei Pflichtgrund Grund wählen.",
-        "Übernehmen tippen. Nur Auswahl ändert den Total nicht."
+        "Tap the Discount row (manager PIN may be required).",
+        "Optionally choose No discount to clear manual discounts.",
+        "Tap a configured discount. If a range is allowed, use the keypad for percent or fixed amount.",
+        "If the discount is item-scoped, select which lines it covers; if a reason is required, pick one.",
+        "Tap Apply so the discount appears on the left total. Draft selection alone does not update the total."
       ],
       "image": "payment-adjust-discount.png",
-      "caption": "Rabatt-Editor; mit Übernehmen bestätigen.",
-      "intro": "Manueller Rabatt: wählen, Betrag ggf. setzen, Übernehmen tippen."
+      "caption": "Discount editor; confirm with Apply."
     },
     {
       "id": "adjust-coupon",
-      "title": "Gutscheine",
+      "title": "Coupons",
+      "intro": "Enter a coupon code and confirm with Apply (not OK).",
       "steps": [
-        "Gutschein-Zeile tippen (ggf. PIN).",
-        "Code eingeben (Bildschirmtastatur möglich).",
-        "Übernehmen tippen zur Prüfung und Anwendung.",
-        "Löschen entfernt den Gutschein. Ungültige Codes lassen den Total unverändert."
+        "Tap the Coupon row (manager PIN may be required).",
+        "Type the code in the field (on-screen keyboard available).",
+        "Tap Apply to validate and attach the coupon discount.",
+        "Use Clear to remove a coupon. Invalid codes show an error and leave the total unchanged."
       ],
       "image": "payment-adjust-coupon.png",
-      "caption": "Code mit Übernehmen und Löschen.",
-      "intro": "Code eingeben und mit Übernehmen bestätigen (nicht OK)."
+      "caption": "Coupon code with Apply and Clear."
     },
     {
       "id": "adjust-service",
-      "title": "Servicegebühren",
+      "title": "Service charges",
+      "intro": "Service charge is drafted with percent or fixed options, then applied with OK.",
       "steps": [
-        "Service-Zeile tippen (ggf. PIN).",
-        "Banner kann Standard aus Manage zeigen; Entwurf kann dort starten, wenn Bestellart Service erlaubt.",
-        "Kein Service, % / Fest, Schnellwerte oder Tastatur wählen.",
-        "OK tippen zum Übernehmen — ohne OK bleibt der alte Wert.",
-        "Ohne erlaubte Servicegebühr laut Bestellart oft 0."
+        "Tap the Service charges row (manager PIN may be required).",
+        "A banner may show the default from Manage settings; draft may start at that value when the order type allows service charges.",
+        "Choose No service charge, or Percent / Fixed, quick amounts, or the keypad.",
+        "Tap OK to put the charge on the left total — without OK the previous service charge stays.",
+        "If the order type does not allow service charges, the venue policy may keep this row at zero."
       ],
       "image": "payment-adjust-service.png",
-      "caption": "Service-Panel; mit OK bestätigen.",
-      "intro": "Entwurf mit % oder Fest, dann OK."
+      "caption": "Service charge panel; confirm with OK."
     },
     {
       "id": "adjust-tip",
-      "title": "Trinkgeld",
+      "title": "Tips",
+      "intro": "Tips use the same draft-then-OK pattern as tax and service charges.",
       "steps": [
-        "Trinkgeld-Zeile tippen (ggf. PIN).",
-        "Kein Trinkgeld oder % / Fest wählen.",
-        "Schnellwert (z. B. 10 %, 15 %) oder Tastatur.",
-        "OK tippen. Ohne OK bleibt das alte Trinkgeld.",
-        "Trinkgeld erhöht den Zahlungsbetrag."
+        "Tap the Tip row (manager PIN may be required).",
+        "Choose No tip, or Percent vs Fixed amount.",
+        "Pick a quick tip (for example 10%, 15%) or type a value on the keypad.",
+        "Tap OK to apply. Leaving the panel without OK keeps the previous tip.",
+        "Tip increases the payable total used for tendering."
       ],
       "image": "payment-adjust-tip.png",
-      "caption": "Trinkgeld-Panel; mit OK bestätigen.",
-      "intro": "Gleiches Muster Entwurf → OK."
+      "caption": "Tip panel; confirm with OK."
     },
     {
       "id": "extras",
       "title": "Extras",
+      "intro": "Configured extras (for example delivery fees tied to tables or payment types) show as rows under tip. There is no middle editor.",
       "steps": [
-        "Anwendbare Extras erscheinen mit Name und Betrag.",
-        "Zeile tippen zum Aus (durchgestrichen / null) oder Ein.",
-        "PIN möglich. Toggle wirkt sofort — kein OK.",
-        "Ohne Zeilen: keine Extras für Tisch/Typ/Zahlung."
+        "If extras apply to this order, each extra name and amount appears in the totals list.",
+        "Tap an extra row to toggle it off (struck through / zero) or back on.",
+        "Manager PIN may be required for extras. Changes take effect when the toggle succeeds — no OK button.",
+        "If you see no extra rows, none are configured for this table, order type, or payment combination."
       ],
       "image": "payment-extras.png",
-      "caption": "Extra-Zeilen (falls konfiguriert).",
-      "intro": "Konfigurierte Extras unter Trinkgeld. Kein Mittel-Editor."
+      "caption": "Extras rows on the totals list (when configured)."
     },
     {
       "id": "adjust-notes",
-      "title": "Bestellnotizen",
+      "title": "Order notes",
+      "intro": "Notes are free text on the payment record. Typing updates the note immediately (no OK).",
       "steps": [
-        "Notizen tippen.",
-        "Im Mittelpanel schreiben.",
-        "Notiz erscheint in der Zeile und speichert beim Abschließen."
+        "Tap Notes on the totals list.",
+        "Type in the middle panel (on-screen keyboard available).",
+        "The note appears on the Notes row and is saved when the order is completed."
       ],
       "image": "payment-adjust-notes.png",
-      "caption": "Notizen-Editor.",
-      "intro": "Freitext. Tippen aktualisiert sofort (kein OK)."
+      "caption": "Notes editor."
     },
     {
       "id": "receiving",
-      "title": "Zahlung annehmen",
+      "title": "Receive payment",
+      "intro": "After totals are correct (including any applied tax, discount, coupon, service charge, tip, and extras), use the tender panel on the right.",
       "steps": [
-        "Große Zahl = gegeben.",
-        "Darunter Rest (rot) oder Wechselgeld (grün).",
-        "Schnellbeträge, Tastatur und Zahlarten."
+        "Large figure at the top is total tendered so far.",
+        "Below it, remaining (red) or change (green) updates as you add payments.",
+        "Use quick amounts, the keypad, and payment type buttons to add tenders."
       ],
       "image": "payment-receiving.png",
-      "caption": "Kassier-Panel.",
-      "intro": "Nach korrekten Totals die Kasse rechts nutzen."
+      "caption": "Tender panel and payment lines."
     },
     {
       "id": "tender-display",
-      "title": "Gegeben und Rest",
+      "title": "Tendered and remaining",
       "steps": [
-        "Startet bei null.",
-        "Rest 0 (oder Wechselgeld ≥ 0) für Abschließen.",
-        "Nach Änderung von Steuer/Rabatt/Trinkgeld Zahlungen prüfen.",
-        "Split mit mehreren Zeilen."
+        "Tendered starts at zero until you add a payment line.",
+        "Remaining must reach zero (or change due ≥ 0) before Complete is enabled.",
+        "If you change tax, tip, or discounts after tendering, remaining updates — adjust payments as needed.",
+        "Split payments by adding more than one line with different types or amounts."
       ],
       "image": "payment-tender-display.png",
-      "caption": "Gegeben und Rest/Wechselgeld."
+      "caption": "Tendered amount and change/remaining."
     },
     {
       "id": "types",
-      "title": "Zahlarten",
+      "title": "Payment types",
+      "intro": "Payment types come from Manage (or from the table’s allowed list). Cash, card, and remote gateways each behave differently.",
       "steps": [
-        "Zahlart für Rest, oder Betrag dann Zahlart.",
-        "Schnellchips = erste Art.",
-        "Karte überschreitet Rest meist nicht."
+        "Tap a type to post the remaining balance, or enter an amount first then tap a type.",
+        "Quick amount chips (including the exact total) use the first available type.",
+        "Card usually cannot exceed remaining; overpayment may be blocked or clipped."
       ],
       "image": "payment-types.png",
-      "caption": "Zahlart-Buttons.",
-      "intro": "Aus Verwalten oder Tisch.",
-      "note": "Remote-Arten öffnen eigenen Flow."
+      "caption": "Payment type buttons.",
+      "note": "Remote types (Stripe, PayPal, M-Pesa, and similar) open their own flow instead of a simple cash line."
     },
     {
       "id": "keypad",
-      "title": "Zifferntastatur",
+      "title": "Amount keypad",
       "steps": [
-        "Betrag tippen, dann Zahlart.",
-        "C löscht.",
-        "Exact-Total-Chip deckt Rest."
+        "Type an amount on the keypad, then choose a payment type to post it.",
+        "Tap C to clear the entry.",
+        "Exact remaining can also be taken with the currency chip equal to the total."
       ],
       "image": "payment-keypad.png",
-      "caption": "Zifferntastatur."
+      "caption": "Numeric keypad."
     },
     {
       "id": "finish",
-      "title": "Temp-Rechnung und Abschließen",
+      "title": "Temp bill and Complete",
       "steps": [
-        "Temp-Rechnung druckt vorläufig bei Rechte.",
-        "Abschließen markiert bezahlt.",
-        "Deaktiviert bei offenem Rest oder Remote in Arbeit."
+        "Temp bill prints a provisional check when printing and permissions allow it.",
+        "Complete finalizes the order as paid and closes the payment screen.",
+        "Complete stays disabled while remaining is still due or a remote payment is processing."
       ],
       "image": "payment-finish-actions.png",
-      "caption": "Temp und Abschließen.",
-      "note": "Escape schließt ohne Zahlung."
+      "caption": "Temp bill and Complete.",
+      "note": "Closing the dialog with Escape or the modal close control leaves the check open if you have not completed payment."
     },
     {
       "id": "lines",
-      "title": "Zahlungszeilen",
+      "title": "Payment lines",
+      "intro": "Each tender appears in the list on the far right of the receiving panel.",
       "steps": [
-        "Art und Betrag prüfen.",
-        "× zum Entfernen.",
-        "Bei ausgeglichenem Saldo Abschließen aktiv."
+        "Review type and amount for every line.",
+        "Tap a line (×) to remove it if you need to retender.",
+        "When the balance is covered, Complete becomes available."
       ],
       "image": "payment-lines.png",
-      "caption": "Zeilen nach Exact.",
-      "intro": "Jeder Tender rechts."
+      "caption": "Tender lines after posting an exact amount."
     },
     {
       "id": "complete-ready",
-      "title": "Bereit zum Abschließen",
+      "title": "Ready to complete",
       "steps": [
-        "Rest 0 oder Wechselgeld prüfen.",
-        "Abschließen tippen (ggf. PIN).",
-        "Auftrag bezahlt."
+        "Confirm remaining is zero or change is correct for cash.",
+        "Tap Complete (manager PIN may be required).",
+        "The order moves to paid status; do not close early if the printer must fire."
       ],
       "image": "payment-complete-ready.png",
-      "caption": "Abschließen aktiv."
+      "caption": "Complete enabled after balance is covered."
+    },
+    {
+      "id": "points",
+      "title": "Punkte tender",
+      "intro": "When a Punkte Zahlungsart exists, redeem loyalty points as tender on the check.",
+      "steps": [
+        "Öffnen Sie Zahlung and select the Punkte Zahlungsart.",
+        "Enter or confirm the points amount / value to redeem.",
+        "Schließen Sie ab remaining balance with another tender if needed."
+      ],
+      "image": "payment-points.png",
+      "caption": "Punkte Zahlungsart on the tender panel.",
+      "fields": [
+        {
+          "name": "Punkte type",
+          "effect": "Zahlungsart with kind Punkte; converts points to currency per configuration."
+        }
+      ]
+    },
+    {
+      "id": "remote-nano",
+      "title": "Remote / Nano payments",
+      "intro": "Remote Zahlungsarts open a gateway flow (Stripe, Nano, M-Pesa, etc.). Guest pays on phone or wallet; POS verifies before completing.",
+      "steps": [
+        "Wählen Sie a Remote Zahlungsart configured with a gateway.",
+        "Start the remote intent; show QR or phone prompt to the guest.",
+        "Wait for paid status or tap Verify, then complete the check."
+      ],
+      "image": "payment-remote.png",
+      "caption": "Remote payment / Nano QR flow.",
+      "fields": [
+        {
+          "name": "Remote type",
+          "effect": "Zahlungsart kind Remote with gateway credentials from Manage."
+        },
+        {
+          "name": "Verify",
+          "effect": "Polls gateway and appends payment when status is paid."
+        }
+      ]
+    },
+    {
+      "id": "skip-final-receipt",
+      "title": "Skip Endbeleg",
+      "intro": "Print options can skip the Endbeleg print on complete when the venue prefers digital-only or temp bills.",
+      "steps": [
+        "Konfigurieren Sie Settings → Print options (skip Endbeleg) if available.",
+        "Schließen Sie ab payment as usual.",
+        "Final receipt does not print when the option is enabled; temp/Küche prints still follow their rules."
+      ],
+      "image": "payment-skip-receipt.png",
+      "caption": "Schließen Sie ab payment with print-options affecting Endbeleg.",
+      "fields": []
     }
   ]
 }

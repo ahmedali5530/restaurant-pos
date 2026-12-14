@@ -1,0 +1,41 @@
+{
+  "title": "Como: Estações de cozinha",
+  "intro": "Crie a cozinha, define fluxo de trabalho stages, assign menu routing and impressoras, then run a ticket on the Cozinha board.",
+  "sections": [
+    {
+      "id": "step-create",
+      "title": "Passo 1 — Crie cozinha and fluxo de trabalho",
+      "steps": [
+        "Manage → Cozinhas → Adicione cozinha (name, impressora).",
+        "Manage → Workflows → define stages (e.g. New → Preparing → Ready).",
+        "Link the fluxo de trabalho to the cozinha."
+      ],
+      "image": "howto-kitchen-create.png",
+      "caption": "Cozinha and fluxo de trabalho setup.",
+      "fields": []
+    },
+    {
+      "id": "step-route",
+      "title": "Passo 2 — Route categories or dishes",
+      "steps": [
+        "On the cozinha (or dish/category), assign which items print/route here.",
+        "Recarregar cache on Settings so floor sees routing."
+      ],
+      "image": "howto-kitchen-route.png",
+      "caption": "Routing dishes/categories to the cozinha.",
+      "fields": []
+    },
+    {
+      "id": "step-board",
+      "title": "Passo 3 — Conclua a ticket on the board",
+      "steps": [
+        "From Menu, send an item To cozinha.",
+        "Open Cozinha in the sidebar, select the station.",
+        "Move the ticket through stages until done."
+      ],
+      "image": "howto-kitchen-board.png",
+      "caption": "Cozinha board with a live ticket.",
+      "fields": []
+    }
+  ]
+}

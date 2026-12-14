@@ -44,35 +44,45 @@ export const AdminCoupons = () => {
     }),
     columnHelper.accessor("discount_value", {
       header: t('columns.value'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("min_order_amount", {
       header: t('columns.minOrder'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("max_discount_amount", {
       header: t('columns.maxDiscount'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("usage_limit", {
       header: t('columns.usageLimit'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("usage_limit_per_user", {
       header: t('columns.perUserLimit'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("used_count", {
       header: t('columns.used'),
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("stackable", {
       header: t('columns.stackable'),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? "Yes" : "No"),
     }),
     columnHelper.accessor("first_order_only", {
       header: t('columns.firstOrderOnly'),
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? "Yes" : "No"),
     }),
     columnHelper.accessor("priority", {
       header: "Priority",
+      enableColumnFilter: false,
     }),
     columnHelper.accessor("is_active", {
       header: "Active",
+      enableColumnFilter: false,
       cell: (info) => (info.getValue() ? "Yes" : "No"),
     }),
     columnHelper.accessor("id", {

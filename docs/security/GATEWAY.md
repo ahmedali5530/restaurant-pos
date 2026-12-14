@@ -40,16 +40,19 @@ Nginx (`nginx.conf`) proxies `/auth/` and `/rpc` to the gateway — use that for
 2. Bind Surreal and sidecars to `127.0.0.1` on the host; expose only nginx (80/443).
 3. Set CORS allow-lists to the real frontend origin — never `*` unless you intend a public API.
 
+Session lifetime is `GATEWAY_JWT_TTL` (default `7d`). While a session is still valid, `POST /auth/refresh` re-issues a new JWT + Surreal token and revokes the previous jti (sliding session; SPA does this proactively when remaining life drops below half).
+
 ## Smoke test
 
 1. Login (PIN / form) with gateway mode on
 2. Floor → table → menu → cart → kitchen
 3. Print / payment / tracking calls succeed with session JWT
 4. Elevated PIN (void / settings)
-5. Logout → must re-login; `/rpc` without token → 401
-6. `curl -X POST http://SERVER/payments/create-intent -d '{}'` without `Authorization` → **401**
-7. `curl -X POST http://SERVER/ai/chat/completions -d '{}'` without `Authorization` → **401**
-8. Direct `:8000` from another machine → closed (loopback bind)
+5. `POST /auth/refresh` with Bearer session → new `token` + `surrealToken`; old JWT rejected
+6. Logout → must re-login; `/rpc` without token → 401
+7. `curl -X POST http://SERVER/payments/create-intent -d '{}'` without `Authorization` → **401**
+8. `curl -X POST http://SERVER/ai/chat/completions -d '{}'` without `Authorization` → **401**
+9. Direct `:8000` from another machine → closed (loopback bind)
 
 ## Rollback
 

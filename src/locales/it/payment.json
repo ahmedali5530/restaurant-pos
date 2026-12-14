@@ -94,7 +94,8 @@
     "exactCardAmount": "Aggiunto importo esatto per pagamento con carta",
     "tempAlreadyPrinted": "Preconto già stampato",
     "alreadyClosed": "Questo ordine è già chiuso.",
-    "notOwner": "Questo ordine è gestito da un altro terminale."
+    "notOwner": "Questo ordine è gestito da un altro terminale.",
+    "notOrderUser": "Questo ordine aperto appartiene a un altro utente"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remoto)",
@@ -135,7 +136,10 @@
     "verifyFailed": "Verifica pagamento remoto non riuscita",
     "paymentReceived": "Pagamento {{gateway}} ricevuto.",
     "payWithCard": "Paga con carta",
-    "payWithRazorpay": "Paga con Razorpay"
+    "payWithRazorpay": "Paga con Razorpay",
+    "nanoAmountXno": "Importo: {{amount}} XNO",
+    "nanoAmountRaw": "Importo esatto (raw): {{amount}}",
+    "nanoScanHint": "Scansiona con un wallet Nano. Invia l'importo esatto mostrato; identifica questo pagamento."
   },
   "invoiceAssigning": "Ordine salvato — numero fattura ancora in assegnazione…",
   "quickCheckout": {

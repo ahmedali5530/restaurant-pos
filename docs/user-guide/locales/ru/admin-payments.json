@@ -51,63 +51,64 @@
     {
       "id": "payment-type-form",
       "title": "Payment type form",
-      "intro": "Local and Remote with Stripe, PayPal.",
+      "intro": "Payment types include local methods and Remote gateway types that delegate to Stripe, PayPal, etc.",
       "steps": [
-        "Admin → Payments → Types.",
-        "Name, priority, type.",
-        "Remote: gateway, mode, API keys.",
-        "Save."
+        "Open Admin → Payments → Types.",
+        "Add name, priority, and type (Cash, Card, Remote, …).",
+        "For Remote: pick gateway provider, mode (test/live), and API keys.",
+        "Optionally link tax and automatic discounts.",
+        "Save — type appears on payment screen and table restrictions."
       ],
       "image": "admin-payments-type-form.png",
-      "caption": "Form with remote gateway.",
+      "caption": "Payment type form with remote gateway.",
       "fields": [
         {
           "name": "Name",
-          "effect": "Payment screen label."
+          "effect": "Label on payment screen buttons."
         },
         {
           "name": "Priority",
-          "effect": "Sort order."
+          "effect": "Sort order among payment methods."
         },
         {
           "name": "Type",
-          "effect": "Remote enables gateway fields."
+          "effect": "Behavior profile — choose Remote to enable gateway fields."
         },
         {
           "name": "Gateway provider",
-          "effect": "Stripe, PayPal, etc."
+          "effect": "Stripe, PayPal, or other integrated processor."
         },
         {
           "name": "Gateway mode",
-          "effect": "Test vs live."
+          "effect": "Test vs. live credentials."
         },
         {
           "name": "public_key",
-          "effect": "Client-side publishable API key."
+          "effect": "Client-side or publishable API key for the gateway."
         },
         {
           "name": "secret_key",
-          "effect": "Server-side secret for charges."
+          "effect": "Server-side secret used to capture charges."
         },
         {
           "name": "webhook_secret",
-          "effect": "Validates async callbacks."
+          "effect": "Validates asynchronous payment callbacks."
         },
         {
           "name": "client_id / client_secret",
-          "effect": "OAuth gateways."
+          "effect": "OAuth-style gateways that use paired credentials."
         },
         {
           "name": "merchant_id / integrity_salt",
-          "effect": "Provider-specific fields."
+          "effect": "Provider-specific merchant and hash fields."
         },
         {
           "name": "Tax",
-          "effect": "Default tax rule."
+          "effect": "Default tax rule applied when this type is used."
         },
         {
           "name": "Discounts",
-          "effect": "Auto-applied rules."
+          "effect": "Auto-applied discount rules tied to the payment method."
         }
       ]
     },
@@ -115,9 +116,9 @@
       "id": "tax-form",
       "title": "Tax form",
       "steps": [
-        "Payments → Taxes.",
-        "Name, rate, inclusive/exclusive.",
-        "Save."
+        "Open Payments → Taxes.",
+        "Define name, rate, and inclusive/exclusive behavior.",
+        "Save — assign to payment types or order defaults."
       ],
       "image": "admin-payments-tax-form.png",
       "caption": "Tax form.",
@@ -128,11 +129,11 @@
         },
         {
           "name": "Rate",
-          "effect": "Percentage on taxable amounts."
+          "effect": "Percentage applied to taxable amounts."
         },
         {
           "name": "Inclusive",
-          "effect": "When true, tax embedded in prices."
+          "effect": "When true, tax is embedded in displayed prices."
         }
       ]
     },
@@ -140,55 +141,98 @@
       "id": "order-type-form",
       "title": "Order type form",
       "steps": [
-        "Payments → Order types.",
-        "Name and behavior flags.",
-        "Save."
+        "Open Payments → Order types.",
+        "Set name and behavior flags (dine-in, takeaway, delivery).",
+        "Save — used on tables, POS, and reporting."
       ],
       "image": "admin-payments-order-type-form.png",
       "caption": "Order type form.",
       "fields": [
         {
           "name": "Name",
-          "effect": "Type on checks and filters."
+          "effect": "Order type shown on checks and filters."
         },
         {
           "name": "Priority",
-          "effect": "Sort in selectors."
+          "effect": "Sort order in selectors."
         },
         {
           "name": "Default",
-          "effect": "Pre-selected for new orders."
+          "effect": "Pre-selected type for new orders when applicable."
         }
       ]
     },
     {
       "id": "extra-form",
       "title": "Extra (service charge) form",
-      "intro": "Adds automatic surcharges by context.",
+      "intro": "Extras add automatic surcharges (service charge, coperto) by payment or order context.",
       "steps": [
-        "Payments → Extras.",
-        "Name and amount/percent.",
-        "When it applies.",
-        "Save."
+        "Open Payments → Extras.",
+        "Name the charge and set amount or percent.",
+        "Configure when it applies (order type, payment type, etc.).",
+        "Save — qualifying orders include the surcharge."
       ],
       "image": "admin-payments-extra-form.png",
       "caption": "Extra surcharge form.",
       "fields": [
         {
           "name": "Name",
-          "effect": "Surcharge label on receipt."
+          "effect": "Surcharge label on guest receipt."
         },
         {
           "name": "Amount / rate",
-          "effect": "Fixed or percent of eligible total."
+          "effect": "Fixed currency or percent of eligible total."
         },
         {
           "name": "Taxable",
-          "effect": "Whether tax on surcharge."
+          "effect": "Whether tax is calculated on the surcharge."
         },
         {
           "name": "Auto apply rules",
-          "effect": "Links to order/payment types."
+          "effect": "Links to order types, payment types, or floors."
+        }
+      ]
+    },
+    {
+      "id": "points-type",
+      "title": "Баллы тип оплаты",
+      "steps": [
+        "Откройте Manage → Тип оплатыs → Add.",
+        "Set kind to Баллы and configure conversion / naming.",
+        "Save — Баллы appears on Payment and Быстрый заказ."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "Тип оплаты form with Баллы kind.",
+      "fields": [
+        {
+          "name": "Kind: Баллы",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "Удалённый gateway credentials",
+      "intro": "Удалённый kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "Добавьте or edit a тип оплаты with kind Удалённый.",
+        "Выберите gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "Удалённый тип оплаты credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "Удалённый adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the тип оплаты."
         }
       ]
     }

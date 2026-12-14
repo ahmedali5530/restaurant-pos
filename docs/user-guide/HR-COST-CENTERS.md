@@ -8,9 +8,7 @@ Cost centers tag labor and payroll to venues, departments, or GL segments for re
 2. Review codes used on employees, positions, and schedules.
 3. Add or edit centers before assigning them on employee records.
 
-![Cost centers tab.](images/en/hr-cost-centers-list.png)
-
-*Cost centers tab.*
+> _Screenshot pending: `hr-cost-centers-list.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_
 
 ### Cost center form
 
@@ -26,6 +24,4 @@ Cost centers tag labor and payroll to venues, departments, or GL segments for re
 - **Description** — Optional notes for administrators.
 - **Is active** — Inactive centers cannot be selected on new records.
 
-![Cost center create/edit modal.](images/en/hr-form-cost-center.png)
-
-*Cost center create/edit modal.*
+> _Screenshot pending: `hr-form-cost-center.png` (run `DOCS_GUIDE_LANG=en npm run docs:guide:capture`)_

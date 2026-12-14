@@ -50,145 +50,189 @@
     },
     {
       "id": "payment-type-form",
-      "title": "نموذج نوع الدفع",
-      "intro": "محلي وRemote مع Stripe وPayPal.",
+      "title": "Payment type form",
+      "intro": "Payment types include local methods and Remote gateway types that delegate to Stripe, PayPal, etc.",
       "steps": [
-        "Admin → المدفوعات → الأنواع.",
-        "الاسم والأولوية والنوع.",
-        "Remote: البوابة والوضع والمفاتيح.",
-        "احفظ."
+        "Open Admin → Payments → Types.",
+        "Add name, priority, and type (Cash, Card, Remote, …).",
+        "For Remote: pick gateway provider, mode (test/live), and API keys.",
+        "Optionally link tax and automatic discounts.",
+        "Save — type appears on payment screen and table restrictions."
       ],
       "image": "admin-payments-type-form.png",
-      "caption": "نموذج بوابة Remote.",
+      "caption": "Payment type form with remote gateway.",
       "fields": [
         {
-          "name": "الاسم",
-          "effect": "تسمية أزرار الدفع."
+          "name": "Name",
+          "effect": "Label on payment screen buttons."
         },
         {
-          "name": "الأولوية",
-          "effect": "الترتيب."
+          "name": "Priority",
+          "effect": "Sort order among payment methods."
         },
         {
-          "name": "النوع",
-          "effect": "Remote يفعّل حقول البوابة."
+          "name": "Type",
+          "effect": "Behavior profile — choose Remote to enable gateway fields."
         },
         {
-          "name": "مزود البوابة",
-          "effect": "Stripe أو PayPal."
+          "name": "Gateway provider",
+          "effect": "Stripe, PayPal, or other integrated processor."
         },
         {
-          "name": "وضع البوابة",
-          "effect": "test مقابل live."
+          "name": "Gateway mode",
+          "effect": "Test vs. live credentials."
         },
         {
           "name": "public_key",
-          "effect": "مفتاح العميل القابل للنشر."
+          "effect": "Client-side or publishable API key for the gateway."
         },
         {
           "name": "secret_key",
-          "effect": "سر الخادم لتحصيل المدفوعات."
+          "effect": "Server-side secret used to capture charges."
         },
         {
           "name": "webhook_secret",
-          "effect": "يتحقق من callbacks."
+          "effect": "Validates asynchronous payment callbacks."
         },
         {
           "name": "client_id / client_secret",
-          "effect": "بوابات OAuth."
+          "effect": "OAuth-style gateways that use paired credentials."
         },
         {
           "name": "merchant_id / integrity_salt",
-          "effect": "حقول التاجر."
+          "effect": "Provider-specific merchant and hash fields."
         },
         {
-          "name": "الضريبة",
-          "effect": "قاعدة ضريبية افتراضية."
+          "name": "Tax",
+          "effect": "Default tax rule applied when this type is used."
         },
         {
-          "name": "الخصومات",
-          "effect": "قواعد تطبق تلقائياً."
+          "name": "Discounts",
+          "effect": "Auto-applied discount rules tied to the payment method."
         }
       ]
     },
     {
       "id": "tax-form",
-      "title": "نموذج الضريبة",
+      "title": "Tax form",
       "steps": [
-        "المدفوعات → الضرائب.",
-        "الاسم والنسبة inclusive/exclusive.",
-        "احفظ."
+        "Open Payments → Taxes.",
+        "Define name, rate, and inclusive/exclusive behavior.",
+        "Save — assign to payment types or order defaults."
       ],
       "image": "admin-payments-tax-form.png",
-      "caption": "نموذج الضريبة.",
+      "caption": "Tax form.",
       "fields": [
         {
-          "name": "الاسم",
-          "effect": "تسمية الإيصال."
+          "name": "Name",
+          "effect": "Tax label on receipts."
         },
         {
-          "name": "النسبة",
-          "effect": "نسبة المبالغ الخاضعة."
+          "name": "Rate",
+          "effect": "Percentage applied to taxable amounts."
         },
         {
           "name": "Inclusive",
-          "effect": "إن true تُضمّن في السعر."
+          "effect": "When true, tax is embedded in displayed prices."
         }
       ]
     },
     {
       "id": "order-type-form",
-      "title": "نموذج نوع الطلب",
+      "title": "Order type form",
       "steps": [
-        "المدفوعات → أنواع الطلب.",
-        "الاسم والأعلام.",
-        "احفظ."
+        "Open Payments → Order types.",
+        "Set name and behavior flags (dine-in, takeaway, delivery).",
+        "Save — used on tables, POS, and reporting."
       ],
       "image": "admin-payments-order-type-form.png",
-      "caption": "نموذج نوع الطلب.",
+      "caption": "Order type form.",
       "fields": [
         {
-          "name": "الاسم",
-          "effect": "النوع على الحسابات."
+          "name": "Name",
+          "effect": "Order type shown on checks and filters."
         },
         {
-          "name": "الأولوية",
-          "effect": "ترتيب المحددات."
+          "name": "Priority",
+          "effect": "Sort order in selectors."
         },
         {
-          "name": "افتراضي",
-          "effect": "محدّد مسبقاً للطلبات الجديدة."
+          "name": "Default",
+          "effect": "Pre-selected type for new orders when applicable."
         }
       ]
     },
     {
       "id": "extra-form",
-      "title": "نموذج الإضافة (رسوم الخدمة)",
-      "intro": "يضيف رسوماً تلقائية.",
+      "title": "Extra (service charge) form",
+      "intro": "Extras add automatic surcharges (service charge, coperto) by payment or order context.",
       "steps": [
-        "المدفوعات → الإضافات.",
-        "الاسم والمبلغ/النسبة.",
-        "قواعد التطبيق.",
-        "احفظ."
+        "Open Payments → Extras.",
+        "Name the charge and set amount or percent.",
+        "Configure when it applies (order type, payment type, etc.).",
+        "Save — qualifying orders include the surcharge."
       ],
       "image": "admin-payments-extra-form.png",
-      "caption": "نموذج الرسوم الإضافية.",
+      "caption": "Extra surcharge form.",
       "fields": [
         {
-          "name": "الاسم",
-          "effect": "التسمية على إيصال الضيف."
+          "name": "Name",
+          "effect": "Surcharge label on guest receipt."
         },
         {
-          "name": "المبلغ / النسبة",
-          "effect": "ثابت أو نسبة."
+          "name": "Amount / rate",
+          "effect": "Fixed currency or percent of eligible total."
         },
         {
-          "name": "خاضع للضريبة",
-          "effect": "هل تُحسب ضريبة على الرسوم."
+          "name": "Taxable",
+          "effect": "Whether tax is calculated on the surcharge."
         },
         {
-          "name": "قواعد التطبيق التلقائي",
-          "effect": "أنواع الطلب/الدفع."
+          "name": "Auto apply rules",
+          "effect": "Links to order types, payment types, or floors."
+        }
+      ]
+    },
+    {
+      "id": "points-type",
+      "title": "نقاط نوع الدفع",
+      "steps": [
+        "افتح الإدارة → نوع الدفعs → Add.",
+        "Set kind to نقاط and configure conversion / naming.",
+        "Save — نقاط appears on Payment and طلب سريع."
+      ],
+      "image": "admin-payments-points-form.png",
+      "caption": "نوع الدفع form with نقاط kind.",
+      "fields": [
+        {
+          "name": "Kind: نقاط",
+          "effect": "Enables loyalty points tender behavior."
+        },
+        {
+          "name": "Name",
+          "effect": "Label on the tender panel."
+        }
+      ]
+    },
+    {
+      "id": "remote-credentials",
+      "title": "عن بُعد gateway credentials",
+      "intro": "عن بُعد kinds show gateway picker and credential fields (API keys, Nano account, Stripe, etc.).",
+      "steps": [
+        "أضف or edit a نوع الدفع with kind عن بُعد.",
+        "اختر gateway (Nano, Stripe, M-Pesa, …).",
+        "Fill credentials and test on a low-value order."
+      ],
+      "image": "admin-payments-remote-form.png",
+      "caption": "عن بُعد نوع الدفع credentials.",
+      "fields": [
+        {
+          "name": "Gateway",
+          "effect": "عن بُعد adapter used at payment time."
+        },
+        {
+          "name": "API keys / account",
+          "effect": "Provider secrets stored on the نوع الدفع."
         }
       ]
     }

@@ -56,6 +56,7 @@ export const InventoryLocations = () => {
     columnHelper.accessor((row) => row.linked_kitchen, {
       id: "linked_kitchen",
       header: t("columns.linkedKitchen"),
+      meta: {filterField: "linked_kitchen.name"},
       cell: (info) => {
         const kitchen = info.getValue() as { name?: string; id?: string } | string | undefined;
         if (!kitchen) return "—";
@@ -65,6 +66,7 @@ export const InventoryLocations = () => {
     }),
     columnHelper.accessor("is_active", {
       header: t("columns.active"),
+      enableColumnFilter: false,
       cell: (info) =>
         info.getValue() === false ? t("location.inactive") : t("location.active"),
     }),
