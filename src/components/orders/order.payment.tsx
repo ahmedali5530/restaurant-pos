@@ -577,10 +577,14 @@ export const OrderPayment = ({
         const startMinutes = toMinutesFromField(couponRecord.start_time);
         const endMinutes = toMinutesFromField(couponRecord.end_time);
 
-        if (
-          (startMinutes !== undefined && currentMinutes < startMinutes) ||
-          (endMinutes !== undefined && currentMinutes > endMinutes)
-        ) {
+        // An end earlier than the start (22:00 → 02:00) runs past midnight.
+        const outside =
+          startMinutes !== undefined && endMinutes !== undefined && startMinutes > endMinutes
+            ? currentMinutes < startMinutes && currentMinutes > endMinutes
+            : (startMinutes !== undefined && currentMinutes < startMinutes) ||
+              (endMinutes !== undefined && currentMinutes > endMinutes);
+
+        if (outside) {
           toast.error(t('coupon.errors.notValidTime'));
           return;
         }
