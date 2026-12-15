@@ -230,6 +230,7 @@ const SectionRow = ({
                     className="w-full min-h-[72px]"
                     value={typeof contentField.value === 'string' ? contentField.value : ''}
                     onChange={contentField.onChange}
+                    enableKeyboard={false}
                   />
                 </div>
               );
