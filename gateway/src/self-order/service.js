@@ -560,6 +560,7 @@ async function priceCartWithExtras(db, settings, table, body) {
   const rules = await loadActiveDiscounts(db);
   const auto = applyAutoDiscounts(rules, {
     now,
+    timezone: settings.timezone,
     paymentTypeId: method?.id || null,
     orderTypeId: settings.orderTypeId,
     floorId: table.floorId,
@@ -576,6 +577,7 @@ async function priceCartWithExtras(db, settings, table, body) {
     const redemptionCount = coupon ? await countCouponRedemptions(db, coupon.id) : 0;
     const checked = validateCoupon(coupon, {
       now,
+      timezone: settings.timezone,
       itemsTotal,
       discountAmount: auto.discountAmount,
       blocksCoupon: auto.blocksCoupon,
