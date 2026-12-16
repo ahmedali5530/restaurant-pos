@@ -7,6 +7,15 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-16',
+    title: 'Floor layout AI, shapes, and table images',
+    items: [
+      'AI Import / chat can create and update table layout fields (x, y, width, height, shape) plus capacity and allow_multiple_orders — use list_tables / get_table_detail then propose_create/update_tables, or AI Import from the floor layout editor.',
+      'Table shapes expand beyond square / rounded / circle: pill, oval, diamond, and hexagon (legacy rounded-none / rounded-xl / rounded-full still work).',
+      'Tables can use a cover-fit background image (PNG/JPEG/GIF/WebP) in addition to a solid color.',
+    ],
+  },
+  {
     date: '2026-12-13',
     title: 'Gateway clock check',
     items: [

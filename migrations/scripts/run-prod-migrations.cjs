@@ -148,6 +148,7 @@ const MIGRATION_PLAN = [
   },
   { id: '2026_11_15_kra_remove_dish_fields', file: '2026_11_15_kra_remove_dish_fields.surql' },
   { id: '2026_11_30_floor_background_image', file: '2026_11_30_floor_background_image.surql' },
+  { id: '2026_12_16_floor_table_background_image', file: '2026_12_16_floor_table_background_image.surql' },
 ];
 
 const rows = (result) => {

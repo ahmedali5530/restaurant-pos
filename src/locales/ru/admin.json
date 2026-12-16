@@ -347,10 +347,10 @@
     "arrange": "Расставить",
     "cancelSelect": "Отменить выбор",
     "selectTables": "Выбрать столы",
-    "roundness": "Скругление",
+    "roundness": "Форма",
     "roundnessSquare": "Прямые углы",
     "roundnessRounded": "Скруглённые углы",
-    "roundnessCircle": "Круглый",
+    "roundnessCircle": "Круг",
     "tableOptions": "Параметры стола",
     "photo": "Фото",
     "dishPhotoPreview": "Предпросмотр фото блюда",
@@ -480,7 +480,14 @@
     "paperWidth72": "72 мм",
     "showItemTotal": "Показать итог позиции",
     "accumulateSameItems": "Суммировать одинаковые позиции",
-    "accumulateSameItemsHint": "Объединять одинаковые блюда (те же модификаторы и заметки) в одну строку с суммарным количеством."
+    "accumulateSameItemsHint": "Объединять одинаковые блюда (те же модификаторы и заметки) в одну строку с суммарным количеством.",
+    "roundnessPill": "Капсула",
+    "roundnessOval": "Овал",
+    "roundnessDiamond": "Ромб",
+    "roundnessHexagon": "Шестиугольник",
+    "smartImportFloorLayoutTitle": "ИИ-импорт плана зала (CSV, Excel, PDF, изображение)",
+    "layoutX": "Макет X",
+    "layoutY": "Макет Y"
   },
   "dishView": {
     "detailsTitle": "Детали блюда",

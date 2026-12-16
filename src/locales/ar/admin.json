@@ -347,7 +347,7 @@
     "arrange": "ترتيب",
     "cancelSelect": "إلغاء التحديد",
     "selectTables": "تحديد الطاولات",
-    "roundness": "الاستدارة",
+    "roundness": "الشكل",
     "roundnessSquare": "زوايا مربعة",
     "roundnessRounded": "زوايا مستديرة",
     "roundnessCircle": "دائري",
@@ -480,7 +480,14 @@
     "paperWidth72": "72 مم",
     "showItemTotal": "إظهار إجمالي الصنف",
     "accumulateSameItems": "تجميع الأصناف المتشابهة",
-    "accumulateSameItemsHint": "دمج الأطباق المتطابقة (نفس المعدّلات والملاحظات) في سطر واحد بكمية مجمّعة لهذا النوع من الإيصالات."
+    "accumulateSameItemsHint": "دمج الأطباق المتطابقة (نفس المعدّلات والملاحظات) في سطر واحد بكمية مجمّعة لهذا النوع من الإيصالات.",
+    "roundnessPill": "كبسولة",
+    "roundnessOval": "بيضاوي",
+    "roundnessDiamond": "معين",
+    "roundnessHexagon": "سداسي",
+    "smartImportFloorLayoutTitle": "استيراد تخطيط الطابق بالذكاء الاصطناعي (CSV وExcel وPDF وصورة)",
+    "layoutX": "الموضع X",
+    "layoutY": "الموضع Y"
   },
   "dishView": {
     "detailsTitle": "تفاصيل الطبق",

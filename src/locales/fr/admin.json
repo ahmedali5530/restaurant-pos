@@ -347,7 +347,7 @@
     "arrange": "Disposer",
     "cancelSelect": "Annuler la sélection",
     "selectTables": "Sélectionner les tables",
-    "roundness": "Arrondi",
+    "roundness": "Forme",
     "roundnessSquare": "Coins carrés",
     "roundnessRounded": "Coins arrondis",
     "roundnessCircle": "Circulaire",
@@ -480,7 +480,14 @@
     "paperWidth72": "72 mm",
     "showItemTotal": "Afficher le total de l'article",
     "accumulateSameItems": "Cumuler les articles identiques",
-    "accumulateSameItemsHint": "Fusionner les plats identiques (mêmes modificateurs et notes) en une ligne avec quantité cumulée."
+    "accumulateSameItemsHint": "Fusionner les plats identiques (mêmes modificateurs et notes) en une ligne avec quantité cumulée.",
+    "roundnessPill": "Pilule",
+    "roundnessOval": "Ovale",
+    "roundnessDiamond": "Losange",
+    "roundnessHexagon": "Hexagone",
+    "smartImportFloorLayoutTitle": "Import IA du plan de salle (CSV, Excel, PDF, image)",
+    "layoutX": "Disposition X",
+    "layoutY": "Disposition Y"
   },
   "dishView": {
     "detailsTitle": "Détails du plat",

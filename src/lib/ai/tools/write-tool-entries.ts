@@ -293,9 +293,38 @@ const tableFields: WriteFieldSpec[] = [
   },
   {name: "floor", type: "string", requiredOnCreate: true, description: "Floor name"},
   {name: "ask_for_covers", type: "boolean"},
+  {name: "allow_multiple_orders", type: "boolean"},
+  {name: "capacity", type: "number", description: "Seat capacity"},
   {name: "background", type: "string"},
   {name: "color", type: "string"},
   {name: "priority", type: "number"},
+  {
+    name: "x",
+    type: "number",
+    description: "Floor layout X position in pixels (absolute, 0+)",
+  },
+  {
+    name: "y",
+    type: "number",
+    description: "Floor layout Y position in pixels (absolute, 0+)",
+  },
+  {
+    name: "width",
+    type: "number",
+    description: "Table width in pixels (50–500)",
+  },
+  {
+    name: "height",
+    type: "number",
+    description: "Table height in pixels (50–500)",
+  },
+  {
+    name: "rounded",
+    type: "string",
+    description:
+      "Shape: square, rounded, circle, pill, oval, diamond, hexagon "
+      + "(legacy rounded-none / rounded-xl / rounded-full also accepted)",
+  },
   {name: "categories", type: "string[]", description: "Menu category names"},
   {name: "order_types", type: "string[]", description: "Order type names"},
   {name: "payment_types", type: "string[]", description: "Payment type names"},
@@ -638,11 +667,14 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
       matchFields: ["number"],
       fields: tableFields,
       createDescription:
-        "Propose creating restaurant tables. "
+        "Propose creating restaurant tables (including floor layout). "
         + 'name = prefix only (e.g. "F"), number = digits only (e.g. "1".."10"); UI shows F1..F10. '
-        + 'Never set both name and number to "F1". Use floor name and category/order/payment type names as strings.',
+        + 'Never set both name and number to "F1". Use floor name and category/order/payment type names as strings. '
+        + "Layout: x/y absolute px, width/height 50–500, rounded shape token "
+        + "(square|rounded|circle|pill|oval|diamond|hexagon).",
       updateDescription:
-        "Propose updating tables matched by table number (digits). Only include fields that should change.",
+        "Propose updating tables matched by table number (digits), including layout fields "
+        + "(x, y, width, height, rounded). Only include fields that should change.",
     }),
   },
   {
