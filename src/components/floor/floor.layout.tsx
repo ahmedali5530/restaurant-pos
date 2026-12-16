@@ -65,8 +65,8 @@ export const FloorLayout = () => {
       const catalog = await posStore.loadHydratedCatalog();
       const nextFloors = Array.isArray(catalog.floors) ? catalog.floors : [];
       const nextTables = Array.isArray(catalog.tables) ? catalog.tables : [];
-      const floorImageSig = (floor: any) => {
-        const img = floor?.background_image;
+      const imageSig = (row: any) => {
+        const img = row?.background_image;
         if (img == null) return '0';
         try {
           return String(toUint8Array(img).byteLength);
@@ -78,10 +78,10 @@ export const FloorLayout = () => {
         cursor.catalogReady ? 1 : 0,
         cursor.hydrated ? 1 : 0,
         nextFloors.map((floor: any) =>
-          `${floor?.id}:${floor?.name ?? ''}:${floor?.background ?? ''}:${floorImageSig(floor)}`,
+          `${floor?.id}:${floor?.name ?? ''}:${floor?.background ?? ''}:${imageSig(floor)}`,
         ).join(','),
         nextTables.map((table: any) =>
-          `${table?.id}:${table?.is_locked ? 1 : 0}:${table?.locked_by ?? ''}:${table?.x}:${table?.y}:${table?.width}:${table?.height}:${table?.name ?? ''}:${table?.number ?? ''}:${table?.background ?? ''}`,
+          `${table?.id}:${table?.is_locked ? 1 : 0}:${table?.locked_by ?? ''}:${table?.x}:${table?.y}:${table?.width}:${table?.height}:${table?.name ?? ''}:${table?.number ?? ''}:${table?.background ?? ''}:${table?.color ?? ''}:${table?.rounded ?? ''}:${imageSig(table)}`,
         ).join(','),
       ].join('|');
       if (snap === catalogSnapRef.current) return;

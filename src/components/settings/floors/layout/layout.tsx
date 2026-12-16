@@ -10,9 +10,7 @@ import { Tables } from "@/api/db/tables.ts";
 import { FloorTable } from "@/components/settings/floors/layout/table.tsx";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/common/input/button.tsx";
-import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircle, faEquals, faMinus, faPlus, faSquare, faSquareFull } from "@fortawesome/free-solid-svg-icons";
+import { faEquals, faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { Input } from "@/components/common/input/input.tsx";
 import { useDB } from "@/api/db/db.ts";
 import { toast } from "sonner";
@@ -21,6 +19,13 @@ import { DialogTrigger } from "react-aria-components";
 import { Popover } from "@/components/common/react-aria/popover.tsx";
 import { toRecordId } from "@/lib/utils";
 import { detectMimeType, toUint8Array } from "@/utils/files.ts";
+import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
+import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
+import {createTableImportConfig} from "@/components/settings/tables/table.import.config.ts";
+import {useSecurity} from "@/hooks/useSecurity.ts";
+import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import {normalizeTableShape} from "@/components/settings/floors/layout/table-shape.ts";
+import {TableShapePicker} from "@/components/settings/floors/layout/table-shape-picker.tsx";
 
 interface Props {
   floor: Floor;
@@ -32,6 +37,7 @@ export const AdminFloorLayout = ({
   const { t } = useTranslation(['admin', 'common', 'validation', 'toast']);
 
   const db = useDB();
+  const { protectAction } = useSecurity();
   const {
     data: tables,
     fetchData: fetchTables
@@ -46,13 +52,19 @@ export const AdminFloorLayout = ({
   const [localPositions, setLocalPositions] = useState<Record<string, { x: number; y: number }>>({});
   const localPositionsRef = useRef(localPositions);
   localPositionsRef.current = localPositions;
+  const [importModal, setImportModal] = useState(false);
   const [bulkSettings, setBulkSettings] = useState({
     width: 100,
     height: 100,
     color: "#ffffff",
     background: "#000000",
-    rounded: "rounded-none",
+    rounded: "square" as string,
   });
+
+  const smartImportConfig = useMemo(
+    () => createTableImportConfig({db, t, defaultFloorName: floor?.name}),
+    [db, t, floor?.name]
+  );
 
   const canZoomIn = () => zoom !== 1;
   const canZoomOut = () => zoom > 0.1;
@@ -135,7 +147,7 @@ export const AdminFloorLayout = ({
       height: Math.max(10, Number(firstSelected.height) || 50),
       color: firstSelected.color || "#ffffff",
       background: firstSelected.background || "#000000",
-      rounded: firstSelected.rounded || "rounded-none",
+      rounded: normalizeTableShape(firstSelected.rounded),
     });
   }, [selectedTableIds, tables?.data]);
 
@@ -292,13 +304,13 @@ export const AdminFloorLayout = ({
         height: safeNumber(bulkSettings.height, 50, 10),
         color: bulkSettings.color,
         background: bulkSettings.background,
-        rounded: bulkSettings.rounded,
+        rounded: normalizeTableShape(bulkSettings.rounded),
       });
     }
 
     await fetchTables();
     toast.success(t('toast:admin.tablesUpdated', { count: selectedTableIds.length }));
-  }, [bulkSettings.background, bulkSettings.color, bulkSettings.height, bulkSettings.rounded, bulkSettings.width, db, fetchTables, selectedTableIds]);
+  }, [bulkSettings.background, bulkSettings.color, bulkSettings.height, bulkSettings.rounded, bulkSettings.width, db, fetchTables, selectedTableIds, t]);
 
   const [floorBgImageUrl, setFloorBgImageUrl] = useState<string | null>(null);
 
@@ -327,6 +339,44 @@ export const AdminFloorLayout = ({
 
   return (
     <div className="flex justify-center items-center">
+      {importModal && (
+        <DataImportModal
+          isOpen
+          onClose={() => setImportModal(false)}
+          config={smartImportConfig}
+          title={t('forms.smartImportFloorLayoutTitle', {
+            defaultValue: 'AI Import floor layout (CSV, Excel, PDF, image)',
+            name: floor?.name,
+          })}
+          enableImportModes
+          defaultMatchFields={['number']}
+          onExport={async () => {
+            return (tables?.data || []).map((row) => ({
+              name: row.name ?? '',
+              number: String(row.number ?? ''),
+              ask_for_covers: row.ask_for_covers ? 'true' : 'false',
+              allow_multiple_orders: row.allow_multiple_orders ? 'true' : 'false',
+              capacity: row.capacity != null ? String(row.capacity) : '',
+              background: row.background ?? '',
+              color: row.color ?? '',
+              floor: floor?.name ?? row.floor?.name ?? '',
+              priority: String(row.priority ?? ''),
+              x: row.x != null ? String(row.x) : '',
+              y: row.y != null ? String(row.y) : '',
+              width: row.width != null ? String(row.width) : '',
+              height: row.height != null ? String(row.height) : '',
+              rounded: normalizeTableShape(row.rounded),
+              categories: (row.categories ?? []).map((c) => c.name).join('|'),
+              order_types: (row.order_types ?? []).map((o) => o.name).join('|'),
+              payment_types: (row.payment_types ?? []).map((p) => p.name).join('|'),
+            }));
+          }}
+          onDone={() => {
+            fetchTables();
+            setImportModal(false);
+          }}
+        />
+      )}
       <div
         className="h-[calc(100vh_-_80px_-_100px_-_var(--app-toolbar-h))] bg-surface w-[calc(100vw_-_100px)] relative bg-grid overflow-hidden"
         style={{
@@ -447,28 +497,28 @@ export const AdminFloorLayout = ({
                 </div>
                 <div>
                   <label className="text-sm block mb-2">{t('forms.roundness')}</label>
-                  <div className="flex gap-2">
-                    <IconTooltipButton label={t('forms.roundnessSquare')} variant="primary" flat active={bulkSettings.rounded === "rounded-none"} onClick={() => {
-                      setBulkSettings((prev) => ({ ...prev, rounded: "rounded-none" }));
-                    }}>
-                      <FontAwesomeIcon icon={faSquareFull} />
-                    </IconTooltipButton>
-                    <IconTooltipButton label={t('forms.roundnessRounded')} variant="primary" flat active={bulkSettings.rounded === "rounded-xl"} onClick={() => {
-                      setBulkSettings((prev) => ({ ...prev, rounded: "rounded-xl" }));
-                    }}>
-                      <FontAwesomeIcon icon={faSquare} />
-                    </IconTooltipButton>
-                    <IconTooltipButton label={t('forms.roundnessCircle')} variant="primary" flat active={bulkSettings.rounded === "rounded-full"} onClick={() => {
-                      setBulkSettings((prev) => ({ ...prev, rounded: "rounded-full" }));
-                    }}>
-                      <FontAwesomeIcon icon={faCircle} />
-                    </IconTooltipButton>
-                  </div>
+                  <TableShapePicker
+                    value={bulkSettings.rounded}
+                    onChange={(shape) => setBulkSettings((prev) => ({...prev, rounded: shape}))}
+                  />
                 </div>
                 <Button onClick={applyBulkSettings} variant="primary">{t('buttons.applyToSelected')}</Button>
               </div>
             </Popover>
           </DialogTrigger>
+          <div className="bg-neutral-500 w-[2px] h-[36px] mx-1"></div>
+          <Button
+            variant="primary"
+            onClick={() => {
+              protectAction(() => setImportModal(true), {
+                module: 'admin.tables.import',
+                description: getAccessRuleChildLabel('admin.tables.import'),
+              });
+            }}
+          >
+            <span className="mr-2"><AiSparklesIcon /></span>
+            {t('buttons.smartImport', {defaultValue: 'AI Import'})}
+          </Button>
         </div>
         <div className="w-full h-full relative z-[1]" style={{
           'transform': `scale(${zoom})`

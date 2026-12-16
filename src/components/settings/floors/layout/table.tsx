@@ -1,19 +1,17 @@
-import { Table } from "@/api/model/table.ts";
+import { Table, TABLE_BG_IMAGE_OVERLAY_OPACITY } from "@/api/model/table.ts";
+import { isAllowedFloorBackgroundMime } from "@/api/model/floor.ts";
 import React, {CSSProperties, useCallback, useEffect, useMemo, useState} from "react";
 import { useMove } from 'react-aria';
 import { cn, withCurrency } from "@/lib/utils.ts";
 import { useDB } from "@/api/db/db.ts";
-import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { Popover } from "@/components/common/react-aria/popover.tsx";
 import { DialogTrigger } from "react-aria-components";
 import {
-  faCircle,
   faEllipsisVertical,
   faExclamationCircle,
   faLock,
-  faSquare,
-  faSquareFull
+  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Slider } from "@/components/common/react-aria/slider.tsx";
@@ -22,9 +20,25 @@ import { getOrderSettlementFigures } from "@/lib/order.ts";
 import { Countdown } from "@/components/floor/countdown.tsx";
 import { DateTime } from "luxon";
 import { Input } from "@/components/common/input/input.tsx";
+import { Button } from "@/components/common/input/button.tsx";
 import {useTranslation} from 'react-i18next';
 import { toLuxonDateTime } from "@/lib/datetime.ts";
 import { useShowFloorTableAmount } from "@/hooks/useShowFloorTableAmount.ts";
+import {
+  normalizeTableShape,
+  resolveTableShapeStyles,
+} from "@/components/settings/floors/layout/table-shape.ts";
+import { TableShapePicker } from "@/components/settings/floors/layout/table-shape-picker.tsx";
+import {
+  assertFileWithinLimit,
+  detectMimeType,
+  formatFileSize,
+  MAX_UPLOAD_BYTES,
+  toUint8Array,
+} from "@/utils/files.ts";
+import { toast } from "sonner";
+import { posStore } from "@/infrastructure/pos-store/pos-store.ts";
+import { Tables } from "@/api/db/tables.ts";
 
 interface Props {
   table: Table
@@ -41,6 +55,20 @@ interface Props {
   positionOverride?: { x: number; y: number }
   onGroupMove?: (deltaX: number, deltaY: number) => void
   onGroupMoveEnd?: () => void
+}
+
+function tableBgImageUrl(image: unknown, mime?: string | null): string | null {
+  if (image == null) return null;
+  try {
+    const bytes = toUint8Array(image);
+    if (!bytes.byteLength) return null;
+    const type = mime && isAllowedFloorBackgroundMime(mime)
+      ? mime
+      : detectMimeType(bytes, 'image/png');
+    return URL.createObjectURL(new Blob([bytes], { type }));
+  } catch {
+    return null;
+  }
 }
 
 export const FloorTable = ({
@@ -76,8 +104,17 @@ export const FloorTable = ({
     width: table.width || minHeightWidth,
     color: table.color || '#ffffff',
     background: table.background || '#000000',
-    rounded: table.rounded || ''
+    rounded: normalizeTableShape(table.rounded),
   });
+
+  const [bgImagePreview, setBgImagePreview] = useState<string | null>(null);
+  const [bgImageBuffer, setBgImageBuffer] = useState<ArrayBuffer | null>(null);
+  const [bgImageMime, setBgImageMime] = useState<string | null>(null);
+  const [bgImageRemoved, setBgImageRemoved] = useState(false);
+
+  const revokePreview = (url: string | null) => {
+    if (url) URL.revokeObjectURL(url);
+  };
 
   useEffect(() => {
     setSettings(prev => ({
@@ -88,7 +125,7 @@ export const FloorTable = ({
       width: table.width || minHeightWidth,
       color: table.color || '#ffffff',
       background: table.background || '#000000',
-      rounded: table.rounded || ''
+      rounded: normalizeTableShape(table.rounded),
     }));
   }, [
     table.x,
@@ -99,6 +136,22 @@ export const FloorTable = ({
     table.background,
     table.rounded
   ]);
+
+  useEffect(() => {
+    setBgImageBuffer(null);
+    setBgImageRemoved(false);
+    setBgImageMime(table.background_image_mime ?? null);
+    setBgImagePreview((prev) => {
+      revokePreview(prev);
+      return tableBgImageUrl(table.background_image, table.background_image_mime);
+    });
+  }, [table.id, table.background_image, table.background_image_mime]);
+
+  useEffect(() => {
+    return () => {
+      revokePreview(bgImagePreview);
+    };
+  }, [bgImagePreview]);
 
   const getMaxX = useCallback(() => {
     if (!boundaryWidth) {
@@ -147,27 +200,41 @@ export const FloorTable = ({
   });
 
   const saveTableInfo = async () => {
-    await db.merge(table.id, {
-      ...settings
-    });
+    const payload: any = {
+      ...settings,
+      rounded: normalizeTableShape(settings.rounded),
+    };
+    if (bgImageRemoved) {
+      payload.background_image = null;
+      payload.background_image_mime = null;
+    } else if (bgImageBuffer && bgImageMime) {
+      payload.background_image = bgImageBuffer;
+      payload.background_image_mime = bgImageMime;
+    }
+    await db.merge(table.id, payload);
+    try {
+      await posStore.upsertCatalogRecords(Tables.tables, [{
+        ...table,
+        ...payload,
+        id: table.id,
+      }]);
+      window.dispatchEvent(new CustomEvent('posr-catalog-ready'));
+    } catch {
+      // Catalog upsert is best-effort for live POS refresh.
+    }
   }
 
   useEffect(() => {
     if (isEditing && !isGroupMoving) {
       saveTableInfo();
     }
-  }, [settings, isEditing, isGroupMoving]);
+  }, [settings, isEditing, isGroupMoving, bgImageBuffer, bgImageMime, bgImageRemoved]);
 
   const displayX = positionOverride?.x ?? settings.x;
   const displayY = positionOverride?.y ?? settings.y;
 
-  const removeTable = async () => {
-    await db.merge(table.id, {
-      floor: null
-    });
-
-    onRemove && onRemove();
-  }
+  const shapeStyles = resolveTableShapeStyles(settings.rounded);
+  const displayBgUrl = bgImagePreview;
 
   const total = order && showFloorTableAmount
     ? getOrderSettlementFigures(order).grandTotalDue
@@ -181,6 +248,59 @@ export const FloorTable = ({
     return false;
   }, [order]);
 
+  const handleBgImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    event.target.value = '';
+    if (!file) return;
+
+    try {
+      assertFileWithinLimit(file);
+    } catch {
+      toast.error(
+        t('forms.backgroundImageTooLarge', {
+          size: formatFileSize(MAX_UPLOAD_BYTES),
+          defaultValue: `File exceeds the maximum size of ${formatFileSize(MAX_UPLOAD_BYTES)}.`,
+        }),
+      );
+      return;
+    }
+
+    const mime = file.type || 'application/octet-stream';
+    if (!isAllowedFloorBackgroundMime(mime)) {
+      toast.error(t('forms.backgroundImageInvalidType'));
+      return;
+    }
+
+    try {
+      const buffer = await file.arrayBuffer();
+      const detected = detectMimeType(buffer, mime);
+      if (!isAllowedFloorBackgroundMime(detected)) {
+        toast.error(t('forms.backgroundImageInvalidType'));
+        return;
+      }
+      const objectUrl = URL.createObjectURL(new Blob([buffer], { type: detected }));
+      setBgImagePreview((prev) => {
+        revokePreview(prev);
+        return objectUrl;
+      });
+      setBgImageBuffer(buffer);
+      setBgImageMime(detected);
+      setBgImageRemoved(false);
+    } catch {
+      toast.error(t('forms.backgroundImageInvalidType'));
+    }
+  };
+
+  const clearBgImage = () => {
+    setBgImagePreview((prev) => {
+      revokePreview(prev);
+      return null;
+    });
+    setBgImageBuffer(null);
+    setBgImageMime(null);
+    setBgImageRemoved(true);
+  };
+
   return (
     <div
       {...moveProps}
@@ -188,32 +308,76 @@ export const FloorTable = ({
       data-testid="floor-table"
       data-table-name={`${table.name ?? ''}${table.number ?? ''}`}
       style={{
-        background: settings.background,
-        color: settings.color,
         height: settings.height,
         width: settings.width,
         left: clampAxis(displayX, getMaxX()),
         top: clampAxis(displayY, getMaxY()),
-        borderColor: settings.color,
         '--scale': 0.95,
       } as CSSProperties}
       className={cn(
-        "border absolute z-0 cursor-pointer flex flex-col justify-center items-center",
-        settings.rounded,
-        isSelected && "ring-4 ring-primary z-10"
+        "absolute z-0 cursor-pointer",
+        isSelected && "z-10"
       )}
       onClick={() => {
         onClick && onClick();
       }}
     >
+      {/* Shape body only — clip/radius stay here so chrome (⋮, badges) is never clipped */}
+      <div
+        className={cn(
+          "border absolute inset-0 flex flex-col justify-center items-center overflow-hidden",
+          shapeStyles.className,
+          isSelected && "ring-4 ring-primary"
+        )}
+        style={{
+          backgroundColor: settings.background,
+          color: settings.color,
+          borderColor: settings.color,
+          clipPath: shapeStyles.clipPath,
+        }}
+      >
+        {displayBgUrl && (
+          <>
+            <div
+              className="pointer-events-none absolute inset-0 z-0"
+              aria-hidden
+              style={{
+                backgroundImage: `url(${displayBgUrl})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-0 z-[1]"
+              aria-hidden
+              style={{
+                backgroundColor: settings.background,
+                opacity: TABLE_BG_IMAGE_OVERLAY_OPACITY,
+              }}
+            />
+          </>
+        )}
+        {order && (
+          <div className="text-sm relative z-[2]">({order?.user?.first_name})</div>
+        )}
+        <span className="text-2xl relative z-[2]">{table.name}{table.number}</span>
+        {order && showFloorTableAmount && (
+          <span className="text-lg font-bold rounded-2xl py-[2px] px-2 relative z-[2]" style={{
+            color: table.background,
+            background: table.color
+          }}>{withCurrency(total)}</span>
+        )}
+      </div>
+
       {isSelected && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs bg-primary text-white px-2 py-[2px] rounded-full">
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs bg-primary text-white px-2 py-[2px] rounded-full z-[3] pointer-events-none">
           Selected
         </span>
       )}
       {isLocked && (
         <span
-          className="absolute -top-3 -right-3 rounded-full h-6 w-6 flex items-center justify-center shadow"
+          className="absolute -top-3 -right-3 rounded-full h-6 w-6 flex items-center justify-center shadow z-[3]"
           style={{
             color: table.background,
             background: table.color
@@ -226,114 +390,124 @@ export const FloorTable = ({
         <>
           {isLateOrder && (
             <span
-              className="absolute -top-3 -left-3 rounded-full h-6 w-6 flex items-center justify-center bg-surface-elevated text-danger-500 shadow"
+              className="absolute -top-3 -left-3 rounded-full h-6 w-6 flex items-center justify-center bg-surface-elevated text-danger-500 shadow z-[3]"
               title={t('forms.moreThanTwoHours')}
             >
               <FontAwesomeIcon icon={faExclamationCircle}/>
             </span>
           )}
-          <span className="text-xs font-bold rounded-2xl py-[2px] px-2 absolute -top-3 shadow-lg" style={{
+          <span className="text-xs font-bold rounded-2xl py-[2px] px-2 absolute -top-3 left-1/2 -translate-x-1/2 shadow-lg z-[3]" style={{
             color: table.background,
             background: table.color
           }}>
             <Countdown time={order.created_at}/>
           </span>
-          <div className="text-sm">({order?.user?.first_name})</div>
           {Number(numberOfOrders) > 1 && (
-            <span className="text-xs font-bold rounded-2xl py-[2px] px-2 absolute -top-3 -right-3 shadow-lg" style={{
+            <span className="text-xs font-bold rounded-2xl py-[2px] px-2 absolute -top-3 -right-3 shadow-lg z-[3]" style={{
               color: table.background,
               background: table.color
             }}>{numberOfOrders}</span>
           )}
         </>
       )}
-      <span className="text-2xl">{table.name}{table.number}</span>
-      {order && showFloorTableAmount && (
-        <span className="text-lg font-bold rounded-2xl py-[2px] px-2" style={{
-          color: table.background,
-          background: table.color
-        }}>{withCurrency(total)}</span>
-      )}
       {isEditing && (
-        <>
-          <DialogTrigger>
-            <IconTooltipButton label={t('forms.tableOptions')}
-              variant="custom"
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                '--background': 'black',
-                '--color': 'white',
-                '--border': 'transparent',
-                '--height': '20px',
-                '--padding': '0 8px'
-              } as CSSProperties}
-              className="absolute top-0 right-0"
-            >
-              <FontAwesomeIcon icon={faEllipsisVertical}/>
-            </IconTooltipButton>
-            <Popover>
-              <div className="w-[250px] p-3 flex gap-5 flex-col">
-                <Slider value={settings.height} label={t('forms.height')} onChange={(value) => setSettings(prev => ({
-                  ...prev,
-                  height: value
-                }))} step={10} maxValue={maxHeightWidth} minValue={minHeightWidth}/>
-                <Slider value={settings.width} label={t('forms.width')} onChange={(value) => setSettings(prev => ({
-                  ...prev,
-                  width: value
-                }))} step={10} maxValue={maxHeightWidth} minValue={minHeightWidth}/>
-                <div className="mb-3">
-                  <div className="flex gap-3">
-                    <IconTooltipButton label={t('forms.roundnessSquare')} variant="primary" flat active={settings.rounded === 'rounded-none'} onClick={() => {
-                      setSettings(prev => ({
-                        ...prev,
-                        rounded: 'rounded-none'
-                      }))
-                    }}>
-                      <FontAwesomeIcon icon={faSquareFull} size="2x"/>
-                    </IconTooltipButton>
-                    <IconTooltipButton label={t('forms.roundnessRounded')} variant="primary" flat active={settings.rounded === 'rounded-xl'} onClick={() => {
-                      setSettings(prev => ({
-                        ...prev,
-                        rounded: 'rounded-xl'
-                      }))
-                    }}>
-                      <FontAwesomeIcon icon={faSquare} size="2x"/>
-                    </IconTooltipButton>
-                    <IconTooltipButton label={t('forms.roundnessCircle')} variant="primary" flat active={settings.rounded === 'rounded-full'} onClick={() => {
-                      setSettings(prev => ({
-                        ...prev,
-                        rounded: 'rounded-full'
-                      }))
-                    }}>
-                      <FontAwesomeIcon icon={faCircle} size="2x"/>
-                    </IconTooltipButton>
-                  </div>
-                </div>
-                <div className="mb-3 flex flex-col gap-3">
-                  <div>
-                    <label htmlFor="color">{t('forms.color')}</label>
-                    <Input type="color" value={settings.color} id="color" onChange={(e) => {
-                      setSettings(prev => ({
-                        ...prev,
-                        color: e.target.value
-                      }));
-                    }}/>
-                  </div>
-                  <div>
-                    <label htmlFor="background">{t('forms.background')}</label>
-                    <Input type="color" value={settings.background} id="background" onChange={(e) => {
-                      setSettings(prev => ({
-                        ...prev,
-                        background: e.target.value
-                      }));
-                    }}/>
-                  </div>
-                </div>
-                {/*<Button variant="danger" onClick={removeTable}>Remove</Button>*/}
+        <DialogTrigger>
+          <IconTooltipButton label={t('forms.tableOptions')}
+            variant="custom"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              '--background': 'black',
+              '--color': 'white',
+              '--border': 'transparent',
+              '--height': '20px',
+              '--padding': '0 8px'
+            } as CSSProperties}
+            className="absolute -top-3 -right-3 z-[4]"
+          >
+            <FontAwesomeIcon icon={faEllipsisVertical}/>
+          </IconTooltipButton>
+          <Popover>
+            <div className="w-[280px] p-3 flex gap-5 flex-col" onClick={(e) => e.stopPropagation()}>
+              <Slider value={settings.height} label={t('forms.height')} onChange={(value) => setSettings(prev => ({
+                ...prev,
+                height: value
+              }))} step={10} maxValue={maxHeightWidth} minValue={minHeightWidth}/>
+              <Slider value={settings.width} label={t('forms.width')} onChange={(value) => setSettings(prev => ({
+                ...prev,
+                width: value
+              }))} step={10} maxValue={maxHeightWidth} minValue={minHeightWidth}/>
+              <div className="mb-1">
+                <label className="text-sm block mb-2">{t('forms.roundness')}</label>
+                <TableShapePicker
+                  value={settings.rounded}
+                  onChange={(shape) => setSettings(prev => ({
+                    ...prev,
+                    rounded: shape,
+                  }))}
+                />
               </div>
-            </Popover>
-          </DialogTrigger>
-        </>
+              <div className="mb-1 flex flex-col gap-3">
+                <div>
+                  <label htmlFor={`color-${table.id}`}>{t('forms.color')}</label>
+                  <Input type="color" value={settings.color} id={`color-${table.id}`} onChange={(e) => {
+                    setSettings(prev => ({
+                      ...prev,
+                      color: e.target.value
+                    }));
+                  }}/>
+                </div>
+                <div>
+                  <label htmlFor={`background-${table.id}`}>{t('forms.background')}</label>
+                  <Input type="color" value={settings.background} id={`background-${table.id}`} onChange={(e) => {
+                    setSettings(prev => ({
+                      ...prev,
+                      background: e.target.value
+                    }));
+                  }}/>
+                </div>
+                <div>
+                  <label className="text-sm block mb-1" htmlFor={`table-bg-image-${table.id}`}>
+                    {t('forms.backgroundImage', {defaultValue: 'Background image'})}
+                  </label>
+                  {displayBgUrl && (
+                    <div className="mb-2 h-16 w-full border border-border relative overflow-hidden">
+                      <div
+                        className="absolute inset-0 bg-center bg-cover"
+                        style={{backgroundImage: `url(${displayBgUrl})`}}
+                      />
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          backgroundColor: settings.background,
+                          opacity: TABLE_BG_IMAGE_OVERLAY_OPACITY,
+                        }}
+                      />
+                    </div>
+                  )}
+                  <div className="flex gap-2 items-center">
+                    <input
+                      id={`table-bg-image-${table.id}`}
+                      type="file"
+                      accept="image/png,image/jpeg,image/gif,image/webp"
+                      className="input"
+                      onChange={handleBgImageChange}
+                    />
+                    {displayBgUrl && (
+                      <Button
+                        type="button"
+                        variant="danger"
+                        flat
+                        icon={faTrash}
+                        aria-label={t('forms.removeBackgroundImage', {defaultValue: 'Remove image'})}
+                        onClick={clearBgImage}
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Popover>
+        </DialogTrigger>
       )}
     </div>
   );

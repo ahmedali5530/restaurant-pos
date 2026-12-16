@@ -731,6 +731,8 @@ DEFINE TABLE floor_table TYPE ANY SCHEMAFULL PERMISSIONS NONE;
 DEFINE FIELD allow_multiple_orders ON floor_table TYPE none | bool | null PERMISSIONS FULL;
 DEFINE FIELD ask_for_covers ON floor_table TYPE none | bool | null PERMISSIONS FULL;
 DEFINE FIELD background ON floor_table TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD background_image ON floor_table TYPE none | bytes | null PERMISSIONS FULL;
+DEFINE FIELD background_image_mime ON floor_table TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD block_source ON floor_table TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD capacity ON floor_table TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD categories ON floor_table TYPE none | array<record<category>> | null PERMISSIONS FULL;

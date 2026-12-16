@@ -347,7 +347,7 @@
     "arrange": "Disponi",
     "cancelSelect": "Annulla selezione",
     "selectTables": "Seleziona tavoli",
-    "roundness": "Arrotondamento",
+    "roundness": "Forma",
     "roundnessSquare": "Angoli squadrati",
     "roundnessRounded": "Angoli arrotondati",
     "roundnessCircle": "Circolare",
@@ -480,7 +480,14 @@
     "paperWidth72": "72 mm",
     "showItemTotal": "Mostra totale articolo",
     "accumulateSameItems": "Accumula articoli uguali",
-    "accumulateSameItemsHint": "Unisci piatti identici (stessi modificatori e note) in una riga con quantità combinata."
+    "accumulateSameItemsHint": "Unisci piatti identici (stessi modificatori e note) in una riga con quantità combinata.",
+    "roundnessPill": "Pillola",
+    "roundnessOval": "Ovale",
+    "roundnessDiamond": "Diamante",
+    "roundnessHexagon": "Esagono",
+    "smartImportFloorLayoutTitle": "Importazione IA layout sala (CSV, Excel, PDF, immagine)",
+    "layoutX": "Layout X",
+    "layoutY": "Layout Y"
   },
   "dishView": {
     "detailsTitle": "Dettagli piatto",
