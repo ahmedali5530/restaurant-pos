@@ -8,6 +8,15 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-16',
+    title: 'Sale vs Consumption inventory intelligence',
+    items: [
+      'Sale vs Consumption is redesigned into Management, Storekeeper, and Costing & Audit tabs with financial KPIs, stock-flow visualization, insight charts, and a clearer stock-movement table.',
+      'Reports now show opening/closing inventory values, food cost %, and costing status (complete / provisional / incomplete) so missing recipes or costs never look like 100% profit.',
+      'Expandable item rows include purchase/issue/waste history, recipe consumption, and cost reconciliation; AI get_sale_vs_consumption returns the same management metrics.',
+    ],
+  },
+  {
+    date: '2026-12-16',
     title: 'Floor layout AI, shapes, and table images',
     items: [
       'AI Import / chat can create and update table layout fields (x, y, width, height, shape) plus capacity and allow_multiple_orders — use list_tables / get_table_detail then propose_create/update_tables, or AI Import from the floor layout editor.',

@@ -247,7 +247,7 @@ export const AI_REPORT_COMPACT_TOOLS: OpenAIToolDefinition[] = [
     function: {
       name: "get_sale_vs_consumption",
       description:
-        "Stock flow + dual costing: opening/purchased/issued/consumed/closing, period vs avg cost, usage & stock variance. Sorted by consumed qty.",
+        "Stock flow + dual costing + food cost % + inventory values + costingStatus. Purchases=inflows not COGS. Sorted by consumed qty.",
       parameters: {
         type: "object",
         properties: {

@@ -306,7 +306,7 @@ export const AI_REPORT_TOOLS: OpenAIToolDefinition[] = [
     function: {
       name: "get_sale_vs_consumption",
       description:
-        "Sale vs Consumption stock-flow report (same as the UI): opening, purchased, issued, recipe×Paid consumed, waste/other, expected vs actual closing, dual costing (period purchase unit cost + catalog average), allocated sales/margins, usage variance (issued−consumed) and stock variance (actual−expected). Items sorted by consumed qty desc.",
+        "Sale vs Consumption inventory intelligence (same as the UI): opening/purchased/issued/recipe×Paid consumed/waste/closing stock flow; dual costing (period purchase unit vs catalog average); food cost %; opening/closing inventory values; costingStatus complete|provisional|incomplete (never treat missing costs as full profit). Purchases are inventory inflows, not COGS. Items sorted by consumed qty desc.",
       parameters: {
         type: "object",
         properties: {
