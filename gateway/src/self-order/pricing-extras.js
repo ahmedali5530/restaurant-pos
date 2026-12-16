@@ -296,10 +296,13 @@ function validateCoupon(coupon, ctx) {
     const minutes = ctx.now.getHours() * 60 + ctx.now.getMinutes();
     const startMinutes = parseTimeToMinutes(coupon.start_time);
     const endMinutes = parseTimeToMinutes(coupon.end_time);
-    if (
-      (startMinutes !== undefined && minutes < startMinutes) ||
-      (endMinutes !== undefined && minutes > endMinutes)
-    ) {
+    // An end earlier than the start (22:00 → 02:00) runs past midnight.
+    const outside =
+      startMinutes !== undefined && endMinutes !== undefined && startMinutes > endMinutes
+        ? minutes < startMinutes && minutes > endMinutes
+        : (startMinutes !== undefined && minutes < startMinutes) ||
+          (endMinutes !== undefined && minutes > endMinutes);
+    if (outside) {
       return { ok: false, error: 'This coupon is not valid at this time.', code: 'COUPON_TIME' };
     }
   }
