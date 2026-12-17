@@ -430,7 +430,7 @@
     "arrange": "Arrange",
     "cancelSelect": "Cancel Select",
     "selectTables": "Select Tables",
-    "roundness": "Roundness",
+    "roundness": "Shape",
     "roundnessSquare": "Square corners",
     "roundnessRounded": "Rounded corners",
     "roundnessCircle": "Circular",
@@ -543,7 +543,14 @@
     "paperWidth72": "72 mm",
     "showItemTotal": "Show item total",
     "accumulateSameItems": "Accumulate same items",
-    "accumulateSameItemsHint": "Merge identical dishes (same modifiers and notes) into one line with combined quantity on this receipt type."
+    "accumulateSameItemsHint": "Merge identical dishes (same modifiers and notes) into one line with combined quantity on this receipt type.",
+    "roundnessPill": "Pill",
+    "roundnessOval": "Oval",
+    "roundnessDiamond": "Diamond",
+    "roundnessHexagon": "Hexagon",
+    "smartImportFloorLayoutTitle": "AI Import floor layout (CSV, Excel, PDF, image)",
+    "layoutX": "Layout X",
+    "layoutY": "Layout Y"
   },
   "dishView": {
     "detailsTitle": "Dish details",

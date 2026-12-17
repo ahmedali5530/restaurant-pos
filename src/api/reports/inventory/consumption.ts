@@ -488,7 +488,21 @@ export type SaleVsConsumptionMovementLine = {
   quantity: number;
   unitCost: number;
   totalCost: number;
+  locationId?: string;
+  locationName?: string;
+  supplierName?: string;
 };
+
+export type SaleVsConsumptionDailyFlow = {
+  date: string;
+  purchasedQty: number;
+  purchasedCost: number;
+  consumedQty: number;
+  consumedCostPeriod: number;
+  wasteCost: number;
+};
+
+export type SaleVsConsumptionCostingStatus = "complete" | "provisional" | "incomplete";
 
 export type SaleVsConsumptionItemRow = {
   itemId: string;
@@ -498,6 +512,7 @@ export type SaleVsConsumptionItemRow = {
   openingQty: number;
   purchasedQty: number;
   purchasedCost: number;
+  availableQty: number;
   periodUnitCost: number | null;
   periodUnitCostIsFallback: boolean;
   averageUnitCost: number;
@@ -513,6 +528,12 @@ export type SaleVsConsumptionItemRow = {
   otherNetQty: number;
   expectedClosingQty: number;
   actualClosingQty: number;
+  openingValueAvg: number;
+  openingValuePeriod: number;
+  closingValueAvg: number;
+  closingValuePeriod: number;
+  remainingStockValue: number;
+  hasMissingCost: boolean;
   lastPhysicalCount: number | null;
   allocatedSale: number;
   marginPeriod: number;
@@ -766,6 +787,27 @@ export const getSaleVsConsumptionReport = async (
     row.openingQty = safeNumber(net);
   });
 
+  const dailyFlowMap = new Map<string, SaleVsConsumptionDailyFlow>();
+  const ensureDaily = (date: string): SaleVsConsumptionDailyFlow => {
+    const key = date || "unknown";
+    let row = dailyFlowMap.get(key);
+    if (!row) {
+      row = {
+        date: key,
+        purchasedQty: 0,
+        purchasedCost: 0,
+        consumedQty: 0,
+        consumedCostPeriod: 0,
+        wasteCost: 0,
+      };
+      dailyFlowMap.set(key, row);
+    }
+    return row;
+  };
+
+  const locationIds = new Set<string>();
+  const purchaseRefIds = new Set<string>();
+
   periodMovements.forEach((movement) => {
     const itemId = movement.inventory_item;
     if (!itemId) return;
@@ -775,9 +817,19 @@ export const getSaleVsConsumptionReport = async (
     const cost = movementCost(movement);
     row.periodLedgerNet += qtyChange;
 
+    if (movement.inventory_location) {
+      locationIds.add(movement.inventory_location);
+    }
+    if (movement.reference_type === "purchase" && movement.reference_id) {
+      purchaseRefIds.add(movement.reference_id);
+    }
+
     if (movement.reference_type === "purchase") {
       row.purchasedQty += absQty;
       row.purchasedCost += cost;
+      const day = ensureDaily(movement.business_date);
+      day.purchasedQty += absQty;
+      day.purchasedCost += cost;
     } else if (
       movement.reference_type === "issue"
       || movement.reference_type === "buffet_consumption"
@@ -787,18 +839,12 @@ export const getSaleVsConsumptionReport = async (
     } else if (movement.reference_type === "waste") {
       row.wasteQty += absQty;
       row.wasteCost += cost;
+      ensureDaily(movement.business_date).wasteCost += cost;
     } else if (OTHER_LEDGER_TYPES.has(movement.reference_type)) {
       row.otherNetQty += qtyChange;
     }
 
-    if (
-      includeDrilldown
-      && (
-        movement.reference_type === "purchase"
-        || movement.reference_type === "issue"
-        || movement.reference_type === "buffet_consumption"
-      )
-    ) {
+    if (includeDrilldown) {
       row.movements.push({
         businessDate: movement.business_date,
         referenceType: movement.reference_type,
@@ -806,6 +852,7 @@ export const getSaleVsConsumptionReport = async (
         quantity: absQty,
         unitCost: safeNumber(movement.unit_cost),
         totalCost: cost,
+        locationId: movement.inventory_location || undefined,
       });
     }
   });
@@ -866,6 +913,59 @@ export const getSaleVsConsumptionReport = async (
     if (row) row.lastPhysicalCount = count;
   });
 
+  // Enrich location names + purchase suppliers for drill-down.
+  const locationNameById = new Map<string, string>();
+  const supplierByPurchaseId = new Map<string, string>();
+  if (includeDrilldown && (locationIds.size || purchaseRefIds.size)) {
+    try {
+      if (locationIds.size) {
+        const locRows = unwrapQueryResult<{id?: unknown; name?: string}>(
+          await db.query(
+            `SELECT id, name FROM ${Tables.inventory_locations} WHERE id INSIDE $ids`,
+            {ids: Array.from(locationIds).map((id) => toLocationRecordId(id))},
+          ),
+        );
+        locRows.forEach((loc) => {
+          const id = recordToString(loc.id);
+          if (id && loc.name) {
+            locationNameById.set(id, loc.name);
+            locationNameById.set(normalizeKey(id), loc.name);
+          }
+        });
+      }
+      if (purchaseRefIds.size) {
+        const purchaseRows = unwrapQueryResult<{
+          id?: unknown;
+          supplier?: {name?: string} | string | null;
+        }>(
+          await db.query(
+            `SELECT id, supplier FROM ${Tables.inventory_purchases}
+             WHERE id INSIDE $ids
+             FETCH supplier`,
+            {
+              ids: Array.from(purchaseRefIds).map((id) => toRecordId(id)),
+            },
+          ),
+        );
+        purchaseRows.forEach((purchase) => {
+          const id = recordToString(purchase.id);
+          if (!id) return;
+          const supplier = purchase.supplier;
+          const name =
+            typeof supplier === "object" && supplier && "name" in supplier
+              ? String(supplier.name || "")
+              : "";
+          if (name) {
+            supplierByPurchaseId.set(id, name);
+            supplierByPurchaseId.set(normalizeKey(id), name);
+          }
+        });
+      }
+    } catch {
+      // Enrichment is best-effort.
+    }
+  }
+
   let byItem: SaleVsConsumptionItemRow[] = Array.from(byKey.values())
     .filter((row) => {
       if (!itemIds.length) return true;
@@ -880,6 +980,7 @@ export const getSaleVsConsumptionReport = async (
       const effectivePeriodUnit = periodUnitCost ?? row.averageUnitCost;
       const consumedCostPeriod = row.consumedQty * effectivePeriodUnit;
       const consumedCostAvg = row.consumedQty * row.averageUnitCost;
+      const availableQty = row.openingQty + row.purchasedQty;
       const expectedClosingQty =
         row.openingQty
         + row.purchasedQty
@@ -890,6 +991,30 @@ export const getSaleVsConsumptionReport = async (
       const usageQtyVariance = row.issuedQty - row.consumedQty;
       const usageCostVariance = row.issuedCost - consumedCostPeriod;
       const stockQtyVariance = actualClosingQty - expectedClosingQty;
+      const hasMissingCost =
+        (row.consumedQty > 0 || row.openingQty !== 0 || actualClosingQty !== 0)
+        && !(effectivePeriodUnit > 0);
+
+      const movements = includeDrilldown
+        ? row.movements
+          .map((movement) => ({
+            ...movement,
+            locationName:
+              (movement.locationId
+                && (locationNameById.get(movement.locationId)
+                  || locationNameById.get(normalizeKey(movement.locationId))))
+              || undefined,
+            supplierName:
+              movement.referenceType === "purchase"
+                ? (
+                  supplierByPurchaseId.get(movement.referenceId)
+                  || supplierByPurchaseId.get(normalizeKey(movement.referenceId))
+                  || undefined
+                )
+                : undefined,
+          }))
+          .sort((a, b) => a.businessDate.localeCompare(b.businessDate))
+        : undefined;
 
       return {
         itemId: row.itemId,
@@ -899,6 +1024,7 @@ export const getSaleVsConsumptionReport = async (
         openingQty: row.openingQty,
         purchasedQty: row.purchasedQty,
         purchasedCost: row.purchasedCost,
+        availableQty,
         periodUnitCost,
         periodUnitCostIsFallback,
         averageUnitCost: row.averageUnitCost,
@@ -913,6 +1039,12 @@ export const getSaleVsConsumptionReport = async (
         otherNetQty: row.otherNetQty,
         expectedClosingQty,
         actualClosingQty,
+        openingValueAvg: row.openingQty * row.averageUnitCost,
+        openingValuePeriod: row.openingQty * effectivePeriodUnit,
+        closingValueAvg: actualClosingQty * row.averageUnitCost,
+        closingValuePeriod: actualClosingQty * effectivePeriodUnit,
+        remainingStockValue: actualClosingQty * effectivePeriodUnit,
+        hasMissingCost,
         lastPhysicalCount: row.lastPhysicalCount,
         allocatedSale: row.allocatedSale,
         marginPeriod: row.allocatedSale - consumedCostPeriod,
@@ -925,9 +1057,7 @@ export const getSaleVsConsumptionReport = async (
         ...(includeDrilldown
           ? {
             dishBreakdown: row.dishBreakdown,
-            movements: row.movements.sort((a, b) =>
-              a.businessDate.localeCompare(b.businessDate)
-            ),
+            movements,
           }
           : {}),
       };
@@ -939,6 +1069,47 @@ export const getSaleVsConsumptionReport = async (
     const varCmp = Math.abs(b.usageQtyVariance) - Math.abs(a.usageQtyVariance);
     if (varCmp !== 0) return varCmp;
     return a.name.localeCompare(b.name);
+  });
+
+  // Daily consumed qty/cost for charts (period unit from aggregated byItem).
+  const periodUnitByItem = new Map(
+    byItem.map((row) => [
+      normalizeKey(row.itemId),
+      row.periodUnitCost ?? row.averageUnitCost,
+    ]),
+  );
+  const recipesForDaily = await loadRecipesByDish(
+    db,
+    collectDishIds(orders, []),
+  );
+  orders.forEach((order) => {
+    const jsDate = toJsDate(order.created_at as Parameters<typeof toJsDate>[0]);
+    const dateKey = DateTime.fromJSDate(jsDate).toISODate() ?? "";
+    if (!dateKey) return;
+    const day = ensureDaily(dateKey);
+    order.items?.forEach((orderItem) => {
+      const dish = orderItem.item;
+      if (!dish) return;
+      const dishId = recordToString(dish);
+      const recipes = recipesForDaily.get(dishId) || [];
+      const orderItemQuantity = safeNumber(orderItem.quantity);
+      recipes.forEach((recipe) => {
+        if (!recipe.item) return;
+        const itemId = recordToString(recipe.item);
+        if (
+          itemIds.length
+          && !itemIds.some(
+            (id) => id === itemId || normalizeKey(id) === normalizeKey(itemId),
+          )
+        ) {
+          return;
+        }
+        const qty = orderItemQuantity * safeNumber(recipe.quantity);
+        const unit = periodUnitByItem.get(normalizeKey(itemId)) ?? 0;
+        day.consumedQty += qty;
+        day.consumedCostPeriod += qty * unit;
+      });
+    });
   });
 
   if (limit != null && limit > 0) {
@@ -953,18 +1124,74 @@ export const getSaleVsConsumptionReport = async (
     (sum, row) => sum + row.consumedCostAvg,
     0,
   );
-  // Backward-compatible alias: prefer period cost, else average.
   const consumptionTotal = consumptionTotalPeriod;
   const issuanceTotal = byItem.reduce((sum, row) => sum + row.issuedCost, 0);
   const purchaseTotal = byItem.reduce((sum, row) => sum + row.purchasedCost, 0);
   const wasteTotal = byItem.reduce((sum, row) => sum + row.wasteCost, 0);
   const allocatedSaleTotal = byItem.reduce((sum, row) => sum + row.allocatedSale, 0);
+  const openingValueAvg = byItem.reduce((sum, row) => sum + row.openingValueAvg, 0);
+  const openingValuePeriod = byItem.reduce(
+    (sum, row) => sum + row.openingValuePeriod,
+    0,
+  );
+  const closingValueAvg = byItem.reduce((sum, row) => sum + row.closingValueAvg, 0);
+  const closingValuePeriod = byItem.reduce(
+    (sum, row) => sum + row.closingValuePeriod,
+    0,
+  );
+  const remainingStockValue = byItem.reduce(
+    (sum, row) => sum + row.remainingStockValue,
+    0,
+  );
 
-  const consumptionProfitPeriod = saleTotal - consumptionTotalPeriod;
-  const consumptionProfitAvg = saleTotal - consumptionTotalAvg;
+  const missingRecipes = consumption.missingRecipes ?? [];
+  const missingRecipeCount = missingRecipes.length;
+  const incompleteCostingItemCount = byItem.filter((row) => row.hasMissingCost).length;
+  const fallbackCostItemCount = byItem.filter(
+    (row) => row.consumedQty > 0 && row.periodUnitCostIsFallback,
+  ).length;
+  const consumedItems = byItem.filter((row) => row.consumedQty > 0).length;
+  const fallbackShare =
+    consumedItems > 0 ? fallbackCostItemCount / consumedItems : 0;
+
+  let costingStatus: SaleVsConsumptionCostingStatus = "complete";
+  if (missingRecipeCount > 0 || incompleteCostingItemCount > 0) {
+    costingStatus = "incomplete";
+  } else if (fallbackShare >= 0.25) {
+    costingStatus = "provisional";
+  }
+
+  const consumptionProfitPeriod =
+    costingStatus === "incomplete" && consumptionTotalPeriod <= 0 && saleTotal > 0
+      ? null
+      : saleTotal - consumptionTotalPeriod;
+  const consumptionProfitAvg =
+    costingStatus === "incomplete" && consumptionTotalAvg <= 0 && saleTotal > 0
+      ? null
+      : saleTotal - consumptionTotalAvg;
   const consumptionProfit = consumptionProfitPeriod;
   const issuanceProfit = saleTotal - issuanceTotal;
   const purchaseProfit = saleTotal - purchaseTotal;
+
+  const foodCostPercentPeriod =
+    saleTotal > 0 && costingStatus !== "incomplete"
+      ? (consumptionTotalPeriod / saleTotal) * 100
+      : null;
+  const foodCostPercentAvg =
+    saleTotal > 0 && costingStatus !== "incomplete"
+      ? (consumptionTotalAvg / saleTotal) * 100
+      : null;
+
+  const profitPercent = (profit: number | null) => {
+    if (profit == null || saleTotal <= 0 || costingStatus === "incomplete") {
+      return null;
+    }
+    return (profit / saleTotal) * 100;
+  };
+
+  const dailyFlow = Array.from(dailyFlowMap.values())
+    .filter((row) => row.date !== "unknown")
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   return {
     saleTotal,
@@ -974,12 +1201,16 @@ export const getSaleVsConsumptionReport = async (
     consumptionProfit,
     consumptionProfitPeriod,
     consumptionProfitAvg,
-    consumptionProfitPercent:
-      saleTotal > 0 ? (consumptionProfitPeriod / saleTotal) * 100 : 0,
-    consumptionProfitPercentPeriod:
-      saleTotal > 0 ? (consumptionProfitPeriod / saleTotal) * 100 : 0,
-    consumptionProfitPercentAvg:
-      saleTotal > 0 ? (consumptionProfitAvg / saleTotal) * 100 : 0,
+    consumptionProfitPercent: profitPercent(consumptionProfitPeriod) ?? 0,
+    consumptionProfitPercentPeriod: profitPercent(consumptionProfitPeriod),
+    consumptionProfitPercentAvg: profitPercent(consumptionProfitAvg),
+    foodCostPercentPeriod,
+    foodCostPercentAvg,
+    costingStatus,
+    costingMethod: "period_purchase_unit_vs_catalog_average" as const,
+    missingRecipeCount,
+    incompleteCostingItemCount,
+    fallbackCostItemCount,
     issuanceTotal,
     issuanceProfit,
     issuanceProfitPercent: saleTotal > 0 ? (issuanceProfit / saleTotal) * 100 : 0,
@@ -988,8 +1219,14 @@ export const getSaleVsConsumptionReport = async (
     purchaseProfitPercent: saleTotal > 0 ? (purchaseProfit / saleTotal) * 100 : 0,
     wasteTotal,
     allocatedSaleTotal,
+    openingValueAvg,
+    openingValuePeriod,
+    closingValueAvg,
+    closingValuePeriod,
+    remainingStockValue,
     openingTotalQty: byItem.reduce((sum, row) => sum + row.openingQty, 0),
     purchasedTotalQty: byItem.reduce((sum, row) => sum + row.purchasedQty, 0),
+    availableTotalQty: byItem.reduce((sum, row) => sum + row.availableQty, 0),
     issuedTotalQty: byItem.reduce((sum, row) => sum + row.issuedQty, 0),
     consumedTotalQty: byItem.reduce((sum, row) => sum + row.consumedQty, 0),
     wasteTotalQty: byItem.reduce((sum, row) => sum + row.wasteQty, 0),
@@ -1009,8 +1246,9 @@ export const getSaleVsConsumptionReport = async (
       (sum, row) => sum + row.stockQtyVariance,
       0,
     ),
+    dailyFlow,
     byItem,
-    missingRecipes: consumption.missingRecipes ?? [],
+    missingRecipes,
     orderCount: orders.length,
   };
 };

@@ -19,13 +19,36 @@ import {
   writeCsvImportRow,
 } from "@/utils/csv-import.ts";
 import {normalizeTableNameAndNumber} from "@/components/settings/tables/table-name-number.ts";
+import {normalizeTableShape} from "@/components/settings/floors/layout/table-shape.ts";
+
+const LAYOUT_MIN = 50;
+const LAYOUT_MAX = 500;
+
+function parseOptionalNumber(value: unknown): number | undefined {
+  if (value === undefined || value === null || value === "") return undefined;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+function clampLayoutSize(value: number | undefined): number | undefined {
+  if (value === undefined) return undefined;
+  return Math.min(LAYOUT_MAX, Math.max(LAYOUT_MIN, Math.round(value)));
+}
+
+function clampLayoutCoord(value: number | undefined): number | undefined {
+  if (value === undefined) return undefined;
+  return Math.max(0, Math.round(value));
+}
 
 export function createTableImportConfig({
   db,
   t,
+  defaultFloorName,
 }: {
   db: ImportDbLike;
   t: TFunc;
+  /** When set (e.g. layout editor), missing floor cells resolve to this floor name. */
+  defaultFloorName?: string;
 }): ImportConfiguration {
   const fields: ImportField[] = [
     optionalIdField(t),
@@ -58,16 +81,75 @@ export function createTableImportConfig({
       },
     },
     {name: "ask_for_covers", label: t("admin:columns.askForCovers"), type: "boolean", defaultValue: false},
+    {
+      name: "allow_multiple_orders",
+      label: t("admin:columns.allowMultipleOrders", {defaultValue: "Allow multiple orders"}),
+      type: "boolean",
+      optional: true,
+      aliases: ["Allow multiple orders", "Multiple orders"],
+    },
+    {
+      name: "capacity",
+      label: t("admin:columns.capacity", {defaultValue: "Capacity"}),
+      type: "number",
+      optional: true,
+      aliases: ["Capacity", "Seats", "Covers"],
+    },
     {name: "background", label: t("admin:forms.backgroundColor"), type: "string", optional: true},
     {name: "color", label: t("admin:forms.fontColor"), type: "string", optional: true},
     {
       name: "floor",
       label: t("admin:columns.floor"),
       type: "reference",
-      required: true,
+      required: !defaultFloorName,
+      optional: Boolean(defaultFloorName),
+      defaultValue: defaultFloorName ? {label: defaultFloorName} : undefined,
       lookup: {table: Tables.floors, searchFields: ["name"], strategy: "case_insensitive"},
+      aliases: ["Floor"],
     },
     {name: "priority", label: t("admin:columns.priority"), type: "number", defaultValue: 0},
+    {
+      name: "x",
+      label: t("admin:forms.layoutX", {defaultValue: "Layout X"}),
+      type: "number",
+      optional: true,
+      aliases: ["X", "Left", "Position X"],
+      description: "Absolute canvas X in pixels (0+).",
+    },
+    {
+      name: "y",
+      label: t("admin:forms.layoutY", {defaultValue: "Layout Y"}),
+      type: "number",
+      optional: true,
+      aliases: ["Y", "Top", "Position Y"],
+      description: "Absolute canvas Y in pixels (0+).",
+    },
+    {
+      name: "width",
+      label: t("admin:forms.width", {defaultValue: "Width"}),
+      type: "number",
+      optional: true,
+      aliases: ["Width", "W"],
+      description: "Table width in pixels (50–500).",
+    },
+    {
+      name: "height",
+      label: t("admin:forms.height", {defaultValue: "Height"}),
+      type: "number",
+      optional: true,
+      aliases: ["Height", "H"],
+      description: "Table height in pixels (50–500).",
+    },
+    {
+      name: "rounded",
+      label: t("admin:forms.roundness", {defaultValue: "Shape"}),
+      type: "string",
+      optional: true,
+      aliases: ["Shape", "Roundness", "Rounded"],
+      description:
+        "Shape token: square, rounded, circle, pill, oval, diamond, hexagon "
+        + "(legacy rounded-none / rounded-xl / rounded-full also accepted).",
+    },
     {
       name: "categories",
       label: t("admin:columns.categories"),
@@ -100,8 +182,14 @@ export function createTableImportConfig({
     defaultMode: "create",
     db,
     extractionInstructions:
-      "Extract restaurant table records. name is the prefix (e.g. F), number is digits (e.g. 1); UI displays name+number (F1). "
-      + "Never put the full label in both fields. Map floor names, categories, order types, and payment types.",
+      "Extract restaurant table records including floor layout when present. "
+      + "name is the prefix (e.g. F), number is digits (e.g. 1); UI displays name+number (F1). "
+      + "Never put the full label in both fields. "
+      + "Layout uses absolute canvas pixels: x/y (0+), width/height (50–500). "
+      + "Shape (rounded) must be one of: square, rounded, circle, pill, oval, diamond, hexagon "
+      + "(or legacy rounded-none, rounded-xl, rounded-full). "
+      + "Map floor names, categories, order types, and payment types. "
+      + "Optional capacity and allow_multiple_orders. Do not invent positions if absent.",
     onImportRow: async (record: ImportRecord, ctx) => {
       const v = record.values;
       const fixed = normalizeTableNameAndNumber(v.name, v.number);
@@ -134,6 +222,24 @@ export function createTableImportConfig({
         order_types: orderTypeIds,
         payment_types: paymentTypeIds,
       };
+
+      if (v.allow_multiple_orders !== undefined && v.allow_multiple_orders !== null && v.allow_multiple_orders !== "") {
+        payload.allow_multiple_orders = parseImportBool(v.allow_multiple_orders);
+      }
+      const capacity = parseOptionalNumber(v.capacity);
+      if (capacity !== undefined) payload.capacity = Math.max(0, Math.round(capacity));
+
+      const x = clampLayoutCoord(parseOptionalNumber(v.x));
+      const y = clampLayoutCoord(parseOptionalNumber(v.y));
+      const width = clampLayoutSize(parseOptionalNumber(v.width));
+      const height = clampLayoutSize(parseOptionalNumber(v.height));
+      if (x !== undefined) payload.x = x;
+      if (y !== undefined) payload.y = y;
+      if (width !== undefined) payload.width = width;
+      if (height !== undefined) payload.height = height;
+
+      const roundedRaw = String(v.rounded ?? "").trim();
+      if (roundedRaw) payload.rounded = normalizeTableShape(roundedRaw);
 
       const rowData: Record<string, string> = {
         name,

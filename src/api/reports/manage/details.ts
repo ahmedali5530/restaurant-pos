@@ -241,7 +241,9 @@ export const getTableDetail = async (db: DbClient, options: NameOrIdOptions & {n
   const limit = Math.min(options.limit ?? 5, 20);
 
   let query = `
-    SELECT id, name, number, ask_for_covers, background, color, priority, floor, categories, order_types, payment_types
+    SELECT id, name, number, ask_for_covers, allow_multiple_orders, capacity,
+      background, color, priority, x, y, width, height, rounded,
+      floor, categories, order_types, payment_types
     FROM ${Tables.tables}
     WHERE deleted_at = NONE
   `;
@@ -266,9 +268,16 @@ export const getTableDetail = async (db: DbClient, options: NameOrIdOptions & {n
     name?: string;
     number?: string | number;
     ask_for_covers?: boolean;
+    allow_multiple_orders?: boolean;
+    capacity?: number;
     background?: string;
     color?: string;
     priority?: number;
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+    rounded?: string;
     floor?: {id?: unknown; name?: string};
     categories?: Array<{name?: string}>;
     order_types?: Array<{name?: string}>;
@@ -284,9 +293,16 @@ export const getTableDetail = async (db: DbClient, options: NameOrIdOptions & {n
       number,
       label: formatFloorTableLabel({name, number}),
       ask_for_covers: row.ask_for_covers ?? false,
+      allow_multiple_orders: row.allow_multiple_orders ?? false,
+      capacity: row.capacity ?? null,
       background: row.background ?? "",
       color: row.color ?? "",
       priority: row.priority ?? 0,
+      x: row.x ?? null,
+      y: row.y ?? null,
+      width: row.width ?? null,
+      height: row.height ?? null,
+      rounded: row.rounded ?? null,
       floor_id: row.floor?.id ? recordIdToString(row.floor.id) : "",
       floor_name: row.floor?.name ?? "",
       categories: nameList(row.categories),

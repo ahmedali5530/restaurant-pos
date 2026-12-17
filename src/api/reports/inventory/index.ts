@@ -318,6 +318,12 @@ export const getSaleVsConsumption = async (
     consumptionProfitAvg: report.consumptionProfitAvg,
     consumptionProfitPercentPeriod: report.consumptionProfitPercentPeriod,
     consumptionProfitPercentAvg: report.consumptionProfitPercentAvg,
+    foodCostPercentPeriod: report.foodCostPercentPeriod,
+    foodCostPercentAvg: report.foodCostPercentAvg,
+    costingStatus: report.costingStatus,
+    costingMethod: report.costingMethod,
+    missingRecipeCount: report.missingRecipeCount,
+    incompleteCostingItemCount: report.incompleteCostingItemCount,
     // Backward-compatible aliases
     consumptionTotal: report.consumptionTotal,
     consumptionProfit: report.consumptionProfit,
@@ -330,8 +336,12 @@ export const getSaleVsConsumption = async (
     purchaseProfitPercent: report.purchaseProfitPercent,
     wasteTotal: report.wasteTotal,
     allocatedSaleTotal: report.allocatedSaleTotal,
+    openingValuePeriod: report.openingValuePeriod,
+    closingValuePeriod: report.closingValuePeriod,
+    remainingStockValue: report.remainingStockValue,
     openingTotalQty: report.openingTotalQty,
     purchasedTotalQty: report.purchasedTotalQty,
+    availableTotalQty: report.availableTotalQty,
     issuedTotalQty: report.issuedTotalQty,
     consumedTotalQty: report.consumedTotalQty,
     wasteTotalQty: report.wasteTotalQty,
@@ -347,6 +357,7 @@ export const getSaleVsConsumption = async (
       openingQty: row.openingQty,
       purchasedQty: row.purchasedQty,
       purchasedCost: row.purchasedCost,
+      availableQty: row.availableQty,
       periodUnitCost: row.periodUnitCost,
       averageUnitCost: row.averageUnitCost,
       issuedQty: row.issuedQty,
@@ -358,6 +369,8 @@ export const getSaleVsConsumption = async (
       otherNetQty: row.otherNetQty,
       expectedClosingQty: row.expectedClosingQty,
       actualClosingQty: row.actualClosingQty,
+      remainingStockValue: row.remainingStockValue,
+      hasMissingCost: row.hasMissingCost,
       allocatedSale: row.allocatedSale,
       marginPeriod: row.marginPeriod,
       marginAvg: row.marginAvg,
@@ -372,7 +385,9 @@ export const getSaleVsConsumption = async (
     note:
       "Items sorted by consumed qty desc. Consumed = recipe×Paid dishes. "
       + "Period cost uses same-period purchase unit cost when purchases exist, else catalog average. "
-      + "Usage variance = issued − consumed. Stock variance = actual closing − expected closing.",
+      + "Purchases are inventory inflows, not COGS. Usage variance = issued − consumed. "
+      + "Stock variance = actual closing − expected closing. "
+      + `costingStatus=${report.costingStatus}.`,
   };
 };
 

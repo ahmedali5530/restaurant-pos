@@ -347,7 +347,7 @@
     "arrange": "Organizar",
     "cancelSelect": "Cancelar selección",
     "selectTables": "Seleccionar mesas",
-    "roundness": "Redondez",
+    "roundness": "Forma",
     "roundnessSquare": "Esquinas cuadradas",
     "roundnessRounded": "Esquinas redondeadas",
     "roundnessCircle": "Circular",
@@ -480,7 +480,14 @@
     "paperWidth72": "72 mm",
     "showItemTotal": "Mostrar total del artículo",
     "accumulateSameItems": "Acumular artículos iguales",
-    "accumulateSameItemsHint": "Combinar platos idénticos (mismos modificadores y notas) en una línea con cantidad acumulada."
+    "accumulateSameItemsHint": "Combinar platos idénticos (mismos modificadores y notas) en una línea con cantidad acumulada.",
+    "roundnessPill": "Píldora",
+    "roundnessOval": "Óvalo",
+    "roundnessDiamond": "Diamante",
+    "roundnessHexagon": "Hexágono",
+    "smartImportFloorLayoutTitle": "Importación IA del plano (CSV, Excel, PDF, imagen)",
+    "layoutX": "Diseño X",
+    "layoutY": "Diseño Y"
   },
   "dishView": {
     "detailsTitle": "Detalles del plato",

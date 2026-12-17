@@ -347,10 +347,10 @@
     "arrange": "Rangschikken",
     "cancelSelect": "Selectie annuleren",
     "selectTables": "Tafels selecteren",
-    "roundness": "Ronding",
+    "roundness": "Vorm",
     "roundnessSquare": "Vierkante hoeken",
     "roundnessRounded": "Afgeronde hoeken",
-    "roundnessCircle": "Rond",
+    "roundnessCircle": "Cirkel",
     "tableOptions": "Tafelopties",
     "photo": "Foto",
     "dishPhotoPreview": "Gerechtfotovoorbeeld",
@@ -480,7 +480,14 @@
     "paperWidth72": "72 mm",
     "showItemTotal": "Artikeltotaal tonen",
     "accumulateSameItems": "Zelfde artikelen samentellen",
-    "accumulateSameItemsHint": "Identieke gerechten (zelfde modifiers en notities) samenvoegen tot één regel met gecombineerde hoeveelheid."
+    "accumulateSameItemsHint": "Identieke gerechten (zelfde modifiers en notities) samenvoegen tot één regel met gecombineerde hoeveelheid.",
+    "roundnessPill": "Pil",
+    "roundnessOval": "Ovaal",
+    "roundnessDiamond": "Ruit",
+    "roundnessHexagon": "Zeshoek",
+    "smartImportFloorLayoutTitle": "AI-import plattegrond (CSV, Excel, PDF, afbeelding)",
+    "layoutX": "Layout X",
+    "layoutY": "Layout Y"
   },
   "dishView": {
     "detailsTitle": "Gerechtdetails",

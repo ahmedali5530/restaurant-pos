@@ -42,7 +42,9 @@ export const listTables = async (db: DbClient, options: TableListOptions = {}) =
   const search = normalizeSearch(options.search);
   const floorName = normalizeSearch(options.floor_name);
   const query = `
-    SELECT id, name, number, floor.name AS floor_name FROM ${Tables.tables}
+    SELECT id, name, number, x, y, width, height, rounded, capacity, allow_multiple_orders,
+      floor.name AS floor_name
+    FROM ${Tables.tables}
     WHERE deleted_at = NONE
     ORDER BY number ASC
     LIMIT ${limit}
@@ -52,6 +54,13 @@ export const listTables = async (db: DbClient, options: TableListOptions = {}) =
     id: unknown;
     name?: string;
     number?: string | number;
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+    rounded?: string;
+    capacity?: number;
+    allow_multiple_orders?: boolean;
     floor_name?: string;
     floor?: {name?: string};
   }>(await db.query(query));
@@ -67,6 +76,13 @@ export const listTables = async (db: DbClient, options: TableListOptions = {}) =
         number,
         label: formatFloorTableLabel({name, number}),
         floor_name: floor,
+        x: row.x ?? null,
+        y: row.y ?? null,
+        width: row.width ?? null,
+        height: row.height ?? null,
+        rounded: row.rounded ?? null,
+        capacity: row.capacity ?? null,
+        allow_multiple_orders: row.allow_multiple_orders ?? null,
       };
     })
     .filter(row => {

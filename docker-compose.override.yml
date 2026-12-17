@@ -15,4 +15,4 @@ services:
     # Host :8000 is often taken (e.g. local Symfony). Keep Surreal on the
     # compose network as surrealdb:8000; publish a free loopback port for host tools.
     ports: !override
-      - "127.0.0.1:8001:8000"
+      - "0.0.0.0:8001:8000"

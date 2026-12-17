@@ -37,6 +37,17 @@ function parseTimeToMinutes(time) {
   return undefined;
 }
 
+/**
+ * Schedule dates are saved as `YYYY-MM-DD` calendar days. `new Date('2026-06-15')`
+ * reads that as UTC midnight, which is the previous evening west of UTC, so parse
+ * it as a local date instead. Other values (full timestamps) keep `new Date`.
+ */
+function parseScheduleDate(value) {
+  const match = typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value) : null;
+  if (match) return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return new Date(value);
+}
+
 function isScheduleActive(schedule, now) {
   const day = now.getDay();
   const month = now.getMonth() + 1;
@@ -45,12 +56,12 @@ function isScheduleActive(schedule, now) {
   if (schedule.days_of_week?.length && !schedule.days_of_week.includes(day)) return false;
   if (schedule.months?.length && !schedule.months.includes(month)) return false;
   if (schedule.start_date) {
-    const start = new Date(schedule.start_date);
+    const start = parseScheduleDate(schedule.start_date);
     start.setHours(0, 0, 0, 0);
     if (now < start) return false;
   }
   if (schedule.end_date) {
-    const end = new Date(schedule.end_date);
+    const end = parseScheduleDate(schedule.end_date);
     end.setHours(23, 59, 59, 999);
     if (now > end) return false;
   }
@@ -285,10 +296,13 @@ function validateCoupon(coupon, ctx) {
     const minutes = ctx.now.getHours() * 60 + ctx.now.getMinutes();
     const startMinutes = parseTimeToMinutes(coupon.start_time);
     const endMinutes = parseTimeToMinutes(coupon.end_time);
-    if (
-      (startMinutes !== undefined && minutes < startMinutes) ||
-      (endMinutes !== undefined && minutes > endMinutes)
-    ) {
+    // An end earlier than the start (22:00 → 02:00) runs past midnight.
+    const outside =
+      startMinutes !== undefined && endMinutes !== undefined && startMinutes > endMinutes
+        ? minutes < startMinutes && minutes > endMinutes
+        : (startMinutes !== undefined && minutes < startMinutes) ||
+          (endMinutes !== undefined && minutes > endMinutes);
+    if (outside) {
       return { ok: false, error: 'This coupon is not valid at this time.', code: 'COUPON_TIME' };
     }
   }
