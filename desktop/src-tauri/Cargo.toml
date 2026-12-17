@@ -1,6 +1,6 @@
 [package]
 name = "posr-desktop"
-version = "1.0.3"
+version = "1.0.4"
 description = "POSR desktop shell (Tauri 2 offline store)"
 authors = ["POSR"]
 license = ""
