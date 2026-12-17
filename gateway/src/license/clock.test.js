@@ -81,27 +81,18 @@ test('allows small NTP jitter within tolerance', () => {
   assert.equal(result.ok, true);
 });
 
-test('detects local clock behind trusted CRM Date', () => {
-  const { observeClock, resetProcessAnchor } = clock();
-  const local = new Date('2026-11-28T12:00:00Z');
-  resetProcessAnchor(local.getTime());
-  const server = new Date('2026-11-28T15:00:00Z');
-  const result = observeClock({ now: local, trustedUtc: server });
-  assert.equal(result.ok, false);
-  assert.equal(result.reason, 'clock_behind_server');
-});
-
-test('does not let CRM Date pull watermark ahead of local', () => {
+test('ignores CRM/server Date and stays local-only', () => {
   const { observeClock, loadWatermark, resetProcessAnchor } = clock();
   const local = new Date('2026-11-28T12:00:00Z');
   resetProcessAnchor(local.getTime());
-  // Server a few minutes ahead — within skew tolerance; watermark stays at local
-  const server = new Date('2026-11-28T12:02:00Z');
+  // Hours ahead of local — must not lock or raise watermark
+  const server = new Date('2026-11-28T18:00:00Z');
   const result = observeClock({ now: local, trustedUtc: server });
   assert.equal(result.ok, true);
+  assert.equal(result.reason, null);
   assert.equal(loadWatermark().watermark_utc, '2026-11-28T12:00:00.000Z');
-  assert.equal(loadWatermark().trusted_utc, '2026-11-28T12:02:00.000Z');
-  assert.equal(loadWatermark().source, 'crm');
+  assert.equal(loadWatermark().source, 'local');
+  assert.equal(loadWatermark().trusted_utc, null);
 });
 
 test('default skew tolerance is 30 minutes when env unset', () => {

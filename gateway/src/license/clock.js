@@ -7,10 +7,9 @@
  *  1. License expiry bypass by setting the PC clock backward
  *  2. Weak CMOS/BIOS battery resetting the clock so new sales land on past dates
  *
- * Strategy:
- *  - Persist the highest trusted UTC instant we have ever observed
+ * Strategy (local only — no CRM / internet time):
+ *  - Persist the highest local UTC instant we have ever observed
  *  - On each observe, if local now is behind the watermark (beyond tolerance) → fail
- *  - Prefer CRM HTTP Date (or other trusted source) when available; otherwise local wall time
  *  - Also compare wall time vs process monotonic elapsed time for mid-run jumps
  */
 
@@ -60,8 +59,8 @@ function saveWatermark(data) {
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const payload = {
     watermark_utc: data.watermark_utc,
-    trusted_utc: data.trusted_utc || null,
-    source: data.source || 'local',
+    trusted_utc: null,
+    source: 'local',
     updated_at: new Date().toISOString(),
   };
   const file = watermarkPath();
@@ -102,7 +101,8 @@ function monotonicExpectedWallMs(nowMs) {
 }
 
 /**
- * Observe the current clock, optionally with a trusted external UTC instant (CRM Date).
+ * Observe the local wall clock against the durable watermark.
+ * Internet / CRM Date is ignored — only local time and process monotonic time are used.
  *
  * @param {{
  *   now?: Date|number,
@@ -122,8 +122,8 @@ function monotonicExpectedWallMs(nowMs) {
 function observeClock(options = {}) {
   const tolerance = skewToleranceMs();
   const nowMs = toMs(options.now) ?? Date.now();
-  const trustedMs = toMs(options.trustedUtc);
   const persist = options.persist !== false;
+  // trustedUtc is accepted for call-site compatibility but never used for lock decisions.
 
   const existing = loadWatermark();
   const watermarkMs = existing ? toMs(existing.watermark_utc) : null;
@@ -138,20 +138,7 @@ function observeClock(options = {}) {
       skew_ms: nowMs - watermarkMs,
       local_now: new Date(nowMs).toISOString(),
       watermark_utc: existing.watermark_utc,
-      trusted_utc: trustedMs != null ? new Date(trustedMs).toISOString() : existing.trusted_utc || null,
-      tolerance_ms: tolerance,
-    };
-  }
-
-  // Local clock behind trusted CRM/server time
-  if (trustedMs != null && nowMs + tolerance < trustedMs) {
-    return {
-      ok: false,
-      reason: 'clock_behind_server',
-      skew_ms: nowMs - trustedMs,
-      local_now: new Date(nowMs).toISOString(),
-      watermark_utc: existing?.watermark_utc || null,
-      trusted_utc: new Date(trustedMs).toISOString(),
+      trusted_utc: null,
       tolerance_ms: tolerance,
     };
   }
@@ -164,21 +151,17 @@ function observeClock(options = {}) {
       skew_ms: nowMs - monoExpected,
       local_now: new Date(nowMs).toISOString(),
       watermark_utc: existing?.watermark_utc || new Date(monoExpected).toISOString(),
-      trusted_utc: trustedMs != null ? new Date(trustedMs).toISOString() : existing?.trusted_utc || null,
+      trusted_utc: null,
       tolerance_ms: tolerance,
     };
   }
 
   // Advance watermark from local wall time only (never move backward).
-  // Do not let CRM Date pull the watermark ahead of local — that left POS clocks
-  // sitting on the edge of tolerance and false-locked on normal NTP jitter.
-  // Trusted time still gates via clock_behind_server above.
   const nextMs = Math.max(watermarkMs ?? nowMs, nowMs);
-  const source = trustedMs != null && trustedMs >= nowMs - tolerance ? 'crm' : 'local';
   const next = {
     watermark_utc: new Date(nextMs).toISOString(),
-    trusted_utc: trustedMs != null ? new Date(trustedMs).toISOString() : existing?.trusted_utc || null,
-    source,
+    trusted_utc: null,
+    source: 'local',
   };
 
   if (persist) {
@@ -198,7 +181,7 @@ function observeClock(options = {}) {
     skew_ms: watermarkMs != null ? nowMs - watermarkMs : 0,
     local_now: new Date(nowMs).toISOString(),
     watermark_utc: next.watermark_utc,
-    trusted_utc: next.trusted_utc,
+    trusted_utc: null,
     tolerance_ms: tolerance,
   };
 }

@@ -28,7 +28,7 @@ export const RELEASES: ReleaseNotes[] = [
     date: '2026-12-13',
     title: 'Gateway clock check',
     items: [
-      'License/sales clock-rollback lock is less twitchy: default skew tolerance is 30 minutes (was 5), and the CRM Date header no longer pulls the watermark ahead of the local clock — fewer false locks from normal NTP/VM drift.',
+      'License/sales clock-rollback lock uses the local clock only (no CRM/HTTP Date comparison), with a 30-minute skew tolerance — avoids false locks from internet time skew while still blocking real rollbacks.',
     ],
   },
   {

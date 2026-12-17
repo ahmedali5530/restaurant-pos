@@ -143,7 +143,6 @@ async function buildStatus(options = {}) {
 
   const clock = observeClock({
     now: options.now,
-    trustedUtc: options.trustedUtc,
     persist: options.persistClock !== false,
   });
 
@@ -311,7 +310,6 @@ async function applySignedResponse(response, { instanceToken, onlineRefresh = fa
   });
 
   return buildStatus({
-    trustedUtc: response.serverDate || response.license?.issued_at || null,
     onlineRefresh,
   });
 }
