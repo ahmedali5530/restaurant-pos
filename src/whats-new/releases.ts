@@ -7,6 +7,13 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-17',
+    title: 'Offline product license',
+    items: [
+      'Product license verification no longer locks after an offline restart: the CRM Ed25519 public key is cached next to license.json, and CRM status checks time out instead of hanging when the network is down.',
+    ],
+  },
+  {
     date: '2026-12-13',
     title: 'Gateway clock check',
     items: [
