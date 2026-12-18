@@ -26,7 +26,7 @@ import {
   type OrderRecord,
   type SyncOutboxRow,
 } from './types.ts';
-import { getBusinessDayUnixRange } from '@/lib/datetime.ts';
+import { getBusinessDayUnixRange, toJsDate } from '@/lib/datetime.ts';
 import {
   DEFAULT_NUMBER_POLICY,
   NUMBER_POLICY_KEY,
@@ -77,10 +77,22 @@ export async function invoiceAllocateScope(): Promise<{
   };
 }
 
-export function nowIso(value?: string | Date): string {
-  if (!value) return new Date().toISOString();
-  if (value instanceof Date) return value.toISOString();
-  return new Date(value).toISOString();
+/**
+ * Normalize Surreal DateTime / Luxon / Date / ISO strings to ISO-8601.
+ * Never throws — invalid or exotic values fall back to now (accepting a
+ * delivery seed with a Surreal DateTime used to RangeError here).
+ */
+export function nowIso(value?: string | Date | unknown): string {
+  if (value == null || value === '') return new Date().toISOString();
+  try {
+    const date = value instanceof Date ? value : toJsDate(value as any);
+    if (date instanceof Date && Number.isFinite(date.getTime())) {
+      return date.toISOString();
+    }
+  } catch {
+    // fall through
+  }
+  return new Date().toISOString();
 }
 
 export function refId(value: unknown): string | null {
@@ -219,9 +231,10 @@ export async function ensureLocalOrder(source: {
     tip_type: source.order?.tip_type,
     notes: source.order?.notes,
     split: source.order?.split,
+    delivery: source.order?.delivery,
     created_at: createdAt,
-    updated_at: source.order?.updated_at ? nowIso(source.order.updated_at) : createdAt,
-    deleted_at: source.order?.deleted_at ? nowIso(source.order.deleted_at) : null,
+    updated_at: source.order?.updated_at != null ? nowIso(source.order.updated_at) : createdAt,
+    deleted_at: source.order?.deleted_at != null ? nowIso(source.order.deleted_at) : null,
     owner_terminal_id: String(source.order?.owner_terminal_id || identity.terminalId),
     owner_heartbeat_at: nowIso(),
     server_version: Number(source.order?.server_version ?? 1),
@@ -770,9 +783,21 @@ export async function mergeOrder(
   const db = getPosStoreDatabase();
   const identity = await ensureTerminalIdentity();
   const createdAt = nowIso();
-  const key = orderId.includes(':') ? orderId : `order:${orderId}`;
+  const key = orderKey(String(refId(orderId) ?? orderId));
 
-  if (!(await db.orders.get(key))) {
+  let existing = await db.orders.get(key);
+  // Ingest/snapshot bugs sometimes stored a bare uuid; prefer the canonical key.
+  if (!existing && key.includes(':')) {
+    const bare = key.slice(key.indexOf(':') + 1);
+    const orphan = await db.orders.get(bare);
+    if (orphan) {
+      existing = { ...orphan, id: key };
+      await db.orders.put(existing);
+      await db.orders.delete(bare);
+    }
+  }
+
+  if (!existing) {
     if (!options?.seed?.order) {
       throw new PosStoreError('NOT_FOUND', `Order ${key} not found`);
     }

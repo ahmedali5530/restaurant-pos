@@ -1,5 +1,6 @@
 import { getPosStoreDatabase } from './db.ts';
 import { applyRemoteOrderProjection } from './catalog.ts';
+import { toJsDate } from '@/lib/datetime.ts';
 import {
   CHILD_TABLE_STORES,
   type ChildRecord,
@@ -8,6 +9,19 @@ import {
   type OrderRecord,
   type TableLockRecord,
 } from './types.ts';
+
+/** Coerce Surreal DateTime / exotic values to ISO strings for Dexie. */
+function toIsoOrNow(value: unknown): string {
+  try {
+    const date = toJsDate(value as any);
+    if (date instanceof Date && Number.isFinite(date.getTime())) {
+      return date.toISOString();
+    }
+  } catch {
+    // fall through
+  }
+  return new Date().toISOString();
+}
 
 /** Relations embedded in the gateway `order` snapshot page via FETCH. */
 const EMBEDDED_ORDER_RELATIONS: Array<{
@@ -68,8 +82,9 @@ async function putChildRows(table: string, rows: ChildRecord[]): Promise<void> {
  * the order so hydration joins them back the same way for every code path.
  */
 export async function projectSnapshotOrder(record: any): Promise<void> {
-  const orderId = idOf(record?.id);
-  if (!orderId) return;
+  const rawId = idOf(record?.id);
+  if (!rawId) return;
+  const orderId = keyed('order', rawId);
   const db = getPosStoreDatabase();
   const orderPatch: Record<string, any> = { ...record, id: orderId };
 
@@ -107,13 +122,20 @@ export async function projectSnapshotOrder(record: any): Promise<void> {
       if (key in orderPatch) orderPatch[key] = idOf(orderPatch[key]);
     }
 
+    // Strip exotic Surreal DateTime objects — IndexedDB + nowIso need ISO strings.
+    for (const key of ['created_at', 'updated_at', 'deleted_at', 'completed_at', 'owner_heartbeat_at']) {
+      if (orderPatch[key] != null) orderPatch[key] = toIsoOrNow(orderPatch[key]);
+      else delete orderPatch[key];
+    }
+
     await applyRemoteOrderProjection({
       order: {
         ...orderPatch,
+        id: orderId,
         items: Array.isArray(record.items) ? record.items.map((entry: unknown) => idOf(entry)).filter(Boolean) : [],
-        created_at: String(record.created_at ?? new Date().toISOString()),
+        created_at: toIsoOrNow(record.created_at ?? orderPatch.created_at),
         owner_terminal_id: String(record.owner_terminal_id ?? ''),
-        owner_heartbeat_at: String(record.owner_heartbeat_at ?? new Date().toISOString()),
+        owner_heartbeat_at: toIsoOrNow(record.owner_heartbeat_at ?? orderPatch.owner_heartbeat_at),
         server_version: Number(record.server_version ?? 1),
         status: String(record.status ?? 'In Progress'),
       } as any,
@@ -127,10 +149,14 @@ export async function projectSnapshotRecords(table: string, records: any[]): Pro
     await applyRemoteOrderProjection({
       items: records.map((record: any) => ({
         ...record,
-        id: String(record.id),
-        order: idOf(record.order),
-        item: String(record.item),
-        created_at: String(record.created_at ?? new Date().toISOString()),
+        id: keyed('order_item', String(idOf(record.id) ?? record.id)),
+        order: (() => {
+          const oid = idOf(record.order);
+          return oid ? keyed('order', oid) : oid;
+        })(),
+        item: String(idOf(record.item) ?? record.item),
+        created_at: toIsoOrNow(record.created_at),
+        deleted_at: record.deleted_at != null ? toIsoOrNow(record.deleted_at) : record.deleted_at,
       })) as OrderItemRecord[],
     });
     return;

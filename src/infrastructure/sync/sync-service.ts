@@ -50,6 +50,8 @@ const CATALOG_SNAPSHOT_TABLES = [
   Tables.menus,
   Tables.menu_menu_items,
   Tables.settings,
+  // Roles before users so rider/permission joins resolve after Refresh catalog.
+  Tables.user_roles,
   Tables.users,
   Tables.extras,
   Tables.discounts,

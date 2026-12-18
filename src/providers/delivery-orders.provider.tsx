@@ -12,6 +12,10 @@ import { toJsDate } from "@/lib/datetime.ts";
 import { getUserModules } from "@/lib/access.rules.ts";
 import { posStore } from "@/infrastructure/pos-store/pos-store.ts";
 import { terminalSyncService } from "@/infrastructure/sync/sync-service.ts";
+import {
+  hasDeliveryLivePayload,
+  ingestRemoteOrderFromSurreal,
+} from "@/infrastructure/sync/ingest-remote-order.ts";
 import { useDatabase } from "@/hooks/useDatabase.ts";
 
 export interface DeliveryOrdersProviderState {
@@ -67,19 +71,30 @@ export const DeliveryOrdersProvider: React.FC<DeliveryOrdersProviderProps> = ({ 
     }
   }, [canUseDeliveryOrders]);
 
-  // Update selectedOrder when deliveryOrders updates (if popup is open)
+  // Keep popup order in sync when the list refreshes (fingerprint, not JSON.stringify).
   useEffect(() => {
-    if (!canUseDeliveryOrders) return;
-    if (isPopupOpen && selectedOrder) {
-      const selectedOrderId = selectedOrder.id.toString();
-      const updatedOrder = deliveryOrders.find(
-        o => o.id.toString() === selectedOrderId
-      );
-      if (updatedOrder && JSON.stringify(updatedOrder) !== JSON.stringify(selectedOrder)) {
-        setSelectedOrder(updatedOrder);
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!canUseDeliveryOrders || !isPopupOpen || !selectedOrder) return;
+    const selectedOrderId = selectedOrder.id.toString();
+    const updatedOrder = deliveryOrders.find(
+      (o) => o.id.toString() === selectedOrderId,
+    );
+    if (!updatedOrder) return;
+    const prev = [
+      String(selectedOrder.status),
+      String((selectedOrder as any).updated_at ?? ""),
+      String((selectedOrder as any).delivery?.state ?? ""),
+      String((selectedOrder as any).delivery?.rider?.id
+        ?? (selectedOrder as any).delivery?.rider ?? ""),
+    ].join("|");
+    const next = [
+      String(updatedOrder.status),
+      String((updatedOrder as any).updated_at ?? ""),
+      String((updatedOrder as any).delivery?.state ?? ""),
+      String((updatedOrder as any).delivery?.rider?.id
+        ?? (updatedOrder as any).delivery?.rider ?? ""),
+    ].join("|");
+    if (prev !== next) setSelectedOrder(updatedOrder);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- selectedOrder read intentionally
   }, [deliveryOrders, isPopupOpen, canUseDeliveryOrders]);
 
   // Track processed orders — on first load mark all existing as processed (no auto-popup),
@@ -127,20 +142,62 @@ export const DeliveryOrdersProvider: React.FC<DeliveryOrdersProviderProps> = ({ 
     }
   }, [deliveryOrders, canUseDeliveryOrders, user?.id]);
 
-  // Online-only sync wake. Offline, PosStore events/polling already refresh the list.
+  // Online: LIVE projects remote delivery creates into Dexie, then wakes sync.
+  // Do NOT depend on `db` / `fetchDeliveryOrders` — useDB() is a new object every
+  // render and would kill/re-subscribe in a loop (delivery screen flicker).
   useEffect(() => {
     if (!canUseDeliveryOrders || !isEffectivelyConnected) return;
 
     let isMounted = true;
     let querySubscription: LiveSubscription | null = null;
+    let ingestTimer: ReturnType<typeof setTimeout> | null = null;
+    const pendingIngest = new Set<string>();
+
+    const flushIngest = () => {
+      ingestTimer = null;
+      if (!isMounted || pendingIngest.size === 0) return;
+      const ids = [...pendingIngest];
+      pendingIngest.clear();
+      for (const orderId of ids) {
+        // Ingest notifies PosStore listeners — useFetchDeliveryOrders refreshes.
+        void ingestRemoteOrderFromSurreal(dbRef.current, orderId);
+      }
+      void terminalSyncService.scheduleSynchronize();
+    };
+
+    const queueIngest = (orderId: string) => {
+      pendingIngest.add(orderId);
+      if (ingestTimer != null) return;
+      ingestTimer = setTimeout(flushIngest, 300);
+    };
 
     const runLiveQuery = async () => {
       try {
-        const result = await db.live(Tables.orders, async () => {
+        const result = await dbRef.current.live(Tables.orders, async (action: string, row: any) => {
           if (!isMounted) return;
-          void terminalSyncService.scheduleSynchronize().then(() => {
-            void fetchDeliveryOrders();
-          });
+
+          if (action === "CREATE" || action === "UPDATE") {
+            const orderId = row?.id != null ? String(row.id) : "";
+            // CREATE: ingest (live payload may omit nested delivery).
+            // UPDATE: only delivery tickets — skip if already local (own merge echo).
+            if (!orderId) {
+              void terminalSyncService.scheduleSynchronize();
+              return;
+            }
+            if (action === "CREATE") {
+              queueIngest(orderId);
+              return;
+            }
+            if (hasDeliveryLivePayload(row)) {
+              const local = await posStore.getOrder(orderId).catch(() => null);
+              if (!local) {
+                queueIngest(orderId);
+                return;
+              }
+            }
+          }
+
+          void terminalSyncService.scheduleSynchronize();
         });
 
         if (isMounted) {
@@ -156,9 +213,10 @@ export const DeliveryOrdersProvider: React.FC<DeliveryOrdersProviderProps> = ({ 
 
     return () => {
       isMounted = false;
+      if (ingestTimer != null) clearTimeout(ingestTimer);
       querySubscription?.kill().catch(() => undefined);
     };
-  }, [canUseDeliveryOrders, isEffectivelyConnected, fetchDeliveryOrders, db]);
+  }, [canUseDeliveryOrders, isEffectivelyConnected]);
 
   const value: DeliveryOrdersProviderState = useMemo(
     () => ({

@@ -1,4 +1,4 @@
-import React, {useMemo, useState, useEffect} from "react";
+import React, {useMemo, useState, useEffect, useRef} from "react";
 import { useTranslation } from 'react-i18next';
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {Order, OrderStatus} from "@/api/model/order.ts";
@@ -23,11 +23,11 @@ import {useDeliveryOrders} from "@/hooks/useDeliveryOrders.ts";
 import {OrderItemName} from "@/components/common/order/order.item.tsx";
 import {OrderPayment} from "@/components/orders/order.payment.tsx";
 import {User} from "@/api/model/user.ts";
-import {Tables} from "@/api/db/tables.ts";
 import { toLuxonDateTime } from "@/lib/datetime.ts";
 import {assertOrderTakingAllowed} from "@/lib/closing.guard.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
+import {listRiders} from "@/lib/delivery/list-riders.ts";
 import {useAtomValue} from "jotai";
 import {appPage} from "@/store/jotai.ts";
 import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
@@ -83,39 +83,53 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
 
   const customer = order.customer;
   const delivery = order.delivery as any;
+  const orderId = String(order.id);
+  const orderStatus = String(order.status);
+  const hasAssignedRider = Boolean(delivery?.rider);
+  // Stable gate — do not depend on `db` / `t` / whole `order` (useDB returns a
+  // new object every render and deliveryOrders refresh would re-flash loading).
+  const needsRiderPicker =
+    open && orderStatus === OrderStatus["In Progress"] && !hasAssignedRider;
+
+  const dbRef = useRef(db);
+  dbRef.current = db;
 
   // Every delivery state change commits to Dexie first; the outbox syncs Surreal.
   const mergeDeliveryOrder = (patch: Record<string, any>) =>
-    posStore.mergeOrder(String(order.id), patch, {
+    posStore.mergeOrder(orderId, patch, {
       seed: { order, items: order.items as any[] },
     });
 
-  // Fetch riders when order is accepted
+  // Fetch riders once when the picker becomes relevant for this order.
   useEffect(() => {
-    const fetchRiders = async () => {
-      if (order.status === OrderStatus["In Progress"] && !delivery?.rider) {
-        try {
-          setLoadingRiders(true);
-          const [result] = await db.query<any>(
-            `SELECT * FROM ${Tables.users} WHERE deleted_at = none AND array::find(user_role.roles, 'Riders') != None ORDER BY first_name ASC, last_name ASC`
-          );
-
-          setRiders(result as User[]);
-        } catch (error) {
-          console.error("Error fetching riders:", error);
-          toast.error(t('order.fetchRidersFailed'));
-        } finally {
-          setLoadingRiders(false);
-        }
-      } else {
-        setRiders([]);
-      }
-    };
-
-    if (open) {
-      fetchRiders();
+    if (!needsRiderPicker) {
+      setLoadingRiders(false);
+      if (!open || hasAssignedRider) setRiders([]);
+      return;
     }
-  }, [order.status, delivery?.rider, open]);
+
+    let cancelled = false;
+    setLoadingRiders(true);
+    void (async () => {
+      try {
+        const result = await listRiders(dbRef.current);
+        if (!cancelled) setRiders(result);
+      } catch (error) {
+        console.error("Error fetching riders:", error);
+        if (!cancelled) {
+          toast.error(t('order.fetchRidersFailed'));
+          setRiders([]);
+        }
+      } finally {
+        if (!cancelled) setLoadingRiders(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t/db intentionally omitted
+  }, [needsRiderPicker, orderId, open, hasAssignedRider]);
 
   // Find current order index and get next/previous orders
   const currentIndex = useMemo(() => {

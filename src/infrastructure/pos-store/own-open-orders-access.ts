@@ -7,6 +7,7 @@
 import { PosStoreError, type OrderRecord } from "./types.ts";
 import {
   canAccessOpenOrder,
+  isDeliveryOpenOrder,
   normalizeOrderUserId,
 } from "@/lib/own-open-orders.guard.ts";
 
@@ -31,12 +32,14 @@ export function getOwnOpenOrdersEnabledCache(): boolean {
 
 /**
  * Hard gate for cashier mutations on In Progress orders when the global
- * setting is enabled. Does not run for kitchen stage ops (they never call this).
+ * setting is enabled. Delivery tickets are exempt (any user may attach rider /
+ * dispatch / pay). Does not run for kitchen stage ops (they never call this).
  */
 export function assertOwnOpenOrderAccess(
-  order: Pick<OrderRecord, "user" | "status">,
+  order: Pick<OrderRecord, "user" | "status"> & { delivery?: unknown },
 ): void {
   if (!ownOpenOrdersEnabled) return;
+  if (isDeliveryOpenOrder(order)) return;
   if (canAccessOpenOrder(order, sessionUserId, true)) return;
   throw new PosStoreError(
     "NOT_ORDER_USER",

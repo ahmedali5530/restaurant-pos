@@ -7,6 +7,17 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-18',
+    title: 'Delivery orders appear immediately again',
+    items: [
+      'Orders created from the delivery app show on the web POS delivery board and auto-popup right away again — Surreal LIVE projects the ticket into the local PosStore instead of waiting on deferred sync or Reload cache.',
+      'Accepting a delivery order no longer crashes with RangeError: invalid date when the ticket still carries Surreal DateTime values from the live ingest.',
+      'Select rider lists staff with the riders permission again (was still filtering the legacy "Riders" label without FETCH user_role).',
+      'Delivery tickets are exempt from “show only own open orders” — any user can accept, attach a rider, dispatch, or take payment.',
+      'Delivery board no longer loops/flickers: live subscription no longer re-binds every render, list refresh is fingerprinted, and remote ingest is debounced.',
+    ],
+  },
+  {
     date: '2026-12-16',
     title: 'Sale vs Consumption inventory intelligence',
     items: [

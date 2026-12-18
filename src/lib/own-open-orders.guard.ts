@@ -35,18 +35,32 @@ export function isOpenOrderStatus(status: unknown): boolean {
   return String(status) === OrderStatus["In Progress"];
 }
 
+/** Delivery tickets are shared floor work — any signed-in user may progress them. */
+export function isDeliveryOpenOrder(
+  order: { delivery?: unknown } | null | undefined,
+): boolean {
+  if (!order) return false;
+  const delivery = (order as { delivery?: unknown }).delivery;
+  if (delivery == null || delivery === "NONE" || delivery === "none") return false;
+  if (Array.isArray(delivery)) return delivery.length > 0;
+  if (typeof delivery === "object") return Object.keys(delivery as object).length > 0;
+  return Boolean(delivery);
+}
+
 /**
  * When the global setting is on, open checks may only be used by order.user.
- * Closed/history checks are not restricted. Independent of terminal ownership.
+ * Closed/history checks are not restricted. Delivery tickets are exempt —
+ * accept / rider / dispatch is shared work. Independent of terminal ownership.
  */
 export function canAccessOpenOrder(
-  order: { user?: unknown; status?: unknown } | null | undefined,
+  order: { user?: unknown; status?: unknown; delivery?: unknown } | null | undefined,
   currentUserId: string | null | undefined,
   enabled: boolean,
 ): boolean {
   if (!enabled) return true;
   if (!order) return true;
   if (!isOpenOrderStatus(order.status)) return true;
+  if (isDeliveryOpenOrder(order)) return true;
   if (!currentUserId) return false;
   return orderUsersMatch(order.user, currentUserId);
 }
