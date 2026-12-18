@@ -18,18 +18,7 @@ const key = crypto.createSecretKey(Buffer.from(SECRET, 'utf8'));
 // every restart, allowing revoked sessions to be revalidated until their TTL
 // expired. See ./revocation-store.js for details.
 const revocation = require('./revocation-store');
-
-function parseTtlSeconds(ttl) {
-  if (!ttl) return 7 * 24 * 60 * 60;
-  const m = String(ttl).trim().match(/^(\d+)([smhd])?$/i);
-  if (!m) return 7 * 24 * 60 * 60;
-  const n = Number(m[1]);
-  const unit = (m[2] || 's').toLowerCase();
-  if (unit === 'm') return n * 60;
-  if (unit === 'h') return n * 60 * 60;
-  if (unit === 'd') return n * 60 * 60 * 24;
-  return n;
-}
+const { parseTtlSeconds } = require('./jwt-ttl');
 
 async function signSession({ userId, login }) {
   const jti = crypto.randomUUID();
