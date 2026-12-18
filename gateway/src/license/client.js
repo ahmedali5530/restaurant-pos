@@ -4,6 +4,9 @@
  * HTTP client for POSR CRM license API (/api/v1/license).
  */
 
+/** Default CRM request timeout so offline status can fall back to the disk cache. */
+const DEFAULT_TIMEOUT_MS = 8_000;
+
 function apiBaseUrl() {
   const raw = String(process.env.LICENSE_API_BASE_URL || '').trim().replace(/\/+$/, '');
   return raw;
@@ -11,6 +14,12 @@ function apiBaseUrl() {
 
 function isEnforcementEnabled() {
   return apiBaseUrl().length > 0;
+}
+
+function requestTimeoutMs() {
+  const raw = Number(process.env.LICENSE_API_TIMEOUT_MS);
+  if (Number.isFinite(raw) && raw >= 1_000) return Math.floor(raw);
+  return DEFAULT_TIMEOUT_MS;
 }
 
 function endpoint(pathSuffix) {
@@ -35,7 +44,10 @@ function endpoint(pathSuffix) {
 async function request(method, pathSuffix, body = null) {
   const url = endpoint(pathSuffix);
   const headers = { Accept: 'application/json' };
-  const init = { method, headers };
+  const timeoutMs = requestTimeoutMs();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const init = { method, headers, signal: controller.signal };
   if (body != null) {
     headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(body);
@@ -45,10 +57,20 @@ async function request(method, pathSuffix, body = null) {
   try {
     res = await fetch(url, init);
   } catch (err) {
-    throw Object.assign(new Error(`License API unreachable: ${err.message || err}`), {
-      code: 'network_error',
-      status: 503,
-    });
+    const aborted = err?.name === 'AbortError' || controller.signal.aborted;
+    throw Object.assign(
+      new Error(
+        aborted
+          ? `License API timed out after ${timeoutMs}ms`
+          : `License API unreachable: ${err.message || err}`
+      ),
+      {
+        code: aborted ? 'timeout' : 'network_error',
+        status: 503,
+      }
+    );
+  } finally {
+    clearTimeout(timer);
   }
 
   const serverDate = res.headers.get('date') || res.headers.get('Date') || null;
