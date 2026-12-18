@@ -27,7 +27,6 @@ export const listMenuItems = async (
   const limit = Math.min(options.limit ?? 5000, 5000);
   const query = `
     SELECT id, name, number, price FROM ${Tables.dishes}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
     FETCH categories

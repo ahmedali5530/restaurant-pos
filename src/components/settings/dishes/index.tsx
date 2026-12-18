@@ -255,6 +255,7 @@ export const AdminDishes = () => {
       db,
       id,
       entityLabel: t('entities.dish'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.order_items} WHERE item = $idRecord GROUP ALL`

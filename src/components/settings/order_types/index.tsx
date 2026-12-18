@@ -92,6 +92,7 @@ export const AdminOrderTypes = () => {
       db,
       id,
       entityLabel: t('entities.orderType'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.tables} WHERE order_types ?= $idRecord GROUP ALL`

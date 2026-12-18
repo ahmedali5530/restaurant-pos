@@ -91,6 +91,7 @@ export const AdminTaxes = () => {
       db,
       id,
       entityLabel: t('entities.tax'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.payment_types} WHERE tax = $idRecord GROUP ALL`

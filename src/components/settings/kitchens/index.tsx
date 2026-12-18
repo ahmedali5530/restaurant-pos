@@ -91,6 +91,7 @@ export const AdminKitchens = () => {
       db,
       id,
       entityLabel: t('entities.kitchen'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.order_items_kitchen} WHERE kitchen = $idRecord GROUP ALL`

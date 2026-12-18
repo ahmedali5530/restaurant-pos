@@ -135,6 +135,7 @@ export const AdminMenus = () => {
       db,
       id,
       entityLabel: t('entities.menu'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.settings} WHERE key = 'delivery_menu' AND value = $idRecord GROUP ALL`

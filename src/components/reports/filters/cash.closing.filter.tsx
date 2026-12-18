@@ -17,7 +17,7 @@ export const CashClosingFilter = () => {
   const { t } = useTranslation('reports');
   const [selectedDate, setSelectedDate] = useState<DateValue | null>(today(getLocalTimeZone()));
   const [selectedShift, setSelectedShift] = useState<ShiftOption | null>(null);
-  const { data: shiftsData, isLoading } = useApi<SettingsData<Shift>>(Tables.shifts, ["deleted_at = none"], ["name asc"], 0, 9999);
+  const { data: shiftsData, isLoading } = useApi<SettingsData<Shift>>(Tables.shifts, [], ["name asc"], 0, 9999);
 
   return (
     <form

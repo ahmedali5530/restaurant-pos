@@ -106,6 +106,7 @@ export const AdminCategories = () => {
                 db,
                 id: info.row.original.id,
                 entityLabel: t('entities.category'),
+                forceDeactivate: true,
                 usageChecks: [
                   {
                     query: `SELECT count() AS count FROM ${Tables.dishes} WHERE categories ?= $idRecord AND deleted_at = none GROUP ALL`

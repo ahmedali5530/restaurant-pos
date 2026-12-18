@@ -23,7 +23,6 @@ export const listFloors = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, priority FROM ${Tables.floors}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -45,7 +44,6 @@ export const listTables = async (db: DbClient, options: TableListOptions = {}) =
     SELECT id, name, number, x, y, width, height, rounded, capacity, allow_multiple_orders,
       floor.name AS floor_name
     FROM ${Tables.tables}
-    WHERE deleted_at = NONE
     ORDER BY number ASC
     LIMIT ${limit}
     FETCH floor
@@ -102,7 +100,6 @@ export const listModifierGroups = async (db: DbClient, options: ListOptions = {}
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, priority, modifiers FROM ${Tables.modifier_groups}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
     FETCH modifiers, modifiers.modifier
@@ -145,7 +142,6 @@ export const listKitchens = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, priority FROM ${Tables.kitchens}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -166,7 +162,6 @@ export const getKitchenDetail = async (db: DbClient, options: KitchenDetailOptio
   const nameFilter = normalizeSearch(options.name);
   const query = `
     SELECT id, name, priority, items, printers FROM ${Tables.kitchens}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT 50
     FETCH items, printers
@@ -209,7 +204,6 @@ export const listTaxes = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, rate, priority FROM ${Tables.taxes}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -234,8 +228,7 @@ export const listDiscounts = async (db: DbClient, options: DiscountListOptions =
     SELECT id, name, type, category, scope, application_mode, is_active, priority,
       min_rate, max_rate, max_cap, stackable, exclusive
     FROM ${Tables.discounts}
-    WHERE deleted_at = NONE
-    ${activeOnly ? "AND is_active = true" : ""}
+    ${activeOnly ? "WHERE is_active = true" : ""}
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -279,7 +272,6 @@ export const listOrderTypes = async (db: DbClient, options: ListOptions = {}) =>
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, priority, allow_service_charges FROM ${Tables.order_types}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -304,7 +296,6 @@ export const listPaymentTypes = async (db: DbClient, options: ListOptions = {}) 
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, type, priority, tax.name AS tax_name FROM ${Tables.payment_types}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
     FETCH tax
@@ -333,7 +324,6 @@ export const listExtras = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, priority, value, apply_to_all, delivery FROM ${Tables.extras}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -365,7 +355,6 @@ export const listCoupons = async (db: DbClient, options: ListOptions = {}) => {
       discount_type, discount_value, min_order_amount, max_discount_amount,
       stackable, first_order_only
     FROM ${Tables.coupons}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, code ASC
     LIMIT ${limit}
   `;
@@ -410,7 +399,6 @@ export const listMenus = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, priority FROM ${Tables.menus}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -437,8 +425,7 @@ export const getMenuItems = async (db: DbClient, options: MenuItemsOptions = {})
         menu_item.number AS number,
         menu.name AS menu_name
       FROM ${Tables.menu_menu_items}
-      WHERE menu.deleted_at = NONE AND menu_item.deleted_at = NONE
-        AND string::lowercase(menu.name) CONTAINS $menuName
+      WHERE string::lowercase(menu.name) CONTAINS $menuName
       ORDER BY menu_menu_item.priority ASC
       LIMIT ${limit}
       FETCH menu, menu_item
@@ -467,7 +454,6 @@ export const getMenuItems = async (db: DbClient, options: MenuItemsOptions = {})
 
   const query = `
     SELECT id, name, number FROM ${Tables.dishes}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
   `;
@@ -489,7 +475,6 @@ export const listWorkflows = async (db: DbClient, options: ListOptions = {}) => 
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name FROM ${Tables.workflows}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
   `;
@@ -545,7 +530,6 @@ export const listPrinters = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, type, priority, ip_address, port, print_mode, paper_width_mm FROM ${Tables.printers}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;
@@ -576,11 +560,11 @@ export const listPrinters = async (db: DbClient, options: ListOptions = {}) => {
 export const listUsers = async (db: DbClient, options: ListOptions = {}) => {
   const limit = options.limit ?? 50;
   const search = normalizeSearch(options.search);
+  // Include soft-deleted users so historical reports / AI lookups still resolve names.
   const query = `
     SELECT id, first_name, last_name, login, login_method,
       user_role.name AS role_name, user_shift.name AS shift_name
     FROM ${Tables.users}
-    WHERE deleted_at = NONE
     ORDER BY first_name ASC, last_name ASC
     LIMIT ${limit}
     FETCH user_role, user_shift
@@ -622,7 +606,6 @@ export const listRoles = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name FROM ${Tables.user_roles}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
   `;
@@ -634,7 +617,6 @@ export const listShifts = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, start_time, end_time, ends_next_day FROM ${Tables.shifts}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
   `;

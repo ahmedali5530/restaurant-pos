@@ -103,6 +103,7 @@ export const AdminPaymentTypes = () => {
       db,
       id,
       entityLabel: t('entities.paymentType'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.tables} WHERE payment_types ?= $idRecord GROUP ALL`

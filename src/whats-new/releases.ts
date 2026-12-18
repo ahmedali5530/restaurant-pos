@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-18',
+    title: 'Deleted catalog items still appear in reports',
+    items: [
+      'Deleting users, dishes, categories, menus, modifiers, order/payment types, taxes, floors, tables, discounts, coupons, kitchens, or shifts always deactivates them (soft delete) so historical reports can still resolve names.',
+      'Report filters and report APIs include soft-deleted dishes, categories, inventory items, staff, and related catalog rows — settings and POS pickers still hide them.',
+    ],
+  },
+  {
+    date: '2026-12-18',
     title: 'Delivery orders appear immediately again',
     items: [
       'Orders created from the delivery app show on the web POS delivery board and auto-popup right away again — Surreal LIVE projects the ticket into the local PosStore instead of waiting on deferred sync or Reload cache.',

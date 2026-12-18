@@ -46,7 +46,7 @@ export const SalesAdvancedFilter = () => {
   const {data: discountsData, isLoading: loadingDiscounts} = useApi<SettingsData<Discount>>(Tables.discounts, [], ['name asc'], 0, 9999);
   const {data: taxesData, isLoading: loadingTaxes} = useApi<SettingsData<Tax>>(Tables.taxes, [], ['name asc'], 0, 9999);
   const {data: paymentTypesData, isLoading: loadingPaymentTypes} = useApi<SettingsData<PaymentType>>(Tables.payment_types, [], ['name asc'], 0, 9999);
-  const {data: menusData, isLoading: loadingMenus} = useApi<SettingsData<Menu>>(Tables.menus, ['deleted_at = none'], ['name asc'], 0, 9999);
+  const {data: menusData, isLoading: loadingMenus} = useApi<SettingsData<Menu>>(Tables.menus, [], ['name asc'], 0, 9999);
   const {data: menuItemsData, isLoading: loadingMenuItems} = useApi<SettingsData<Dish>>(Tables.dishes, [], ['name asc'], 0, 9999);
 
   return (

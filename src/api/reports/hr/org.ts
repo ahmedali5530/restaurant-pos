@@ -20,7 +20,6 @@ const listNamedEntities = async (
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, code FROM ${table}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
   `;
@@ -59,7 +58,7 @@ export const listHrLeaveRequests = async (
     employeeIds = [employeeId];
   } else if (employeeNumber) {
     const rows = unwrapQueryResult<{id: unknown}>(await db.query(
-      `SELECT id FROM ${Tables.employees} WHERE employee_number = $num AND deleted_at = NONE LIMIT 1`,
+      `SELECT id FROM ${Tables.employees} WHERE employee_number = $num LIMIT 1`,
       {num: employeeNumber},
     ));
     if (rows[0]?.id) {

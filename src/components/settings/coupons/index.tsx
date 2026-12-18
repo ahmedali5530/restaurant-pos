@@ -124,6 +124,7 @@ export const AdminCoupons = () => {
       db,
       id,
       entityLabel: t('entities.coupon'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.order_coupons} WHERE coupon = $idRecord GROUP ALL`

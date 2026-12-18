@@ -73,6 +73,7 @@ export const AdminShifts = () => {
       db,
       id,
       entityLabel: t('entities.shift'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.users} WHERE user_shift = $idRecord GROUP ALL`

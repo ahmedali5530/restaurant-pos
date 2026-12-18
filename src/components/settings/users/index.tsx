@@ -118,14 +118,8 @@ const AdminUsersList = () => {
       db,
       id,
       entityLabel: t('entities.user'),
-      usageChecks: [
-        {
-          query: `SELECT count() AS count FROM ${Tables.orders} WHERE user = $idRecord OR cashier = $idRecord GROUP ALL`
-        },
-        {
-          query: `SELECT count() AS count FROM ${Tables.time_entries} WHERE user = $idRecord GROUP ALL`
-        }
-      ],
+      // Always soft-delete so sales summary / reports can still FETCH the name.
+      forceDeactivate: true,
       onAfter: async () => {
         loadHook.fetchData();
       }

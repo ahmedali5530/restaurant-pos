@@ -22,6 +22,8 @@ export const SALES_SUMMARY_FETCHES = [
   "order_taxes",
   "order_taxes.tax",
   "order_type",
+  "user",
+  "cashier",
   "items",
   "items.item",
   "items.taxes",
@@ -48,8 +50,6 @@ export const PRODUCT_MIX_FETCHES = [
 /** Slimmer fetches for dashboard KPI cards (no deep modifiers). */
 export const DASHBOARD_KPI_FETCHES = [
   ...SALES_SUMMARY_FETCHES,
-  "user",
-  "cashier",
   "table",
   "customer",
   "floor",

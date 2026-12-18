@@ -85,7 +85,6 @@ export const listEmployees = async (
 
   const query = `
     SELECT * FROM ${Tables.employees}
-    WHERE deleted_at = NONE
     ORDER BY employee_number ASC, last_name ASC, first_name ASC
     LIMIT ${limit}
     FETCH ${EMPLOYEE_FETCH}
@@ -126,7 +125,7 @@ export const getEmployeeDetail = async (
   if (employeeId) {
     const query = `
       SELECT * FROM ${Tables.employees}
-      WHERE id = $id AND deleted_at = NONE
+      WHERE id = $id
       LIMIT 1
       FETCH ${EMPLOYEE_FETCH}
     `;
@@ -146,7 +145,7 @@ export const getEmployeeDetail = async (
   const {condition, params} = buildEmployeeNumberConditions(employeeNumber);
   const query = `
     SELECT * FROM ${Tables.employees}
-    WHERE deleted_at = NONE AND (${condition})
+    WHERE (${condition})
     LIMIT 1
     FETCH ${EMPLOYEE_FETCH}
   `;

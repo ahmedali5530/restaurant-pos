@@ -110,6 +110,7 @@ export const AdminDiscounts = () => {
       db,
       id,
       entityLabel: t('entities.discount'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count

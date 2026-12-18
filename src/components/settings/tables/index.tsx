@@ -155,6 +155,7 @@ export const AdminTables = () => {
       db,
       id,
       entityLabel: t('entities.table'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.orders} WHERE table = $idRecord GROUP ALL`

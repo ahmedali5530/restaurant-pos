@@ -105,6 +105,7 @@ export const AdminModifierGroups = () => {
       db,
       id,
       entityLabel: t('entities.modifierGroup'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.dish_modifier_groups} WHERE out = $idRecord GROUP ALL`

@@ -101,6 +101,7 @@ export const AdminFloors = () => {
       db,
       id,
       entityLabel: t('entities.floor'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.tables} WHERE floor = $idRecord GROUP ALL`
