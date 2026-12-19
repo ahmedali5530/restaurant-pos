@@ -15,7 +15,7 @@
     "express": "^4.22.2",
     "jose": "^5.9.6",
     "razorpay": "^2.9.6",
-    "stripe": "^22.2.1",
+    "stripe": "^23.3.0",
     "surrealdb": "^2.0.3",
     "ws": "^8.23.0",
     "express-rate-limit": "^7.5.1"
