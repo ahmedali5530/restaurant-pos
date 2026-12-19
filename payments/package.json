@@ -9,7 +9,7 @@
     "dev": "node --watch server.js"
   },
   "dependencies": {
-    "@paypal/paypal-server-sdk": "^2.4.0",
+    "@paypal/paypal-server-sdk": "^2.5.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.22.2",
