@@ -7,6 +7,13 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-19',
+    title: 'New orders keep dish names without Reload cache',
+    items: [
+      'Creating an order no longer strips catalog links in the local store, so dishes stay visible on Orders without pressing Reload cache.',
+    ],
+  },
+  {
     date: '2026-12-18',
     title: 'Refresh catalog on all terminals',
     items: [

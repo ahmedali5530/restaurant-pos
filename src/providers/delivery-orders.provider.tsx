@@ -185,6 +185,7 @@ export const DeliveryOrdersProvider: React.FC<DeliveryOrdersProviderProps> = ({ 
               return;
             }
             if (action === "CREATE") {
+              // Ingest skips orders already in Dexie (this till's creates).
               queueIngest(orderId);
               return;
             }
