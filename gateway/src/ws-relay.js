@@ -13,8 +13,20 @@ function getTokenFromUpgrade(req) {
     if (q) return q;
 
     const header = req.headers?.authorization || '';
-    const match = String(header).match(/^Bearer\s+(.+)$/i);
-    if (match) return match[1].trim();
+    const value = String(header || '');
+    if (value.length >= 8 && value.slice(0, 6).toLowerCase() === 'bearer') {
+      let i = 6;
+      const first = value.charCodeAt(i);
+      if (first === 32 || first === 9) {
+        while (i < value.length) {
+          const code = value.charCodeAt(i);
+          if (code !== 32 && code !== 9) break;
+          i += 1;
+        }
+        const token = value.slice(i).trim();
+        if (token) return token;
+      }
+    }
 
     const proto = req.headers['sec-websocket-protocol'];
     if (proto) {

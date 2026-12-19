@@ -10,6 +10,7 @@ const credentialsRoutes = require('./src/routes/credentials.routes');
 const { handleError } = require('./src/lib/response');
 const { initSurrealClient } = require('./src/lib/surreal-client');
 const { requestLogMiddleware } = require('./src/lib/request-log.middleware');
+const { createHttpRateLimit } = require('./src/lib/http-rate-limit');
 const {
   createSessionAuthMiddleware,
   createCorsOriginDelegate,
@@ -27,6 +28,7 @@ const PORT = Number(process.env.PAYMENT_PORT || 3134);
 const HOST = process.env.PAYMENT_HOST || '0.0.0.0';
 
 app.use(cors({ origin: createCorsOriginDelegate() }));
+app.use(createHttpRateLimit({ limit: 600 }));
 
 // Keep webhook body untouched for signature verification in real integrations.
 app.use('/webhooks', express.raw({ type: '*/*', limit: '1mb' }));

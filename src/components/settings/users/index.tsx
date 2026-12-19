@@ -44,7 +44,8 @@ const AdminUsersList = () => {
       header: t('columns.lastName')
     }),
     columnHelper.accessor("login", {
-      header: t('columns.login')
+      header: t('columns.login'),
+      cell: info => info.row.original.login_method === 'pin' ? '****' : info.getValue()
     }),
     columnHelper.accessor("user_role", {
       header: t('columns.role'),

@@ -46,6 +46,7 @@ const cors = require('cors');
 const { handleError } = require('./src/lib/response');
 const { requestLogMiddleware } = require('./src/lib/request-log.middleware');
 const { createSessionAuthMiddleware } = require('./src/lib/session-auth.middleware');
+const { createHttpRateLimit } = require('./src/lib/http-rate-limit');
 const { modules } = require('./src/modules');
 const logger = require('./src/lib/logger');
 
@@ -87,6 +88,7 @@ app.use(
 
 app.use(express.json({ limit: '2mb' }));
 app.use(requestLogMiddleware);
+app.use(createHttpRateLimit({ limit: 600 }));
 
 app.get('/health', (req, res) => {
   res.json({

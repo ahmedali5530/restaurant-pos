@@ -8,6 +8,7 @@ const {
   createSessionAuthMiddleware,
   createCorsOriginDelegate,
 } = require('./session-auth.middleware');
+const { createHttpRateLimit } = require('./http-rate-limit');
 
 const app = express();
 const PORT = process.env.PRINT_PORT || 3132;
@@ -15,6 +16,7 @@ const requireSession = createSessionAuthMiddleware();
 
 app.use(cors({ origin: createCorsOriginDelegate() }));
 app.use(express.json({ limit: '1mb' }));
+app.use(createHttpRateLimit({ limit: 600 }));
 
 app.get('/health', (req, res) => {
   res.json({ ok: true, service: 'posr-print-server' });

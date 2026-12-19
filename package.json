@@ -65,7 +65,7 @@
     "patch-package": "^8.0.1",
     "path": "^0.12.7",
     "pdfjs-dist": "^4.10.38",
-    "qs": "^6.16.0",
+    "qs": "^6.16.1",
     "react": "^18.2.0",
     "react-aria-components": "^1.13.0",
     "react-dom": "^18.2.0",
@@ -79,8 +79,8 @@
     "react-qr-code": "^2.0.18",
     "react-query": "^3.39.3",
     "react-responsive": "^9.0.2",
-    "react-router": "^7.18.2",
-    "react-router-dom": "^7.18.2",
+    "react-router": "^7.18.5",
+    "react-router-dom": "^7.18.5",
     "react-select": "^5.8.0",
     "react-table": "^7.8.0",
     "remark-gfm": "^4.0.1",
@@ -113,7 +113,7 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
     "fake-indexeddb": "^6.2.5",
-    "happy-dom": "^20.14.0",
+    "happy-dom": "^21.0.4",
     "playwright": "^1.62.1",
     "postcss": "^8.4.35",
     "rollup-plugin-visualizer": "^7.1.1",
@@ -121,10 +121,19 @@
     "typescript": "^5.0.2",
     "vite": "^8.3.0",
     "vite-plugin-pwa": "^1.3.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "overrides": {
-    "minimatch": "^9.0.6",
-    "lodash": "^4.18.1"
+    "minimatch": "^11.0.19",
+    "lodash": "^4.18.1",
+    "dompurify": "^3.4.18",
+    "cross-spawn": "^7.1.1",
+    "source-map-js": "^1.2.2",
+    "postcss-selector-parser": "^6.1.5",
+    "qs": "^6.16.1",
+    "ws": "^8.23.0",
+    "immutable": "^5.2.1",
+    "brace-expansion": "^5.1.6",
+    "semver": "^7.8.6"
   }
 }
