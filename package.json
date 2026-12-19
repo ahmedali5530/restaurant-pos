@@ -71,7 +71,7 @@
     "react-dom": "^18.2.0",
     "react-helmet": "^6.1.0",
     "react-highlight-words": "^0.20.0",
-    "react-hook-form": "^7.50.1",
+    "react-hook-form": "^7.93.0",
     "react-i18next": "^14.1.0",
     "react-indiana-drag-scroll": "next",
     "react-markdown": "^10.1.0",
