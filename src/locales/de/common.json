@@ -333,5 +333,12 @@
   },
   "toolbar": {
     "skipFinalPrint": "Abschlussbeleg überspringen"
+  },
+  "catalogRefresh": {
+    "title": "Katalog-Update verfügbar",
+    "message": "Für dieses Terminal ist ein Katalog-Update verfügbar. Jetzt oder später aktualisieren. Offene Checks bleiben auf diesem Terminal.",
+    "now": "Jetzt aktualisieren",
+    "later": "Später",
+    "available": "Katalog-Update verfügbar"
   }
 }

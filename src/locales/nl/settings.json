@@ -80,7 +80,10 @@
     "confirm": "Lokale POS-cache wissen en een verse kopie van de server downloaden?",
     "confirmWithPending": "U heeft {{count}} niet-gesynchroniseerde wijziging(en) die worden verworpen. Lokale POS-cache wissen en een verse kopie van de server downloaden?",
     "offline": "Cache kan niet offline worden vernieuwd",
-    "offlineHint": "Beschikbaar wanneer verbonden met de server"
+    "offlineHint": "Beschikbaar wanneer verbonden met de server",
+    "refreshCatalogAll": "Catalogus op alle terminals vernieuwen",
+    "confirmCatalogAll": "Elke verbonden terminal laten weten dat er een catalogusupdate beschikbaar is? Deze terminal vernieuwt nu. Andere terminals kunnen nu of later bijwerken. Open rekeningen blijven op elke terminal.",
+    "catalogAllNotified": "Andere verbonden terminals zijn geïnformeerd over de catalogusupdate"
   },
   "serviceCharges": {
     "title": "Servicekosten",

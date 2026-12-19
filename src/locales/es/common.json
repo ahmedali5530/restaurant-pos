@@ -333,5 +333,12 @@
   },
   "toolbar": {
     "skipFinalPrint": "Omitir recibo final"
+  },
+  "catalogRefresh": {
+    "title": "Actualización de catálogo disponible",
+    "message": "Hay una actualización de catálogo para este terminal. Actualice ahora o más tarde. Las cuentas abiertas permanecen en este terminal.",
+    "now": "Actualizar ahora",
+    "later": "Más tarde",
+    "available": "Actualización de catálogo disponible"
   }
 }

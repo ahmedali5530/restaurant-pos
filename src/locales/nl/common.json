@@ -333,5 +333,12 @@
   },
   "toolbar": {
     "skipFinalPrint": "Eindbon overslaan"
+  },
+  "catalogRefresh": {
+    "title": "Catalogusupdate beschikbaar",
+    "message": "Er is een catalogusupdate beschikbaar voor deze terminal. Nu of later bijwerken. Open rekeningen blijven op deze terminal.",
+    "now": "Nu bijwerken",
+    "later": "Later",
+    "available": "Catalogusupdate beschikbaar"
   }
 }

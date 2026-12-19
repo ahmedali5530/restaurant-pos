@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-18',
+    title: 'Refresh catalog on all terminals',
+    items: [
+      'Settings → Cache has Refresh catalog on all terminals: other connected tills are told a catalog update is available and can Update now or Later.',
+      'Tills that choose Later keep a catalog-update indicator in the status bar until they refresh. Open checks stay on the terminal.',
+    ],
+  },
+  {
+    date: '2026-12-18',
     title: 'Deleted catalog items still appear in reports',
     items: [
       'Deleting users, dishes, categories, menus, modifiers, order/payment types, taxes, floors, tables, discounts, coupons, kitchens, or shifts always deactivates them (soft delete) so historical reports can still resolve names.',

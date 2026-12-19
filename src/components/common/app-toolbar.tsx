@@ -21,6 +21,7 @@ import { HqCatalogBranchToolbarSlot } from "@/components/settings/hq_catalog_bra
 import { UomConverterToolbar } from "@/components/inventory/common/uom.converter.toolbar.tsx";
 import { CustomerDisplayToolbar } from "@/components/common/customer-display.toolbar.tsx";
 import { SkipFinalPrintToolbar } from "@/components/common/skip-final-print.toolbar.tsx";
+import { CatalogRefreshToolbar } from "@/components/common/catalog-refresh.toolbar.tsx";
 
 /** Must match `html[data-app-toolbar='1'] { --app-toolbar-h }` in app.scss. */
 export const APP_TOOLBAR_HEIGHT = "3.5rem";
@@ -248,6 +249,7 @@ export function AppToolbar() {
         <SkipFinalPrintToolbar />
         <CustomerDisplayToolbar />
         <UomConverterToolbar />
+        <CatalogRefreshToolbar />
         {/* AI assistant trigger portals here (between converter and sync indicator). */}
         <div
           id="app-toolbar-assistant-slot"

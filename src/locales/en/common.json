@@ -333,5 +333,12 @@
   "loading": "Loading...",
   "toolbar": {
     "skipFinalPrint": "Skip final receipt"
+  },
+  "catalogRefresh": {
+    "title": "Catalog update available",
+    "message": "A catalog update is available for this terminal. Update now, or later. Open checks stay on this terminal.",
+    "now": "Update now",
+    "later": "Later",
+    "available": "Catalog update available"
   }
 }

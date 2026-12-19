@@ -333,5 +333,12 @@
   },
   "toolbar": {
     "skipFinalPrint": "Salta scontrino finale"
+  },
+  "catalogRefresh": {
+    "title": "Aggiornamento catalogo disponibile",
+    "message": "È disponibile un aggiornamento del catalogo per questo terminale. Aggiorna ora o più tardi. I conti aperti restano su questo terminale.",
+    "now": "Aggiorna ora",
+    "later": "Più tardi",
+    "available": "Aggiornamento catalogo disponibile"
   }
 }

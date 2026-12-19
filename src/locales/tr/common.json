@@ -333,5 +333,12 @@
   },
   "toolbar": {
     "skipFinalPrint": "Son fişi yazdırma"
+  },
+  "catalogRefresh": {
+    "title": "Katalog güncellemesi var",
+    "message": "Bu terminal için bir katalog güncellemesi var. Şimdi veya sonra güncelleyin. Açık adisyonlar bu terminalde kalır.",
+    "now": "Şimdi güncelle",
+    "later": "Sonra",
+    "available": "Katalog güncellemesi var"
   }
 }
