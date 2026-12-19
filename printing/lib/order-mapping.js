@@ -350,7 +350,8 @@ function getOrderTotals(order) {
       if (!item.deleted_at && item.is_refunded !== true && item.is_suspended !== true) {
         let itemTax = Number(item.tax || 0);
         if (item.taxes && item.taxes.length > 0) {
-          const basePrice = Number(item.price || 0) * Number(item.quantity || 1);
+          // Dish + modifiers, as the POS taxes it (getOrderItemTaxableUnitBase).
+          const basePrice = calculateOrderItemUnitBasePrint(item) * Number(item.quantity || 1);
           itemTax = item.taxes.reduce((taxSum, t) => taxSum + Number(t.rate || 0), 0) * basePrice / 100;
         }
         return sum + itemTax;
