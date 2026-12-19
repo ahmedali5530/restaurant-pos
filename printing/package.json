@@ -20,7 +20,7 @@
     "jose": "^5.9.6",
     "canvas": "^3.2.3",
     "dejavu-fonts-ttf": "^2.37.3",
-    "express-rate-limit": "^7.5.1"
+    "express-rate-limit": "^8.7.6"
   },
   "devDependencies": {
     "patch-package": "^8.0.1"
