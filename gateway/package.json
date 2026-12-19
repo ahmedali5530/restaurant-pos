@@ -12,7 +12,7 @@
     "dotenv": "^16.4.7",
     "express": "^4.22.2",
     "jose": "^5.9.6",
-    "surrealdb": "^2.0.3",
+    "surrealdb": "^2.2.2",
     "ws": "^8.23.0",
     "express-rate-limit": "^7.5.1"
   },
