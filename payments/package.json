@@ -18,7 +18,7 @@
     "stripe": "^22.2.1",
     "surrealdb": "^2.0.3",
     "ws": "^8.23.0",
-    "express-rate-limit": "^7.5.1"
+    "express-rate-limit": "^8.7.6"
   },
   "overrides": {
     "qs": "^6.16.1",
