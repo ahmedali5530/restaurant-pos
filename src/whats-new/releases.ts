@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-19',
+    title: 'Security hardening for payments and APIs',
+    items: [
+      'Payment checkout pages escape gateway and token values before rendering HTML.',
+      'Gateway, API, payments, printing, and tracking services now apply HTTP rate limits, refuse fiscal upstream redirects, and treat duplicated OAuth query parameters as invalid.',
+    ],
+  },
+  {
+    date: '2026-12-19',
     title: 'New orders keep dish names without Reload cache',
     items: [
       'Creating an order no longer strips catalog links in the local store, so dishes stay visible on Orders without pressing Reload cache.',

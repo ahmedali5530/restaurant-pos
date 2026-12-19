@@ -23,6 +23,7 @@ const { attachRpcRelay } = require('./src/ws-relay');
 const { getClient, initSurrealClient } = require('./src/surreal-client');
 const { verifySession, extractBearer, _revocationStore } = require('./src/jwt');
 const auditLog = require('./src/audit-log');
+const { createHttpRateLimit } = require('./src/http-rate-limit');
 
 const app = express();
 const PORT = Number(process.env.GATEWAY_PORT || 3142);
@@ -84,6 +85,7 @@ app.use(
 );
 
 app.use(express.json({ limit: '256kb' }));
+app.use(createHttpRateLimit({ limit: 1200 }));
 
 app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'posr-gateway' });

@@ -78,6 +78,7 @@ class QboClient {
     const options = {
       method,
       headers: this.headers(token),
+      redirect: 'error',
     };
     if (body && (method === 'POST' || method === 'PUT' || method === 'PATCH')) {
       options.body = JSON.stringify(body);

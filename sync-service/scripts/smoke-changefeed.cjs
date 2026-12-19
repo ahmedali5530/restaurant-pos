@@ -58,8 +58,7 @@ async function main() {
   loadEnvFiles();
   process.stdout.write('smoke: env loaded\n');
 
-  const sourceUrl = env('SYNC_SOURCE_URL', env('SURREAL_URL', 'ws://127.0.0.1:8000/rpc'))
-    .replace('ws://surrealdb:', 'ws://surrealdb:'); // keep docker DNS inside compose
+  const sourceUrl = env('SYNC_SOURCE_URL', env('SURREAL_URL', 'ws://127.0.0.1:8000/rpc'));
   // When running on host, rewrite; inside docker leave surrealdb hostname.
   const resolvedUrl = process.env.SYNC_FORCE_HOST_URL
     ? sourceUrl.replace('ws://surrealdb:', 'ws://127.0.0.1:')
