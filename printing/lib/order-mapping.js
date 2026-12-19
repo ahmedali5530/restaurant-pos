@@ -444,15 +444,29 @@ function getOrderCustomerAddress(order) {
   return a != null && String(a).trim() ? String(a).trim() : '';
 }
 
-function getOrderDeliveryTime(order) {
+/**
+ * Delivery time as 'hh:mm AM/PM', in the receipt timezone (same as getOrderDate).
+ * @param {Object} order
+ * @param {{ timezone?: string, locale?: string }} [opts]
+ * @returns {string}
+ */
+function getOrderDeliveryTime(order, opts) {
   if (!order || !order.delivery) return '';
   const dt = order.delivery.deliveryTime;
   if (!dt) return '';
   if (dt === 'now' || dt === 'asap') return 'ASAP';
   const d = dt instanceof Date ? dt : new Date(dt);
   if (isNaN(d.getTime())) return String(dt);
-  const h = d.getHours();
-  const min = String(d.getMinutes()).padStart(2, '0');
+  const { timezone } = getDateFormatOpts(opts);
+  const formatOpts = { hour: 'numeric', minute: '2-digit', hourCycle: 'h23' };
+  if (timezone) formatOpts.timeZone = timezone;
+  const parts = new Intl.DateTimeFormat('en-US', formatOpts).formatToParts(d);
+  const get = (type) => {
+    const part = parts.find((p) => p.type === type);
+    return part ? part.value : '';
+  };
+  const h = Number(get('hour')) % 24;
+  const min = get('minute').padStart(2, '0');
   const am = h >= 12 ? 'PM' : 'AM';
   const h12 = h % 12 || 12;
   return `${String(h12).padStart(2, '0')}:${min} ${am}`;
@@ -734,7 +748,7 @@ function mapOrderToDelivery(order, options) {
     phone: getOrderPhone(order),
     notes: getOrderDeliveryNotes(order),
     customerName: getOrderCustomerName(order),
-    deliveryTime: getOrderDeliveryTime(order),
+    deliveryTime: getOrderDeliveryTime(order, options),
   };
 }
 
