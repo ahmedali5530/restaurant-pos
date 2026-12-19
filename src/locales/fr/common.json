@@ -333,5 +333,12 @@
   },
   "toolbar": {
     "skipFinalPrint": "Ignorer le reçu final"
+  },
+  "catalogRefresh": {
+    "title": "Mise à jour du catalogue disponible",
+    "message": "Une mise à jour du catalogue est disponible pour ce terminal. Mettez à jour maintenant ou plus tard. Les additions ouvertes restent sur ce terminal.",
+    "now": "Mettre à jour maintenant",
+    "later": "Plus tard",
+    "available": "Mise à jour du catalogue disponible"
   }
 }

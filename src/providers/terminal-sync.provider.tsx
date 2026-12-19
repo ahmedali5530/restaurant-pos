@@ -1,11 +1,19 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import { useSetAtom } from 'jotai';
 import { useDatabase } from '@/hooks/useDatabase.ts';
+import { useDB } from '@/api/db/db.ts';
+import { Tables } from '@/api/db/tables.ts';
 import { usePosStoreReady, refreshCatalogIntoSettings } from '@/providers/pos-store.provider.tsx';
 import { terminalSyncService } from '@/infrastructure/sync/sync-service.ts';
 import { setSyncStatus } from '@/infrastructure/sync/sync-status.ts';
 import { appSettings } from '@/store/jotai.ts';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
+import {
+  fetchCatalogRefreshNudge,
+  observeCatalogRefreshNudge,
+  parseCatalogRefreshNudgeValues,
+  settingRowIsCatalogRefreshNudge,
+} from '@/lib/catalog-refresh-nudge.ts';
 
 const PERIODIC_SYNC_MS = 30_000;
 const LOCAL_WRITE_SYNC_DEBOUNCE_MS = 400;
@@ -21,7 +29,10 @@ export function TerminalSyncProvider({ children }: { children: ReactNode }) {
     hasSession,
   } = useDatabase();
   const setAppSettings = useSetAtom(appSettings);
+  const db = useDB();
   const syncing = useRef(false);
+  const dbRef = useRef(db);
+  dbRef.current = db;
 
   useEffect(() => {
     if (!isReady || !hasSession) return;
@@ -131,6 +142,62 @@ export function TerminalSyncProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('online', onOnline);
     };
   }, [setAppSettings]);
+
+  // Catalog update nudge: prompt other tills; never auto-refresh them.
+  useEffect(() => {
+    if (!isReady || !hasSession || !isEffectivelyConnected) return;
+
+    let cancelled = false;
+    let subscription: { kill: () => Promise<void> } | undefined;
+    let nudgeId: string | undefined;
+
+    const syncNudge = async () => {
+      try {
+        const nudge = await fetchCatalogRefreshNudge(dbRef.current);
+        nudgeId = nudge.id;
+        if (!cancelled) observeCatalogRefreshNudge(nudge.values.version);
+      } catch (error) {
+        console.warn('[terminal-sync] catalog refresh nudge check failed', error);
+      }
+    };
+
+    void syncNudge();
+
+    void (async () => {
+      try {
+        const live = await dbRef.current.live(Tables.settings, (_action, value) => {
+          if (cancelled) return;
+          const rowId = value && typeof value === 'object' && 'id' in value
+            ? String((value as { id?: unknown }).id ?? '')
+            : '';
+          const matchesId = !!nudgeId && (rowId === nudgeId || rowId.endsWith(nudgeId) || nudgeId.endsWith(rowId));
+          if (!settingRowIsCatalogRefreshNudge(value) && !matchesId) return;
+          observeCatalogRefreshNudge(parseCatalogRefreshNudgeValues(value as any).version);
+        });
+        if (cancelled) {
+          await live.kill().catch(() => undefined);
+          return;
+        }
+        subscription = live;
+      } catch {
+        // LIVE is best-effort; periodic/focus checks still pick up the nudge.
+      }
+    })();
+
+    const interval = window.setInterval(() => { void syncNudge(); }, PERIODIC_SYNC_MS);
+    const onFocus = () => { void syncNudge(); };
+    const onOnline = () => { void syncNudge(); };
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('online', onOnline);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('online', onOnline);
+      void subscription?.kill().catch(() => undefined);
+    };
+  }, [isReady, hasSession, isEffectivelyConnected]);
 
   // Expose pending count for banner
   useEffect(() => {

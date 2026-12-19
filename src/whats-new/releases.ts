@@ -7,6 +7,21 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-19',
+    title: 'New orders keep dish names without Reload cache',
+    items: [
+      'Creating an order no longer strips catalog links in the local store, so dishes stay visible on Orders without pressing Reload cache.',
+    ],
+  },
+  {
+    date: '2026-12-18',
+    title: 'Refresh catalog on all terminals',
+    items: [
+      'Settings → Cache has Refresh catalog on all terminals: other connected tills are told a catalog update is available and can Update now or Later.',
+      'Tills that choose Later keep a catalog-update indicator in the status bar until they refresh. Open checks stay on the terminal.',
+    ],
+  },
+  {
     date: '2026-12-18',
     title: 'Deleted catalog items still appear in reports',
     items: [

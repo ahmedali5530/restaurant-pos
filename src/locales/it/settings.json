@@ -80,7 +80,10 @@
     "confirm": "Cancellare la cache POS locale e scaricare una copia aggiornata dal server?",
     "confirmWithPending": "Hai {{count}} modifica/e non sincronizzata/e che verranno scartate. Cancellare la cache POS locale e scaricare una copia aggiornata dal server?",
     "offline": "Impossibile aggiornare la cache offline",
-    "offlineHint": "Disponibile quando connesso al server"
+    "offlineHint": "Disponibile quando connesso al server",
+    "refreshCatalogAll": "Aggiorna catalogo su tutti i terminali",
+    "confirmCatalogAll": "Avvisare ogni terminale connesso che è disponibile un aggiornamento del catalogo? Questo terminale si aggiorna ora. Gli altri possono aggiornare ora o più tardi. I conti aperti restano su ciascun terminale.",
+    "catalogAllNotified": "Gli altri terminali connessi sono stati avvisati dell'aggiornamento del catalogo"
   },
   "serviceCharges": {
     "title": "Costo servizio",

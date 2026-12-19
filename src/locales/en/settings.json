@@ -80,7 +80,10 @@
     "confirm": "Clear local POS cache and download a fresh copy from the server?",
     "confirmWithPending": "You have {{count}} unsynced change(s) that will be discarded. Clear local POS cache and download a fresh copy from the server?",
     "offline": "Cannot refresh cache while offline",
-    "offlineHint": "Available when connected to the server"
+    "offlineHint": "Available when connected to the server",
+    "refreshCatalogAll": "Refresh catalog on all terminals",
+    "confirmCatalogAll": "Notify every connected terminal that a catalog update is available? This terminal refreshes now. Other tills can update now or later. Open checks stay on each terminal.",
+    "catalogAllNotified": "Other connected terminals were notified of the catalog update"
   },
   "serviceCharges": {
     "title": "Service charges",

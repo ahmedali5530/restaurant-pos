@@ -1,6 +1,8 @@
 import { Tables } from '@/api/db/tables.ts';
 import { parseOrderQueryResult } from '@/api/model/order.ts';
 import { toRecordId } from '@/lib/utils.ts';
+import { getPosStoreDatabase } from '@/infrastructure/pos-store/db.ts';
+import { toStoreId } from '@/infrastructure/pos-store/record-id.ts';
 import {
   projectSnapshotOrder,
   projectSnapshotRecords,
@@ -15,13 +17,8 @@ function notifyOperationalOrdersUpdated(): void {
   window.dispatchEvent(new CustomEvent('posr-operational-orders-updated'));
 }
 
-function idOf(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === 'object' && 'id' in (value as object)) {
-    return idOf((value as { id: unknown }).id);
-  }
-  const raw = String(value);
-  return raw && raw !== 'undefined' && raw !== '[object Object]' ? raw : null;
+function idOf(value: unknown, table?: string): string | null {
+  return toStoreId(value, table);
 }
 
 export function hasDeliveryLivePayload(row: unknown): boolean {
@@ -47,8 +44,17 @@ export async function ingestRemoteOrderFromSurreal(
   db: any,
   orderId: string,
 ): Promise<boolean> {
-  const key = idOf(orderId);
+  const key = idOf(orderId, 'order');
   if (!key || !db?.query) return false;
+
+  // Own-till CREATE already landed in Dexie with catalog-shaped ids. LIVE
+  // ingest used to overwrite that row from Surreal RecordIds and drop dish names.
+  try {
+    const local = await getPosStoreDatabase().orders.get(key.includes(':') ? key : `order:${key}`);
+    if (local) return true;
+  } catch {
+    // PosStore may not be open yet — fall through to the Surreal ingest.
+  }
 
   const recordId = toRecordId(key);
   try {
@@ -77,7 +83,7 @@ export async function ingestRemoteOrderFromSurreal(
     if (items.length) {
       await projectSnapshotRecords(Tables.order_items, items);
       const itemIds = items
-        .map((row: any) => idOf(row?.id))
+        .map((row: any) => idOf(row?.id, 'order_item'))
         .filter((id): id is string => !!id)
         .map((id) => toRecordId(id));
       if (itemIds.length) {

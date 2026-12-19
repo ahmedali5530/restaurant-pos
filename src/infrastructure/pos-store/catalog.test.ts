@@ -4,6 +4,10 @@ import {
   loadHydratedCatalog,
   upsertCatalogRecords,
 } from '@/infrastructure/pos-store/catalog.ts';
+import {
+  projectSnapshotOrder,
+  projectSnapshotRecords,
+} from '@/infrastructure/pos-store/projection.ts';
 import { resetPosStoreDatabaseForTests } from '@/infrastructure/pos-store/db.ts';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
 import { getOrderSettlementFigures } from '@/lib/order.ts';
@@ -520,5 +524,88 @@ describe('order item link reconcile', () => {
     );
     expect(order.items.length).toBe(2);
     expect(items).toHaveLength(1);
+  });
+
+  it('joins dishes when Dexie kept a bare menu item id', async () => {
+    resetPosStoreDatabaseForTests();
+    await posStore.initialize();
+    await upsertCatalogRecords('user', [{ id: 'user:u1', first_name: 'Ada', last_name: 'L' }]);
+    await upsertCatalogRecords('menu_item', [{ id: 'menu_item:d1', name: 'Soup', price: 5 }]);
+    const db = (await import('@/infrastructure/pos-store/db.ts')).getPosStoreDatabase();
+    await db.orders.put({
+      id: 'order:bare',
+      status: 'In Progress',
+      invoice_number: 3,
+      items: ['order_item:bare1'],
+      user: 'u1',
+      created_at: new Date().toISOString(),
+      owner_terminal_id: 'terminal-test',
+      owner_heartbeat_at: new Date().toISOString(),
+      server_version: 1,
+    });
+    await db.orderItems.put({
+      id: 'order_item:bare1',
+      order: 'order:bare',
+      item: 'd1',
+      price: 5,
+      quantity: 1,
+      position: 0,
+      level: 0,
+      created_at: new Date().toISOString(),
+    });
+
+    const [hydrated] = await getOpenOrdersHydrated();
+    expect(hydrated.items[0].item.name).toBe('Soup');
+    expect(hydrated.user.first_name).toBe('Ada');
+  });
+
+  it('keeps table:id links when projecting Surreal RecordId objects', async () => {
+    resetPosStoreDatabaseForTests();
+    await posStore.initialize();
+    const recordId = (tb: string, id: string) => ({
+      tb,
+      id,
+      toString() {
+        return `${tb}:${id}`;
+      },
+    });
+
+    await projectSnapshotOrder({
+      id: recordId('order', 'rid1'),
+      status: 'In Progress',
+      invoice_number: 4,
+      floor: recordId('floor', 'f1'),
+      table: recordId('floor_table', 't1'),
+      order_type: recordId('order_type', 'o1'),
+      user: recordId('user', 'u1'),
+      items: [recordId('order_item', 'i1')],
+      created_at: new Date().toISOString(),
+      owner_terminal_id: 'terminal-remote',
+      owner_heartbeat_at: new Date().toISOString(),
+      server_version: 1,
+    });
+    await projectSnapshotRecords('order_item', [{
+      id: recordId('order_item', 'i1'),
+      order: recordId('order', 'rid1'),
+      item: recordId('menu_item', 'd1'),
+      category_id: recordId('category', 'c1'),
+      created_by: recordId('user', 'u1'),
+      price: 5,
+      quantity: 1,
+      position: 0,
+      level: 0,
+      created_at: new Date().toISOString(),
+    }]);
+
+    const db = (await import('@/infrastructure/pos-store/db.ts')).getPosStoreDatabase();
+    const order = await db.orders.get('order:rid1');
+    const item = await db.orderItems.get('order_item:i1');
+    expect(order?.user).toBe('user:u1');
+    expect(order?.floor).toBe('floor:f1');
+    expect(order?.table).toBe('floor_table:t1');
+    expect(order?.items).toEqual(['order_item:i1']);
+    expect(item?.item).toBe('menu_item:d1');
+    expect(item?.category_id).toBe('category:c1');
+    expect(item?.created_by).toBe('user:u1');
   });
 });

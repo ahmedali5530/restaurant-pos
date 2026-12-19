@@ -1,4 +1,5 @@
 import { getPosStoreDatabase } from './db.ts';
+import { toStoreId } from './record-id.ts';
 import {
   isGhostOperationalOrder,
   preserveOrderHeaderOnMerge,
@@ -55,7 +56,14 @@ function byId(list: any[]): Map<string, any> {
   const map = new Map<string, any>();
   for (const item of list) {
     const id = String(item?.id ?? '');
-    if (id) map.set(id, item);
+    if (!id) continue;
+    map.set(id, item);
+    const colon = id.indexOf(':');
+    if (colon > 0) {
+      const bare = id.slice(colon + 1);
+      // Same-table maps only — heal rows written with a stripped RecordId.
+      if (bare && !map.has(bare)) map.set(bare, item);
+    }
   }
   return map;
 }
@@ -63,11 +71,10 @@ function byId(list: any[]): Map<string, any> {
 function resolveOne(value: unknown, map: Map<string, any>): any {
   if (value == null) return value;
   if (typeof value === 'object' && value !== null && 'id' in (value as object)) {
-    const obj = value as { id: unknown };
-    const key = String(obj.id);
+    const key = toStoreId(value) ?? String((value as { id: unknown }).id);
     return map.get(key) ?? value;
   }
-  const key = String(value);
+  const key = toStoreId(value) ?? String(value);
   // Prefer joined record; fall back to a minimal { id } so callers that expect
   // FETCH-shaped refs (e.g. table.floor.id) do not crash on raw record strings.
   return map.get(key) ?? { id: key };
@@ -1198,12 +1205,7 @@ const ORDER_RELATION_ARRAYS = ['payments', 'order_taxes', 'order_discounts', 'ex
 const ORDER_RELATION_LINKS = ['coupon', 'customer', 'discount', 'cashier', 'discount_manager'] as const;
 
 function relationId(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === 'object' && 'id' in (value as object)) {
-    return relationId((value as { id: unknown }).id);
-  }
-  const raw = String(value);
-  return raw && raw !== '[object Object]' ? raw : null;
+  return toStoreId(value);
 }
 
 export async function applyRemoteOrderProjection(payload: {

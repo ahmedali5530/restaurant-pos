@@ -8,6 +8,7 @@ import { assertCashierOwner, canStealOrder } from './ownership.ts';
 import { assertOwnOpenOrderAccess } from './own-open-orders-access.ts';
 import { isPosStoreEffectivelyConnected } from './connectivity.ts';
 import { getGlobalSetting, reconcileOrderItemLinks } from './catalog.ts';
+import { toStoreId } from './record-id.ts';
 import { shouldMaterializeNewOrder } from './order-validity.ts';
 import {
   POS_SCHEMA_VERSION,
@@ -96,12 +97,7 @@ export function nowIso(value?: string | Date | unknown): string {
 }
 
 export function refId(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === 'object' && value !== null && 'id' in value) {
-    return String((value as { id: unknown }).id ?? '') || null;
-  }
-  const raw = String(value);
-  return raw && raw !== 'undefined' ? raw : null;
+  return toStoreId(value);
 }
 
 function toLocalOrderItem(orderId: string, row: any, index: number): OrderItemRecord | null {
