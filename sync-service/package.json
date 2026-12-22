@@ -14,7 +14,7 @@
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.22.2",
-    "surrealdb": "^2.0.3",
+    "surrealdb": "^2.2.2",
     "ws": "^8.23.0"
   },
   "overrides": {
