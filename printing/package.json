@@ -16,7 +16,7 @@
     "escpos-usb": "^3.0.0-alpha.4",
     "escpos-serialport": "^3.0.0-alpha.4",
     "escpos-network": "^3.0.0-alpha.5",
-    "express": "^4.22.2",
+    "express": "^4.22.3",
     "jose": "^5.9.6",
     "canvas": "^3.2.3",
     "dejavu-fonts-ttf": "^2.37.3",
