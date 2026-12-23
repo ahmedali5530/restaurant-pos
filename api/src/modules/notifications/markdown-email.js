@@ -116,23 +116,12 @@ function applyEmailStyles(html) {
     .replace(/<a /g, '<a style="color:#1d4ed8" ');
 }
 
-function stripDangerousHtml(html) {
-  let out = String(html || '');
-  let prev;
-  do {
-    prev = out;
-    out = out
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
-      .replace(/<\/?script\b[^>]*>/gi, '')
-      .replace(/<\/?(?:iframe|object|embed|form|input|button)\b[^>]*>/gi, '');
-  } while (out !== prev);
-  return out;
-}
-
 async function markdownToEmailHtml(markdown) {
   const { marked, Renderer } = await loadMarked();
   const source = expandKpiFences(normalizeAiMarkdown(markdown));
   const renderer = new Renderer();
+  // Raw HTML in markdown is escaped. Do not regex-strip tags afterwards:
+  // marked already emits only the formatted markup this renderer allows.
   renderer.html = ({ text }) => escapeHtml(text);
   renderer.link = function link({ href, title, tokens }) {
     const label = this.parser.parseInline(tokens);
@@ -147,7 +136,7 @@ async function markdownToEmailHtml(markdown) {
     async: false,
     renderer,
   });
-  const body = stripDangerousHtml(applyEmailStyles(parsed));
+  const body = applyEmailStyles(parsed);
   return [
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222">',
     body,
