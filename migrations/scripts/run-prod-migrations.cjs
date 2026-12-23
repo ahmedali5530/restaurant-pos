@@ -149,6 +149,36 @@ const MIGRATION_PLAN = [
   { id: '2026_11_15_kra_remove_dish_fields', file: '2026_11_15_kra_remove_dish_fields.surql' },
   { id: '2026_11_30_floor_background_image', file: '2026_11_30_floor_background_image.surql' },
   { id: '2026_12_16_floor_table_background_image', file: '2026_12_16_floor_table_background_image.surql' },
+  { id: '2026_12_20_kashif_channels_rules', file: '2026_12_20_kashif_channels_rules.surql' },
+  {
+    id: '2026_12_20_security_alert_inbox_backfill',
+    backfill: 'backfill-security-alert-inbox.cjs',
+  },
+  {
+    id: '2026_12_20_automation_rules_access_backfill',
+    backfill: 'backfill-automation-rules-access.cjs',
+  },
+  { id: '2026_12_20_automation_rule_prompt', file: '2026_12_20_automation_rule_prompt.surql' },
+  {
+    id: '2026_12_20_automation_rule_recipient_ids',
+    backfill: 'backfill-automation-rule-recipient-ids.cjs',
+  },
+  {
+    id: '2026_12_20_purge_deleted_automation_rules',
+    backfill: 'backfill-purge-deleted-automation-rules.cjs',
+  },
+  { id: '2026_12_20_automation_worker_events', file: '2026_12_20_automation_worker_events.surql' },
+  { id: '2026_12_22_user_notification_archive', file: '2026_12_22_user_notification_archive.surql' },
+  { id: '2026_12_23_automation_rule_created_by', file: '2026_12_23_automation_rule_created_by.surql' },
+  {
+    id: '2026_12_23_automation_rule_created_by_backfill',
+    backfill: 'backfill-automation-rule-created-by.cjs',
+  },
+  {
+    id: '2026_12_23_notification_channel_settings_backfill',
+    backfill: 'backfill-notification-channel-settings.cjs',
+  },
+  { id: '2026_12_23_customer_employee_created_at', file: '2026_12_23_customer_employee_created_at.surql' },
 ];
 
 const rows = (result) => {

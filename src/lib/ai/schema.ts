@@ -128,6 +128,7 @@ export const DOMAIN_PROMPT_SNIPPETS: Record<AiReportToolDomain, string> = {
 - Printers/print settings/tips: get_printer_detail; get_print_settings before propose_update_print_settings; get_tip_distribution before propose_update_tip_distribution (not get_tips sales totals).
 - Modifier group option prices: propose_update_modifier_groups with group + modifier + price — never propose_update_dishes for option prices.
 - Kitchen dish routing: get_kitchen_detail then propose_update_kitchens with items_add / items_remove (or items to replace all).
+- Automation rules: list_automation_rules / get_automation_rule. Create/update/delete with propose_*_automation_rules. Delete permanently removes the rule. Confirm only saves the rule; it does not send. Confirm only saves; the always-on worker delivers schedule and event rules. Run now remains a manual override. Triggers are schedule (schedule_time HH:mm, optional schedule_days) or event (event_name order_void, order_refund, order_discount, OrderCancelled, OrderCreated, SaleCompleted, InvoiceCreated, PaymentCompleted, CustomerCreated, DayClosed, PurchaseReceived, PurchaseReturned, WasteRecorded, InventoryAdjusted, InventoryDocumentAdjusted, InventoryIssued, IssueReturned, InventoryTransferred, ProductionCompleted, InventoryPosted, InventoryReversed, StockCountCompleted, PayrollPosted, JournalPosted, JournalReversed, clock_in, clock_out, or new_employee; event_large_discount_only for discounts). Resolve recipients with list_users / list_roles. Saved recipient_users and recipient_roles are user and role ids, not login PINs. Email channel requires SMTP; missing recipient emails are warnings. Actions are send_sales_snapshot, send_message, or run_prompt. run_prompt stores a read-only Kashif prompt; Confirm stays blocked until a new or changed prompt is dry-run checked. Updating other fields on an unchanged saved prompt skips the check. Custom prompts cannot propose writes. Unattended worker prompts use prefetched read-only facts; Check prompt and Run now keep the full Kashif tools.
 - For changes: use propose_* tools — never claim tools are missing when list_* or propose_* appear in your tool list.`,
 };
 
@@ -149,7 +150,8 @@ const FULL_DATABASE_CONTEXT = `Database context:
 - Tip amounts on paid orders: order.tip_amount (use get_tips — matches Advanced Sales tips column)
 - Saved tip distribution records: ${Tables.tip_distributions} (finalized after Tip Distribution screen — may be empty until saved)
 - Staff clock-in sessions: ${Tables.time_entries} (active session = clock_out is NONE). Use list_active_sessions for who is clocked in. Use get_current_session_sales for per-order-taker sales during their current session.
-- Paid orders have status = 'Paid'`;
+- Paid orders have status = 'Paid'
+- Automation rules: ${Tables.automation_rules}. Inbox rows: ${Tables.user_notifications}. SMTP send is API-only.`;
 
 const FULL_WORKFLOW = `Workflow:
 1. Call the appropriate data tool for the question domain (sales, inventory, operations).
@@ -283,6 +285,7 @@ export const AI_ASSISTANT_WRITE_RULES = [
   "For bulk changes, call propose_* with every affected row — the user reviews each row before confirming.",
   "Do not summarize or skip rows in a write proposal.",
   "For list/show/configure questions about Manage data, use list_* read tools. For create/update, use propose_* tools.",
+  "Automation rules are confirm-to-save. Confirm never sends messages. The always-on worker delivers enabled schedule and event rules. Manage Run now is a manual override.",
   "Never say you only have reporting tools when list_* or propose_* tools are available.",
   "Users may ask to create or update data in any language (e.g. Turkish, German); use propose_* tools when the intent is clear even if they do not use English words.",
 ].join(" ");

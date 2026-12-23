@@ -25,7 +25,8 @@
     "ariaLabel": "Administration tabs",
     "securityAlerts": "Security Alerts",
     "catalogPublish": "Catalog publish",
-    "availability": "Availability"
+    "availability": "Availability",
+    "automationRules": "Automation rules"
   },
   "catalogPublish": {
     "noAccess": "You need Catalog publish permission to use this screen.",
@@ -171,7 +172,10 @@
     "available": "Available",
     "availableQty": "Sale limit",
     "extraBarcodes": "Extra barcodes",
-    "askQuantity": "Ask quantity"
+    "askQuantity": "Ask quantity",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp"
   },
   "entities": {
     "dish": "Dish",
@@ -232,7 +236,8 @@
     "smartImportModifierGroups": "AI Import Modifier Groups",
     "smartImportMenuStructure": "AI Import Menu Structure",
     "syncDishCosts": "Update costs from items",
-    "menuTree": "Menu tree"
+    "menuTree": "Menu tree",
+    "automationRule": "Automation rule"
   },
   "delete": {
     "dish": "Delete item {{name}}",
@@ -252,7 +257,8 @@
     "tax": "Delete tax {{name}}",
     "user": "Delete user {{name}}",
     "role": "Delete role {{name}}",
-    "shift": "Delete shift {{name}}"
+    "shift": "Delete shift {{name}}",
+    "automationRule": "Delete automation rule {{name}}"
   },
   "forms": {
     "createDish": "Create new dish",
@@ -1075,7 +1081,12 @@
       "settings.backup": "Settings backup",
       "settings.restore": "Settings restore",
       "settings.database": "Database backup",
-      "settings.customer_display": "Customer display"
+      "settings.customer_display": "Customer display",
+      "admin.automation_rules": "Automation rules",
+      "admin.automation_rules.create": "Create automation rules",
+      "admin.automation_rules.update": "Update automation rules",
+      "admin.automation_rules.delete": "Delete automation rules",
+      "admin.automation_rules.run": "Run automation rules"
     }
   },
   "securityAlerts": {
@@ -1102,7 +1113,8 @@
     "hideDetails": "▼ Hide details",
     "showDetails": "▶ Show details",
     "badgeTooltip": "{{count}} open critical alert(s)",
-    "badgeTooltipPlural": "{{count}} open critical alerts"
+    "badgeTooltipPlural": "{{count}} open critical alerts",
+    "acknowledged": "Alert acknowledged"
   },
   "hqBranchEdit": {
     "bannerTitle": "Editing for",
@@ -1236,5 +1248,96 @@
       "address": "Address",
       "ok": "If you can read this, the printer is connected."
     }
+  },
+  "automationRules": {
+    "entity": "Automation rule",
+    "trigger": "Trigger",
+    "triggerSchedule": "Schedule",
+    "triggerEvent": "Event",
+    "scheduleTime": "Schedule time",
+    "scheduleDays": "Days",
+    "scheduleTimeRequired": "Schedule time is required",
+    "eventName": "Event",
+    "eventRequired": "Select an event",
+    "largeDiscountOnly": "Large discounts only",
+    "when": "When",
+    "events": {
+      "order_void": "Order void",
+      "order_refund": "Order refund",
+      "order_discount": "Order discount",
+      "OrderCancelled": "Order cancelled",
+      "OrderCreated": "Order created",
+      "SaleCompleted": "Sale completed",
+      "InvoiceCreated": "Invoice created",
+      "PaymentCompleted": "Payment completed",
+      "CustomerCreated": "Customer created",
+      "DayClosed": "Day closed",
+      "PurchaseReceived": "Purchase received",
+      "PurchaseReturned": "Purchase returned",
+      "WasteRecorded": "Waste recorded",
+      "InventoryAdjusted": "Inventory adjusted",
+      "InventoryDocumentAdjusted": "Inventory document adjusted",
+      "InventoryIssued": "Inventory issued",
+      "IssueReturned": "Issue returned",
+      "InventoryTransferred": "Inventory transferred",
+      "ProductionCompleted": "Production completed",
+      "InventoryPosted": "Inventory posted",
+      "InventoryReversed": "Inventory reversed",
+      "StockCountCompleted": "Stock count completed",
+      "PayrollPosted": "Payroll posted",
+      "JournalPosted": "Journal posted",
+      "JournalReversed": "Journal reversed",
+      "clock_in": "Clock in",
+      "clock_out": "Clock out",
+      "new_employee": "New employee"
+    },
+    "action": "Action",
+    "channels": "Channels",
+    "recipientUsers": "Recipient users",
+    "recipientRoles": "Recipient roles",
+    "message": "Message",
+    "prompt": "Prompt",
+    "runNow": "Run now",
+    "running": "Running rule…",
+    "notFound": "Rule not found",
+    "create": "Create automation rule",
+    "update": "Update {{name}}",
+    "recipientsRequired": "Select at least one user or role",
+    "messageRequired": "Message is required for send message",
+    "promptRequired": "Prompt is required for a custom prompt action",
+    "promptCheckRequired": "Check the prompt and review the preview before saving",
+    "checkPrompt": "Check prompt",
+    "checkingPrompt": "Checking prompt…",
+    "promptCheckPassed": "Prompt check passed",
+    "promptPreview": "Prompt preview",
+    "promptReadOnly": "Custom automation prompts are read-only and cannot propose changes",
+    "promptAiRequired": "Kashif access is required to check or run a custom prompt",
+    "promptEmptyAnswer": "The prompt check returned an empty answer",
+    "runSuccess": "Delivered {{delivered}}, skipped {{skipped}}",
+    "actions": {
+      "send_sales_snapshot": "Send sales snapshot",
+      "send_message": "Send message",
+      "run_prompt": "Custom prompt",
+      "propose_write": "Propose write"
+    },
+    "channelOptions": {
+      "in_app": "In-app",
+      "email": "Email",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "promptWritePreview": "Proposed {{tool}} with {{count}} record(s). Nothing is saved until a recipient confirms.",
+    "smtpRequired": "Email is not configured",
+    "smsRequired": "SMS is not configured",
+    "whatsappRequired": "WhatsApp is not configured"
   }
 }

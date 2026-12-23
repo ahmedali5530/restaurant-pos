@@ -5,7 +5,7 @@ import {useLocation} from "react-router";
 import {useAtom} from "jotai";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
-  faComments,
+  faMagicWandSparkles,
   faTimes,
   faSpinner,
   faExpand,
@@ -64,6 +64,11 @@ import {
   formatAssistantUserContext,
   resolveAssistantUserContext,
 } from "@/lib/ai/assistant-user-context.ts";
+import {
+  collectProposalPromptChecks,
+  runAutomationPrompt,
+} from "@/lib/notifications/run-prompt.ts";
+import type {ImportDbLike} from "@/lib/data-import/types.ts";
 
 const EXPANDED_STORAGE_KEY = "ai-assistant-expanded";
 const AUTO_EXPAND_MIN_LENGTH = 800;
@@ -120,6 +125,11 @@ export function AiAssistantWidget() {
   const [analyzePreview, setAnalyzePreview] = useState<AssistantFilePreview | null>(null);
   const [personaId, setPersonaId] = useState<AssistantPersonaId>("analyst");
   const [deepResearch, setDeepResearch] = useState(false);
+  const [promptCheckNeeded, setPromptCheckNeeded] = useState(false);
+  const [promptCheckRunning, setPromptCheckRunning] = useState(false);
+  const [promptCheckPassed, setPromptCheckPassed] = useState(false);
+  const [promptCheckPreview, setPromptCheckPreview] = useState("");
+  const [promptCheckError, setPromptCheckError] = useState<string | null>(null);
 
   const assistantName = AI_ASSISTANT_NAME;
 
@@ -131,6 +141,10 @@ export function AiAssistantWidget() {
   const userId = user?.id ? String(user.id) : null;
   const writeContext = user ? {userId: String(user.id), user: {id: String(user.id)}} : undefined;
   const allowedModules = useAllowedModules(user);
+  const dbRef = useRef(db);
+  dbRef.current = db;
+  const modulesRef = useRef(allowedModules);
+  modulesRef.current = allowedModules;
 
   useEffect(() => {
     if (!userId) {
@@ -372,8 +386,72 @@ export function AiAssistantWidget() {
     ]);
   }, []);
 
+  const pendingProposalId = pending?.proposal.proposalId ?? null;
+
+  useEffect(() => {
+    if (!pendingProposalId || !pending) {
+      setPromptCheckNeeded(false);
+      setPromptCheckRunning(false);
+      setPromptCheckPassed(false);
+      setPromptCheckPreview("");
+      setPromptCheckError(null);
+      return;
+    }
+
+    let cancelled = false;
+    setPromptCheckRunning(true);
+    setPromptCheckPassed(false);
+    setPromptCheckPreview("");
+    setPromptCheckError(null);
+
+    void (async () => {
+      try {
+        const targets = await collectProposalPromptChecks(
+          dbRef.current as unknown as ImportDbLike,
+          pending.proposal,
+        );
+        if (cancelled) return;
+        if (!targets.length) {
+          setPromptCheckNeeded(false);
+          setPromptCheckPassed(true);
+          return;
+        }
+        setPromptCheckNeeded(true);
+        const previews: string[] = [];
+        for (const target of targets) {
+          const preview = await runAutomationPrompt(
+            dbRef.current,
+            target.prompt,
+            {
+              allowedModules: modulesRef.current,
+              language: i18n.language,
+              t,
+              includeWrite: target.action === "propose_write",
+            },
+          );
+          previews.push(targets.length > 1 ? `${target.label}\n${preview}` : preview);
+        }
+        if (cancelled) return;
+        setPromptCheckPreview(previews.join("\n\n"));
+        setPromptCheckPassed(true);
+      } catch (err) {
+        if (cancelled) return;
+        setPromptCheckNeeded(true);
+        setPromptCheckPassed(false);
+        setPromptCheckError(err instanceof Error ? err.message : String(err));
+      } finally {
+        if (!cancelled) setPromptCheckRunning(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingProposalId]);
+
   const handleConfirm = async () => {
     if (!pending || loading) return;
+    if (promptCheckNeeded && (!promptCheckPassed || promptCheckRunning)) return;
 
     const {proposal, toolCallId} = pending;
     setPending(null);
@@ -461,6 +539,8 @@ export function AiAssistantWidget() {
 
   const confirmDisabled =
     loading
+    || promptCheckRunning
+    || (promptCheckNeeded && !promptCheckPassed)
     || (pending?.proposal.hasBlockingErrors
       && pending.proposal.records.every(r => r.issues.some(i => i.severity === "error")));
 
@@ -488,15 +568,15 @@ export function AiAssistantWidget() {
       )}
     >
       <FontAwesomeIcon
-        icon={loading ? faSpinner : faComments}
+        icon={loading ? faSpinner : faMagicWandSparkles}
         spin={loading}
         className={inToolbar ? "text-sm text-muted" : undefined}
       />
-      {inToolbar && (
-        <span className="hidden sm:inline">
-          {t("common:aiAssistant.title", {name: assistantName})}
-        </span>
-      )}
+      {/*{inToolbar && (*/}
+      {/*  <span className="hidden sm:inline">*/}
+          {/*{t("common:aiAssistant.title", {name: assistantName})}*/}
+        {/*</span>*/}
+      {/*)}*/}
     </button>
   );
 
@@ -654,6 +734,20 @@ export function AiAssistantWidget() {
               {t("common:aiAssistant.reviewTitle")}
             </div>
             <WriteProposalPreview proposal={pending.proposal} />
+            {promptCheckNeeded && (
+              <div className="rounded-md border border-border bg-surface p-2 text-xs">
+                <div className="mb-1 font-semibold text-foreground">
+                  {t("admin:automationRules.promptPreview")}
+                </div>
+                {promptCheckRunning ? (
+                  <div className="text-muted">{t("admin:automationRules.checkingPrompt")}</div>
+                ) : promptCheckError ? (
+                  <div className="text-danger-600">{promptCheckError}</div>
+                ) : (
+                  <AiMarkdown compact>{promptCheckPreview}</AiMarkdown>
+                )}
+              </div>
+            )}
             <div className="flex justify-end gap-2 pt-1">
               <Button variant="secondary" size="sm" onClick={handleCancel} disabled={loading}>
                 {t("common:cancel")}

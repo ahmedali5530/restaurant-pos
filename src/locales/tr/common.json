@@ -340,5 +340,27 @@
     "now": "Şimdi güncelle",
     "later": "Sonra",
     "available": "Katalog güncellemesi var"
+  },
+  "inbox": {
+    "open": "Bildirimler",
+    "title": "Gelen kutusu",
+    "markRead": "Okundu işaretle",
+    "markAllRead": "Tümünü okundu işaretle",
+    "archive": "Arşivle",
+    "archiveRead": "Okunanları arşivle",
+    "empty": "Bildirim yok",
+    "emptyGroup": "Bu grupta bildirim yok",
+    "groups": {
+      "all": "Tümü",
+      "security": "Güvenlik",
+      "rule": "Kurallar",
+      "system": "Sistem",
+      "manual": "Manuel"
+    },
+    "writeDenied": "Bu değişikliği onaylama izniniz yok",
+    "writeBlocked": "Bu öneride hatalar var ve uygulanamaz",
+    "writeCancelled": "Öneri iptal edildi",
+    "writeLoading": "Öneri yükleniyor…",
+    "writeCancel": "İptal"
   }
 }

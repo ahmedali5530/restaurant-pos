@@ -25,7 +25,8 @@
     "ariaLabel": "Onglets d'administration",
     "securityAlerts": "Alertes de Sécurité",
     "catalogPublish": "Publication catalogue",
-    "availability": "Disponibilité"
+    "availability": "Disponibilité",
+    "automationRules": "Règles d’automatisation"
   },
   "columns": {
     "photo": "Photo",
@@ -108,7 +109,10 @@
     "available": "Disponible",
     "availableQty": "Limite de vente",
     "extraBarcodes": "Codes-barres supplémentaires",
-    "askQuantity": "Demander quantité"
+    "askQuantity": "Demander quantité",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp"
   },
   "entities": {
     "dish": "Plat",
@@ -169,7 +173,8 @@
     "smartImportModifierGroups": "Import IA des groupes de modificateurs",
     "smartImportMenuStructure": "Import IA structure du menu",
     "syncDishCosts": "Mettre à jour les coûts depuis les articles",
-    "menuTree": "Arborescence du menu"
+    "menuTree": "Arborescence du menu",
+    "automationRule": "Règle d’automatisation"
   },
   "delete": {
     "dish": "Supprimer l'article {{name}}",
@@ -189,7 +194,8 @@
     "tax": "Supprimer la taxe {{name}}",
     "user": "Supprimer l'utilisateur {{name}}",
     "role": "Supprimer le rôle {{name}}",
-    "shift": "Supprimer le service {{name}}"
+    "shift": "Supprimer le service {{name}}",
+    "automationRule": "Supprimer la règle {{name}}"
   },
   "forms": {
     "createDish": "Créer un nouveau plat",
@@ -858,7 +864,12 @@
       "settings.backup": "Sauvegarde des paramètres",
       "settings.restore": "Restauration des paramètres",
       "settings.database": "Sauvegarde de la base",
-      "settings.customer_display": "Écran client"
+      "settings.customer_display": "Écran client",
+      "admin.automation_rules": "Règles d’automatisation",
+      "admin.automation_rules.create": "Créer des règles d’automatisation",
+      "admin.automation_rules.update": "Mettre à jour les règles d’automatisation",
+      "admin.automation_rules.delete": "Supprimer des règles d’automatisation",
+      "admin.automation_rules.run": "Exécuter des règles d’automatisation"
     }
   },
   "discountEngine": {
@@ -1039,7 +1050,8 @@
     "hideDetails": "▼ Masquer détails",
     "showDetails": "▶ Afficher détails",
     "badgeTooltip": "{{count}} alerte(s) critique(s) ouverte(s)",
-    "badgeTooltipPlural": "{{count}} alertes critiques ouvertes"
+    "badgeTooltipPlural": "{{count}} alertes critiques ouvertes",
+    "acknowledged": "Alerte acquittée"
   },
   "catalogPublish": {
     "noAccess": "Vous avez besoin de l’autorisation Publication catalogue pour cet écran.",
@@ -1236,5 +1248,96 @@
       "address": "Adresse",
       "ok": "Si vous pouvez lire ceci, l'imprimante est connectée."
     }
+  },
+  "automationRules": {
+    "entity": "Règle d’automatisation",
+    "trigger": "Déclencheur",
+    "triggerSchedule": "Horaire",
+    "triggerEvent": "Événement",
+    "scheduleTime": "Heure",
+    "scheduleDays": "Jours",
+    "scheduleTimeRequired": "L’heure est obligatoire",
+    "eventName": "Événement",
+    "eventRequired": "Sélectionnez un événement",
+    "largeDiscountOnly": "Remises importantes uniquement",
+    "when": "Quand",
+    "events": {
+      "order_void": "Annulation de commande",
+      "order_refund": "Remboursement de commande",
+      "order_discount": "Remise de commande",
+      "OrderCancelled": "Commande annulée",
+      "OrderCreated": "Commande créée",
+      "SaleCompleted": "Vente terminée",
+      "InvoiceCreated": "Facture créée",
+      "PaymentCompleted": "Paiement terminé",
+      "CustomerCreated": "Client créé",
+      "DayClosed": "Journée clôturée",
+      "PurchaseReceived": "Achat reçu",
+      "PurchaseReturned": "Achat retourné",
+      "WasteRecorded": "Perte enregistrée",
+      "InventoryAdjusted": "Stock ajusté",
+      "InventoryDocumentAdjusted": "Document de stock ajusté",
+      "InventoryIssued": "Stock sorti",
+      "IssueReturned": "Sortie retournée",
+      "InventoryTransferred": "Stock transféré",
+      "ProductionCompleted": "Production terminée",
+      "InventoryPosted": "Stock comptabilisé",
+      "InventoryReversed": "Stock contrepassé",
+      "StockCountCompleted": "Inventaire terminé",
+      "PayrollPosted": "Paie comptabilisée",
+      "JournalPosted": "Écriture comptabilisée",
+      "JournalReversed": "Écriture contrepassée",
+      "clock_in": "Arrivée",
+      "clock_out": "Départ",
+      "new_employee": "Nouvel employé"
+    },
+    "action": "Action",
+    "channels": "Canaux",
+    "recipientUsers": "Utilisateurs destinataires",
+    "recipientRoles": "Rôles destinataires",
+    "message": "Message",
+    "prompt": "Prompt",
+    "runNow": "Exécuter maintenant",
+    "running": "Exécution de la règle…",
+    "notFound": "Règle introuvable",
+    "create": "Créer une règle d’automatisation",
+    "update": "Mettre à jour {{name}}",
+    "recipientsRequired": "Sélectionnez au moins un utilisateur ou un rôle",
+    "messageRequired": "Le message est requis pour envoyer un message",
+    "promptRequired": "Le prompt est requis pour une action de prompt personnalisé",
+    "promptCheckRequired": "Vérifiez le prompt et l’aperçu avant d’enregistrer",
+    "checkPrompt": "Vérifier le prompt",
+    "checkingPrompt": "Vérification du prompt…",
+    "promptCheckPassed": "Vérification du prompt réussie",
+    "promptPreview": "Aperçu du prompt",
+    "promptReadOnly": "Les prompts d’automatisation personnalisés sont en lecture seule et ne peuvent pas proposer de modifications",
+    "promptAiRequired": "L’accès à Kashif est requis pour vérifier ou exécuter un prompt personnalisé",
+    "promptEmptyAnswer": "La vérification du prompt a renvoyé une réponse vide",
+    "runSuccess": "{{delivered}} livrés, {{skipped}} ignorés",
+    "actions": {
+      "send_sales_snapshot": "Envoyer un instantané des ventes",
+      "send_message": "Envoyer un message",
+      "run_prompt": "Prompt personnalisé",
+      "propose_write": "Proposer une écriture"
+    },
+    "channelOptions": {
+      "in_app": "Dans l’app",
+      "email": "E-mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    },
+    "promptWritePreview": "{{tool}} proposé avec {{count}} enregistrement(s). Rien n’est enregistré tant qu’un destinataire n’a pas confirmé.",
+    "smtpRequired": "L’e-mail n’est pas configuré",
+    "smsRequired": "Le SMS n’est pas configuré",
+    "whatsappRequired": "WhatsApp n’est pas configuré"
   }
 }

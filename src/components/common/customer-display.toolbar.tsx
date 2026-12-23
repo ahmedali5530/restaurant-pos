@@ -24,7 +24,7 @@ export const CustomerDisplayToolbar = () => {
       className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-sm hover:bg-surface"
     >
       <FontAwesomeIcon icon={faDisplay} />
-      <span className="hidden sm:inline">{label}</span>
+      {/*<span className="hidden sm:inline">{label}</span>*/}
     </button>
   );
 };

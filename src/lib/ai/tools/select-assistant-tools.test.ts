@@ -38,6 +38,15 @@ describe("selectAssistantToolsForPrompt", () => {
     expect(names).not.toContain("propose_update_dishes");
   });
 
+  it("includeWrite false omits propose tools even with write permission", () => {
+    const names = selectAssistantToolsForPrompt(
+      "add a dish called Margherita at $9",
+      ["admin.dishes.create"],
+      {compact: true, includeWrite: false},
+    ).tools.map((tool) => tool.function.name);
+    expect(names).not.toContain("propose_create_dishes");
+  });
+
   it("create permission does not grant update tool", () => {
     const names = writeToolNames("update dish #5 price to 12", ["admin.dishes.create"]);
     expect(names).not.toContain("propose_update_dishes");

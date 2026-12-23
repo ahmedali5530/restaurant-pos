@@ -111,5 +111,107 @@
   "kraItemOverridesDirty": "niet opgeslagen",
   "kraItemClsCd": "Artikelklassecode",
   "kraTaxTyCd": "Belastingtype (A–E)",
-  "kraItemClsCdPlaceholder": "Providerstandaard"
+  "kraItemClsCdPlaceholder": "Providerstandaard",
+  "smtp": {
+    "title": "Meldingsmail (SMTP)",
+    "help": "Gebruikt voor e-mail van automatiseringsregels. Het wachtwoord blijft alleen op de API-server. Poort 587 gebruikt STARTTLS; poort 465 gebruikt SSL.",
+    "host": "SMTP-host",
+    "port": "Poort",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "passwordKeep": "Wachtwoord (leeg laten om te behouden)",
+    "from": "Afzenderadres",
+    "secure": "TLS gebruiken",
+    "save": "SMTP opslaan",
+    "saved": "SMTP-instellingen opgeslagen",
+    "testTo": "Test sturen naar",
+    "test": "Test sturen",
+    "testSent": "Testmail verzonden"
+  },
+  "twilio": {
+    "accountSid": "Account-SID",
+    "authToken": "Auth-token",
+    "authTokenKeep": "Auth-token (leeg laten om te behouden)"
+  },
+  "twilioSms": {
+    "title": "Meldings-SMS (Twilio)",
+    "help": "Gebruikt voor SMS van automatiseringsregels. Het token blijft alleen op de API-server.",
+    "from": "SMS-afzendernummer",
+    "save": "Twilio SMS opslaan",
+    "saved": "Twilio SMS-instellingen opgeslagen",
+    "testTo": "Test-SMS sturen naar",
+    "test": "Test-SMS sturen",
+    "testSent": "Test-SMS verzonden"
+  },
+  "twilioWhatsapp": {
+    "title": "Meldings-WhatsApp (Twilio)",
+    "help": "Gebruikt voor WhatsApp-berichten van regels. Het token blijft alleen op de API-server.",
+    "from": "WhatsApp-afzendernummer",
+    "save": "Twilio WhatsApp opslaan",
+    "saved": "Twilio WhatsApp-instellingen opgeslagen",
+    "testTo": "Test-WhatsApp sturen naar",
+    "test": "Test-WhatsApp sturen",
+    "testSent": "Test-WhatsApp verzonden"
+  },
+  "channel": {
+    "provider": "Provider",
+    "from": "Afzendernummer",
+    "apiKey": "API-sleutel",
+    "apiSecret": "API-geheim",
+    "apiSecretKeep": "API-geheim (leeg laten om te behouden)",
+    "accessKey": "Toegangssleutel",
+    "accessKeyKeep": "Toegangssleutel (leeg laten om te behouden)",
+    "phoneNumberId": "Telefoonnummer-ID",
+    "wabaId": "WhatsApp Business-account-ID",
+    "accessToken": "Toegangstoken",
+    "accessTokenKeep": "Toegangstoken (leeg laten om te behouden)",
+    "url": "HTTPS-URL",
+    "method": "Methode",
+    "authHeader": "Auth-header",
+    "authToken": "Auth-token",
+    "extraHeaders": "Extra headers (JSON)",
+    "bodyTemplate": "Body-sjabloon",
+    "gatewayUrl": "LAN-URL",
+    "androidApiKey": "API-sleutel",
+    "androidApiKeyKeep": "API-sleutel (leeg laten om te behouden)",
+    "androidHelp": "Verstuurt sms via de POSR Android-app met de simkaart van de telefoon. Kopieer de LAN-URL en API-sleutel van de telefoon. HTTP op het lokale netwerk is bedoeld.",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Aangepast"
+    },
+    "email": {
+      "title": "Meldingsmail",
+      "help": "Gebruikt voor e-mail van automatiseringsregels. Geheimen blijven op de API-server.",
+      "save": "E-mail opslaan",
+      "saved": "E-mailinstellingen opgeslagen",
+      "testTo": "Test versturen naar",
+      "test": "Test versturen",
+      "testSent": "Testmail verzonden"
+    },
+    "sms": {
+      "title": "Meldings-SMS",
+      "help": "Gebruikt voor SMS van automatiseringsregels. Geheimen blijven op de API-server.",
+      "save": "SMS opslaan",
+      "saved": "SMS-instellingen opgeslagen",
+      "testTo": "Test-SMS versturen naar",
+      "test": "Test-SMS versturen",
+      "testSent": "Test-SMS verzonden"
+    },
+    "whatsapp": {
+      "title": "Meldings-WhatsApp",
+      "help": "Gebruikt voor WhatsApp van automatiseringsregels. Geheimen blijven op de API-server.",
+      "save": "WhatsApp opslaan",
+      "saved": "WhatsApp-instellingen opgeslagen",
+      "testTo": "Test-WhatsApp versturen naar",
+      "test": "Test-WhatsApp versturen",
+      "testSent": "Test-WhatsApp verzonden"
+    }
+  }
 }

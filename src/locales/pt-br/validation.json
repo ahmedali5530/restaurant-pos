@@ -7,5 +7,6 @@
   "quantityMin": "A quantidade deve ser maior que 0",
   "costMin": "O custo deve ser maior ou igual a 0",
   "uniqueItems": "Cada item só pode ser adicionado uma vez",
-  "invalidPort": "Número de porta inválido"
+  "invalidPort": "Número de porta inválido",
+  "email": "Informe um e-mail válido"
 }

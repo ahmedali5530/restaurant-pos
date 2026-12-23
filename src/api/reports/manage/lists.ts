@@ -562,7 +562,7 @@ export const listUsers = async (db: DbClient, options: ListOptions = {}) => {
   const search = normalizeSearch(options.search);
   // Include soft-deleted users so historical reports / AI lookups still resolve names.
   const query = `
-    SELECT id, first_name, last_name, login, login_method,
+    SELECT id, first_name, last_name, login, login_method, email, phone, whatsapp,
       user_role.name AS role_name, user_shift.name AS shift_name
     FROM ${Tables.users}
     ORDER BY first_name ASC, last_name ASC
@@ -575,6 +575,9 @@ export const listUsers = async (db: DbClient, options: ListOptions = {}) => {
     last_name?: string;
     login?: string;
     login_method?: string;
+    email?: string;
+    phone?: string;
+    whatsapp?: string;
     role_name?: string;
     shift_name?: string;
     user_role?: {name?: string};
@@ -589,6 +592,9 @@ export const listUsers = async (db: DbClient, options: ListOptions = {}) => {
         name,
         login: row.login ?? "",
         login_method: row.login_method ?? "pin",
+        email: row.email ?? "",
+        phone: row.phone ?? "",
+        whatsapp: row.whatsapp ?? "",
         role_name: row.role_name ?? row.user_role?.name ?? "",
         shift_name: row.shift_name ?? row.user_shift?.name ?? "",
       };
@@ -596,6 +602,7 @@ export const listUsers = async (db: DbClient, options: ListOptions = {}) => {
     .filter(row =>
       matchesSearch(row.name, search)
       || matchesSearch(row.login ?? "", search)
+      || matchesSearch(row.email ?? "", search)
       || matchesSearch(row.role_name ?? "", search)
       || matchesSearch(row.shift_name ?? "", search),
     );
@@ -637,4 +644,75 @@ export const listShifts = async (db: DbClient, options: ListOptions = {}) => {
       ends_next_day: row.ends_next_day ?? false,
     }))
     .filter(row => matchesSearch(row.name, search));
+};
+
+export const listAutomationRules = async (db: DbClient, options: ListOptions = {}) => {
+  const limit = options.limit ?? 50;
+  const search = normalizeSearch(options.search);
+  const query = `
+    SELECT id, name, enabled, trigger_type, schedule_time, schedule_days, event_name,
+      event_large_discount_only, action, channels, recipient_users, recipient_roles, message, prompt
+    FROM ${Tables.automation_rules}
+    WHERE deleted_at = none
+    ORDER BY name ASC
+    LIMIT ${limit}
+  `;
+  const rows = unwrapQueryResult<{
+    id: unknown;
+    name?: string;
+    enabled?: boolean;
+    trigger_type?: string;
+    schedule_time?: string;
+    schedule_days?: string[];
+    event_name?: string;
+    event_large_discount_only?: boolean;
+    action?: string;
+    channels?: string[];
+    recipient_users?: string[];
+    recipient_roles?: string[];
+    message?: string;
+    prompt?: string;
+  }>(await db.query(query));
+
+  return rows
+    .map(row => ({
+      id: recordIdToString(row.id),
+      name: row.name ?? "",
+      enabled: row.enabled !== false,
+      trigger_type: row.trigger_type ?? "schedule",
+      schedule_time: row.schedule_time ?? "",
+      schedule_days: row.schedule_days ?? [],
+      event_name: row.event_name ?? "",
+      event_large_discount_only: Boolean(row.event_large_discount_only),
+      action: row.action ?? "",
+      channels: row.channels ?? [],
+      recipient_users: row.recipient_users ?? [],
+      recipient_roles: row.recipient_roles ?? [],
+      message: row.message ?? "",
+      prompt: row.prompt ?? "",
+    }))
+    .filter(row =>
+      matchesSearch(row.name, search)
+      || matchesSearch(row.action, search)
+      || matchesSearch(row.message, search)
+      || matchesSearch(row.prompt, search),
+    );
+};
+
+export const getAutomationRule = async (
+  db: DbClient,
+  options: {id?: string; name?: string; search?: string; limit?: number} = {},
+) => {
+  const rows = await listAutomationRules(db, {
+    search: options.search || options.name,
+    limit: options.limit ?? 20,
+  });
+  if (options.id) {
+    return rows.filter(row => row.id === options.id || row.id.endsWith(`:${options.id}`));
+  }
+  if (options.name) {
+    const name = options.name.trim().toLowerCase();
+    return rows.filter(row => row.name.toLowerCase() === name || row.name.toLowerCase().includes(name));
+  }
+  return rows;
 };

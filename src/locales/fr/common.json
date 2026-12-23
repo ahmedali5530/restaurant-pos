@@ -340,5 +340,27 @@
     "now": "Mettre à jour maintenant",
     "later": "Plus tard",
     "available": "Mise à jour du catalogue disponible"
+  },
+  "inbox": {
+    "open": "Notifications",
+    "title": "Boîte de réception",
+    "markRead": "Marquer comme lu",
+    "markAllRead": "Tout marquer comme lu",
+    "archive": "Archiver",
+    "archiveRead": "Archiver les lus",
+    "empty": "Aucune notification",
+    "emptyGroup": "Aucune notification dans ce groupe",
+    "groups": {
+      "all": "Toutes",
+      "security": "Sécurité",
+      "rule": "Règles",
+      "system": "Système",
+      "manual": "Manuel"
+    },
+    "writeDenied": "Vous n’avez pas l’autorisation de confirmer ce changement",
+    "writeBlocked": "Cette proposition contient des erreurs et ne peut pas être appliquée",
+    "writeCancelled": "Proposition abandonnée",
+    "writeLoading": "Chargement de la proposition…",
+    "writeCancel": "Annuler"
   }
 }

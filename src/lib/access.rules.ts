@@ -242,6 +242,11 @@ export const ACCESS_RULE_MODULES: Record<string, AccessRuleModule> = {
       "admin.tips_definition.update",
       "admin.tips_definition.delete",
       "admin.security_alerts",
+      "admin.automation_rules",
+      "admin.automation_rules.create",
+      "admin.automation_rules.update",
+      "admin.automation_rules.delete",
+      "admin.automation_rules.run",
       "admin.catalog_publish",
     ],
   },
@@ -531,6 +536,7 @@ export const LEGACY_MODULE_MAP: Record<string, string | string[]> = {
   Shifts: "admin.shifts",
   "Tips definition": "admin.tips_definition",
   "Security Alerts": "admin.security_alerts",
+  "Automation Rules": "admin.automation_rules",
   "Catalog publish": "admin.catalog_publish",
 
   // Tips distribution

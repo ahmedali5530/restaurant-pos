@@ -111,5 +111,107 @@
   "kraItemOverridesDirty": "não salvo",
   "kraItemClsCd": "Código de classificação",
   "kraTaxTyCd": "Tipo de imposto (A–E)",
-  "kraItemClsCdPlaceholder": "Padrão do provedor"
+  "kraItemClsCdPlaceholder": "Padrão do provedor",
+  "smtp": {
+    "title": "E-mail de notificação (SMTP)",
+    "help": "Usado para e-mails das regras. A senha fica apenas no servidor da API. A porta 587 usa STARTTLS; a 465 usa SSL.",
+    "host": "Host SMTP",
+    "port": "Porta",
+    "username": "Usuário",
+    "password": "Senha",
+    "passwordKeep": "Senha (deixe em branco para manter)",
+    "from": "Endereço de envio",
+    "secure": "Usar TLS",
+    "save": "Salvar SMTP",
+    "saved": "Configurações SMTP salvas",
+    "testTo": "Enviar teste para",
+    "test": "Enviar teste",
+    "testSent": "E-mail de teste enviado"
+  },
+  "twilio": {
+    "accountSid": "SID da conta",
+    "authToken": "Token de autenticação",
+    "authTokenKeep": "Token (deixe em branco para manter)"
+  },
+  "twilioSms": {
+    "title": "SMS de notificação (Twilio)",
+    "help": "Usado para SMS das regras. O token fica apenas no servidor da API.",
+    "from": "Número de origem SMS",
+    "save": "Salvar Twilio SMS",
+    "saved": "Configurações do Twilio SMS salvas",
+    "testTo": "Enviar SMS de teste para",
+    "test": "Enviar SMS de teste",
+    "testSent": "SMS de teste enviado"
+  },
+  "twilioWhatsapp": {
+    "title": "WhatsApp de notificação (Twilio)",
+    "help": "Usado para WhatsApp das regras. O token fica apenas no servidor da API.",
+    "from": "Número de origem WhatsApp",
+    "save": "Salvar Twilio WhatsApp",
+    "saved": "Configurações do Twilio WhatsApp salvas",
+    "testTo": "Enviar WhatsApp de teste para",
+    "test": "Enviar WhatsApp de teste",
+    "testSent": "WhatsApp de teste enviado"
+  },
+  "channel": {
+    "provider": "Provedor",
+    "from": "Número de origem",
+    "apiKey": "Chave da API",
+    "apiSecret": "Segredo da API",
+    "apiSecretKeep": "Segredo da API (deixe em branco para manter)",
+    "accessKey": "Chave de acesso",
+    "accessKeyKeep": "Chave de acesso (deixe em branco para manter)",
+    "phoneNumberId": "ID do número de telefone",
+    "wabaId": "ID da conta WhatsApp Business",
+    "accessToken": "Token de acesso",
+    "accessTokenKeep": "Token de acesso (deixe em branco para manter)",
+    "url": "URL HTTPS",
+    "method": "Método",
+    "authHeader": "Cabeçalho de autenticação",
+    "authToken": "Token de autenticação",
+    "extraHeaders": "Cabeçalhos extras (JSON)",
+    "bodyTemplate": "Modelo do corpo",
+    "gatewayUrl": "URL da rede local",
+    "androidApiKey": "Chave da API",
+    "androidApiKeyKeep": "Chave da API (deixe em branco para manter)",
+    "androidHelp": "Envia SMS pelo app Android do POSR usando o chip do telefone. Copie a URL da rede local e a chave da API no telefone. HTTP na rede local é o esperado.",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Personalizado"
+    },
+    "email": {
+      "title": "E-mail de notificação",
+      "help": "Usado para enviar e-mails de regras de automação. Os segredos ficam no servidor da API.",
+      "save": "Salvar e-mail",
+      "saved": "Configurações de e-mail salvas",
+      "testTo": "Enviar teste para",
+      "test": "Enviar teste",
+      "testSent": "E-mail de teste enviado"
+    },
+    "sms": {
+      "title": "SMS de notificação",
+      "help": "Usado para enviar SMS de regras de automação. Os segredos ficam no servidor da API.",
+      "save": "Salvar SMS",
+      "saved": "Configurações de SMS salvas",
+      "testTo": "Enviar SMS de teste para",
+      "test": "Enviar SMS de teste",
+      "testSent": "SMS de teste enviado"
+    },
+    "whatsapp": {
+      "title": "WhatsApp de notificação",
+      "help": "Usado para enviar WhatsApp de regras de automação. Os segredos ficam no servidor da API.",
+      "save": "Salvar WhatsApp",
+      "saved": "Configurações de WhatsApp salvas",
+      "testTo": "Enviar WhatsApp de teste para",
+      "test": "Enviar WhatsApp de teste",
+      "testSent": "WhatsApp de teste enviado"
+    }
+  }
 }

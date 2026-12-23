@@ -111,5 +111,107 @@
   "kraItemOverridesDirty": "не сохранено",
   "kraItemClsCd": "Код классификации",
   "kraTaxTyCd": "Тип налога (A–E)",
-  "kraItemClsCdPlaceholder": "По умолчанию провайдера"
+  "kraItemClsCdPlaceholder": "По умолчанию провайдера",
+  "smtp": {
+    "title": "Почта уведомлений (SMTP)",
+    "help": "Используется для писем правил автоматизации. Пароль хранится только на API-сервере. Порт 587 использует STARTTLS, порт 465 — SSL.",
+    "host": "SMTP-хост",
+    "port": "Порт",
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "passwordKeep": "Пароль (оставьте пустым, чтобы сохранить)",
+    "from": "Адрес отправителя",
+    "secure": "Использовать TLS",
+    "save": "Сохранить SMTP",
+    "saved": "Настройки SMTP сохранены",
+    "testTo": "Отправить тест на",
+    "test": "Отправить тест",
+    "testSent": "Тестовое письмо отправлено"
+  },
+  "twilio": {
+    "accountSid": "SID аккаунта",
+    "authToken": "Токен авторизации",
+    "authTokenKeep": "Токен (оставьте пустым, чтобы сохранить)"
+  },
+  "twilioSms": {
+    "title": "SMS уведомлений (Twilio)",
+    "help": "Используется для SMS правил. Токен хранится только на API-сервере.",
+    "from": "Номер отправителя SMS",
+    "save": "Сохранить Twilio SMS",
+    "saved": "Настройки Twilio SMS сохранены",
+    "testTo": "Отправить тестовое SMS на",
+    "test": "Отправить тестовое SMS",
+    "testSent": "Тестовое SMS отправлено"
+  },
+  "twilioWhatsapp": {
+    "title": "WhatsApp уведомлений (Twilio)",
+    "help": "Используется для WhatsApp правил. Токен хранится только на API-сервере.",
+    "from": "Номер отправителя WhatsApp",
+    "save": "Сохранить Twilio WhatsApp",
+    "saved": "Настройки Twilio WhatsApp сохранены",
+    "testTo": "Отправить тестовый WhatsApp на",
+    "test": "Отправить тестовый WhatsApp",
+    "testSent": "Тестовый WhatsApp отправлен"
+  },
+  "channel": {
+    "provider": "Провайдер",
+    "from": "Номер отправителя",
+    "apiKey": "API-ключ",
+    "apiSecret": "Секрет API",
+    "apiSecretKeep": "Секрет API (оставьте пустым, чтобы сохранить)",
+    "accessKey": "Ключ доступа",
+    "accessKeyKeep": "Ключ доступа (оставьте пустым, чтобы сохранить)",
+    "phoneNumberId": "ID номера телефона",
+    "wabaId": "ID аккаунта WhatsApp Business",
+    "accessToken": "Токен доступа",
+    "accessTokenKeep": "Токен доступа (оставьте пустым, чтобы сохранить)",
+    "url": "HTTPS URL",
+    "method": "Метод",
+    "authHeader": "Заголовок авторизации",
+    "authToken": "Токен авторизации",
+    "extraHeaders": "Дополнительные заголовки (JSON)",
+    "bodyTemplate": "Шаблон тела",
+    "gatewayUrl": "URL в локальной сети",
+    "androidApiKey": "API-ключ",
+    "androidApiKeyKeep": "API-ключ (оставьте пустым, чтобы сохранить)",
+    "androidHelp": "Отправляет SMS через Android-приложение POSR с SIM-карты телефона. Скопируйте URL локальной сети и API-ключ с телефона. Ожидается HTTP в локальной сети.",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Свой"
+    },
+    "email": {
+      "title": "Почта уведомлений",
+      "help": "Используется для писем правил автоматизации. Секреты хранятся только на API-сервере.",
+      "save": "Сохранить почту",
+      "saved": "Настройки почты сохранены",
+      "testTo": "Отправить тест на",
+      "test": "Отправить тест",
+      "testSent": "Тестовое письмо отправлено"
+    },
+    "sms": {
+      "title": "SMS уведомлений",
+      "help": "Используется для SMS правил автоматизации. Секреты хранятся только на API-сервере.",
+      "save": "Сохранить SMS",
+      "saved": "Настройки SMS сохранены",
+      "testTo": "Отправить тестовое SMS на",
+      "test": "Отправить тестовое SMS",
+      "testSent": "Тестовое SMS отправлено"
+    },
+    "whatsapp": {
+      "title": "WhatsApp уведомлений",
+      "help": "Используется для WhatsApp правил автоматизации. Секреты хранятся только на API-сервере.",
+      "save": "Сохранить WhatsApp",
+      "saved": "Настройки WhatsApp сохранены",
+      "testTo": "Отправить тестовый WhatsApp на",
+      "test": "Отправить тестовый WhatsApp",
+      "testSent": "Тестовый WhatsApp отправлен"
+    }
+  }
 }

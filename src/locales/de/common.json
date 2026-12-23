@@ -340,5 +340,27 @@
     "now": "Jetzt aktualisieren",
     "later": "Später",
     "available": "Katalog-Update verfügbar"
+  },
+  "inbox": {
+    "open": "Benachrichtigungen",
+    "title": "Posteingang",
+    "markRead": "Als gelesen markieren",
+    "markAllRead": "Alle als gelesen markieren",
+    "archive": "Archivieren",
+    "archiveRead": "Gelesene archivieren",
+    "empty": "Keine Benachrichtigungen",
+    "emptyGroup": "Keine Benachrichtigungen in dieser Gruppe",
+    "groups": {
+      "all": "Alle",
+      "security": "Sicherheit",
+      "rule": "Regeln",
+      "system": "System",
+      "manual": "Manuell"
+    },
+    "writeDenied": "Sie haben keine Berechtigung, diese Änderung zu bestätigen",
+    "writeBlocked": "Dieser Vorschlag enthält Fehler und kann nicht angewendet werden",
+    "writeCancelled": "Vorschlag verworfen",
+    "writeLoading": "Vorschlag wird geladen…",
+    "writeCancel": "Abbrechen"
   }
 }

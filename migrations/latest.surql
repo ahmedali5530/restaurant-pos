@@ -419,6 +419,7 @@ DEFINE FIELD lng ON customer TYPE none | float | null PERMISSIONS FULL;
 DEFINE FIELD name ON customer TYPE string PERMISSIONS FULL;
 DEFINE FIELD number ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD OVERWRITE phone ON customer TYPE none | string | null | int PERMISSIONS FULL;
+DEFINE FIELD created_at ON customer TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD points ON customer TYPE none | float | null PERMISSIONS FULL;
 DEFINE FIELD postal_code ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD secondary_address ON customer TYPE none | string | null PERMISSIONS FULL;
@@ -573,6 +574,7 @@ DEFINE FIELD type ON document TYPE none | string | null PERMISSIONS FULL;
 DEFINE TABLE employee TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
 
 DEFINE FIELD cost_center ON employee TYPE none | record<cost_center> | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON employee TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD deleted_at ON employee TYPE none | datetime | null PERMISSIONS FULL;
 DEFINE FIELD department ON employee TYPE none | record<department> | null PERMISSIONS FULL;
 DEFINE FIELD emergency_contact ON employee TYPE any PERMISSIONS FULL;
@@ -3203,9 +3205,12 @@ DEFINE TABLE user TYPE ANY SCHEMAFULL PERMISSIONS NONE;
 DEFINE FIELD branch_ids ON user TYPE none | array<string> | null PERMISSIONS FULL;
 DEFINE FIELD branch_ids.* ON user TYPE string PERMISSIONS FULL;
 DEFINE FIELD deleted_at ON user TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD email ON user TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD first_name ON user TYPE string PERMISSIONS FULL;
 DEFINE FIELD last_name ON user TYPE string PERMISSIONS FULL;
 DEFINE FIELD login ON user TYPE string PERMISSIONS FULL;
+DEFINE FIELD phone ON user TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD whatsapp ON user TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD login_method ON user TYPE none | string | null DEFAULT pin PERMISSIONS FULL;
 DEFINE FIELD password ON user TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD roles ON user TYPE array<string> PERMISSIONS FULL;
@@ -3275,5 +3280,90 @@ DEFINE FIELD `sequence` ON workflow_stage TYPE int DEFAULT 1 PERMISSIONS FULL;
 DEFINE FIELD workflow ON workflow_stage TYPE record<workflow> PERMISSIONS FULL;
 
 DEFINE INDEX workflow_stage_seq ON workflow_stage FIELDS workflow, `sequence`;
+
+-- ------------------------------
+-- TABLE: automation_rule
+-- ------------------------------
+
+DEFINE TABLE automation_rule TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON automation_rule TYPE string PERMISSIONS FULL;
+DEFINE FIELD enabled ON automation_rule TYPE bool DEFAULT true PERMISSIONS FULL;
+DEFINE FIELD trigger_type ON automation_rule TYPE string DEFAULT 'schedule' PERMISSIONS FULL;
+DEFINE FIELD schedule_time ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD schedule_days ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD event_name ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD event_large_discount_only ON automation_rule TYPE none | bool | null PERMISSIONS FULL;
+DEFINE FIELD last_run_key ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD action ON automation_rule TYPE string PERMISSIONS FULL;
+DEFINE FIELD channels ON automation_rule TYPE array<string> PERMISSIONS FULL;
+DEFINE FIELD recipient_users ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD recipient_roles ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD message ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD prompt ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_by ON automation_rule TYPE none | record<user> | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON automation_rule TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON automation_rule TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD deleted_at ON automation_rule TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE INDEX automation_rule_name ON automation_rule FIELDS name;
+
+-- ------------------------------
+-- TABLE: user_notification
+-- ------------------------------
+
+DEFINE TABLE user_notification TYPE NORMAL SCHEMAFULL CHANGEFEED 2w PERMISSIONS NONE;
+
+DEFINE FIELD recipient ON user_notification TYPE record<user> PERMISSIONS FULL;
+DEFINE FIELD title ON user_notification TYPE string PERMISSIONS FULL;
+DEFINE FIELD body ON user_notification TYPE string PERMISSIONS FULL;
+DEFINE FIELD severity ON user_notification TYPE string DEFAULT 'info' PERMISSIONS FULL;
+DEFINE FIELD source ON user_notification TYPE string DEFAULT 'system' PERMISSIONS FULL;
+DEFINE FIELD rule ON user_notification TYPE none | record<automation_rule> | null PERMISSIONS FULL;
+DEFINE FIELD security_alert ON user_notification TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD payload ON user_notification TYPE none | object | null FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD read_at ON user_notification TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD archived_at ON user_notification TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON user_notification TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX user_notification_recipient_unread ON user_notification FIELDS recipient, read_at, created_at;
+DEFINE INDEX user_notification_recipient_archived ON user_notification FIELDS recipient, archived_at, created_at;
+DEFINE INDEX user_notification_security_alert ON user_notification FIELDS recipient, security_alert;
+
+-- ------------------------------
+-- TABLE: notification_delivery
+-- ------------------------------
+
+DEFINE TABLE notification_delivery TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD rule ON notification_delivery TYPE none | record<automation_rule> | null PERMISSIONS FULL;
+DEFINE FIELD recipient ON notification_delivery TYPE none | record<user> | null PERMISSIONS FULL;
+DEFINE FIELD channel ON notification_delivery TYPE string PERMISSIONS FULL;
+DEFINE FIELD status ON notification_delivery TYPE string PERMISSIONS FULL;
+DEFINE FIELD error ON notification_delivery TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON notification_delivery TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX notification_delivery_created ON notification_delivery FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: automation_event_run
+-- ------------------------------
+
+DEFINE TABLE automation_event_run TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD rule ON automation_event_run TYPE record<automation_rule> PERMISSIONS FULL;
+DEFINE FIELD event_table ON automation_event_run TYPE string PERMISSIONS FULL;
+DEFINE FIELD event_id ON automation_event_run TYPE string PERMISSIONS FULL;
+DEFINE FIELD created_at ON automation_event_run TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX automation_event_run_unique ON automation_event_run FIELDS rule, event_id UNIQUE;
+
+-- ------------------------------
+-- TABLE: automation_worker_cursor
+-- ------------------------------
+
+DEFINE TABLE automation_worker_cursor TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD table_name ON automation_worker_cursor TYPE string PERMISSIONS FULL;
+DEFINE FIELD last_created_at ON automation_worker_cursor TYPE datetime PERMISSIONS FULL;
+DEFINE FIELD last_id ON automation_worker_cursor TYPE none | string | null PERMISSIONS FULL;
+DEFINE INDEX automation_worker_cursor_table ON automation_worker_cursor FIELDS table_name UNIQUE;
+
 
 

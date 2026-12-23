@@ -7,6 +7,64 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-23',
+    title: 'POSR SMS Gateway',
+    items: [
+      'SMS settings include POSR SMS Gateway. Enter the phone LAN URL and API key from the Android app. HTTP on the local network is supported.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Automation rules for every business event',
+    items: [
+      'Automation rules can trigger on sales, payments, customers, day close, inventory, payroll, journals, clock in and out, and new employees, as well as voids, refunds, and discounts.',
+      'Event messages include the related order, items, amounts, actor, and reason instead of only a record id.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Email, SMS, and WhatsApp channel plugins',
+    items: [
+      'Integrations lists Email, SMS, and WhatsApp. Each channel picks a provider: SMTP, Gmail, or Outlook for email; Twilio, Vonage, MessageBird, or Custom for SMS; Twilio, Meta WhatsApp Cloud API, or Custom for WhatsApp.',
+      'Existing SMTP and Twilio settings migrate into the matching channel. Custom SMS and WhatsApp providers use an HTTPS URL. Private and local targets are rejected.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Notification timestamps',
+    items: [
+      'Inbox notifications show when they were created. Master event banners show the same timestamp.',
+      'Inbox mark-read and archive actions use icons. Hover shows the action name.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Kashif tool runs, write confirm, and SMS',
+    items: [
+      'The inbox unread badge uses a count query. The list loads when the inbox is open. Unused Security Alerts polling screens were removed; Acknowledge stays in the inbox.',
+      'Scheduled and Run now custom prompts use a Kashif tool loop on the API, gated by the rule author’s permissions. Check prompt still runs in the browser before save.',
+      'Propose write rules store a Kashif proposal in the inbox. Confirm applies the same commit path as chat writes. Cancel discards the proposal. Nothing is written until Confirm.',
+      'Integrations includes Twilio SMS and Twilio WhatsApp plugins. Automation rules can send SMS or WhatsApp. Missing numbers are skipped and logged. Save is blocked until the matching provider is configured.',
+    ],
+  },
+  {
+    date: '2026-12-22',
+    title: 'Archive inbox notifications',
+    items: [
+      'Inbox notifications can be archived one at a time, or all read items at once. Archived rows leave the inbox and unread badge. Security alerts can be archived for the current user; Acknowledge still closes the alert for everyone.',
+    ],
+  },
+  {
+    date: '2026-12-20',
+    title: 'Inbox, email, and Kashif automation rules',
+    items: [
+      'Users can store email, phone, and WhatsApp. The toolbar bell opens a right-side inbox for in-app notifications, including security alerts that previously lived on Admin. Inbox group buttons filter All, Security, Rules, and other notification types.',
+      'Integrations includes an SMTP Email plugin to save mail settings and send a test message. Admin → Automation rules can save scheduled snapshots, messages, or a custom Kashif prompt. Rules can also fire on order void, refund, or discount. Rule recipients are stored as user and role ids. Deleting a rule removes it permanently.',
+      'A custom prompt is checked with a read-only Kashif dry-run and preview before the rule can be saved. Confirm from Kashif uses the same check. Editing other fields on an unchanged saved prompt skips another check. An always-on worker delivers enabled rules to the inbox and email. Run now remains a manual override. Unattended prompts use prefetched sales and event facts.',
+      'Inbox notifications render markdown, including lists and tables. Automation emails send the same report as HTML so Gmail can show headings, lists, and tables, with the original text kept as a fallback.',
+    ],
+  },
+  {
     date: '2026-12-19',
     title: 'Security hardening for payments and APIs',
     items: [

@@ -340,5 +340,27 @@
     "now": "Nu bijwerken",
     "later": "Later",
     "available": "Catalogusupdate beschikbaar"
+  },
+  "inbox": {
+    "open": "Meldingen",
+    "title": "Inbox",
+    "markRead": "Markeer als gelezen",
+    "markAllRead": "Alles als gelezen markeren",
+    "archive": "Archiveren",
+    "archiveRead": "Gelezen archiveren",
+    "empty": "Geen meldingen",
+    "emptyGroup": "Geen meldingen in deze groep",
+    "groups": {
+      "all": "Alles",
+      "security": "Beveiliging",
+      "rule": "Regels",
+      "system": "Systeem",
+      "manual": "Handmatig"
+    },
+    "writeDenied": "U heeft geen toestemming om deze wijziging te bevestigen",
+    "writeBlocked": "Dit voorstel bevat fouten en kan niet worden toegepast",
+    "writeCancelled": "Voorstel verwijderd",
+    "writeLoading": "Voorstel laden…",
+    "writeCancel": "Annuleren"
   }
 }

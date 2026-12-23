@@ -158,4 +158,10 @@ export enum Tables {
   employee_documents = 'employee_document',
   employee_performance_notes = 'employee_performance_note',
   labor_audit_logs = 'labor_audit_log',
+
+  user_notifications = 'user_notification',
+  automation_rules = 'automation_rule',
+  notification_deliveries = 'notification_delivery',
+  automation_event_runs = 'automation_event_run',
+  automation_worker_cursors = 'automation_worker_cursor',
 }

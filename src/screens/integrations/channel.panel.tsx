@@ -1,0 +1,378 @@
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { Input } from "@/components/common/input/input.tsx";
+import { Switch } from "@/components/common/input/switch.tsx";
+import { Button } from "@/components/common/input/button.tsx";
+import { Textarea } from "@/components/common/input/textarea.tsx";
+import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
+import {
+  fetchChannelConfig,
+  saveChannelConfig,
+  sendChannelTest,
+  type ChannelName,
+  type ChannelPublicConfig,
+} from "@/lib/notifications/channel.client.ts";
+import { useSecurity } from "@/hooks/useSecurity.ts";
+
+type Option = { label: string; value: string };
+
+const EMAIL_PRESETS: Record<string, { host: string; port: string; secure: boolean }> = {
+  gmail: { host: "smtp.gmail.com", port: "587", secure: true },
+  outlook: { host: "smtp.office365.com", port: "587", secure: true },
+};
+
+export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
+  const { t } = useTranslation("integrations");
+  const { protectAction } = useSecurity();
+  const [config, setConfig] = useState<ChannelPublicConfig | null>(null);
+  const [provider, setProvider] = useState(channel === "email" ? "smtp" : "twilio");
+  const [host, setHost] = useState("");
+  const [port, setPort] = useState("587");
+  const [secure, setSecure] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [from, setFrom] = useState("");
+  const [accountSid, setAccountSid] = useState("");
+  const [authToken, setAuthToken] = useState("");
+  const [apiKey, setApiKey] = useState("");
+  const [apiSecret, setApiSecret] = useState("");
+  const [accessKey, setAccessKey] = useState("");
+  const [phoneNumberId, setPhoneNumberId] = useState("");
+  const [wabaId, setWabaId] = useState("");
+  const [accessToken, setAccessToken] = useState("");
+  const [url, setUrl] = useState("");
+  const [method, setMethod] = useState("POST");
+  const [authHeader, setAuthHeader] = useState("Authorization");
+  const [extraHeaders, setExtraHeaders] = useState("");
+  const [bodyTemplate, setBodyTemplate] = useState('{"to":"{{to}}","body":"{{body}}","from":"{{from}}"}');
+  const [testTo, setTestTo] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [testing, setTesting] = useState(false);
+
+  const providerOptions = useMemo<Option[]>(() => {
+    if (channel === "email") {
+      return [
+        { label: t("channel.providers.smtp"), value: "smtp" },
+        { label: t("channel.providers.gmail"), value: "gmail" },
+        { label: t("channel.providers.outlook"), value: "outlook" },
+      ];
+    }
+    if (channel === "sms") {
+      return [
+        { label: t("channel.providers.twilio"), value: "twilio" },
+        { label: t("channel.providers.vonage"), value: "vonage" },
+        { label: t("channel.providers.messagebird"), value: "messagebird" },
+        { label: t("channel.providers.android"), value: "android" },
+        { label: t("channel.providers.custom"), value: "custom" },
+      ];
+    }
+    return [
+      { label: t("channel.providers.twilio"), value: "twilio" },
+      { label: t("channel.providers.meta"), value: "meta" },
+      { label: t("channel.providers.custom"), value: "custom" },
+    ];
+  }, [channel, t]);
+
+  const applyConfig = (next: ChannelPublicConfig) => {
+    setConfig(next);
+    setProvider(next.provider || (channel === "email" ? "smtp" : "twilio"));
+    setHost(String(next.host || ""));
+    setPort(String(next.port || 587));
+    setSecure(Boolean(next.secure));
+    setUsername(String(next.username || ""));
+    setFrom(String(next.from || ""));
+    setAccountSid(String(next.accountSid || ""));
+    setApiKey(String(next.apiKey || ""));
+    setPhoneNumberId(String(next.phoneNumberId || ""));
+    setWabaId(String(next.wabaId || ""));
+    setUrl(String(next.url || ""));
+    setMethod(String(next.method || "POST"));
+    setAuthHeader(String(next.authHeader || "Authorization"));
+    setExtraHeaders(String(next.extraHeaders || ""));
+    setBodyTemplate(String(next.bodyTemplate || '{"to":"{{to}}","body":"{{body}}","from":"{{from}}"}'));
+    setPassword("");
+    setAuthToken("");
+    setApiSecret("");
+    setAccessKey("");
+    setAccessToken("");
+  };
+
+  useEffect(() => {
+    void fetchChannelConfig(channel).then(applyConfig).catch((error) => {
+      toast.error(error instanceof Error ? error.message : String(error));
+    });
+  }, [channel]);
+
+  const changeProvider = (value: string) => {
+    setProvider(value);
+    const preset = EMAIL_PRESETS[value];
+    if (preset) {
+      setHost(preset.host);
+      setPort(preset.port);
+      setSecure(preset.secure);
+    }
+  };
+
+  const save = () => {
+    void protectAction(async () => {
+      setSaving(true);
+      try {
+        const payload: Record<string, unknown> = { provider, from };
+        if (channel === "email") {
+          Object.assign(payload, {
+            host,
+            port: Number(port) || 587,
+            secure,
+            username,
+            password: password.trim() || undefined,
+          });
+        } else if (provider === "twilio") {
+          Object.assign(payload, { accountSid, authToken: authToken.trim() || undefined });
+        } else if (provider === "vonage") {
+          Object.assign(payload, { apiKey, apiSecret: apiSecret.trim() || undefined });
+        } else if (provider === "messagebird") {
+          Object.assign(payload, { accessKey: accessKey.trim() || undefined });
+        } else if (provider === "android") {
+          Object.assign(payload, {
+            url,
+            authToken: authToken.trim() || undefined,
+          });
+        } else if (provider === "meta") {
+          Object.assign(payload, {
+            phoneNumberId,
+            wabaId,
+            accessToken: accessToken.trim() || undefined,
+          });
+        } else {
+          Object.assign(payload, {
+            url,
+            method,
+            authHeader,
+            extraHeaders: extraHeaders.trim() || undefined,
+            bodyTemplate,
+            authToken: authToken.trim() || undefined,
+          });
+        }
+        applyConfig(await saveChannelConfig(channel, payload));
+        toast.success(t(`channel.${channel}.saved`));
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : String(error));
+      } finally {
+        setSaving(false);
+      }
+    }, {
+      module: "integrations.save_configuration",
+      description: t("security.saveConfiguration"),
+    });
+  };
+
+  const test = () => {
+    void protectAction(async () => {
+      setTesting(true);
+      try {
+        await sendChannelTest(channel, testTo.trim());
+        toast.success(t(`channel.${channel}.testSent`));
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : String(error));
+      } finally {
+        setTesting(false);
+      }
+    }, {
+      module: "integrations.save_configuration",
+      description: t(`channel.${channel}.test`),
+    });
+  };
+
+  const selected = providerOptions.find((option) => option.value === provider) ?? providerOptions[0];
+  const secretKeep = (kept: boolean | undefined, keepKey: string, emptyKey: string) => (
+    kept ? t(keepKey) : t(emptyKey)
+  );
+
+  return (
+    <div className="max-w-xl" data-testid={`${channel}-settings`}>
+      <h3 className="mb-1 text-base font-semibold">{t(`channel.${channel}.title`)}</h3>
+      <p className="mb-4 text-sm text-muted">{t(`channel.${channel}.help`)}</p>
+      <div className="mb-3">
+        <p className="mb-1 text-sm">{t("channel.provider")}</p>
+        <ReactSelect
+          value={selected}
+          options={providerOptions}
+          onChange={(option) => changeProvider(String((option as Option | null)?.value || provider))}
+        />
+      </div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {channel === "email" && (
+          <>
+            <div>
+              <Input label={t("smtp.host")} value={host} onChange={(event) => setHost(event.target.value)}/>
+            </div>
+            <div>
+              <Input label={t("smtp.port")} value={port} onChange={(event) => setPort(event.target.value)}/>
+            </div>
+            <div>
+              <Input label={t("smtp.username")} value={username} onChange={(event) => setUsername(event.target.value)}/>
+            </div>
+            <div>
+              <Input
+                type="password"
+                label={secretKeep(config?.hasPassword, "smtp.passwordKeep", "smtp.password")}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input label={t("smtp.from")} value={from} onChange={(event) => setFrom(event.target.value)}/>
+            </div>
+            <div>
+              <Switch checked={secure} onChange={(event) => setSecure(event.target.checked)}>
+                {t("smtp.secure")}
+              </Switch>
+            </div>
+          </>
+        )}
+        {channel !== "email" && provider === "twilio" && (
+          <>
+            <div>
+              <Input label={t("twilio.accountSid")} value={accountSid} onChange={(event) => setAccountSid(event.target.value)}/>
+            </div>
+            <div>
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAuthToken, "twilio.authTokenKeep", "twilio.authToken")}
+                value={authToken}
+                onChange={(event) => setAuthToken(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input label={t("channel.from")} value={from} onChange={(event) => setFrom(event.target.value)}/>
+            </div>
+          </>
+        )}
+        {channel === "sms" && provider === "vonage" && (
+          <>
+            <div>
+              <Input label={t("channel.apiKey")} value={apiKey} onChange={(event) => setApiKey(event.target.value)}/>
+            </div>
+            <div>
+              <Input
+                type="password"
+                label={secretKeep(config?.hasApiSecret, "channel.apiSecretKeep", "channel.apiSecret")}
+                value={apiSecret}
+                onChange={(event) => setApiSecret(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input label={t("channel.from")} value={from} onChange={(event) => setFrom(event.target.value)}/>
+            </div>
+          </>
+        )}
+        {channel === "sms" && provider === "messagebird" && (
+          <>
+            <div className="md:col-span-2">
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAccessKey, "channel.accessKeyKeep", "channel.accessKey")}
+                value={accessKey}
+                onChange={(event) => setAccessKey(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input label={t("channel.from")} value={from} onChange={(event) => setFrom(event.target.value)}/>
+            </div>
+          </>
+        )}
+        {channel === "sms" && provider === "android" && (
+          <>
+            <div className="md:col-span-2">
+              <p className="text-sm text-muted">{t("channel.androidHelp")}</p>
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                label={t("channel.gatewayUrl")}
+                placeholder="http://192.168.100.20:8080"
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAuthToken, "channel.androidApiKeyKeep", "channel.androidApiKey")}
+                value={authToken}
+                onChange={(event) => setAuthToken(event.target.value)}
+              />
+            </div>
+          </>
+        )}
+        {channel === "whatsapp" && provider === "meta" && (
+          <>
+            <div>
+              <Input label={t("channel.phoneNumberId")} value={phoneNumberId} onChange={(event) => setPhoneNumberId(event.target.value)}/>
+            </div>
+            <div>
+              <Input label={t("channel.wabaId")} value={wabaId} onChange={(event) => setWabaId(event.target.value)}/>
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAccessToken, "channel.accessTokenKeep", "channel.accessToken")}
+                value={accessToken}
+                onChange={(event) => setAccessToken(event.target.value)}
+              />
+            </div>
+          </>
+        )}
+        {channel !== "email" && provider === "custom" && (
+          <>
+            <div className="md:col-span-2">
+              <Input label={t("channel.url")} value={url} onChange={(event) => setUrl(event.target.value)}/>
+            </div>
+            <div>
+              <Input label={t("channel.method")} value={method} onChange={(event) => setMethod(event.target.value)}/>
+            </div>
+            <div>
+              <Input label={t("channel.from")} value={from} onChange={(event) => setFrom(event.target.value)}/>
+            </div>
+            <div>
+              <Input label={t("channel.authHeader")} value={authHeader} onChange={(event) => setAuthHeader(event.target.value)}/>
+            </div>
+            <div>
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAuthToken, "twilio.authTokenKeep", "channel.authToken")}
+                value={authToken}
+                onChange={(event) => setAuthToken(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Textarea
+                label={t("channel.extraHeaders")}
+                value={extraHeaders}
+                enableKeyboard={false}
+                onChange={(event) => setExtraHeaders((event.target as HTMLTextAreaElement).value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Textarea
+                label={t("channel.bodyTemplate")}
+                value={bodyTemplate}
+                enableKeyboard={false}
+                onChange={(event) => setBodyTemplate((event.target as HTMLTextAreaElement).value)}
+              />
+            </div>
+          </>
+        )}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button variant="primary" isLoading={saving} onClick={save}>{t(`channel.${channel}.save`)}</Button>
+      </div>
+      <div className="mt-4 flex flex-wrap items-end gap-2">
+        <div className="min-w-[16rem] flex-1">
+          <Input label={t(`channel.${channel}.testTo`)} value={testTo} onChange={(event) => setTestTo(event.target.value)}/>
+        </div>
+        <Button variant="secondary" isLoading={testing} onClick={test}>{t(`channel.${channel}.test`)}</Button>
+      </div>
+    </div>
+  );
+};

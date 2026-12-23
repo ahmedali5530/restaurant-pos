@@ -9,6 +9,9 @@ export interface User extends ID {
   last_name: string
   login: string
   password: string
+  email?: string | null
+  phone?: string | null
+  whatsapp?: string | null
   user_role?: UserRole
   user_shift?: UserShift
   roles?: string[]

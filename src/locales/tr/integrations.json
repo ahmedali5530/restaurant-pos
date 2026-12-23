@@ -111,5 +111,107 @@
   "kraItemOverridesDirty": "kaydedilmedi",
   "kraItemClsCd": "Ürün sınıf kodu",
   "kraTaxTyCd": "Vergi türü (A–E)",
-  "kraItemClsCdPlaceholder": "Sağlayıcı varsayılanı"
+  "kraItemClsCdPlaceholder": "Sağlayıcı varsayılanı",
+  "smtp": {
+    "title": "Bildirim e-postası (SMTP)",
+    "help": "Otomasyon kuralı e-postaları için kullanılır. Şifre yalnızca API sunucusunda saklanır. 587 STARTTLS, 465 SSL kullanır.",
+    "host": "SMTP sunucusu",
+    "port": "Port",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "passwordKeep": "Şifre (korumak için boş bırakın)",
+    "from": "Gönderen adresi",
+    "secure": "TLS kullan",
+    "save": "SMTP kaydet",
+    "saved": "SMTP ayarları kaydedildi",
+    "testTo": "Test gönder",
+    "test": "Test gönder",
+    "testSent": "Test e-postası gönderildi"
+  },
+  "twilio": {
+    "accountSid": "Hesap SID",
+    "authToken": "Kimlik jetonu",
+    "authTokenKeep": "Kimlik jetonu (korumak için boş bırakın)"
+  },
+  "twilioSms": {
+    "title": "Bildirim SMS (Twilio)",
+    "help": "Otomasyon kuralı SMS’leri için kullanılır. Kimlik jetonu yalnızca API sunucusunda saklanır.",
+    "from": "SMS gönderen numara",
+    "save": "Twilio SMS kaydet",
+    "saved": "Twilio SMS ayarları kaydedildi",
+    "testTo": "Test SMS gönder",
+    "test": "Test SMS gönder",
+    "testSent": "Test SMS gönderildi"
+  },
+  "twilioWhatsapp": {
+    "title": "Bildirim WhatsApp (Twilio)",
+    "help": "Otomasyon kuralı WhatsApp mesajları için kullanılır. Kimlik jetonu yalnızca API sunucusunda saklanır.",
+    "from": "WhatsApp gönderen numara",
+    "save": "Twilio WhatsApp kaydet",
+    "saved": "Twilio WhatsApp ayarları kaydedildi",
+    "testTo": "Test WhatsApp gönder",
+    "test": "Test WhatsApp gönder",
+    "testSent": "Test WhatsApp gönderildi"
+  },
+  "channel": {
+    "provider": "Sağlayıcı",
+    "from": "Gönderen numara",
+    "apiKey": "API anahtarı",
+    "apiSecret": "API gizli anahtarı",
+    "apiSecretKeep": "API gizli anahtarı (korumak için boş bırakın)",
+    "accessKey": "Erişim anahtarı",
+    "accessKeyKeep": "Erişim anahtarı (korumak için boş bırakın)",
+    "phoneNumberId": "Telefon numarası kimliği",
+    "wabaId": "WhatsApp Business hesap kimliği",
+    "accessToken": "Erişim jetonu",
+    "accessTokenKeep": "Erişim jetonu (korumak için boş bırakın)",
+    "url": "HTTPS URL",
+    "method": "Yöntem",
+    "authHeader": "Kimlik doğrulama başlığı",
+    "authToken": "Kimlik doğrulama jetonu",
+    "extraHeaders": "Ek başlıklar (JSON)",
+    "bodyTemplate": "Gövde şablonu",
+    "gatewayUrl": "Yerel ağ URL’si",
+    "androidApiKey": "API anahtarı",
+    "androidApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
+    "androidHelp": "POSR Android uygulaması üzerinden telefon SIM’i ile SMS gönderir. Telefondaki yerel ağ URL’sini ve API anahtarını kopyalayın. Yerel ağda HTTP beklenir.",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Özel"
+    },
+    "email": {
+      "title": "Bildirim e-postası",
+      "help": "Otomasyon kuralı e-postaları için kullanılır. Gizli bilgiler API sunucusunda kalır.",
+      "save": "E-postayı kaydet",
+      "saved": "E-posta ayarları kaydedildi",
+      "testTo": "Test gönder",
+      "test": "Test gönder",
+      "testSent": "Test e-postası gönderildi"
+    },
+    "sms": {
+      "title": "Bildirim SMS",
+      "help": "Otomasyon kuralı SMS’leri için kullanılır. Gizli bilgiler API sunucusunda kalır.",
+      "save": "SMS kaydet",
+      "saved": "SMS ayarları kaydedildi",
+      "testTo": "Test SMS gönder",
+      "test": "Test SMS gönder",
+      "testSent": "Test SMS gönderildi"
+    },
+    "whatsapp": {
+      "title": "Bildirim WhatsApp",
+      "help": "Otomasyon kuralı WhatsApp iletileri için kullanılır. Gizli bilgiler API sunucusunda kalır.",
+      "save": "WhatsApp kaydet",
+      "saved": "WhatsApp ayarları kaydedildi",
+      "testTo": "Test WhatsApp gönder",
+      "test": "Test WhatsApp gönder",
+      "testSent": "Test WhatsApp gönderildi"
+    }
+  }
 }

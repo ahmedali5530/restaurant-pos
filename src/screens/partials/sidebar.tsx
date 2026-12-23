@@ -47,7 +47,6 @@ import { useSecurity } from "@/hooks/useSecurity.ts";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { useTranslation } from "react-i18next";
 import { lockSession, logoutSession } from "@/lib/session.actions.ts";
-import { SecurityAlertsBadge } from "@/components/admin/security-alerts/alert-badge.tsx";
 
 const SIDEBAR_NAV_TEST_IDS: Partial<Record<string, string>> = {
   [MENU]: 'nav-menu',
@@ -165,7 +164,6 @@ export const Sidebar = () => {
                       className="absolute top-0.5 right-0.5 text-[9px] text-muted"
                     />
                   )}
-                  {item.link === ADMIN && <SecurityAlertsBadge />}
                 </button>
               );
             })}
