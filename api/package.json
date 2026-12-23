@@ -11,7 +11,7 @@
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
-    "express": "^4.22.2",
+    "express": "^4.22.3",
     "express-rate-limit": "^7.5.1",
     "jose": "^5.9.6",
     "marked": "^18.4.2",
