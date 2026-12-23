@@ -2,7 +2,7 @@
 
 const { getClient } = require('../../lib/surreal-client');
 const { encrypt, decrypt } = require('../integrations/shared/token.crypto');
-const { normalizeHttpsUrl, normalizeLanHttpUrl, assertLanHttpUrl } = require('./safe-url');
+const { normalizeHttpsUrl, normalizeLanHttpUrl, assertLanHttpUrl, WHATSAPP_LAN_OPTIONS } = require('./safe-url');
 
 const CHANNEL_KEYS = {
   email: 'notification_email',
@@ -12,7 +12,7 @@ const CHANNEL_KEYS = {
 
 const EMAIL_PROVIDERS = new Set(['smtp', 'gmail', 'outlook']);
 const SMS_PROVIDERS = new Set(['twilio', 'vonage', 'messagebird', 'android', 'custom']);
-const WHATSAPP_PROVIDERS = new Set(['twilio', 'meta', 'custom']);
+const WHATSAPP_PROVIDERS = new Set(['twilio', 'meta', 'web', 'custom']);
 
 const EMAIL_PRESETS = {
   gmail: { host: 'smtp.gmail.com', port: 587, secure: true },
@@ -27,11 +27,15 @@ function rowsOf(result) {
 }
 
 function normalizeHost(value) {
-  return String(value || '')
-    .trim()
-    .replace(/^(smtps?|https?):\/\//i, '')
-    .replace(/\/.*$/, '')
-    .replace(/:\d+$/, '');
+  let host = String(value || '').trim();
+  host = host.replace(/^(smtps?|https?):\/\//i, '');
+  const slash = host.indexOf('/');
+  if (slash !== -1) host = host.slice(0, slash);
+  const colon = host.lastIndexOf(':');
+  if (colon !== -1 && /^\d+$/.test(host.slice(colon + 1))) {
+    host = host.slice(0, colon);
+  }
+  return host;
 }
 
 async function loadSetting(key) {
@@ -223,6 +227,15 @@ function whatsappPublic(values = {}) {
       hasAccessToken: Boolean(values.accessToken),
     };
   }
+  if (provider === 'web') {
+    const url = String(values.url || '').trim();
+    return {
+      ...base,
+      url,
+      configured: Boolean(url && values.authToken),
+      hasAuthToken: Boolean(values.authToken),
+    };
+  }
   const url = String(values.url || '').trim();
   return {
     ...base,
@@ -256,7 +269,7 @@ function transportConfig(channel, values = {}) {
   if (pub.provider === 'messagebird') {
     return { ...pub, accessKey: decryptField(values.accessKey) };
   }
-  if (pub.provider === 'android') {
+  if (pub.provider === 'android' || pub.provider === 'web') {
     return { ...pub, authToken: decryptField(values.authToken) };
   }
   if (pub.provider === 'meta') {
@@ -336,6 +349,10 @@ function nextWhatsappValues(input, prev) {
     next.phoneNumberId = String(input.phoneNumberId ?? (same ? prev.phoneNumberId : '') ?? '').trim();
     next.wabaId = String(input.wabaId ?? (same ? prev.wabaId : '') ?? '').trim();
     next.accessToken = keepSecret(input.accessToken, same ? prev.accessToken : '');
+  } else if (provider === 'web') {
+    const url = String(input.url ?? (same ? prev.url : '') ?? '').trim();
+    next.url = url ? normalizeLanHttpUrl(url, WHATSAPP_LAN_OPTIONS) : '';
+    next.authToken = keepSecret(input.authToken, same ? prev.authToken : '');
   } else {
     const url = String(input.url ?? (same ? prev.url : '') ?? '').trim();
     if (url) normalizeHttpsUrl(url);
@@ -375,6 +392,9 @@ async function saveChannelConfig(channel, input) {
   else next = nextWhatsappValues(input || {}, prev);
   if (channel === 'sms' && next.provider === 'android' && next.url) {
     next.url = await assertLanHttpUrl(next.url);
+  }
+  if (channel === 'whatsapp' && next.provider === 'web' && next.url) {
+    next.url = await assertLanHttpUrl(next.url, WHATSAPP_LAN_OPTIONS);
   }
   await saveSetting(CHANNEL_KEYS[channel], next);
   return publicConfig(channel, next);

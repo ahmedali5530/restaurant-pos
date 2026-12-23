@@ -8,6 +8,13 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-23',
+    title: 'POSR WhatsApp Web',
+    items: [
+      'WhatsApp settings include POSR WhatsApp Web. Pair a restaurant WhatsApp account from Integrations with a QR code, then send automation-rule messages through the local sidecar.',
+    ],
+  },
+  {
+    date: '2026-12-23',
     title: 'POSR SMS Gateway',
     items: [
       'SMS settings include POSR SMS Gateway. Enter the phone LAN URL and API key from the Android app. HTTP on the local network is supported.',

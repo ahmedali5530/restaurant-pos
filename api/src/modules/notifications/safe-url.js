@@ -145,59 +145,76 @@ function isBlockedLanName(hostname) {
   return false;
 }
 
-function coerceLanUrl(value) {
+function lanOptions(options = {}) {
+  return {
+    label: String(options.label || 'POSR SMS Gateway'),
+    defaultPort: String(options.defaultPort || '8080'),
+    targetHint: String(options.targetHint || 'the phone on the local network'),
+  };
+}
+
+function coerceLanUrl(value, options) {
+  const { label } = lanOptions(options);
   const text = String(value || '').trim();
   if (!text) {
-    throw Object.assign(new Error('POSR SMS Gateway URL is required'), { statusCode: 400 });
+    throw Object.assign(new Error(`${label} URL is required`), { statusCode: 400 });
   }
   const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `http://${text}`;
   try {
     return new URL(withScheme);
   } catch {
-    throw Object.assign(new Error('POSR SMS Gateway URL is not a valid URL'), { statusCode: 400 });
+    throw Object.assign(new Error(`${label} URL is not a valid URL`), { statusCode: 400 });
   }
 }
 
-function originOf(url) {
+function originOf(url, defaultPort) {
   const host = url.hostname.includes(':') ? `[${url.hostname}]` : url.hostname;
-  const port = url.port || '8080';
+  const port = url.port || defaultPort || '8080';
   return `${url.protocol}//${host}:${port}`;
 }
 
-function normalizeLanHttpUrl(value) {
-  const url = coerceLanUrl(value);
+function normalizeLanHttpUrl(value, options) {
+  const opts = lanOptions(options);
+  const url = coerceLanUrl(value, opts);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-    throw Object.assign(new Error('POSR SMS Gateway URL must use http or https'), { statusCode: 400 });
+    throw Object.assign(new Error(`${opts.label} URL must use http or https`), { statusCode: 400 });
   }
   if (url.username || url.password) {
-    throw Object.assign(new Error('POSR SMS Gateway URL must not include credentials'), { statusCode: 400 });
+    throw Object.assign(new Error(`${opts.label} URL must not include credentials`), { statusCode: 400 });
   }
   const host = hostOf(url.hostname);
   if (isBlockedLanName(host)) {
-    throw Object.assign(new Error('POSR SMS Gateway URL must target the phone on the local network'), { statusCode: 400 });
+    throw Object.assign(new Error(`${opts.label} URL must target ${opts.targetHint}`), { statusCode: 400 });
   }
   const looksLikeIp = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(':');
   if (looksLikeIp && !isLanAddress(host)) {
-    throw Object.assign(new Error('POSR SMS Gateway URL must target a private LAN address'), { statusCode: 400 });
+    throw Object.assign(new Error(`${opts.label} URL must target a private LAN address`), { statusCode: 400 });
   }
-  return originOf(url);
+  return originOf(url, opts.defaultPort);
 }
 
-async function assertLanHttpUrl(value) {
-  const origin = normalizeLanHttpUrl(value);
+async function assertLanHttpUrl(value, options) {
+  const opts = lanOptions(options);
+  const origin = normalizeLanHttpUrl(value, opts);
   const url = new URL(origin);
   if (isLanAddress(url.hostname)) return origin;
   let records = [];
   try {
     records = await dns.lookup(url.hostname, { all: true });
   } catch {
-    throw Object.assign(new Error('POSR SMS Gateway host could not be resolved'), { statusCode: 400 });
+    throw Object.assign(new Error(`${opts.label} host could not be resolved`), { statusCode: 400 });
   }
   if (!records.length || records.some((record) => !isLanAddress(record.address))) {
-    throw Object.assign(new Error('POSR SMS Gateway URL must target a private LAN address'), { statusCode: 400 });
+    throw Object.assign(new Error(`${opts.label} URL must target a private LAN address`), { statusCode: 400 });
   }
   return origin;
 }
+
+const WHATSAPP_LAN_OPTIONS = {
+  label: 'WhatsApp Web gateway',
+  defaultPort: '3144',
+  targetHint: 'the WhatsApp sidecar on the local network',
+};
 
 function normalizeHttpsUrl(value) {
   const text = String(value || '').trim();
@@ -242,4 +259,5 @@ module.exports = {
   assertPublicHttpsUrl,
   normalizeLanHttpUrl,
   assertLanHttpUrl,
+  WHATSAPP_LAN_OPTIONS,
 };

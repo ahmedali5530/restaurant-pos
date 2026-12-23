@@ -120,6 +120,8 @@ async function markdownToEmailHtml(markdown) {
   const { marked, Renderer } = await loadMarked();
   const source = expandKpiFences(normalizeAiMarkdown(markdown));
   const renderer = new Renderer();
+  // Raw HTML in markdown is escaped. Do not regex-strip tags afterwards:
+  // marked already emits only the formatted markup this renderer allows.
   renderer.html = ({ text }) => escapeHtml(text);
   renderer.link = function link({ href, title, tokens }) {
     const label = this.parser.parseInline(tokens);
@@ -134,9 +136,7 @@ async function markdownToEmailHtml(markdown) {
     async: false,
     renderer,
   });
-  const body = applyEmailStyles(parsed)
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<\/?(?:iframe|object|embed|form|input|button)[^>]*>/gi, '');
+  const body = applyEmailStyles(parsed);
   return [
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222">',
     body,

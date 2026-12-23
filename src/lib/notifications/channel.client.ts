@@ -28,6 +28,25 @@ export type ChannelPublicConfig = {
   bodyTemplate?: string;
 };
 
+export type WhatsappWebStatus =
+  | "disconnected"
+  | "qr"
+  | "connecting"
+  | "ready"
+  | "auth_failure"
+  | "reconnecting";
+
+export type WhatsappWebSession = {
+  ok?: boolean;
+  status: WhatsappWebStatus | string;
+  phone?: string | null;
+  pushname?: string | null;
+  hasQr?: boolean;
+  lastError?: string | null;
+  reconnecting?: boolean;
+  qr?: string;
+};
+
 const jsonHeaders = () => authHeaders({"Content-Type": "application/json"});
 
 async function readJson<T>(response: Response): Promise<T> {
@@ -62,4 +81,32 @@ export const sendChannelTest = async (channel: ChannelName, to: string): Promise
     body: JSON.stringify({to}),
   });
   await readJson(response);
+};
+
+export const fetchWhatsappWebSession = async (): Promise<WhatsappWebSession> => {
+  const response = await fetch(apiUrl("/notifications/whatsapp/session"), {headers: authHeaders()});
+  return readJson<WhatsappWebSession>(response);
+};
+
+export const fetchWhatsappWebQr = async (): Promise<WhatsappWebSession> => {
+  const response = await fetch(apiUrl("/notifications/whatsapp/session/qr"), {headers: authHeaders()});
+  return readJson<WhatsappWebSession>(response);
+};
+
+export const startWhatsappWebSession = async (): Promise<WhatsappWebSession> => {
+  const response = await fetch(apiUrl("/notifications/whatsapp/session/start"), {
+    method: "POST",
+    headers: jsonHeaders(),
+    body: JSON.stringify({}),
+  });
+  return readJson<WhatsappWebSession>(response);
+};
+
+export const logoutWhatsappWebSession = async (): Promise<WhatsappWebSession> => {
+  const response = await fetch(apiUrl("/notifications/whatsapp/session/logout"), {
+    method: "POST",
+    headers: jsonHeaders(),
+    body: JSON.stringify({}),
+  });
+  return readJson<WhatsappWebSession>(response);
 };

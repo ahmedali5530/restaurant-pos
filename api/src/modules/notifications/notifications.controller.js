@@ -4,7 +4,8 @@ const { getPublicSmtpConfig, saveSmtpConfig } = require('./smtp.store');
 const { sendMail } = require('./mailer');
 const { getPublicTwilioConfig, saveTwilioConfig } = require('./twilio.store');
 const { getPublicChannelConfig, saveChannelConfig } = require('./channel.store');
-const { sendSms, sendWhatsapp } = require('./channel.sender');
+const { sendSms, sendWhatsapp, whatsappGatewayRequest } = require('./channel.sender');
+const { getChannelTransportConfig } = require('./channel.store');
 const { requireModule, sessionHasAnyModule } = require('./permissions');
 
 function denyUnless(okModules) {
@@ -130,6 +131,77 @@ async function testTwilio(req, res, next) {
   return testChannel(channel, req, res, next);
 }
 
+async function requireWebGateway() {
+  const config = await getChannelTransportConfig('whatsapp');
+  if (config.provider !== 'web') {
+    const err = new Error('WhatsApp Web gateway is not the active provider');
+    err.statusCode = 400;
+    throw err;
+  }
+  if (!config.configured) {
+    const err = new Error('WhatsApp is not configured');
+    err.statusCode = 400;
+    throw err;
+  }
+  return config;
+}
+
+async function getWhatsappSession(req, res, next) {
+  try {
+    if (!(await canReadConfig(req, res))) return;
+    const config = await requireWebGateway();
+    res.json(await whatsappGatewayRequest(config, '/session'));
+  } catch (err) {
+    if (err.statusCode) {
+      res.status(err.statusCode).json({ ok: false, error: err.message });
+      return;
+    }
+    next(err);
+  }
+}
+
+async function getWhatsappQr(req, res, next) {
+  try {
+    if (!(await canReadConfig(req, res))) return;
+    const config = await requireWebGateway();
+    res.json(await whatsappGatewayRequest(config, '/session/qr'));
+  } catch (err) {
+    if (err.statusCode) {
+      res.status(err.statusCode).json({ ok: false, error: err.message });
+      return;
+    }
+    next(err);
+  }
+}
+
+async function startWhatsappSession(req, res, next) {
+  try {
+    if (!(await requireModule(req, res, 'integrations.save_configuration'))) return;
+    const config = await requireWebGateway();
+    res.json(await whatsappGatewayRequest(config, '/session/start', { method: 'POST', body: {} }));
+  } catch (err) {
+    if (err.statusCode) {
+      res.status(err.statusCode).json({ ok: false, error: err.message });
+      return;
+    }
+    next(err);
+  }
+}
+
+async function logoutWhatsappSession(req, res, next) {
+  try {
+    if (!(await requireModule(req, res, 'integrations.save_configuration'))) return;
+    const config = await requireWebGateway();
+    res.json(await whatsappGatewayRequest(config, '/session/logout', { method: 'POST', body: {} }));
+  } catch (err) {
+    if (err.statusCode) {
+      res.status(err.statusCode).json({ ok: false, error: err.message });
+      return;
+    }
+    next(err);
+  }
+}
+
 async function sendEmail(req, res, next) {
   try {
     if (!(await requireModule(req, res, 'admin.automation_rules.run'))) return;
@@ -163,4 +235,8 @@ module.exports = {
   getWhatsapp: (req, res, next) => getChannel('whatsapp', req, res, next),
   putWhatsapp: (req, res, next) => putChannel('whatsapp', req, res, next),
   testWhatsapp: (req, res, next) => testChannel('whatsapp', req, res, next),
+  getWhatsappSession,
+  getWhatsappQr,
+  startWhatsappSession,
+  logoutWhatsappSession,
 };

@@ -4,6 +4,7 @@ const express = require('express');
 const {
   getSmtp, putSmtp, testSmtp, sendEmail, getTwilio, putTwilio, testTwilio,
   getEmail, putEmail, testEmail, getSms, putSms, testSms, getWhatsapp, putWhatsapp, testWhatsapp,
+  getWhatsappSession, getWhatsappQr, startWhatsappSession, logoutWhatsappSession,
 } = require('./notifications.controller');
 
 const router = express.Router();
@@ -17,6 +18,10 @@ router.post('/sms/test', testSms);
 router.get('/whatsapp', getWhatsapp);
 router.put('/whatsapp', putWhatsapp);
 router.post('/whatsapp/test', testWhatsapp);
+router.get('/whatsapp/session', getWhatsappSession);
+router.get('/whatsapp/session/qr', getWhatsappQr);
+router.post('/whatsapp/session/start', startWhatsappSession);
+router.post('/whatsapp/session/logout', logoutWhatsappSession);
 
 router.get('/smtp', getSmtp);
 router.put('/smtp', putSmtp);

@@ -51,6 +51,11 @@ docs-automation/playwright-report
 printing/data
 # API AI usage counters (written at runtime)
 api/data
+# WhatsApp Web LocalAuth session files
+whatsapp/data/*
+!whatsapp/data/.gitkeep
+whatsapp/.wwebjs_auth
+whatsapp/.wwebjs_cache
 # Gateway product license blob + instance_token (written at runtime)
 gateway/data/*
 !gateway/data/.gitkeep
@@ -65,3 +70,4 @@ backups/surrealdb
 api/.env
 gateway/.env
 payments/.env
+whatsapp/.env

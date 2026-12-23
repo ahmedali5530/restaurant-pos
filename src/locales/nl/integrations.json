@@ -175,6 +175,24 @@
     "androidApiKey": "API-sleutel",
     "androidApiKeyKeep": "API-sleutel (leeg laten om te behouden)",
     "androidHelp": "Verstuurt sms via de POSR Android-app met de simkaart van de telefoon. Kopieer de LAN-URL en API-sleutel van de telefoon. HTTP op het lokale netwerk is bedoeld.",
+    "webHelp": "Koppelt een WhatsApp-account aan de POSR WhatsApp Web-service. Gebruik bij Docker Compose http://whatsapp:3144. Gebruik dezelfde API-sleutel als WHATSAPP_API_KEY op de service. HTTP op het lokale netwerk is bedoeld.",
+    "webApiKey": "API-sleutel",
+    "webApiKeyKeep": "API-sleutel (leeg laten om te behouden)",
+    "webPair": "WhatsApp koppelen",
+    "webPairStarted": "WhatsApp-koppeling gestart",
+    "webRefreshQr": "QR vernieuwen",
+    "webLogout": "Uitloggen",
+    "webLoggedOut": "WhatsApp-sessie uitgelogd",
+    "webQrHint": "Open op de telefoon WhatsApp → Gekoppelde apparaten → Apparaat koppelen en scan deze QR.",
+    "webStatus": "Sessie",
+    "webStatuses": {
+      "disconnected": "Verbroken",
+      "qr": "Wachten op QR-scan",
+      "connecting": "Verbinden",
+      "ready": "Gereed",
+      "auth_failure": "Authenticatie mislukt",
+      "reconnecting": "Opnieuw verbinden"
+    },
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -184,6 +202,7 @@
       "messagebird": "MessageBird",
       "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
       "custom": "Aangepast"
     },
     "email": {

@@ -8,11 +8,17 @@ import { Textarea } from "@/components/common/input/textarea.tsx";
 import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import {
   fetchChannelConfig,
+  fetchWhatsappWebQr,
+  fetchWhatsappWebSession,
+  logoutWhatsappWebSession,
   saveChannelConfig,
   sendChannelTest,
+  startWhatsappWebSession,
   type ChannelName,
   type ChannelPublicConfig,
+  type WhatsappWebSession,
 } from "@/lib/notifications/channel.client.ts";
+import { ReactQrCode } from "@/lib/react-qr-code.tsx";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 
 type Option = { label: string; value: string };
@@ -49,6 +55,9 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
   const [testTo, setTestTo] = useState("");
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
+  const [pairing, setPairing] = useState(false);
+  const [session, setSession] = useState<WhatsappWebSession | null>(null);
+  const [qr, setQr] = useState("");
 
   const providerOptions = useMemo<Option[]>(() => {
     if (channel === "email") {
@@ -70,6 +79,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
     return [
       { label: t("channel.providers.twilio"), value: "twilio" },
       { label: t("channel.providers.meta"), value: "meta" },
+      { label: t("channel.providers.web"), value: "web" },
       { label: t("channel.providers.custom"), value: "custom" },
     ];
   }, [channel, t]);
@@ -104,6 +114,48 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
     });
   }, [channel]);
 
+  useEffect(() => {
+    if (channel !== "whatsapp" || provider !== "web" || !config?.configured) {
+      setSession(null);
+      setQr("");
+      return;
+    }
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const next = await fetchWhatsappWebSession();
+        if (cancelled) return;
+        setSession(next);
+        if (next.hasQr || next.status === "qr") {
+          try {
+            const qrPayload = await fetchWhatsappWebQr();
+            if (!cancelled) setQr(String(qrPayload.qr || ""));
+          } catch {
+            if (!cancelled) setQr("");
+          }
+        } else if (!cancelled) {
+          setQr("");
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setSession({
+            status: "disconnected",
+            lastError: error instanceof Error ? error.message : String(error),
+          });
+          setQr("");
+        }
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(() => {
+      void refresh();
+    }, 2000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [channel, provider, config?.configured]);
+
   const changeProvider = (value: string) => {
     setProvider(value);
     const preset = EMAIL_PRESETS[value];
@@ -133,7 +185,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
           Object.assign(payload, { apiKey, apiSecret: apiSecret.trim() || undefined });
         } else if (provider === "messagebird") {
           Object.assign(payload, { accessKey: accessKey.trim() || undefined });
-        } else if (provider === "android") {
+        } else if (provider === "android" || provider === "web") {
           Object.assign(payload, {
             url,
             authToken: authToken.trim() || undefined,
@@ -164,6 +216,43 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
     }, {
       module: "integrations.save_configuration",
       description: t("security.saveConfiguration"),
+    });
+  };
+
+  const pair = () => {
+    void protectAction(async () => {
+      setPairing(true);
+      try {
+        const next = await startWhatsappWebSession();
+        setSession(next);
+        toast.success(t("channel.webPairStarted"));
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : String(error));
+      } finally {
+        setPairing(false);
+      }
+    }, {
+      module: "integrations.save_configuration",
+      description: t("channel.webPair"),
+    });
+  };
+
+  const logout = () => {
+    void protectAction(async () => {
+      setPairing(true);
+      try {
+        const next = await logoutWhatsappWebSession();
+        setSession(next);
+        setQr("");
+        toast.success(t("channel.webLoggedOut"));
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : String(error));
+      } finally {
+        setPairing(false);
+      }
+    }, {
+      module: "integrations.save_configuration",
+      description: t("channel.webLogout"),
     });
   };
 
@@ -305,6 +394,29 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
             </div>
           </>
         )}
+        {channel === "whatsapp" && provider === "web" && (
+          <>
+            <div className="md:col-span-2">
+              <p className="text-sm text-muted">{t("channel.webHelp")}</p>
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                label={t("channel.gatewayUrl")}
+                placeholder="http://whatsapp:3144"
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAuthToken, "channel.webApiKeyKeep", "channel.webApiKey")}
+                value={authToken}
+                onChange={(event) => setAuthToken(event.target.value)}
+              />
+            </div>
+          </>
+        )}
         {channel === "whatsapp" && provider === "meta" && (
           <>
             <div>
@@ -367,6 +479,33 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="primary" isLoading={saving} onClick={save}>{t(`channel.${channel}.save`)}</Button>
       </div>
+      {channel === "whatsapp" && provider === "web" && config?.configured && (
+        <div className="mt-4 space-y-3 rounded-lg border border-border p-4">
+          <p className="text-sm font-medium">
+            {t("channel.webStatus")}: {t(`channel.webStatuses.${session?.status || "disconnected"}`, {
+              defaultValue: session?.status || "disconnected",
+            })}
+            {session?.phone ? ` · ${session.phone}` : ""}
+          </p>
+          {session?.lastError && (
+            <p className="text-sm text-danger">{session.lastError}</p>
+          )}
+          {qr && (
+            <div className="inline-flex flex-col items-start gap-2">
+              <ReactQrCode value={qr} size={196} />
+              <p className="text-sm text-muted">{t("channel.webQrHint")}</p>
+            </div>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" isLoading={pairing} onClick={pair}>
+              {session?.status === "qr" ? t("channel.webRefreshQr") : t("channel.webPair")}
+            </Button>
+            <Button variant="danger" isLoading={pairing} onClick={logout}>
+              {t("channel.webLogout")}
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="mt-4 flex flex-wrap items-end gap-2">
         <div className="min-w-[16rem] flex-1">
           <Input label={t(`channel.${channel}.testTo`)} value={testTo} onChange={(event) => setTestTo(event.target.value)}/>
