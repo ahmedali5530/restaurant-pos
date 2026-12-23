@@ -104,7 +104,7 @@
     "@types/qs": "^6.9.11",
     "@types/react": "^18.2.60",
     "@types/react-dom": "^18.2.19",
-    "@types/react-highlight-words": "^0.16.7",
+    "@types/react-highlight-words": "^0.20.1",
     "@types/react-table": "^7.7.19",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
