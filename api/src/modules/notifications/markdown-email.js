@@ -116,6 +116,19 @@ function applyEmailStyles(html) {
     .replace(/<a /g, '<a style="color:#1d4ed8" ');
 }
 
+function stripDangerousHtml(html) {
+  let out = String(html || '');
+  let prev;
+  do {
+    prev = out;
+    out = out
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
+      .replace(/<\/?script\b[^>]*>/gi, '')
+      .replace(/<\/?(?:iframe|object|embed|form|input|button)\b[^>]*>/gi, '');
+  } while (out !== prev);
+  return out;
+}
+
 async function markdownToEmailHtml(markdown) {
   const { marked, Renderer } = await loadMarked();
   const source = expandKpiFences(normalizeAiMarkdown(markdown));
@@ -134,9 +147,7 @@ async function markdownToEmailHtml(markdown) {
     async: false,
     renderer,
   });
-  const body = applyEmailStyles(parsed)
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<\/?(?:iframe|object|embed|form|input|button)[^>]*>/gi, '');
+  const body = stripDangerousHtml(applyEmailStyles(parsed));
   return [
     '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222222">',
     body,

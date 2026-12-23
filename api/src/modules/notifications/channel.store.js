@@ -27,11 +27,15 @@ function rowsOf(result) {
 }
 
 function normalizeHost(value) {
-  return String(value || '')
-    .trim()
-    .replace(/^(smtps?|https?):\/\//i, '')
-    .replace(/\/.*$/, '')
-    .replace(/:\d+$/, '');
+  let host = String(value || '').trim();
+  host = host.replace(/^(smtps?|https?):\/\//i, '');
+  const slash = host.indexOf('/');
+  if (slash !== -1) host = host.slice(0, slash);
+  const colon = host.lastIndexOf(':');
+  if (colon !== -1 && /^\d+$/.test(host.slice(colon + 1))) {
+    host = host.slice(0, colon);
+  }
+  return host;
 }
 
 async function loadSetting(key) {
