@@ -1,6 +1,6 @@
 # Auth gateway
 
-The POS SPA authenticates through the **gateway** (port **3142**) by default. Surreal root credentials stay on the server. Payment, print, tracking, and API sidecars verify the same session JWT.
+The POS SPA authenticates through the **gateway** (port **3142**) by default. Surreal root credentials stay on the server. Payment, print, tracking, and API sidecars verify the same session JWT. The WhatsApp Web sidecar on port **3144** accepts that session JWT or `WHATSAPP_API_KEY`; the SPA talks to it only through the API.
 
 See also: https://github.com/ahmedali5530/restaurant-pos/issues/1
 
@@ -36,7 +36,7 @@ Nginx (`nginx.conf`) proxies `/auth/` and `/rpc` to the gateway — use that for
 
 ## Production
 
-1. Replace local-dev `SURREAL_USER` / `SURREAL_PASS` / `GATEWAY_JWT_SECRET` with unique values (JWT secret ≥ 32 characters). Share the JWT secret across gateway, payment, printer, tracking, and api.
+1. Replace local-dev `SURREAL_USER` / `SURREAL_PASS` / `GATEWAY_JWT_SECRET` with unique values (JWT secret ≥ 32 characters). Share the JWT secret across gateway, payment, printer, tracking, api, and WhatsApp.
 2. Bind Surreal and sidecars to `127.0.0.1` on the host; expose only nginx (80/443).
 3. Set CORS allow-lists to the real frontend origin — never `*` unless you intend a public API.
 

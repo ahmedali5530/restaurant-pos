@@ -178,6 +178,24 @@
     "androidApiKey": "مفتاح API",
     "androidApiKeyKeep": "مفتاح API (اتركه فارغًا للإبقاء)",
     "androidHelp": "يرسل الرسائل عبر تطبيق POSR على أندرويد باستخدام شريحة الهاتف. انسخ رابط الشبكة المحلية ومفتاح API من الهاتف. يُتوقع استخدام HTTP على الشبكة المحلية.",
+    "webHelp": "يربط حساب واتساب بخدمة POSR WhatsApp Web. من Docker Compose استخدم http://whatsapp:3144. استخدم نفس مفتاح API الموجود في WHATSAPP_API_KEY على الخدمة. يُتوقع HTTP على الشبكة المحلية.",
+    "webApiKey": "مفتاح API",
+    "webApiKeyKeep": "مفتاح API (اتركه فارغًا للإبقاء)",
+    "webPair": "ربط واتساب",
+    "webPairStarted": "بدأ ربط واتساب",
+    "webRefreshQr": "تحديث رمز QR",
+    "webLogout": "تسجيل الخروج",
+    "webLoggedOut": "تم تسجيل خروج جلسة واتساب",
+    "webQrHint": "على الهاتف افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز، ثم امسح رمز QR هذا.",
+    "webStatus": "الجلسة",
+    "webStatuses": {
+      "disconnected": "غير متصل",
+      "qr": "بانتظار مسح رمز QR",
+      "connecting": "جارٍ الاتصال",
+      "ready": "جاهز",
+      "auth_failure": "فشلت المصادقة",
+      "reconnecting": "إعادة الاتصال"
+    },
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -187,6 +205,7 @@
       "messagebird": "MessageBird",
       "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
       "custom": "مخصص"
     },
     "email": {

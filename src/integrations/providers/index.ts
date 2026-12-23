@@ -42,7 +42,7 @@ export const PROVIDER_CATALOG: Record<string, ProviderFactory> = {
     name: 'whatsapp',
     displayName: 'WhatsApp',
     feature: 'whatsapp',
-    documentation: 'Sends automation-rule WhatsApp messages. Choose Twilio, Meta Cloud API, or a custom HTTPS provider.',
+    documentation: 'Sends automation-rule WhatsApp messages. Choose Twilio, Meta Cloud API, POSR WhatsApp Web, or a custom HTTPS provider.',
     missingMessage: 'WhatsApp is not configured',
   }),
 };

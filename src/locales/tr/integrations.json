@@ -175,6 +175,24 @@
     "androidApiKey": "API anahtarı",
     "androidApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
     "androidHelp": "POSR Android uygulaması üzerinden telefon SIM’i ile SMS gönderir. Telefondaki yerel ağ URL’sini ve API anahtarını kopyalayın. Yerel ağda HTTP beklenir.",
+    "webHelp": "Bir WhatsApp hesabını POSR WhatsApp Web hizmetine bağlar. Docker Compose’da http://whatsapp:3144 kullanın. Hizmetteki WHATSAPP_API_KEY ile aynı API anahtarını girin. Yerel ağda HTTP beklenir.",
+    "webApiKey": "API anahtarı",
+    "webApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
+    "webPair": "WhatsApp eşleştir",
+    "webPairStarted": "WhatsApp eşleştirmesi başladı",
+    "webRefreshQr": "QR yenile",
+    "webLogout": "Çıkış yap",
+    "webLoggedOut": "WhatsApp oturumu kapatıldı",
+    "webQrHint": "Telefonda WhatsApp → Bağlı cihazlar → Cihaz bağla yolunu açın ve bu QR’yi tarayın.",
+    "webStatus": "Oturum",
+    "webStatuses": {
+      "disconnected": "Bağlantı yok",
+      "qr": "QR taraması bekleniyor",
+      "connecting": "Bağlanıyor",
+      "ready": "Hazır",
+      "auth_failure": "Kimlik doğrulama başarısız",
+      "reconnecting": "Yeniden bağlanıyor"
+    },
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -184,6 +202,7 @@
       "messagebird": "MessageBird",
       "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
       "custom": "Özel"
     },
     "email": {

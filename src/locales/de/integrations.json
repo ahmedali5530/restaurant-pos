@@ -178,6 +178,24 @@
     "androidApiKey": "API-Schlüssel",
     "androidApiKeyKeep": "API-Schlüssel (leer lassen zum Behalten)",
     "androidHelp": "Sendet SMS über die POSR-Android-App mit der Telefon-SIM. Kopieren Sie die LAN-URL und den API-Schlüssel vom Telefon. HTTP im lokalen Netz ist vorgesehen.",
+    "webHelp": "Koppelt ein WhatsApp-Konto mit dem POSR-WhatsApp-Web-Dienst. Unter Docker Compose http://whatsapp:3144 verwenden. Denselben API-Schlüssel wie WHATSAPP_API_KEY auf dem Dienst verwenden. HTTP im lokalen Netz ist vorgesehen.",
+    "webApiKey": "API-Schlüssel",
+    "webApiKeyKeep": "API-Schlüssel (leer lassen zum Behalten)",
+    "webPair": "WhatsApp koppeln",
+    "webPairStarted": "WhatsApp-Kopplung gestartet",
+    "webRefreshQr": "QR aktualisieren",
+    "webLogout": "Abmelden",
+    "webLoggedOut": "WhatsApp-Sitzung abgemeldet",
+    "webQrHint": "Öffnen Sie auf dem Telefon WhatsApp → Verknüpfte Geräte → Gerät hinzufügen und scannen Sie diesen QR-Code.",
+    "webStatus": "Sitzung",
+    "webStatuses": {
+      "disconnected": "Getrennt",
+      "qr": "Warten auf QR-Scan",
+      "connecting": "Verbinden",
+      "ready": "Bereit",
+      "auth_failure": "Authentifizierung fehlgeschlagen",
+      "reconnecting": "Erneute Verbindung"
+    },
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -187,6 +205,7 @@
       "messagebird": "MessageBird",
       "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
       "custom": "Benutzerdefiniert"
     },
     "email": {

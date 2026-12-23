@@ -22,6 +22,7 @@
     "payment-server": "cd payments && npm start",
     "tracking-server": "cd tracking-api && npm start",
     "api-server": "cd api && npm start",
+    "whatsapp-server": "cd whatsapp && npm start",
     "docs:guide:capture": "node docs-automation/capture.mjs",
     "docs:guide:capture:one": "playwright test --config docs-automation/playwright.config.ts",
     "docs:guide:assemble": "node docs-automation/assemble.mjs",

@@ -1,7 +1,7 @@
 'use strict';
 
 const { getChannelTransportConfig } = require('./channel.store');
-const { assertPublicHttpsUrl, assertLanHttpUrl } = require('./safe-url');
+const { assertPublicHttpsUrl, assertLanHttpUrl, WHATSAPP_LAN_OPTIONS } = require('./safe-url');
 
 function normalizePhone(value) {
   return String(value || '').trim().replace(/[\s()-]/g, '');
@@ -165,6 +165,40 @@ async function sendAndroid({ config, to, body }) {
   return { sid: payload.messageId || null, to: destination };
 }
 
+async function whatsappGatewayRequest(config, path, options = {}) {
+  const key = String(config.authToken || '').trim().replace(/^Bearer\s+/i, '');
+  if (!key) throw httpError('WhatsApp Web gateway API key is not configured', 400);
+  const origin = await assertLanHttpUrl(config.url, WHATSAPP_LAN_OPTIONS);
+  const response = await fetch(`${origin}${path}`, {
+    method: options.method || 'GET',
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+    },
+    body: options.body ? JSON.stringify(options.body) : undefined,
+    redirect: 'error',
+  });
+  const { payload, text } = await readResponse(response);
+  if (!response.ok || payload.ok === false) {
+    const detail = payload.error || payload.message || text.slice(0, 300);
+    const status = response.status >= 400 && response.status < 500 ? response.status : 502;
+    throw httpError(detail || `WhatsApp Web gateway request failed (${response.status})`, status);
+  }
+  return payload;
+}
+
+async function sendWeb({ config, to, body }) {
+  const destination = normalizePhone(to);
+  if (!destination) throw httpError('Missing destination number', 400);
+  const message = String(body || '').trim();
+  if (!message) throw httpError('Missing WhatsApp body', 400);
+  const payload = await whatsappGatewayRequest(config, '/messages/send', {
+    method: 'POST',
+    body: { to: destination, body: message },
+  });
+  return { sid: payload.sid || null, to: payload.to || destination };
+}
+
 async function sendCustom({ config, to, body }) {
   const destination = normalizePhone(to);
   if (!destination) throw httpError('Missing destination number', 400);
@@ -218,6 +252,7 @@ async function sendChannelMessage({ channel, to, body }) {
   if (channel === 'sms' && config.provider === 'messagebird') return sendMessageBird({ config, to, body });
   if (channel === 'sms' && config.provider === 'android') return sendAndroid({ config, to, body });
   if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body });
+  if (channel === 'whatsapp' && config.provider === 'web') return sendWeb({ config, to, body });
   if (config.provider === 'custom') return sendCustom({ config, to, body });
   throw httpError(`Unsupported ${channel} provider`, 400);
 }
@@ -234,6 +269,7 @@ module.exports = {
   sendSms,
   sendWhatsapp,
   sendChannelMessage,
+  whatsappGatewayRequest,
   normalizePhone,
   whatsappAddress,
 };
