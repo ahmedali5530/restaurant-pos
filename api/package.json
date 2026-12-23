@@ -16,7 +16,7 @@
     "jose": "^5.9.6",
     "marked": "^18.4.2",
     "nodemailer": "^10.6.8",
-    "surrealdb": "^2.0.3",
+    "surrealdb": "^2.2.2",
     "ws": "^8.23.0"
   },
   "overrides": {
