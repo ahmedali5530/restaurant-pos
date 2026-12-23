@@ -25,7 +25,8 @@
     "ariaLabel": "Beheertabs",
     "securityAlerts": "Beveiligingsmeldingen",
     "catalogPublish": "Catalogus publiceren",
-    "availability": "Beschikbaarheid"
+    "availability": "Beschikbaarheid",
+    "automationRules": "Automatiseringsregels"
   },
   "columns": {
     "photo": "Foto",
@@ -108,7 +109,10 @@
     "available": "Beschikbaar",
     "availableQty": "Verkooplimiet",
     "extraBarcodes": "Extra barcodes",
-    "askQuantity": "Vraag aantal"
+    "askQuantity": "Vraag aantal",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "whatsapp": "WhatsApp"
   },
   "entities": {
     "dish": "Gerecht",
@@ -169,7 +173,8 @@
     "smartImportModifierGroups": "Modifiergroepen AI-importeren",
     "smartImportMenuStructure": "AI-import menustructuur",
     "syncDishCosts": "Kosten bijwerken vanuit artikelen",
-    "menuTree": "Menuboom"
+    "menuTree": "Menuboom",
+    "automationRule": "Automatiseringsregel"
   },
   "delete": {
     "dish": "Artikel {{name}} verwijderen",
@@ -189,7 +194,8 @@
     "tax": "Belasting {{name}} verwijderen",
     "user": "Gebruiker {{name}} verwijderen",
     "role": "Rol {{name}} verwijderen",
-    "shift": "Dienst {{name}} verwijderen"
+    "shift": "Dienst {{name}} verwijderen",
+    "automationRule": "Automatiseringsregel {{name}} verwijderen"
   },
   "forms": {
     "createDish": "Nieuw gerecht aanmaken",
@@ -858,7 +864,12 @@
       "settings.backup": "Instellingenback-up",
       "settings.restore": "Instellingen herstellen",
       "settings.database": "Databaseback-up",
-      "settings.customer_display": "Klantenscherm"
+      "settings.customer_display": "Klantenscherm",
+      "admin.automation_rules": "Automatiseringsregels",
+      "admin.automation_rules.create": "Automatiseringsregels maken",
+      "admin.automation_rules.update": "Automatiseringsregels bijwerken",
+      "admin.automation_rules.delete": "Automatiseringsregels verwijderen",
+      "admin.automation_rules.run": "Automatiseringsregels uitvoeren"
     }
   },
   "discountEngine": {
@@ -1039,7 +1050,8 @@
     "hideDetails": "▼ Details verbergen",
     "showDetails": "▶ Details tonen",
     "badgeTooltip": "{{count}} open kritieke melding(en)",
-    "badgeTooltipPlural": "{{count}} open kritieke waarschuwingen"
+    "badgeTooltipPlural": "{{count}} open kritieke waarschuwingen",
+    "acknowledged": "Melding bevestigd"
   },
   "catalogPublish": {
     "noAccess": "U heeft de rechten Catalogus publiceren nodig voor dit scherm.",
@@ -1236,5 +1248,71 @@
       "address": "Adres",
       "ok": "Als u dit kunt lezen, is de printer verbonden."
     }
+  },
+  "automationRules": {
+    "entity": "Automatiseringsregel",
+    "trigger": "Trigger",
+    "triggerSchedule": "Planning",
+    "triggerEvent": "Gebeurtenis",
+    "scheduleTime": "Tijd",
+    "scheduleDays": "Dagen",
+    "scheduleTimeRequired": "Tijd is verplicht",
+    "eventName": "Gebeurtenis",
+    "eventRequired": "Selecteer een gebeurtenis",
+    "largeDiscountOnly": "Alleen grote kortingen",
+    "when": "Wanneer",
+    "events": {
+      "order_void": "Bestelling geannuleerd",
+      "order_refund": "Bestelling terugbetaald",
+      "order_discount": "Bestelkorting"
+    },
+    "action": "Actie",
+    "channels": "Kanalen",
+    "recipientUsers": "Ontvangers",
+    "recipientRoles": "Ontvangerrollen",
+    "message": "Bericht",
+    "prompt": "Prompt",
+    "runNow": "Nu uitvoeren",
+    "running": "Regel wordt uitgevoerd…",
+    "notFound": "Regel niet gevonden",
+    "create": "Automatiseringsregel maken",
+    "update": "{{name}} bijwerken",
+    "recipientsRequired": "Selecteer minstens één gebruiker of rol",
+    "messageRequired": "Bericht is verplicht voor bericht verzenden",
+    "promptRequired": "Prompt is verplicht voor een aangepaste promptactie",
+    "promptCheckRequired": "Controleer de prompt en bekijk het voorbeeld voordat u opslaat",
+    "checkPrompt": "Prompt controleren",
+    "checkingPrompt": "Prompt wordt gecontroleerd…",
+    "promptCheckPassed": "Promptcontrole geslaagd",
+    "promptPreview": "Promptvoorbeeld",
+    "promptReadOnly": "Aangepaste automatiseringsprompts zijn alleen-lezen en mogen geen wijzigingen voorstellen",
+    "promptAiRequired": "Kashif-toegang is vereist om een aangepaste prompt te controleren of uit te voeren",
+    "promptEmptyAnswer": "De promptcontrole gaf een leeg antwoord terug",
+    "runSuccess": "{{delivered}} bezorgd, {{skipped}} overgeslagen",
+    "actions": {
+      "send_sales_snapshot": "Verkoopoverzicht verzenden",
+      "send_message": "Bericht verzenden",
+      "run_prompt": "Aangepaste prompt",
+      "propose_write": "Schrijven voorstellen"
+    },
+    "channelOptions": {
+      "in_app": "In-app",
+      "email": "E-mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Maandag",
+      "tue": "Dinsdag",
+      "wed": "Woensdag",
+      "thu": "Donderdag",
+      "fri": "Vrijdag",
+      "sat": "Zaterdag",
+      "sun": "Zondag"
+    },
+    "promptWritePreview": "{{tool}} voorgesteld met {{count}} record(s). Er wordt niets opgeslagen tot een ontvanger bevestigt.",
+    "smtpRequired": "E-mail is niet geconfigureerd",
+    "smsRequired": "SMS is niet geconfigureerd",
+    "whatsappRequired": "WhatsApp is niet geconfigureerd"
   }
 }

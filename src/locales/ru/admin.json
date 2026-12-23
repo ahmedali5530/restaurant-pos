@@ -25,7 +25,8 @@
     "ariaLabel": "Вкладки администрирования",
     "securityAlerts": "Оповещения безопасности",
     "catalogPublish": "Публикация каталога",
-    "availability": "Доступность"
+    "availability": "Доступность",
+    "automationRules": "Правила автоматизации"
   },
   "columns": {
     "photo": "Фото",
@@ -108,7 +109,10 @@
     "available": "Доступно",
     "availableQty": "Лимит продаж",
     "extraBarcodes": "Доп. штрихкоды",
-    "askQuantity": "Спрашивать кол-во"
+    "askQuantity": "Спрашивать кол-во",
+    "email": "Эл. почта",
+    "phone": "Телефон",
+    "whatsapp": "WhatsApp"
   },
   "entities": {
     "dish": "Блюдо",
@@ -169,7 +173,8 @@
     "smartImportModifierGroups": "ИИ-импорт групп модификаторов",
     "smartImportMenuStructure": "ИИ-импорт структуры меню",
     "syncDishCosts": "Обновить себестоимость из товаров",
-    "menuTree": "Дерево меню"
+    "menuTree": "Дерево меню",
+    "automationRule": "Правило автоматизации"
   },
   "delete": {
     "dish": "Удалить позицию {{name}}",
@@ -189,7 +194,8 @@
     "tax": "Удалить налог {{name}}",
     "user": "Удалить пользователя {{name}}",
     "role": "Удалить роль {{name}}",
-    "shift": "Удалить смену {{name}}"
+    "shift": "Удалить смену {{name}}",
+    "automationRule": "Удалить правило {{name}}"
   },
   "forms": {
     "createDish": "Создать новое блюдо",
@@ -858,7 +864,12 @@
       "settings.backup": "Резервная копия настроек",
       "settings.restore": "Восстановление настроек",
       "settings.database": "Резервная копия базы",
-      "settings.customer_display": "Экран клиента"
+      "settings.customer_display": "Экран клиента",
+      "admin.automation_rules": "Правила автоматизации",
+      "admin.automation_rules.create": "Создавать правила автоматизации",
+      "admin.automation_rules.update": "Обновлять правила автоматизации",
+      "admin.automation_rules.delete": "Удалять правила автоматизации",
+      "admin.automation_rules.run": "Запускать правила автоматизации"
     }
   },
   "discountEngine": {
@@ -1039,7 +1050,8 @@
     "hideDetails": "▼ Скрыть детали",
     "showDetails": "▶ Показать детали",
     "badgeTooltip": "{{count}} открытых критических оповещений",
-    "badgeTooltipPlural": "{{count}} открытых критических оповещений"
+    "badgeTooltipPlural": "{{count}} открытых критических оповещений",
+    "acknowledged": "Оповещение подтверждено"
   },
   "catalogPublish": {
     "noAccess": "Для этого экрана нужно право «Публикация каталога».",
@@ -1236,5 +1248,71 @@
       "address": "Адрес",
       "ok": "Если вы можете это прочитать, принтер подключен."
     }
+  },
+  "automationRules": {
+    "entity": "Правило автоматизации",
+    "trigger": "Триггер",
+    "triggerSchedule": "Расписание",
+    "triggerEvent": "Событие",
+    "scheduleTime": "Время",
+    "scheduleDays": "Дни",
+    "scheduleTimeRequired": "Укажите время",
+    "eventName": "Событие",
+    "eventRequired": "Выберите событие",
+    "largeDiscountOnly": "Только крупные скидки",
+    "when": "Когда",
+    "events": {
+      "order_void": "Отмена заказа",
+      "order_refund": "Возврат заказа",
+      "order_discount": "Скидка по заказу"
+    },
+    "action": "Действие",
+    "channels": "Каналы",
+    "recipientUsers": "Получатели",
+    "recipientRoles": "Роли получателей",
+    "message": "Сообщение",
+    "prompt": "Промпт",
+    "runNow": "Запустить сейчас",
+    "running": "Правило выполняется…",
+    "notFound": "Правило не найдено",
+    "create": "Создать правило автоматизации",
+    "update": "Обновить {{name}}",
+    "recipientsRequired": "Выберите хотя бы одного пользователя или роль",
+    "messageRequired": "Сообщение обязательно для отправки сообщения",
+    "promptRequired": "Для пользовательского промпта нужен текст запроса",
+    "promptCheckRequired": "Проверьте промпт и просмотрите результат перед сохранением",
+    "checkPrompt": "Проверить промпт",
+    "checkingPrompt": "Проверка промпта…",
+    "promptCheckPassed": "Проверка промпта пройдена",
+    "promptPreview": "Предпросмотр промпта",
+    "promptReadOnly": "Пользовательские промпты автоматизации только читают данные и не могут предлагать изменения",
+    "promptAiRequired": "Для проверки или запуска пользовательского промпта нужен доступ к Kashif",
+    "promptEmptyAnswer": "Проверка промпта вернула пустой ответ",
+    "runSuccess": "Доставлено {{delivered}}, пропущено {{skipped}}",
+    "actions": {
+      "send_sales_snapshot": "Отправить снимок продаж",
+      "send_message": "Отправить сообщение",
+      "run_prompt": "Пользовательский промпт",
+      "propose_write": "Предложить запись"
+    },
+    "channelOptions": {
+      "in_app": "В приложении",
+      "email": "Эл. почта",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Понедельник",
+      "tue": "Вторник",
+      "wed": "Среда",
+      "thu": "Четверг",
+      "fri": "Пятница",
+      "sat": "Суббота",
+      "sun": "Воскресенье"
+    },
+    "promptWritePreview": "Предложено {{tool}} с {{count}} записью(ями). Ничего не сохраняется, пока получатель не подтвердит.",
+    "smtpRequired": "Почта не настроена",
+    "smsRequired": "SMS не настроен",
+    "whatsappRequired": "WhatsApp не настроен"
   }
 }

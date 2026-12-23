@@ -114,5 +114,102 @@
   "kraItemOverridesDirty": "unsaved",
   "kraItemClsCd": "Item class code",
   "kraTaxTyCd": "Tax type (A–E)",
-  "kraItemClsCdPlaceholder": "Provider default"
+  "kraItemClsCdPlaceholder": "Provider default",
+  "smtp": {
+    "title": "Notification email (SMTP)",
+    "help": "Used to send automation-rule email. The password is stored only on the API server. Port 587 uses STARTTLS; port 465 uses SSL.",
+    "host": "SMTP host",
+    "port": "Port",
+    "username": "Username",
+    "password": "Password",
+    "passwordKeep": "Password (leave blank to keep)",
+    "from": "From address",
+    "secure": "Use TLS",
+    "save": "Save SMTP",
+    "saved": "SMTP settings saved",
+    "testTo": "Send test to",
+    "test": "Send test",
+    "testSent": "Test email sent"
+  },
+  "twilio": {
+    "accountSid": "Account SID",
+    "authToken": "Auth token",
+    "authTokenKeep": "Auth token (leave blank to keep)"
+  },
+  "twilioSms": {
+    "title": "Notification SMS (Twilio)",
+    "help": "Used to send automation-rule SMS. The auth token is stored only on the API server.",
+    "from": "SMS from number",
+    "save": "Save Twilio SMS",
+    "saved": "Twilio SMS settings saved",
+    "testTo": "Send test SMS to",
+    "test": "Send test SMS",
+    "testSent": "Test SMS sent"
+  },
+  "twilioWhatsapp": {
+    "title": "Notification WhatsApp (Twilio)",
+    "help": "Used to send automation-rule WhatsApp messages. The auth token is stored only on the API server.",
+    "from": "WhatsApp from number",
+    "save": "Save Twilio WhatsApp",
+    "saved": "Twilio WhatsApp settings saved",
+    "testTo": "Send test WhatsApp to",
+    "test": "Send test WhatsApp",
+    "testSent": "Test WhatsApp sent"
+  },
+  "channel": {
+    "provider": "Provider",
+    "from": "From number",
+    "apiKey": "API key",
+    "apiSecret": "API secret",
+    "apiSecretKeep": "API secret (leave blank to keep)",
+    "accessKey": "Access key",
+    "accessKeyKeep": "Access key (leave blank to keep)",
+    "phoneNumberId": "Phone number ID",
+    "wabaId": "WhatsApp Business Account ID",
+    "accessToken": "Access token",
+    "accessTokenKeep": "Access token (leave blank to keep)",
+    "url": "HTTPS URL",
+    "method": "Method",
+    "authHeader": "Auth header",
+    "authToken": "Auth token",
+    "extraHeaders": "Extra headers (JSON)",
+    "bodyTemplate": "Body template",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Custom"
+    },
+    "email": {
+      "title": "Notification email",
+      "help": "Used to send automation-rule email. Secrets stay on the API server.",
+      "save": "Save email",
+      "saved": "Email settings saved",
+      "testTo": "Send test to",
+      "test": "Send test",
+      "testSent": "Test email sent"
+    },
+    "sms": {
+      "title": "Notification SMS",
+      "help": "Used to send automation-rule SMS. Secrets stay on the API server.",
+      "save": "Save SMS",
+      "saved": "SMS settings saved",
+      "testTo": "Send test SMS to",
+      "test": "Send test SMS",
+      "testSent": "Test SMS sent"
+    },
+    "whatsapp": {
+      "title": "Notification WhatsApp",
+      "help": "Used to send automation-rule WhatsApp messages. Secrets stay on the API server.",
+      "save": "Save WhatsApp",
+      "saved": "WhatsApp settings saved",
+      "testTo": "Send test WhatsApp to",
+      "test": "Send test WhatsApp",
+      "testSent": "Test WhatsApp sent"
+    }
+  }
 }

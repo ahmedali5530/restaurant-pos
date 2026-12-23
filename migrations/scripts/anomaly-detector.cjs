@@ -289,6 +289,68 @@ function buildDedupeKey(alert) {
   return `${alert.rule_type}|${actor}|${ip}|${table}`;
 }
 
+const rowsOfQuery = (result) => {
+  const first = Array.isArray(result) ? result[0] : result;
+  if (Array.isArray(first)) return first;
+  if (first && Array.isArray(first.result)) return first.result;
+  if (first && typeof first === 'object' && first.id) return [first];
+  return [];
+};
+
+const alertRecordKey = (id) => {
+  const raw = String(id ?? '');
+  const colon = raw.lastIndexOf(':');
+  return colon >= 0 ? raw.slice(colon + 1) : raw;
+};
+
+async function fanOutSecurityInbox(db, alert, alertId) {
+  const key = alertRecordKey(alertId);
+  const users = rowsOfQuery(await db.query(
+    `SELECT id, user_role.roles AS modules FROM user WHERE deleted_at = none FETCH user_role`,
+  ));
+  const recipients = users.filter((user) => Array.isArray(user.modules) && (
+    user.modules.includes('admin.security_alerts') || user.modules.includes('admin')
+  ));
+  const title = String(alert.rule_name || 'Security alert');
+  const body = [
+    alert.actor_login ? `Actor: ${alert.actor_login}` : null,
+    alert.source_ip ? `IP: ${alert.source_ip}` : null,
+    alert.count != null ? `Count: ${alert.count}` : null,
+  ].filter(Boolean).join(' · ') || title;
+
+  for (const user of recipients) {
+    const existing = rowsOfQuery(await db.query(
+      `SELECT id FROM user_notification WHERE recipient = $recipient AND security_alert = $alert LIMIT 1`,
+      { recipient: user.id, alert: key },
+    ));
+    if (existing.length) continue;
+    await db.query(
+      `CREATE user_notification CONTENT {
+        recipient: $recipient,
+        title: $title,
+        body: $body,
+        severity: $severity,
+        source: 'security',
+        security_alert: $alert,
+        payload: $payload,
+        created_at: time::now()
+      }`,
+      {
+        recipient: user.id,
+        title,
+        body,
+        severity: alert.severity || 'warning',
+        alert: key,
+        payload: {
+          actor_login: alert.actor_login || null,
+          source_ip: alert.source_ip || null,
+          count: alert.count ?? null,
+        },
+      },
+    );
+  }
+}
+
 async function emitAlert(db, alert) {
   const dedupeKey = buildDedupeKey(alert);
   const payload = {
@@ -296,7 +358,15 @@ async function emitAlert(db, alert) {
     details: { ...alert.details, dedupe_key: dedupeKey },
     status: 'open',
   };
-  await db.query('CREATE security_alerts CONTENT $data;', { data: payload });
+  const created = rowsOfQuery(await db.query('CREATE security_alerts CONTENT $data RETURN AFTER;', { data: payload }));
+  const row = created[0];
+  if (row?.id) {
+    try {
+      await fanOutSecurityInbox(db, payload, row.id);
+    } catch (err) {
+      console.error(`  FAIL  inbox fan-out: ${err.message}`);
+    }
+  }
 }
 
 async function checkExistingAlert(db, alert) {

@@ -5,12 +5,12 @@ import {
   faClock,
   faPercent,
   faRotateLeft,
-  faShieldHalved,
   faThumbtack,
   faUserPlus,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import {useMasterNotifications, type MasterNotification, type MasterNotificationType} from "@/hooks/useMasterNotifications.ts";
+import {formatDateTime} from "@/lib/datetime.ts";
 import i18n from "@/lib/i18n.ts";
 
 const AUTO_DISMISS_MS = 6000;
@@ -22,7 +22,6 @@ const ICON_BY_TYPE: Record<MasterNotificationType, typeof faClock> = {
   refund: faRotateLeft,
   discount: faPercent,
   new_employee: faUserPlus,
-  security_alert: faShieldHalved,
 };
 
 const SEVERITY_CLASSES: Record<MasterNotification["severity"], string> = {
@@ -69,6 +68,9 @@ function NotificationItem({
           {pinned && <FontAwesomeIcon icon={faThumbtack} className="text-[10px] opacity-60" />}
         </div>
         <p className="text-sm text-muted break-words">{notification.message}</p>
+        {notification.at ? (
+          <p className="mt-0.5 text-xs text-muted">{formatDateTime(notification.at)}</p>
+        ) : null}
       </div>
       <button
         type="button"

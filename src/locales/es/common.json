@@ -340,5 +340,27 @@
     "now": "Actualizar ahora",
     "later": "Más tarde",
     "available": "Actualización de catálogo disponible"
+  },
+  "inbox": {
+    "open": "Notificaciones",
+    "title": "Bandeja",
+    "markRead": "Marcar leído",
+    "markAllRead": "Marcar todo leído",
+    "archive": "Archivar",
+    "archiveRead": "Archivar leídos",
+    "empty": "No hay notificaciones",
+    "emptyGroup": "No hay notificaciones en este grupo",
+    "groups": {
+      "all": "Todas",
+      "security": "Seguridad",
+      "rule": "Reglas",
+      "system": "Sistema",
+      "manual": "Manual"
+    },
+    "writeDenied": "No tiene permiso para confirmar este cambio",
+    "writeBlocked": "Esta propuesta tiene errores y no se puede aplicar",
+    "writeCancelled": "Propuesta descartada",
+    "writeLoading": "Cargando propuesta…",
+    "writeCancel": "Cancelar"
   }
 }

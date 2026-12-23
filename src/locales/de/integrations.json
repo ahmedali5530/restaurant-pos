@@ -114,5 +114,102 @@
   "kraItemOverridesDirty": "ungespeichert",
   "kraItemClsCd": "Artikelklassencode",
   "kraTaxTyCd": "Steuertyp (A–E)",
-  "kraItemClsCdPlaceholder": "Provider-Standard"
+  "kraItemClsCdPlaceholder": "Provider-Standard",
+  "smtp": {
+    "title": "Benachrichtigungs-E-Mail (SMTP)",
+    "help": "Für E-Mails aus Automatisierungsregeln. Das Passwort bleibt nur auf dem API-Server. Port 587 nutzt STARTTLS, Port 465 SSL.",
+    "host": "SMTP-Host",
+    "port": "Port",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "passwordKeep": "Passwort (leer lassen zum Behalten)",
+    "from": "Absenderadresse",
+    "secure": "TLS verwenden",
+    "save": "SMTP speichern",
+    "saved": "SMTP-Einstellungen gespeichert",
+    "testTo": "Test senden an",
+    "test": "Test senden",
+    "testSent": "Test-E-Mail gesendet"
+  },
+  "twilio": {
+    "accountSid": "Konto-SID",
+    "authToken": "Auth-Token",
+    "authTokenKeep": "Auth-Token (leer lassen zum Behalten)"
+  },
+  "twilioSms": {
+    "title": "Benachrichtigungs-SMS (Twilio)",
+    "help": "Für SMS aus Automatisierungsregeln. Das Auth-Token bleibt nur auf dem API-Server.",
+    "from": "SMS-Absendernummer",
+    "save": "Twilio SMS speichern",
+    "saved": "Twilio-SMS-Einstellungen gespeichert",
+    "testTo": "Test-SMS senden an",
+    "test": "Test-SMS senden",
+    "testSent": "Test-SMS gesendet"
+  },
+  "twilioWhatsapp": {
+    "title": "Benachrichtigungs-WhatsApp (Twilio)",
+    "help": "Für WhatsApp-Nachrichten aus Automatisierungsregeln. Das Auth-Token bleibt nur auf dem API-Server.",
+    "from": "WhatsApp-Absendernummer",
+    "save": "Twilio WhatsApp speichern",
+    "saved": "Twilio-WhatsApp-Einstellungen gespeichert",
+    "testTo": "Test-WhatsApp senden an",
+    "test": "Test-WhatsApp senden",
+    "testSent": "Test-WhatsApp gesendet"
+  },
+  "channel": {
+    "provider": "Anbieter",
+    "from": "Absendernummer",
+    "apiKey": "API-Schlüssel",
+    "apiSecret": "API-Geheimnis",
+    "apiSecretKeep": "API-Geheimnis (leer lassen zum Behalten)",
+    "accessKey": "Zugriffsschlüssel",
+    "accessKeyKeep": "Zugriffsschlüssel (leer lassen zum Behalten)",
+    "phoneNumberId": "Telefonnummer-ID",
+    "wabaId": "WhatsApp-Business-Konto-ID",
+    "accessToken": "Zugriffstoken",
+    "accessTokenKeep": "Zugriffstoken (leer lassen zum Behalten)",
+    "url": "HTTPS-URL",
+    "method": "Methode",
+    "authHeader": "Auth-Header",
+    "authToken": "Auth-Token",
+    "extraHeaders": "Zusätzliche Header (JSON)",
+    "bodyTemplate": "Body-Vorlage",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Benutzerdefiniert"
+    },
+    "email": {
+      "title": "Benachrichtigungs-E-Mail",
+      "help": "Für E-Mails aus Automatisierungsregeln. Geheimnisse bleiben auf dem API-Server.",
+      "save": "E-Mail speichern",
+      "saved": "E-Mail-Einstellungen gespeichert",
+      "testTo": "Test senden an",
+      "test": "Test senden",
+      "testSent": "Test-E-Mail gesendet"
+    },
+    "sms": {
+      "title": "Benachrichtigungs-SMS",
+      "help": "Für SMS aus Automatisierungsregeln. Geheimnisse bleiben auf dem API-Server.",
+      "save": "SMS speichern",
+      "saved": "SMS-Einstellungen gespeichert",
+      "testTo": "Test-SMS senden an",
+      "test": "Test-SMS senden",
+      "testSent": "Test-SMS gesendet"
+    },
+    "whatsapp": {
+      "title": "Benachrichtigungs-WhatsApp",
+      "help": "Für WhatsApp-Nachrichten aus Automatisierungsregeln. Geheimnisse bleiben auf dem API-Server.",
+      "save": "WhatsApp speichern",
+      "saved": "WhatsApp-Einstellungen gespeichert",
+      "testTo": "Test-WhatsApp senden an",
+      "test": "Test-WhatsApp senden",
+      "testSent": "Test-WhatsApp gesendet"
+    }
+  }
 }

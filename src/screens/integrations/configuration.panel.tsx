@@ -9,6 +9,10 @@ import { useTranslation } from 'react-i18next';
 import { useSecurity } from '@/hooks/useSecurity.ts';
 import { KraItemOverridesPanel } from '@/integrations/providers/fiscal/kra/item-overrides.panel.tsx';
 import { KRA_PROVIDER_ID } from '@/integrations/providers/fiscal/kra/submit.ts';
+import { EMAIL_PROVIDER_ID } from '@/integrations/providers/communication/email/provider.ts';
+import { SMS_PROVIDER_ID } from '@/integrations/providers/communication/sms/provider.ts';
+import { WHATSAPP_PROVIDER_ID } from '@/integrations/providers/communication/whatsapp/provider.ts';
+import { ChannelSettingsPanel } from '@/screens/integrations/channel.panel.tsx';
 
 type SelectOption = { label: string; value: string };
 
@@ -184,6 +188,44 @@ export const ConfigurationPanel = ({
     return <div className="p-5 text-sm text-muted">{t('description')}</div>;
   }
 
+  const providerPicker = (
+    <div className="mb-5 max-w-xl">
+      <label className="block text-sm font-medium mb-1">{t('provider')}</label>
+      <ReactSelect<SelectOption, false>
+        options={providerOptions}
+        value={selectedProviderOption}
+        onChange={(option) => onProviderChange(option?.value ?? '')}
+      />
+    </div>
+  );
+
+  if (selectedProviderId === EMAIL_PROVIDER_ID) {
+    return (
+      <div className="p-5">
+        {providerPicker}
+        <ChannelSettingsPanel channel="email" />
+      </div>
+    );
+  }
+
+  if (selectedProviderId === SMS_PROVIDER_ID) {
+    return (
+      <div className="p-5">
+        {providerPicker}
+        <ChannelSettingsPanel channel="sms" />
+      </div>
+    );
+  }
+
+  if (selectedProviderId === WHATSAPP_PROVIDER_ID) {
+    return (
+      <div className="p-5">
+        {providerPicker}
+        <ChannelSettingsPanel channel="whatsapp" />
+      </div>
+    );
+  }
+
   return (
     <div className="p-5">
       {isOAuth && (
@@ -280,14 +322,7 @@ export const ConfigurationPanel = ({
           description: t('security.saveConfiguration'),
         })}
       >
-        <div className="mb-5 max-w-xl">
-          <label className="block text-sm font-medium mb-1">{t('provider')}</label>
-          <ReactSelect<SelectOption, false>
-            options={providerOptions}
-            value={selectedProviderOption}
-            onChange={(option) => onProviderChange(option?.value ?? '')}
-          />
-        </div>
+        {providerPicker}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
           {fields

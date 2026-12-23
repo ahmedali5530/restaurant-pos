@@ -307,7 +307,7 @@ export const AI_MANAGE_READ_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "list_users",
-      description: "List POS users with role and shift names (no passwords)."
+      description: "List POS users with role, shift, email, phone, and WhatsApp (no passwords)."
         + ID_NOTE,
       parameters: {type: "object", properties: searchLimitProps},
     },
@@ -337,6 +337,27 @@ export const AI_MANAGE_READ_TOOLS: OpenAIToolDefinition[] = [
       description: "List work shifts with ends_next_day."
         + ID_NOTE,
       parameters: {type: "object", properties: searchLimitProps},
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "list_automation_rules",
+      description:
+        "List saved automation rules (name, trigger, schedule or event, action, channels, recipients, prompt). "
+        + "Rules are confirm-to-save; the always-on worker delivers them and Run now is a manual override. "
+        + "run_prompt is a read-only Kashif prompt that must be checked before save when it is new or changed."
+        + ID_NOTE,
+      parameters: {type: "object", properties: searchLimitProps},
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_automation_rule",
+      description: "Get one automation rule by id or name before propose_update_automation_rules."
+        + ID_NOTE,
+      parameters: {type: "object", properties: detailIdNameProps},
     },
   },
 ];

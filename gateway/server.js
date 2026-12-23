@@ -175,23 +175,34 @@ app.post('/alerts/:id/acknowledge', async (req, res) => {
 
     const { getClient } = require('./src/surreal-client');
     const client = await getClient();
-    const alertId = String(req.params.id || '').trim();
+    const rawAlertId = String(req.params.id || '').trim();
+    const alertId = rawAlertId.includes(':') ? rawAlertId.slice(rawAlertId.lastIndexOf(':') + 1) : rawAlertId;
     if (!alertId) {
       return res.status(400).json({ ok: false, error: 'Alert id is required' });
     }
 
-    await client.query(
+    const updated = await client.query(
       `UPDATE type::record('security_alerts', $id) MERGE {
          status: 'acknowledged',
          acknowledged_by: $actor,
          acknowledged_at: time::now(),
          resolution_notes: $notes,
-       };`,
+       } RETURN AFTER;`,
       {
         id: alertId,
         actor: payload.sub,
         notes: req.body?.resolutionNotes || null,
       }
+    );
+    const updatedRows = Array.isArray(updated?.[0]) ? updated[0] : (Array.isArray(updated) ? updated : []);
+    if (!updatedRows.length) {
+      return res.status(404).json({ ok: false, error: 'Alert not found' });
+    }
+
+    await client.query(
+      `UPDATE user_notification SET read_at = time::now()
+       WHERE security_alert = $alert AND read_at = none`,
+      { alert: alertId },
     );
 
     return res.json({ ok: true, id: alertId, status: 'acknowledged' });

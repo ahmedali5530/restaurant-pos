@@ -340,5 +340,27 @@
     "now": "Atualizar agora",
     "later": "Depois",
     "available": "Atualização de catálogo disponível"
+  },
+  "inbox": {
+    "open": "Notificações",
+    "title": "Caixa de entrada",
+    "markRead": "Marcar como lida",
+    "markAllRead": "Marcar todas como lidas",
+    "archive": "Arquivar",
+    "archiveRead": "Arquivar lidas",
+    "empty": "Nenhuma notificação",
+    "emptyGroup": "Nenhuma notificação neste grupo",
+    "groups": {
+      "all": "Todas",
+      "security": "Segurança",
+      "rule": "Regras",
+      "system": "Sistema",
+      "manual": "Manual"
+    },
+    "writeDenied": "Você não tem permissão para confirmar esta alteração",
+    "writeBlocked": "Esta proposta tem erros e não pode ser aplicada",
+    "writeCancelled": "Proposta descartada",
+    "writeLoading": "Carregando proposta…",
+    "writeCancel": "Cancelar"
   }
 }

@@ -111,5 +111,102 @@
   "kraItemOverridesDirty": "non salvato",
   "kraItemClsCd": "Codice classificazione",
   "kraTaxTyCd": "Tipo imposta (A–E)",
-  "kraItemClsCdPlaceholder": "Predefinito provider"
+  "kraItemClsCdPlaceholder": "Predefinito provider",
+  "smtp": {
+    "title": "Email di notifica (SMTP)",
+    "help": "Usato per le email delle regole. La password resta solo sul server API. La porta 587 usa STARTTLS; la 465 usa SSL.",
+    "host": "Host SMTP",
+    "port": "Porta",
+    "username": "Nome utente",
+    "password": "Password",
+    "passwordKeep": "Password (lascia vuoto per mantenere)",
+    "from": "Indirizzo mittente",
+    "secure": "Usa TLS",
+    "save": "Salva SMTP",
+    "saved": "Impostazioni SMTP salvate",
+    "testTo": "Invia prova a",
+    "test": "Invia prova",
+    "testSent": "Email di prova inviata"
+  },
+  "twilio": {
+    "accountSid": "SID account",
+    "authToken": "Token di autenticazione",
+    "authTokenKeep": "Token (lascia vuoto per mantenere)"
+  },
+  "twilioSms": {
+    "title": "SMS di notifica (Twilio)",
+    "help": "Usato per gli SMS delle regole. Il token resta solo sul server API.",
+    "from": "Numero mittente SMS",
+    "save": "Salva Twilio SMS",
+    "saved": "Impostazioni Twilio SMS salvate",
+    "testTo": "Invia SMS di prova a",
+    "test": "Invia SMS di prova",
+    "testSent": "SMS di prova inviato"
+  },
+  "twilioWhatsapp": {
+    "title": "WhatsApp di notifica (Twilio)",
+    "help": "Usato per i messaggi WhatsApp delle regole. Il token resta solo sul server API.",
+    "from": "Numero mittente WhatsApp",
+    "save": "Salva Twilio WhatsApp",
+    "saved": "Impostazioni Twilio WhatsApp salvate",
+    "testTo": "Invia WhatsApp di prova a",
+    "test": "Invia WhatsApp di prova",
+    "testSent": "WhatsApp di prova inviato"
+  },
+  "channel": {
+    "provider": "Provider",
+    "from": "Numero mittente",
+    "apiKey": "Chiave API",
+    "apiSecret": "Segreto API",
+    "apiSecretKeep": "Segreto API (lascia vuoto per mantenerlo)",
+    "accessKey": "Chiave di accesso",
+    "accessKeyKeep": "Chiave di accesso (lascia vuoto per mantenerla)",
+    "phoneNumberId": "ID numero di telefono",
+    "wabaId": "ID account WhatsApp Business",
+    "accessToken": "Token di accesso",
+    "accessTokenKeep": "Token di accesso (lascia vuoto per mantenerlo)",
+    "url": "URL HTTPS",
+    "method": "Metodo",
+    "authHeader": "Header di autenticazione",
+    "authToken": "Token di autenticazione",
+    "extraHeaders": "Header extra (JSON)",
+    "bodyTemplate": "Modello del corpo",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Personalizzato"
+    },
+    "email": {
+      "title": "Email di notifica",
+      "help": "Usata per le email delle regole di automazione. I segreti restano sul server API.",
+      "save": "Salva email",
+      "saved": "Impostazioni email salvate",
+      "testTo": "Invia test a",
+      "test": "Invia test",
+      "testSent": "Email di test inviata"
+    },
+    "sms": {
+      "title": "SMS di notifica",
+      "help": "Usato per gli SMS delle regole di automazione. I segreti restano sul server API.",
+      "save": "Salva SMS",
+      "saved": "Impostazioni SMS salvate",
+      "testTo": "Invia SMS di test a",
+      "test": "Invia SMS di test",
+      "testSent": "SMS di test inviato"
+    },
+    "whatsapp": {
+      "title": "WhatsApp di notifica",
+      "help": "Usato per i messaggi WhatsApp delle regole di automazione. I segreti restano sul server API.",
+      "save": "Salva WhatsApp",
+      "saved": "Impostazioni WhatsApp salvate",
+      "testTo": "Invia WhatsApp di test a",
+      "test": "Invia WhatsApp di test",
+      "testSent": "WhatsApp di test inviato"
+    }
+  }
 }

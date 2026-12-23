@@ -47,6 +47,18 @@ const AdminUsersList = () => {
       header: t('columns.login'),
       cell: info => info.row.original.login_method === 'pin' ? '****' : info.getValue()
     }),
+    columnHelper.accessor("email", {
+      header: t('columns.email'),
+      cell: info => info.getValue() || '-',
+    }),
+    columnHelper.accessor("phone", {
+      header: t('columns.phone'),
+      cell: info => info.getValue() || '-',
+    }),
+    columnHelper.accessor("whatsapp", {
+      header: t('columns.whatsapp'),
+      cell: info => info.getValue() || '-',
+    }),
     columnHelper.accessor("user_role", {
       header: t('columns.role'),
       meta: {filterField: "user_role.name"},

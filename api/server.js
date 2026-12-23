@@ -49,6 +49,7 @@ const { createSessionAuthMiddleware } = require('./src/lib/session-auth.middlewa
 const { createHttpRateLimit } = require('./src/lib/http-rate-limit');
 const { modules } = require('./src/modules');
 const logger = require('./src/lib/logger');
+const { startAutomationWorker } = require('./src/modules/automation/worker');
 
 const app = express();
 const PORT = Number(process.env.API_PORT || 3140);
@@ -123,6 +124,7 @@ function start() {
     for (const module of modules) {
       logger.info('server', `Mounted module '${module.name}' at ${module.basePath}`);
     }
+    startAutomationWorker();
   });
 }
 

@@ -25,7 +25,8 @@
     "ariaLabel": "Yönetim sekmeleri",
     "securityAlerts": "Güvenlik Uyarıları",
     "catalogPublish": "Katalog yayınla",
-    "availability": "Uygunluk"
+    "availability": "Uygunluk",
+    "automationRules": "Otomasyon kuralları"
   },
   "columns": {
     "photo": "Fotoğraf",
@@ -108,7 +109,10 @@
     "available": "Uygun",
     "availableQty": "Satış limiti",
     "extraBarcodes": "Ek barkodlar",
-    "askQuantity": "Adet sor"
+    "askQuantity": "Adet sor",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp"
   },
   "entities": {
     "dish": "Yemek",
@@ -169,7 +173,8 @@
     "smartImportModifierGroups": "Modifikatör gruplarını YZ ile içe aktar",
     "smartImportMenuStructure": "YZ ile menü yapısı içe aktar",
     "syncDishCosts": "Maliyetleri kalemlerden güncelle",
-    "menuTree": "Menü ağacı"
+    "menuTree": "Menü ağacı",
+    "automationRule": "Otomasyon kuralı"
   },
   "delete": {
     "dish": "{{name}} ürününü sil",
@@ -189,7 +194,8 @@
     "tax": "{{name}} vergisini sil",
     "user": "{{name}} kullanıcısını sil",
     "role": "{{name}} rolünü sil",
-    "shift": "{{name}} vardiyasını sil"
+    "shift": "{{name}} vardiyasını sil",
+    "automationRule": "{{name}} otomasyon kuralını sil"
   },
   "forms": {
     "createDish": "Yeni yemek oluştur",
@@ -858,7 +864,12 @@
       "settings.backup": "Ayar yedeği",
       "settings.restore": "Ayarları geri yükle",
       "settings.database": "Veritabanı yedeği",
-      "settings.customer_display": "Müşteri ekranı"
+      "settings.customer_display": "Müşteri ekranı",
+      "admin.automation_rules": "Otomasyon kuralları",
+      "admin.automation_rules.create": "Otomasyon kuralı oluştur",
+      "admin.automation_rules.update": "Otomasyon kuralı güncelle",
+      "admin.automation_rules.delete": "Otomasyon kuralı sil",
+      "admin.automation_rules.run": "Otomasyon kuralı çalıştır"
     }
   },
   "discountEngine": {
@@ -1039,7 +1050,8 @@
     "hideDetails": "▼ Detayları gizle",
     "showDetails": "▶ Detayları göster",
     "badgeTooltip": "{{count}} açık kritik uyarı",
-    "badgeTooltipPlural": "{{count}} açık kritik uyarı"
+    "badgeTooltipPlural": "{{count}} açık kritik uyarı",
+    "acknowledged": "Uyarı onaylandı"
   },
   "catalogPublish": {
     "noAccess": "Bu ekranı kullanmak için Katalog yayınla izni gerekir.",
@@ -1236,5 +1248,71 @@
       "address": "Adres",
       "ok": "Bunu okuyabiliyorsanız yazıcı bağlıdır."
     }
+  },
+  "automationRules": {
+    "entity": "Otomasyon kuralı",
+    "trigger": "Tetikleyici",
+    "triggerSchedule": "Zamanlama",
+    "triggerEvent": "Olay",
+    "scheduleTime": "Zaman",
+    "scheduleDays": "Günler",
+    "scheduleTimeRequired": "Zaman gerekli",
+    "eventName": "Olay",
+    "eventRequired": "Bir olay seçin",
+    "largeDiscountOnly": "Yalnızca büyük indirimler",
+    "when": "Ne zaman",
+    "events": {
+      "order_void": "Sipariş iptali",
+      "order_refund": "Sipariş iadesi",
+      "order_discount": "Sipariş indirimi"
+    },
+    "action": "Eylem",
+    "channels": "Kanallar",
+    "recipientUsers": "Alıcı kullanıcılar",
+    "recipientRoles": "Alıcı roller",
+    "message": "Mesaj",
+    "prompt": "İstem",
+    "runNow": "Şimdi çalıştır",
+    "running": "Kural çalışıyor…",
+    "notFound": "Kural bulunamadı",
+    "create": "Otomasyon kuralı oluştur",
+    "update": "{{name}} güncelle",
+    "recipientsRequired": "En az bir kullanıcı veya rol seçin",
+    "messageRequired": "Mesaj göndermek için mesaj gerekli",
+    "promptRequired": "Özel istem eylemi için istem gerekli",
+    "promptCheckRequired": "Kaydetmeden önce istemi kontrol edin ve önizlemeyi inceleyin",
+    "checkPrompt": "İstemi kontrol et",
+    "checkingPrompt": "İstem kontrol ediliyor…",
+    "promptCheckPassed": "İstem kontrolü başarılı",
+    "promptPreview": "İstem önizlemesi",
+    "promptReadOnly": "Özel otomasyon istemleri salt okunurdur ve değişiklik öneremez",
+    "promptAiRequired": "Özel bir istemi kontrol etmek veya çalıştırmak için Kashif erişimi gerekir",
+    "promptEmptyAnswer": "İstem kontrolü boş bir yanıt döndürdü",
+    "runSuccess": "{{delivered}} teslim, {{skipped}} atlandı",
+    "actions": {
+      "send_sales_snapshot": "Satış özeti gönder",
+      "send_message": "Mesaj gönder",
+      "run_prompt": "Özel istem",
+      "propose_write": "Yazma öner"
+    },
+    "channelOptions": {
+      "in_app": "Uygulama içi",
+      "email": "E-posta",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Pazartesi",
+      "tue": "Salı",
+      "wed": "Çarşamba",
+      "thu": "Perşembe",
+      "fri": "Cuma",
+      "sat": "Cumartesi",
+      "sun": "Pazar"
+    },
+    "promptWritePreview": "{{tool}} için {{count}} kayıt önerildi. Bir alıcı onaylayana kadar hiçbir şey kaydedilmez.",
+    "smtpRequired": "E-posta yapılandırılmadı",
+    "smsRequired": "SMS yapılandırılmadı",
+    "whatsappRequired": "WhatsApp yapılandırılmadı"
   }
 }

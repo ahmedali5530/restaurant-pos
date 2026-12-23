@@ -22,6 +22,7 @@ import { UomConverterToolbar } from "@/components/inventory/common/uom.converter
 import { CustomerDisplayToolbar } from "@/components/common/customer-display.toolbar.tsx";
 import { SkipFinalPrintToolbar } from "@/components/common/skip-final-print.toolbar.tsx";
 import { CatalogRefreshToolbar } from "@/components/common/catalog-refresh.toolbar.tsx";
+import { InboxToolbarButton } from "@/components/notifications/inbox-sidebar.tsx";
 
 /** Must match `html[data-app-toolbar='1'] { --app-toolbar-h }` in app.scss. */
 export const APP_TOOLBAR_HEIGHT = "3.5rem";
@@ -247,8 +248,8 @@ export function AppToolbar() {
       </div>
       <div className="relative flex items-center gap-1 shrink-0">
         <SkipFinalPrintToolbar />
-        <CustomerDisplayToolbar />
         <UomConverterToolbar />
+        <CustomerDisplayToolbar />
         <CatalogRefreshToolbar />
         {/* AI assistant trigger portals here (between converter and sync indicator). */}
         <div
@@ -259,6 +260,7 @@ export function AppToolbar() {
         {showConflicts && (
           <SyncConflictPanel onChanged={() => setSync(getSyncStatus())} />
         )}
+        <InboxToolbarButton />
         <button
           type="button"
           title={title}

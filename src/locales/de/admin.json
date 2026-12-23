@@ -25,7 +25,8 @@
     "ariaLabel": "Verwaltungsregisterkarten",
     "securityAlerts": "Sicherheitswarnungen",
     "catalogPublish": "Katalog veröffentlichen",
-    "availability": "Verfügbarkeit"
+    "availability": "Verfügbarkeit",
+    "automationRules": "Automatisierungsregeln"
   },
   "columns": {
     "photo": "Foto",
@@ -108,7 +109,10 @@
     "available": "Verfügbar",
     "availableQty": "Verkaufslimit",
     "extraBarcodes": "Weitere Barcodes",
-    "askQuantity": "Menge abfragen"
+    "askQuantity": "Menge abfragen",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp"
   },
   "entities": {
     "dish": "Gericht",
@@ -169,7 +173,8 @@
     "smartImportModifierGroups": "Modifiergruppen KI-Import",
     "smartImportMenuStructure": "KI-Import Menüstruktur",
     "syncDishCosts": "Kosten aus Artikeln aktualisieren",
-    "menuTree": "Menübaum"
+    "menuTree": "Menübaum",
+    "automationRule": "Automatisierungsregel"
   },
   "delete": {
     "dish": "Artikel {{name}} löschen",
@@ -189,7 +194,8 @@
     "tax": "Steuer {{name}} löschen",
     "user": "Benutzer {{name}} löschen",
     "role": "Rolle {{name}} löschen",
-    "shift": "Schicht {{name}} löschen"
+    "shift": "Schicht {{name}} löschen",
+    "automationRule": "Automatisierungsregel {{name}} löschen"
   },
   "forms": {
     "createDish": "Neues Gericht erstellen",
@@ -858,7 +864,12 @@
       "settings.backup": "Einstellungssicherung",
       "settings.restore": "Einstellungen wiederherstellen",
       "settings.database": "Datenbanksicherung",
-      "settings.customer_display": "Kundendisplay"
+      "settings.customer_display": "Kundendisplay",
+      "admin.automation_rules": "Automatisierungsregeln",
+      "admin.automation_rules.create": "Automatisierungsregeln erstellen",
+      "admin.automation_rules.update": "Automatisierungsregeln aktualisieren",
+      "admin.automation_rules.delete": "Automatisierungsregeln löschen",
+      "admin.automation_rules.run": "Automatisierungsregeln ausführen"
     }
   },
   "discountEngine": {
@@ -1039,7 +1050,8 @@
     "hideDetails": "▼ Details ausblenden",
     "showDetails": "▶ Details anzeigen",
     "badgeTooltip": "{{count}} offene kritische Warnung(en)",
-    "badgeTooltipPlural": "{{count}} offene kritische Warnungen"
+    "badgeTooltipPlural": "{{count}} offene kritische Warnungen",
+    "acknowledged": "Warnung bestätigt"
   },
   "catalogPublish": {
     "noAccess": "Sie benötigen die Berechtigung „Katalog veröffentlichen“ für diesen Bildschirm.",
@@ -1236,5 +1248,71 @@
       "address": "Adresse",
       "ok": "Wenn Sie das lesen können, ist der Drucker verbunden."
     }
+  },
+  "automationRules": {
+    "entity": "Automatisierungsregel",
+    "trigger": "Auslöser",
+    "triggerSchedule": "Zeitplan",
+    "triggerEvent": "Ereignis",
+    "scheduleTime": "Uhrzeit",
+    "scheduleDays": "Tage",
+    "scheduleTimeRequired": "Uhrzeit ist erforderlich",
+    "eventName": "Ereignis",
+    "eventRequired": "Ereignis auswählen",
+    "largeDiscountOnly": "Nur große Rabatte",
+    "when": "Wann",
+    "events": {
+      "order_void": "Bestellung storniert",
+      "order_refund": "Bestellung erstattet",
+      "order_discount": "Bestellrabatt"
+    },
+    "action": "Aktion",
+    "channels": "Kanäle",
+    "recipientUsers": "Empfänger",
+    "recipientRoles": "Empfängerrollen",
+    "message": "Nachricht",
+    "prompt": "Prompt",
+    "runNow": "Jetzt ausführen",
+    "running": "Regel wird ausgeführt…",
+    "notFound": "Regel nicht gefunden",
+    "create": "Automatisierungsregel erstellen",
+    "update": "{{name}} aktualisieren",
+    "recipientsRequired": "Mindestens einen Benutzer oder eine Rolle wählen",
+    "messageRequired": "Nachricht ist für Send message erforderlich",
+    "promptRequired": "Für eine eigene Prompt-Aktion ist ein Prompt erforderlich",
+    "promptCheckRequired": "Prüfen Sie den Prompt und die Vorschau, bevor Sie speichern",
+    "checkPrompt": "Prompt prüfen",
+    "checkingPrompt": "Prompt wird geprüft…",
+    "promptCheckPassed": "Prompt-Prüfung bestanden",
+    "promptPreview": "Prompt-Vorschau",
+    "promptReadOnly": "Eigene Automatisierungs-Prompts sind schreibgeschützt und dürfen keine Änderungen vorschlagen",
+    "promptAiRequired": "Kashif-Zugriff ist erforderlich, um einen eigenen Prompt zu prüfen oder auszuführen",
+    "promptEmptyAnswer": "Die Prompt-Prüfung hat eine leere Antwort geliefert",
+    "runSuccess": "{{delivered}} zugestellt, {{skipped}} übersprungen",
+    "actions": {
+      "send_sales_snapshot": "Verkaufsübersicht senden",
+      "send_message": "Nachricht senden",
+      "run_prompt": "Eigener Prompt",
+      "propose_write": "Schreiben vorschlagen"
+    },
+    "channelOptions": {
+      "in_app": "In-App",
+      "email": "E-Mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "promptWritePreview": "{{tool}} mit {{count}} Datensatz/Datensätzen vorgeschlagen. Nichts wird gespeichert, bis ein Empfänger bestätigt.",
+    "smtpRequired": "E-Mail ist nicht konfiguriert",
+    "smsRequired": "SMS ist nicht konfiguriert",
+    "whatsappRequired": "WhatsApp ist nicht konfiguriert"
   }
 }

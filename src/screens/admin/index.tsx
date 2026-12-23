@@ -17,7 +17,7 @@ import { AdminOrderTypes } from "@/components/settings/order_types";
 import { AdminPaymentTypes } from "@/components/settings/payment_types";
 import { AdminTaxes } from "@/components/settings/taxes";
 import { AdminUsers } from "@/components/settings/users";
-import { SecurityAlertsPanel } from "@/components/admin/security-alerts";
+import { AdminAutomationRules } from "@/components/settings/automation_rules";
 import { CatalogPublishPanel } from "@/components/settings/catalog_publish";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {AdminMenus} from "@/components/settings/menu";
@@ -52,7 +52,7 @@ const BASE_ADMIN_TAB_KEYS = [
   'extras',
   'taxes',
   'users',
-  'security_alerts',
+  'automation_rules',
 ] as const;
 
 type BaseAdminTabKey = (typeof BASE_ADMIN_TAB_KEYS)[number];
@@ -82,7 +82,7 @@ const TAB_I18N_KEYS: Record<AdminTabKey, string> = {
   extras: 'tabs.extras',
   taxes: 'tabs.taxes',
   users: 'tabs.users',
-  security_alerts: 'tabs.securityAlerts',
+  automation_rules: 'tabs.automationRules',
   catalog_publish: 'tabs.catalogPublish',
 };
 
@@ -108,7 +108,7 @@ const ADMIN_TAB_MODULES: Record<AdminTabKey, string> = {
   extras: 'admin.extras',
   taxes: 'admin.taxes',
   users: 'admin.users',
-  security_alerts: 'admin.security_alerts',
+  automation_rules: 'admin.automation_rules',
   catalog_publish: 'admin.catalog_publish',
 };
 
@@ -145,7 +145,7 @@ export const Admin = () => {
       extras: { component: <AdminExtras/>, title: t('tabs.extras') },
       taxes: { component: <AdminTaxes/>, title: t('tabs.taxes') },
       users: { component: <AdminUsers/>, title: t('tabs.users') },
-      security_alerts: { component: <SecurityAlertsPanel/>, title: t('tabs.securityAlerts') },
+      automation_rules: { component: <AdminAutomationRules/>, title: t('tabs.automationRules') },
       catalog_publish: { component: <CatalogPublishPanel/>, title: t('tabs.catalogPublish') },
     };
     return filterPagesByBuildModule(all, ADMIN_TAB_BUILD_MODULES);

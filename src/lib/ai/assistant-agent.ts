@@ -98,6 +98,8 @@ export type AssistantAgentOptions = {
    * (name, role, shift, linked HR employee). Prefer formatAssistantUserContext().
    */
   userContextBlock?: string | null;
+  /** When false, write/propose tools are omitted. Defaults to true. */
+  includeWrite?: boolean;
 };
 
 export type AssistantAgentResult =
@@ -119,13 +121,14 @@ type ResolvedToolset = {
 const resolveToolset = (
   prompt: string,
   allowedModules: string[],
-  options: {deepResearch?: boolean; task?: AiTask} = {},
+  options: {deepResearch?: boolean; task?: AiTask; includeWrite?: boolean} = {},
 ): ResolvedToolset => {
   const task = options.task ?? (options.deepResearch ? "analysis" : "reporting");
   const compact = options.deepResearch ? false : isLocalAiReportCompactMode(task);
   const {tools, domains} = selectAssistantToolsForPrompt(prompt, allowedModules, {
     compact,
     deepResearch: options.deepResearch,
+    includeWrite: options.includeWrite,
   });
   return {tools, domains, compact};
 };
@@ -298,6 +301,7 @@ export async function runAiAssistantAgent(
   const {tools, domains, compact} = resolveToolset(trimmed, options.allowedModules, {
     deepResearch,
     task,
+    includeWrite: options.includeWrite,
   });
   const writeToolNames = tools
     .map(tool => tool.function.name)
@@ -460,6 +464,7 @@ export async function resumeAiAssistantAgent(
   const {tools} = resolveToolset(prompt, options.allowedModules, {
     deepResearch: options.deepResearch,
     task: options.task,
+    includeWrite: options.includeWrite,
   });
 
   const content = outcome.confirmed

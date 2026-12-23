@@ -114,5 +114,102 @@
   "kraItemOverridesDirty": "sin guardar",
   "kraItemClsCd": "Código de clase de artículo",
   "kraTaxTyCd": "Tipo de impuesto (A–E)",
-  "kraItemClsCdPlaceholder": "Valor del proveedor"
+  "kraItemClsCdPlaceholder": "Valor del proveedor",
+  "smtp": {
+    "title": "Correo de notificaciones (SMTP)",
+    "help": "Se usa para enviar correos de reglas. La contraseña solo se guarda en el servidor API. El puerto 587 usa STARTTLS; el 465 usa SSL.",
+    "host": "Host SMTP",
+    "port": "Puerto",
+    "username": "Usuario",
+    "password": "Contraseña",
+    "passwordKeep": "Contraseña (dejar en blanco para conservar)",
+    "from": "Dirección de envío",
+    "secure": "Usar TLS",
+    "save": "Guardar SMTP",
+    "saved": "Ajustes SMTP guardados",
+    "testTo": "Enviar prueba a",
+    "test": "Enviar prueba",
+    "testSent": "Correo de prueba enviado"
+  },
+  "twilio": {
+    "accountSid": "SID de cuenta",
+    "authToken": "Token de autenticación",
+    "authTokenKeep": "Token (déjelo en blanco para conservar)"
+  },
+  "twilioSms": {
+    "title": "SMS de notificaciones (Twilio)",
+    "help": "Se usa para SMS de reglas. El token se guarda solo en el servidor API.",
+    "from": "Número de origen SMS",
+    "save": "Guardar Twilio SMS",
+    "saved": "Ajustes de Twilio SMS guardados",
+    "testTo": "Enviar SMS de prueba a",
+    "test": "Enviar SMS de prueba",
+    "testSent": "SMS de prueba enviado"
+  },
+  "twilioWhatsapp": {
+    "title": "WhatsApp de notificaciones (Twilio)",
+    "help": "Se usa para WhatsApp de reglas. El token se guarda solo en el servidor API.",
+    "from": "Número de origen WhatsApp",
+    "save": "Guardar Twilio WhatsApp",
+    "saved": "Ajustes de Twilio WhatsApp guardados",
+    "testTo": "Enviar WhatsApp de prueba a",
+    "test": "Enviar WhatsApp de prueba",
+    "testSent": "WhatsApp de prueba enviado"
+  },
+  "channel": {
+    "provider": "Proveedor",
+    "from": "Número de origen",
+    "apiKey": "Clave API",
+    "apiSecret": "Secreto API",
+    "apiSecretKeep": "Secreto API (déjelo en blanco para conservarlo)",
+    "accessKey": "Clave de acceso",
+    "accessKeyKeep": "Clave de acceso (déjela en blanco para conservarla)",
+    "phoneNumberId": "ID del número de teléfono",
+    "wabaId": "ID de cuenta de WhatsApp Business",
+    "accessToken": "Token de acceso",
+    "accessTokenKeep": "Token de acceso (déjelo en blanco para conservarlo)",
+    "url": "URL HTTPS",
+    "method": "Método",
+    "authHeader": "Encabezado de autenticación",
+    "authToken": "Token de autenticación",
+    "extraHeaders": "Encabezados extra (JSON)",
+    "bodyTemplate": "Plantilla del cuerpo",
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "meta": "Meta WhatsApp Cloud API",
+      "custom": "Personalizado"
+    },
+    "email": {
+      "title": "Correo de notificación",
+      "help": "Se usa para enviar correos de reglas de automatización. Los secretos permanecen en el servidor API.",
+      "save": "Guardar correo",
+      "saved": "Ajustes de correo guardados",
+      "testTo": "Enviar prueba a",
+      "test": "Enviar prueba",
+      "testSent": "Correo de prueba enviado"
+    },
+    "sms": {
+      "title": "SMS de notificación",
+      "help": "Se usa para enviar SMS de reglas de automatización. Los secretos permanecen en el servidor API.",
+      "save": "Guardar SMS",
+      "saved": "Ajustes de SMS guardados",
+      "testTo": "Enviar SMS de prueba a",
+      "test": "Enviar SMS de prueba",
+      "testSent": "SMS de prueba enviado"
+    },
+    "whatsapp": {
+      "title": "WhatsApp de notificación",
+      "help": "Se usa para enviar WhatsApp de reglas de automatización. Los secretos permanecen en el servidor API.",
+      "save": "Guardar WhatsApp",
+      "saved": "Ajustes de WhatsApp guardados",
+      "testTo": "Enviar WhatsApp de prueba a",
+      "test": "Enviar WhatsApp de prueba",
+      "testSent": "WhatsApp de prueba enviado"
+    }
+  }
 }

@@ -133,6 +133,8 @@ export const AI_REPORT_TOOL_CATEGORIES: Record<AiReportToolDomain | "core", read
     "list_roles",
     "get_role_detail",
     "list_shifts",
+    "list_automation_rules",
+    "get_automation_rule",
   ],
 };
 
