@@ -2,7 +2,7 @@
 
 const { getClient } = require('../../lib/surreal-client');
 const { encrypt, decrypt } = require('../integrations/shared/token.crypto');
-const { normalizeHttpsUrl } = require('./safe-url');
+const { normalizeHttpsUrl, normalizeLanHttpUrl, assertLanHttpUrl } = require('./safe-url');
 
 const CHANNEL_KEYS = {
   email: 'notification_email',
@@ -11,7 +11,7 @@ const CHANNEL_KEYS = {
 };
 
 const EMAIL_PROVIDERS = new Set(['smtp', 'gmail', 'outlook']);
-const SMS_PROVIDERS = new Set(['twilio', 'vonage', 'messagebird', 'custom']);
+const SMS_PROVIDERS = new Set(['twilio', 'vonage', 'messagebird', 'android', 'custom']);
 const WHATSAPP_PROVIDERS = new Set(['twilio', 'meta', 'custom']);
 
 const EMAIL_PRESETS = {
@@ -178,6 +178,15 @@ function smsPublic(values = {}) {
       hasAccessKey: Boolean(values.accessKey),
     };
   }
+  if (provider === 'android') {
+    const url = String(values.url || '').trim();
+    return {
+      ...base,
+      url,
+      configured: Boolean(url && values.authToken),
+      hasAuthToken: Boolean(values.authToken),
+    };
+  }
   const url = String(values.url || '').trim();
   return {
     ...base,
@@ -247,6 +256,9 @@ function transportConfig(channel, values = {}) {
   if (pub.provider === 'messagebird') {
     return { ...pub, accessKey: decryptField(values.accessKey) };
   }
+  if (pub.provider === 'android') {
+    return { ...pub, authToken: decryptField(values.authToken) };
+  }
   if (pub.provider === 'meta') {
     return { ...pub, accessToken: decryptField(values.accessToken) };
   }
@@ -286,6 +298,10 @@ function nextSmsValues(input, prev) {
     next.apiSecret = keepSecret(input.apiSecret, same ? prev.apiSecret : '');
   } else if (provider === 'messagebird') {
     next.accessKey = keepSecret(input.accessKey, same ? prev.accessKey : '');
+  } else if (provider === 'android') {
+    const url = String(input.url ?? (same ? prev.url : '') ?? '').trim();
+    next.url = url ? normalizeLanHttpUrl(url) : '';
+    next.authToken = keepSecret(input.authToken, same ? prev.authToken : '');
   } else {
     const url = String(input.url ?? (same ? prev.url : '') ?? '').trim();
     if (url) normalizeHttpsUrl(url);
@@ -357,6 +373,9 @@ async function saveChannelConfig(channel, input) {
   if (channel === 'email') next = nextEmailValues(input || {}, prev);
   else if (channel === 'sms') next = nextSmsValues(input || {}, prev);
   else next = nextWhatsappValues(input || {}, prev);
+  if (channel === 'sms' && next.provider === 'android' && next.url) {
+    next.url = await assertLanHttpUrl(next.url);
+  }
   await saveSetting(CHANNEL_KEYS[channel], next);
   return publicConfig(channel, next);
 }

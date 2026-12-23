@@ -97,6 +97,7 @@ export const createJournalFromDraft = async (
     idempotency_key: draft.idempotencyKey,
     generated_at: draft.generatedAt ? new Date(draft.generatedAt) : nowSurrealDateTime(),
     generated_by: draft.generatedBy ?? null,
+    updated_at: nowSurrealDateTime(),
   });
 
   const entry = asRecordArray<{ id: unknown }>(inserted)[0];
@@ -161,7 +162,7 @@ export const publishJournalEntry = async (
   entryId: string,
   manager?: ManagerLike
 ): Promise<void> => {
-  await db.merge(toRecordId(entryId), { status: 'posted' });
+  await db.merge(toRecordId(entryId), { status: 'posted', updated_at: nowSurrealDateTime() });
   await publishJournalPosted(manager, { entryId });
   await entityAfterWrite({
     manager,

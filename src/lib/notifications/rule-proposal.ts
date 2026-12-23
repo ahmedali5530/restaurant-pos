@@ -8,6 +8,7 @@ import {
   userDisplayName,
   userMatchesRecipientToken,
 } from "@/lib/notifications/rule-recipients.ts";
+import {AUTOMATION_EVENT_LIST, AUTOMATION_EVENT_NAME_SET} from "@/lib/notifications/automation-events.ts";
 
 const splitList = (value: unknown): string[] => {
   if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean);
@@ -115,12 +116,12 @@ export async function annotateAutomationRuleProposal(
       });
     }
     const eventName = String(record.values.event_name ?? "").trim();
-    if (triggerType === "event" && !["order_void", "order_refund", "order_discount"].includes(eventName)) {
+    if (triggerType === "event" && !AUTOMATION_EVENT_NAME_SET.has(eventName)) {
       record.issues.push({
         field: "event_name",
         code: "required",
         severity: "error",
-        message: "event_name must be order_void, order_refund, or order_discount",
+        message: `event_name must be one of: ${AUTOMATION_EVENT_LIST}`,
       });
     }
     const largeOnly = record.values.event_large_discount_only;

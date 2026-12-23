@@ -36,6 +36,7 @@ import {
 import type { AssistantDbClient } from "@/lib/ai/assistant-agent.ts";
 import { AiMarkdown } from "@/components/reports/ai/ai.markdown.tsx";
 import { fetchChannelConfig } from "@/lib/notifications/channel.client.ts";
+import { AUTOMATION_EVENT_NAMES } from "@/lib/notifications/automation-events.ts";
 
 type Option = { label: string; value: string };
 
@@ -67,7 +68,7 @@ const validationSchema = yup.object({
 });
 
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-const EVENT_NAMES = ["order_void", "order_refund", "order_discount"];
+const EVENT_NAMES = [...AUTOMATION_EVENT_NAMES];
 
 const splitValues = (options?: Option[]) => (options ?? []).map((item) => String(item.value)).filter(Boolean);
 

@@ -1528,7 +1528,7 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
           {name: "trigger_type", type: "string", description: "schedule or event"},
           {name: "schedule_time", type: "string", description: "HH:mm; required for schedule"},
           {name: "schedule_days", type: "string[]"},
-          {name: "event_name", type: "string", description: "order_void, order_refund, or order_discount"},
+          {name: "event_name", type: "string", description: "order_void, order_refund, order_discount, OrderCancelled, OrderCreated, SaleCompleted, InvoiceCreated, PaymentCompleted, CustomerCreated, DayClosed, PurchaseReceived, PurchaseReturned, WasteRecorded, InventoryAdjusted, InventoryDocumentAdjusted, InventoryIssued, IssueReturned, InventoryTransferred, ProductionCompleted, InventoryPosted, InventoryReversed, StockCountCompleted, PayrollPosted, JournalPosted, JournalReversed, clock_in, clock_out, or new_employee"},
           {name: "event_large_discount_only", type: "boolean", description: "Only for order_discount events"},
           {name: "action", type: "string", requiredOnCreate: true, description: "send_sales_snapshot, send_message, run_prompt, or propose_write"},
           {name: "channels", type: "string[]", requiredOnCreate: true, description: "in_app, email, sms, and/or whatsapp"},

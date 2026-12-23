@@ -171,6 +171,10 @@
     "authToken": "Token di autenticazione",
     "extraHeaders": "Header extra (JSON)",
     "bodyTemplate": "Modello del corpo",
+    "gatewayUrl": "URL della rete locale",
+    "androidApiKey": "Chiave API",
+    "androidApiKeyKeep": "Chiave API (lascia vuoto per mantenerla)",
+    "androidHelp": "Invia SMS tramite l’app Android POSR usando la SIM del telefono. Copia l’URL della rete locale e la chiave API dal telefono. È previsto HTTP sulla rete locale.",
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -178,6 +182,7 @@
       "twilio": "Twilio",
       "vonage": "Vonage",
       "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
       "custom": "Personalizzato"
     },

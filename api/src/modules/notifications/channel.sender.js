@@ -1,7 +1,7 @@
 'use strict';
 
 const { getChannelTransportConfig } = require('./channel.store');
-const { assertPublicHttpsUrl } = require('./safe-url');
+const { assertPublicHttpsUrl, assertLanHttpUrl } = require('./safe-url');
 
 function normalizePhone(value) {
   return String(value || '').trim().replace(/[\s()-]/g, '');
@@ -136,6 +136,35 @@ function applyTemplate(template, vars) {
   return String(template || '').replace(/\{\{\s*(to|body|from)\s*\}\}/g, (_, key) => String(vars[key] ?? ''));
 }
 
+async function sendAndroid({ config, to, body }) {
+  const destination = normalizePhone(to);
+  if (!destination) throw httpError('Missing destination number', 400);
+  const message = String(body || '').trim();
+  if (!message) throw httpError('Missing SMS body', 400);
+  const key = String(config.authToken || '').trim().replace(/^Bearer\s+/i, '');
+  if (!key) throw httpError('POSR SMS Gateway API key is not configured', 400);
+  const origin = await assertLanHttpUrl(config.url);
+  const response = await fetch(`${origin}/api/sms/send`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      to: destination,
+      message,
+    }),
+    redirect: 'error',
+  });
+  const { payload, text } = await readResponse(response);
+  if (!response.ok || payload.success === false) {
+    const detail = payload.error || payload.message || text.slice(0, 300);
+    const status = response.status >= 400 && response.status < 500 ? 400 : 502;
+    throw httpError(detail || `POSR SMS Gateway request failed (${response.status})`, status);
+  }
+  return { sid: payload.messageId || null, to: destination };
+}
+
 async function sendCustom({ config, to, body }) {
   const destination = normalizePhone(to);
   if (!destination) throw httpError('Missing destination number', 400);
@@ -187,6 +216,7 @@ async function sendChannelMessage({ channel, to, body }) {
   if (config.provider === 'twilio') return sendTwilio({ config, to, body, channel });
   if (channel === 'sms' && config.provider === 'vonage') return sendVonage({ config, to, body });
   if (channel === 'sms' && config.provider === 'messagebird') return sendMessageBird({ config, to, body });
+  if (channel === 'sms' && config.provider === 'android') return sendAndroid({ config, to, body });
   if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body });
   if (config.provider === 'custom') return sendCustom({ config, to, body });
   throw httpError(`Unsupported ${channel} provider`, 400);

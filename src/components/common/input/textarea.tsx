@@ -1,4 +1,4 @@
-import {ChangeEvent, forwardRef, HTMLProps, Ref, useCallback, useEffect, useRef, useState} from "react";
+import {ChangeEvent, forwardRef, HTMLProps, Ref, useCallback, useEffect, useId, useRef, useState} from "react";
 import { cn } from "@/lib/utils.ts";
 import {VirtualKeyboard} from "@/components/common/input/virtual.keyboard.tsx";
 import {useAtom} from "jotai";
@@ -12,7 +12,9 @@ interface InputProps extends HTMLProps<HTMLTextAreaElement>{
 export const Textarea = forwardRef((
   props: InputProps, ref: Ref<HTMLTextAreaElement>
 ) => {
-  const {enableKeyboard = true, ...rest} = props;
+  const {enableKeyboard = true, label, id: providedId, ...rest} = props;
+  const generatedId = useId();
+  const id = providedId ?? generatedId;
 
   const [showKeyboard, setShowKeyboard] = useState(false);
   const [keyboardValue, setKeyboardValue] = useState((props.value as any)?.toString?.() || '');
@@ -73,8 +75,10 @@ export const Textarea = forwardRef((
 
   return (
     <>
+      {label && <label htmlFor={id} className="form-label">{label}</label>}
       <textarea
         {...rest}
+        id={id}
         className={
           cn(
             'form-control mousetrap',

@@ -10,12 +10,16 @@ const {
   asDate,
   zonedParts,
   scheduleSlotKey,
-  compareCursor,
 } = require('./helpers');
 const { deliverRule, isLargeDiscount } = require('./delivery');
+const {
+  EVENT_SOURCES,
+  loadNewSourceRows,
+  expandSourceEvents,
+  rowStamp,
+} = require('./events');
 
 const TICK_MS = 30_000;
-const EVENT_TABLES = ['order_void', 'order_refund', 'order_discount'];
 const BATCH_LIMIT = 100;
 
 let timer = null;
@@ -115,27 +119,13 @@ async function saveCursor(tableName, lastCreatedAt, lastId) {
 
 async function seedCursorsIfNeeded() {
   const now = nowDate();
-  for (const tableName of EVENT_TABLES) {
-    const existing = await loadCursor(tableName);
+  for (const source of EVENT_SOURCES) {
+    const existing = await loadCursor(source.key);
     if (!existing) {
-      await saveCursor(tableName, now, null);
-      logger.info('automation', `seeded ${tableName} cursor to ${now}`);
+      await saveCursor(source.key, now, null);
+      logger.info('automation', `seeded ${source.key} cursor to ${now}`);
     }
   }
-}
-
-async function loadNewEvents(tableName, cursor) {
-  const db = await getClient();
-  const rows = rowsOf(await db.query(
-    `SELECT * FROM ${tableName}
-     WHERE created_at >= $since
-     ORDER BY created_at ASC
-     LIMIT ${BATCH_LIMIT}`,
-    { since: cursor.last_created_at },
-  ));
-  return rows
-    .filter((row) => compareCursor(row, cursor) > 0)
-    .slice(0, BATCH_LIMIT);
 }
 
 async function eventAlreadyRan(rule, eventId) {
@@ -172,66 +162,79 @@ async function markEventRan(rule, tableName, eventId) {
   }
 }
 
-function ruleMatchesEvent(rule, tableName, event) {
+function ruleMatchesEvent(rule, eventName, event) {
   if (String(rule.trigger_type || '') !== 'event') return false;
-  if (String(rule.event_name || '') !== tableName) return false;
-  if (tableName === 'order_discount' && rule.event_large_discount_only && !isLargeDiscount(event)) {
+  if (String(rule.event_name || '') !== eventName) return false;
+  if (eventName === 'order_discount' && rule.event_large_discount_only && !isLargeDiscount(event.record || event)) {
     return false;
   }
   return true;
+}
+
+async function deliverMatchedRules(eventRules, event) {
+  const eventId = recordId(event.id);
+  for (const rule of eventRules) {
+    if (!ruleMatchesEvent(rule, event.eventName, event)) continue;
+    try {
+      if (await eventAlreadyRan(rule, eventId)) continue;
+      const claimed = await markEventRan(rule, event.eventName, eventId);
+      if (!claimed) continue;
+      await deliverRule(rule, { event });
+      await new Promise((resolve) => setImmediate(resolve));
+      logger.info('automation', `event ${event.eventName} ${eventId} delivered ${rule.name}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      logger.error('automation', `event ${eventId} failed ${rule.name}`, message);
+      try {
+        const db = await getClient();
+        await db.query(
+          `CREATE notification_delivery CONTENT {
+            rule: $rule,
+            recipient: none,
+            channel: 'worker',
+            status: 'failed',
+            error: $error,
+            created_at: $created_at
+          }`,
+          { rule: rule.id, error: `${event.eventName} ${eventId}: ${message}`, created_at: nowDate() },
+        );
+      } catch {
+        // Logging must not stop POS.
+      }
+    }
+  }
 }
 
 async function runDueEvents(rules) {
   await seedCursorsIfNeeded();
   const eventRules = rules.filter((rule) => String(rule.trigger_type || '') === 'event');
 
-  for (const tableName of EVENT_TABLES) {
-    const cursor = await loadCursor(tableName);
+  for (const source of EVENT_SOURCES) {
+    const cursor = await loadCursor(source.key);
     if (!cursor) continue;
-    const events = await loadNewEvents(tableName, cursor);
-    if (!events.length) continue;
+    let rows = [];
+    try {
+      rows = await loadNewSourceRows(source, cursor, BATCH_LIMIT);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      logger.warn('automation', `event source ${source.key} skipped`, message);
+      continue;
+    }
+    if (!rows.length) continue;
 
     let last = cursor;
-    for (const event of events) {
-      const eventId = recordId(event.id);
-      const payload = { ...event, id: event.id, table: tableName };
-      for (const rule of eventRules) {
-        if (!ruleMatchesEvent(rule, tableName, event)) continue;
-        try {
-          if (await eventAlreadyRan(rule, eventId)) continue;
-          const claimed = await markEventRan(rule, tableName, eventId);
-          if (!claimed) continue;
-          await deliverRule(rule, { event: payload });
-          await new Promise((resolve) => setImmediate(resolve));
-          logger.info('automation', `event ${eventId} delivered ${rule.name}`);
-        } catch (error) {
-          const message = error instanceof Error ? error.message : String(error);
-          logger.error('automation', `event ${eventId} failed ${rule.name}`, message);
-          try {
-            const db = await getClient();
-            await db.query(
-              `CREATE notification_delivery CONTENT {
-                rule: $rule,
-                recipient: none,
-                channel: 'worker',
-                status: 'failed',
-                error: $error,
-                created_at: $created_at
-              }`,
-              { rule: rule.id, error: `${eventId}: ${message}`, created_at: nowDate() },
-            );
-          } catch {
-            // Logging must not stop POS.
-          }
-        }
+    for (const row of rows) {
+      const expanded = await expandSourceEvents(source, row);
+      for (const event of expanded) {
+        await deliverMatchedRules(eventRules, event);
       }
       last = {
-        last_created_at: event.created_at,
-        last_id: eventId,
+        last_created_at: rowStamp(row, source) || row.created_at,
+        last_id: recordId(row.id),
       };
     }
 
-    await saveCursor(tableName, last.last_created_at, last.last_id);
+    await saveCursor(source.key, last.last_created_at, last.last_id);
   }
 }
 

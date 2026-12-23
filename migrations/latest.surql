@@ -419,6 +419,7 @@ DEFINE FIELD lng ON customer TYPE none | float | null PERMISSIONS FULL;
 DEFINE FIELD name ON customer TYPE string PERMISSIONS FULL;
 DEFINE FIELD number ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD OVERWRITE phone ON customer TYPE none | string | null | int PERMISSIONS FULL;
+DEFINE FIELD created_at ON customer TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD points ON customer TYPE none | float | null PERMISSIONS FULL;
 DEFINE FIELD postal_code ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD secondary_address ON customer TYPE none | string | null PERMISSIONS FULL;
@@ -573,6 +574,7 @@ DEFINE FIELD type ON document TYPE none | string | null PERMISSIONS FULL;
 DEFINE TABLE employee TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
 
 DEFINE FIELD cost_center ON employee TYPE none | record<cost_center> | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON employee TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD deleted_at ON employee TYPE none | datetime | null PERMISSIONS FULL;
 DEFINE FIELD department ON employee TYPE none | record<department> | null PERMISSIONS FULL;
 DEFINE FIELD emergency_contact ON employee TYPE any PERMISSIONS FULL;

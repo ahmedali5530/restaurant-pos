@@ -8,6 +8,21 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-23',
+    title: 'POSR SMS Gateway',
+    items: [
+      'SMS settings include POSR SMS Gateway. Enter the phone LAN URL and API key from the Android app. HTTP on the local network is supported.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Automation rules for every business event',
+    items: [
+      'Automation rules can trigger on sales, payments, customers, day close, inventory, payroll, journals, clock in and out, and new employees, as well as voids, refunds, and discounts.',
+      'Event messages include the related order, items, amounts, actor, and reason instead of only a record id.',
+    ],
+  },
+  {
+    date: '2026-12-23',
     title: 'Email, SMS, and WhatsApp channel plugins',
     items: [
       'Integrations lists Email, SMS, and WhatsApp. Each channel picks a provider: SMTP, Gmail, or Outlook for email; Twilio, Vonage, MessageBird, or Custom for SMS; Twilio, Meta WhatsApp Cloud API, or Custom for WhatsApp.',

@@ -174,6 +174,10 @@
     "authToken": "Auth token",
     "extraHeaders": "Extra headers (JSON)",
     "bodyTemplate": "Body template",
+    "gatewayUrl": "LAN URL",
+    "androidApiKey": "API key",
+    "androidApiKeyKeep": "API key (leave blank to keep)",
+    "androidHelp": "Sends SMS through the POSR Android app using the phone SIM. Copy the LAN URL and API key from the phone. HTTP on the local network is expected.",
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -181,6 +185,7 @@
       "twilio": "Twilio",
       "vonage": "Vonage",
       "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
       "custom": "Custom"
     },

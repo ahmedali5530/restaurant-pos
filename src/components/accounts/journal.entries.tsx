@@ -20,6 +20,7 @@ import { StringRecordId } from "surrealdb";
 import { appPage } from "@/store/jotai.ts";
 import { useAtom } from "jotai";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
+import { nowSurrealDateTime } from "@/lib/datetime.ts";
 import {
   emitJournalReversed,
   publishJournalEntry,
@@ -108,6 +109,7 @@ export const JournalEntries = () => {
 
       await db.merge(new StringRecordId(entry.id.toString()), {
         status: 'reversed',
+        updated_at: nowSurrealDateTime(),
       });
 
       await emitJournalReversed(String(entry.id), String(newEntry.id));

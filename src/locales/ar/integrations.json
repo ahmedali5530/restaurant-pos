@@ -174,6 +174,10 @@
     "authToken": "رمز المصادقة",
     "extraHeaders": "ترويسات إضافية (JSON)",
     "bodyTemplate": "قالب المحتوى",
+    "gatewayUrl": "رابط الشبكة المحلية",
+    "androidApiKey": "مفتاح API",
+    "androidApiKeyKeep": "مفتاح API (اتركه فارغًا للإبقاء)",
+    "androidHelp": "يرسل الرسائل عبر تطبيق POSR على أندرويد باستخدام شريحة الهاتف. انسخ رابط الشبكة المحلية ومفتاح API من الهاتف. يُتوقع استخدام HTTP على الشبكة المحلية.",
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -181,6 +185,7 @@
       "twilio": "Twilio",
       "vonage": "Vonage",
       "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
       "custom": "مخصص"
     },

@@ -171,6 +171,10 @@
     "authToken": "Auth-token",
     "extraHeaders": "Extra headers (JSON)",
     "bodyTemplate": "Body-sjabloon",
+    "gatewayUrl": "LAN-URL",
+    "androidApiKey": "API-sleutel",
+    "androidApiKeyKeep": "API-sleutel (leeg laten om te behouden)",
+    "androidHelp": "Verstuurt sms via de POSR Android-app met de simkaart van de telefoon. Kopieer de LAN-URL en API-sleutel van de telefoon. HTTP op het lokale netwerk is bedoeld.",
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -178,6 +182,7 @@
       "twilio": "Twilio",
       "vonage": "Vonage",
       "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
       "custom": "Aangepast"
     },

@@ -6,6 +6,7 @@ const { sendMail } = require('../notifications/mailer');
 const { sendSms, sendWhatsapp, normalizePhone } = require('../notifications/channel.sender');
 const { runKashifPrompt } = require('./kashif-runner');
 const { loadAuthorModules } = require('./kashif-permissions');
+const { loadEventSummary } = require('./events');
 const {
   rowsOf,
   recordId,
@@ -192,58 +193,17 @@ async function buildSalesSnapshotText() {
   ].filter(Boolean).join('\n');
 }
 
-function eventLine(event) {
-  if (!event) return '';
-  const id = recordId(event.id);
-  if (event.table === 'order_void') {
-    return `Void ${id}: ${event.reason || 'no reason'} (qty ${event.quantity ?? 1})`;
-  }
-  if (event.table === 'order_refund') {
-    return `Refund ${id}: ${event.reason || 'no reason'}`;
-  }
-  if (event.table === 'order_discount') {
-    const detail = event.applied_rate != null ? `${event.applied_rate}%` : String(event.applied_amount ?? '');
-    return `Discount ${id}: ${event.name || 'discount'} ${detail}`.trim();
-  }
-  return `Event ${id}`;
-}
-
-async function loadEventFact(event) {
-  if (!event?.id) return '';
-  const db = await getClient();
-  const rows = rowsOf(await db.query(`SELECT * FROM $id FETCH order, items, items.item`, { id: event.id }));
-  const row = rows[0] || event;
-  return JSON.stringify({
-    table: event.table,
-    id: recordId(row.id || event.id),
-    created_at: row.created_at,
-    reason: row.reason ?? null,
-    quantity: row.quantity ?? null,
-    name: row.name ?? null,
-    applied_rate: row.applied_rate ?? null,
-    applied_amount: row.applied_amount ?? null,
-    order: recordId(row.order) || null,
-    items: (row.items || []).map((item) => ({
-      id: recordId(item?.id || item),
-      name: itemName(item),
-      quantity: item?.quantity ?? null,
-      price: item?.price ?? null,
-    })),
-  }, null, 2);
-}
-
-async function runServerPrompt(rule, { event, includeWrite } = {}) {
+async function runServerPrompt(rule, { event, includeWrite, eventFacts } = {}) {
   const trimmed = String(rule.prompt ?? '').trim();
   if (!trimmed) {
     throw new Error('prompt is required for run_prompt');
   }
   const allowedModules = await loadAuthorModules(rule.created_by);
-  const eventFacts = event ? await loadEventFact(event) : '';
   const result = await runKashifPrompt(trimmed, {
     allowedModules,
     createdBy: rule.created_by,
     includeWrite: Boolean(includeWrite),
-    eventFacts,
+    eventFacts: eventFacts || '',
   });
   if (result.type === 'write_proposal') {
     if (!includeWrite) {
@@ -272,15 +232,21 @@ async function deliverRule(rule, { event } = {}) {
   const snapshotText = rule.action === 'send_sales_snapshot'
     ? await buildSalesSnapshotText()
     : '';
+  const eventSummary = event?.id ? await loadEventSummary(event) : null;
+  const eventText = eventSummary?.text || '';
+  const eventFacts = eventSummary
+    ? [eventSummary.text, eventSummary.json].filter(Boolean).join('\n\n')
+    : '';
 
   if (rule.action === 'send_sales_snapshot') {
     title = `${rule.name}: sales snapshot`;
-    body = snapshotText;
+    body = [snapshotText, eventText].filter(Boolean).join('\n\n');
   } else if (rule.action === 'run_prompt' || rule.action === 'propose_write') {
     title = `${rule.name}: custom prompt`;
     const result = await runServerPrompt(rule, {
       event,
       includeWrite: rule.action === 'propose_write',
+      eventFacts,
     });
     if (result.type === 'write_proposal') {
       body = result.answer;
@@ -295,8 +261,7 @@ async function deliverRule(rule, { event } = {}) {
     }
   } else if (rule.action === 'send_message') {
     title = rule.name;
-    const line = eventLine(event);
-    body = [String(rule.message ?? '').trim(), line].filter(Boolean).join('\n');
+    body = [String(rule.message ?? '').trim(), eventText].filter(Boolean).join('\n');
   } else {
     throw new Error(`Unsupported action: ${rule.action}`);
   }

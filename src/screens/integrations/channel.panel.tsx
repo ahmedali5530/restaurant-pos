@@ -63,6 +63,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
         { label: t("channel.providers.twilio"), value: "twilio" },
         { label: t("channel.providers.vonage"), value: "vonage" },
         { label: t("channel.providers.messagebird"), value: "messagebird" },
+        { label: t("channel.providers.android"), value: "android" },
         { label: t("channel.providers.custom"), value: "custom" },
       ];
     }
@@ -132,6 +133,11 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
           Object.assign(payload, { apiKey, apiSecret: apiSecret.trim() || undefined });
         } else if (provider === "messagebird") {
           Object.assign(payload, { accessKey: accessKey.trim() || undefined });
+        } else if (provider === "android") {
+          Object.assign(payload, {
+            url,
+            authToken: authToken.trim() || undefined,
+          });
         } else if (provider === "meta") {
           Object.assign(payload, {
             phoneNumberId,
@@ -276,6 +282,29 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
             </div>
           </>
         )}
+        {channel === "sms" && provider === "android" && (
+          <>
+            <div className="md:col-span-2">
+              <p className="text-sm text-muted">{t("channel.androidHelp")}</p>
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                label={t("channel.gatewayUrl")}
+                placeholder="http://192.168.100.20:8080"
+                value={url}
+                onChange={(event) => setUrl(event.target.value)}
+              />
+            </div>
+            <div className="md:col-span-2">
+              <Input
+                type="password"
+                label={secretKeep(config?.hasAuthToken, "channel.androidApiKeyKeep", "channel.androidApiKey")}
+                value={authToken}
+                onChange={(event) => setAuthToken(event.target.value)}
+              />
+            </div>
+          </>
+        )}
         {channel === "whatsapp" && provider === "meta" && (
           <>
             <div>
@@ -320,6 +349,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
               <Textarea
                 label={t("channel.extraHeaders")}
                 value={extraHeaders}
+                enableKeyboard={false}
                 onChange={(event) => setExtraHeaders((event.target as HTMLTextAreaElement).value)}
               />
             </div>
@@ -327,6 +357,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
               <Textarea
                 label={t("channel.bodyTemplate")}
                 value={bodyTemplate}
+                enableKeyboard={false}
                 onChange={(event) => setBodyTemplate((event.target as HTMLTextAreaElement).value)}
               />
             </div>

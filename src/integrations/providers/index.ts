@@ -34,7 +34,7 @@ export const PROVIDER_CATALOG: Record<string, ProviderFactory> = {
     name: 'sms',
     displayName: 'SMS',
     feature: 'sms',
-    documentation: 'Sends automation-rule SMS. Choose Twilio, Vonage, MessageBird, or a custom HTTPS provider.',
+    documentation: 'Sends automation-rule SMS. Choose Twilio, Vonage, MessageBird, POSR SMS Gateway, or a custom HTTPS provider.',
     missingMessage: 'SMS is not configured',
   }),
   [WHATSAPP_PROVIDER_ID]: () => createChannelProvider({

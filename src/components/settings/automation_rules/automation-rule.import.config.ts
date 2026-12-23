@@ -8,6 +8,7 @@ import {annotateAutomationRuleProposal} from "@/lib/notifications/rule-proposal.
 import {resolveRecipientRoleIds, resolveRecipientUserIds} from "@/lib/notifications/rule-recipients.ts";
 import {permanentlyDeleteAutomationRule} from "@/lib/notifications/delete-rule.ts";
 import {fetchChannelConfig} from "@/lib/notifications/channel.client.ts";
+import {AUTOMATION_EVENT_LIST, AUTOMATION_EVENT_NAME_SET} from "@/lib/notifications/automation-events.ts";
 
 const splitList = (value: unknown): string[] => {
   if (Array.isArray(value)) {
@@ -22,7 +23,7 @@ const splitList = (value: unknown): string[] => {
 const ALLOWED_CHANNELS = new Set(["in_app", "email", "sms", "whatsapp"]);
 const ALLOWED_ACTIONS = new Set(["send_sales_snapshot", "send_message", "run_prompt", "propose_write"]);
 const ALLOWED_TRIGGERS = new Set(["schedule", "event"]);
-const ALLOWED_EVENTS = new Set(["order_void", "order_refund", "order_discount"]);
+const ALLOWED_EVENTS = AUTOMATION_EVENT_NAME_SET;
 
 export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: TFunc}): ImportConfiguration {
   const fields: ImportField[] = [
@@ -51,7 +52,7 @@ export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: 
     defaultMode: "create",
     db,
     extractionInstructions:
-      "Extract automation rules with name, trigger_type schedule or event. Schedule rules need schedule_time HH:mm and optional schedule_days. Event rules need event_name order_void, order_refund, or order_discount; event_large_discount_only is optional for discounts. Action send_sales_snapshot, send_message, run_prompt, or propose_write. Channels in_app, email, sms, and/or whatsapp. Recipient user ids or names, optional recipient role ids or names. Recipients are saved as user and role ids. send_message needs message. run_prompt needs a read-only prompt. propose_write needs a prompt that may propose writes for later Confirm.",
+      `Extract automation rules with name, trigger_type schedule or event. Schedule rules need schedule_time HH:mm and optional schedule_days. Event rules need event_name one of: ${AUTOMATION_EVENT_LIST}; event_large_discount_only is optional for discounts. Action send_sales_snapshot, send_message, run_prompt, or propose_write. Channels in_app, email, sms, and/or whatsapp. Recipient user ids or names, optional recipient role ids or names. Recipients are saved as user and role ids. send_message needs message. run_prompt needs a read-only prompt. propose_write needs a prompt that may propose writes for later Confirm.`,
     onValidateRecords: async (_config, records) => {
       await annotateAutomationRuleProposal(db, records);
     },
@@ -96,7 +97,7 @@ export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: 
       }
       const eventName = String(values.event_name ?? "").trim();
       if (triggerType === "event" && !ALLOWED_EVENTS.has(eventName)) {
-        throw new Error("event_name must be order_void, order_refund, or order_discount");
+        throw new Error(`event_name must be one of: ${AUTOMATION_EVENT_LIST}`);
       }
       const largeDiscountOnly = triggerType === "event" && eventName === "order_discount"
         ? parseImportBool(values.event_large_discount_only)

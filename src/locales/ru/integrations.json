@@ -171,6 +171,10 @@
     "authToken": "Токен авторизации",
     "extraHeaders": "Дополнительные заголовки (JSON)",
     "bodyTemplate": "Шаблон тела",
+    "gatewayUrl": "URL в локальной сети",
+    "androidApiKey": "API-ключ",
+    "androidApiKeyKeep": "API-ключ (оставьте пустым, чтобы сохранить)",
+    "androidHelp": "Отправляет SMS через Android-приложение POSR с SIM-карты телефона. Скопируйте URL локальной сети и API-ключ с телефона. Ожидается HTTP в локальной сети.",
     "providers": {
       "smtp": "SMTP",
       "gmail": "Gmail",
@@ -178,6 +182,7 @@
       "twilio": "Twilio",
       "vonage": "Vonage",
       "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
       "meta": "Meta WhatsApp Cloud API",
       "custom": "Свой"
     },

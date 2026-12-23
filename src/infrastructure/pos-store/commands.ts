@@ -468,6 +468,7 @@ export async function createCustomer(input: Record<string, any>): Promise<Custom
     id,
     name: String(input.name ?? ''),
     tags: Array.isArray(input.tags) ? input.tags : [],
+    created_at: input.created_at ?? createdAt,
   };
   await db.transaction('rw', [db.customers, db.domainOperations, db.syncOutbox, db.identity], async () => {
     await db.customers.put(customer);
