@@ -87,7 +87,7 @@
     "remark-gfm": "^4.0.1",
     "sass": "^1.71.1",
     "sonner": "^1.4.41",
-    "surrealdb": "^2.0.3",
+    "surrealdb": "^2.2.2",
     "swiper": "^12.1.3",
     "tailwind-merge": "^2.2.1",
     "tailwindcss-animate": "^1.0.7",
