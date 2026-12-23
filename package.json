@@ -112,7 +112,7 @@
     "autoprefixer": "^10.4.17",
     "eslint": "^10.2.0",
     "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.3",
+    "eslint-plugin-react-refresh": "^0.5.8",
     "fake-indexeddb": "^6.2.5",
     "happy-dom": "^21.0.4",
     "playwright": "^1.62.1",
