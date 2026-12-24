@@ -493,7 +493,10 @@
     "roundnessHexagon": "Sechseck",
     "smartImportFloorLayoutTitle": "KI-Import Grundriss (CSV, Excel, PDF, Bild)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Aktiviertes Gateway auswählen",
+    "noEnabledPaymentGateways": "Aktivieren und konfigurieren Sie zuerst ein Zahlungsgateway unter Integrationen.",
+    "configureGatewayInIntegrations": "Gateway-Modus und Zugangsdaten werden unter Integrationen konfiguriert."
   },
   "dishView": {
     "detailsTitle": "Gerichtdetails",

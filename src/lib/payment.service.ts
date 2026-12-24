@@ -264,6 +264,78 @@ export async function saveGatewayCredentials(
  * Clears both the encrypted field and the legacy plaintext field. The
  * payment_type record itself is NOT deleted — only the credential fields.
  */
+export type PaymentGatewayPublicConfig = {
+  id: GatewayId | string;
+  label: string;
+  configured: boolean;
+  enabled: boolean;
+  mode: "sandbox" | "live";
+  hasCredentials: boolean;
+  publicConfig: Record<string, string>;
+  hasSecrets: Record<string, boolean>;
+};
+
+async function requestPaymentJson<T>(
+  path: string,
+  options?: { method?: string; body?: Record<string, unknown> }
+): Promise<T> {
+  const res = await fetch(`${PAYMENT_SERVER_URL.replace(/\/$/, "")}${path}`, {
+    method: options?.method || "GET",
+    headers: authHeaders(
+      options?.body ? { "Content-Type": "application/json" } : undefined
+    ),
+    body: options?.body ? JSON.stringify(options.body) : undefined,
+  });
+
+  const text = await res.text();
+  let parsed: ApiSuccess<T> | ApiError | null = null;
+  try {
+    parsed = JSON.parse(text) as ApiSuccess<T> | ApiError;
+  } catch {
+    parsed = null;
+  }
+
+  if (!res.ok || !parsed || parsed.success === false) {
+    const message =
+      (parsed && "error" in parsed && parsed.error) || text || "Payment request failed";
+    throw new Error(message);
+  }
+
+  return parsed.data;
+}
+
+export async function fetchPaymentGateways(): Promise<PaymentGatewayPublicConfig[]> {
+  const data = await requestPaymentJson<{ gateways: PaymentGatewayPublicConfig[] }>(
+    "/payments/gateways"
+  );
+  return data.gateways ?? [];
+}
+
+export async function fetchPaymentGateway(
+  gatewayId: string
+): Promise<PaymentGatewayPublicConfig> {
+  return requestPaymentJson<PaymentGatewayPublicConfig>(
+    `/payments/gateways/${encodeURIComponent(gatewayId)}`
+  );
+}
+
+export async function savePaymentGateway(
+  gatewayId: string,
+  payload: { mode?: "sandbox" | "live"; gatewayConfig?: GatewayCredentialsPayload }
+): Promise<PaymentGatewayPublicConfig> {
+  return requestPaymentJson<PaymentGatewayPublicConfig>(
+    `/payments/gateways/${encodeURIComponent(gatewayId)}`,
+    { method: "PUT", body: payload as Record<string, unknown> }
+  );
+}
+
+export async function refreshPaymentGatewayStatus(): Promise<void> {
+  await requestPaymentJson<{ status: Record<string, unknown> }>(
+    "/payments/gateways/status",
+    { method: "POST", body: {} }
+  );
+}
+
 export async function removeGatewayCredentials(
   paymentTypeId: string
 ): Promise<RemoveGatewayCredentialsResponse> {

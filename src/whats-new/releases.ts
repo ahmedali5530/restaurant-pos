@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
+    title: 'Payment gateways in Integrations',
+    items: [
+      'Remote payment gateways such as M-Pesa, Telebirr, Stripe, and Nano are configured under Integrations. Existing gateway mode and credentials are kept.',
+      'Payment types still list Cash, Card, Points, and Remote tenders. A Remote type now picks an enabled gateway instead of storing keys on the payment type.',
+    ],
+  },
+  {
+    date: '2026-12-24',
     title: 'Formatted WhatsApp alerts',
     items: [
       'Automation-rule WhatsApp messages keep the same headings, lists, tables, and emphasis as email, using WhatsApp formatting.',

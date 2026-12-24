@@ -28,7 +28,7 @@ function mapMpesaCredentials(config, mode) {
 
   if (!consumerKey || !consumerSecret) {
     throw new Error(
-      'M-Pesa gateway config is incomplete. Set Consumer Key, Consumer Secret, Passkey, and Shortcode on the payment type.'
+      'M-Pesa gateway config is incomplete. Set Consumer Key, Consumer Secret, Passkey, and Shortcode in Integrations.'
     );
   }
 

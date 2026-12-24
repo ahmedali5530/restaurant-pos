@@ -493,7 +493,10 @@
     "roundnessHexagon": "Altıgen",
     "smartImportFloorLayoutTitle": "AI kat planı içe aktarma (CSV, Excel, PDF, görsel)",
     "layoutX": "Düzen X",
-    "layoutY": "Düzen Y"
+    "layoutY": "Düzen Y",
+    "selectEnabledGateway": "Etkin bir ağ geçidi seçin",
+    "noEnabledPaymentGateways": "Önce Entegrasyonlar altında bir ödeme ağ geçidini etkinleştirip yapılandırın.",
+    "configureGatewayInIntegrations": "Ağ geçidi modu ve kimlik bilgileri Entegrasyonlar altında yapılandırılır."
   },
   "dishView": {
     "detailsTitle": "Yemek detayları",

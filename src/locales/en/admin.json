@@ -556,7 +556,10 @@
     "roundnessHexagon": "Hexagon",
     "smartImportFloorLayoutTitle": "AI Import floor layout (CSV, Excel, PDF, image)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Select an enabled gateway",
+    "noEnabledPaymentGateways": "Enable and configure a payment gateway under Integrations first.",
+    "configureGatewayInIntegrations": "Gateway mode and credentials are configured under Integrations."
   },
   "dishView": {
     "detailsTitle": "Dish details",

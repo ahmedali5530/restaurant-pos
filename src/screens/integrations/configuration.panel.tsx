@@ -13,6 +13,9 @@ import { EMAIL_PROVIDER_ID } from '@/integrations/providers/communication/email/
 import { SMS_PROVIDER_ID } from '@/integrations/providers/communication/sms/provider.ts';
 import { WHATSAPP_PROVIDER_ID } from '@/integrations/providers/communication/whatsapp/provider.ts';
 import { ChannelSettingsPanel } from '@/screens/integrations/channel.panel.tsx';
+import { PaymentGatewaySettingsPanel } from '@/screens/integrations/payment.panel.tsx';
+import { gatewayIdFromProvider } from '@/integrations/providers/payment/provider.ts';
+import type { GatewayId } from '@/lib/payment/gateway-catalog.ts';
 
 type SelectOption = { label: string; value: string };
 
@@ -222,6 +225,16 @@ export const ConfigurationPanel = ({
       <div className="p-5">
         {providerPicker}
         <ChannelSettingsPanel channel="whatsapp" />
+      </div>
+    );
+  }
+
+  const paymentGatewayId = gatewayIdFromProvider(selectedProviderId);
+  if (paymentGatewayId) {
+    return (
+      <div className="p-5">
+        {providerPicker}
+        <PaymentGatewaySettingsPanel gatewayId={paymentGatewayId as GatewayId} />
       </div>
     );
   }

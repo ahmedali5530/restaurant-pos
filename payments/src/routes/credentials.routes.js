@@ -6,6 +6,7 @@ const { createSessionAuthMiddleware } = require('../lib/session-auth.middleware'
 const { normalizeOrderKey: _unused } = require('../lib/intent.utils');
 const { encryptGatewayConfig } = require('../lib/payment-credential.crypto');
 const { sendSuccess, sendError } = require('../lib/response');
+const { saveGatewaySettings } = require('../lib/gateway-settings.store');
 const logger = require('../lib/logger');
 
 const router = express.Router();
@@ -55,6 +56,20 @@ router.post('/credentials/:paymentTypeId', requireSession, async (req, res, next
     }
 
     const client = await getClient();
+    const existing = await client.query(
+      'SELECT gateway, gateway_mode, type FROM type::record($id);',
+      { id: recordId }
+    );
+    const rows = Array.isArray(existing) ? existing[0] : existing;
+    const paymentType = Array.isArray(rows) ? rows[0] : rows;
+    const gatewayId = String(paymentType?.gateway || '').trim().toLowerCase();
+    if (gatewayId) {
+      await saveGatewaySettings(gatewayId, {
+        mode: paymentType?.gateway_mode === 'live' ? 'live' : 'sandbox',
+        gatewayConfig,
+      });
+    }
+
     // Upsert: write the encrypted blob AND clear the legacy plaintext field.
     // The MERGE keeps all other payment_type fields (name, gateway, type, etc.)
     // untouched — only the two credential fields are affected.

@@ -179,6 +179,10 @@ const MIGRATION_PLAN = [
     backfill: 'backfill-notification-channel-settings.cjs',
   },
   { id: '2026_12_23_customer_employee_created_at', file: '2026_12_23_customer_employee_created_at.surql' },
+  {
+    id: '2026_12_24_payment_gateway_integrations_backfill',
+    backfill: 'backfill-payment-gateway-integrations.cjs',
+  },
 ];
 
 const rows = (result) => {

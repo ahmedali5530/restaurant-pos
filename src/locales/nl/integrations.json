@@ -232,5 +232,74 @@
       "test": "Test-WhatsApp versturen",
       "testSent": "Test-WhatsApp verzonden"
     }
+  },
+  "payment": {
+    "title": "{{name}}-betalingen",
+    "helpDefault": "Configureer deze gateway voor Remote-betaaltypen. Geheimen blijven op de betaalserver.",
+    "credentialsHint": "Inloggegevens worden versleuteld opgeslagen. Laat geheime velden leeg om de huidige waarden te behouden.",
+    "mode": "Gatewaymodus",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Leeg laten om te behouden",
+    "save": "Gateway opslaan",
+    "saving": "Opslaan…",
+    "saved": "{{name}}-instellingen opgeslagen",
+    "loadFailed": "Gateway-instellingen laden is mislukt",
+    "saveFailed": "Gateway-instellingen opslaan is mislukt",
+    "unknown": "Onbekende betaalgateway",
+    "help": {
+      "stripe": "Ingesloten Stripe Elements-checkout. Zet de modus op sandbox (testsleutels) of live.",
+      "paypal": "Ingesloten PayPal-knoppen. Zet sandbox of live. Webhook-ID is optioneel maar aanbevolen.",
+      "razorpay": "Ingesloten Razorpay Checkout. Zet sandbox (testsleutels) of live.",
+      "jazzcash": "Doorverwijzing naar de gehoste JazzCash-pagina. Zet sandbox of live. Standaardtype is CARD.",
+      "mpesa": "Gebruikt door de betaalserver voor Daraja STK Push. Zet sandbox of live.",
+      "telebirr": "Maakt een Telebirr-checkout-URL die als QR op de POS verschijnt. Zet sandbox of live.",
+      "nano": "Alleen ontvangen: er wordt geen privésleutel opgeslagen. De POS toont een nano:-QR en bevestigt via de HTTPS-node. Privé- of lokale URL’s worden geweigerd."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Publiceerbare sleutel",
+        "secret_key": "Geheime sleutel",
+        "webhook_secret": "Webhook-ondertekeningsgeheim"
+      },
+      "paypal": {
+        "client_id": "Client-ID",
+        "client_secret": "Clientgeheim",
+        "webhook_secret": "Webhook-ID"
+      },
+      "razorpay": {
+        "public_key": "Sleutel-ID",
+        "secret_key": "Sleutelgeheim",
+        "webhook_secret": "Webhookgeheim"
+      },
+      "jazzcash": {
+        "merchant_id": "Handelaar-ID",
+        "client_secret": "Wachtwoord",
+        "integrity_salt": "Integriteitszout",
+        "public_key": "Transactietype (optioneel)",
+        "webhook_secret": "IPN-zout override (optioneel)"
+      },
+      "mpesa": {
+        "client_id": "Consumer Key",
+        "client_secret": "Consumer Secret",
+        "integrity_salt": "Lipa na M-Pesa-passkey",
+        "merchant_id": "Business ShortCode",
+        "public_key": "Transactietype (optioneel)"
+      },
+      "telebirr": {
+        "client_id": "Fabric-app-ID",
+        "client_secret": "App-geheim",
+        "public_key": "Handelaar-app-ID",
+        "merchant_id": "Handelaarscode",
+        "secret_key": "RSA-privésleutel (PEM)",
+        "integrity_salt": "Webbasis-URL override (optioneel)",
+        "webhook_secret": "Notify-verificatiesleutel (optioneel)"
+      },
+      "nano": {
+        "public_key": "Ontvangstadres",
+        "client_id": "Node-RPC-URL",
+        "merchant_id": "Prijs van 1 XNO in POS-valuta"
+      }
+    }
   }
 }

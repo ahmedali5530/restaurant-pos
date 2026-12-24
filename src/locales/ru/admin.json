@@ -493,7 +493,10 @@
     "roundnessHexagon": "Шестиугольник",
     "smartImportFloorLayoutTitle": "ИИ-импорт плана зала (CSV, Excel, PDF, изображение)",
     "layoutX": "Макет X",
-    "layoutY": "Макет Y"
+    "layoutY": "Макет Y",
+    "selectEnabledGateway": "Выберите включённый шлюз",
+    "noEnabledPaymentGateways": "Сначала включите и настройте платёжный шлюз в разделе Интеграции.",
+    "configureGatewayInIntegrations": "Режим и учётные данные шлюза настраиваются в разделе Интеграции."
   },
   "dishView": {
     "detailsTitle": "Детали блюда",

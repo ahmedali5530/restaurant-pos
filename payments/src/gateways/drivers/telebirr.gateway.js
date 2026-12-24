@@ -33,7 +33,7 @@ function mapTelebirrCredentials(config, mode) {
 
   if (!fabricAppId || !appSecret || !merchantAppId || !merchantCode || !privateKey) {
     throw new Error(
-      'Telebirr gateway config is incomplete. Set Fabric App ID, App Secret, Merchant App ID, Merchant Code, and RSA Private Key on the payment type.'
+      'Telebirr gateway config is incomplete. Set Fabric App ID, App Secret, Merchant App ID, Merchant Code, and RSA Private Key in Integrations.'
     );
   }
 

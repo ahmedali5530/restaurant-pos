@@ -232,5 +232,74 @@
       "test": "Invia WhatsApp di test",
       "testSent": "WhatsApp di test inviato"
     }
+  },
+  "payment": {
+    "title": "Pagamenti {{name}}",
+    "helpDefault": "Configura questo gateway per i tipi di pagamento Remote. I segreti restano sul server di pagamento.",
+    "credentialsHint": "Le credenziali sono memorizzate in forma crittografata. Lascia vuoti i campi segreti per mantenere i valori attuali.",
+    "mode": "Modalità gateway",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Lascia vuoto per mantenere",
+    "save": "Salva gateway",
+    "saving": "Salvataggio…",
+    "saved": "Impostazioni {{name}} salvate",
+    "loadFailed": "Impossibile caricare le impostazioni del gateway",
+    "saveFailed": "Impossibile salvare le impostazioni del gateway",
+    "unknown": "Gateway di pagamento sconosciuto",
+    "help": {
+      "stripe": "Checkout Stripe Elements integrato. Imposta sandbox (chiavi di test) o live.",
+      "paypal": "Pulsanti PayPal integrati. Imposta sandbox o live. L’ID webhook è facoltativo ma consigliato.",
+      "razorpay": "Checkout Razorpay integrato. Imposta sandbox (chiavi di test) o live.",
+      "jazzcash": "Reindirizzamento alla pagina JazzCash ospitata. Imposta sandbox o live. Il tipo predefinito è CARD.",
+      "mpesa": "Usato dal server di pagamento per Daraja STK Push. Imposta sandbox o live.",
+      "telebirr": "Crea un URL di checkout Telebirr mostrato come QR sul POS. Imposta sandbox o live.",
+      "nano": "Solo ricezione: nessuna chiave privata viene salvata. Il POS mostra un QR nano: e conferma interrogando il nodo HTTPS. Gli URL privati o locali vengono rifiutati."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Chiave pubblicabile",
+        "secret_key": "Chiave segreta",
+        "webhook_secret": "Segreto di firma webhook"
+      },
+      "paypal": {
+        "client_id": "ID client",
+        "client_secret": "Segreto client",
+        "webhook_secret": "ID webhook"
+      },
+      "razorpay": {
+        "public_key": "ID chiave",
+        "secret_key": "Segreto chiave",
+        "webhook_secret": "Segreto webhook"
+      },
+      "jazzcash": {
+        "merchant_id": "ID esercente",
+        "client_secret": "Password",
+        "integrity_salt": "Sale di integrità",
+        "public_key": "Tipo di transazione (facoltativo)",
+        "webhook_secret": "Sale IPN sostitutivo (facoltativo)"
+      },
+      "mpesa": {
+        "client_id": "Consumer Key",
+        "client_secret": "Consumer Secret",
+        "integrity_salt": "Passkey Lipa na M-Pesa",
+        "merchant_id": "ShortCode aziendale",
+        "public_key": "Tipo di transazione (facoltativo)"
+      },
+      "telebirr": {
+        "client_id": "ID app Fabric",
+        "client_secret": "Segreto app",
+        "public_key": "ID app esercente",
+        "merchant_id": "Codice esercente",
+        "secret_key": "Chiave privata RSA (PEM)",
+        "integrity_salt": "URL base web sostitutivo (facoltativo)",
+        "webhook_secret": "Chiave di verifica notifica (facoltativo)"
+      },
+      "nano": {
+        "public_key": "Indirizzo di ricezione",
+        "client_id": "URL RPC del nodo",
+        "merchant_id": "Prezzo di 1 XNO nella valuta POS"
+      }
+    }
   }
 }

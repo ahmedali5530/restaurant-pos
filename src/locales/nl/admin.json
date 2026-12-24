@@ -493,7 +493,10 @@
     "roundnessHexagon": "Zeshoek",
     "smartImportFloorLayoutTitle": "AI-import plattegrond (CSV, Excel, PDF, afbeelding)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Selecteer een ingeschakelde gateway",
+    "noEnabledPaymentGateways": "Schakel eerst een betaalgateway in en configureer die onder Integraties.",
+    "configureGatewayInIntegrations": "Gatewaymodus en inloggegevens worden geconfigureerd onder Integraties."
   },
   "dishView": {
     "detailsTitle": "Gerechtdetails",

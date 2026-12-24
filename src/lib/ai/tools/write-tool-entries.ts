@@ -409,6 +409,7 @@ const paymentTypeFields: WriteFieldSpec[] = [
   {name: "type", type: "string", requiredOnCreate: true, description: "Cash, Card, Points, or Remote"},
   {name: "priority", type: "number"},
   {name: "tax", type: "string", description: "Tax name"},
+  {name: "gateway", type: "string", description: "Remote gateway id: stripe, paypal, razorpay, jazzcash, mpesa, telebirr, or nano"},
 ];
 
 const discountFields: WriteFieldSpec[] = [

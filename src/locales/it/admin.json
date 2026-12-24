@@ -493,7 +493,10 @@
     "roundnessHexagon": "Esagono",
     "smartImportFloorLayoutTitle": "Importazione IA layout sala (CSV, Excel, PDF, immagine)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Seleziona un gateway abilitato",
+    "noEnabledPaymentGateways": "Abilita e configura prima un gateway di pagamento in Integrazioni.",
+    "configureGatewayInIntegrations": "Modalità e credenziali del gateway si configurano in Integrazioni."
   },
   "dishView": {
     "detailsTitle": "Dettagli piatto",

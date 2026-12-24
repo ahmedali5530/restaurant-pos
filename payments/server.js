@@ -7,6 +7,7 @@ const cors = require('cors');
 const paymentsRoutes = require('./src/routes/payments.routes');
 const webhooksRoutes = require('./src/routes/webhooks.routes');
 const credentialsRoutes = require('./src/routes/credentials.routes');
+const gatewaysRoutes = require('./src/routes/gateways.routes');
 const { handleError } = require('./src/lib/response');
 const { initSurrealClient } = require('./src/lib/surreal-client');
 const { requestLogMiddleware } = require('./src/lib/request-log.middleware');
@@ -45,6 +46,7 @@ app.use('/payments', requireSession, paymentsRoutes);
 // Credentials route has its own session-auth middleware (mounted per-route)
 // so it can be toggled independently if ever needed.
 app.use('/payments', credentialsRoutes);
+app.use('/payments', gatewaysRoutes);
 app.use('/webhooks', webhooksRoutes);
 
 app.use((err, req, res, next) => {
@@ -65,6 +67,8 @@ function start() {
     console.log('POST /payments/verify');
     console.log('POST /payments/credentials/:paymentTypeId  (encrypts at rest)');
     console.log('DELETE /payments/credentials/:paymentTypeId  (revokes)');
+    console.log('GET/PUT /payments/gateways/:gatewayId  (Integrations config, secrets stay encrypted)');
+    console.log('POST /payments/gateways/status  (refresh public POS status)');
     console.log('POST /webhooks/:gateway/:orderKey/:token');
     console.log('GET /webhooks/:gateway/:orderKey');
   });

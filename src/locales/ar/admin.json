@@ -493,7 +493,10 @@
     "roundnessHexagon": "سداسي",
     "smartImportFloorLayoutTitle": "استيراد تخطيط الطابق بالذكاء الاصطناعي (CSV وExcel وPDF وصورة)",
     "layoutX": "الموضع X",
-    "layoutY": "الموضع Y"
+    "layoutY": "الموضع Y",
+    "selectEnabledGateway": "اختر بوابة مفعّلة",
+    "noEnabledPaymentGateways": "فعّل بوابة دفع واضبطها أولاً ضمن التكاملات.",
+    "configureGatewayInIntegrations": "يتم ضبط وضع البوابة وبيانات الاعتماد ضمن التكاملات."
   },
   "dishView": {
     "detailsTitle": "تفاصيل الطبق",

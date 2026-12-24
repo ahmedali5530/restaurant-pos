@@ -12,6 +12,7 @@ import {
   optionalIdField,
   resolveUpdateMatchesByIdOrLegacy,
 } from "@/lib/data-import/match-by-id.ts";
+import { isKnownGateway } from "@/lib/payment/gateway-catalog.ts";
 import {
   assertCsvMatchValues,
   buildMatchConditions,
@@ -73,6 +74,13 @@ export function createPaymentTypeImportConfig({
         strategy: "case_insensitive",
       },
     },
+    {
+      name: "gateway",
+      label: t("admin:columns.gateway"),
+      type: "string",
+      optional: true,
+      aliases: ["Gateway", "Provider"],
+    },
   ];
 
   return {
@@ -84,7 +92,7 @@ export function createPaymentTypeImportConfig({
     defaultMode: "create",
     db,
     extractionInstructions:
-      `Extract payment types with name, type (${PAYMENT_TYPE_KINDS.join(", ")}), optional tax name, and optional display order. Do not extract gateway keys or secrets.`,
+      `Extract payment types with name, type (${PAYMENT_TYPE_KINDS.join(", ")}), optional tax name, optional display order, and optional gateway id for Remote types (stripe, paypal, razorpay, jazzcash, mpesa, telebirr, nano). Do not extract gateway keys or secrets.`,
     onImportRow: async (record: ImportRecord, ctx) => {
       const values = record.values;
       const name = String(values.name ?? "").trim();
@@ -92,6 +100,10 @@ export function createPaymentTypeImportConfig({
 
       const type = parsePaymentKind(values.type);
       const taxRef = values.tax as ResolvedReference | undefined;
+      const gatewayRaw = String(values.gateway ?? "").trim().toLowerCase();
+      if (type === "Remote" && gatewayRaw && !isKnownGateway(gatewayRaw)) {
+        throw new Error(`Unknown payment gateway: ${gatewayRaw}`);
+      }
 
       const payload: any = {
         name,
@@ -99,6 +111,7 @@ export function createPaymentTypeImportConfig({
         priority: Number(values.priority ?? 0) || 0,
         has_discount: false,
         discounts: null,
+        gateway: type === "Remote" && gatewayRaw ? gatewayRaw : null,
       };
       if (taxRef?.id) {
         payload.tax = toRecordId(taxRef.id);

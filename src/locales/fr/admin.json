@@ -493,7 +493,10 @@
     "roundnessHexagon": "Hexagone",
     "smartImportFloorLayoutTitle": "Import IA du plan de salle (CSV, Excel, PDF, image)",
     "layoutX": "Disposition X",
-    "layoutY": "Disposition Y"
+    "layoutY": "Disposition Y",
+    "selectEnabledGateway": "Sélectionnez une passerelle activée",
+    "noEnabledPaymentGateways": "Activez et configurez d’abord une passerelle de paiement dans Intégrations.",
+    "configureGatewayInIntegrations": "Le mode et les identifiants de la passerelle se configurent dans Intégrations."
   },
   "dishView": {
     "detailsTitle": "Détails du plat",
