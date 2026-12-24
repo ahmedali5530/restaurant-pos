@@ -26,6 +26,29 @@ export type ChannelPublicConfig = {
   authHeader?: string;
   extraHeaders?: string;
   bodyTemplate?: string;
+  inboundEnabled?: boolean;
+  greetingText?: string;
+  hoursText?: string;
+  helpText?: string;
+};
+
+export type WhatsappConversation = {
+  id: string;
+  phone: string;
+  customer?: string | null;
+  customer_name?: string | null;
+  last_message_at?: string | null;
+  last_preview?: string;
+  created_at?: string | null;
+};
+
+export type WhatsappMessage = {
+  id: string;
+  conversation: string;
+  direction: "in" | "out";
+  body: string;
+  provider_message_id?: string | null;
+  created_at?: string | null;
 };
 
 export type WhatsappWebStatus =
@@ -109,4 +132,30 @@ export const logoutWhatsappWebSession = async (): Promise<WhatsappWebSession> =>
     body: JSON.stringify({}),
   });
   return readJson<WhatsappWebSession>(response);
+};
+
+export const fetchWhatsappConversations = async (): Promise<WhatsappConversation[]> => {
+  const response = await fetch(apiUrl("/notifications/whatsapp/conversations"), {headers: authHeaders()});
+  const body = await readJson<{conversations?: WhatsappConversation[]}>(response);
+  return Array.isArray(body.conversations) ? body.conversations : [];
+};
+
+export const fetchWhatsappConversationMessages = async (
+  id: string,
+): Promise<{conversation: WhatsappConversation; messages: WhatsappMessage[]}> => {
+  const response = await fetch(
+    apiUrl(`/notifications/whatsapp/conversations/${encodeURIComponent(id)}/messages`),
+    {headers: authHeaders()},
+  );
+  const body = await readJson<{conversation: WhatsappConversation; messages?: WhatsappMessage[]}>(response);
+  return {
+    conversation: body.conversation,
+    messages: Array.isArray(body.messages) ? body.messages : [],
+  };
+};
+
+export const whatsappWebhookUrl = (provider: string): string => {
+  if (provider === "meta") return apiUrl("/notifications/whatsapp/webhooks/meta");
+  if (provider === "twilio") return apiUrl("/notifications/whatsapp/webhooks/twilio");
+  return "";
 };
