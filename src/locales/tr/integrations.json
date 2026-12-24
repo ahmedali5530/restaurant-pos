@@ -233,6 +233,26 @@
       "testSent": "Test WhatsApp gönderildi"
     }
   },
+  "inbound": {
+    "title": "Gelen otomatik yanıt",
+    "help": "Açıkken müşteri WhatsApp iletileri saklanır ve POSR karşılama, menü, saatler veya yardım ile yanıt verebilir.",
+    "enabled": "Gelen otomatik yanıtı aç",
+    "greeting": "Karşılama metni",
+    "hours": "Saat metni",
+    "helpText": "Yardım metni",
+    "customProvider": "Gelen WhatsApp için Web, Meta veya Twilio sağlayıcısı gerekir. Custom yalnızca gönderir.",
+    "webhookUrl": "Webhook URL’si",
+    "webhookHelp": "Müşteri iletilerinin POSR’ye ulaşması için bu URL’yi {{provider}} konsoluna yapıştırın.",
+    "conversations": "Konuşmalar",
+    "conversationsHelp": "Saklanan WhatsApp sohbetlerinin salt okunur listesi.",
+    "empty": "Henüz WhatsApp konuşması yok.",
+    "select": "Konuşmayı okumak için bir sohbet seçin.",
+    "refresh": "Yenile",
+    "unknownCustomer": "Bilinmeyen müşteri",
+    "inboundMessage": "Müşteri",
+    "outboundMessage": "Restoran",
+    "loadFailed": "WhatsApp konuşmaları yüklenemedi"
+  },
   "payment": {
     "title": "{{name}} ödemeleri",
     "helpDefault": "Remote ödeme türleri için bu ağ geçidini yapılandırın. Sırlar ödeme sunucusunda kalır.",

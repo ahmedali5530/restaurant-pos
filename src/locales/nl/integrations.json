@@ -233,6 +233,26 @@
       "testSent": "Test-WhatsApp verzonden"
     }
   },
+  "inbound": {
+    "title": "Inkomend automatisch antwoord",
+    "help": "Als dit is ingeschakeld, worden WhatsApp-berichten van klanten opgeslagen en kan POSR antwoorden met begroeting, menu, openingstijden of hulp.",
+    "enabled": "Inkomend automatisch antwoord inschakelen",
+    "greeting": "Begroetingstekst",
+    "hours": "Openingstijden-tekst",
+    "helpText": "Hulptekst",
+    "customProvider": "Inkomend WhatsApp heeft de provider Web, Meta of Twilio nodig. Custom is alleen verzenden.",
+    "webhookUrl": "Webhook-URL",
+    "webhookHelp": "Plak deze URL in de {{provider}}-console zodat klantberichten POSR bereiken.",
+    "conversations": "Gesprekken",
+    "conversationsHelp": "Alleen-lezen lijst van opgeslagen WhatsApp-chats.",
+    "empty": "Nog geen WhatsApp-gesprekken.",
+    "select": "Selecteer een gesprek om de thread te lezen.",
+    "refresh": "Vernieuwen",
+    "unknownCustomer": "Onbekende klant",
+    "inboundMessage": "Klant",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "WhatsApp-gesprekken konden niet worden geladen"
+  },
   "payment": {
     "title": "{{name}}-betalingen",
     "helpDefault": "Configureer deze gateway voor Remote-betaaltypen. Geheimen blijven op de betaalserver.",

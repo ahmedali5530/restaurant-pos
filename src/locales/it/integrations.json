@@ -233,6 +233,26 @@
       "testSent": "WhatsApp di test inviato"
     }
   },
+  "inbound": {
+    "title": "Risposta automatica in ingresso",
+    "help": "Quando è attiva, i messaggi WhatsApp dei clienti vengono salvati e POSR può rispondere con saluto, menu, orari o aiuto.",
+    "enabled": "Attiva la risposta automatica in ingresso",
+    "greeting": "Testo di saluto",
+    "hours": "Testo degli orari",
+    "helpText": "Testo di aiuto",
+    "customProvider": "WhatsApp in ingresso richiede il provider Web, Meta o Twilio. Custom è solo invio.",
+    "webhookUrl": "URL del webhook",
+    "webhookHelp": "Incolla questo URL nella console {{provider}} affinché i messaggi dei clienti raggiungano POSR.",
+    "conversations": "Conversazioni",
+    "conversationsHelp": "Elenco in sola lettura delle chat WhatsApp salvate.",
+    "empty": "Nessuna conversazione WhatsApp.",
+    "select": "Seleziona una conversazione per leggere il thread.",
+    "refresh": "Aggiorna",
+    "unknownCustomer": "Cliente sconosciuto",
+    "inboundMessage": "Cliente",
+    "outboundMessage": "Ristorante",
+    "loadFailed": "Impossibile caricare le conversazioni WhatsApp"
+  },
   "payment": {
     "title": "Pagamenti {{name}}",
     "helpDefault": "Configura questo gateway per i tipi di pagamento Remote. I segreti restano sul server di pagamento.",

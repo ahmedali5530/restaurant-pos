@@ -8,6 +8,15 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
+    title: 'WhatsApp inbound auto-reply',
+    items: [
+      'WhatsApp settings can turn on inbound auto-reply and save greeting, hours, and help text. Customer chats appear in a read-only conversation list.',
+      'The first customer message gets the greeting. Later MENU, HOURS, or HELP messages get the live menu, saved hours, or saved help.',
+      'Meta and Twilio show a webhook URL for the vendor console. Custom WhatsApp stays send-only.',
+    ],
+  },
+  {
+    date: '2026-12-24',
     title: 'Payment gateways in Integrations',
     items: [
       'Remote payment gateways such as M-Pesa, Telebirr, Stripe, and Nano are configured under Integrations. Existing gateway mode and credentials are kept.',
