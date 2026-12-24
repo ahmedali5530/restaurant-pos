@@ -3,14 +3,9 @@
 /**
  * Shared inbound receive path for the active WhatsApp provider.
  *
- * Auto-reply (later) should hook here:
- *   const result = await receiveInboundText({ provider, from, body, id, customerName });
- *   if (result.stored) {
- *     // send the greeting/menu/hours/help reply, then recordOutboundMessage
- *   }
- *
+ * After a newly stored message, auto-reply runs here when result.stored is true.
  * Duplicate provider ids and ignored messages return stored: false so a reply
- * is never sent twice for the same inbound event.
+ * is never sent twice for the same inbound event. Outbound echoes never store.
  */
 
 const { getChannelTransportConfig } = require('./channel.store');
@@ -19,6 +14,7 @@ const {
   findMessageByProviderId,
   recordInboundMessage,
 } = require('./whatsapp.inbound.store');
+const { maybeAutoReplySafe } = require('./whatsapp.inbound.autoreply');
 
 const INBOUND_PROVIDERS = new Set(['web', 'meta', 'twilio']);
 
@@ -77,7 +73,7 @@ async function receiveInboundText(input = {}, deps = {}) {
     });
   }
 
-  return {
+  const storedResult = {
     skipped: false,
     stored: true,
     duplicate: false,
@@ -85,6 +81,15 @@ async function receiveInboundText(input = {}, deps = {}) {
     message: stored.message,
     phone: stored.conversation && stored.conversation.phone,
     body,
+  };
+
+  const reply = deps.maybeAutoReply
+    ? await deps.maybeAutoReply(storedResult, { ...deps, db, config })
+    : await maybeAutoReplySafe(storedResult, { ...deps, db, config });
+
+  return {
+    ...storedResult,
+    reply,
   };
 }
 
