@@ -19,6 +19,8 @@ const EMAIL_PRESETS = {
   outlook: { host: 'smtp.office365.com', port: 587, secure: true },
 };
 
+const INBOUND_TEXT_LIMIT = 4000;
+
 function rowsOf(result) {
   const first = Array.isArray(result) ? result[0] : result;
   if (Array.isArray(first)) return first;
@@ -204,10 +206,34 @@ function smsPublic(values = {}) {
   };
 }
 
+function inboundText(value) {
+  const text = String(value || '').trim();
+  return text.length > INBOUND_TEXT_LIMIT ? text.slice(0, INBOUND_TEXT_LIMIT) : text;
+}
+
+function inboundEnabledOf(inputValue, previousValue) {
+  if (inputValue == null) return Boolean(previousValue);
+  if (typeof inputValue === 'string') {
+    const flag = inputValue.trim().toLowerCase();
+    return flag === 'true' || flag === '1' || flag === 'yes' || flag === 'on';
+  }
+  return Boolean(inputValue);
+}
+
+function inboundPublic(values = {}) {
+  return {
+    inboundEnabled: Boolean(values.inboundEnabled),
+    greetingText: inboundText(values.greetingText),
+    hoursText: inboundText(values.hoursText),
+    helpText: inboundText(values.helpText),
+  };
+}
+
 function whatsappPublic(values = {}) {
   const provider = WHATSAPP_PROVIDERS.has(values.provider) ? values.provider : 'twilio';
   const from = String(values.from || '').trim();
-  const base = { channel: 'whatsapp', provider, from };
+  const inbound = inboundPublic(values);
+  const base = { channel: 'whatsapp', provider, from, ...inbound };
   if (provider === 'twilio') {
     const accountSid = String(values.accountSid || '').trim();
     return {
@@ -370,6 +396,10 @@ function nextWhatsappValues(input, prev) {
       next.extraHeadersPublic = '';
     }
   }
+  next.inboundEnabled = inboundEnabledOf(input.inboundEnabled, prev.inboundEnabled);
+  next.greetingText = inboundText(input.greetingText ?? prev.greetingText);
+  next.hoursText = inboundText(input.hoursText ?? prev.hoursText);
+  next.helpText = inboundText(input.helpText ?? prev.helpText);
   return next;
 }
 

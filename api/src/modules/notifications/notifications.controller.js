@@ -7,6 +7,11 @@ const { getPublicChannelConfig, saveChannelConfig } = require('./channel.store')
 const { sendSms, sendWhatsapp, whatsappGatewayRequest } = require('./channel.sender');
 const { getChannelTransportConfig } = require('./channel.store');
 const { requireModule, sessionHasAnyModule } = require('./permissions');
+const {
+  listConversations,
+  getConversation,
+  listMessages,
+} = require('./whatsapp.inbound.store');
 
 function denyUnless(okModules) {
   return async (req, res) => {
@@ -202,6 +207,110 @@ async function logoutWhatsappSession(req, res, next) {
   }
 }
 
+function jsonId(id) {
+  if (id == null) return '';
+  if (typeof id === 'object') {
+    if (id.id != null && (id.tb || id.table)) {
+      const table = id.tb || id.table;
+      const inner = typeof id.id === 'object' && id.id.id != null ? id.id.id : id.id;
+      return `${table}:${inner}`;
+    }
+    if (typeof id.toString === 'function') {
+      const text = id.toString();
+      if (text && text !== '[object Object]') return text;
+    }
+  }
+  return String(id);
+}
+
+function jsonDate(value) {
+  if (!value) return null;
+  if (value instanceof Date) return value.toISOString();
+  if (typeof value === 'string') return value;
+  if (typeof value.toISOString === 'function') return value.toISOString();
+  return String(value);
+}
+
+function publicConversation(row) {
+  if (!row) return null;
+  const customer = row.customer && typeof row.customer === 'object' && row.customer.id
+    ? row.customer.id
+    : row.customer;
+  return {
+    id: jsonId(row.id),
+    phone: String(row.phone || ''),
+    customer: customer ? jsonId(customer) : null,
+    customer_name: row.customer_name ? String(row.customer_name) : null,
+    last_message_at: jsonDate(row.last_message_at),
+    last_preview: String(row.last_preview || ''),
+    created_at: jsonDate(row.created_at),
+  };
+}
+
+function publicMessage(row) {
+  if (!row) return null;
+  return {
+    id: jsonId(row.id),
+    conversation: jsonId(row.conversation),
+    direction: row.direction === 'out' ? 'out' : 'in',
+    body: String(row.body || ''),
+    provider_message_id: row.provider_message_id ? String(row.provider_message_id) : null,
+    created_at: jsonDate(row.created_at),
+  };
+}
+
+function conversationParam(req) {
+  return String(req.params?.id || '').trim();
+}
+
+async function listWhatsappConversations(req, res, next) {
+  try {
+    if (!(await canReadConfig(req, res))) return;
+    const conversations = await listConversations({ limit: req.query?.limit });
+    res.json({ conversations: conversations.map(publicConversation) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function getWhatsappConversation(req, res, next) {
+  try {
+    if (!(await canReadConfig(req, res))) return;
+    const id = conversationParam(req);
+    if (!id) {
+      return res.status(400).json({ ok: false, error: 'Conversation id is required' });
+    }
+    const conversation = await getConversation(id);
+    if (!conversation) {
+      return res.status(404).json({ ok: false, error: 'Conversation not found' });
+    }
+    res.json({ conversation: publicConversation(conversation) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function listWhatsappMessages(req, res, next) {
+  try {
+    if (!(await canReadConfig(req, res))) return;
+    const id = conversationParam(req);
+    if (!id) {
+      return res.status(400).json({ ok: false, error: 'Conversation id is required' });
+    }
+    const conversation = await getConversation(id);
+    if (!conversation) {
+      return res.status(404).json({ ok: false, error: 'Conversation not found' });
+    }
+    const messages = await listMessages(id, { limit: req.query?.limit });
+    res.json({
+      conversation: publicConversation(conversation),
+      messages: messages.map(publicMessage),
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function sendEmail(req, res, next) {
   try {
     if (!(await requireModule(req, res, 'admin.automation_rules.run'))) return;
@@ -239,4 +348,7 @@ module.exports = {
   getWhatsappQr,
   startWhatsappSession,
   logoutWhatsappSession,
+  listWhatsappConversations,
+  getWhatsappConversation,
+  listWhatsappMessages,
 };

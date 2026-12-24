@@ -8,14 +8,19 @@ import { Textarea } from "@/components/common/input/textarea.tsx";
 import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import {
   fetchChannelConfig,
+  fetchWhatsappConversationMessages,
+  fetchWhatsappConversations,
   fetchWhatsappWebQr,
   fetchWhatsappWebSession,
   logoutWhatsappWebSession,
   saveChannelConfig,
   sendChannelTest,
   startWhatsappWebSession,
+  whatsappWebhookUrl,
   type ChannelName,
   type ChannelPublicConfig,
+  type WhatsappConversation,
+  type WhatsappMessage,
   type WhatsappWebSession,
 } from "@/lib/notifications/channel.client.ts";
 import { ReactQrCode } from "@/lib/react-qr-code.tsx";
@@ -58,6 +63,15 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
   const [pairing, setPairing] = useState(false);
   const [session, setSession] = useState<WhatsappWebSession | null>(null);
   const [qr, setQr] = useState("");
+  const [inboundEnabled, setInboundEnabled] = useState(false);
+  const [greetingText, setGreetingText] = useState("");
+  const [hoursText, setHoursText] = useState("");
+  const [helpText, setHelpText] = useState("");
+  const [conversations, setConversations] = useState<WhatsappConversation[]>([]);
+  const [conversationsLoaded, setConversationsLoaded] = useState(false);
+  const [selectedConversationId, setSelectedConversationId] = useState("");
+  const [thread, setThread] = useState<WhatsappMessage[]>([]);
+  const [loadingThread, setLoadingThread] = useState(false);
 
   const providerOptions = useMemo<Option[]>(() => {
     if (channel === "email") {
@@ -106,6 +120,10 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
     setApiSecret("");
     setAccessKey("");
     setAccessToken("");
+    setInboundEnabled(Boolean(next.inboundEnabled));
+    setGreetingText(String(next.greetingText || ""));
+    setHoursText(String(next.hoursText || ""));
+    setHelpText(String(next.helpText || ""));
   };
 
   useEffect(() => {
@@ -156,6 +174,54 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
     };
   }, [channel, provider, config?.configured]);
 
+  const loadConversations = async () => {
+    try {
+      const rows = await fetchWhatsappConversations();
+      setConversations(rows);
+      setConversationsLoaded(true);
+      if (selectedConversationId && !rows.some((row) => row.id === selectedConversationId)) {
+        setSelectedConversationId("");
+        setThread([]);
+      }
+    } catch (error) {
+      setConversationsLoaded(true);
+      toast.error(error instanceof Error ? error.message : t("inbound.loadFailed"));
+    }
+  };
+
+  useEffect(() => {
+    if (channel !== "whatsapp") {
+      setConversations([]);
+      setConversationsLoaded(false);
+      setSelectedConversationId("");
+      setThread([]);
+      return;
+    }
+    void loadConversations();
+  }, [channel]);
+
+  useEffect(() => {
+    if (channel !== "whatsapp" || !selectedConversationId) {
+      setThread([]);
+      return;
+    }
+    let cancelled = false;
+    setLoadingThread(true);
+    void fetchWhatsappConversationMessages(selectedConversationId).then((payload) => {
+      if (!cancelled) setThread(payload.messages);
+    }).catch((error) => {
+      if (!cancelled) {
+        setThread([]);
+        toast.error(error instanceof Error ? error.message : t("inbound.loadFailed"));
+      }
+    }).finally(() => {
+      if (!cancelled) setLoadingThread(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [channel, selectedConversationId]);
+
   const changeProvider = (value: string) => {
     setProvider(value);
     const preset = EMAIL_PRESETS[value];
@@ -204,6 +270,14 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
             extraHeaders: extraHeaders.trim() || undefined,
             bodyTemplate,
             authToken: authToken.trim() || undefined,
+          });
+        }
+        if (channel === "whatsapp") {
+          Object.assign(payload, {
+            inboundEnabled,
+            greetingText,
+            hoursText,
+            helpText,
           });
         }
         applyConfig(await saveChannelConfig(channel, payload));
@@ -278,8 +352,11 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
     kept ? t(keepKey) : t(emptyKey)
   );
 
+  const webhookUrl = channel === "whatsapp" ? whatsappWebhookUrl(provider) : "";
+  const selectedConversation = conversations.find((row) => row.id === selectedConversationId) || null;
+
   return (
-    <div className="max-w-xl" data-testid={`${channel}-settings`}>
+    <div className={channel === "whatsapp" ? "max-w-3xl" : "max-w-xl"} data-testid={`${channel}-settings`}>
       <h3 className="mb-1 text-base font-semibold">{t(`channel.${channel}.title`)}</h3>
       <p className="mb-4 text-sm text-muted">{t(`channel.${channel}.help`)}</p>
       <div className="mb-3">
@@ -476,6 +553,60 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
           </>
         )}
       </div>
+      {channel === "whatsapp" && (
+        <div className="mt-6 space-y-4" data-testid="whatsapp-inbound">
+          <div>
+            <h3 className="mb-1 text-base font-semibold">{t("inbound.title")}</h3>
+            <p className="text-sm text-muted">{t("inbound.help")}</p>
+          </div>
+          {provider === "custom" && (
+            <p className="rounded-lg border border-warning-300 bg-warning-100 p-3 text-sm text-warning-800" data-testid="whatsapp-inbound-custom">
+              {t("inbound.customProvider")}
+            </p>
+          )}
+          <div>
+            <Switch checked={inboundEnabled} onChange={(event) => setInboundEnabled(event.target.checked)}>
+              {t("inbound.enabled")}
+            </Switch>
+          </div>
+          <div>
+            <Textarea
+              label={t("inbound.greeting")}
+              value={greetingText}
+              enableKeyboard={false}
+              onChange={(event) => setGreetingText((event.target as HTMLTextAreaElement).value)}
+            />
+          </div>
+          <div>
+            <Textarea
+              label={t("inbound.hours")}
+              value={hoursText}
+              enableKeyboard={false}
+              onChange={(event) => setHoursText((event.target as HTMLTextAreaElement).value)}
+            />
+          </div>
+          <div>
+            <Textarea
+              label={t("inbound.helpText")}
+              value={helpText}
+              enableKeyboard={false}
+              onChange={(event) => setHelpText((event.target as HTMLTextAreaElement).value)}
+            />
+          </div>
+          {(provider === "meta" || provider === "twilio") && webhookUrl && (
+            <div>
+              <Input
+                label={t("inbound.webhookUrl")}
+                value={webhookUrl}
+                readOnly
+              />
+              <p className="mt-1 text-sm text-muted">
+                {t("inbound.webhookHelp", { provider: t(`channel.providers.${provider}`) })}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="primary" isLoading={saving} onClick={save}>{t(`channel.${channel}.save`)}</Button>
       </div>
@@ -512,6 +643,75 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
         </div>
         <Button variant="secondary" isLoading={testing} onClick={test}>{t(`channel.${channel}.test`)}</Button>
       </div>
+      {channel === "whatsapp" && (
+        <div className="mt-6 space-y-4">
+          <div className="rounded-lg border border-border p-4" data-testid="whatsapp-conversations">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-sm font-medium">{t("inbound.conversations")}</p>
+                <p className="text-sm text-muted">{t("inbound.conversationsHelp")}</p>
+              </div>
+              <Button variant="secondary" onClick={() => { void loadConversations(); }}>
+                {t("inbound.refresh")}
+              </Button>
+            </div>
+            {!conversationsLoaded ? null : conversations.length === 0 ? (
+              <p className="text-sm text-muted" data-testid="whatsapp-conversations-empty">{t("inbound.empty")}</p>
+            ) : (
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="max-h-72 space-y-2 overflow-y-auto">
+                  {conversations.map((row) => {
+                    const active = row.id === selectedConversationId;
+                    return (
+                      <button
+                        key={row.id}
+                        type="button"
+                        data-testid={`whatsapp-conversation-${row.phone}`}
+                        className={`w-full rounded-lg border p-3 text-left ${active ? "border-primary-500 bg-primary-100" : "border-border"}`}
+                        onClick={() => setSelectedConversationId(row.id)}
+                      >
+                        <span className="block text-sm font-medium">
+                          {row.customer_name || t("inbound.unknownCustomer")}
+                        </span>
+                        <span className="block text-xs text-muted">{row.phone}</span>
+                        {row.last_preview && (
+                          <span className="mt-1 block truncate text-sm">{row.last_preview}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="max-h-72 overflow-y-auto rounded-lg border border-border p-3" data-testid="whatsapp-thread">
+                  {!selectedConversation ? (
+                    <p className="text-sm text-muted">{t("inbound.select")}</p>
+                  ) : loadingThread ? (
+                    <p className="text-sm text-muted">{selectedConversation.customer_name || selectedConversation.phone}</p>
+                  ) : thread.length === 0 ? (
+                    <p className="text-sm text-muted">{t("inbound.empty")}</p>
+                  ) : (
+                    <div className="space-y-2">
+                      <p className="text-sm font-medium">
+                        {selectedConversation.customer_name || selectedConversation.phone}
+                      </p>
+                      {thread.map((message) => (
+                        <div
+                          key={message.id}
+                          className={`rounded-lg p-2 text-sm ${message.direction === "out" ? "bg-primary-100" : "bg-neutral-100"}`}
+                        >
+                          <p className="text-xs text-muted">
+                            {message.direction === "out" ? t("inbound.outboundMessage") : t("inbound.inboundMessage")}
+                          </p>
+                          <p>{message.body}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

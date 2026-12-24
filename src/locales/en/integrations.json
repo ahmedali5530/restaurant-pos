@@ -236,6 +236,26 @@
       "testSent": "Test WhatsApp sent"
     }
   },
+  "inbound": {
+    "title": "Inbound auto-reply",
+    "help": "When enabled, customer WhatsApp messages are stored and POSR can reply with greeting, menu, hours, or help.",
+    "enabled": "Enable inbound auto-reply",
+    "greeting": "Greeting text",
+    "hours": "Hours text",
+    "helpText": "Help text",
+    "customProvider": "Inbound WhatsApp needs the Web, Meta, or Twilio provider. Custom is send-only.",
+    "webhookUrl": "Webhook URL",
+    "webhookHelp": "Paste this URL into the {{provider}} console so customer messages reach POSR.",
+    "conversations": "Conversations",
+    "conversationsHelp": "Read-only list of stored WhatsApp chats.",
+    "empty": "No WhatsApp conversations yet.",
+    "select": "Select a conversation to read the thread.",
+    "refresh": "Refresh",
+    "unknownCustomer": "Unknown customer",
+    "inboundMessage": "Customer",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "Unable to load WhatsApp conversations"
+  },
   "payment": {
     "title": "{{name}} payments",
     "helpDefault": "Configure this gateway for Remote payment types. Secrets stay on the payment server.",

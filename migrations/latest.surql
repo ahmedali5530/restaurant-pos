@@ -3365,5 +3365,34 @@ DEFINE FIELD last_created_at ON automation_worker_cursor TYPE datetime PERMISSIO
 DEFINE FIELD last_id ON automation_worker_cursor TYPE none | string | null PERMISSIONS FULL;
 DEFINE INDEX automation_worker_cursor_table ON automation_worker_cursor FIELDS table_name UNIQUE;
 
+-- ------------------------------
+-- TABLE: whatsapp_conversation
+-- ------------------------------
+
+DEFINE TABLE whatsapp_conversation TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD phone ON whatsapp_conversation TYPE string PERMISSIONS FULL;
+DEFINE FIELD customer ON whatsapp_conversation TYPE none | record<customer> | null PERMISSIONS FULL;
+DEFINE FIELD customer_name ON whatsapp_conversation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD last_message_at ON whatsapp_conversation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD last_preview ON whatsapp_conversation TYPE string DEFAULT '' PERMISSIONS FULL;
+DEFINE FIELD created_at ON whatsapp_conversation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX whatsapp_conversation_phone ON whatsapp_conversation FIELDS phone UNIQUE;
+DEFINE INDEX whatsapp_conversation_last_message ON whatsapp_conversation FIELDS last_message_at;
+
+-- ------------------------------
+-- TABLE: whatsapp_message
+-- ------------------------------
+
+DEFINE TABLE whatsapp_message TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD conversation ON whatsapp_message TYPE record<whatsapp_conversation> PERMISSIONS FULL;
+DEFINE FIELD direction ON whatsapp_message TYPE string ASSERT $value INSIDE ['in', 'out'] PERMISSIONS FULL;
+DEFINE FIELD body ON whatsapp_message TYPE string PERMISSIONS FULL;
+DEFINE FIELD provider_message_id ON whatsapp_message TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON whatsapp_message TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX whatsapp_message_conversation ON whatsapp_message FIELDS conversation, created_at;
+DEFINE INDEX whatsapp_message_provider_id ON whatsapp_message FIELDS provider_message_id UNIQUE;
+
 
 
