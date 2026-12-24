@@ -8,10 +8,10 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
-    title: 'Operational screens keep their own spacing',
+    title: 'Consistent screen padding',
     items: [
-      'Quick order, Orders, Summary, Kitchen, Delivery, Order display, Closing, Reports, Tips, Settings, and Clock no longer show the extra shell title.',
-      'Orders, Closing, Summary, Kitchen, Quick order, and Order display keep their own outer spacing. Inventory, Manage, Accounts, HR, and Integrations still show a small page title with the shared padding.',
+      'Every screen except Menu uses the same outer padding, including Orders, Closing, Summary, Kitchen, Quick order, and Order display.',
+      'Quick order, Orders, Summary, Kitchen, Delivery, Order display, Closing, Reports, Tips, Settings, and Clock stay untitled. Inventory, Manage, Accounts, HR, and Integrations still show a small page title.',
     ],
   },
   {

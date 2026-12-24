@@ -319,8 +319,8 @@ export const Summary = () => {
   return (
     <>
       <DocumentTitle parts={[tNav('sidebar.summary')]} />
-      <div className="flex gap-5 p-3 flex-col" data-testid="summary-page">
-        <div className="bg-surface-elevated rounded-xl flex gap-10 justify-center px-5">
+      <div className="flex h-full min-h-0 gap-5 flex-col" data-testid="summary-page">
+        <div className="bg-surface-elevated rounded-xl flex gap-10 justify-center px-5 flex-1 min-h-0">
           <div className="flex justify-center items-center flex-col flex-1">
             <div className="w-[450px]" data-testid="summary-calendar">
               <Calendar
@@ -394,7 +394,7 @@ export const Summary = () => {
               </Button>
             </div>
           </div>
-          <ScrollContainer className="max-h-[calc(100vh_-_30px_-_var(--app-toolbar-h))] overflow-y-auto flex-1 flex-basis-[500px] py-10 select-none" data-testid="summary-report">
+          <ScrollContainer className="overflow-y-auto flex-1 min-h-0 flex-basis-[500px] py-10 select-none" data-testid="summary-report">
             {showReportLoading ? (
               <div
                 className="flex h-screen w-full justify-center items-center flex-1 flex-col gap-4"

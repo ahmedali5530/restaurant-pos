@@ -462,7 +462,7 @@ export const Orders = () => {
   return (
     <>
       <DocumentTitle parts={[tNav('sidebar.orders')]} />
-      <div className="flex h-full min-h-0 gap-5 p-3 flex-col" data-testid="orders-page">
+      <div className="flex h-full min-h-0 gap-5 flex-col" data-testid="orders-page">
         <div className="h-[60px] shrink-0 rounded-xl bg-surface-elevated flex items-center px-3 gap-3" data-testid="orders-filters">
           <div className="min-w-[200px]">
             <ReactSelect

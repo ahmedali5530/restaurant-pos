@@ -118,16 +118,6 @@ const SECTION_PAGE_TITLES: Record<SectionId, Record<string, TitleRef>> = {
   },
 };
 
-/** Operational screens that already draw their own outer spacing. */
-const SELF_PADDED_PATHS = new Set([
-  ORDERS,
-  CLOSING,
-  SUMMARY,
-  KITCHEN,
-  QUICK,
-  ORDER_DISPLAY,
-]);
-
 /** Screens whose content already identifies the page, so the shell title is omitted. */
 const UNTITLED_PATHS = new Set([
   QUICK,
@@ -153,12 +143,9 @@ export const isBareChromePath = (pathname: string): boolean => {
 const isDeliveryPath = (path: string): boolean =>
   path === DELIVERY || path.startsWith(`${DELIVERY}/`);
 
-/** Shared shell padding. Self-padded operational screens keep only their own spacing. */
-export const usesShellPadding = (pathname: string): boolean => {
-  const path = normalizePath(pathname);
-  if (isBareChromePath(path)) return false;
-  return !SELF_PADDED_PATHS.has(path);
-};
+/** Shared shell padding on every in-app screen except Menu and print/report views. */
+export const usesShellPadding = (pathname: string): boolean =>
+  !isBareChromePath(pathname);
 
 export const isUntitledChromePath = (pathname: string): boolean => {
   const path = normalizePath(pathname);

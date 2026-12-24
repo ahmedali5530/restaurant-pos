@@ -248,7 +248,7 @@ export const Delivery = () => {
   }
 
   return (
-    <div className="grid grid-cols-5 gap-5 h-full min-h-0 p-2" data-testid="delivery-map-panel">
+    <div className="grid grid-cols-5 gap-5 h-full min-h-0" data-testid="delivery-map-panel">
       <div className="col-span-4 min-h-0 h-full">
         <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
           <Map
