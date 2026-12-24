@@ -19,9 +19,9 @@ export const Layout = ({
         props.overflowHidden ? 'overflow-hidden' : 'overflow-auto'
       )
     }>
-      <div className="flex h-full min-h-0">
+      <div className="flex h-full min-h-0 overflow-visible">
         {showSidebar && (
-          <div className="flex-grow-0 flex-shrink-0 w-[130px]">
+          <div className="relative z-40 flex-grow-0 flex-shrink-0 w-16 h-full min-h-0 overflow-visible">
             <Sidebar/>
           </div>
         )}
