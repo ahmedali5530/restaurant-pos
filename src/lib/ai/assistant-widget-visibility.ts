@@ -19,11 +19,11 @@ export const isAssistantWidgetPath = (pathname: string): boolean => {
   if (!pathname || pathname === LOGIN) return false;
 
   if (pathname === CLOCK) return true;
-  if (pathname === ADMIN) return true;
-  if (pathname === HR) return true;
+  if (pathname === ADMIN || pathname.startsWith(`${ADMIN}/`)) return true;
+  if (pathname === HR || pathname.startsWith(`${HR}/`)) return true;
   if (pathname === TIP_DISTRIBUTION) return true;
-  if (pathname === ACCOUNTS) return true;
-  if (pathname === INTEGRATIONS) return true;
+  if (pathname === ACCOUNTS || pathname.startsWith(`${ACCOUNTS}/`)) return true;
+  if (pathname === INTEGRATIONS || pathname.startsWith(`${INTEGRATIONS}/`)) return true;
   if (pathname === SETTINGS) return true;
   if (pathname === SUMMARY) return true;
   if (pathname === CLOSING) return true;

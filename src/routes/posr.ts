@@ -8,12 +8,16 @@ export const KITCHEN = '/kitchen';
 export const ORDER_DISPLAY = '/order-display';
 export const CUSTOMER_DISPLAY = '/customer-display';
 export const DELIVERY = '/delivery';
+export const DELIVERY_PAGE = '/delivery/:page';
 export const CLOSING = '/closing';
 export const ADMIN = '/admin';
+export const ADMIN_PAGE = '/admin/:page';
 export const SETTINGS = '/settings';
 export const INTEGRATIONS = '/integrations';
+export const INTEGRATIONS_PAGE = '/integrations/:page';
 export const CLOCK = '/clock';
 export const INVENTORY = '/inventory';
+export const INVENTORY_PAGE = '/inventory/:page';
 export const INVENTORY_PRINT = '/inventory/print/:type/:id';
 
 export type InventoryPrintDocType =
@@ -31,8 +35,12 @@ export const inventoryPrintUrl = (type: InventoryPrintDocType, id: string | {toS
   return `/inventory/print/${type}/${encodedId}`;
 };
 export const HR = '/hr';
+export const HR_PAGE = '/hr/:page';
 export const TIP_DISTRIBUTION = '/tip-distribution';
 export const ACCOUNTS = '/accounts';
+export const ACCOUNTS_PAGE = '/accounts/:page';
+
+export const sectionChildPath = (base: string, page: string) => `${base}/${page}`;
 
 export const REPORTS = '/reports';
 export const REPORTS_PRODUCT_MIX_WEEKLY = REPORTS + '/product-mix-weekly';
