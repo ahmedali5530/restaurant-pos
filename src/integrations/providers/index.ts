@@ -10,6 +10,11 @@ import { createChannelProvider } from '@/integrations/providers/communication/ch
 import { EMAIL_PROVIDER_ID } from '@/integrations/providers/communication/email/provider.ts';
 import { SMS_PROVIDER_ID } from '@/integrations/providers/communication/sms/provider.ts';
 import { WHATSAPP_PROVIDER_ID } from '@/integrations/providers/communication/whatsapp/provider.ts';
+import { GATEWAY_CATALOG } from '@/lib/payment/gateway-catalog.ts';
+import {
+  createPaymentGatewayProvider,
+  paymentProviderId,
+} from '@/integrations/providers/payment/provider.ts';
 
 export type ProviderFactory = () => IntegrationProvider;
 
@@ -45,4 +50,10 @@ export const PROVIDER_CATALOG: Record<string, ProviderFactory> = {
     documentation: 'Sends automation-rule WhatsApp messages. Choose Twilio, Meta Cloud API, POSR WhatsApp Web, or a custom HTTPS provider.',
     missingMessage: 'WhatsApp is not configured',
   }),
+  ...Object.fromEntries(
+    GATEWAY_CATALOG.map((gateway) => [
+      paymentProviderId(gateway.id),
+      () => createPaymentGatewayProvider(gateway.id),
+    ]),
+  ),
 };

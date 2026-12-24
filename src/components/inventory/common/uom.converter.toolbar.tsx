@@ -1,7 +1,7 @@
 import {useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faArrowRightArrowLeft, faRulerCombined} from "@fortawesome/free-solid-svg-icons";
+import {faArrowRightArrowLeft, faRulerCombined, faRightLeft} from "@fortawesome/free-solid-svg-icons";
 import {Input} from "@/components/common/input/input.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {Button} from "@/components/common/input/button.tsx";
@@ -65,8 +65,8 @@ export const UomConverterToolbar = () => {
         onClick={() => setOpen(true)}
         className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-foreground hover:bg-surface"
       >
-        <FontAwesomeIcon icon={faRulerCombined} className="text-sm text-muted" />
-        <span className="hidden sm:inline">{buttonLabel}</span>
+        <FontAwesomeIcon icon={faRightLeft} className="text-sm text-muted" />
+        <span className="sr-only">{buttonLabel}</span>
       </button>
 
       {open && (

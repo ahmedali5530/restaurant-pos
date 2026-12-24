@@ -267,8 +267,8 @@ function named(value) {
 
 function itemName(item) {
   if (!item) return 'Item';
-  if (item.menu) return String(item.menu);
   if (item.item && typeof item.item === 'object' && item.item.name) return String(item.item.name);
+  if (item.menu) return String(item.menu);
   if (item.name) return String(item.name);
   return 'Item';
 }
@@ -355,6 +355,17 @@ function fetchedItem(item) {
   return Boolean(item && typeof item === 'object' && (item.quantity != null || item.menu || item.item || item.name));
 }
 
+async function loadVoidOrRefundItems(itemRefs) {
+  const loaded = [];
+  for (const ref of Array.isArray(itemRefs) ? itemRefs : []) {
+    const id = loadableId(ref, 'order_item');
+    if (!id) continue;
+    const item = await loadRecord(id, 'item', 'order_item');
+    if (item) loaded.push(item);
+  }
+  return loaded;
+}
+
 function fetchedPayment(payment) {
   return Boolean(payment && typeof payment === 'object' && (payment.amount != null || relatedNamed(payment.payment_type)));
 }
@@ -409,14 +420,18 @@ async function enrichEvent(event) {
 
   if (eventName === 'order_void' || eventName === 'order_refund') {
     const fetch = eventName === 'order_void'
-      ? 'order, items, items.item, deleted_by, logged_in_user'
-      : 'order, items, items.item, manager, logged_in_user';
-    const row = (await loadRecord(event.id, fetch, tableHint)) || event;
-    const order = await loadOrder(row.order);
+      ? 'order, deleted_by, logged_in_user'
+      : 'order, manager, logged_in_user';
+    const raw = (await loadRecord(event.id, '', tableHint)) || event;
+    const row = (await loadRecord(event.id, fetch, tableHint)) || raw;
+    const order = await loadOrder(row.order || raw.order);
     const actor = eventName === 'order_void'
       ? personName(row.deleted_by) || personName(row.logged_in_user)
       : personName(row.manager) || personName(row.logged_in_user);
-    const items = formatOrderItems(row.items, row.quantity);
+    const items = formatOrderItems(
+      await loadVoidOrRefundItems(raw.items || row.items),
+      raw.quantity ?? row.quantity,
+    );
     Object.assign(facts, {
       invoice: invoiceLabel(order),
       order_status: order?.status || null,

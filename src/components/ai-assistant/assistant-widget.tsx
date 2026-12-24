@@ -5,7 +5,7 @@ import {useLocation} from "react-router";
 import {useAtom} from "jotai";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {
-  faMagicWandSparkles,
+  faRobot,
   faTimes,
   faSpinner,
   faExpand,
@@ -568,7 +568,7 @@ export function AiAssistantWidget() {
       )}
     >
       <FontAwesomeIcon
-        icon={loading ? faSpinner : faMagicWandSparkles}
+        icon={loading ? faSpinner : faRobot}
         spin={loading}
         className={inToolbar ? "text-sm text-muted" : undefined}
       />

@@ -147,5 +147,7 @@ async function markdownToEmailHtml(markdown) {
 module.exports = {
   markdownToEmailHtml,
   normalizeAiMarkdown,
+  expandKpiFences,
+  loadMarked,
   escapeHtml,
 };

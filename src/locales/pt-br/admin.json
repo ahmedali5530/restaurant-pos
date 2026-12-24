@@ -493,7 +493,10 @@
     "roundnessHexagon": "Hexágono",
     "smartImportFloorLayoutTitle": "Importação IA do layout (CSV, Excel, PDF, imagem)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Selecione um gateway habilitado",
+    "noEnabledPaymentGateways": "Habilite e configure primeiro um gateway de pagamento em Integrações.",
+    "configureGatewayInIntegrations": "O modo e as credenciais do gateway são configurados em Integrações."
   },
   "dishView": {
     "detailsTitle": "Detalhes do prato",
@@ -1304,6 +1307,7 @@
     "update": "Atualizar {{name}}",
     "recipientsRequired": "Selecione pelo menos um usuário ou função",
     "messageRequired": "A mensagem é obrigatória para enviar mensagem",
+    "eventAutoMessage": "Regras por evento enviam os detalhes do evento automaticamente. Não é necessária uma mensagem personalizada.",
     "promptRequired": "O prompt é obrigatório para uma ação de prompt personalizado",
     "promptCheckRequired": "Verifique o prompt e revise a prévia antes de salvar",
     "checkPrompt": "Verificar prompt",

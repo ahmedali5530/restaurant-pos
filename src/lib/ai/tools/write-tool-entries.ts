@@ -409,6 +409,7 @@ const paymentTypeFields: WriteFieldSpec[] = [
   {name: "type", type: "string", requiredOnCreate: true, description: "Cash, Card, Points, or Remote"},
   {name: "priority", type: "number"},
   {name: "tax", type: "string", description: "Tax name"},
+  {name: "gateway", type: "string", description: "Remote gateway id: stripe, paypal, razorpay, jazzcash, mpesa, telebirr, or nano"},
 ];
 
 const discountFields: WriteFieldSpec[] = [
@@ -1530,7 +1531,7 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
           {name: "schedule_days", type: "string[]"},
           {name: "event_name", type: "string", description: "order_void, order_refund, order_discount, OrderCancelled, OrderCreated, SaleCompleted, InvoiceCreated, PaymentCompleted, CustomerCreated, DayClosed, PurchaseReceived, PurchaseReturned, WasteRecorded, InventoryAdjusted, InventoryDocumentAdjusted, InventoryIssued, IssueReturned, InventoryTransferred, ProductionCompleted, InventoryPosted, InventoryReversed, StockCountCompleted, PayrollPosted, JournalPosted, JournalReversed, clock_in, clock_out, or new_employee"},
           {name: "event_large_discount_only", type: "boolean", description: "Only for order_discount events"},
-          {name: "action", type: "string", requiredOnCreate: true, description: "send_sales_snapshot, send_message, run_prompt, or propose_write"},
+          {name: "action", type: "string", description: "send_sales_snapshot, send_message, run_prompt, or propose_write; required for schedule rules. Event rules omit action and message and send the event details automatically."},
           {name: "channels", type: "string[]", requiredOnCreate: true, description: "in_app, email, sms, and/or whatsapp"},
           {name: "recipient_users", type: "string[]", description: "User ids or names; saved as user ids"},
           {name: "recipient_roles", type: "string[]", description: "Role ids or names; saved as role ids"},
@@ -1538,7 +1539,7 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
           {name: "prompt", type: "string", description: "Read-only Kashif prompt for run_prompt"},
         ],
         createDescription:
-          "Propose creating automation rules. Confirm only saves the rule; it does not send. The always-on worker delivers schedule and event rules; Run now is a manual override. Use trigger_type schedule or event. run_prompt is read-only. propose_write stores a proposal in the inbox until a recipient confirms. A new or changed prompt must be checked before save. Call list_users / list_roles first to resolve recipients.",
+          "Propose creating automation rules. Confirm only saves the rule; it does not send. The always-on worker delivers schedule and event rules; Run now is a manual override. Use trigger_type schedule or event. Event rules send the event details automatically, so omit action and message. Schedule rules need an action. run_prompt is read-only. propose_write stores a proposal in the inbox until a recipient confirms. A new or changed prompt must be checked before save. Call list_users / list_roles first to resolve recipients.",
       }),
       buildDeleteToolDefinitionFromFields({
         entityLabel: "Automation rule",

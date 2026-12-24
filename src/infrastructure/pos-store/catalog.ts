@@ -6,6 +6,10 @@ import {
   shouldMaterializeNewOrder,
 } from './order-validity.ts';
 import type { CatalogRecord, OrderItemRecord, OrderRecord } from './types.ts';
+import {
+  isRemotePaymentTypeAvailable,
+  readPaymentGatewayStatus,
+} from '@/lib/payment/gateway-status.ts';
 
 export async function upsertCatalogRecords(
   table: string,
@@ -192,8 +196,10 @@ export async function loadHydratedCatalog(): Promise<{
   const kitchens = kitchensRaw.filter(isActive);
   const taxes = taxesRaw.filter(isActive).sort(sortByPriorityName);
   const taxMap = byId(taxes);
+  const gatewayStatus = readPaymentGatewayStatus(settingsRaw);
   const payment_types = payment_typesRaw
     .filter(isActive)
+    .filter((pt) => isRemotePaymentTypeAvailable(pt, gatewayStatus))
     .map((pt) => ({ ...pt, tax: resolveOne(pt.tax, taxMap) }))
     .sort(sortByPriorityName);
   const extras = extrasRaw.filter(isActive);
