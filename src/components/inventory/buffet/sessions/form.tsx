@@ -137,7 +137,7 @@ export const BuffetSessionForm = ({open, onClose, onCreated}: Props) => {
     <Modal open={open} onClose={onClose} title={t("buffet.createSession")} size="md">
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <div>
-          <label>{t("buffet.menu")}</label>
+          <label className="form-label">{t("buffet.menu")}</label>
           <Controller
             control={control}
             name="menu"
@@ -153,7 +153,7 @@ export const BuffetSessionForm = ({open, onClose, onCreated}: Props) => {
         </div>
 
         <div>
-          <label>{t("columns.location")}</label>
+          <label className="form-label">{t("columns.location")}</label>
           <Controller
             control={control}
             name="location"
@@ -179,7 +179,7 @@ export const BuffetSessionForm = ({open, onClose, onCreated}: Props) => {
             />
           </div>
           <div>
-            <label>{t("buffet.sessionType")}</label>
+            <label className="form-label">{t("buffet.sessionType")}</label>
             <Controller
               control={control}
               name="sessionType"

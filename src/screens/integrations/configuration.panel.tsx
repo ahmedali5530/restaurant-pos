@@ -193,7 +193,7 @@ export const ConfigurationPanel = ({
 
   const providerPicker = (
     <div className="mb-5 max-w-xl">
-      <label className="block text-sm font-medium mb-1">{t('provider')}</label>
+      <label className="form-label">{t('provider')}</label>
       <ReactSelect<SelectOption, false>
         options={providerOptions}
         value={selectedProviderOption}
@@ -347,7 +347,7 @@ export const ConfigurationPanel = ({
             .map((field) => (
               <div key={field.key}>
                 {field.type !== 'switch' && field.type !== 'checkbox' && (
-                  <label className="block text-sm font-medium mb-1">{field.label}</label>
+                  <label className="form-label">{field.label}</label>
                 )}
                 <DynamicField
                   field={field}

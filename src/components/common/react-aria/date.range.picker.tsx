@@ -31,8 +31,8 @@ export function DateRangePicker<T extends DateValue>({
   label, description, errorMessage, firstDayOfWeek, ...props
 }: DateRangePickerProps<T>){
   return (
-    <BaseDateRangePicker className="group flex flex-col gap-1 flex-0" {...props}>
-      <Label>{label}</Label>
+    <BaseDateRangePicker className="group flex flex-col flex-0" {...props}>
+      <Label className="form-label">{label}</Label>
       <Group className="flex rounded-lg text-muted border-2 border-border h-[40px] gap-3 px-3 items-center">
         <DateInput slot="start" className="flex flex-1 py-2">
           {(segment) => (

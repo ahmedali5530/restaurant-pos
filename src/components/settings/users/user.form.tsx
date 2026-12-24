@@ -459,7 +459,7 @@ export const UserForm = ({
               <InputField name="last_name" control={control} label={t('columns.lastName')} error={errors?.last_name?.message}/>
             </div>
             <div className="flex-1">
-              <label htmlFor="login_method">{t('forms.loginMethod')}</label>
+              <label className="form-label" htmlFor="login_method">{t('forms.loginMethod')}</label>
               <Controller
                 name="login_method"
                 control={control}
@@ -494,7 +494,7 @@ export const UserForm = ({
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label htmlFor="user_role">{t('columns.role')}</label>
+                <label className="form-label" htmlFor="user_role">{t('columns.role')}</label>
                 <Controller
                   name="user_role"
                   control={control}
@@ -515,7 +515,7 @@ export const UserForm = ({
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label htmlFor="user_shift">{t('columns.shift')}</label>
+                <label className="form-label" htmlFor="user_shift">{t('columns.shift')}</label>
                 <Controller
                   name="user_shift"
                   control={control}
@@ -537,7 +537,7 @@ export const UserForm = ({
 
             {CATALOG_PUBLISH_ENABLED && (
               <div className="flex-1">
-                <label htmlFor="branch_ids">{t('forms.userBranches')}</label>
+                <label className="form-label" htmlFor="branch_ids">{t('forms.userBranches')}</label>
                 <Controller
                   name="branch_ids"
                   control={control}

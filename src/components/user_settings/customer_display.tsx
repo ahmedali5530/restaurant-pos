@@ -224,7 +224,7 @@ export const CustomerDisplaySettingsCard = () => {
   };
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-customer-display">
+    <div className="card" data-testid="settings-card-customer-display">
       <h2 className="text-xl font-semibold mb-1">{t("settings:customerDisplay.title")}</h2>
       <p className="text-sm text-muted mb-5">{t("settings:customerDisplay.description")}</p>
 
@@ -252,7 +252,7 @@ export const CustomerDisplaySettingsCard = () => {
               </Switch>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="form-label">
                 {t("settings:customerDisplay.rotationInterval")}
               </label>
               <div>
@@ -274,7 +274,7 @@ export const CustomerDisplaySettingsCard = () => {
               </p>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="form-label">
                 {t("settings:customerDisplay.pickMedia")}
               </label>
               <input

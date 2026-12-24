@@ -196,7 +196,7 @@ export const TableBulkForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.floor')}</label>
+              <label className="form-label" htmlFor="">{t('columns.floor')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -219,7 +219,7 @@ export const TableBulkForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.categories')}</label>
+              <label className="form-label" htmlFor="">{t('columns.categories')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -241,7 +241,7 @@ export const TableBulkForm = ({
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.orderTypes')}</label>
+              <label className="form-label" htmlFor="">{t('columns.orderTypes')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -263,7 +263,7 @@ export const TableBulkForm = ({
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.paymentTypes')}</label>
+              <label className="form-label" htmlFor="">{t('columns.paymentTypes')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect

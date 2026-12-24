@@ -9,19 +9,7 @@ export function Popover({ children, ...props }: MyPopoverProps) {
   return (
     <BasePopover
       {...props}
-      className={({ isEntering, isExiting }) => `
-        placement-bottom:mt-2 placement-top:mb-2 group rounded-lg shadow-2xl ring-1 ring-black/10 bg-surface-elevated
-        ${
-        isEntering
-          ? 'animate-in fade-in placement-bottom:slide-in-from-top-1 placement-top:slide-in-from-bottom-1 ease-out duration-200'
-          : ''
-      }
-        ${
-        isExiting
-          ? 'animate-out fade-out placement-bottom:slide-out-to-top-1 placement-top:slide-out-to-bottom-1 ease-in duration-150'
-          : ''
-      }
-      `}
+      className="overlay-popover placement-bottom:mt-2 placement-top:mb-2 group rounded-lg shadow-xl border border-border bg-surface-elevated"
     >
       <OverlayArrow>
         <svg

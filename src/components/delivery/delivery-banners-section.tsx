@@ -209,7 +209,7 @@ export const DeliveryBannersSection = () => {
       ) : (
         <>
           <div className="mb-4">
-            <label className="block mb-1 text-sm font-medium">{t("settings.banners.pickImages")}</label>
+            <label className="form-label">{t("settings.banners.pickImages")}</label>
             <input
               type="file"
               accept="image/*"

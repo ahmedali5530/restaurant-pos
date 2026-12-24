@@ -237,7 +237,7 @@ export const AiReport = () => {
     >
       <div className="flex flex-col gap-6">
         <div className="print:hidden">
-          <label className="text-sm text-muted w-full block">
+          <label className="form-label">
             {t("filters.prompt")}
             <Textarea
               className="mt-1 min-h-32 w-full"

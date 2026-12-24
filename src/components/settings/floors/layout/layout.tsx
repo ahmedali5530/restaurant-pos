@@ -397,7 +397,7 @@ export const AdminFloorLayout = ({
         )}
         <div className="relative z-[1] bg-surface-elevated/90 rounded-lg p-3 flex items-end gap-3">
           <div className="w-[100px]">
-            <label className="text-sm block mb-1">{t('forms.gap')}</label>
+            <label className="form-label">{t('forms.gap')}</label>
             <Input
               type="number"
               value={layoutGap}
@@ -405,7 +405,7 @@ export const AdminFloorLayout = ({
             />
           </div>
           <div className="w-[130px]">
-            <label className="text-sm block mb-1">{t('forms.gridWidth')}</label>
+            <label className="form-label">{t('forms.gridWidth')}</label>
             <Input
               type="number"
               value={layoutGridWidth ?? calculatedGrid.width}
@@ -413,7 +413,7 @@ export const AdminFloorLayout = ({
             />
           </div>
           <div className="w-[130px]">
-            <label className="text-sm block mb-1">{t('forms.gridHeight')}</label>
+            <label className="form-label">{t('forms.gridHeight')}</label>
             <Input
               type="number"
               value={layoutGridHeight ?? calculatedGrid.height}
@@ -450,7 +450,7 @@ export const AdminFloorLayout = ({
               <div className="w-[280px] p-3 flex flex-col gap-3">
                 <div className="text-sm font-medium">{t('forms.updateSelectedTables')}</div>
                 <div>
-                  <label className="text-sm block mb-1">{t('forms.width')}</label>
+                  <label className="form-label">{t('forms.width')}</label>
                   <Input
                     type="number"
                     value={bulkSettings.width}
@@ -461,7 +461,7 @@ export const AdminFloorLayout = ({
                   />
                 </div>
                 <div>
-                  <label className="text-sm block mb-1">{t('forms.height')}</label>
+                  <label className="form-label">{t('forms.height')}</label>
                   <Input
                     type="number"
                     value={bulkSettings.height}
@@ -473,7 +473,7 @@ export const AdminFloorLayout = ({
                 </div>
                 <div className="flex gap-3">
                   <div className="flex-1">
-                    <label className="text-sm block mb-1">{t('forms.color')}</label>
+                    <label className="form-label">{t('forms.color')}</label>
                     <Input
                       type="color"
                       value={bulkSettings.color}
@@ -484,7 +484,7 @@ export const AdminFloorLayout = ({
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="text-sm block mb-1">{t('forms.background')}</label>
+                    <label className="form-label">{t('forms.background')}</label>
                     <Input
                       type="color"
                       value={bulkSettings.background}
@@ -496,7 +496,7 @@ export const AdminFloorLayout = ({
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm block mb-2">{t('forms.roundness')}</label>
+                  <label className="form-label">{t('forms.roundness')}</label>
                   <TableShapePicker
                     value={bulkSettings.rounded}
                     onChange={(shape) => setBulkSettings((prev) => ({...prev, rounded: shape}))}

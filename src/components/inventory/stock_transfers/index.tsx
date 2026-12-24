@@ -131,7 +131,7 @@ export const InventoryStockTransfers = () => {
     <>
       <div className="flex flex-wrap gap-3 items-end px-4 py-3 border-b border-border">
         <div className="w-56">
-          <label className="text-sm text-muted">{t("stockTransfer.filterLocation")}</label>
+          <label className="form-label">{t("stockTransfer.filterLocation")}</label>
           <ReactSelect
             value={filterLocation}
             onChange={setFilterLocation}

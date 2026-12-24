@@ -29,7 +29,7 @@ export function DatePicker<T extends DateValue>({
   return (
     <>
       <BaseDatePicker className="group flex flex-col" {...props}>
-        {label && <Label>{label}</Label>}
+        {label && <Label className="form-label">{label}</Label>}
         <Group className="flex rounded-lg text-muted border-2 border-border h-[40px] gap-3">
           <DateInput className="flex flex-1 py-2 px-3">
             {(segment) => (

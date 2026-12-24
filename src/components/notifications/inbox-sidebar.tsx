@@ -1,4 +1,5 @@
 import {useEffect, useMemo, useState} from "react";
+import {useOverlayPresence} from "@/hooks/useOverlayPresence.ts";
 import {useTranslation} from "react-i18next";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faBell, faBoxArchive, faCheck, faCheckDouble, faTimes} from "@fortawesome/free-solid-svg-icons";
@@ -75,7 +76,8 @@ function InboxIconButton({
 export function InboxToolbarButton() {
   const {t} = useTranslation(["common"]);
   const [open, setOpen] = useState(false);
-  const inbox = useInboxNotifications(open);
+  const presence = useOverlayPresence(open, 180);
+  const inbox = useInboxNotifications(open || presence.mounted);
   const db = useDB();
   const [{user}] = useAtom(appPage);
   const allowedModules = useAllowedModules(user);
@@ -103,10 +105,11 @@ export function InboxToolbarButton() {
           </span>
         )}
       </button>
-      {open && (
+      {presence.mounted && (
         <InboxSidebar
           items={inbox.items}
           loading={inbox.loadingList}
+          motionState={presence.state}
           onClose={() => setOpen(false)}
           onMarkRead={inbox.markRead}
           onMarkAllRead={inbox.markAllRead}
@@ -132,6 +135,7 @@ export function InboxToolbarButton() {
 function InboxSidebar({
   items,
   loading,
+  motionState,
   onClose,
   onMarkRead,
   onMarkAllRead,
@@ -144,6 +148,7 @@ function InboxSidebar({
 }: {
   items: UserNotification[];
   loading: boolean;
+  motionState: "open" | "exiting";
   onClose: () => void;
   onMarkRead: (id: string) => Promise<void>;
   onMarkAllRead: () => Promise<void>;
@@ -175,13 +180,15 @@ function InboxSidebar({
       <button
         type="button"
         aria-label={t("common:actions.close")}
-        className="absolute inset-0 bg-neutral-900/40"
+        className="inbox-backdrop absolute inset-0 bg-neutral-900/40"
         data-testid="inbox-sidebar-backdrop"
+        data-state={motionState}
         onClick={onClose}
       />
       <aside
-        className="absolute right-0 top-0 flex h-full w-[min(100vw,24rem)] flex-col border-l border-border bg-surface-elevated shadow-xl"
+        className="inbox-drawer absolute right-0 top-0 flex h-full w-[min(100vw,24rem)] flex-col border-l border-border bg-surface-elevated shadow-xl"
         data-testid="inbox-sidebar"
+        data-state={motionState}
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 className="text-sm font-semibold">{t("common:inbox.title")}</h2>

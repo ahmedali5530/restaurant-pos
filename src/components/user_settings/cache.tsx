@@ -146,7 +146,7 @@ export const CacheSettings = () => {
   };
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-cache">
+    <div className="card" data-testid="settings-card-cache">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="text-xl font-semibold mb-1">{t('cache.title')}</h2>

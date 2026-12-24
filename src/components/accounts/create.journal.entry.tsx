@@ -308,7 +308,7 @@ export const CreateJournalEntry: FC<CreateJournalEntryProps> = ({addModal, accou
 
         <div className="grid grid-cols-5 gap-4 mt-4">
           <div className="col-span-2">
-            <label className="block mb-2 text-sm font-medium text-foreground">{t('upload.attachDocuments')}</label>
+            <label className="form-label">{t('upload.attachDocuments')}</label>
             <input
               type="file"
               multiple

@@ -99,26 +99,25 @@ export const DeleteConfirm = ({
   return (
     <>
       {trigger}
-      {open && createPortal(
+      {createPortal(
         <ModalOverlay
           isDismissable={!loading}
           isKeyboardDismissDisabled={loading}
-          isOpen={true}
+          isOpen={open}
+          onOpenChange={(next) => {
+            if (!next) cancel();
+          }}
           className={cn(
             'react-aria-ModalOverlay delete-confirm-overlay !z-[1100] flex items-center justify-center p-4',
           )}
         >
           <Modal
-            className={({isEntering, isExiting}) => cn(
-              'w-full max-w-md outline-hidden',
-              isEntering && 'animate-in zoom-in-95 ease-out duration-300',
-              isExiting && 'animate-out zoom-out-95 ease-in duration-200',
-            )}
-            isOpen={true}
+            className="overlay-confirm w-full max-w-md outline-hidden"
+            isOpen={open}
           >
             <Dialog
               role="alertdialog"
-              className="max-w-md max-h-full overflow-hidden rounded-2xl bg-surface-elevated p-6 box-border text-left shadow-xl relative min-w-[350px]"
+              className="max-w-md max-h-full overflow-hidden rounded-lg bg-surface-elevated p-6 box-border text-left shadow-xl relative min-w-[350px]"
             >
               <Heading
                 slot="title"

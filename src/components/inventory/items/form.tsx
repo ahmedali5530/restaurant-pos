@@ -291,7 +291,7 @@ export const InventoryItemForm = ({
               <InputField name="code" control={control} label={t('columns.code')} error={errors?.code?.message}/>
             </div>
             <div className="flex-1">
-              <label>{t('itemType.label')}</label>
+              <label className="form-label">{t('itemType.label')}</label>
               <Controller
                 name="item_types"
                 control={control}
@@ -309,7 +309,7 @@ export const InventoryItemForm = ({
             </div>
             <div className="flex-1 flex gap-2 self-start items-end">
               <div className="flex-1">
-                <label>{t('columns.category')}</label>
+                <label className="form-label">{t('columns.category')}</label>
                 <Controller
                   name="category"
                   render={({ field }) => (
@@ -335,7 +335,7 @@ export const InventoryItemForm = ({
           </div>
           <div className="flex gap-3 mb-3">
             <div className="flex-1">
-              <label>{t('columns.uom')}</label>
+              <label className="form-label">{t('columns.uom')}</label>
               <Controller
                 name="uom"
                 render={({ field }) => (
@@ -396,7 +396,7 @@ export const InventoryItemForm = ({
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1 flex gap-2 items-end">
               <div className="flex-1">
-                <label>{t('tabs.locations')}</label>
+                <label className="form-label">{t('tabs.locations')}</label>
                 <Controller
                   name="locations"
                   render={({ field }) => (
@@ -420,7 +420,7 @@ export const InventoryItemForm = ({
 
           {selectedLocations && selectedLocations.length > 0 && (
             <div className="mb-3">
-              <label className="block mb-1">{t('columns.reorderLevels')}</label>
+              <label className="form-label">{t('columns.reorderLevels')}</label>
               <p className="text-sm text-muted mb-2">{t('forms.reorderLevelHint')}</p>
               <div className="grid grid-cols-2 gap-3">
                 {selectedLocations.map(loc => (
@@ -449,7 +449,7 @@ export const InventoryItemForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label>{t('tabs.suppliers')}</label>
+              <label className="form-label">{t('tabs.suppliers')}</label>
               <Controller
                 name="suppliers"
                 render={({ field }) => (

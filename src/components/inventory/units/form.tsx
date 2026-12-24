@@ -252,7 +252,7 @@ export const InventoryUomForm = ({open, onClose, onSaved, data}: Props) => {
             />
           </div>
           <div>
-            <label className="text-sm">{t("uom.columns.family")}</label>
+            <label className="form-label">{t("uom.columns.family")}</label>
             <Controller
               name="family"
               control={control}

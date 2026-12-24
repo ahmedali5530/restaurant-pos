@@ -437,7 +437,7 @@ export const FloorTable = ({
                 width: value
               }))} step={10} maxValue={maxHeightWidth} minValue={minHeightWidth}/>
               <div className="mb-1">
-                <label className="text-sm block mb-2">{t('forms.roundness')}</label>
+                <label className="form-label">{t('forms.roundness')}</label>
                 <TableShapePicker
                   value={settings.rounded}
                   onChange={(shape) => setSettings(prev => ({
@@ -448,7 +448,7 @@ export const FloorTable = ({
               </div>
               <div className="mb-1 flex flex-col gap-3">
                 <div>
-                  <label htmlFor={`color-${table.id}`}>{t('forms.color')}</label>
+                  <label className="form-label" htmlFor={`color-${table.id}`}>{t('forms.color')}</label>
                   <Input type="color" value={settings.color} id={`color-${table.id}`} onChange={(e) => {
                     setSettings(prev => ({
                       ...prev,
@@ -457,7 +457,7 @@ export const FloorTable = ({
                   }}/>
                 </div>
                 <div>
-                  <label htmlFor={`background-${table.id}`}>{t('forms.background')}</label>
+                  <label className="form-label" htmlFor={`background-${table.id}`}>{t('forms.background')}</label>
                   <Input type="color" value={settings.background} id={`background-${table.id}`} onChange={(e) => {
                     setSettings(prev => ({
                       ...prev,
@@ -466,7 +466,7 @@ export const FloorTable = ({
                   }}/>
                 </div>
                 <div>
-                  <label className="text-sm block mb-1" htmlFor={`table-bg-image-${table.id}`}>
+                  <label className="form-label" htmlFor={`table-bg-image-${table.id}`}>
                     {t('forms.backgroundImage', {defaultValue: 'Background image'})}
                   </label>
                   {displayBgUrl && (

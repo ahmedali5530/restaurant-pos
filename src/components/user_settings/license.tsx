@@ -167,7 +167,7 @@ export function LicenseSettingsCard() {
   return (
     <div
       className={cn(
-        'shadow p-5 rounded-xl bg-surface-elevated',
+        'card',
         (liveAlert?.tone === 'danger' || flash?.tone === 'danger') && 'ring-2 ring-danger-500/70',
         liveAlert?.tone === 'warning' && !flash && 'ring-2 ring-warning-500/60'
       )}

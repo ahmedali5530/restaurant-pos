@@ -216,7 +216,7 @@ export const AdminAvailability = () => {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl bg-surface-elevated border border-border p-3">
+      <div className="flex flex-col gap-3 card-nested">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center min-h-12">
             <Checkbox
@@ -293,7 +293,7 @@ export const AdminAvailability = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-border overflow-hidden bg-surface relative min-h-[200px]">
+      <div className="rounded-lg border border-border overflow-hidden bg-surface relative min-h-[200px]">
         {loading && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface/60">
             <Loader />

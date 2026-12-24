@@ -551,7 +551,7 @@ export const MenuItems = ({
                 <div className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-end gap-3">
                     <div className="flex-1 min-w-[200px]">
-                      <label className="block mb-1">{t('forms.applyTo')}</label>
+                      <label className="form-label">{t('forms.applyTo')}</label>
                       <div className="flex gap-4">
                         <Radio
                           name="bulkScope"
@@ -569,7 +569,7 @@ export const MenuItems = ({
                     </div>
                     {bulkSettings.scope === 'categories' && (
                       <div className="flex-1 min-w-[240px]">
-                        <label className="block mb-1">{t('columns.categories')}</label>
+                        <label className="form-label">{t('columns.categories')}</label>
                         <ReactSelect
                           value={bulkSettings.categoryIds}
                           onChange={(value) => updateBulkSettings({
@@ -584,7 +584,7 @@ export const MenuItems = ({
                   </div>
                   <div className="flex flex-wrap items-end gap-3">
                     <div className="flex-1 min-w-[140px]">
-                      <label className="block mb-1">{t('forms.taxMode')}</label>
+                      <label className="form-label">{t('forms.taxMode')}</label>
                       <select
                         className="form-control"
                         value={bulkSettings.tax_mode}
@@ -595,7 +595,7 @@ export const MenuItems = ({
                       </select>
                     </div>
                     <div className="flex-1 min-w-[200px]">
-                      <label className="block mb-1">{t('tabs.taxes')}</label>
+                      <label className="form-label">{t('tabs.taxes')}</label>
                       <ReactSelect
                         value={bulkSettings.taxes}
                         onChange={(value) => updateBulkSettings({
@@ -617,7 +617,7 @@ export const MenuItems = ({
                       />
                     </div>
                     <div className="flex-1 min-w-[120px]">
-                      <label className="block mb-1">{t('forms.priceAdjustmentMode')}</label>
+                      <label className="form-label">{t('forms.priceAdjustmentMode')}</label>
                       <select
                         className="form-control"
                         value={bulkSettings.priceMode}
@@ -686,7 +686,7 @@ export const MenuItems = ({
                               <div className="flex-1">
                                 {item.org_price !== item.price && (
                                   <div>
-                                    <label htmlFor="">{t('forms.orgPrice')}</label>
+                                    <label className="form-label" htmlFor="">{t('forms.orgPrice')}</label>
                                     <div className="input-group">
                                       <button
                                         className="btn btn-secondary"
@@ -707,7 +707,7 @@ export const MenuItems = ({
 
                               </div>
                               <div className="flex-1">
-                                <label>{t('forms.taxMode')}</label>
+                                <label className="form-label">{t('forms.taxMode')}</label>
                                 <Controller
                                   name={`items.${index}.tax_mode`}
                                   control={control}
@@ -724,7 +724,7 @@ export const MenuItems = ({
                                 />
                               </div>
                               <div className="flex-1">
-                                <label>{t('tabs.taxes')}</label>
+                                <label className="form-label">{t('tabs.taxes')}</label>
                                 <Controller
                                   name={`items.${index}.taxes`}
                                   control={control}

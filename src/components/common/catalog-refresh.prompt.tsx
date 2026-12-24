@@ -25,7 +25,7 @@ export function CatalogRefreshPrompt() {
 
   useEffect(() => subscribeCatalogRefreshNudge(setNudge), []);
 
-  if (!hasSession || !nudge.promptOpen) return null;
+  if (!hasSession) return null;
 
   const updateNow = async () => {
     if (!isEffectivelyConnected) {
@@ -47,7 +47,7 @@ export function CatalogRefreshPrompt() {
     <ModalOverlay
       isDismissable={!nudge.refreshing}
       isKeyboardDismissDisabled={nudge.refreshing}
-      isOpen={true}
+      isOpen={nudge.promptOpen}
       onOpenChange={(open) => {
         if (!open && !nudge.refreshing) deferCatalogRefreshNudge();
       }}
@@ -56,16 +56,12 @@ export function CatalogRefreshPrompt() {
       )}
     >
       <Modal
-        className={({ isEntering, isExiting }) => cn(
-          'w-full max-w-md outline-hidden',
-          isEntering && 'animate-in zoom-in-95 ease-out duration-300',
-          isExiting && 'animate-out zoom-out-95 ease-in duration-200',
-        )}
-        isOpen={true}
+        className="overlay-confirm w-full max-w-md outline-hidden"
+        isOpen={nudge.promptOpen}
       >
         <Dialog
           role="alertdialog"
-          className="max-w-md max-h-full overflow-hidden rounded-2xl bg-surface-elevated p-6 box-border text-left shadow-xl relative min-w-[350px]"
+          className="max-w-md max-h-full overflow-hidden rounded-lg bg-surface-elevated p-6 box-border text-left shadow-xl relative min-w-[350px]"
           data-testid="catalog-refresh-prompt"
         >
           <Heading

@@ -243,7 +243,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
           <div className="flex flex-col gap-3 mb-3">
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label>{t('columns.paymentTypes')}</label>
+                <label className="form-label">{t('columns.paymentTypes')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect
@@ -265,7 +265,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label>{t('columns.orderTypes')}</label>
+                <label className="form-label">{t('columns.orderTypes')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect
@@ -287,7 +287,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label>{t('columns.tables')}</label>
+                <label className="form-label">{t('columns.tables')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect

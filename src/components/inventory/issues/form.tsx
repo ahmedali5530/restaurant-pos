@@ -772,7 +772,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
               />
             </div>
             <div className="flex-1">
-              <label>{t('columns.issuedTo')}</label>
+              <label className="form-label">{t('columns.issuedTo')}</label>
               <Controller
                 name="issued_to"
                 control={control}
@@ -789,7 +789,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issued_to", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.location')}</label>
+              <label className="form-label">{t('columns.location')}</label>
               <Controller
                 name="location"
                 control={control}
@@ -825,7 +825,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
 
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>Documents</label>
+              <label className="form-label">Documents</label>
               <input
                 type="file"
                 multiple
@@ -903,7 +903,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
               <div className="flex flex-col mb-3" key={field.id}>
                 <div className="flex gap-3">
                   <div className="flex-1">
-                    <label>{t('columns.location')}</label>
+                    <label className="form-label">{t('columns.location')}</label>
                     <Controller
                       name={`items.${index}.location`}
                       control={control}
@@ -922,7 +922,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
                     <InputError error={get(errors, ["items", index, "location", "message"])}/>
                   </div>
                     <div className="flex-1">
-                    <label>{t('buttons.item')}</label>
+                    <label className="form-label">{t('buttons.item')}</label>
                     <Controller
                       name={`items.${index}.item`}
                       control={control}

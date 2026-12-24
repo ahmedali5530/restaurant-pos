@@ -410,7 +410,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
               </div>
               <div className="flex gap-2 items-end">
                 <div className="flex-1">
-                  <label>{t('forms.workflowClearHint')}</label>
+                  <label className="form-label">{t('forms.workflowClearHint')}</label>
                   <Controller
                     name="workflow"
                     control={control}
@@ -453,7 +453,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label>{t('columns.categories')}</label>
+              <label className="form-label">{t('columns.categories')}</label>
               <Controller
                 name="categories"
                 render={({field}) => (
@@ -480,7 +480,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label className="block mb-1">{t('forms.photo')}</label>
+              <label className="form-label">{t('forms.photo')}</label>
               <input
                 type="file"
                 accept="image/*"
@@ -552,7 +552,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
               {modifierGroupFields.map((item, index) => (
                 <div className="flex gap-3 mb-3" key={item.id}>
                   <div className="flex-1">
-                    <label>{t('entities.modifierGroup')}</label>
+                    <label className="form-label">{t('entities.modifierGroup')}</label>
                     <Controller
                       name={`modifier_groups.${index}.modifier_group`}
                       control={control}
@@ -709,7 +709,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
                 return (
                   <div className="flex gap-3 mb-3" key={item.id}>
                     <div className="flex-[2]">
-                      <label>{t('forms.inventoryItem')}</label>
+                      <label className="form-label">{t('forms.inventoryItem')}</label>
                       <Controller
                         name={`recipes.${index}.item`}
                         control={control}

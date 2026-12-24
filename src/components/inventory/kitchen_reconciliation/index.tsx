@@ -206,7 +206,7 @@ export const KitchenReconciliationScreen = () => {
     <div className="flex flex-col gap-4 p-4">
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-[200px] flex-1 max-w-sm">
-          <label className="block text-sm mb-1">{t("columns.location")}</label>
+          <label className="form-label">{t("columns.location")}</label>
           <ReactSelect<LocationOption>
             value={selectedLocation}
             onChange={(option) => setSelectedLocation(option)}

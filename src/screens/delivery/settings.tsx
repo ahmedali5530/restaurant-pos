@@ -342,7 +342,7 @@ export const DeliverySettings = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="delivery_menu">{t('settings.deliveryMenu')}</label>
+                  <label className="form-label" htmlFor="delivery_menu">{t('settings.deliveryMenu')}</label>
                   <Controller
                     name="delivery_menu"
                     control={control}

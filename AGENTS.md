@@ -13,6 +13,10 @@ Project conventions for humans and coding agents. Prefer these over generic Reac
 
 Use the project palette variants: `neutral`, `gray`, `success`, `danger`, `info`, `warning`, `primary`. Check the news / themes section for the canonical class names before inventing new ones.
 
+## Design and skills
+
+Follow **DESIGN.md** for labels, cards, overlays, and motion. Project skills live in `.agents/skills/` (`impeccable`, Emil motion skills, `break-ui`). If a skill suggests a new palette, font, or component library, keep the incumbent system in `AGENTS.md` and `DESIGN.md`.
+
 ## React
 
 - Always use built-in components: `Input`, `Radio`, `Switch`, `Checkbox`, `ReactSelect` — not native `<input>` / `<select>` / etc.

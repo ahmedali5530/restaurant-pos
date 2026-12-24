@@ -916,7 +916,7 @@ export const Closing = () => {
             </div>
             {Math.abs(overShort) > 0.009 && (
               <div className="mt-4">
-                <label className="block text-sm font-medium mb-2">{t("closing:fields.varianceReason")}</label>
+                <label className="form-label">{t("closing:fields.varianceReason")}</label>
                 <div>
                   <Textarea
                     value={varianceReason}

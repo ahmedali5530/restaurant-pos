@@ -82,7 +82,7 @@ export const DishCommentTagsSettingsCard = () => {
   );
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-dish-comment-tags">
+    <div className="card" data-testid="settings-card-dish-comment-tags">
       <h2 className="text-xl font-semibold mb-1">{t("settings:dishCommentTags.title")}</h2>
       <p className="text-sm text-muted mb-5">
         {t("settings:dishCommentTags.description")}
@@ -94,7 +94,7 @@ export const DishCommentTagsSettingsCard = () => {
         })}
       >
         <div className="mb-5">
-          <label className="block text-sm font-medium mb-2">
+          <label className="form-label">
             {t("settings:dishCommentTags.tagsLabel")}
           </label>
           <Controller

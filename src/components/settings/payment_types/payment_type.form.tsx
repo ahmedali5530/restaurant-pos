@@ -269,7 +269,7 @@ export const PaymentTypeForm = ({
 
           <div className="flex gap-3 mb-3">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.type')}</label>
+              <label className="form-label" htmlFor="">{t('columns.type')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -290,7 +290,7 @@ export const PaymentTypeForm = ({
 
           {isRemoteType && (
             <div className="mb-3">
-              <label htmlFor="">{t('forms.gatewayProvider')}</label>
+              <label className="form-label" htmlFor="">{t('forms.gatewayProvider')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -314,7 +314,7 @@ export const PaymentTypeForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.tax')}</label>
+              <label className="form-label" htmlFor="">{t('columns.tax')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect

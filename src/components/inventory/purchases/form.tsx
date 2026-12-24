@@ -826,7 +826,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 />
               </div>
               <div className="flex-1">
-                <label>Method</label>
+                <label className="form-label">Method</label>
                 <Controller
                   name="method"
                   control={control}
@@ -863,7 +863,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
             {isPurchaseOrderMethod && (
               <div className="flex gap-2 items-end">
                 <div className="flex-1">
-                  <label>Purchase order</label>
+                  <label className="form-label">Purchase order</label>
                   <Controller
                     name="purchase_order"
                     control={control}
@@ -917,7 +917,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 />
               </div>
               <div className="flex-1">
-                <label>Documents</label>
+                <label className="form-label">Documents</label>
                 <input
                   type="file"
                   multiple
@@ -1007,7 +1007,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                   <div className="flex flex-col gap-3 mb-4 border border-border rounded-lg p-3" key={field.id}>
                     <div className="flex gap-3 flex-wrap">
                       <div className="flex-1 min-w-[180px]">
-                        <label>{t('buttons.item')}</label>
+                        <label className="form-label">{t('buttons.item')}</label>
                         <Controller
                           name={`items.${index}.item`}
                           control={control}
@@ -1205,7 +1205,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         />
                       </div>
                       <div className="flex-1">
-                        <label>Supplier</label>
+                        <label className="form-label">Supplier</label>
                         <Controller
                           name={`items.${index}.supplier`}
                           control={control}
@@ -1223,7 +1223,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         <InputError error={get(errors, ["items", index, "supplier", "message"])}/>
                       </div>
                       <div className="flex-1">
-                        <label>{t('columns.location')}</label>
+                        <label className="form-label">{t('columns.location')}</label>
                         <Controller
                           name={`items.${index}.location`}
                           control={control}
@@ -1402,7 +1402,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         control={control}
                         render={({field: catField}) => (
                           <div>
-                            <label className="block text-sm mb-1">{t('totals.extraCategory')}</label>
+                            <label className="form-label">{t('totals.extraCategory')}</label>
                             <ReactSelect
                               options={categoryOptions}
                               value={catField.value}
@@ -1434,7 +1434,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         control={control}
                         render={({field: methodField}) => (
                           <div>
-                            <label className="block text-sm mb-1">{t('totals.allocationMethod')}</label>
+                            <label className="form-label">{t('totals.allocationMethod')}</label>
                             <ReactSelect
                               options={allocationOptions}
                               value={methodField.value}
@@ -1451,7 +1451,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         control={control}
                         render={({field: treatField}) => (
                           <div>
-                            <label className="block text-sm mb-1">{t('totals.inventoryTreatment')}</label>
+                            <label className="form-label">{t('totals.inventoryTreatment')}</label>
                             <ReactSelect
                               options={treatmentOptions}
                               value={treatField.value}

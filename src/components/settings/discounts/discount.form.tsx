@@ -262,7 +262,7 @@ export const DiscountForm = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label>{t('discountEngine.fields.category')}</label>
+                  <label className="form-label">{t('discountEngine.fields.category')}</label>
                   <Controller
                     render={({ field }) => (
                       <ReactSelect value={field.value} onChange={field.onChange} options={categoryOptions} />
@@ -272,7 +272,7 @@ export const DiscountForm = ({
                   />
                 </div>
                 <div>
-                  <label>{t('discountEngine.fields.scope')}</label>
+                  <label className="form-label">{t('discountEngine.fields.scope')}</label>
                   <Controller
                     render={({ field }) => (
                       <ReactSelect value={field.value} onChange={field.onChange} options={scopeOptions} />
@@ -284,7 +284,7 @@ export const DiscountForm = ({
               </div>
 
               <div>
-                <label>{t('discountEngine.fields.applicationMode')}</label>
+                <label className="form-label">{t('discountEngine.fields.applicationMode')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect value={field.value} onChange={field.onChange} options={applicationModeOptions} />
@@ -314,7 +314,7 @@ export const DiscountForm = ({
             <legend className="px-2 font-semibold">{t('discountEngine.sections.value')}</legend>
             <div className="flex flex-col gap-3 mt-2">
               <div>
-                <label className="block mb-2">{t('discountEngine.fields.type')}</label>
+                <label className="form-label">{t('discountEngine.fields.type')}</label>
                 <div className="input-group">
                   <Button
                     type="button"
@@ -408,7 +408,7 @@ export const DiscountForm = ({
             <legend className="px-2 font-semibold">{t('discountEngine.sections.stacking')}</legend>
             <div className="grid grid-cols-2 gap-3 mt-2">
               <div>
-                <label>{t('discountEngine.fields.stackingMode')}</label>
+                <label className="form-label">{t('discountEngine.fields.stackingMode')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect value={field.value} onChange={field.onChange} options={stackingModeOptions} />
@@ -418,7 +418,7 @@ export const DiscountForm = ({
                 />
               </div>
               <div>
-                <label>{t('discountEngine.fields.taxTreatment')}</label>
+                <label className="form-label">{t('discountEngine.fields.taxTreatment')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect value={field.value} onChange={field.onChange} options={taxTreatmentOptions} />

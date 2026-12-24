@@ -86,6 +86,7 @@ import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
 import { getUserModules, moduleMatchCandidates } from "@/lib/access.rules.ts";
 import { filterByBuildModule, isBuildModuleEnabled } from "@/lib/build-modules.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
+import { useOverlayPresence } from "@/hooks/useOverlayPresence.ts";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { useTranslation } from "react-i18next";
 import { lockSession, logoutSession } from "@/lib/session.actions.ts";
@@ -265,6 +266,12 @@ export const Sidebar = () => {
   };
   const railRef = useRef<HTMLDivElement>(null);
   const flyoutRef = useRef<HTMLDivElement>(null);
+  const flyoutPresence = useOverlayPresence(Boolean(openSection), 180);
+  const lastFlyoutSectionRef = useRef<string | null>(openSection);
+  if (openSection) {
+    lastFlyoutSectionRef.current = openSection;
+  }
+  const flyoutSection = openSection ?? lastFlyoutSectionRef.current;
 
   const closeFlyout = () => {
     setOpenSection(null);
@@ -316,8 +323,8 @@ export const Sidebar = () => {
   const showSettings = isBuildModuleEnabled('settings');
 
   const flyoutChildren = useMemo(() => {
-    if (!openSection) return [];
-    const defs = SECTION_CHILDREN[openSection] ?? [];
+    if (!flyoutSection) return [];
+    const defs = SECTION_CHILDREN[flyoutSection] ?? [];
     return defs
       .filter((child) => {
         if (child.key === 'catalog_publish' && !CATALOG_PUBLISH_ENABLED) return false;
@@ -326,10 +333,10 @@ export const Sidebar = () => {
       .map((child) => ({
         ...child,
         title: t(child.titleKey, { ns: child.ns }),
-        path: childPath(openSection, child.key),
+        path: childPath(flyoutSection, child.key),
         testId: `${child.testIdPrefix}-${child.key}`,
       }));
-  }, [openSection, t]);
+  }, [flyoutSection, t]);
 
   const filteredChildren = useMemo(() => {
     const query = flyoutQuery.trim().toLowerCase();
@@ -503,17 +510,18 @@ export const Sidebar = () => {
         </div>
       </div>
 
-      {openSection && (
+      {flyoutPresence.mounted && flyoutSection && (
         <div
           ref={flyoutRef}
           data-testid="nav-flyout"
+          data-state={flyoutPresence.state}
           role="dialog"
-          aria-label={t(SECTION_TITLE_KEYS[openSection] ?? 'sidebar.manage')}
-          className="absolute z-50 start-16 top-0 bottom-0 w-72 rounded-none border-y-0 border-e border-border bg-surface-elevated shadow-xl flex flex-col overflow-hidden"
+          aria-label={t(SECTION_TITLE_KEYS[flyoutSection] ?? 'sidebar.manage')}
+          className="nav-flyout absolute z-50 start-16 top-0 bottom-0 w-72 rounded-none border-y-0 border-e border-border bg-surface-elevated shadow-xl flex flex-col overflow-hidden"
         >
           <div className="flex items-center justify-between gap-2 px-3 py-3 border-b border-border">
             <h2 className="text-sm font-semibold text-foreground truncate">
-              {t(SECTION_TITLE_KEYS[openSection] ?? 'sidebar.manage')}
+              {t(SECTION_TITLE_KEYS[flyoutSection] ?? 'sidebar.manage')}
             </h2>
             <button
               type="button"
@@ -524,7 +532,7 @@ export const Sidebar = () => {
               {t('flyout.close')}
             </button>
           </div>
-          {SEARCHABLE_SECTIONS.has(openSection) && (
+          {SEARCHABLE_SECTIONS.has(flyoutSection) && (
             <div className="px-3 pt-3">
               <div>
                 <Input

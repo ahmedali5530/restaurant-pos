@@ -27,8 +27,8 @@ export function RASelect<T extends object>(
     RASelectProps<T>
 ) {
   return (
-    <Select className="flex flex-col gap-1" {...props}>
-      <Label className="cursor-default">{label}</Label>
+    <Select className="flex flex-col" {...props}>
+      <Label className="form-label cursor-default">{label}</Label>
       <Button>
         <SelectValue className="flex-1 truncate placeholder-shown:italic" />
         <span aria-hidden="true">▼</span>

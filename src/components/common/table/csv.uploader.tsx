@@ -435,7 +435,7 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
             </div>
             {needsMatchFields && (
               <div>
-                <label className="block mb-1 text-xs font-medium text-foreground">
+                <label className="form-label">
                   {t('csvImport.matchColumns')}
                 </label>
                 <div>

@@ -701,7 +701,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
         <div className="flex flex-col gap-3 mb-3">
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t('columns.returnNumber')}</label>
+              <label className="form-label">{t('columns.returnNumber')}</label>
               <Controller
                 name="invoice_number"
                 control={control}
@@ -717,7 +717,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issuance", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.issuance')}</label>
+              <label className="form-label">{t('columns.issuance')}</label>
               <Controller
                 name="issuance"
                 control={control}
@@ -748,7 +748,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issuance", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.issuedTo')}</label>
+              <label className="form-label">{t('columns.issuedTo')}</label>
               <Controller
                 name="issued_to"
                 control={control}
@@ -766,7 +766,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issued_to", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.location')}</label>
+              <label className="form-label">{t('columns.location')}</label>
               <Controller
                 name="location"
                 control={control}
@@ -802,7 +802,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
 
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>Documents</label>
+              <label className="form-label">Documents</label>
               <input
                 type="file"
                 multiple
@@ -852,7 +852,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
                 />
                 <div className="flex gap-3">
                   <div className="flex-1">
-                    <label>{t('buttons.item')}</label>
+                    <label className="form-label">{t('buttons.item')}</label>
                     <Controller
                       name={`items.${index}.item`}
                       control={control}

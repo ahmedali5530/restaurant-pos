@@ -164,7 +164,7 @@ const ModifierNextGroups = ({
   return (
     <>
       <div className="col-span-full">
-        <label className="text-sm font-medium">{t('forms.nextModifierGroups')}</label>
+        <label className="form-label">{t('forms.nextModifierGroups')}</label>
         <div className="flex flex-col gap-2">
           {attachableGroups.map((row) => {
             const groupId = row.out.id.toString();
@@ -478,7 +478,7 @@ export const ModifierGroupForm = ({ open, onClose, data }: Props) => {
               {fields.map((item, index) => (
                 <div className="flex flex-wrap gap-3 mb-3 pb-3 border-b border-border last:border-0" key={item.id}>
                   <div className="shrink grow-0 min-w-[250px]">
-                    <label htmlFor="modifier">{t('entities.modifier')}</label>
+                    <label className="form-label" htmlFor="modifier">{t('entities.modifier')}</label>
                     <Controller
                       control={control}
                       name={`modifiers.${index}.modifier`}
@@ -528,7 +528,7 @@ export const ModifierGroupForm = ({ open, onClose, data }: Props) => {
                     />
                   </div>
                   <div className="self-start flex flex-col">
-                    <label htmlFor="">&nbsp;</label>
+                    <label className="form-label" htmlFor="">&nbsp;</label>
                     <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)} disabled={structuralLocked}><FontAwesomeIcon icon={faTrash} /></IconTooltipButton>
                   </div>
                   <ModifierNextGroups

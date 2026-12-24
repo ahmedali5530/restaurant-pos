@@ -94,7 +94,7 @@ const SectionRow = ({
           control={control}
           render={({field: f}) => (
             <div className="min-w-[120px]">
-              <label className="">{t('forms.sectionType')}</label>
+              <label className="form-label">{t('forms.sectionType')}</label>
               <select
                 className="input w-full"
                 value={f.value || 'text'}
@@ -115,7 +115,7 @@ const SectionRow = ({
           control={control}
           render={({field: f}) => (
             <div className="min-w-[120px]">
-              <label className="">{t('forms.sectionAlign')}</label>
+              <label className="form-label">{t('forms.sectionAlign')}</label>
               <select className="input w-full" value={f.value || 'center'} onChange={f.onChange}>
                 <option value="left">{t('forms.sectionAlignLeft')}</option>
                 <option value="center">{t('forms.sectionAlignCenter')}</option>
@@ -131,7 +131,7 @@ const SectionRow = ({
             control={control}
             render={({field: f}) => (
               <div className="min-w-[120px]">
-                <label className="">{t('forms.sectionSize')}</label>
+                <label className="form-label">{t('forms.sectionSize')}</label>
                 <select className="input w-full" value={f.value || 'normal'} onChange={f.onChange}>
                   <option value="normal">{t('forms.sectionSizeNormal')}</option>
                   <option value="medium">{t('forms.sectionSizeMedium')}</option>
@@ -225,7 +225,7 @@ const SectionRow = ({
 
               return (
                 <div>
-                  <label className="">{t('forms.sectionContent')}</label>
+                  <label className="form-label">{t('forms.sectionContent')}</label>
                   <Textarea
                     className="w-full min-h-[72px]"
                     value={typeof contentField.value === 'string' ? contentField.value : ''}

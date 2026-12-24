@@ -232,7 +232,7 @@ export const OrderBox = ({
 
   return (
     <>
-      <div ref={rootRef} className="rounded-xl p-3 bg-surface-elevated gap-5 flex flex-col shadow select-none" data-testid="order-card">
+      <div ref={rootRef} className="card-dense gap-5 flex flex-col select-none" data-testid="order-card">
         <OrderHeader order={order} tempPrinted={tempPrinted}/>
         <OrderTimes order={order}/>
         <div className="separator h-[2px]" style={{'--size': '10px', '--space': '5px'} as CSSProperties}></div>

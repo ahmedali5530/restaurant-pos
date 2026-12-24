@@ -196,7 +196,7 @@ export const WorkflowForm = ({
                     />
                   </div>
                   <div className="flex-1">
-                    <label>{t('forms.kitchenStation')}</label>
+                    <label className="form-label">{t('forms.kitchenStation')}</label>
                     <Controller
                       name={`stages.${index}.kitchen`}
                       control={control}

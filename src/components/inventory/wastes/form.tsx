@@ -782,7 +782,7 @@ export const InventoryWasteForm = ({open, onClose, data}: Props) => {
               />
             </div>
             <div className="flex-1">
-              <label>{t('columns.location')}</label>
+              <label className="form-label">{t('columns.location')}</label>
               <Controller
                 name="location"
                 control={control}
@@ -827,7 +827,7 @@ export const InventoryWasteForm = ({open, onClose, data}: Props) => {
 
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t('upload.attachDocuments')}</label>
+              <label className="form-label">{t('upload.attachDocuments')}</label>
               <input
                 type="file"
                 multiple
@@ -888,7 +888,7 @@ export const InventoryWasteForm = ({open, onClose, data}: Props) => {
 
                   <div className="flex gap-3">
                     <div className="flex-1">
-                      <label>{t('buttons.item')}</label>
+                      <label className="form-label">{t('buttons.item')}</label>
                       <Controller
                         name={`items.${index}.item`}
                         control={control}

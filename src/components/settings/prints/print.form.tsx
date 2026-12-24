@@ -414,7 +414,7 @@ export const PrintForm = ({
           <div className="flex gap-5 flex-col mb-3">
             <div className="grid md:grid-cols-2 gap-3">
               <div>
-                <label className="block mb-1">{t('forms.printMode')}</label>
+                <label className="form-label">{t('forms.printMode')}</label>
                 <Controller
                   name="printMode"
                   control={control}
@@ -431,7 +431,7 @@ export const PrintForm = ({
                 />
               </div>
               <div>
-                <label className="block mb-1">{t('forms.paperWidthMm')}</label>
+                <label className="form-label">{t('forms.paperWidthMm')}</label>
                 <Controller
                   name="paperWidthMm"
                   control={control}
@@ -568,7 +568,7 @@ export const PrintForm = ({
 
             <div className="grid md:grid-cols-4 gap-3">
               <div>
-                <label className="block mb-1">{t('forms.logoPreset')}</label>
+                <label className="form-label">{t('forms.logoPreset')}</label>
                 <div>
                   <ReactSelect
                     value={selectedLogoPreset}

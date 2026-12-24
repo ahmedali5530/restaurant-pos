@@ -427,18 +427,18 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-sm font-medium text-muted">{t('common:actions.name')}</label>
+                  <label className="form-label">{t('common:actions.name')}</label>
                   <p className="text-base">{customer.name}</p>
                 </div>
                 {customer.phone && (
                   <div>
-                    <label className="text-sm font-medium text-muted">Phone</label>
+                    <label className="form-label">Phone</label>
                     <p className="text-base"><a href={`tel:${customer.phone}`}>{customer.phone}</a></p>
                   </div>
                 )}
                 {customer.email && (
                   <div>
-                    <label className="text-sm font-medium text-muted">Email</label>
+                    <label className="form-label">Email</label>
                     <p className="text-base"><a href={`mailto:${customer.email}`}>{customer.email}</a></p>
                   </div>
                 )}
