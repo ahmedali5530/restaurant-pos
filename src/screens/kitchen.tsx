@@ -581,12 +581,12 @@ export const KitchenScreen = () => {
     <>
       <DocumentTitle parts={[tNav('sidebar.kitchen')]} />
       <div
-        className="flex gap-3 p-3 flex-col"
+        className="flex h-full min-h-0 gap-3 flex-col"
         data-testid="kitchen-page"
         onPointerDown={unlockKitchenSpeech}
         onClick={unlockKitchenSpeech}
       >
-        <div className="h-[60px] flex-0 flex items-center gap-3 justify-between" data-testid="kitchen-toolbar">
+        <div className="min-h-[60px] shrink-0 flex flex-wrap items-center gap-3 justify-between" data-testid="kitchen-toolbar">
           <div className="input-group flex-1">
             {kitchens.map(item => (
               <Button
@@ -618,10 +618,10 @@ export const KitchenScreen = () => {
           </div>
           <div className="input-group flex-1 justify-end flex gap-3 items-center h-full">
             <span
-              className="rounded-xl bg-neutral-900 text-warning text-2xl h-full flex items-center px-3">{t("kitchen:labels.avgTime", {time: avgTime})}</span>
+              className="rounded-xl bg-neutral-900 text-warning text-lg lg:text-2xl h-[60px] flex items-center px-3 whitespace-nowrap shrink-0">{t("kitchen:labels.avgTime", {time: avgTime})}</span>
           </div>
         </div>
-        <div className="grid grid-cols-5 gap-5 h-[calc(100vh_-_100px_-_var(--app-toolbar-h))]">
+        <div className="grid grid-cols-5 gap-5 flex-1 min-h-0">
           <ScrollContainer
             className={cn(
               'flex-1 min-h-0 select-none overflow-y-hidden',

@@ -173,7 +173,7 @@ export const OrderDisplayScreen = () => {
           onComplete={completeCelebration}
         />
       )}
-      <div className="flex flex-col gap-3 p-3 h-full" data-testid="order-display-page">
+      <div className="flex flex-col gap-3 h-full" data-testid="order-display-page">
         <div className="h-[60px] flex-shrink-0 rounded-xl bg-surface-elevated flex items-center px-3 gap-3" data-testid="order-display-filters">
           <div className="min-w-[200px]">
             <ReactSelect

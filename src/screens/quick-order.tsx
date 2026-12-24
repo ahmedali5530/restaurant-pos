@@ -452,7 +452,7 @@ export const QuickOrder = () => {
     <>
       <DocumentTitle parts={[t("navigation:sidebar.quickOrder")]} />
       <div
-        className="flex flex-col lg:flex-row gap-3 h-[calc(100vh_-_var(--app-toolbar-h)_-_1rem)] min-h-0 p-2"
+        className="flex flex-col lg:flex-row gap-3 h-full min-h-0"
         data-testid="quick-order-screen"
       >
         <div className="flex flex-col flex-1 min-h-0 min-w-0 gap-3">

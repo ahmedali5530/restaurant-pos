@@ -47,17 +47,19 @@ describe('resolvePageTitle', () => {
 });
 
 describe('usesShellPadding', () => {
-  it('skips shell padding on screens that already pad themselves', () => {
-    expect(usesShellPadding('/orders')).toBe(false);
-    expect(usesShellPadding('/closing')).toBe(false);
-    expect(usesShellPadding('/summary')).toBe(false);
-    expect(usesShellPadding('/kitchen')).toBe(false);
-    expect(usesShellPadding('/quick')).toBe(false);
-    expect(usesShellPadding('/order-display')).toBe(false);
+  it('skips shell padding on Menu and print or generated report pages', () => {
     expect(usesShellPadding('/menu')).toBe(false);
+    expect(usesShellPadding('/inventory/print/purchase/doc:1')).toBe(false);
+    expect(usesShellPadding('/reports/sales-dashboard')).toBe(false);
   });
 
-  it('keeps shell padding on untitled screens that do not pad themselves', () => {
+  it('uses the same shell padding on operational and section screens', () => {
+    expect(usesShellPadding('/orders')).toBe(true);
+    expect(usesShellPadding('/closing')).toBe(true);
+    expect(usesShellPadding('/summary')).toBe(true);
+    expect(usesShellPadding('/kitchen')).toBe(true);
+    expect(usesShellPadding('/quick')).toBe(true);
+    expect(usesShellPadding('/order-display')).toBe(true);
     expect(usesShellPadding('/settings')).toBe(true);
     expect(usesShellPadding('/clock')).toBe(true);
     expect(usesShellPadding('/reports')).toBe(true);
