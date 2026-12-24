@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Client, LocalAuth } = require('whatsapp-web.js');
+const { handleInboundMessage } = require('./inbound');
 
 const AUTH_PATH = process.env.WHATSAPP_AUTH_PATH || path.resolve(__dirname, '../data/.wwebjs_auth');
 const MAX_BACKOFF_MS = 60_000;
@@ -129,6 +130,9 @@ function attachHandlers(instance) {
     setStatus('disconnected', reason || 'disconnected');
     log('disconnected', reason);
     if (wantRunning && !stopping) scheduleReconnect();
+  });
+  instance.on('message', (message) => {
+    void handleInboundMessage(message);
   });
 }
 

@@ -228,6 +228,7 @@ services:
       - WHATSAPP_PORT=3144
       - WHATSAPP_HOST=0.0.0.0
       - WHATSAPP_AUTH_PATH=/data/.wwebjs_auth
+      - POSR_API_URL=http://api:3140
       - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
       - PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
       - GATEWAY_ALLOWED_ORIGINS=${GATEWAY_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
