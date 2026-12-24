@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Button} from "@/components/common/input/button.tsx";
 import {DENOMINATION_COINS, DENOMINATION_NOTES, toRecordId, withCurrency, safeNumber} from "@/lib/utils.ts";
@@ -701,17 +700,17 @@ export const Closing = () => {
 
   if (loading) {
     return (
-      <Layout overflowHidden>
+      <>
         <DocumentTitle parts={[tNav('sidebar.closing')]} />
         <div data-testid="closing-page" className="h-[calc(100vh_-_30px_-_var(--app-toolbar-h))] flex justify-center items-center text-xl font-semibold">
           {t("closing:loading")}
         </div>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout overflowHidden>
+    <>
       <DocumentTitle parts={[tNav('sidebar.closing')]} />
       <ScrollContainer className="overflow-y-auto h-[calc(100vh_-_30px_-_var(--app-toolbar-h))] select-none">
         <div className="p-6" data-testid="closing-page">
@@ -1235,6 +1234,6 @@ export const Closing = () => {
           </div>
         </div>
       </ScrollContainer>
-    </Layout>
+    </>
   );
 };

@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {useEffect, useMemo} from "react";
 import {useParams} from "react-router";
 import { useTranslation } from 'react-i18next';
@@ -90,9 +89,7 @@ export const Inventory = () => {
   const active = pages[selectedKey];
 
   return (
-    <Layout
-      containerClassName=""
-    >
+    <>
       <DocumentTitle parts={[active?.title, tNav('sidebar.inventory')]} />
       <div data-testid="inventory-page">
         <div className="bg-surface-elevated shadow">
@@ -101,6 +98,6 @@ export const Inventory = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   )
 }

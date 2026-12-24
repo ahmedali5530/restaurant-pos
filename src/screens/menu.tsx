@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {MenuDishes} from "@/components/menu/dishes.tsx";
 import {MenuCart} from "@/components/cart/cart.tsx";
 import {useEffect, useMemo} from "react";
@@ -132,16 +131,10 @@ export const Menu = () => {
 
   }, [showFloorLayout, showPersonsLayout]);
 
-  const isMenuOrderingScreen = !showFloorLayout && !showPersonsLayout;
-
   return (
-    <Layout
-      overflowHidden={isMenuOrderingScreen}
-      containerClassName={isMenuOrderingScreen ? "overflow-hidden" : undefined}
-      showSidebar={showFloorLayout || showPersonsLayout || docsTableless}
-    >
+    <>
       <DocumentTitle parts={[tNav('sidebar.menu')]} />
       {screen}
-    </Layout>
+    </>
   );
 }

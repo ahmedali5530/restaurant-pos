@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {ReactNode, useMemo, useState} from "react";
 import { useTranslation } from 'react-i18next';
 import {SalesWeeklyFilter} from "@/components/reports/filters/sales.weekly.filter.tsx";
@@ -258,7 +257,7 @@ export const Reports = () => {
     subReports.find((r) => r.reportKey === selectedReportKey)?.label ?? '';
 
   return (
-    <Layout containerClassName="p-5">
+    <>
       <DocumentTitle parts={[tNav('sidebar.reports')]} />
       <div className="grid grid-cols-9 gap-5" data-testid="reports-page">
         <div className="col-span-2">
@@ -332,6 +331,6 @@ export const Reports = () => {
         </div>
       </div>
 
-    </Layout>
+    </>
   );
 }

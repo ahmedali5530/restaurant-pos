@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {Order as OrderModel, ORDER_FETCHES, OrderStatus} from "@/api/model/order.ts";
 import type {OrderVoid} from "@/api/model/order_void.ts";
 import {Tables} from "@/api/db/tables.ts";
@@ -318,7 +317,7 @@ export const Summary = () => {
   }, [db, date, orders, page?.user?.id, reportWindow, reportWindowLabel, t]);
 
   return (
-    <Layout overflowHidden>
+    <>
       <DocumentTitle parts={[tNav('sidebar.summary')]} />
       <div className="flex gap-5 p-3 flex-col" data-testid="summary-page">
         <div className="bg-surface-elevated rounded-xl flex gap-10 justify-center px-5">
@@ -416,6 +415,6 @@ export const Summary = () => {
           </ScrollContainer>
         </div>
       </div>
-    </Layout>
+    </>
   );
 }

@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
+    title: 'Stable navigation shell and page titles',
+    items: [
+      'Screens other than Menu share the same outer padding, and each screen shows a small title for the current page.',
+      'The mini rail and section flyout stay in place when you move between screens. The flyout fills the window height, and Lock and Logout sit in the center of the rail.',
+    ],
+  },
+  {
+    date: '2026-12-24',
     title: 'Mini rail navigation and route access',
     items: [
       'The sidebar is a compact icon rail. Delivery, Inventory, Manage, Accounts, HR, and Integrations open a flyout of child pages. Inventory, Manage, and HR include search.',

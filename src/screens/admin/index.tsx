@@ -1,4 +1,3 @@
-import { Layout } from "@/screens/partials/layout.tsx";
 import { useMemo } from "react";
 import { useParams } from "react-router";
 import { AdminFloors } from "@/components/settings/floors";
@@ -91,7 +90,7 @@ export const Admin = () => {
   const active = pages[selectedKey as keyof typeof pages];
 
   return (
-    <Layout>
+    <>
       <DocumentTitle parts={[active?.title, tNav('sidebar.manage')]} />
       <div data-testid="admin-page">
         <div className="bg-surface-elevated shadow">
@@ -100,6 +99,6 @@ export const Admin = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   )
 }

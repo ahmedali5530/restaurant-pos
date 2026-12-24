@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {useTranslation} from "react-i18next";
 import {useAtom} from "jotai";
@@ -450,7 +449,7 @@ export const QuickOrder = () => {
   };
 
   return (
-    <Layout>
+    <>
       <DocumentTitle parts={[t("navigation:sidebar.quickOrder")]} />
       <div
         className="flex flex-col lg:flex-row gap-3 h-[calc(100vh_-_var(--app-toolbar-h)_-_1rem)] min-h-0 p-2"
@@ -566,6 +565,6 @@ export const QuickOrder = () => {
           level={1}
         />
       )}
-    </Layout>
+    </>
   );
 };

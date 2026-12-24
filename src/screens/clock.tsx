@@ -1,4 +1,3 @@
-import { Layout } from "@/screens/partials/layout.tsx";
 import { Button } from "@/components/common/input/button.tsx";
 import { useState, useEffect, useMemo } from "react";
 import { useAtom } from "jotai";
@@ -373,12 +372,12 @@ export const Clock = () => {
 
   if (isLoading) {
     return (
-      <Layout containerClassName="p-5">
+      <>
         <DocumentTitle parts={[tNav('sidebar.clock')]} />
         <div className="bg-surface-elevated shadow p-5 rounded-lg">
           <p>{t("summary:clock.loading")}</p>
         </div>
-      </Layout>
+      </>
     );
   }
 
@@ -396,7 +395,7 @@ export const Clock = () => {
     : '';
 
   return (
-    <Layout containerClassName="p-5">
+    <>
       <DocumentTitle parts={[tNav('sidebar.clock')]} />
       {/* Sale Summary Widgets */}
       <div className="bg-surface-elevated p-5 rounded-lg shadow" data-testid="clock-page">
@@ -564,7 +563,7 @@ export const Clock = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };
 

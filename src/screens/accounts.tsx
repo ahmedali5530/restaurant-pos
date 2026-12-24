@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {useMemo} from "react";
 import {useParams} from "react-router";
 import {useTranslation} from "react-i18next";
@@ -51,7 +50,7 @@ export const AccountsScreen = () => {
   const active = pages[selectedKey];
 
   return (
-    <Layout containerClassName="">
+    <>
       <DocumentTitle parts={[active?.title, tNav('sidebar.accounts')]} />
       <div data-testid="accounts-page">
         <div className="bg-surface-elevated shadow">
@@ -60,6 +59,6 @@ export const AccountsScreen = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };
