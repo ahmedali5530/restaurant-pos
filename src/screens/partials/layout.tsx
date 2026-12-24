@@ -6,7 +6,7 @@ import i18n from "@/lib/i18n.ts";
 import {Sidebar} from "@/screens/partials/sidebar.tsx";
 import {cn} from "@/lib/utils.ts";
 import {appState} from "@/store/jotai.ts";
-import {isBareChromePath, resolvePageTitle} from "@/lib/page-title.ts";
+import {isBareChromePath, resolvePageTitle, usesShellPadding} from "@/lib/page-title.ts";
 import {DELIVERY, MENU, ORDER_DISPLAY} from "@/routes/posr.ts";
 import {normalizePath} from "@/routes/section-pages.ts";
 
@@ -111,7 +111,7 @@ export const AppShell = () => {
   const docsTableless = searchParams.get('docs_tableless') === '1';
   const menuOrdering = path === MENU && !docsTableless && state.showFloor !== true && state.showPersons !== true;
   const printOrReport = isBareChromePath(path) && path !== MENU;
-  const hideTitleAndPadding = path === MENU || printOrReport;
+  const bareChrome = path === MENU || printOrReport;
 
   useEffect(() => {
     if (path !== ORDER_DISPLAY) {
@@ -143,8 +143,8 @@ export const AppShell = () => {
       <Layout
         showSidebar={showSidebar}
         overflowHidden={overflowHidden || printOrReport}
-        padded={!hideTitleAndPadding}
-        pageTitle={hideTitleAndPadding ? null : resolvePageTitle(path, t)}
+        padded={!bareChrome && usesShellPadding(path)}
+        pageTitle={bareChrome ? null : resolvePageTitle(path, t)}
         containerClassName={cn(
           menuOrdering && 'overflow-hidden',
           path === ORDER_DISPLAY && 'overflow-hidden',
