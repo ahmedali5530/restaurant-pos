@@ -36,7 +36,7 @@ function mapNanoCredentials(config) {
   const xnoPrice = String(config?.merchant_id || '').trim() || null;
 
   if (!address || !nodeUrl) {
-    throw new Error('Nano gateway config is incomplete. Set the receive address and node RPC URL on the payment type.');
+    throw new Error('Nano gateway config is incomplete. Set the receive address and node RPC URL in Integrations.');
   }
   if (!isValidNanoAddress(address)) {
     throw new Error('Nano receive address is not a valid nano_ address (bad format or checksum)');

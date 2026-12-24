@@ -2,6 +2,7 @@
 
 const { getChannelTransportConfig } = require('./channel.store');
 const { assertPublicHttpsUrl, assertLanHttpUrl, WHATSAPP_LAN_OPTIONS } = require('./safe-url');
+const { markdownToWhatsappText } = require('./markdown-whatsapp');
 
 function normalizePhone(value) {
   return String(value || '').trim().replace(/[\s()-]/g, '');
@@ -242,18 +243,21 @@ async function sendCustom({ config, to, body }) {
   return { sid: null, to: destination };
 }
 
-async function sendChannelMessage({ channel, to, body }) {
+async function sendChannelMessage({ channel, to, body, title }) {
   const config = await getChannelTransportConfig(channel);
   if (!config.configured) {
     throw httpError(channel === 'whatsapp' ? 'WhatsApp is not configured' : 'SMS is not configured', 400);
   }
-  if (config.provider === 'twilio') return sendTwilio({ config, to, body, channel });
-  if (channel === 'sms' && config.provider === 'vonage') return sendVonage({ config, to, body });
-  if (channel === 'sms' && config.provider === 'messagebird') return sendMessageBird({ config, to, body });
-  if (channel === 'sms' && config.provider === 'android') return sendAndroid({ config, to, body });
-  if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body });
-  if (channel === 'whatsapp' && config.provider === 'web') return sendWeb({ config, to, body });
-  if (config.provider === 'custom') return sendCustom({ config, to, body });
+  const text = channel === 'whatsapp'
+    ? await markdownToWhatsappText(body, { title })
+    : body;
+  if (config.provider === 'twilio') return sendTwilio({ config, to, body: text, channel });
+  if (channel === 'sms' && config.provider === 'vonage') return sendVonage({ config, to, body: text });
+  if (channel === 'sms' && config.provider === 'messagebird') return sendMessageBird({ config, to, body: text });
+  if (channel === 'sms' && config.provider === 'android') return sendAndroid({ config, to, body: text });
+  if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body: text });
+  if (channel === 'whatsapp' && config.provider === 'web') return sendWeb({ config, to, body: text });
+  if (config.provider === 'custom') return sendCustom({ config, to, body: text });
   throw httpError(`Unsupported ${channel} provider`, 400);
 }
 
@@ -261,8 +265,8 @@ async function sendSms({ to, body }) {
   return sendChannelMessage({ channel: 'sms', to, body });
 }
 
-async function sendWhatsapp({ to, body }) {
-  return sendChannelMessage({ channel: 'whatsapp', to, body });
+async function sendWhatsapp({ to, body, title }) {
+  return sendChannelMessage({ channel: 'whatsapp', to, body, title });
 }
 
 module.exports = {

@@ -23,7 +23,7 @@ import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
 
 export const AdminPaymentTypes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
-  const loadHook = useApi<SettingsData<PaymentType>>(Tables.payment_types, ['deleted_at = none'], ['priority asc'], 0, 10, ['tax', 'gateway_config']);
+  const loadHook = useApi<SettingsData<PaymentType>>(Tables.payment_types, ['deleted_at = none'], ['priority asc'], 0, 10, ['tax']);
   const db = useDB();
   const { protectAction } = useSecurity();
 

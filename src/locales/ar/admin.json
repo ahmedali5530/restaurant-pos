@@ -493,7 +493,10 @@
     "roundnessHexagon": "سداسي",
     "smartImportFloorLayoutTitle": "استيراد تخطيط الطابق بالذكاء الاصطناعي (CSV وExcel وPDF وصورة)",
     "layoutX": "الموضع X",
-    "layoutY": "الموضع Y"
+    "layoutY": "الموضع Y",
+    "selectEnabledGateway": "اختر بوابة مفعّلة",
+    "noEnabledPaymentGateways": "فعّل بوابة دفع واضبطها أولاً ضمن التكاملات.",
+    "configureGatewayInIntegrations": "يتم ضبط وضع البوابة وبيانات الاعتماد ضمن التكاملات."
   },
   "dishView": {
     "detailsTitle": "تفاصيل الطبق",
@@ -1304,6 +1307,7 @@
     "update": "تحديث {{name}}",
     "recipientsRequired": "اختر مستخدمًا أو دورًا واحدًا على الأقل",
     "messageRequired": "الرسالة مطلوبة لإرسال رسالة",
+    "eventAutoMessage": "قواعد الأحداث ترسل تفاصيل الحدث تلقائيًا. لا حاجة إلى رسالة مخصصة.",
     "promptRequired": "الموجه مطلوب لإجراء الموجه المخصص",
     "promptCheckRequired": "تحقق من الموجه وراجع المعاينة قبل الحفظ",
     "checkPrompt": "تحقق من الموجه",

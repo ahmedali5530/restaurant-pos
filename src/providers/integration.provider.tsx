@@ -218,6 +218,16 @@ export const IntegrationProvider = ({ children }: PropsWithChildren) => {
     }
     await refreshProviderStates();
     await manager.refreshHealth();
+    if (providerId.startsWith('provider:') && [
+      'stripe', 'paypal', 'razorpay', 'jazzcash', 'mpesa', 'telebirr', 'nano',
+    ].includes(providerId.slice('provider:'.length))) {
+      try {
+        const { refreshPaymentGatewayStatus } = await import('@/lib/payment.service.ts');
+        await refreshPaymentGatewayStatus();
+      } catch (error) {
+        console.warn('Failed to refresh payment gateway status', error);
+      }
+    }
   };
 
   return (

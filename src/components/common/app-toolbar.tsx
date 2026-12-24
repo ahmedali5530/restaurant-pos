@@ -251,6 +251,7 @@ export function AppToolbar() {
         <UomConverterToolbar />
         <CustomerDisplayToolbar />
         <CatalogRefreshToolbar />
+        <InboxToolbarButton />
         {/* AI assistant trigger portals here (between converter and sync indicator). */}
         <div
           id="app-toolbar-assistant-slot"
@@ -260,7 +261,6 @@ export function AppToolbar() {
         {showConflicts && (
           <SyncConflictPanel onChanged={() => setSync(getSyncStatus())} />
         )}
-        <InboxToolbarButton />
         <button
           type="button"
           title={title}

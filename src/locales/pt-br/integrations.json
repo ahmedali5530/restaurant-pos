@@ -232,5 +232,74 @@
       "test": "Enviar WhatsApp de teste",
       "testSent": "WhatsApp de teste enviado"
     }
+  },
+  "payment": {
+    "title": "Pagamentos {{name}}",
+    "helpDefault": "Configure este gateway para tipos de pagamento Remote. Os segredos permanecem no servidor de pagamentos.",
+    "credentialsHint": "As credenciais são armazenadas criptografadas. Deixe os campos secretos em branco para manter os valores atuais.",
+    "mode": "Modo do gateway",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Deixe em branco para manter",
+    "save": "Salvar gateway",
+    "saving": "Salvando…",
+    "saved": "Configurações de {{name}} salvas",
+    "loadFailed": "Não foi possível carregar as configurações do gateway",
+    "saveFailed": "Não foi possível salvar as configurações do gateway",
+    "unknown": "Gateway de pagamento desconhecido",
+    "help": {
+      "stripe": "Checkout incorporado do Stripe Elements. Defina o modo sandbox (chaves de teste) ou live.",
+      "paypal": "Botões incorporados do PayPal. Defina sandbox ou live. O ID do webhook é opcional, mas recomendado.",
+      "razorpay": "Checkout incorporado do Razorpay. Defina sandbox (chaves de teste) ou live.",
+      "jazzcash": "Redirecionamento para a página hospedada do JazzCash. Defina sandbox ou live. O tipo padrão é CARD.",
+      "mpesa": "Usado pelo servidor de pagamentos para Daraja STK Push. Defina sandbox ou live.",
+      "telebirr": "Cria uma URL de checkout Telebirr exibida como QR no PDV. Defina sandbox ou live.",
+      "nano": "Somente recebimento: nenhuma chave privada é armazenada. O PDV mostra um QR nano: e confirma consultando o nó HTTPS. URLs privadas ou locais são recusadas."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Chave publicável",
+        "secret_key": "Chave secreta",
+        "webhook_secret": "Segredo de assinatura do webhook"
+      },
+      "paypal": {
+        "client_id": "ID do cliente",
+        "client_secret": "Segredo do cliente",
+        "webhook_secret": "ID do webhook"
+      },
+      "razorpay": {
+        "public_key": "ID da chave",
+        "secret_key": "Segredo da chave",
+        "webhook_secret": "Segredo do webhook"
+      },
+      "jazzcash": {
+        "merchant_id": "ID do comerciante",
+        "client_secret": "Senha",
+        "integrity_salt": "Sal de integridade",
+        "public_key": "Tipo de transação (opcional)",
+        "webhook_secret": "Sal IPN substituto (opcional)"
+      },
+      "mpesa": {
+        "client_id": "Chave do consumidor",
+        "client_secret": "Segredo do consumidor",
+        "integrity_salt": "Passkey Lipa na M-Pesa",
+        "merchant_id": "ShortCode comercial",
+        "public_key": "Tipo de transação (opcional)"
+      },
+      "telebirr": {
+        "client_id": "ID do app Fabric",
+        "client_secret": "Segredo do app",
+        "public_key": "ID do app do comerciante",
+        "merchant_id": "Código do comerciante",
+        "secret_key": "Chave privada RSA (PEM)",
+        "integrity_salt": "URL base web substituta (opcional)",
+        "webhook_secret": "Chave de verificação de aviso (opcional)"
+      },
+      "nano": {
+        "public_key": "Endereço de recebimento",
+        "client_id": "URL RPC do nó",
+        "merchant_id": "Preço de 1 XNO na moeda do PDV"
+      }
+    }
   }
 }

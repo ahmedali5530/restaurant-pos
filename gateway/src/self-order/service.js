@@ -262,6 +262,26 @@ function methodGateway(pt) {
   return 'local';
 }
 
+async function loadPaymentGatewayStatus(db) {
+  const row = first(
+    await db.query(
+      `SELECT values FROM setting WHERE key = 'payment_gateway_status' AND is_global = true LIMIT 1`,
+    ),
+  );
+  const values = row?.values;
+  if (!values || typeof values !== 'object' || Array.isArray(values)) return null;
+  return values;
+}
+
+function isRemotePaymentTypeAvailable(pt, status) {
+  if (String(pt?.type || '').toLowerCase() !== 'remote') return true;
+  const gateway = String(pt?.gateway || '').trim().toLowerCase();
+  if (!gateway) return false;
+  if (!status) return true;
+  const row = status[gateway];
+  return Boolean(row?.enabled && row?.configured);
+}
+
 async function loadPaymentTypes(db) {
   // Avoid FETCH here — a bad tax link must not wipe the whole tender list for guests.
   return rows(
@@ -282,9 +302,11 @@ async function loadPaymentTypes(db) {
 
 async function paymentMethods(db, settings) {
   const types = await loadPaymentTypes(db);
+  const gatewayStatus = await loadPaymentGatewayStatus(db);
   const selected = new Set((settings.paymentTypeIds || []).map(paymentTypeKey).filter(Boolean));
   const methods = types
     .filter((pt) => selected.has(paymentTypeKey(pt.id)))
+    .filter((pt) => isRemotePaymentTypeAvailable(pt, gatewayStatus))
     .map((pt) => ({
       id: pt.id,
       name: pt.name,

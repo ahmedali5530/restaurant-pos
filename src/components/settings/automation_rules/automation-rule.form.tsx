@@ -107,7 +107,8 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
   const eventName = watch("event_name")?.value;
   const promptValue = String(watch("prompt") ?? "");
   const savedPrompt = isAutomationPromptAction(String(data?.action ?? "")) ? String(data?.prompt ?? "").trim() : "";
-  const promptNeedsCheck = isAutomationPromptAction(String(actionValue ?? ""))
+  const promptNeedsCheck = triggerType !== "event"
+    && isAutomationPromptAction(String(actionValue ?? ""))
     && (
       !promptValue.trim()
       || (
@@ -190,6 +191,11 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
     }
   }, [checkedPrompt, promptValue]);
 
+  useEffect(() => {
+    if (!open || triggerType !== "event") return;
+    setValue("action", { label: t("automationRules.actions.send_message"), value: "send_message" });
+  }, [open, setValue, t, triggerType]);
+
   const checkPrompt = async () => {
     const prompt = promptValue.trim();
     if (!prompt) {
@@ -230,7 +236,9 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       toast.error(t("automationRules.recipientsRequired"));
       return;
     }
-    if (values.action?.value === "send_message" && !String(values.message ?? "").trim()) {
+    const nextTrigger = values.trigger_type === "event" ? "event" : "schedule";
+    const nextAction = nextTrigger === "event" ? "send_message" : values.action?.value;
+    if (nextTrigger !== "event" && nextAction === "send_message" && !String(values.message ?? "").trim()) {
       toast.error(t("automationRules.messageRequired"));
       return;
     }
@@ -252,7 +260,6 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       toast.error(error instanceof Error ? error.message : String(error));
       return;
     }
-    const nextTrigger = values.trigger_type === "event" ? "event" : "schedule";
     if (nextTrigger === "schedule" && !String(values.schedule_time ?? "").trim()) {
       toast.error(t("automationRules.scheduleTimeRequired"));
       return;
@@ -261,7 +268,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       toast.error(t("automationRules.eventRequired"));
       return;
     }
-    if (isAutomationPromptAction(String(values.action?.value ?? ""))) {
+    if (nextTrigger !== "event" && isAutomationPromptAction(String(nextAction ?? ""))) {
       const prompt = String(values.prompt ?? "").trim();
       if (!prompt) {
         toast.error(t("automationRules.promptRequired"));
@@ -270,7 +277,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       if (
         checkedPrompt !== prompt
         && automationPromptNeedsCheck({
-          action: String(values.action?.value ?? ""),
+          action: String(nextAction ?? ""),
           prompt,
           existingAction: data?.action,
           existingPrompt: data?.prompt,
@@ -290,12 +297,12 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       event_large_discount_only: nextTrigger === "event" && values.event_name?.value === "order_discount"
         ? Boolean(values.event_large_discount_only)
         : false,
-      action: values.action?.value,
+      action: nextAction,
       channels: splitValues(values.channels),
       recipient_users: recipientUsers,
       recipient_roles: recipientRoles,
       message: String(values.message ?? "").trim() || null,
-      prompt: String(values.prompt ?? "").trim() || null,
+      prompt: nextTrigger === "event" ? null : (String(values.prompt ?? "").trim() || null),
       updated_at: nowSurrealDateTime(),
     };
     try {
@@ -431,27 +438,30 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
                 />
               </div>
             )}
+            <p className="text-sm text-muted">{t("automationRules.eventAutoMessage")}</p>
           </>
         )}
-        <div>
-          <label>{t("automationRules.action")}</label>
-          <Controller
-            name="action"
-            control={control}
-            render={({ field }) => (
-              <ReactSelect
-                value={field.value}
-                onChange={field.onChange}
-                options={[
-                  { label: t("automationRules.actions.send_sales_snapshot"), value: "send_sales_snapshot" },
-                  { label: t("automationRules.actions.send_message"), value: "send_message" },
-                  { label: t("automationRules.actions.run_prompt"), value: "run_prompt" },
-                  { label: t("automationRules.actions.propose_write"), value: "propose_write" },
-                ]}
-              />
-            )}
-          />
-        </div>
+        {triggerType !== "event" && (
+          <div>
+            <label>{t("automationRules.action")}</label>
+            <Controller
+              name="action"
+              control={control}
+              render={({ field }) => (
+                <ReactSelect
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={[
+                    { label: t("automationRules.actions.send_sales_snapshot"), value: "send_sales_snapshot" },
+                    { label: t("automationRules.actions.send_message"), value: "send_message" },
+                    { label: t("automationRules.actions.run_prompt"), value: "run_prompt" },
+                    { label: t("automationRules.actions.propose_write"), value: "propose_write" },
+                  ]}
+                />
+              )}
+            />
+          </div>
+        )}
         <div>
           <label>{t("automationRules.channels")}</label>
           <Controller
@@ -493,10 +503,10 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
             )}
           />
         </div>
-        {!isAutomationPromptAction(String(actionValue ?? "")) && (
+        {triggerType !== "event" && !isAutomationPromptAction(String(actionValue ?? "")) && (
           <InputField name="message" control={control} label={t("automationRules.message")} error={errors?.message?.message as string}/>
         )}
-        {isAutomationPromptAction(String(actionValue ?? "")) && (
+        {triggerType !== "event" && isAutomationPromptAction(String(actionValue ?? "")) && (
           <>
             <div>
               <label>{t("automationRules.prompt")}</label>
@@ -535,7 +545,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
             ) : null}
           </>
         )}
-        <Button type="submit" variant="primary" disabled={!promptReady || checkingPrompt}>
+        <Button type="submit" variant="primary" disabled={triggerType !== "event" && (!promptReady || checkingPrompt)}>
           {t("common:actions.save")}
         </Button>
       </form>

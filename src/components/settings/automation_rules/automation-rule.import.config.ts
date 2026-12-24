@@ -35,7 +35,7 @@ export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: 
     {name: "schedule_days", label: t("admin:automationRules.scheduleDays"), type: "string", optional: true},
     {name: "event_name", label: t("admin:automationRules.eventName"), type: "string", optional: true},
     {name: "event_large_discount_only", label: t("admin:automationRules.largeDiscountOnly"), type: "boolean", optional: true},
-    {name: "action", label: t("admin:automationRules.action"), type: "string", required: true},
+    {name: "action", label: t("admin:automationRules.action"), type: "string", optional: true},
     {name: "channels", label: t("admin:automationRules.channels"), type: "string", required: true},
     {name: "recipient_users", label: t("admin:automationRules.recipientUsers"), type: "string", optional: true},
     {name: "recipient_roles", label: t("admin:automationRules.recipientRoles"), type: "string", optional: true},
@@ -52,14 +52,15 @@ export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: 
     defaultMode: "create",
     db,
     extractionInstructions:
-      `Extract automation rules with name, trigger_type schedule or event. Schedule rules need schedule_time HH:mm and optional schedule_days. Event rules need event_name one of: ${AUTOMATION_EVENT_LIST}; event_large_discount_only is optional for discounts. Action send_sales_snapshot, send_message, run_prompt, or propose_write. Channels in_app, email, sms, and/or whatsapp. Recipient user ids or names, optional recipient role ids or names. Recipients are saved as user and role ids. send_message needs message. run_prompt needs a read-only prompt. propose_write needs a prompt that may propose writes for later Confirm.`,
+      `Extract automation rules with name, trigger_type schedule or event. Schedule rules need schedule_time HH:mm, optional schedule_days, and action send_sales_snapshot, send_message, run_prompt, or propose_write. Event rules need event_name one of: ${AUTOMATION_EVENT_LIST}; event_large_discount_only is optional for discounts. Event rules send the event details automatically, so action and message can be omitted. Channels in_app, email, sms, and/or whatsapp. Recipient user ids or names, optional recipient role ids or names. Recipients are saved as user and role ids. Schedule send_message needs message. run_prompt needs a read-only prompt. propose_write needs a prompt that may propose writes for later Confirm.`,
     onValidateRecords: async (_config, records) => {
       await annotateAutomationRuleProposal(db, records);
     },
     onImportRow: async (record: ImportRecord, ctx) => {
       const values = record.values;
       const name = String(values.name ?? "").trim();
-      const action = String(values.action ?? "").trim();
+      const triggerType = String(values.trigger_type ?? "schedule").trim() || "schedule";
+      const action = triggerType === "event" ? "send_message" : String(values.action ?? "").trim();
       const channels = splitList(values.channels);
       if (!name) throw new Error(t("validation:required"));
       if (!ALLOWED_ACTIONS.has(action)) throw new Error(`Unsupported action: ${action}`);
@@ -80,13 +81,12 @@ export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: 
       if (!recipientUsers.length && !recipientRoles.length) {
         throw new Error("At least one recipient user or role is required");
       }
-      if (action === "send_message" && !String(values.message ?? "").trim()) {
+      if (triggerType !== "event" && action === "send_message" && !String(values.message ?? "").trim()) {
         throw new Error("message is required for send_message");
       }
       if ((action === "run_prompt" || action === "propose_write") && !String(values.prompt ?? "").trim()) {
         throw new Error("prompt is required for run_prompt or propose_write");
       }
-      const triggerType = String(values.trigger_type ?? "schedule").trim() || "schedule";
       if (!ALLOWED_TRIGGERS.has(triggerType)) throw new Error("trigger_type must be schedule or event");
       const scheduleTime = String(values.schedule_time ?? "").trim();
       if (scheduleTime && !/^\d{2}:\d{2}$/.test(scheduleTime)) {
@@ -118,7 +118,7 @@ export function createAutomationRuleImportConfig({db, t}: {db: ImportDbLike; t: 
         recipient_users: recipientUsers,
         recipient_roles: recipientRoles,
         message: String(values.message ?? "").trim() || null,
-        prompt: String(values.prompt ?? "").trim() || null,
+        prompt: triggerType === "event" ? null : (String(values.prompt ?? "").trim() || null),
         updated_at: nowSurrealDateTime(),
       };
 

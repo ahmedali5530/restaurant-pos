@@ -493,7 +493,10 @@
     "roundnessHexagon": "Altıgen",
     "smartImportFloorLayoutTitle": "AI kat planı içe aktarma (CSV, Excel, PDF, görsel)",
     "layoutX": "Düzen X",
-    "layoutY": "Düzen Y"
+    "layoutY": "Düzen Y",
+    "selectEnabledGateway": "Etkin bir ağ geçidi seçin",
+    "noEnabledPaymentGateways": "Önce Entegrasyonlar altında bir ödeme ağ geçidini etkinleştirip yapılandırın.",
+    "configureGatewayInIntegrations": "Ağ geçidi modu ve kimlik bilgileri Entegrasyonlar altında yapılandırılır."
   },
   "dishView": {
     "detailsTitle": "Yemek detayları",
@@ -1304,6 +1307,7 @@
     "update": "{{name}} güncelle",
     "recipientsRequired": "En az bir kullanıcı veya rol seçin",
     "messageRequired": "Mesaj göndermek için mesaj gerekli",
+    "eventAutoMessage": "Olay kuralları olay ayrıntılarını otomatik gönderir. Özel bir mesaj gerekmez.",
     "promptRequired": "Özel istem eylemi için istem gerekli",
     "promptCheckRequired": "Kaydetmeden önce istemi kontrol edin ve önizlemeyi inceleyin",
     "checkPrompt": "İstemi kontrol et",

@@ -232,5 +232,74 @@
       "test": "Test WhatsApp gönder",
       "testSent": "Test WhatsApp gönderildi"
     }
+  },
+  "payment": {
+    "title": "{{name}} ödemeleri",
+    "helpDefault": "Remote ödeme türleri için bu ağ geçidini yapılandırın. Sırlar ödeme sunucusunda kalır.",
+    "credentialsHint": "Kimlik bilgileri şifreli saklanır. Mevcut değerleri korumak için gizli alanları boş bırakın.",
+    "mode": "Ağ geçidi modu",
+    "sandbox": "Sandbox",
+    "live": "Canlı",
+    "secretKeep": "Korumak için boş bırakın",
+    "save": "Ağ geçidini kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "{{name}} ayarları kaydedildi",
+    "loadFailed": "Ağ geçidi ayarları yüklenemedi",
+    "saveFailed": "Ağ geçidi ayarları kaydedilemedi",
+    "unknown": "Bilinmeyen ödeme ağ geçidi",
+    "help": {
+      "stripe": "Gömülü Stripe Elements ödemesi. Modu sandbox (test anahtarları) veya canlı yapın.",
+      "paypal": "Gömülü PayPal düğmeleri. Sandbox veya canlı seçin. Webhook kimliği isteğe bağlıdır ancak önerilir.",
+      "razorpay": "Gömülü Razorpay Checkout. Sandbox (test anahtarları) veya canlı seçin.",
+      "jazzcash": "Barındırılan JazzCash sayfasına yönlendirme. Sandbox veya canlı seçin. Varsayılan tür CARD’dır.",
+      "mpesa": "Ödeme sunucusu Daraja STK Push için kullanır. Sandbox veya canlı seçin.",
+      "telebirr": "POS’ta QR olarak gösterilen bir Telebirr ödeme URL’si oluşturur. Sandbox veya canlı seçin.",
+      "nano": "Yalnızca alma: özel anahtar saklanmaz. POS bir nano: QR gösterir ve yapılandırdığınız HTTPS düğümünü sorgulayarak onaylar. Özel veya yerel URL’ler reddedilir."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Yayınlanabilir anahtar",
+        "secret_key": "Gizli anahtar",
+        "webhook_secret": "Webhook imza sırrı"
+      },
+      "paypal": {
+        "client_id": "İstemci kimliği",
+        "client_secret": "İstemci sırrı",
+        "webhook_secret": "Webhook kimliği"
+      },
+      "razorpay": {
+        "public_key": "Anahtar kimliği",
+        "secret_key": "Anahtar sırrı",
+        "webhook_secret": "Webhook sırrı"
+      },
+      "jazzcash": {
+        "merchant_id": "Üye iş yeri kimliği",
+        "client_secret": "Parola",
+        "integrity_salt": "Bütünlük tuzu",
+        "public_key": "İşlem türü (isteğe bağlı)",
+        "webhook_secret": "IPN tuz geçersiz kılma (isteğe bağlı)"
+      },
+      "mpesa": {
+        "client_id": "Tüketici anahtarı",
+        "client_secret": "Tüketici sırrı",
+        "integrity_salt": "Lipa na M-Pesa geçiş anahtarı",
+        "merchant_id": "İşletme ShortCode",
+        "public_key": "İşlem türü (isteğe bağlı)"
+      },
+      "telebirr": {
+        "client_id": "Fabric uygulama kimliği",
+        "client_secret": "Uygulama sırrı",
+        "public_key": "Üye iş yeri uygulama kimliği",
+        "merchant_id": "Üye iş yeri kodu",
+        "secret_key": "RSA özel anahtarı (PEM)",
+        "integrity_salt": "Web taban URL geçersiz kılma (isteğe bağlı)",
+        "webhook_secret": "Bildirim doğrulama anahtarı (isteğe bağlı)"
+      },
+      "nano": {
+        "public_key": "Alma adresi",
+        "client_id": "Düğüm RPC URL",
+        "merchant_id": "POS para biriminde 1 XNO fiyatı"
+      }
+    }
   }
 }

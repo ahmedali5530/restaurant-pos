@@ -235,5 +235,74 @@
       "test": "Send test WhatsApp",
       "testSent": "Test WhatsApp sent"
     }
+  },
+  "payment": {
+    "title": "{{name}} payments",
+    "helpDefault": "Configure this gateway for Remote payment types. Secrets stay on the payment server.",
+    "credentialsHint": "Credentials are stored encrypted. Leave secret fields blank to keep the current values.",
+    "mode": "Gateway mode",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Leave blank to keep",
+    "save": "Save gateway",
+    "saving": "Saving…",
+    "saved": "{{name}} settings saved",
+    "loadFailed": "Unable to load gateway settings",
+    "saveFailed": "Unable to save gateway settings",
+    "unknown": "Unknown payment gateway",
+    "help": {
+      "stripe": "Embedded Stripe Elements checkout. Set gateway mode to sandbox (test keys) or live.",
+      "paypal": "Embedded PayPal buttons. Set gateway mode to sandbox or live. Webhook ID is optional but recommended.",
+      "razorpay": "Embedded Razorpay Checkout. Set gateway mode to sandbox (test keys) or live.",
+      "jazzcash": "Hosted JazzCash page redirection. Set gateway mode to sandbox or live. Default transaction type is CARD.",
+      "mpesa": "Used by the payment server for Daraja STK Push. Set gateway mode to sandbox or live.",
+      "telebirr": "Creates a Telebirr checkout URL shown as QR on POS. Set gateway mode to sandbox or live.",
+      "nano": "Receive-only: no private key is stored. The POS shows a nano: QR and confirms by querying the HTTPS node you configure. Private or local URLs are rejected."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Publishable Key",
+        "secret_key": "Secret Key",
+        "webhook_secret": "Webhook Signing Secret"
+      },
+      "paypal": {
+        "client_id": "Client ID",
+        "client_secret": "Client Secret",
+        "webhook_secret": "Webhook ID"
+      },
+      "razorpay": {
+        "public_key": "Key ID",
+        "secret_key": "Key Secret",
+        "webhook_secret": "Webhook Secret"
+      },
+      "jazzcash": {
+        "merchant_id": "Merchant ID",
+        "client_secret": "Password",
+        "integrity_salt": "Integrity Salt",
+        "public_key": "Transaction Type (optional)",
+        "webhook_secret": "IPN salt override (optional)"
+      },
+      "mpesa": {
+        "client_id": "Consumer Key",
+        "client_secret": "Consumer Secret",
+        "integrity_salt": "Lipa na M-Pesa Passkey",
+        "merchant_id": "Business ShortCode",
+        "public_key": "Transaction Type (optional)"
+      },
+      "telebirr": {
+        "client_id": "Fabric App ID",
+        "client_secret": "App Secret",
+        "public_key": "Merchant App ID",
+        "merchant_id": "Merchant Code",
+        "secret_key": "RSA Private Key (PEM)",
+        "integrity_salt": "Web Base URL override (optional)",
+        "webhook_secret": "Notify verification key (optional)"
+      },
+      "nano": {
+        "public_key": "Receive address",
+        "client_id": "Node RPC URL",
+        "merchant_id": "Price of 1 XNO in POS currency"
+      }
+    }
   }
 }

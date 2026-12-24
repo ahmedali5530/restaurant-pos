@@ -324,7 +324,7 @@ async function deliverRule(rule, { event } = {}) {
       }
       try {
         if (channel === 'whatsapp') {
-          await sendWhatsapp({ to: address, body });
+          await sendWhatsapp({ to: address, body, title });
         } else {
           await sendSms({ to: address, body });
         }

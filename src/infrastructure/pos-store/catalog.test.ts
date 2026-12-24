@@ -182,6 +182,32 @@ describe('catalog hydration', () => {
     expect(catalog.coupons[0].code).toBe('SAVE10');
   });
 
+  it('hides Remote payment types when the gateway is disabled or unconfigured', async () => {
+    resetPosStoreDatabaseForTests();
+    await upsertCatalogRecords('payment_type', [
+      { id: 'payment_type:cash', name: 'Cash', type: 'Cash', priority: 1 },
+      { id: 'payment_type:mpesa', name: 'M-pesa', type: 'Remote', gateway: 'mpesa', priority: 2 },
+      { id: 'payment_type:telebirr', name: 'Telebirr', type: 'Remote', gateway: 'telebirr', priority: 3 },
+    ]);
+    await upsertCatalogRecords('setting', [
+      {
+        id: 'setting:gateways',
+        key: 'payment_gateway_status',
+        is_global: true,
+        values: {
+          mpesa: { enabled: true, configured: true, mode: 'sandbox' },
+          telebirr: { enabled: false, configured: true, mode: 'sandbox' },
+        },
+      },
+    ]);
+
+    const catalog = await loadHydratedCatalog();
+    expect(catalog.payment_types.map((row: any) => row.id)).toEqual([
+      'payment_type:cash',
+      'payment_type:mpesa',
+    ]);
+  });
+
   it('projects only Settings→Menus selections into menus (empty = full catalog mode)', async () => {
     resetPosStoreDatabaseForTests();
     await upsertCatalogRecords('menu_item', [
