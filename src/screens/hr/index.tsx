@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {useMemo} from "react";
 import {useParams} from "react-router";
 import {useTranslation} from "react-i18next";
@@ -69,13 +68,13 @@ export const HrScreen = () => {
   const active = pages[selectedKey];
 
   return (
-    <Layout containerClassName="">
+    <>
       <DocumentTitle parts={[active?.title, tNav("sidebar.hr")]} />
       <div data-testid="hr-page">
         <div className="bg-surface-elevated shadow">
           <div data-testid={`hr-panel-${selectedKey}`}>{active?.component}</div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };

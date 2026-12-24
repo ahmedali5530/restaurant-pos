@@ -1,4 +1,3 @@
-import { Layout } from "@/screens/partials/layout.tsx";
 import {Printersettings} from "@/components/user_settings/printers.tsx";
 import {PrintOptionsSettingsCard} from "@/components/user_settings/print_options.tsx";
 import {ServiceChargesSettings} from "@/components/user_settings/service_charges.tsx";
@@ -43,7 +42,7 @@ export const Settings = () => {
   const { status: licenseStatus } = useLicense();
 
   return (
-    <Layout containerClassName="p-5 [overflow-anchor:none]">
+    <>
       <DocumentTitle parts={[tNav('sidebar.settings')]} />
       <div className="mb-5" data-testid="settings-backup-restore">
         <BackupRestoreSettings />
@@ -92,6 +91,6 @@ export const Settings = () => {
         <MasonryItem><InventorySettingsCard /></MasonryItem>
         <MasonryItem><ItemsVisibilityConfig /></MasonryItem>
       </div>
-    </Layout>
+    </>
   );
 }

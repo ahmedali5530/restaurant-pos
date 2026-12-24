@@ -245,7 +245,7 @@ function childPath(sectionLink: string, key: string) {
   return `${sectionLink}/${key}`;
 }
 
-/** Survives Layout remounts when a section click also navigates. */
+/** Survives rare shell remounts; the rail normally stays mounted across in-app navigation. */
 let persistedFlyoutSection: string | null = null;
 
 export const Sidebar = () => {
@@ -483,10 +483,9 @@ export const Sidebar = () => {
             <Tooltip>{t('sidebar.clock')}</Tooltip>
           </TooltipTrigger>
         </div>
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-col items-center gap-0.5">
           <IconTooltipButton
             label={t('common:actions.lock')}
-            className="w-full"
             variant="primary"
             onClick={lock}
             data-testid="nav-lock"
@@ -495,7 +494,6 @@ export const Sidebar = () => {
           </IconTooltipButton>
           <IconTooltipButton
             label={t('common:actions.logout')}
-            className="w-full"
             variant="danger"
             onClick={logout}
             data-testid="nav-logout"
@@ -511,7 +509,7 @@ export const Sidebar = () => {
           data-testid="nav-flyout"
           role="dialog"
           aria-label={t(SECTION_TITLE_KEYS[openSection] ?? 'sidebar.manage')}
-          className="fixed z-50 start-16 top-[calc(var(--app-toolbar-h)+0.5rem)] bottom-[calc(var(--app-toolbar-h)+0.5rem)] w-72 rounded-2xl border border-border bg-surface-elevated shadow-xl flex flex-col overflow-hidden"
+          className="absolute z-50 start-16 top-0 bottom-0 w-72 rounded-none border-y-0 border-e border-border bg-surface-elevated shadow-xl flex flex-col overflow-hidden"
         >
           <div className="flex items-center justify-between gap-2 px-3 py-3 border-b border-border">
             <h2 className="text-sm font-semibold text-foreground truncate">

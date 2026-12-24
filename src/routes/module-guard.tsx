@@ -6,8 +6,16 @@ import {appPage} from '@/store/jotai.ts';
 import {useSecurity} from '@/hooks/useSecurity.ts';
 import {getDefaultAppPath} from '@/lib/build-modules.ts';
 import {hasModuleGrant, storeModuleGrant} from '@/lib/module-grant.ts';
+import {getUserModules, moduleMatchCandidates} from '@/lib/access.rules.ts';
 import {PageLoader} from '@/components/common/loader/page-loader.tsx';
 import {resolveRouteModule} from '@/routes/route-modules.ts';
+
+const memoryAllowsModule = (user: unknown, module?: string) => {
+  if (!module) return true;
+  if (hasModuleGrant(module)) return true;
+  const roles = getUserModules(user as any);
+  return moduleMatchCandidates(module).some((candidate) => roles.includes(candidate));
+};
 
 export const ModuleGuard = () => {
   const location = useLocation();
@@ -17,10 +25,11 @@ export const ModuleGuard = () => {
   const {t} = useTranslation('navigation');
   const requiredModule = resolveRouteModule(location.pathname);
   const visitKey = `${user?.id ?? ''}:${location.pathname}${location.search}`;
+  const memoryAllowed = memoryAllowsModule(user, requiredModule);
   const [allowedKey, setAllowedKey] = useState<string | null>(
-    requiredModule && !hasModuleGrant(requiredModule) ? null : visitKey,
+    memoryAllowed ? visitKey : null,
   );
-  const allowedVisit = useRef<string | null>(null);
+  const allowedVisit = useRef<string | null>(memoryAllowed ? visitKey : null);
   const requestId = useRef(0);
   const protectActionRef = useRef(protectAction);
   const navigateRef = useRef(navigate);
@@ -36,7 +45,7 @@ export const ModuleGuard = () => {
       setAllowedKey(visitKey);
       return;
     }
-    if (allowedVisit.current === visitKey || hasModuleGrant(module)) {
+    if (allowedVisit.current === visitKey || hasModuleGrant(module) || memoryAllowsModule(user, module)) {
       allowedVisit.current = visitKey;
       setAllowedKey(visitKey);
       return;
@@ -67,14 +76,14 @@ export const ModuleGuard = () => {
     return () => {
       requestId.current += 1;
     };
-  }, [visitKey, location.pathname, user?.id]);
+  }, [visitKey, location.pathname, user, user?.id]);
 
   if (!requiredModule) {
     return <Outlet/>;
   }
 
-  if (allowedKey !== visitKey) {
-    return <PageLoader/>;
+  if (!memoryAllowed && allowedKey !== visitKey) {
+    return <PageLoader fill="content"/>;
   }
 
   return <Outlet/>;

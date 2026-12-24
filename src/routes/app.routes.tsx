@@ -8,6 +8,7 @@ import {ProtectedRoute} from "@/routes/protected-route.tsx";
 import {ModuleGuard} from "@/routes/module-guard.tsx";
 import {SectionIndexRedirect, SectionScreen} from "@/routes/section-route.tsx";
 import {SuspenseOutlet} from "@/routes/suspense-outlet.tsx";
+import {AppShell} from "@/screens/partials/layout.tsx";
 import {
   ADMIN,
   ADMIN_PAGE,
@@ -188,8 +189,9 @@ export const AppRoutes = () => (
       {gated(__BUILD_MODULE_menu__, CustomerDisplayScreen, CUSTOMER_DISPLAY)}
     </Route>
     <Route element={<ProtectedRoute/>}>
-      <Route element={<ModuleGuard/>}>
-        <Route element={<SuspenseOutlet/>}>
+      <Route element={<AppShell/>}>
+        <Route element={<ModuleGuard/>}>
+          <Route element={<SuspenseOutlet/>}>
           {gated(__BUILD_MODULE_menu__, Menu, MENU)}
           {gated(__BUILD_MODULE_orders__, Orders, ORDERS)}
           {gated(__BUILD_MODULE_summary__, Summary, SUMMARY)}
@@ -258,6 +260,7 @@ export const AppRoutes = () => (
           {gated(__BUILD_MODULE_reports__, LaborPayrollSummaryReport, REPORTS_LABOR_PAYROLL_SUMMARY)}
           {gated(__BUILD_MODULE_reports__, LaborScheduledVsActualReport, REPORTS_LABOR_SCHEDULED_VS_ACTUAL)}
           {gated(__BUILD_MODULE_reports__, LaborScheduleRosterReport, REPORTS_LABOR_SCHEDULE_ROSTER)}
+          </Route>
         </Route>
       </Route>
     </Route>

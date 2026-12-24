@@ -1,4 +1,3 @@
-import { Layout } from '@/screens/partials/layout.tsx';
 import { Order as OrderModel, OrderStatus } from '@/api/model/order.ts';
 import { OrderItemKitchen } from '@/api/model/order_item_kitchen.ts';
 import { Tables } from '@/api/db/tables.ts';
@@ -25,6 +24,7 @@ import { DocumentTitle } from '@/components/common/document-title.tsx';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
 import { terminalSyncService } from '@/infrastructure/sync/sync-service.ts';
 import { useDatabase } from '@/hooks/useDatabase.ts';
+import { useLayoutChrome } from '@/screens/partials/layout.tsx';
 
 export const OrderDisplayScreen = () => {
   const { t } = useTranslation(['order-display', 'orders']);
@@ -37,7 +37,7 @@ export const OrderDisplayScreen = () => {
   const [kitchenRowsByOrderItemId, setKitchenRowsByOrderItemId] = useState(
     buildKitchenRowsMap()
   );
-  const [showSidebar, setShowSidebar] = useState(false);
+  const { orderDisplaySidebar: showSidebar, setOrderDisplaySidebar: setShowSidebar } = useLayoutChrome();
   const displaySnapRef = useRef('');
   const liveOrdersRef = useRef<{ kill: () => Promise<void> } | null>(null);
   const liveKitchenRef = useRef<{ kill: () => Promise<void> } | null>(null);
@@ -165,7 +165,7 @@ export const OrderDisplayScreen = () => {
     useOrderReadyAnnouncements(ready);
 
   return (
-    <Layout showSidebar={showSidebar} overflowHidden containerClassName="overflow-hidden">
+    <>
       <DocumentTitle parts={[tNav('sidebar.orderDisplay')]} />
       {activeCelebration && (
         <OrderReadyCelebration
@@ -255,6 +255,6 @@ export const OrderDisplayScreen = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };

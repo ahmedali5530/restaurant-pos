@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faClose} from "@fortawesome/free-solid-svg-icons";
@@ -579,7 +578,7 @@ export const KitchenScreen = () => {
   }, []);
 
   return (
-    <Layout containerClassName="overflow-hidden">
+    <>
       <DocumentTitle parts={[tNav('sidebar.kitchen')]} />
       <div
         className="flex gap-3 p-3 flex-col"
@@ -719,6 +718,6 @@ export const KitchenScreen = () => {
           })}
         </div>
       </Modal>
-    </Layout>
+    </>
   )
 }

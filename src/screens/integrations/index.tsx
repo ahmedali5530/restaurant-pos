@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { Layout } from '@/screens/partials/layout.tsx';
 import { useIntegrationManager } from '@/providers/integration.provider.tsx';
 import { ProviderManifest } from '@/integrations/core/types.ts';
 import { IntegrationHealthSnapshot } from '@/integrations/core/types.ts';
@@ -140,7 +139,7 @@ export const IntegrationsScreen = () => {
   };
 
   return (
-    <Layout>
+    <>
       <DocumentTitle parts={[pages[selectedKey as keyof typeof pages]?.title, tNav('sidebar.integrations')]} />
       <div data-testid="integrations-page">
         <div className="bg-surface-elevated shadow">
@@ -186,6 +185,6 @@ export const IntegrationsScreen = () => {
           )}
         </div>
       </div>
-    </Layout>
+    </>
   );
 };

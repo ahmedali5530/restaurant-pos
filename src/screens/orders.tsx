@@ -1,4 +1,3 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {Order as OrderModel, ORDER_LIST_FETCHES, OrderStatus} from "@/api/model/order.ts";
 import {Tables} from "@/api/db/tables.ts";
@@ -461,7 +460,7 @@ export const Orders = () => {
   };
 
   return (
-    <Layout containerClassName="overflow-hidden">
+    <>
       <DocumentTitle parts={[tNav('sidebar.orders')]} />
       <div className="flex h-full min-h-0 gap-5 p-3 flex-col" data-testid="orders-page">
         <div className="h-[60px] shrink-0 rounded-xl bg-surface-elevated flex items-center px-3 gap-3" data-testid="orders-filters">
@@ -636,6 +635,6 @@ export const Orders = () => {
           )}
         </div>
       </div>
-    </Layout>
+    </>
   );
 }

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { useAtom } from "jotai";
 import { StringRecordId } from "surrealdb";
 import { toast } from "sonner";
-import { Layout } from "@/screens/partials/layout.tsx";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { useDB } from "@/api/db/db.ts";
 import { Tables } from "@/api/db/tables.ts";
@@ -198,7 +197,7 @@ export const TipDistributionScreen = () => {
   };
 
   return (
-    <Layout containerClassName="p-5 flex flex-col gap-5">
+    <>
       <DocumentTitle parts={[tNav('sidebar.tipDist')]} />
       <div data-testid="tip-distribution-page" className="flex flex-col gap-5">
       <div className="bg-surface-elevated rounded-xl shadow p-4 grid grid-cols-3 gap-4 items-end" data-testid="tip-distribution-filters">
@@ -259,6 +258,6 @@ export const TipDistributionScreen = () => {
         </table>
       </div>
       </div>
-    </Layout>
+    </>
   );
 };
