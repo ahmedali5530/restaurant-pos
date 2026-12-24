@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { clearHighlights, highlightAndReady } from '../helpers/highlight.ts';
-import { loginWithPin, openInventoryPage, resetSession } from '../helpers/auth.ts';
+import { loginWithPin, openInventoryPage, openNavFlyout, resetSession } from '../helpers/auth.ts';
 import { captureLocator, capturePage } from '../helpers/screenshot.ts';
 
 test.describe.configure({ mode: 'serial' });
@@ -16,8 +16,9 @@ test('capture inventory overview', async ({ page }) => {
   await capturePage(page, 'inventory-overview', { fullPage: false });
   await clearHighlights(page);
 
-  await highlightAndReady(page, page.getByTestId('inventory-tabs'));
-  await captureLocator(page.getByTestId('inventory-tabs'), 'inventory-tabs');
+  await openNavFlyout(page, 'nav-inventory', 'inventory-tab-inventory');
+  await highlightAndReady(page, page.getByTestId('nav-flyout'));
+  await captureLocator(page.getByTestId('nav-flyout'), 'inventory-tabs');
   await clearHighlights(page);
 
   await highlightAndReady(page, page.getByTestId('inventory-panel-inventory'));

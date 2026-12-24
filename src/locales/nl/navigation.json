@@ -19,6 +19,11 @@
     "requiresApproval": "Vereist goedkeuring van de manager",
     "quickOrder": "Snelle bestelling"
   },
+  "flyout": {
+    "search": "Zoeken",
+    "close": "Sluiten",
+    "collapse": "Menu sluiten"
+  },
   "modules": {
     "Menu": "Menu",
     "Orders": "Bestellingen",

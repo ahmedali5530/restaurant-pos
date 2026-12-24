@@ -19,6 +19,11 @@
     "requiresApproval": "Requires manager approval",
     "quickOrder": "Quick Order"
   },
+  "flyout": {
+    "search": "Search",
+    "close": "Close",
+    "collapse": "Close menu"
+  },
   "modules": {
     "Menu": "Menu",
     "Orders": "Orders",

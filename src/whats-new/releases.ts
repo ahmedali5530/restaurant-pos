@@ -7,6 +7,15 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-24',
+    title: 'Mini rail navigation and route access',
+    items: [
+      'The sidebar is a compact icon rail. Delivery, Inventory, Manage, Accounts, HR, and Integrations open a flyout of child pages. Inventory, Manage, and HR include search.',
+      'Those child pages have their own URLs, so refresh, Back, and shared links reopen the same screen.',
+      'Opening a protected URL, including a pasted address, asks for the same manager PIN as in-app navigation when the current user lacks access. A locked session returns to login.',
+    ],
+  },
+  {
     date: '2026-12-23',
     title: 'POSR WhatsApp Web',
     items: [
