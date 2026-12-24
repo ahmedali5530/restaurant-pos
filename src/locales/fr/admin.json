@@ -1304,6 +1304,7 @@
     "update": "Mettre à jour {{name}}",
     "recipientsRequired": "Sélectionnez au moins un utilisateur ou un rôle",
     "messageRequired": "Le message est requis pour envoyer un message",
+    "eventAutoMessage": "Les règles d’événement envoient automatiquement les détails de l’événement. Un message personnalisé n’est pas requis.",
     "promptRequired": "Le prompt est requis pour une action de prompt personnalisé",
     "promptCheckRequired": "Vérifiez le prompt et l’aperçu avant d’enregistrer",
     "checkPrompt": "Vérifier le prompt",

@@ -1304,6 +1304,7 @@
     "update": "{{name}} güncelle",
     "recipientsRequired": "En az bir kullanıcı veya rol seçin",
     "messageRequired": "Mesaj göndermek için mesaj gerekli",
+    "eventAutoMessage": "Olay kuralları olay ayrıntılarını otomatik gönderir. Özel bir mesaj gerekmez.",
     "promptRequired": "Özel istem eylemi için istem gerekli",
     "promptCheckRequired": "Kaydetmeden önce istemi kontrol edin ve önizlemeyi inceleyin",
     "checkPrompt": "İstemi kontrol et",

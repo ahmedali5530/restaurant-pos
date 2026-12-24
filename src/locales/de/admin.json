@@ -1304,6 +1304,7 @@
     "update": "{{name}} aktualisieren",
     "recipientsRequired": "Mindestens einen Benutzer oder eine Rolle wählen",
     "messageRequired": "Nachricht ist für Send message erforderlich",
+    "eventAutoMessage": "Ereignisregeln senden die Ereignisdetails automatisch. Eine eigene Nachricht ist nicht erforderlich.",
     "promptRequired": "Für eine eigene Prompt-Aktion ist ein Prompt erforderlich",
     "promptCheckRequired": "Prüfen Sie den Prompt und die Vorschau, bevor Sie speichern",
     "checkPrompt": "Prompt prüfen",

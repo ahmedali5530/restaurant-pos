@@ -1304,6 +1304,7 @@
     "update": "{{name}} bijwerken",
     "recipientsRequired": "Selecteer minstens één gebruiker of rol",
     "messageRequired": "Bericht is verplicht voor bericht verzenden",
+    "eventAutoMessage": "Gebeurtenisregels sturen de gebeurtenisdetails automatisch. Een aangepast bericht is niet verplicht.",
     "promptRequired": "Prompt is verplicht voor een aangepaste promptactie",
     "promptCheckRequired": "Controleer de prompt en bekijk het voorbeeld voordat u opslaat",
     "checkPrompt": "Prompt controleren",

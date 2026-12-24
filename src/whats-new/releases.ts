@@ -7,6 +7,16 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-24',
+    title: 'Formatted WhatsApp alerts',
+    items: [
+      'Automation-rule WhatsApp messages keep the same headings, lists, tables, and emphasis as email, using WhatsApp formatting.',
+      'Event automation rules send the event summary automatically, so Action and Message stay hidden and a custom message is not required.',
+      'Event automation rules no longer show Run now. They deliver when the matching event happens.',
+      'Order void and refund alerts include the dish name from the voided order items.',
+    ],
+  },
+  {
     date: '2026-12-23',
     title: 'POSR WhatsApp Web',
     items: [

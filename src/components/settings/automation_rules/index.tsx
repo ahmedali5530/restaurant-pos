@@ -66,20 +66,23 @@ export const AdminAutomationRules = () => {
       enableColumnFilter: false,
       cell: (info) => {
         const id = recordIdToString(info.row.original.id);
+        const isEventRule = info.row.original.trigger_type === "event";
         return (
           <div className="flex gap-3 items-center">
-            <IconTooltipButton
-              label={t("automationRules.runNow")}
-              variant="success"
-              onClick={() => {
-                protectAction(() => void runNow(info.row.original), {
-                  module: "admin.automation_rules.run",
-                  description: getAccessRuleChildLabel("admin.automation_rules.run"),
-                });
-              }}
-            >
-              <FontAwesomeIcon icon={faPlay}/>
-            </IconTooltipButton>
+            {!isEventRule && (
+              <IconTooltipButton
+                label={t("automationRules.runNow")}
+                variant="success"
+                onClick={() => {
+                  protectAction(() => void runNow(info.row.original), {
+                    module: "admin.automation_rules.run",
+                    description: getAccessRuleChildLabel("admin.automation_rules.run"),
+                  });
+                }}
+              >
+                <FontAwesomeIcon icon={faPlay}/>
+              </IconTooltipButton>
+            )}
             <IconTooltipButton
               label={t("common:actions.edit")}
               variant="primary"

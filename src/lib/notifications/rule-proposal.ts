@@ -79,7 +79,18 @@ export async function annotateAutomationRuleProposal(
       });
     }
 
-    const action = String(record.values.action ?? "").trim();
+    const triggerType = String(record.values.trigger_type ?? "schedule").trim() || "schedule";
+    const action = triggerType === "event"
+      ? "send_message"
+      : String(record.values.action ?? "").trim();
+    if (triggerType !== "event" && !action) {
+      record.issues.push({
+        field: "action",
+        code: "required",
+        severity: "error",
+        message: "action is required for schedule rules",
+      });
+    }
     if (action && !["send_sales_snapshot", "send_message", "run_prompt", "propose_write"].includes(action)) {
       record.issues.push({
         field: "action",
@@ -89,7 +100,6 @@ export async function annotateAutomationRuleProposal(
       });
     }
 
-    const triggerType = String(record.values.trigger_type ?? "schedule").trim() || "schedule";
     if (!["schedule", "event"].includes(triggerType)) {
       record.issues.push({
         field: "trigger_type",
@@ -142,7 +152,7 @@ export async function annotateAutomationRuleProposal(
         message: "prompt is required for run_prompt or propose_write",
       });
     }
-    if (action === "send_message" && !String(record.values.message ?? "").trim()) {
+    if (triggerType !== "event" && action === "send_message" && !String(record.values.message ?? "").trim()) {
       record.issues.push({
         field: "message",
         code: "required",

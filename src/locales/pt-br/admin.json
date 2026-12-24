@@ -1304,6 +1304,7 @@
     "update": "Atualizar {{name}}",
     "recipientsRequired": "Selecione pelo menos um usuário ou função",
     "messageRequired": "A mensagem é obrigatória para enviar mensagem",
+    "eventAutoMessage": "Regras por evento enviam os detalhes do evento automaticamente. Não é necessária uma mensagem personalizada.",
     "promptRequired": "O prompt é obrigatório para uma ação de prompt personalizado",
     "promptCheckRequired": "Verifique o prompt e revise a prévia antes de salvar",
     "checkPrompt": "Verificar prompt",

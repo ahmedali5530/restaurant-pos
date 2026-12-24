@@ -1304,6 +1304,7 @@
     "update": "Update {{name}}",
     "recipientsRequired": "Select at least one user or role",
     "messageRequired": "Message is required for send message",
+    "eventAutoMessage": "Event rules send the event details automatically. A custom message is not required.",
     "promptRequired": "Prompt is required for a custom prompt action",
     "promptCheckRequired": "Check the prompt and review the preview before saving",
     "checkPrompt": "Check prompt",
