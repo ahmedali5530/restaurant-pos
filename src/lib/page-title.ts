@@ -3,6 +3,7 @@ import {
   CLOCK,
   CLOSING,
   CUSTOMER_DISPLAY,
+  DELIVERY,
   INVENTORY,
   KITCHEN,
   MENU,
@@ -17,19 +18,6 @@ import {
 import {findSectionByPath, normalizePath, type SectionId} from '@/routes/section-pages.ts';
 
 type TitleRef = {ns: string; key: string};
-
-const LEAF_TITLES: Record<string, TitleRef> = {
-  [QUICK]: {ns: 'navigation', key: 'sidebar.quickOrder'},
-  [ORDERS]: {ns: 'navigation', key: 'sidebar.orders'},
-  [SUMMARY]: {ns: 'navigation', key: 'sidebar.summary'},
-  [KITCHEN]: {ns: 'navigation', key: 'sidebar.kitchen'},
-  [ORDER_DISPLAY]: {ns: 'navigation', key: 'sidebar.orderDisplay'},
-  [CLOSING]: {ns: 'navigation', key: 'sidebar.closing'},
-  [REPORTS]: {ns: 'navigation', key: 'sidebar.reports'},
-  [TIP_DISTRIBUTION]: {ns: 'navigation', key: 'sidebar.tipDist'},
-  [SETTINGS]: {ns: 'navigation', key: 'sidebar.settings'},
-  [CLOCK]: {ns: 'navigation', key: 'sidebar.clock'},
-};
 
 const SECTION_TITLES: Record<SectionId, TitleRef> = {
   delivery: {ns: 'navigation', key: 'sidebar.delivery'},
@@ -130,6 +118,30 @@ const SECTION_PAGE_TITLES: Record<SectionId, Record<string, TitleRef>> = {
   },
 };
 
+/** Operational screens that already draw their own outer spacing. */
+const SELF_PADDED_PATHS = new Set([
+  ORDERS,
+  CLOSING,
+  SUMMARY,
+  KITCHEN,
+  QUICK,
+  ORDER_DISPLAY,
+]);
+
+/** Screens whose content already identifies the page, so the shell title is omitted. */
+const UNTITLED_PATHS = new Set([
+  QUICK,
+  ORDERS,
+  SUMMARY,
+  KITCHEN,
+  ORDER_DISPLAY,
+  CLOSING,
+  REPORTS,
+  TIP_DISTRIBUTION,
+  SETTINGS,
+  CLOCK,
+]);
+
 export const isBareChromePath = (pathname: string): boolean => {
   const path = normalizePath(pathname);
   if (path === MENU || path === CUSTOMER_DISPLAY) return true;
@@ -138,16 +150,30 @@ export const isBareChromePath = (pathname: string): boolean => {
   return false;
 };
 
+const isDeliveryPath = (path: string): boolean =>
+  path === DELIVERY || path.startsWith(`${DELIVERY}/`);
+
+/** Shared shell padding. Self-padded operational screens keep only their own spacing. */
+export const usesShellPadding = (pathname: string): boolean => {
+  const path = normalizePath(pathname);
+  if (isBareChromePath(path)) return false;
+  return !SELF_PADDED_PATHS.has(path);
+};
+
+export const isUntitledChromePath = (pathname: string): boolean => {
+  const path = normalizePath(pathname);
+  if (isBareChromePath(path)) return true;
+  if (UNTITLED_PATHS.has(path)) return true;
+  return isDeliveryPath(path);
+};
+
 const translateTitle = (t: TFunction, ref: TitleRef): string =>
   String(t(ref.key, {ns: ref.ns}));
 
-/** Visible in-app heading for the current screen. Menu and print/report tabs stay untitled. */
+/** Visible in-app heading for section screens. Operational screens stay untitled. */
 export const resolvePageTitle = (pathname: string, t: TFunction): string | null => {
   const path = normalizePath(pathname);
-  if (isBareChromePath(path)) return null;
-
-  const leaf = LEAF_TITLES[path];
-  if (leaf) return translateTitle(t, leaf);
+  if (isUntitledChromePath(path)) return null;
 
   const section = findSectionByPath(path);
   if (!section) return null;

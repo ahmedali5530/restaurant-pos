@@ -8,9 +8,17 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
+    title: 'Operational screens keep their own spacing',
+    items: [
+      'Quick order, Orders, Summary, Kitchen, Delivery, Order display, Closing, Reports, Tips, Settings, and Clock no longer show the extra shell title.',
+      'Orders, Closing, Summary, Kitchen, Quick order, and Order display keep their own outer spacing. Inventory, Manage, Accounts, HR, and Integrations still show a small page title with the shared padding.',
+    ],
+  },
+  {
+    date: '2026-12-24',
     title: 'Stable navigation shell and page titles',
     items: [
-      'Screens other than Menu share the same outer padding, and each screen shows a small title for the current page.',
+      'Section screens share the same outer padding and show a small title for the current page.',
       'The mini rail and section flyout stay in place when you move between screens. The flyout fills the window height, and Lock and Logout sit in the center of the rail.',
     ],
   },
