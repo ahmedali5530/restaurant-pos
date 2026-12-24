@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { TabList, Tabs } from 'react-aria-components';
-import { Tab, TabPanel } from '@/components/common/react-aria/tabs.tsx';
+import { useNavigate, useParams } from 'react-router';
 import { Layout } from '@/screens/partials/layout.tsx';
 import { useIntegrationManager } from '@/providers/integration.provider.tsx';
 import { ProviderManifest } from '@/integrations/core/types.ts';
@@ -15,7 +14,8 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { AvailableProviderEntry } from '@/integrations/core/integration-manager.ts';
 import { DocumentTitle } from '@/components/common/document-title.tsx';
-import { filterPagesByBuildModule, firstPageKey, isBuildModuleEnabled } from '@/lib/build-modules.ts';
+import { filterPagesByBuildModule, firstPageKey } from '@/lib/build-modules.ts';
+import { INTEGRATIONS, sectionChildPath } from '@/routes/posr.ts';
 
 const INTEGRATION_TAB_MODULES: Record<string, string> = {
   providers: 'integrations.providers',
@@ -29,8 +29,9 @@ export const IntegrationsScreen = () => {
   const { t: tNav } = useTranslation('navigation');
   const { manager, initialized, providers: availableProviders, setProviderEnabled } = useIntegrationManager();
   const { protectAction } = useSecurity();
+  const navigate = useNavigate();
+  const {page} = useParams<{page: string}>();
 
-  const [selected, setSelected] = useState('providers');
   const [providers, setProviders] = useState<ProviderManifest[]>([]);
   const [providerEntries, setProviderEntries] = useState<AvailableProviderEntry[]>([]);
   const [selectedProviderId, setSelectedProviderId] = useState('');
@@ -44,7 +45,7 @@ export const IntegrationsScreen = () => {
     queue: { title: t('tabs.queue') },
   }, INTEGRATION_TAB_MODULES), [t]);
 
-  const selectedKey = firstPageKey(pages, selected);
+  const selectedKey = firstPageKey(pages, page);
 
   useEffect(() => {
     if (!initialized) return;
@@ -68,7 +69,7 @@ export const IntegrationsScreen = () => {
   }, [initialized, manager]);
 
   useEffect(() => {
-    if (!initialized || selected !== 'queue') return;
+    if (!initialized || selectedKey !== 'queue') return;
     let cancelled = false;
     const refreshQueue = async () => {
       const queue = await manager.getQueueSnapshot();
@@ -82,16 +83,11 @@ export const IntegrationsScreen = () => {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [initialized, manager, selected]);
+  }, [initialized, manager, selectedKey]);
 
   const handleConfigure = (providerId: string) => {
-    void protectAction(() => {
-      setSelectedProviderId(providerId);
-      setSelected('configuration');
-    }, {
-      module: 'integrations.open_configuration',
-      description: t('security.openConfiguration'),
-    });
+    setSelectedProviderId(providerId);
+    navigate(sectionChildPath(INTEGRATIONS, 'configuration'));
   };
 
   const handleConnect = async (providerId: string) => {
@@ -147,30 +143,8 @@ export const IntegrationsScreen = () => {
     <Layout>
       <DocumentTitle parts={[pages[selectedKey as keyof typeof pages]?.title, tNav('sidebar.integrations')]} />
       <div data-testid="integrations-page">
-        <Tabs
-          className="w-full flex flex-col rounded-xl"
-          selectedKey={selectedKey}
-          onSelectionChange={(key: string) => {
-            protectAction(() => setSelected(key), {
-              module: INTEGRATION_TAB_MODULES[key],
-              description: t('security.accessTab', { module: pages[key as keyof typeof pages].title }),
-            });
-          }}
-        >
-          <TabList
-            aria-label="Integrations tabs"
-            className="flex flex-row gap-3 px-1 py-3 flex-nowrap"
-            data-testid="integrations-tabs"
-          >
-            {Object.keys(pages).map((key) => (
-              <Tab id={key} key={key} data-testid={`integrations-tab-${key}`}>
-                {pages[key as keyof typeof pages].title}
-              </Tab>
-            ))}
-          </TabList>
-
-          {isBuildModuleEnabled(INTEGRATION_TAB_MODULES.providers) && (
-          <TabPanel id="providers" className="bg-surface-elevated shadow flex-grow flex-shrink-0">
+        <div className="bg-surface-elevated shadow">
+          {selectedKey === 'providers' && (
             <div data-testid="integrations-panel-providers">
               <ProvidersPanel
                 providers={providerEntries}
@@ -178,11 +152,9 @@ export const IntegrationsScreen = () => {
                 onToggleProvider={handleToggleProvider}
               />
             </div>
-          </TabPanel>
           )}
 
-          {isBuildModuleEnabled(INTEGRATION_TAB_MODULES.configuration) && (
-          <TabPanel id="configuration" className="bg-surface-elevated shadow flex-grow flex-shrink-0">
+          {selectedKey === 'configuration' && (
             <div data-testid="integrations-panel-configuration">
               <ConfigurationPanel
                 providers={providers}
@@ -193,19 +165,15 @@ export const IntegrationsScreen = () => {
                 onInitialSync={handleInitialSync}
               />
             </div>
-          </TabPanel>
           )}
 
-          {isBuildModuleEnabled(INTEGRATION_TAB_MODULES.health) && (
-          <TabPanel id="health" className="bg-surface-elevated shadow flex-grow flex-shrink-0">
+          {selectedKey === 'health' && (
             <div data-testid="integrations-panel-health">
               <HealthPanel rows={healthRows} />
             </div>
-          </TabPanel>
           )}
 
-          {isBuildModuleEnabled(INTEGRATION_TAB_MODULES.queue) && (
-          <TabPanel id="queue" className="bg-surface-elevated shadow flex-grow flex-shrink-0">
+          {selectedKey === 'queue' && (
             <div data-testid="integrations-panel-queue">
               <QueuePanel
                 rows={queueRows}
@@ -215,9 +183,8 @@ export const IntegrationsScreen = () => {
                 }}
               />
             </div>
-          </TabPanel>
           )}
-        </Tabs>
+        </div>
       </div>
     </Layout>
   );
