@@ -1,10 +1,7 @@
-import {TabList, Tabs} from "react-aria-components";
 import {Layout} from "@/screens/partials/layout.tsx";
-import {Tab, TabPanel} from "@/components/common/react-aria/tabs";
-import {useMemo, useState} from "react";
+import {useMemo} from "react";
+import {useParams} from "react-router";
 import {useTranslation} from "react-i18next";
-import ScrollContainer from "react-indiana-drag-scroll";
-import {useSecurity} from "@/hooks/useSecurity.ts";
 import {HrDashboard} from "@/components/hr/dashboard/index.tsx";
 import {HrEmployees} from "@/components/hr/employees/index.tsx";
 import {HrDepartments} from "@/components/hr/departments/index.tsx";
@@ -47,8 +44,7 @@ export const HR_TAB_MODULES: Record<string, string> = {
 export const HrScreen = () => {
   const {t} = useTranslation("hr");
   const {t: tNav} = useTranslation("navigation");
-  const [selected, setSelected] = useState("dashboard");
-  const {protectAction} = useSecurity();
+  const {page} = useParams<{page: string}>();
 
   const pages = useMemo(() => filterPagesByBuildModule({
     dashboard: {component: <HrDashboard/>, title: t("tabs.dashboard")},
@@ -69,41 +65,16 @@ export const HrScreen = () => {
     performance: {component: <HrPerformance/>, title: t("tabs.performance")},
   }, HR_TAB_MODULES), [t]);
 
-  const selectedKey = firstPageKey(pages, selected);
+  const selectedKey = firstPageKey(pages, page);
+  const active = pages[selectedKey];
 
   return (
     <Layout containerClassName="">
-      <DocumentTitle parts={[pages[selectedKey]?.title, tNav("sidebar.hr")]} />
+      <DocumentTitle parts={[active?.title, tNav("sidebar.hr")]} />
       <div data-testid="hr-page">
-        <Tabs
-          className="w-full flex flex-col rounded-xl"
-          selectedKey={selectedKey}
-          onSelectionChange={(key: string) => {
-            protectAction(() => {
-              setSelected(key);
-            }, {
-              module: HR_TAB_MODULES[key],
-              description: t("security.accessTab", {module: pages[key].title}),
-            });
-          }}
-        >
-          <ScrollContainer mouseScroll hideScrollbars={false} className="flex-grow-0 flex-shrink">
-            <TabList
-              aria-label="HR Tabs"
-              className="flex flex-row gap-3 px-1 py-3 flex-nowrap"
-              data-testid="hr-tabs"
-            >
-              {Object.keys(pages).map((key) => (
-                <Tab id={key} key={key} data-testid={`hr-tab-${key}`}>{pages[key].title}</Tab>
-              ))}
-            </TabList>
-          </ScrollContainer>
-          {Object.keys(pages).map((key) => (
-            <TabPanel id={key} key={key} className="bg-surface-elevated shadow flex-grow flex-shrink-0">
-              <div data-testid={`hr-panel-${key}`}>{pages[key].component}</div>
-            </TabPanel>
-          ))}
-        </Tabs>
+        <div className="bg-surface-elevated shadow">
+          <div data-testid={`hr-panel-${selectedKey}`}>{active?.component}</div>
+        </div>
       </div>
     </Layout>
   );
