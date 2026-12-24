@@ -236,6 +236,26 @@
       "testSent": "Test-WhatsApp gesendet"
     }
   },
+  "inbound": {
+    "title": "Eingehende Auto-Antwort",
+    "help": "Wenn aktiviert, werden WhatsApp-Nachrichten von Kunden gespeichert und POSR kann mit Begrüßung, Speisekarte, Öffnungszeiten oder Hilfe antworten.",
+    "enabled": "Eingehende Auto-Antwort aktivieren",
+    "greeting": "Begrüßungstext",
+    "hours": "Öffnungszeiten-Text",
+    "helpText": "Hilfetext",
+    "customProvider": "Eingehendes WhatsApp benötigt den Web-, Meta- oder Twilio-Anbieter. Custom sendet nur.",
+    "webhookUrl": "Webhook-URL",
+    "webhookHelp": "Fügen Sie diese URL in die {{provider}}-Konsole ein, damit Kundennachrichten POSR erreichen.",
+    "conversations": "Unterhaltungen",
+    "conversationsHelp": "Schreibgeschützte Liste gespeicherter WhatsApp-Chats.",
+    "empty": "Noch keine WhatsApp-Unterhaltungen.",
+    "select": "Wählen Sie eine Unterhaltung, um den Verlauf zu lesen.",
+    "refresh": "Aktualisieren",
+    "unknownCustomer": "Unbekannter Kunde",
+    "inboundMessage": "Kunde",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "WhatsApp-Unterhaltungen konnten nicht geladen werden"
+  },
   "payment": {
     "title": "{{name}}-Zahlungen",
     "helpDefault": "Konfigurieren Sie dieses Gateway für Remote-Zahlungsarten. Geheimnisse bleiben auf dem Zahlungsserver.",
