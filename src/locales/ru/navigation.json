@@ -19,6 +19,11 @@
     "requiresApproval": "Требуется одобрение руководителя",
     "quickOrder": "Быстрый заказ"
   },
+  "flyout": {
+    "search": "Поиск",
+    "close": "Закрыть",
+    "collapse": "Закрыть меню"
+  },
   "modules": {
     "Menu": "Меню",
     "Orders": "Заказы",

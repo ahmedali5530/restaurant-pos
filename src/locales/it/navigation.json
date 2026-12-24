@@ -19,6 +19,11 @@
     "requiresApproval": "Richiede l'approvazione del responsabile",
     "quickOrder": "Ordine rapido"
   },
+  "flyout": {
+    "search": "Cerca",
+    "close": "Chiudi",
+    "collapse": "Chiudi menu"
+  },
   "modules": {
     "Menu": "Menu",
     "Orders": "Ordini",

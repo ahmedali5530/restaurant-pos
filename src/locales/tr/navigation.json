@@ -19,6 +19,11 @@
     "requiresApproval": "Yönetici onayı gerektirir",
     "quickOrder": "Hızlı sipariş"
   },
+  "flyout": {
+    "search": "Ara",
+    "close": "Kapat",
+    "collapse": "Menüyü kapat"
+  },
   "modules": {
     "Menu": "Menü",
     "Orders": "Siparişler",

@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { clearHighlights, highlightAndReady } from '../helpers/highlight.ts';
-import { loginWithPin, openIntegrationsPage, openIntegrationsTab, resetSession } from '../helpers/auth.ts';
+import { loginWithPin, openIntegrationsPage, openIntegrationsTab, openNavFlyout, resetSession } from '../helpers/auth.ts';
 import { captureLocator, capturePage } from '../helpers/screenshot.ts';
 
 test.describe.configure({ mode: 'serial' });
@@ -16,8 +16,9 @@ test('capture integrations screen', async ({ page }) => {
   await capturePage(page, 'integrations-overview', { fullPage: false });
   await clearHighlights(page);
 
-  await highlightAndReady(page, page.getByTestId('integrations-tabs'));
-  await captureLocator(page.getByTestId('integrations-tabs'), 'integrations-tabs');
+  await openNavFlyout(page, 'nav-integrations', 'integrations-tab-providers');
+  await highlightAndReady(page, page.getByTestId('nav-flyout'));
+  await captureLocator(page.getByTestId('nav-flyout'), 'integrations-tabs');
   await clearHighlights(page);
 
   await highlightAndReady(page, page.getByTestId('integrations-panel-providers'));

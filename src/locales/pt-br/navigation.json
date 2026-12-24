@@ -19,6 +19,11 @@
     "requiresApproval": "Requer aprovação do gerente",
     "quickOrder": "Pedido rápido"
   },
+  "flyout": {
+    "search": "Buscar",
+    "close": "Fechar",
+    "collapse": "Fechar menu"
+  },
   "modules": {
     "Menu": "Cardápio",
     "Orders": "Pedidos",

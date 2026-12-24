@@ -8,6 +8,15 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
+    title: 'Mini rail navigation and route access',
+    items: [
+      'The sidebar is a compact icon rail. Delivery, Inventory, Manage, Accounts, HR, and Integrations open a flyout of child pages. Inventory, Manage, and HR include search.',
+      'Those child pages have their own URLs, so refresh, Back, and shared links reopen the same screen.',
+      'Opening a protected URL, including a pasted address, asks for the same manager PIN as in-app navigation when the current user lacks access. A locked session returns to login.',
+    ],
+  },
+  {
+    date: '2026-12-24',
     title: 'Payment gateways in Integrations',
     items: [
       'Remote payment gateways such as M-Pesa, Telebirr, Stripe, and Nano are configured under Integrations. Existing gateway mode and credentials are kept.',

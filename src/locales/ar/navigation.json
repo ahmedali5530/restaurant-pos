@@ -19,6 +19,11 @@
     "requiresApproval": "يتطلب موافقة المدير",
     "quickOrder": "طلب سريع"
   },
+  "flyout": {
+    "search": "بحث",
+    "close": "إغلاق",
+    "collapse": "إغلاق القائمة"
+  },
   "modules": {
     "Menu": "القائمة",
     "Orders": "الطلبات",

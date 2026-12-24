@@ -520,10 +520,10 @@ export const Sidebar = () => {
             <button
               type="button"
               className="text-muted hover:text-foreground text-sm px-2 py-1 rounded-lg"
-              aria-label={t('common:actions.close')}
+              aria-label={t('flyout.collapse')}
               onClick={closeFlyout}
             >
-              {t('common:actions.close')}
+              {t('flyout.close')}
             </button>
           </div>
           {SEARCHABLE_SECTIONS.has(openSection) && (
@@ -532,8 +532,8 @@ export const Sidebar = () => {
                 <Input
                   value={flyoutQuery}
                   onChange={(event) => setFlyoutQuery(event.target.value)}
-                  placeholder={t('common:actions.search')}
-                  aria-label={t('common:actions.search')}
+                  placeholder={t('flyout.search')}
+                  aria-label={t('flyout.search')}
                   data-testid="nav-flyout-search"
                   autoFocus
                 />

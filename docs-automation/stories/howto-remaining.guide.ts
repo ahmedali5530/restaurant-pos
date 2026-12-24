@@ -8,6 +8,7 @@ import {
   loginWithPin,
   openAdminPage,
   openAdminTab,
+  openNavFlyout,
   openAdminUsersSubTab,
   openClosingPage,
   openDeliveryPage,
@@ -98,6 +99,7 @@ test('howto qr ordering', async ({ page }) => {
   await resetSession(page);
   await loginWithPin(page);
   await openAdminPage(page);
+  await openNavFlyout(page, 'nav-admin');
   const tab = page.getByTestId('admin-tab-qr_ordering');
   if (await tab.isVisible({ timeout: 8_000 }).catch(() => false)) {
     await openAdminTab(page, 'qr_ordering');
@@ -161,10 +163,12 @@ test('howto fiscal', async ({ page }) => {
   await openIntegrationsPage(page);
   await capturePage(page, 'howto-fiscal-config', { fullPage: false });
   try {
+    await openNavFlyout(page, 'nav-integrations', 'integrations-tab-queue');
     await page.getByTestId('integrations-tab-queue').click();
     await page.waitForTimeout(800);
   } catch {
-    /* ignore */
+    await page.goto('/integrations/queue').catch(() => undefined);
+    await page.waitForTimeout(800);
   }
   await capturePage(page, 'howto-fiscal-queue', { fullPage: false });
 });
@@ -187,10 +191,13 @@ test('howto hr payroll', async ({ page }) => {
   await page.goto('/hr').catch(() => undefined);
   await page.waitForTimeout(2_000);
   await capturePage(page, 'howto-hr-hire', { fullPage: false });
-  const payrollTab = page.getByTestId('hr-tab-payroll');
+  await openNavFlyout(page, 'nav-hr').catch(() => undefined);
+  const payrollTab = page.getByTestId('hr-tab-payroll-runs');
   if (await payrollTab.isVisible({ timeout: 5_000 }).catch(() => false)) {
     await payrollTab.click().catch(() => undefined);
     await page.waitForTimeout(1_000);
+  } else {
+    await openHrTab(page, 'payroll-runs').catch(() => undefined);
   }
   await capturePage(page, 'howto-hr-payroll', { fullPage: false });
 });

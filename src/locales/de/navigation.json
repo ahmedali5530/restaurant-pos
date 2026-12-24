@@ -19,6 +19,11 @@
     "requiresApproval": "Erfordert Genehmigung durch die Leitung",
     "quickOrder": "Schnellbestellung"
   },
+  "flyout": {
+    "search": "Suchen",
+    "close": "Schließen",
+    "collapse": "Menü schließen"
+  },
   "modules": {
     "Menu": "Menü",
     "Orders": "Bestellungen",
