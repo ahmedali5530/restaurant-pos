@@ -30,6 +30,7 @@ const modules = [
     name: 'notifications',
     basePath: '/notifications',
     router: require('./notifications/notifications.routes'),
+    webhookRouter: require('./notifications/whatsapp.webhook.routes').webhookRouter,
   },
   {
     name: 'automation',

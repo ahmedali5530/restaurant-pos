@@ -87,7 +87,12 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({
+  limit: '2mb',
+  verify(req, _res, buf) {
+    req.rawBody = buf;
+  },
+}));
 app.use(requestLogMiddleware);
 app.use(createHttpRateLimit({ limit: 600 }));
 
