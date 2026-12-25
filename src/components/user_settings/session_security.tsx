@@ -95,7 +95,7 @@ export const SessionSecuritySettingsCard = () => {
   }, [settings, reset]);
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-session-security">
+    <div className="card" data-testid="settings-card-session-security">
       <h2 className="text-xl font-semibold mb-1">{t('settings:sessionSecurity.title')}</h2>
       <p className="text-sm text-muted mb-5">
         {t('settings:sessionSecurity.description')}

@@ -101,7 +101,7 @@ export const PaymentGatewaySettingsPanel = ({ gatewayId }: { gatewayId: GatewayI
       )}
       {descriptor.supportsModes && (
         <div className="mb-3 max-w-xl">
-          <label className="block text-sm font-medium mb-1">{t("payment.mode")}</label>
+          <label className="form-label">{t("payment.mode")}</label>
           <ReactSelect<Option, false>
             value={mode}
             onChange={(option) => setMode(option)}

@@ -213,7 +213,7 @@ export const AdminSelfOrder = () => {
 
   return (
     <div className="flex flex-col gap-6 p-5" data-testid="admin-qr-ordering">
-      <section className="flex flex-col gap-4 rounded-2xl border border-border p-5">
+      <section className="flex flex-col gap-4 rounded-lg border border-border p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold">{t("qrOrdering.title", { defaultValue: "QR table ordering" })}</h2>
@@ -235,7 +235,7 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.orderType", { defaultValue: "Order type for QR orders" })}</label>
+            <label className="form-label">{t("qrOrdering.orderType", { defaultValue: "Order type for QR orders" })}</label>
             <ReactSelect
               value={config.orderTypes.map(toOption).find((o) => o.value === draft.orderTypeId) ?? null}
               options={config.orderTypes.map(toOption)}
@@ -243,7 +243,7 @@ export const AdminSelfOrder = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block">{t("qrOrdering.orderTax", { defaultValue: "Tax added to items without their own tax (optional)" })}</label>
+            <label className="form-label">{t("qrOrdering.orderTax", { defaultValue: "Tax added to items without their own tax (optional)" })}</label>
             <ReactSelect
               isClearable
               value={config.taxes.map((tax) => ({ label: `${tax.name} ${tax.rate}%`, value: tax.id })).find((o) => o.value === draft.orderTaxId) ?? null}
@@ -253,7 +253,7 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.paymentMethods", { defaultValue: "Payment methods" })}</label>
+            <label className="form-label">{t("qrOrdering.paymentMethods", { defaultValue: "Payment methods" })}</label>
             <ReactSelect
               isMulti
               value={paymentTypeOptions.filter((o) => selectedPaymentKeys.has(paymentTypeKey(o.value)))}
@@ -275,7 +275,7 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.hiddenCategories", { defaultValue: "Categories hidden from customers" })}</label>
+            <label className="form-label">{t("qrOrdering.hiddenCategories", { defaultValue: "Categories hidden from customers" })}</label>
             <ReactSelect
               isMulti
               value={config.categories.map(toOption).filter((o) => hiddenIds.includes(o.value))}
@@ -284,7 +284,7 @@ export const AdminSelfOrder = () => {
             />
           </div>
 
-          <div className="lg:col-span-2 rounded-xl border border-warning p-4">
+          <div className="lg:col-span-2 rounded-lg border border-warning p-4">
             <div>
               <Switch checked={draft.testMode} onChange={(e) => set("testMode", e.target.checked)}>
                 {t("qrOrdering.testMode", { defaultValue: "Test payments — lets you try the whole flow without charging a card. Turn this off before real customers use it." })}
@@ -292,7 +292,7 @@ export const AdminSelfOrder = () => {
             </div>
             {draft.testMode && (
               <div className="mt-3 max-w-md">
-                <label className="mb-1 block text-sm">{t("qrOrdering.testPaymentType", { defaultValue: "Record test payments as" })}</label>
+                <label className="form-label">{t("qrOrdering.testPaymentType", { defaultValue: "Record test payments as" })}</label>
                 <ReactSelect
                   value={config.paymentTypes.map(toOption).find((o) => o.value === draft.testPaymentTypeId) ?? null}
                   options={config.paymentTypes.map(toOption)}
@@ -315,7 +315,7 @@ export const AdminSelfOrder = () => {
             )}
           </div>
 
-          <div className="lg:col-span-2 rounded-xl border border-border p-4">
+          <div className="lg:col-span-2 rounded-lg border border-border p-4">
             <label className="mb-1 block font-semibold">{t("qrOrdering.themeTitle", { defaultValue: "Customer page theme" })}</label>
             <p className="mb-3 text-sm text-muted">
               {t("qrOrdering.themeDescription", { defaultValue: "Colors for the QR ordering page. Light/dark can follow each customer’s phone." })}
@@ -347,7 +347,7 @@ export const AdminSelfOrder = () => {
               })}
             </div>
             <div className="mt-4">
-              <label className="mb-1 block text-sm">{t("qrOrdering.themeMode", { defaultValue: "Appearance" })}</label>
+              <label className="form-label">{t("qrOrdering.themeMode", { defaultValue: "Appearance" })}</label>
               <div className="inline-flex overflow-hidden rounded-full border border-border">
                 {(["light", "dark", "system"] as const).map((mode) => {
                   const active = (draft.themeMode ?? "system") === mode;
@@ -369,7 +369,7 @@ export const AdminSelfOrder = () => {
             </div>
 
             {draft.themeBrand === "custom" && (
-              <div className="mt-4 rounded-xl border border-border bg-surface p-4">
+              <div className="mt-4 rounded-lg border border-border bg-surface p-4">
                 <p className="mb-3 text-sm text-muted">{t("settings:theme.customDescription")}</p>
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
@@ -424,7 +424,7 @@ export const AdminSelfOrder = () => {
       </section>
 
       {config.paidAwaitingPos.length > 0 && (
-        <section className="rounded-2xl border border-danger p-5">
+        <section className="rounded-lg border border-danger p-5">
           <h3 className="font-bold text-danger">{t("qrOrdering.paidAwaitingPos", { defaultValue: "Paid QR orders that did not reach the POS" })}</h3>
           <ul className="mt-2 flex flex-col gap-2">
             {config.paidAwaitingPos.map((row) => (

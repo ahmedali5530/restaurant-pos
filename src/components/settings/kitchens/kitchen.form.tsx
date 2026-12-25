@@ -177,7 +177,7 @@ export const KitchenForm = ({
             </div>
 
             <div className="flex-1">
-              <label htmlFor="">{t('tabs.dishes')}</label>
+              <label className="form-label" htmlFor="">{t('tabs.dishes')}</label>
               <div className="mt-2">
                 <Input
                   placeholder={t('forms.searchDishes')}
@@ -328,7 +328,7 @@ export const KitchenForm = ({
 
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label htmlFor="">{t('columns.printers')}</label>
+                <label className="form-label" htmlFor="">{t('columns.printers')}</label>
                 <Controller
                   render={({ field }) => (
                     <ReactSelect

@@ -202,7 +202,7 @@ export const TipDistributionScreen = () => {
       <div data-testid="tip-distribution-page" className="flex flex-col gap-5">
       <div className="bg-surface-elevated rounded-xl shadow p-4 grid grid-cols-3 gap-4 items-end" data-testid="tip-distribution-filters">
         <div>
-          <label>{t("summary:tipDistribution.shift")}</label>
+          <label className="form-label">{t("summary:tipDistribution.shift")}</label>
           <ReactSelect
             value={selectedShiftId ? { value: selectedShiftId, label: selectedShift?.name || selectedShiftId } : null}
             onChange={(option: any) => setSelectedShiftId(option?.value || "")}

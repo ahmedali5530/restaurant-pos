@@ -299,7 +299,7 @@ export const DishView = ({
             ) : (
               <div className="space-y-3">
                 {modifierGroups.map((group) => (
-                  <div key={group.id} className="rounded-md border border-border p-3">
+                  <div key={group.id} className="card-nested">
                     <div className="flex flex-wrap gap-2 items-center mb-2">
                       <span className="font-medium">{group.out?.name ?? '-'}</span>
                       <span className="tag">{t('dishView.priority', { value: group.priority ?? 0 })}</span>

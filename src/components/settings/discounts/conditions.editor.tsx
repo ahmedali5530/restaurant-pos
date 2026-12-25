@@ -138,7 +138,7 @@ export const DiscountConditionsEditor = ({ open = true, value, onChange }: Props
       </div>
 
       <div>
-        <label>{t('discountEngine.fields.buyCategories')}</label>
+        <label className="form-label">{t('discountEngine.fields.buyCategories')}</label>
         <ReactSelect
           isMulti
           isLoading={loading}
@@ -153,7 +153,7 @@ export const DiscountConditionsEditor = ({ open = true, value, onChange }: Props
         />
       </div>
       <div>
-        <label>{t('discountEngine.fields.buyItems')}</label>
+        <label className="form-label">{t('discountEngine.fields.buyItems')}</label>
         <ReactSelect
           isMulti
           isLoading={loading}
@@ -169,7 +169,7 @@ export const DiscountConditionsEditor = ({ open = true, value, onChange }: Props
       </div>
 
       <div>
-        <label>{t('discountEngine.fields.getCategories')}</label>
+        <label className="form-label">{t('discountEngine.fields.getCategories')}</label>
         <ReactSelect
           isMulti
           isLoading={loading}
@@ -184,7 +184,7 @@ export const DiscountConditionsEditor = ({ open = true, value, onChange }: Props
         />
       </div>
       <div>
-        <label>{t('discountEngine.fields.getItems')}</label>
+        <label className="form-label">{t('discountEngine.fields.getItems')}</label>
         <ReactSelect
           isMulti
           isLoading={loading}
@@ -201,7 +201,7 @@ export const DiscountConditionsEditor = ({ open = true, value, onChange }: Props
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label>{t('discountEngine.fields.getValueType')}</label>
+          <label className="form-label">{t('discountEngine.fields.getValueType')}</label>
           <ReactSelect
             value={getValueTypeOptions.find(o => o.value === conditions.get_value_type)}
             onChange={(opt: { value: string } | null) => {

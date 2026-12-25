@@ -76,7 +76,7 @@ export const ShowFloorTableAmountSettingsCard = () => {
   }, [settings, reset]);
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-show-floor-table-amount">
+    <div className="card" data-testid="settings-card-show-floor-table-amount">
       <h2 className="text-xl font-semibold mb-1">{t("settings:showFloorTableAmount.title")}</h2>
       <p className="text-sm text-muted mb-5">
         {t("settings:showFloorTableAmount.description")}

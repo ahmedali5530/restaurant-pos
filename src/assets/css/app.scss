@@ -29,6 +29,12 @@ body {
   --danger: 244 58 48;
   --success: 61 229 103;
   --info: 48 198 232;
+
+  --motion-fast: 120ms;
+  --motion-base: 160ms;
+  --motion-panel: 180ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
 .dark {
@@ -105,6 +111,18 @@ textarea {
 
 .form-label {
   @apply block text-sm font-medium text-foreground mb-1;
+}
+
+.card {
+  @apply bg-surface-elevated rounded-lg p-5 shadow;
+}
+
+.card-dense {
+  @apply bg-surface-elevated rounded-lg p-3 shadow;
+}
+
+.card-nested {
+  @apply bg-surface-elevated rounded-lg p-3 border border-border;
 }
 
 
@@ -653,6 +671,163 @@ table th {
 }
 .react-select .rs-__menu{
   z-index: 12;
+}
+
+.rs-__menu {
+  transform-origin: top center;
+  animation: overlay-pop-in var(--motion-fast) var(--ease-out);
+}
+
+@keyframes overlay-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlay-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes overlay-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes overlay-modal-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes overlay-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes overlay-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-flyout-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes overlay-flyout-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-flyout-out-rtl {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+@keyframes overlay-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes overlay-drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.nav-flyout[data-state="open"] {
+  animation: overlay-flyout-in var(--motion-panel) var(--ease-out);
+}
+
+.nav-flyout[data-state="exiting"] {
+  animation: overlay-flyout-out var(--motion-panel) var(--ease-in);
+  pointer-events: none;
+}
+
+[dir="rtl"] .nav-flyout[data-state="open"] {
+  animation-name: overlay-flyout-in-rtl;
+}
+
+[dir="rtl"] .nav-flyout[data-state="exiting"] {
+  animation-name: overlay-flyout-out-rtl;
+}
+
+.inbox-backdrop[data-state="open"] {
+  animation: overlay-fade-in var(--motion-panel) var(--ease-out);
+}
+
+.inbox-backdrop[data-state="exiting"] {
+  animation: overlay-fade-out var(--motion-panel) var(--ease-in);
+}
+
+.inbox-drawer[data-state="open"] {
+  animation: overlay-drawer-in var(--motion-panel) var(--ease-out);
+}
+
+.inbox-drawer[data-state="exiting"] {
+  animation: overlay-drawer-out var(--motion-panel) var(--ease-in);
 }
 .table-sticky {
   position: relative;

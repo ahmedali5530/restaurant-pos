@@ -206,7 +206,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
             <div>
               <div className="flex gap-2 items-end">
                 <div className="flex-1">
-                  <label htmlFor="account_group">{t('columns.group')}</label>
+                  <label className="form-label" htmlFor="account_group">{t('columns.group')}</label>
                   <Controller
                     name="group"
                     control={control}
@@ -232,7 +232,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
               )}
             </div>
             <div>
-              <label htmlFor="normal_balance">{t('forms.normalBalance')}</label>
+              <label className="form-label" htmlFor="normal_balance">{t('forms.normalBalance')}</label>
               <Controller
                 name="normal_balance"
                 control={control}
@@ -249,7 +249,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
               )}
             </div>
             <div>
-              <label htmlFor="parent_account">{t('forms.parentAccount')}</label>
+              <label className="form-label" htmlFor="parent_account">{t('forms.parentAccount')}</label>
               <Controller
                 name="parent"
                 control={control}

@@ -217,7 +217,7 @@ export const BackupRestoreSettings = () => {
 
   return (
     <div
-      className="shadow p-5 rounded-xl bg-surface-elevated"
+      className="card"
       data-testid="settings-card-backup-restore"
     >
       <div className="flex items-start mb-5">

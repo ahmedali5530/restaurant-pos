@@ -406,7 +406,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
         <div className="flex flex-col gap-4 mb-4">
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t("stockTransfer.fromLocation")}</label>
+              <label className="form-label">{t("stockTransfer.fromLocation")}</label>
               <Controller
                 name="fromLocation"
                 control={control}
@@ -424,7 +424,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["fromLocation", "message"])} />
             </div>
             <div className="flex-1">
-              <label>{t("stockTransfer.toLocation")}</label>
+              <label className="form-label">{t("stockTransfer.toLocation")}</label>
               <Controller
                 name="toLocation"
                 control={control}
@@ -487,7 +487,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
             {fields.map((field, index) => (
               <div className="flex gap-3 mb-3 items-end" key={field.id}>
                 <div className="flex-1">
-                  <label>{t("buttons.item")}</label>
+                  <label className="form-label">{t("buttons.item")}</label>
                   <Controller
                     name={`items.${index}.item`}
                     control={control}

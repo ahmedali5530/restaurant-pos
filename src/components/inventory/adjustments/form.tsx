@@ -368,7 +368,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
             control={control}
             render={({ field }) => (
               <div>
-                <label className="block text-sm mb-1">{t("forms.reason")}</label>
+                <label className="form-label">{t("forms.reason")}</label>
                 <ReactSelect
                   options={reasonOptions}
                   value={field.value}
@@ -384,7 +384,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
             control={control}
             render={({ field }) => (
               <div>
-                <label className="block text-sm mb-1">{t("columns.location")}</label>
+                <label className="form-label">{t("columns.location")}</label>
                 <ReactSelect
                   options={locationOptions}
                   value={field.value}

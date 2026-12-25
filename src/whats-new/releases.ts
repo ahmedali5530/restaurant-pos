@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-24',
+    title: 'Faster overlays and consistent labels and cards',
+    items: [
+      'Dialogs, menus, the section flyout, and the inbox open and close with the same short motion.',
+      'Form labels share one size and spacing, and settings and order cards use the same rounded corners.',
+    ],
+  },
+  {
+    date: '2026-12-24',
     title: 'Consistent screen padding',
     items: [
       'Every screen except Menu uses the same outer padding, including Orders, Closing, Summary, Kitchen, Quick order, and Order display.',

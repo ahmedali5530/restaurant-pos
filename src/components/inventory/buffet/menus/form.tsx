@@ -191,7 +191,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
         </div>
 
         <div>
-          <label>{t("buffet.sessionType")}</label>
+          <label className="form-label">{t("buffet.sessionType")}</label>
           <Controller
             control={control}
             name="sessionType"
@@ -238,7 +238,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
           {fields.map((field, index) => (
             <div key={field.id} className="grid grid-cols-12 gap-2 mb-2 items-end">
               <div className="col-span-7">
-                <label>{t("production.recipe")}</label>
+                <label className="form-label">{t("production.recipe")}</label>
                 <Controller
                   control={control}
                   name={`items.${index}.recipe`}

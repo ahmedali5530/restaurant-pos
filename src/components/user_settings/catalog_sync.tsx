@@ -182,7 +182,7 @@ export const CatalogSyncSettingsCard = () => {
   const total = progress?.totalTables ?? 0;
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-catalog-sync">
+    <div className="card" data-testid="settings-card-catalog-sync">
       <div className="flex items-start mb-5">
         <div>
           <h2 className="text-xl font-semibold mb-1">{t('catalogSync.title')}</h2>

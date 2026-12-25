@@ -462,7 +462,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
               <div className="flex-1 flex gap-3 items-end">
                 <div className="flex-1 flex gap-2 items-end">
                   <div className="flex-1">
-                    <label>Supplier</label>
+                    <label className="form-label">Supplier</label>
                     <Controller
                       name="supplier"
                       control={control}
@@ -503,7 +503,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
 
             <div className="flex gap-3">
               <div className="flex-1">
-                <label>Documents</label>
+                <label className="form-label">Documents</label>
                 <input
                   type="file"
                   multiple
@@ -567,7 +567,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                   <div className="flex flex-col gap-3 mb-3" key={rowField.id}>
                     <div className="flex gap-3">
                       <div className="flex-1">
-                        <label>{t('buttons.item')}</label>
+                        <label className="form-label">{t('buttons.item')}</label>
                         <Controller
                           name={`items.${index}.item`}
                           control={control}
@@ -608,7 +608,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                       />
                       <div className="flex-1 self-start">
                         <div>
-                          <label className="block text-sm text-muted mb-1">
+                          <label className="form-label">
                             {t('forms.previousPrice')}
                           </label>
                           <div className="input">
@@ -636,7 +636,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                         </div>
                       </div>
                       <div className="flex-1">
-                        <label>Supplier override</label>
+                        <label className="form-label">Supplier override</label>
                         <Controller
                           name={`items.${index}.supplier`}
                           control={control}

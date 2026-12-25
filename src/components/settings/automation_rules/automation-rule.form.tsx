@@ -355,7 +355,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
           />
         </div>
         <div>
-          <label>{t("automationRules.trigger")}</label>
+          <label className="form-label">{t("automationRules.trigger")}</label>
           <Controller
             name="trigger_type"
             control={control}
@@ -385,7 +385,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
           <>
             <TimeField name="schedule_time" control={control} label={t("automationRules.scheduleTime")} error={errors?.schedule_time?.message as string}/>
             <div>
-              <label>{t("automationRules.scheduleDays")}</label>
+              <label className="form-label">{t("automationRules.scheduleDays")}</label>
               <Controller
                 name="schedule_days"
                 control={control}
@@ -407,7 +407,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
         {triggerType === "event" && (
           <>
             <div>
-              <label>{t("automationRules.eventName")}</label>
+              <label className="form-label">{t("automationRules.eventName")}</label>
               <Controller
                 name="event_name"
                 control={control}
@@ -443,7 +443,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
         )}
         {triggerType !== "event" && (
           <div>
-            <label>{t("automationRules.action")}</label>
+            <label className="form-label">{t("automationRules.action")}</label>
             <Controller
               name="action"
               control={control}
@@ -463,7 +463,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
           </div>
         )}
         <div>
-          <label>{t("automationRules.channels")}</label>
+          <label className="form-label">{t("automationRules.channels")}</label>
           <Controller
             name="channels"
             control={control}
@@ -484,7 +484,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
           {errors?.channels?.message ? <p className="text-sm text-danger-600">{String(errors.channels.message)}</p> : null}
         </div>
         <div>
-          <label>{t("automationRules.recipientUsers")}</label>
+          <label className="form-label">{t("automationRules.recipientUsers")}</label>
           <Controller
             name="recipient_users"
             control={control}
@@ -494,7 +494,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
           />
         </div>
         <div>
-          <label>{t("automationRules.recipientRoles")}</label>
+          <label className="form-label">{t("automationRules.recipientRoles")}</label>
           <Controller
             name="recipient_roles"
             control={control}
@@ -509,7 +509,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
         {triggerType !== "event" && isAutomationPromptAction(String(actionValue ?? "")) && (
           <>
             <div>
-              <label>{t("automationRules.prompt")}</label>
+              <label className="form-label">{t("automationRules.prompt")}</label>
               <Controller
                 name="prompt"
                 control={control}

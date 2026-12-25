@@ -23,7 +23,7 @@ interface FormFieldProps {
 }
 
 export const FormField = ({label, error, children, className = ''}: FormFieldProps) => (
-  <div className={`flex flex-col gap-1 ${className}`.trim()}>
+  <div className={`flex flex-col ${className}`.trim()}>
     {label && <label className="form-label">{label}</label>}
     {children}
     {error && <InputError error={error}/>}

@@ -162,7 +162,7 @@ export const PrinterForm = ({
               <InputField name="name" control={control} label={t('columns.name')} autoFocus error={errors?.name?.message}/>
             </div>
             <div className="flex-1">
-              <label htmlFor="type">{t('columns.type')}</label>
+              <label className="form-label" htmlFor="type">{t('columns.type')}</label>
               <Controller
                 render={({field}) => (
                   <ReactSelect
@@ -264,7 +264,7 @@ export const PrinterForm = ({
             )}
 
             <div className="flex-1">
-              <label htmlFor="command_set">{t('forms.printerCommandSet')}</label>
+              <label className="form-label" htmlFor="command_set">{t('forms.printerCommandSet')}</label>
               <Controller
                 render={({field}) => (
                   <div>
@@ -286,7 +286,7 @@ export const PrinterForm = ({
               />
             </div>
             <div className="flex-1">
-              <label htmlFor="print_mode">{t('forms.printerPrintMode')}</label>
+              <label className="form-label" htmlFor="print_mode">{t('forms.printerPrintMode')}</label>
               <Controller
                 render={({field}) => (
                   <div>
@@ -308,7 +308,7 @@ export const PrinterForm = ({
               />
             </div>
             <div className="flex-1">
-              <label htmlFor="paper_width_mm">{t('forms.printerPaperWidth')}</label>
+              <label className="form-label" htmlFor="paper_width_mm">{t('forms.printerPaperWidth')}</label>
               <Controller
                 render={({field}) => (
                   <div>

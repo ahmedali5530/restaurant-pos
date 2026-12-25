@@ -326,7 +326,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
             />
           </div>
           <div>
-            <label className="text-sm">{t("production.costAllocation")}</label>
+            <label className="form-label">{t("production.costAllocation")}</label>
             <Controller
               control={control}
               name="costAllocation"
@@ -462,7 +462,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
                 />
               </div>
               <div className="col-span-2">
-                <label className="text-sm">{t("production.disposition")}</label>
+                <label className="form-label">{t("production.disposition")}</label>
                 <Controller
                   control={control}
                   name={`outputs.${index}.disposition`}

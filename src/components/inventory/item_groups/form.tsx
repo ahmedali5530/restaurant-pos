@@ -206,7 +206,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
         <div className="flex flex-col gap-3 mb-3">
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t('columns.mainItem')}</label>
+              <label className="form-label">{t('columns.mainItem')}</label>
               <Controller
                 name="main_item"
                 control={control}
@@ -254,7 +254,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
             {fields.map((field, index) => (
               <div className="flex gap-3 mb-3" key={field.id}>
                 <div className="flex-1">
-                  <label>{t('buttons.item')}</label>
+                  <label className="form-label">{t('buttons.item')}</label>
                   <Controller
                     name={`sub_items.${index}.item`}
                     control={control}

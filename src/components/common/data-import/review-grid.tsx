@@ -362,7 +362,7 @@ export const DataImportReviewGrid = ({
           </div>
           {needsMatchFields && (
             <div>
-              <label className="text-sm font-medium mb-1 block">
+              <label className="form-label">
                 {t("csvImport.matchColumns")}
               </label>
               <div>

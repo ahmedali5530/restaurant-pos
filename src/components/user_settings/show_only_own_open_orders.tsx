@@ -76,7 +76,7 @@ export const ShowOnlyOwnOpenOrdersSettingsCard = () => {
   }, [settings, reset]);
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-show-only-own-open-orders">
+    <div className="card" data-testid="settings-card-show-only-own-open-orders">
       <h2 className="text-xl font-semibold mb-1">{t("settings:showOnlyOwnOpenOrders.title")}</h2>
       <p className="text-sm text-muted mb-5">
         {t("settings:showOnlyOwnOpenOrders.description")}

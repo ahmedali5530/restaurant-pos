@@ -155,7 +155,7 @@ export const AdminTipDistribution = () => {
           {roleRows.map((row, index) => (
             <div key={`role-${index}`} className="grid grid-cols-3 gap-3 items-end">
               <div>
-                <label>{t('columns.role')}</label>
+                <label className="form-label">{t('columns.role')}</label>
                 <ReactSelect
                   value={row.role_id ? {
                     value: normalizeId(row.role_id),
@@ -228,7 +228,7 @@ export const AdminTipDistribution = () => {
           {userRows.map((row, index) => (
             <div key={`user-${index}`} className="grid grid-cols-3 gap-3 items-end">
               <div>
-                <label>{t('tabs.users')}</label>
+                <label className="form-label">{t('tabs.users')}</label>
                 <ReactSelect
                   value={row.user_id ? {
                     value: normalizeId(row.user_id),

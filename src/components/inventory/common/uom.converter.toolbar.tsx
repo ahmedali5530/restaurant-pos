@@ -86,7 +86,7 @@ export const UomConverterToolbar = () => {
             </p>
 
             <div>
-              <label className="mb-1 block text-sm font-medium text-foreground">
+              <label className="form-label">
                 {t("forms.quantity")}
               </label>
               <div>
@@ -104,7 +104,7 @@ export const UomConverterToolbar = () => {
 
             <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground">
+                <label className="form-label">
                   {t("uom.preview.from", {defaultValue: "From"})}
                 </label>
                 <ReactSelect
@@ -137,7 +137,7 @@ export const UomConverterToolbar = () => {
               </Button>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-foreground">
+                <label className="form-label">
                   {t("uom.preview.to", {defaultValue: "To"})}
                 </label>
                 <ReactSelect

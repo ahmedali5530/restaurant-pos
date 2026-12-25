@@ -810,7 +810,7 @@ export const DishForm = ({
             </div>
           </div>
 
-          <div className="mb-3 rounded-xl border border-border p-3 bg-surface-elevated" data-testid="dish-form-extra-barcodes">
+          <div className="mb-3 card-nested" data-testid="dish-form-extra-barcodes">
             <div className="flex items-center justify-between gap-2 mb-2">
               <div>
                 <div className="font-medium text-foreground">{t('forms.extraBarcodes')}</div>
@@ -983,7 +983,7 @@ export const DishForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label>{t('columns.categories')}</label>
+              <label className="form-label">{t('columns.categories')}</label>
               <Controller
                 name="categories"
                 render={({field}) => (
@@ -1013,7 +1013,7 @@ export const DishForm = ({
               <legend>{t('forms.productionWorkflow')}</legend>
               <div className="flex gap-2 items-end mb-3">
                 <div className="flex-1">
-                  <label>{t('forms.workflowLegacyHint')}</label>
+                  <label className="form-label">{t('forms.workflowLegacyHint')}</label>
                   <ReactSelect
                     isClearable
                     value={workflowOption}
@@ -1046,7 +1046,7 @@ export const DishForm = ({
                           <Input label={t('forms.stage')} value={stage.name} disabled readOnly/>
                         </div>
                         <div className="flex-1">
-                          <label>{t('forms.kitchenStation')}</label>
+                          <label className="form-label">{t('forms.kitchenStation')}</label>
                           <ReactSelect
                             value={selectedKitchen ? {
                               label: selectedKitchen.name,
@@ -1074,7 +1074,7 @@ export const DishForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label className="block mb-1">{t('forms.photo')}</label>
+              <label className="form-label">{t('forms.photo')}</label>
               <input
                 type="file"
                 accept="image/*"
@@ -1131,7 +1131,7 @@ export const DishForm = ({
                   <div className="mb-3" key={item.id}>
                     <div className="flex gap-3">
                       <div className="flex-1">
-                        <label htmlFor="group">{t('entities.modifierGroup')}</label>
+                        <label className="form-label" htmlFor="group">{t('entities.modifierGroup')}</label>
                         <Controller
                           name={`modifier_groups.${index}.modifier_group`}
                           control={control}
@@ -1329,7 +1329,7 @@ export const DishForm = ({
                 return (
                   <div className="flex gap-3 mb-3" key={item.id}>
                     <div className="flex-[2]">
-                      <label htmlFor="recipe-item">{t('forms.inventoryItem')}</label>
+                      <label className="form-label" htmlFor="recipe-item">{t('forms.inventoryItem')}</label>
                       <Controller
                         name={`recipes.${index}.item`}
                         control={control}

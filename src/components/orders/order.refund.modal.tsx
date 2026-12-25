@@ -208,7 +208,7 @@ export const OrderRefundModal = ({
         <div className="flex gap-6 flex-1 min-h-0">
           {/* Left side - Order items */}
           <div className="flex-1 flex flex-col min-w-0">
-            <label className="block text-sm font-semibold mb-2">{t('refund.selectItems')}</label>
+            <label className="form-label">{t('refund.selectItems')}</label>
             <div className="flex-1 overflow-auto border border-border rounded-lg p-3 bg-surface" style={{ minHeight: 0 }}>
               {getOrderFilteredItems(order).map(item => (
                 <div
@@ -282,7 +282,7 @@ export const OrderRefundModal = ({
 
           {/* Right side - Reason */}
           <div className="flex-1 flex flex-col min-w-0">
-            <label className="block text-sm font-semibold mb-2">{t('refund.reason')}</label>
+            <label className="form-label">{t('refund.reason')}</label>
             <div className="flex-1" style={{ minHeight: 0 }}>
               <Textarea
                 value={reason}

@@ -397,7 +397,7 @@ export const UserRoleForm = ({ open, onClose, data }: Props) => {
         </div>
 
         <div className="flex-1">
-          <label>{t("forms.modules")}</label>
+          <label className="form-label">{t("forms.modules")}</label>
           {errors?.roles?.message != null && (
             <p className="mt-1 text-sm text-red-600" role="alert">
               {String(errors.roles.message)}
