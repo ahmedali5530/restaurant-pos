@@ -182,7 +182,7 @@ export const AdminAvailability = () => {
     filtered.length > 0 && filtered.every((d) => selected.has(String(d.id)));
 
   return (
-    <div className="flex flex-col gap-4 p-2" data-testid="admin-availability">
+    <div className="flex flex-col gap-4" data-testid="admin-availability">
       <div>
         <h2 className="text-xl font-semibold text-foreground">{t("admin:availability.title")}</h2>
         <p className="text-sm text-muted">{t("admin:availability.description")}</p>

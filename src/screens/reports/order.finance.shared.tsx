@@ -85,7 +85,7 @@ const FinanceSection = ({
 
   return (
     <div className="space-y-4">
-      <div className="border rounded-lg p-4 bg-surface">
+      <div className="card-dense">
         <div className="text-sm text-muted">{t('categories.orders')}</div>
         <div className="text-xl font-semibold">{formatNumber(orders.length)}</div>
         <div className="text-sm text-muted mt-2">Total {metricHeader.toLowerCase()}</div>

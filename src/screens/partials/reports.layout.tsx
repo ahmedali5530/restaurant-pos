@@ -191,7 +191,7 @@ export const ReportsLayout = ({
       <div className="flex-1 overflow-auto bg-surface" ref={reportRef}>
         <div className="max-w-full">
           {/* Header Section */}
-          <div className="bg-surface-elevated shadow-sm rounded-lg p-3 mb-3 print:shadow-none text-center">
+          <div className="card mb-3 print:shadow-none text-center">
             <h1 className="text-3xl font-bold mb-1">{title}</h1>
             {subtitle && (
               <p className="text-lg text-muted mb-1">{subtitle}</p>
@@ -208,13 +208,13 @@ export const ReportsLayout = ({
           </div>
 
           {/* Report Content */}
-          <div className="bg-surface-elevated shadow-sm rounded-lg p-6 print:shadow-none">
+          <div className="card print:shadow-none">
             {children}
           </div>
 
           {/* Pagination */}
           {pagination && pagination.totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-6 bg-surface-elevated shadow-sm rounded-lg p-4">
+            <div className="card flex items-center justify-center gap-2 mt-6">
               <Button
                 variant="primary"
                 onClick={() => pagination.onPageChange(pagination.currentPage - 1)}

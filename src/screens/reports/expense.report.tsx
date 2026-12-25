@@ -105,7 +105,7 @@ export const ExpenseReport = () => {
   return (
     <ReportsLayout title={t('titles.expense')} subtitle={subtitle}>
       <div className="space-y-4">
-        <div className="border rounded-lg p-4 bg-surface">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t('labels.expenseRows')}</div>
           <div className="text-xl font-semibold">{formatNumber(rows.length)}</div>
           <div className="text-sm text-muted mt-2">Total expenses</div>

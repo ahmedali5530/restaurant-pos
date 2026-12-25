@@ -264,7 +264,7 @@ export const ReconciliationGrid = ({items, status, readOnly, saving, onSave}: Pr
           <p className="text-xs text-muted">{t("kitchenReconciliation.keyboardHint")}</p>
         </div>
       )}
-      <KeyboardGrid className="overflow-x-auto rounded-xl border border-border bg-surface-elevated">
+      <KeyboardGrid className="overflow-x-auto rounded-lg border border-border bg-surface-elevated">
       <table className="w-full text-sm">
         <thead className="bg-surface text-left">
           <tr>

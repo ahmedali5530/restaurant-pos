@@ -53,7 +53,7 @@ export const AccountsScreen = () => {
     <>
       <DocumentTitle parts={[active?.title, tNav('sidebar.accounts')]} />
       <div data-testid="accounts-page">
-        <div className="bg-surface-elevated shadow">
+        <div className="card">
           <div data-testid={`accounts-panel-${selectedKey}`}>
             {active?.component}
           </div>

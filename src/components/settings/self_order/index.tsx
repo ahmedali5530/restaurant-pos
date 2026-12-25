@@ -104,7 +104,7 @@ export const AdminSelfOrder = () => {
 
   if (loadError) {
     return (
-      <div className="p-5">
+      <div>
         <p className="text-danger">
           {t("qrOrdering.loadError", { defaultValue: "Could not load QR ordering: {{error}}", error: loadError })}
         </p>
@@ -114,7 +114,7 @@ export const AdminSelfOrder = () => {
       </div>
     );
   }
-  if (!config || !draft) return <div className="p-5">{t("qrOrdering.loading", { defaultValue: "Loading…" })}</div>;
+  if (!config || !draft) return <div>{t("qrOrdering.loading", { defaultValue: "Loading…" })}</div>;
 
   const set = <K extends keyof SelfOrderSettings>(key: K, value: SelfOrderSettings[K]) =>
     setDraft((prev) => (prev ? { ...prev, [key]: value } : prev));
@@ -212,8 +212,8 @@ export const AdminSelfOrder = () => {
   const selectedTables = (config.tables ?? []).filter((t) => selected.has(t.id));
 
   return (
-    <div className="flex flex-col gap-6 p-5" data-testid="admin-qr-ordering">
-      <section className="flex flex-col gap-4 rounded-lg border border-border p-5">
+    <div className="flex flex-col gap-6" data-testid="admin-qr-ordering">
+      <section className="card flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold">{t("qrOrdering.title", { defaultValue: "QR table ordering" })}</h2>
@@ -284,7 +284,7 @@ export const AdminSelfOrder = () => {
             />
           </div>
 
-          <div className="lg:col-span-2 rounded-lg border border-warning p-4">
+          <div className="card-nested lg:col-span-2 border-warning">
             <div>
               <Switch checked={draft.testMode} onChange={(e) => set("testMode", e.target.checked)}>
                 {t("qrOrdering.testMode", { defaultValue: "Test payments — lets you try the whole flow without charging a card. Turn this off before real customers use it." })}
@@ -315,7 +315,7 @@ export const AdminSelfOrder = () => {
             )}
           </div>
 
-          <div className="lg:col-span-2 rounded-lg border border-border p-4">
+          <div className="card-nested lg:col-span-2">
             <label className="mb-1 block font-semibold">{t("qrOrdering.themeTitle", { defaultValue: "Customer page theme" })}</label>
             <p className="mb-3 text-sm text-muted">
               {t("qrOrdering.themeDescription", { defaultValue: "Colors for the QR ordering page. Light/dark can follow each customer’s phone." })}
@@ -369,7 +369,7 @@ export const AdminSelfOrder = () => {
             </div>
 
             {draft.themeBrand === "custom" && (
-              <div className="mt-4 rounded-lg border border-border bg-surface p-4">
+              <div className="card-nested mt-4 bg-surface">
                 <p className="mb-3 text-sm text-muted">{t("settings:theme.customDescription")}</p>
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
@@ -424,7 +424,7 @@ export const AdminSelfOrder = () => {
       </section>
 
       {config.paidAwaitingPos.length > 0 && (
-        <section className="rounded-lg border border-danger p-5">
+        <section className="card border border-danger">
           <h3 className="font-bold text-danger">{t("qrOrdering.paidAwaitingPos", { defaultValue: "Paid QR orders that did not reach the POS" })}</h3>
           <ul className="mt-2 flex flex-col gap-2">
             {config.paidAwaitingPos.map((row) => (
@@ -452,7 +452,7 @@ export const AdminSelfOrder = () => {
         </section>
       )}
 
-      <section className="flex flex-col gap-4">
+      <section className="card flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-bold">{t("qrOrdering.tableCodes", { defaultValue: "Table QR codes ({{count}})", count: config.tables.length })}</h3>
           <div className="flex flex-wrap gap-2">

@@ -160,19 +160,19 @@ export const PurchaseOrderReport = () => {
     >
       <div className="space-y-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('reports.purchaseOrder')}</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(orders.length)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.items')}</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(totals.totalItems)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.quantity')}</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(totals.totalQuantity)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.total')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalAmount)}</p>
           </div>

@@ -203,7 +203,7 @@ export const KitchenReconciliationScreen = () => {
   }[status ?? "draft"] ?? "bg-surface";
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-[200px] flex-1 max-w-sm">
           <label className="form-label">{t("columns.location")}</label>

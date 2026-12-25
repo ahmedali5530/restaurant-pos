@@ -200,7 +200,7 @@ export const TipDistributionScreen = () => {
     <>
       <DocumentTitle parts={[tNav('sidebar.tipDist')]} />
       <div data-testid="tip-distribution-page" className="flex flex-col gap-5">
-      <div className="bg-surface-elevated rounded-xl shadow p-4 grid grid-cols-3 gap-4 items-end" data-testid="tip-distribution-filters">
+      <div className="card grid grid-cols-3 gap-4 items-end" data-testid="tip-distribution-filters">
         <div>
           <label className="form-label">{t("summary:tipDistribution.shift")}</label>
           <ReactSelect
@@ -228,7 +228,7 @@ export const TipDistributionScreen = () => {
         </div>
       </div>
 
-      <div className="bg-surface-elevated rounded-xl shadow p-4" data-testid="tip-distribution-table">
+      <div className="card" data-testid="tip-distribution-table">
         <div className="mb-3 text-lg font-semibold">{t("summary:tipDistribution.totalTips", {amount: withCurrency(totalTips)})}</div>
         <table className="table-auto w-full border-collapse">
           <thead>

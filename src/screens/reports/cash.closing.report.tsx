@@ -378,40 +378,40 @@ const CashClosingBranchBlock = ({
         {closing && (
           <>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('labels.shift')}</div>
                 <div className="text-xl font-semibold">{closing.shift?.name || t('labels.noShift')}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('labels.previousFloat')}</div>
                 <div className="text-xl font-semibold">{withCurrency(openingBalance)}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('labels.countedCash')}</div>
                 <div className="text-xl font-semibold">{withCurrency(totalCash)}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('labels.cashDrop')}</div>
                 <div className="text-xl font-semibold">{withCurrency(cashDrop)}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('labels.cashAdded')}</div>
                 <div className="text-xl font-semibold">{withCurrency(Number(closing.cash_added || 0))}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('columns.expenses')}</div>
                 <div className="text-xl font-semibold">{withCurrency(totalExpenses)}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">{t('labels.drawerFloat')}</div>
                 <div className="text-xl font-semibold">{withCurrency(drawerFloat)}</div>
               </div>
-              <div className="border rounded-lg p-4 bg-surface">
+              <div className="card-dense">
                 <div className="text-sm text-muted">Other payments</div>
                 <div className="text-xl font-semibold">{withCurrency(totalOtherPayments)}</div>
               </div>
               {closedByName && (
-                <div className="border rounded-lg p-4 bg-surface">
+                <div className="card-dense">
                   <div className="text-sm text-muted">{t('labels.closedBy')}</div>
                   <div className="text-xl font-semibold">{closedByName}</div>
                 </div>

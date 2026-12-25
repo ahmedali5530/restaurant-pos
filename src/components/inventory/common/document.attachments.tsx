@@ -24,7 +24,7 @@ export const InventoryDocumentAttachments = ({
   const list = documents ?? [];
 
   return (
-    <div className="bg-surface-elevated rounded-xl shadow border border-border p-4">
+    <div className="card">
       <div className="flex items-center justify-between mb-3">
         <div className="text-sm font-semibold text-foreground flex items-center gap-2">
           <FontAwesomeIcon icon={faFile} />

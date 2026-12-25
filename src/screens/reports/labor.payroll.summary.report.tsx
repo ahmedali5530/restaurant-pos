@@ -57,10 +57,10 @@ export const LaborPayrollSummaryReport = () => {
       {!loading && branchScope.ready && !error && summary ? (
         <div className="space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-surface-elevated border rounded-lg p-4"><p className="text-sm text-muted">Employees</p><p className="text-xl font-bold">{formatNumber(summary.employeeCount)}</p></div>
-            <div className="bg-surface-elevated border rounded-lg p-4"><p className="text-sm text-muted">Gross pay</p><p className="text-xl font-bold">{withCurrency(summary.totalGrossPay)}</p></div>
-            <div className="bg-surface-elevated border rounded-lg p-4"><p className="text-sm text-muted">Net pay</p><p className="text-xl font-bold">{withCurrency(summary.totalNetPay)}</p></div>
-            <div className="bg-surface-elevated border rounded-lg p-4"><p className="text-sm text-muted">OT hours</p><p className="text-xl font-bold">{formatNumber(summary.totalOvertimeHours)}</p></div>
+            <div className="card-dense"><p className="text-sm text-muted">Employees</p><p className="text-xl font-bold">{formatNumber(summary.employeeCount)}</p></div>
+            <div className="card-dense"><p className="text-sm text-muted">Gross pay</p><p className="text-xl font-bold">{withCurrency(summary.totalGrossPay)}</p></div>
+            <div className="card-dense"><p className="text-sm text-muted">Net pay</p><p className="text-xl font-bold">{withCurrency(summary.totalNetPay)}</p></div>
+            <div className="card-dense"><p className="text-sm text-muted">OT hours</p><p className="text-xl font-bold">{formatNumber(summary.totalOvertimeHours)}</p></div>
           </div>
           <div className="overflow-x-auto border rounded-lg">
             <table className="min-w-full divide-y divide-neutral-200">

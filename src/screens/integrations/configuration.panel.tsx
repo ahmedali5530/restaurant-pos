@@ -188,7 +188,7 @@ export const ConfigurationPanel = ({
   };
 
   if (!selectedProvider) {
-    return <div className="p-5 text-sm text-muted">{t('description')}</div>;
+    return <div className="text-sm text-muted">{t('description')}</div>;
   }
 
   const providerPicker = (
@@ -204,7 +204,7 @@ export const ConfigurationPanel = ({
 
   if (selectedProviderId === EMAIL_PROVIDER_ID) {
     return (
-      <div className="p-5">
+      <div>
         {providerPicker}
         <ChannelSettingsPanel channel="email" />
       </div>
@@ -213,7 +213,7 @@ export const ConfigurationPanel = ({
 
   if (selectedProviderId === SMS_PROVIDER_ID) {
     return (
-      <div className="p-5">
+      <div>
         {providerPicker}
         <ChannelSettingsPanel channel="sms" />
       </div>
@@ -222,7 +222,7 @@ export const ConfigurationPanel = ({
 
   if (selectedProviderId === WHATSAPP_PROVIDER_ID) {
     return (
-      <div className="p-5">
+      <div>
         {providerPicker}
         <ChannelSettingsPanel channel="whatsapp" />
       </div>
@@ -232,7 +232,7 @@ export const ConfigurationPanel = ({
   const paymentGatewayId = gatewayIdFromProvider(selectedProviderId);
   if (paymentGatewayId) {
     return (
-      <div className="p-5">
+      <div>
         {providerPicker}
         <PaymentGatewaySettingsPanel gatewayId={paymentGatewayId as GatewayId} />
       </div>
@@ -240,9 +240,9 @@ export const ConfigurationPanel = ({
   }
 
   return (
-    <div className="p-5">
+    <div>
       {isOAuth && (
-        <div className="mb-6 p-4 border border-border rounded-lg bg-surface">
+        <div className="card-nested mb-6 bg-surface">
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm">
@@ -279,7 +279,7 @@ export const ConfigurationPanel = ({
       )}
 
       {showDeviceActions && (
-        <div className="mb-6 p-4 border border-border rounded-lg bg-surface">
+        <div className="card-nested mb-6 bg-surface">
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm">

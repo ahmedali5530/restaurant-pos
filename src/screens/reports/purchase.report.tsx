@@ -195,35 +195,35 @@ export const PurchaseReport = () => {
       <div className="space-y-8">
         {/* Summary */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-4">
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Purchases</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(purchases.length)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Items</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(totals.totalItems)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.subtotal')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalSubtotal)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.tax')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalTax)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.extras')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalExtras)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.landedCost')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalLanded)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.finalInventory')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalFinalInventory)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t('columns.grandTotal')}</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalGrand)}</p>
           </div>

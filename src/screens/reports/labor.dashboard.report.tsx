@@ -13,7 +13,7 @@ import {useReportBranchScope} from '@/hooks/useReportBranchScope.ts';
 import {BranchBreakdown} from '@/components/reports/branch.breakdown.tsx';
 
 const MetricCard = ({label, value, subtitle}: {label: string; value: string; subtitle?: string}) => (
-  <div className="bg-surface-elevated border rounded-lg p-4 shadow-sm">
+  <div className="card-dense">
     <p className="text-sm text-muted">{label}</p>
     <p className="text-2xl font-bold text-foreground mt-1">{value}</p>
     {subtitle ? <p className="text-xs text-muted mt-1">{subtitle}</p> : null}
@@ -58,7 +58,7 @@ const DashboardSection = ({
         <MetricCard label={t('hr:dashboard.avgHourlyCost')} value={withCurrency(snapshot.avgHourlyCost)} />
       </div>
 
-      <div className="bg-surface-elevated border rounded-lg p-5 shadow-sm h-[320px]">
+      <div className="card h-[320px]">
         <h2 className="text-lg font-semibold text-foreground mb-4">{t('hr:dashboard.laborTrend')}</h2>
         {chartData[0].data.length > 0 ? (
           <ResponsiveLine

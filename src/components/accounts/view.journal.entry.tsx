@@ -68,7 +68,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
 
       {!loading && viewEntry && (
         <div className="space-y-6">
-          <div className="bg-surface-elevated rounded-xl shadow border border-border p-4 flex flex-col gap-3">
+          <div className="card flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <div className="text-lg font-semibold">
                 {t('forms.journalEntry')} #{viewEntry.entry_number}
@@ -109,7 +109,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
             </div>
           </div>
 
-          <div className="bg-surface-elevated rounded-xl shadow border border-border">
+          <div className="card p-0 overflow-hidden">
             <div className="text-sm font-semibold text-foreground p-4 border-b border-border">
               {t('tabs.lines')}
             </div>
@@ -159,7 +159,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
           </div>
 
           {viewEntry.documents && viewEntry.documents.length > 0 && (
-            <div className="bg-surface-elevated rounded-xl shadow border border-border p-4">
+            <div className="card">
               <div className="flex items-center justify-between mb-3">
                 <div className="text-sm font-semibold text-foreground flex items-center gap-2">
                   <FontAwesomeIcon icon={faFile}/>

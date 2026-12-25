@@ -142,7 +142,7 @@ export const IntegrationsScreen = () => {
     <>
       <DocumentTitle parts={[pages[selectedKey as keyof typeof pages]?.title, tNav('sidebar.integrations')]} />
       <div data-testid="integrations-page">
-        <div className="bg-surface-elevated shadow">
+        <div className="card">
           {selectedKey === 'providers' && (
             <div data-testid="integrations-panel-providers">
               <ProvidersPanel

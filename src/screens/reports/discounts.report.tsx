@@ -334,15 +334,15 @@ const DiscountsBody = ({orderDiscounts}: {orderDiscounts: OrderDiscount[]}) => {
   return (
       <div className="space-y-8">
         <div className="grid grid-cols-3 gap-4">
-          <div className="border rounded-lg p-4 bg-surface">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("categories.orders")}</div>
             <div className="text-xl font-semibold">{formatNumber(orderCount)}</div>
           </div>
-          <div className="border rounded-lg p-4 bg-surface">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("labels.discountLines")}</div>
             <div className="text-xl font-semibold">{formatNumber(detailRows.length)}</div>
           </div>
-          <div className="border rounded-lg p-4 bg-surface">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("labels.totalDiscount")}</div>
             <div className="text-xl font-semibold">{withCurrency(totalDiscount)}</div>
           </div>

@@ -57,11 +57,11 @@ export const DiscountPermissionMatrix = () => {
   }
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4">
       {(roles?.data || []).map(role => {
         const policy = getPolicy(role.id)
         return (
-          <div key={role.id} className="border rounded-lg p-4 grid grid-cols-4 gap-3 items-end">
+          <div key={role.id} className="card grid grid-cols-4 gap-3 items-end">
             <div className="font-semibold col-span-4">{role.name}</div>
             <Input
               label={t('discountEngine.fields.maxPercentRole')}

@@ -114,7 +114,7 @@ export const ProfitLoss = () => {
 
       {!isLoading && (
         <div className="grid grid-cols-2 gap-4">
-          <div className="border rounded-lg bg-surface-elevated">
+          <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold text-success-700">{t('reports.income')}</div>
             <div className="p-3 space-y-2">
               {incomeRows.map((item, index) => (
@@ -131,7 +131,7 @@ export const ProfitLoss = () => {
             </div>
           </div>
 
-          <div className="border rounded-lg bg-surface-elevated">
+          <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold text-danger-700">{t('reports.expense')}</div>
             <div className="p-3 space-y-2">
               {expenseRows.map((item, index) => (
@@ -148,7 +148,7 @@ export const ProfitLoss = () => {
             </div>
           </div>
 
-          <div className="col-span-2 border rounded-lg bg-primary/10 border-primary/40 p-4 font-semibold flex justify-between">
+          <div className="card col-span-2 bg-primary/10 border border-primary/40 font-semibold flex justify-between">
             <span>{t('reports.netProfitLoss')}</span>
             <span className={netProfit >= 0 ? "text-success-700" : "text-danger-700"}>
               {formatMoney(netProfit)}

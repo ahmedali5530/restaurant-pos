@@ -308,7 +308,7 @@ export const OrderLifecycleReport = () => {
       onRefresh={fetchData}
     >
       <div className="space-y-4">
-        <div className="border rounded-lg p-4 bg-surface">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t('columns.order')}</div>
           <div className="text-xl font-semibold">{state.order.invoice_number ? `#${state.order.invoice_number}` : state.order.id.toString()}</div>
           <div className="text-sm text-muted mt-1">Status: {state.order.status}</div>
@@ -330,7 +330,7 @@ export const OrderLifecycleReport = () => {
           {events.length === 0 ? (
             <div className="py-6 text-center text-sm text-muted border rounded-lg">No lifecycle events found for this order.</div>
           ) : events.map((event) => (
-            <div key={event.key} className="border rounded-lg p-4 flex items-start gap-3">
+            <div key={event.key} className="card-nested flex items-start gap-3">
               <div className="h-8 w-8 rounded-full bg-surface flex items-center justify-center">
                 <FontAwesomeIcon icon={iconByType(event.type)} className="text-foreground" />
               </div>

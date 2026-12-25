@@ -152,15 +152,15 @@ export const IssueReport = () => {
       <div className="space-y-8">
         {/* Summary */}
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Issues</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(issues.length)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Items</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(totals.totalItems)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Amount</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalAmount)}</p>
           </div>

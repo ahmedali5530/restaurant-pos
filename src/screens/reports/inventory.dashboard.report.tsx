@@ -120,7 +120,7 @@ const SectionCard = ({
   subtitle?: string;
   children: ReactNode;
 }) => (
-  <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+  <div className="card">
     <div className="mb-4">
       <h2 className="text-2xl font-bold text-foreground">{title}</h2>
       {subtitle ? <p className="text-sm text-muted mt-1">{subtitle}</p> : null}
@@ -246,7 +246,7 @@ const DataTable = ({
   const colors = colorMap[color] || colorMap.primary;
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className={`p-3 rounded-full ${colors.bg}`}>
@@ -1144,7 +1144,7 @@ export const InventoryDashboardReport = () => {
 
         <OperationsLineChart data={chartData} isLoading={loading} />
 
-        <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+        <div className="card">
           <div className="flex items-center gap-2 mb-4">
             <div className="p-3 rounded-full bg-primary-100">
               <Package className="w-5 h-5 text-primary-600" />

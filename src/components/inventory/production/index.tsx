@@ -10,7 +10,7 @@ export const InventoryProduction = () => {
   const [formOpen, setFormOpen] = useState(false);
 
   return (
-    <div className="p-6">
+    <div>
       <div className="max-w-2xl">
         <h2 className="text-xl font-semibold mb-2">{t("production.runProduction")}</h2>
         <p className="text-muted mb-4">{t("production.runProductionHint")}</p>

@@ -24,15 +24,15 @@ const DailyCostSection = ({rows}: {rows: LaborCostResult[]}) => {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-primary/10 border border-primary/40 rounded-lg p-4">
+        <div className="card-dense bg-primary/10 border border-primary/40">
           <p className="text-sm text-primary-700">Total cost</p>
           <p className="text-xl font-bold text-primary-900">{withCurrency(totals.totalCost)}</p>
         </div>
-        <div className="bg-info/10 border border-info-200 rounded-lg p-4">
+        <div className="card-dense bg-info/10 border border-info-200">
           <p className="text-sm text-info-700">Total hours</p>
           <p className="text-xl font-bold text-info-900">{formatNumber(totals.totalHours)}</p>
         </div>
-        <div className="bg-warning/10 border border-warning/40 rounded-lg p-4">
+        <div className="card-dense bg-warning/10 border border-warning/40">
           <p className="text-sm text-warning-700">Overtime hours</p>
           <p className="text-xl font-bold text-warning-900">{formatNumber(totals.overtimeHours)}</p>
         </div>
