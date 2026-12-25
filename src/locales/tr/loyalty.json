@@ -50,6 +50,7 @@
     "customerAttachFailed": "Müşteri kaydedildi ancak sohbet bağlanamadı.",
     "blockFailed": "Engel durumu güncellenemedi",
     "takeFailed": "Bu konuşmayı kimin yönettiği güncellenemedi",
-    "sendFailed": "Yanıt gönderilemedi"
+    "sendFailed": "Yanıt gönderilemedi",
+    "cart": "Sepet"
   }
 }

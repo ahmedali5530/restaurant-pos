@@ -381,6 +381,13 @@ export const LoyaltyWhatsapp = () => {
                       {selectedConversation.customer_name || t("whatsapp.unknownCustomer")}
                     </p>
                     <p className="break-all text-xs text-muted">{selectedConversation.phone}</p>
+                    {Array.isArray(selectedConversation.cart) && selectedConversation.cart.length > 0 && (
+                      <p className="mt-1 text-xs text-muted" data-testid="whatsapp-cart">
+                        {t("whatsapp.cart")}: {selectedConversation.cart.map((line) => (
+                          `${line.quantity} x ${line.name}${line.sizeName ? ` (${line.sizeName})` : ""}`
+                        )).join(", ")}
+                      </p>
+                    )}
                     <p className="mt-1 flex flex-wrap gap-2 text-xs">
                       {selectedConversation.blocked && (
                         <span className="text-danger">{t("whatsapp.blocked")}</span>

@@ -1,16 +1,17 @@
 'use strict';
 
 /**
- * WhatsApp dish ordering after MENU.
+ * WhatsApp dish ordering after the first greeting.
  *
- * Customers can type a dish and size, review CART, CONFIRM to place an
- * In Progress POS order, or CANCEL to clear the cart.
+ * Customers can add dishes with size and modifiers, review or change the cart,
+ * repeat a previous order, accept an upsell, then confirm delivery or takeaway.
+ * CONFIRM writes an In Progress POS order with kitchen stage rows.
  */
 
 const { getClient } = require('../../lib/surreal-client');
 const { normalizeWhatsappPhone, recordRawId } = require('./whatsapp.inbound.store');
 
-const ORDER_HINT = 'Reply with a dish and size, for example Chicken Fajita small. Reply CART to review, CONFIRM to place the order, or CANCEL to clear it.';
+const ORDER_HINT = 'Reply with a dish and size, for example small Chicken Fajita. Reply CART to review, REMOVE 1 to drop a line, REPEAT for your last order, CONFIRM to place it, or CANCEL to clear it.';
 const SIZE_WORDS = [
   'small size',
   'medium size',
@@ -27,6 +28,10 @@ const SIZE_WORDS = [
   'xl',
 ];
 const FILLER = /\b(please|pls|plz|thanks|thank you|order|add|want|would like|can i have|get me|i want)\b/gi;
+const STOP = new Set(['a', 'an', 'the', 'with', 'and', 'for', 'of', 'to', 'my', 'me']);
+const YES = new Set(['yes', 'y', 'yeah', 'yep', 'ok', 'okay', 'sure', 'add', '1']);
+const NO = new Set(['no', 'n', 'nope', 'skip', 'nah', '0']);
+const HELLO = /^(hi|hello|hey|salam|aoa|assalam|good morning|good evening|good afternoon)\b/;
 
 function rowsOf(result) {
   const first = Array.isArray(result) ? result[0] : result;
@@ -51,6 +56,16 @@ function recordKey(value) {
   return String(value).trim();
 }
 
+function recordRaw(value) {
+  const key = recordKey(value);
+  return key.includes(':') ? key.split(':').slice(1).join(':') : key;
+}
+
+function recordLink(table, value) {
+  const raw = recordRaw(value);
+  return raw ? { table, raw } : null;
+}
+
 function normalizeText(value) {
   return String(value || '')
     .toLowerCase()
@@ -59,6 +74,10 @@ function normalizeText(value) {
     .replace(FILLER, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function tokensOf(text) {
+  return normalizeText(text).split(' ').filter((token) => token && !STOP.has(token) && token.length > 1);
 }
 
 function formatMoney(value) {
@@ -99,21 +118,34 @@ function modifierMatchesSize(modifierName, sizeToken) {
   return name.split(' ').includes(sizeToken);
 }
 
+function lineExtrasTotal(line) {
+  return (Array.isArray(line.modifiers) ? line.modifiers : [])
+    .filter((modifier) => modifier && modifier.name !== line.sizeName)
+    .reduce((sum, modifier) => sum + Number(modifier.price || 0) * Number(modifier.quantity || 1), 0);
+}
+
 function lineTotal(line) {
-  return Number(line.unitPrice || 0) * Number(line.quantity || 1);
+  return (Number(line.unitPrice || 0) + lineExtrasTotal(line)) * Number(line.quantity || 1);
 }
 
 function cartTotal(cart = []) {
   return cart.reduce((sum, line) => sum + lineTotal(line), 0);
 }
 
+function lineLabel(line) {
+  const extras = (Array.isArray(line.modifiers) ? line.modifiers : [])
+    .filter((modifier) => modifier && modifier.name && modifier.name !== line.sizeName)
+    .map((modifier) => modifier.name);
+  const bits = [line.sizeName, ...extras, line.comments].filter(Boolean);
+  return bits.length ? `${line.name} (${bits.join(', ')})` : line.name;
+}
+
 function formatCart(cart = []) {
   if (!cart.length) return 'Your cart is empty. Reply with a dish name to add an item.';
-  const lines = cart.map((line, index) => {
-    const size = line.sizeName ? ` (${line.sizeName})` : '';
-    return `${index + 1}. ${line.quantity} x ${line.name}${size} — ${formatMoney(lineTotal(line))}`;
-  });
-  return `Cart\n${lines.join('\n')}\nTotal — ${formatMoney(cartTotal(cart))}\nReply CONFIRM to place the order or CANCEL to clear it.`;
+  const lines = cart.map((line, index) => (
+    `${index + 1}. ${line.quantity} x ${lineLabel(line)} — ${formatMoney(lineTotal(line))}`
+  ));
+  return `Cart\n${lines.join('\n')}\nTotal — ${formatMoney(cartTotal(cart))}\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.`;
 }
 
 function isActiveItem(item) {
@@ -138,27 +170,63 @@ function stripSizes(text) {
 function matchItems(text, items = []) {
   const haystack = stripSizes(text);
   if (!haystack || haystack.length < 3) return [];
+  const queryTokens = tokensOf(haystack);
   const scored = [];
   for (const item of items) {
     if (!isActiveItem(item)) continue;
     const name = normalizeText(item.name);
     if (!name) continue;
-    if (haystack.includes(name) || (haystack.length >= 5 && name.includes(haystack))) {
-      scored.push({ item, score: name.length });
+    let score = 0;
+    if (haystack.includes(name)) score = 100 + name.length;
+    else if (haystack.length >= 5 && name.includes(haystack)) score = 70 + haystack.length;
+    else {
+      const nameTokens = tokensOf(name);
+      const overlap = queryTokens.filter((token) => nameTokens.includes(token));
+      if (nameTokens.length && overlap.length === nameTokens.length) score = 80 + name.length;
+      else if (overlap.length >= 2) score = 40 + overlap.length * 5;
+      else if (overlap.length === 1 && overlap[0].length >= 5) score = 30 + overlap[0].length;
     }
+    if (score > 0) scored.push({ item, score });
   }
-  scored.sort((left, right) => right.score - left.score);
   if (!scored.length) return [];
+  scored.sort((left, right) => right.score - left.score || String(left.item.name).localeCompare(String(right.item.name)));
   const best = scored[0].score;
-  return scored.filter((row) => row.score === best).map((row) => row.item);
+  const floor = best >= 70 ? best - 15 : best;
+  const contained = scored.filter((row) => row.score >= 100);
+  const longestContained = contained.reduce((max, row) => Math.max(max, normalizeText(row.item.name).length), 0);
+  const seen = new Set();
+  const matches = [];
+  for (const row of scored) {
+    if (row.score < floor) break;
+    if (longestContained && row.score >= 100 && normalizeText(row.item.name).length < longestContained - 3) continue;
+    const key = `${normalizeText(row.item.name)}|${categoryName(row.item)}`;
+    if (seen.has(key) && row.score < 100) continue;
+    seen.add(recordKey(row.item.id));
+    matches.push(row.item);
+  }
+  return matches;
+}
+
+function groupsOf(item) {
+  return Array.isArray(item && item.groups) ? item.groups : [];
+}
+
+function isSizeLikeGroup(group) {
+  if (isSizeGroup(group && group.name)) return true;
+  return (group.modifiers || []).some((mod) => sizeTokenOf(mod.name));
+}
+
+function sizeGroups(item) {
+  return groupsOf(item).filter(isSizeLikeGroup);
+}
+
+function extraGroups(item) {
+  return groupsOf(item).filter((group) => !isSizeLikeGroup(group));
 }
 
 function sizeOptions(item) {
-  const groups = Array.isArray(item && item.groups) ? item.groups : [];
-  const sizeGroups = groups.filter((group) => isSizeGroup(group.name) || (group.modifiers || []).some((mod) => sizeTokenOf(mod.name)));
-  const source = sizeGroups.length ? sizeGroups : groups;
   const options = [];
-  for (const group of source) {
+  for (const group of sizeGroups(item)) {
     for (const modifier of group.modifiers || []) {
       if (!modifier || !modifier.name) continue;
       options.push({ group, modifier });
@@ -172,9 +240,75 @@ function findSize(item, sizeToken) {
   return sizeOptions(item).find((option) => modifierMatchesSize(option.modifier.name, sizeToken)) || null;
 }
 
-function buildLine(item, quantity, sizeMatch) {
+function findModifier(item, text) {
+  const haystack = ` ${normalizeText(text)} `;
+  let best = null;
+  for (const group of groupsOf(item)) {
+    for (const modifier of group.modifiers || []) {
+      const name = normalizeText(modifier.name);
+      if (!name) continue;
+      if (haystack.includes(` ${name} `) || (name.length >= 5 && haystack.includes(name))) {
+        if (!best || name.length > normalizeText(best.modifier.name).length) {
+          best = { group, modifier };
+        }
+      }
+    }
+  }
+  return best;
+}
+
+function nextSize(item, currentName) {
+  const options = sizeOptions(item);
+  const index = options.findIndex((option) => normalizeText(option.modifier.name) === normalizeText(currentName)
+    || modifierMatchesSize(option.modifier.name, sizeTokenOf(currentName)));
+  if (index < 0 || index >= options.length - 1) return null;
+  return options[index + 1];
+}
+
+function modifierPayload(match) {
+  if (!match) return null;
+  return {
+    groupId: recordKey(match.group.id),
+    groupName: String(match.group.name || ''),
+    required: Number(match.group.required_modifiers || 0),
+    modifierId: recordKey(match.modifier.id),
+    dishId: recordKey(match.modifier.dishId),
+    name: String(match.modifier.name),
+    price: Number(match.modifier.price || 0),
+    quantity: 1,
+  };
+}
+
+function selectedExtras(item, text, sizeName) {
+  const extras = [];
+  const haystack = normalizeText(text);
+  if (!haystack) return extras;
+  for (const group of extraGroups(item)) {
+    for (const modifier of group.modifiers || []) {
+      const name = normalizeText(modifier.name);
+      if (name && haystack.includes(name) && modifier.name !== sizeName) {
+        extras.push(modifierPayload({ group, modifier }));
+      }
+    }
+  }
+  const noMatch = haystack.match(/\bno\s+([a-z0-9][a-z0-9\s-]{1,40})/);
+  return { extras, comments: noMatch ? `No ${noMatch[1].trim()}` : '' };
+}
+
+function taxOf(item) {
+  const tax = item && item.tax && typeof item.tax === 'object' ? item.tax : null;
+  const rate = Number(tax && tax.rate);
+  return {
+    taxId: tax ? recordKey(tax.id) : '',
+    rate: Number.isFinite(rate) ? rate : 0,
+  };
+}
+
+function buildLine(item, quantity, sizeMatch, extras = [], comments = '') {
   const sizePrice = sizeMatch ? Number(sizeMatch.modifier.price || 0) : 0;
   const unitPrice = Number(item.price || 0) + sizePrice;
+  const tax = taxOf(item);
+  const sizeMod = modifierPayload(sizeMatch);
   return {
     itemId: recordKey(item.id),
     name: String(item.name || '').trim(),
@@ -182,18 +316,46 @@ function buildLine(item, quantity, sizeMatch) {
     quantity,
     sizeName: sizeMatch ? String(sizeMatch.modifier.name) : '',
     unitPrice,
-    modifier: sizeMatch
-      ? {
-        groupId: recordKey(sizeMatch.group.id),
-        groupName: String(sizeMatch.group.name || ''),
-        required: Number(sizeMatch.group.required_modifiers || 0),
-        modifierId: recordKey(sizeMatch.modifier.id),
-        dishId: recordKey(sizeMatch.modifier.dishId),
-        name: String(sizeMatch.modifier.name),
-        price: sizePrice,
-      }
-      : null,
+    taxRate: tax.rate,
+    taxId: tax.taxId,
+    comments: comments || '',
+    modifier: sizeMod,
+    modifiers: [sizeMod, ...extras].filter(Boolean),
   };
+}
+
+function kitchenStagesForDish(dish, kitchens = []) {
+  const workflow = dish && dish.workflow && typeof dish.workflow === 'object' ? dish.workflow : null;
+  const stages = workflow && Array.isArray(workflow.stages) ? workflow.stages : [];
+  if (stages.length > 0) {
+    const overrides = dish.stage_overrides && typeof dish.stage_overrides === 'object' ? dish.stage_overrides : {};
+    return stages.map((stage, index) => {
+      const stageId = recordKey(stage.id);
+      const override = overrides[stageId] || overrides[recordRaw(stageId)];
+      const kitchenRaw = override || stage.kitchen;
+      return {
+        kitchenId: recordKey(kitchenRaw && kitchenRaw.id ? kitchenRaw.id : kitchenRaw),
+        sequence: Number(stage.sequence ?? index),
+        isTerminal: !!stage.is_terminal || index === stages.length - 1,
+        workflowId: recordKey(workflow.id),
+        stageId,
+        stageName: stage.name != null ? String(stage.name) : null,
+        status: index === 0 ? 'pending' : 'waiting',
+      };
+    }).filter((stage) => stage.kitchenId);
+  }
+  const dishId = recordKey(dish && dish.id);
+  return (kitchens || [])
+    .filter((kitchen) => !kitchen.deleted_at && (kitchen.items || []).some((item) => recordKey(item) === dishId || recordRaw(item) === recordRaw(dishId)))
+    .map((kitchen) => ({
+      kitchenId: recordKey(kitchen.id),
+      sequence: 0,
+      isTerminal: true,
+      workflowId: null,
+      stageId: null,
+      stageName: null,
+      status: 'pending',
+    }));
 }
 
 async function resolveDb(db) {
@@ -202,34 +364,56 @@ async function resolveDb(db) {
 
 async function loadConversationState(conversationId, db) {
   const raw = recordRawId(conversationId);
-  if (!raw) return { cart: [], pending: null };
+  if (!raw) return { cart: [], pending: null, last_order: null };
   const client = await resolveDb(db);
   const rows = rowsOf(await client.query(
-    `SELECT cart, pending FROM whatsapp_conversation WHERE id = type::record('whatsapp_conversation', $raw) LIMIT 1`,
+    `SELECT cart, pending, last_order, customer, customer_name FROM whatsapp_conversation WHERE id = type::record('whatsapp_conversation', $raw) LIMIT 1 FETCH customer, last_order`,
     { raw },
   ));
   const row = rows[0] || {};
   return {
     cart: Array.isArray(row.cart) ? row.cart : [],
     pending: row.pending && typeof row.pending === 'object' ? row.pending : null,
+    last_order: row.last_order || null,
+    customer: row.customer || null,
+    customer_name: row.customer_name || null,
   };
 }
 
-async function saveConversationState(conversationId, { cart, pending }, db) {
+async function saveConversationState(conversationId, { cart, pending, last_order }, db) {
   const raw = recordRawId(conversationId);
   if (!raw) return;
   const client = await resolveDb(db);
+  const data = { cart: cart || [], pending: pending || null };
+  if (last_order) data.last_order = last_order;
   await client.query(
     `UPDATE type::record('whatsapp_conversation', $raw) MERGE $data`,
-    { raw, data: { cart: cart || [], pending: pending || null } },
+    { raw, data },
   );
 }
 
 async function loadOrderCatalog(db) {
   const client = await resolveDb(db);
   const items = rowsOf(await client.query(
-    `SELECT id, name, price, available, deleted_at, categories FROM menu_item WHERE deleted_at = none LIMIT 500 FETCH categories`,
+    `SELECT id, name, price, available, deleted_at, categories, tax, workflow, stage_overrides FROM menu_item WHERE deleted_at = none LIMIT 500 FETCH categories, tax, workflow`,
   ));
+  const stages = rowsOf(await client.query(
+    `SELECT id, name, sequence, is_terminal, kitchen, workflow FROM workflow_stage`,
+  ));
+  const kitchens = rowsOf(await client.query(
+    `SELECT id, items, deleted_at FROM kitchen WHERE deleted_at = none`,
+  ));
+  const stagesByWorkflow = new Map();
+  for (const stage of stages) {
+    const workflowId = recordKey(stage.workflow);
+    if (!workflowId) continue;
+    const list = stagesByWorkflow.get(workflowId) || [];
+    list.push(stage);
+    stagesByWorkflow.set(workflowId, list);
+  }
+  for (const list of stagesByWorkflow.values()) {
+    list.sort((left, right) => Number(left.sequence || 0) - Number(right.sequence || 0));
+  }
   const relations = rowsOf(await client.query(
     `SELECT in, out, required_modifiers FROM menu_item_modifier_group FETCH out, out.modifiers, out.modifiers.modifier`,
   ));
@@ -246,14 +430,32 @@ async function loadOrderCatalog(db) {
     }));
     const list = groupsByItem.get(itemId) || [];
     list.push({
-      id: recordKey(relation.id),
+      id: recordKey(group.id) || recordKey(relation.id),
       name: group.name,
       required_modifiers: relation.required_modifiers,
       modifiers,
     });
     groupsByItem.set(itemId, list);
   }
-  return items.map((item) => ({ ...item, groups: groupsByItem.get(recordKey(item.id)) || [] }));
+  const catalogItems = items.map((item) => {
+    const workflowId = recordKey(item.workflow);
+    const workflowStages = workflowId ? (stagesByWorkflow.get(workflowId) || []) : [];
+    return {
+      ...item,
+      groups: groupsByItem.get(recordKey(item.id)) || [],
+      workflow: workflowStages.length ? { id: workflowId, stages: workflowStages } : null,
+    };
+  });
+  return { items: catalogItems, kitchens };
+}
+
+function catalogItems(catalog) {
+  if (Array.isArray(catalog)) return catalog;
+  return Array.isArray(catalog && catalog.items) ? catalog.items : [];
+}
+
+function catalogKitchens(catalog) {
+  return Array.isArray(catalog && catalog.kitchens) ? catalog.kitchens : [];
 }
 
 function choosePrompt(items) {
@@ -262,185 +464,826 @@ function choosePrompt(items) {
 }
 
 function sizePrompt(item) {
-  const sizes = sizeOptions(item).map((option) => option.modifier.name);
+  const sizes = [...new Set(sizeOptions(item).map((option) => option.modifier.name))];
   return `${item.name} needs a size: ${sizes.join(', ')}.`;
 }
 
-async function placeWhatsappOrder({ phone, cart, customerId }, db) {
+function extraPrompt(item, group) {
+  const names = (group.modifiers || []).map((modifier) => modifier.name).filter(Boolean);
+  return `${item.name} needs ${group.name || 'an option'}: ${names.join(', ')}.`;
+}
+
+function nextRequiredExtra(item, line) {
+  const selected = new Set((line.modifiers || []).map((modifier) => modifier.groupId));
+  return extraGroups(item).find((group) => Number(group.required_modifiers || 0) > 0 && !selected.has(recordKey(group.id))) || null;
+}
+
+function isDrink(item) {
+  return /drink|beverage|soda|cola|juice|coffee|tea|water|shake/i.test(`${categoryName(item)} ${item.name || ''}`);
+}
+
+function isSide(item) {
+  return /side|fries|starter|wing|bread|salad|nugget/i.test(`${categoryName(item)} ${item.name || ''}`);
+}
+
+function cartHas(cart, predicate, items) {
+  return cart.some((line) => {
+    const item = items.find((row) => recordKey(row.id) === line.itemId);
+    return item ? predicate(item) : predicate({ name: line.name, categories: [{ name: line.category }] });
+  });
+}
+
+function suggestUpsell({ cart, items, profile, lastLine }) {
+  const lastItem = lastLine ? items.find((row) => recordKey(row.id) === lastLine.itemId) : null;
+  if (lastItem && lastLine && lastLine.sizeName) {
+    const upgrade = nextSize(lastItem, lastLine.sizeName);
+    if (upgrade) {
+      const extra = Number(upgrade.modifier.price || 0) - Number((findSize(lastItem, sizeTokenOf(lastLine.sizeName)) || {}).modifier?.price || 0);
+      return {
+        kind: 'size',
+        itemId: lastLine.itemId,
+        sizeName: upgrade.modifier.name,
+        text: `Make it ${upgrade.modifier.name}${extra > 0 ? ` for ${formatMoney(extra)} more` : ''}? Reply YES or NO.`,
+      };
+    }
+  }
+  if (lastItem) {
+    const extra = extraGroups(lastItem)
+      .flatMap((group) => (group.modifiers || []).map((modifier) => ({ group, modifier })))
+      .find((row) => /cheese|dip|sauce|topping/i.test(row.modifier.name || '')
+        && !(lastLine.modifiers || []).some((modifier) => modifier.modifierId === recordKey(row.modifier.id)));
+    if (extra) {
+      return {
+        kind: 'modifier',
+        itemId: lastLine.itemId,
+        groupId: recordKey(extra.group.id),
+        modifierId: recordKey(extra.modifier.id),
+        text: `Add ${extra.modifier.name}${extra.modifier.price ? ` for ${formatMoney(extra.modifier.price)}` : ''}? Reply YES or NO.`,
+      };
+    }
+  }
+  if (!cartHas(cart, isDrink, items)) {
+    const drink = items.find((item) => isActiveItem(item) && isDrink(item) && sizeOptions(item).length === 0);
+    if (drink) {
+      return {
+        kind: 'item',
+        itemId: recordKey(drink.id),
+        text: `Add ${drink.name} for ${formatMoney(drink.price)}? Reply YES or NO.`,
+      };
+    }
+  }
+  if (!cartHas(cart, isSide, items)) {
+    const side = items.find((item) => isActiveItem(item) && isSide(item) && sizeOptions(item).length === 0);
+    if (side) {
+      return {
+        kind: 'item',
+        itemId: recordKey(side.id),
+        text: `Add ${side.name} for ${formatMoney(side.price)}? Reply YES or NO.`,
+      };
+    }
+  }
+  const favorite = (profile && profile.favorites || []).find((name) => (
+    !cart.some((line) => normalizeText(line.name) === normalizeText(name))
+  ));
+  if (favorite) {
+    const item = items.find((row) => isActiveItem(row) && normalizeText(row.name) === normalizeText(favorite));
+    if (item) {
+      return {
+        kind: 'item',
+        itemId: recordKey(item.id),
+        text: `You often order ${item.name}. Add it this time for ${formatMoney(item.price)}? Reply YES or NO.`,
+      };
+    }
+  }
+  return null;
+}
+
+function applyUpsell(cart, offer, items) {
+  if (!offer) return cart;
+  if (offer.kind === 'size') {
+    return cart.map((line, index) => {
+      if (index !== cart.length - 1) return line;
+      const item = items.find((row) => recordKey(row.id) === line.itemId);
+      const sizeMatch = item ? findSize(item, sizeTokenOf(offer.sizeName) || normalizeText(offer.sizeName)) : null;
+      if (!item || !sizeMatch) return line;
+      const extras = (line.modifiers || []).filter((modifier) => modifier.name !== line.sizeName);
+      return buildLine(item, line.quantity, sizeMatch, extras, line.comments);
+    });
+  }
+  if (offer.kind === 'modifier') {
+    return cart.map((line, index) => {
+      if (index !== cart.length - 1) return line;
+      const item = items.find((row) => recordKey(row.id) === line.itemId);
+      if (!item) return line;
+      const match = extraGroups(item)
+        .flatMap((group) => (group.modifiers || []).map((modifier) => ({ group, modifier })))
+        .find((row) => recordKey(row.modifier.id) === offer.modifierId);
+      if (!match) return line;
+      return { ...line, modifiers: [...(line.modifiers || []), modifierPayload(match)] };
+    });
+  }
+  const item = items.find((row) => recordKey(row.id) === offer.itemId);
+  if (!item) return cart;
+  return [...cart, buildLine(item, 1, null, [], '')];
+}
+
+async function loadGuestProfile({ conversation, phone }, db) {
+  const client = await resolveDb(db);
+  const customerId = conversation && conversation.customer
+    ? recordKey(conversation.customer.id || conversation.customer)
+    : '';
+  let customer = conversation && conversation.customer && typeof conversation.customer === 'object'
+    ? conversation.customer
+    : null;
+  if (customerId && (!customer || !customer.name)) {
+    const rows = rowsOf(await client.query(
+      `SELECT id, name, phone, address, points FROM customer WHERE id = type::record('customer', $raw) LIMIT 1`,
+      { raw: recordRaw(customerId) },
+    ));
+    customer = rows[0] || customer;
+  }
+  const name = String((customer && customer.name) || (conversation && conversation.customer_name) || '').trim();
+  const address = String((customer && customer.address) || '').trim();
+  const points = Number(customer && customer.points);
+  let lastOrder = null;
+  const lastOrderId = conversation && conversation.last_order
+    ? recordKey(conversation.last_order.id || conversation.last_order)
+    : '';
+  if (lastOrderId) {
+    const rows = rowsOf(await client.query(
+      `SELECT id, invoice_number, items, created_at FROM order WHERE id = type::record('order', $raw) LIMIT 1 FETCH items, items.item`,
+      { raw: recordRaw(lastOrderId) },
+    ));
+    lastOrder = rows[0] || null;
+  }
+  if (!lastOrder && customerId) {
+    const rows = rowsOf(await client.query(
+      `SELECT id, invoice_number, items, created_at FROM order WHERE customer = type::record('customer', $raw) AND deleted_at = none ORDER BY created_at DESC LIMIT 1 FETCH items, items.item`,
+      { raw: recordRaw(customerId) },
+    ));
+    lastOrder = rows[0] || null;
+  }
+  const favorites = [];
+  if (customerId) {
+    const rows = rowsOf(await client.query(
+      `SELECT items FROM order WHERE customer = type::record('customer', $raw) AND deleted_at = none ORDER BY created_at DESC LIMIT 8 FETCH items, items.item`,
+      { raw: recordRaw(customerId) },
+    ));
+    const counts = new Map();
+    for (const order of rows) {
+      for (const line of order.items || []) {
+        const dishName = line && line.item && line.item.name ? String(line.item.name) : '';
+        if (!dishName) continue;
+        counts.set(dishName, (counts.get(dishName) || 0) + Number(line.quantity || 1));
+      }
+    }
+    favorites.push(...[...counts.entries()].sort((left, right) => right[1] - left[1]).map((row) => row[0]));
+  }
+  return {
+    name,
+    address,
+    points: Number.isFinite(points) ? points : 0,
+    customerId: customerId || (customer && recordKey(customer.id)) || '',
+    lastOrder,
+    favorites,
+    phone: normalizeWhatsappPhone(phone),
+  };
+}
+
+function lastOrderLines(order) {
+  const items = Array.isArray(order && order.items) ? order.items : [];
+  return items.map((line) => {
+    const dish = line && line.item && typeof line.item === 'object' ? line.item : {};
+    const modifiers = Array.isArray(line.modifiers) ? line.modifiers : [];
+    const selected = [];
+    for (const group of modifiers) {
+      for (const chosen of group.selectedModifiers || []) {
+        selected.push({
+          groupId: recordKey(group.id),
+          groupName: group.out && group.out.name ? String(group.out.name) : String(group.name || ''),
+          required: Number(group.required_modifiers || 0),
+          modifierId: recordKey(chosen.catalogModifierId || chosen.id),
+          dishId: recordKey(chosen.dish && chosen.dish.id ? chosen.dish.id : chosen.dish),
+          name: chosen.dish && chosen.dish.name ? String(chosen.dish.name) : String(chosen.name || ''),
+          price: Number(chosen.price || 0),
+          quantity: Number(chosen.quantity || 1),
+        });
+      }
+    }
+    const size = selected.find((modifier) => sizeTokenOf(modifier.name) || /size/i.test(modifier.groupName));
+    return {
+      itemId: recordKey(dish.id || line.item),
+      name: String(dish.name || line.name || 'Item'),
+      category: String(line.category || ''),
+      quantity: Number(line.quantity || 1),
+      sizeName: size ? size.name : '',
+      unitPrice: Number(line.price || dish.price || 0),
+      taxRate: 0,
+      taxId: '',
+      comments: String(line.comments || ''),
+      modifier: size || null,
+      modifiers: selected,
+    };
+  }).filter((line) => line.itemId || line.name);
+}
+
+function formatLastOrder(order) {
+  const lines = lastOrderLines(order);
+  if (!lines.length) return '';
+  return lines.map((line) => `${line.quantity} x ${lineLabel(line)}`).join(', ');
+}
+
+function greetingFor(profile = {}, config = {}) {
+  const saved = String(config.greetingText || '').trim();
+  const hello = profile.name ? `Welcome back, ${profile.name}.` : (saved || 'Thanks for messaging us.');
+  const points = profile.points > 0 ? ` You have ${formatMoney(profile.points)} points.` : '';
+  const last = formatLastOrder(profile.lastOrder);
+  const repeat = last ? `\nLast time you ordered ${last}. Reply REPEAT to order the same again.` : '';
+  return `${hello}${points}${repeat}\n\nReply MENU, HOURS, HELP, or a dish name to start.`;
+}
+
+async function ensureCustomer({ profile, name, address, phone }, db) {
+  const client = await resolveDb(db);
+  if (profile.customerId) {
+    if (address && address !== profile.address) {
+      await client.query(
+        `UPDATE type::record('customer', $raw) MERGE { address: $address }`,
+        { raw: recordRaw(profile.customerId), address },
+      );
+    }
+    return profile.customerId;
+  }
+  const created = rowsOf(await client.query(
+    `CREATE customer CONTENT $data`,
+    {
+      data: {
+        name: name || 'WhatsApp customer',
+        phone: normalizeWhatsappPhone(phone),
+        address: address || undefined,
+        created_at: new Date(),
+      },
+    },
+  ));
+  return created[0] ? recordKey(created[0].id) : '';
+}
+
+async function nextInvoiceNumber(client) {
+  const maxRows = rowsOf(await client.query(
+    `SELECT math::max(invoice_number) AS invoice_number, math::max(auto_id) AS auto_id FROM order GROUP ALL`,
+  ));
+  let invoiceNumber = Number(maxRows[0] && maxRows[0].invoice_number || 0) + 1;
+  let autoId = Number(maxRows[0] && maxRows[0].auto_id || 0) + 1;
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const clash = rowsOf(await client.query(
+      `SELECT id FROM order WHERE invoice_number = $invoice LIMIT 1`,
+      { invoice: invoiceNumber },
+    ));
+    if (!clash.length) return { invoiceNumber, autoId };
+    invoiceNumber += 1;
+    autoId += 1;
+  }
+  return { invoiceNumber, autoId };
+}
+
+async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, customerName }, db) {
   const client = await resolveDb(db);
   const types = rowsOf(await client.query(`SELECT id, name FROM order_type`));
-  const orderType = types.find((row) => /delivery/i.test(row.name))
-    || types.find((row) => /take away/i.test(row.name))
+  const wanted = String(orderTypeName || '');
+  const orderType = types.find((row) => new RegExp(wanted, 'i').test(row.name))
+    || types.find((row) => /delivery/i.test(row.name))
+    || types.find((row) => /take away|takeaway|pickup/i.test(row.name))
     || types[0];
   if (!orderType) {
     throw new Error('No order type is configured');
   }
-  const maxRows = rowsOf(await client.query(
-    `SELECT math::max(invoice_number) AS invoice_number, math::max(auto_id) AS auto_id FROM order GROUP ALL`,
-  ));
-  const invoiceNumber = Number(maxRows[0] && maxRows[0].invoice_number || 0) + 1;
-  const autoId = Number(maxRows[0] && maxRows[0].auto_id || 0) + 1;
+  const catalog = await loadOrderCatalog(db);
+  const items = catalogItems(catalog);
+  const kitchens = catalogKitchens(catalog);
+  const { invoiceNumber, autoId } = await nextInvoiceNumber(client);
   const now = new Date();
   const createdItems = [];
+  const createdKitchens = [];
+  let taxAmount = 0;
   for (const [index, line] of cart.entries()) {
+    const dish = items.find((item) => recordKey(item.id) === line.itemId) || { id: line.itemId, name: line.name };
     const modifiers = [];
-    if (line.modifier) {
-      modifiers.push({
-        id: line.modifier.groupId,
-        in: line.itemId,
-        out: { id: line.modifier.groupId, name: line.modifier.groupName },
-        required_modifiers: line.modifier.required,
-        has_required_modifiers: Number(line.modifier.required || 0) > 0,
-        selectedModifiers: [{
-          id: `${Date.now()}${index}`,
-          quantity: 1,
-          dish: { id: line.modifier.dishId, name: line.modifier.name, price: line.modifier.price },
-          price: line.modifier.price,
-          level: 1,
-          isModifier: true,
-          newOrOld: 'new',
-          catalogModifierId: line.modifier.modifierId,
-        }],
+    const grouped = new Map();
+    for (const modifier of line.modifiers || (line.modifier ? [line.modifier] : [])) {
+      if (!modifier) continue;
+      const key = modifier.groupId || modifier.name;
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          id: modifier.groupId,
+          in: line.itemId,
+          out: { id: modifier.groupId, name: modifier.groupName },
+          required_modifiers: modifier.required,
+          has_required_modifiers: Number(modifier.required || 0) > 0,
+          selectedModifiers: [],
+        });
+      }
+      grouped.get(key).selectedModifiers.push({
+        id: `${Date.now()}${index}${grouped.get(key).selectedModifiers.length}`,
+        quantity: modifier.quantity || 1,
+        dish: { id: modifier.dishId, name: modifier.name, price: modifier.price },
+        price: modifier.price,
+        level: 1,
+        isModifier: true,
+        newOrOld: 'new',
+        catalogModifierId: modifier.modifierId,
       });
     }
+    modifiers.push(...grouped.values());
+    const extras = lineExtrasTotal(line);
+    const price = Number(line.unitPrice || 0) + extras;
+    const tax = Number(line.taxRate || 0) > 0 ? Number(((price * Number(line.quantity || 1)) * Number(line.taxRate) / 100).toFixed(2)) : 0;
+    taxAmount += tax;
     const created = rowsOf(await client.query(
-      `CREATE order_item CONTENT $data`,
+      `CREATE order_item SET
+        item = type::record('menu_item', $itemRaw),
+        price = $price,
+        quantity = $quantity,
+        modifiers = $modifiers,
+        comments = $comments,
+        service_charges = 0,
+        discount = 0,
+        tax = $tax,
+        taxes = IF $taxRaw != NONE { [type::record('tax', $taxRaw)] } ELSE { [] },
+        tax_mode = 'exclusive',
+        is_suspended = false,
+        is_addition = false,
+        position = $position,
+        level = 0,
+        category = $category,
+        created_at = $now`,
       {
-        data: {
-          item: line.itemId,
-          price: line.unitPrice,
-          quantity: line.quantity,
-          modifiers,
-          service_charges: 0,
-          discount: 0,
-          tax: 0,
-          tax_mode: 'exclusive',
-          is_suspended: false,
-          is_addition: false,
-          position: index,
-          level: 0,
-          category: line.category || undefined,
-          created_at: now,
-        },
+        itemRaw: recordRaw(line.itemId),
+        price,
+        quantity: line.quantity,
+        modifiers,
+        comments: line.comments || undefined,
+        tax,
+        taxRaw: line.taxId ? recordRaw(line.taxId) : undefined,
+        position: index,
+        category: line.category || undefined,
+        now,
       },
     ));
-    if (created[0]) createdItems.push(created[0]);
+    if (!created[0]) continue;
+    createdItems.push(created[0]);
+    for (const stage of kitchenStagesForDish(dish, kitchens)) {
+      const kitchenRow = rowsOf(await client.query(
+        `CREATE order_item_kitchen SET
+          kitchen = type::record('kitchen', $kitchenRaw),
+          order_item = $orderItem,
+          status = $status,
+          sequence = $sequence,
+          is_terminal = $isTerminal,
+          workflow = IF $workflowRaw != NONE { type::record('workflow', $workflowRaw) } ELSE { NONE },
+          stage = IF $stageRaw != NONE { type::record('workflow_stage', $stageRaw) } ELSE { NONE },
+          stage_name = $stageName,
+          created_at = $now,
+          activated_at = $activatedAt`,
+        {
+          kitchenRaw: recordRaw(stage.kitchenId),
+          orderItem: created[0].id,
+          status: stage.status,
+          sequence: stage.sequence,
+          isTerminal: stage.isTerminal,
+          workflowRaw: stage.workflowId ? recordRaw(stage.workflowId) : undefined,
+          stageRaw: stage.stageId ? recordRaw(stage.stageId) : undefined,
+          stageName: stage.stageName || undefined,
+          now,
+          activatedAt: stage.status === 'pending' ? now : undefined,
+        },
+      ));
+      if (kitchenRow[0]) createdKitchens.push(kitchenRow[0]);
+    }
   }
+  const delivery = /delivery/i.test(orderType.name)
+    ? { address: address || '', name: customerName || '', phone: normalizeWhatsappPhone(phone) }
+    : undefined;
   const order = rowsOf(await client.query(
-    `CREATE order CONTENT $data`,
+    `CREATE order SET
+      auto_id = $autoId,
+      invoice_number = $invoiceNumber,
+      invoice_display = $invoiceDisplay,
+      status = 'In Progress',
+      order_type = type::record('order_type', $orderTypeRaw),
+      items = $items,
+      customer = IF $customerRaw != NONE { type::record('customer', $customerRaw) } ELSE { NONE },
+      covers = 1,
+      tags = ['WhatsApp'],
+      notes = 'WhatsApp order',
+      tax_amount = $taxAmount,
+      delivery = $delivery,
+      created_at = $now,
+      updated_at = $now`,
     {
-      data: {
-        auto_id: autoId,
-        invoice_number: invoiceNumber,
-        invoice_display: String(invoiceNumber),
-        status: 'In Progress',
-        order_type: recordKey(orderType.id),
-        items: createdItems.map((item) => recordKey(item.id)),
-        customer: customerId || undefined,
-        covers: 1,
-        tags: ['WhatsApp'],
-        notes: `WhatsApp order from ${normalizeWhatsappPhone(phone)}`,
-        created_at: now,
-        updated_at: now,
-      },
+      autoId,
+      invoiceNumber,
+      invoiceDisplay: String(invoiceNumber),
+      orderTypeRaw: recordRaw(orderType.id),
+      items: createdItems.map((item) => item.id),
+      customerRaw: customerId ? recordRaw(customerId) : undefined,
+      taxAmount,
+      delivery,
+      now,
     },
   ))[0];
   for (const item of createdItems) {
-    await client.query(`UPDATE $id MERGE { order: $order }`, {
+    await client.query(`UPDATE $id SET order = $order`, {
       id: item.id,
       order: order && order.id,
     });
   }
-  return { order, invoiceNumber };
+  return { order, invoiceNumber, kitchenCount: createdKitchens.length };
 }
 
 function commandOfOrder(body) {
   const token = normalizeText(body);
-  if (token === 'cart' || token === 'confirm' || token === 'cancel' || token === 'order') return token;
+  if (['cart', 'confirm', 'cancel', 'order', 'repeat', 'same', 'again', 'yes', 'no', 'skip'].includes(token)) {
+    return token === 'same' || token === 'again' ? 'repeat' : token;
+  }
+  if (/^(remove|delete|drop)\b/.test(token) || /^(change|qty|quantity|make)\b/.test(token)) return 'modify';
+  if (/^(delivery|takeaway|take away|pickup|pick up)$/.test(token)) return token.replace(' ', '');
   return '';
 }
 
-async function handleOrderMessage({ body, conversation, phone }, deps = {}) {
+function parseModify(body, cart) {
+  const token = normalizeText(body);
+  const removeIndex = token.match(/^(?:remove|delete|drop)\s+(\d+)$/);
+  if (removeIndex) return { action: 'remove', index: Number(removeIndex[1]) - 1 };
+  const removeName = token.match(/^(?:remove|delete|drop)\s+(.+)$/);
+  if (removeName) {
+    const index = cart.findIndex((line) => normalizeText(line.name).includes(removeName[1]) || removeName[1].includes(normalizeText(line.name)));
+    return { action: 'remove', index };
+  }
+  const change = token.match(/^(?:change|qty|quantity)\s+(\d+)(?:\s+to)?\s+(\d+)$/);
+  if (change) return { action: 'qty', index: Number(change[1]) - 1, quantity: Math.max(1, Math.min(20, Number(change[2]))) };
+  const size = token.match(/^(?:make|change)\s+(?:(\d+)\s+)?(.+)$/);
+  if (size && sizeTokenOf(size[2])) {
+    return { action: 'size', index: size[1] ? Number(size[1]) - 1 : cart.length - 1, sizeToken: sizeTokenOf(size[2]) };
+  }
+  return null;
+}
+
+function yesNo(body) {
+  const token = normalizeText(body);
+  if (YES.has(token)) return 'yes';
+  if (NO.has(token)) return 'no';
+  return '';
+}
+
+async function finishAdd({ item, quantity, sizeMatch, extras, comments, cart, pending, items, profile, persist }) {
+  const line = buildLine(item, quantity, sizeMatch, extras, comments);
+  const required = nextRequiredExtra(item, line);
+  if (required) {
+    pending = {
+      kind: 'choose_extra',
+      itemId: recordKey(item.id),
+      quantity,
+      sizeToken: sizeMatch ? sizeTokenOf(sizeMatch.modifier.name) : '',
+      extras,
+      comments,
+      groupId: recordKey(required.id),
+    };
+    await persist(cart, pending);
+    return { handled: true, kind: 'need_extra', text: extraPrompt(item, required), cart, pending };
+  }
+  cart = [...cart, line];
+  const offer = suggestUpsell({ cart, items, profile, lastLine: line });
+  pending = offer ? { kind: 'upsell', offer } : null;
+  await persist(cart, pending);
+  const added = `Added ${line.quantity} x ${lineLabel(line)} — ${formatMoney(lineTotal(line))}.\n${formatCart(cart)}`;
+  return {
+    handled: true,
+    kind: offer ? 'upsell' : 'added',
+    text: offer ? `${added}\n\n${offer.text}` : added,
+    cart,
+    pending,
+  };
+}
+
+async function handleOrderMessage({ body, conversation, phone, config }, deps = {}) {
   const conversationId = conversation && conversation.id;
   const loadState = deps.loadConversationState || loadConversationState;
   const saveState = deps.saveConversationState || saveConversationState;
   const loadCatalog = deps.loadOrderCatalog || loadOrderCatalog;
   const placeOrder = deps.placeWhatsappOrder || placeWhatsappOrder;
+  const loadProfile = deps.loadGuestProfile || loadGuestProfile;
   const state = conversationId ? await loadState(conversationId, deps.db) : { cart: [], pending: null };
-  let cart = [...state.cart];
+  let cart = [...(state.cart || [])];
   let pending = state.pending;
+  const profile = deps.profile || await loadProfile({
+    conversation: { ...(conversation || {}), last_order: state.last_order, customer: state.customer || (conversation && conversation.customer), customer_name: state.customer_name || (conversation && conversation.customer_name) },
+    phone,
+  }, deps.db).catch(() => ({ name: conversation && conversation.customer_name, lastOrder: null, favorites: [] }));
+  const catalog = await loadCatalog(deps.db);
+  const items = catalogItems(catalog);
   const command = commandOfOrder(body);
+  const token = normalizeText(body);
 
-  const persist = async () => {
-    if (conversationId) await saveState(conversationId, { cart, pending }, deps.db);
+  const persist = async (nextCart = cart, nextPending = pending, lastOrder) => {
+    cart = nextCart;
+    pending = nextPending;
+    if (conversationId) await saveState(conversationId, { cart, pending, last_order: lastOrder }, deps.db);
   };
+
+  if (HELLO.test(token) && !pending) {
+    return { handled: true, kind: 'greeting', text: greetingFor(profile, config) };
+  }
+
+  if (pending && pending.kind === 'upsell') {
+    const answer = yesNo(body);
+    if (answer === 'yes') {
+      cart = applyUpsell(cart, pending.offer, items);
+      pending = null;
+      await persist(cart, pending);
+      return { handled: true, kind: 'added', text: formatCart(cart) };
+    }
+    if (answer === 'no' || command === 'cart' || command === 'confirm' || command === 'cancel') {
+      pending = null;
+      await persist(cart, pending);
+      if (command === 'cart') return { handled: true, kind: 'cart', text: formatCart(cart) };
+      if (command === 'cancel') {
+        await persist([], null);
+        return { handled: true, kind: 'cancel', text: 'Cart cleared. Reply with a dish name to start again.' };
+      }
+      if (command !== 'confirm') {
+        return { handled: true, kind: 'upsell_skip', text: `No problem.\n${formatCart(cart)}` };
+      }
+    } else if (!matchItems(body, items).length) {
+      return { handled: true, kind: 'upsell', text: pending.offer.text };
+    } else {
+      pending = null;
+    }
+  }
 
   if (command === 'cart') {
     return { handled: true, kind: 'cart', text: formatCart(cart) };
   }
   if (command === 'cancel') {
-    cart = [];
-    pending = null;
-    await persist();
+    await persist([], null);
     return { handled: true, kind: 'cancel', text: 'Cart cleared. Reply with a dish name to start again.' };
   }
   if (command === 'order') {
     return { handled: true, kind: 'order', text: ORDER_HINT };
   }
-  if (command === 'confirm') {
-    if (!cart.length) {
-      return { handled: true, kind: 'confirm', text: 'Your cart is empty. Reply with a dish name to add an item.' };
+  if (command === 'repeat' || (pending && pending.kind === 'repeat' && yesNo(body))) {
+    const lines = lastOrderLines(profile.lastOrder);
+    if (!lines.length) {
+      return { handled: true, kind: 'repeat', text: 'I do not have a previous order for you yet. Reply with a dish name to start.' };
     }
-    const placed = await placeOrder({
-      phone,
-      cart,
-      customerId: conversation && conversation.customer,
-    }, deps.db);
-    const summary = formatCart(cart);
-    cart = [];
-    pending = null;
-    await persist();
+    if (!(pending && pending.kind === 'repeat')) {
+      pending = { kind: 'repeat', lines };
+      await persist(cart, pending);
+      return {
+        handled: true,
+        kind: 'repeat',
+        text: `Repeat this order?\n${lines.map((line, index) => `${index + 1}. ${line.quantity} x ${lineLabel(line)}`).join('\n')}\nReply YES to add it to the cart or NO to skip.`,
+      };
+    }
+    if (yesNo(body) === 'no') {
+      pending = null;
+      await persist(cart, pending);
+      return { handled: true, kind: 'repeat', text: 'Okay. Reply with a dish name when you are ready.' };
+    }
+    cart = [...cart, ...pending.lines];
+    const offer = suggestUpsell({ cart, items, profile, lastLine: cart[cart.length - 1] });
+    pending = offer ? { kind: 'upsell', offer } : null;
+    await persist(cart, pending);
     return {
       handled: true,
-      kind: 'confirm',
-      text: `Order ${placed.invoiceNumber} is in the kitchen.\n${summary.replace('\nReply CONFIRM to place the order or CANCEL to clear it.', '')}`,
+      kind: offer ? 'upsell' : 'added',
+      text: offer ? `${formatCart(cart)}\n\n${offer.text}` : formatCart(cart),
     };
   }
 
-  const catalog = await loadCatalog(deps.db);
-  const items = catalog.items || catalog;
+  const modify = parseModify(body, cart);
+  if (modify) {
+    if (!cart.length) return { handled: true, kind: 'modify', text: 'Your cart is empty. Reply with a dish name to add an item.' };
+    if (modify.index < 0 || modify.index >= cart.length) {
+      return { handled: true, kind: 'modify', text: `I could not find that line.\n${formatCart(cart)}` };
+    }
+    if (modify.action === 'remove') {
+      const removed = cart[modify.index];
+      cart = cart.filter((_, index) => index !== modify.index);
+      await persist(cart, null);
+      return { handled: true, kind: 'modify', text: `Removed ${removed.name}.\n${formatCart(cart)}` };
+    }
+    if (modify.action === 'qty') {
+      cart = cart.map((line, index) => (index === modify.index ? { ...line, quantity: modify.quantity } : line));
+      await persist(cart, null);
+      return { handled: true, kind: 'modify', text: formatCart(cart) };
+    }
+    if (modify.action === 'size') {
+      const line = cart[modify.index];
+      const item = items.find((row) => recordKey(row.id) === line.itemId);
+      const sizeMatch = item ? findSize(item, modify.sizeToken) : null;
+      if (!item || !sizeMatch) {
+        return { handled: true, kind: 'modify', text: item ? sizePrompt(item) : formatCart(cart) };
+      }
+      const extras = (line.modifiers || []).filter((modifier) => modifier.name !== line.sizeName);
+      cart = cart.map((row, index) => (index === modify.index ? buildLine(item, line.quantity, sizeMatch, extras, line.comments) : row));
+      await persist(cart, null);
+      return { handled: true, kind: 'modify', text: formatCart(cart) };
+    }
+  }
 
   if (pending && pending.kind === 'choose_item') {
-    const index = Number(normalizeText(body)) - 1;
+    const index = Number(token) - 1;
     const chosen = pending.options && pending.options[index];
     if (!chosen) {
       return { handled: true, kind: 'choose_item', text: choosePrompt(pending.options || []) };
     }
     const item = items.find((row) => recordKey(row.id) === chosen.itemId) || chosen;
-    pending = { kind: 'choose_size', itemId: recordKey(item.id), quantity: pending.quantity || 1, sizeToken: pending.sizeToken || '' };
+    const extras = pending.extras || [];
     if (pending.sizeToken) {
       const sizeMatch = findSize(item, pending.sizeToken);
       if (sizeMatch) {
-        cart.push(buildLine(item, pending.quantity, sizeMatch));
-        pending = null;
-        await persist();
-        return { handled: true, kind: 'added', text: `Added ${cart[cart.length - 1].quantity} x ${item.name} (${sizeMatch.modifier.name}).\n${formatCart(cart)}` };
+        return finishAdd({
+          item,
+          quantity: pending.quantity || 1,
+          sizeMatch,
+          extras,
+          comments: pending.comments || '',
+          cart,
+          pending,
+          items,
+          profile,
+          persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+        });
       }
     }
-    await persist();
-    return { handled: true, kind: 'need_size', text: sizePrompt(item) };
+    if (sizeOptions(item).length) {
+      pending = { ...pending, kind: 'choose_size', itemId: recordKey(item.id) };
+      await persist(cart, pending);
+      return { handled: true, kind: 'need_size', text: sizePrompt(item) };
+    }
+    return finishAdd({
+      item,
+      quantity: pending.quantity || 1,
+      sizeMatch: null,
+      extras,
+      comments: pending.comments || '',
+      cart,
+      pending,
+      items,
+      profile,
+      persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+    });
   }
 
   if (pending && pending.kind === 'choose_size') {
     const item = items.find((row) => recordKey(row.id) === pending.itemId);
-    const sizeMatch = item ? findSize(item, sizeTokenOf(body) || normalizeText(body)) : null;
+    const sizeMatch = item ? findSize(item, sizeTokenOf(body) || token) : null;
     if (!item || !sizeMatch) {
       return { handled: true, kind: 'need_size', text: item ? sizePrompt(item) : 'Please reply with a dish name.' };
     }
-    cart.push(buildLine(item, pending.quantity || 1, sizeMatch));
-    pending = null;
-    await persist();
-    return { handled: true, kind: 'added', text: `Added ${cart[cart.length - 1].quantity} x ${item.name} (${sizeMatch.modifier.name}).\n${formatCart(cart)}` };
+    return finishAdd({
+      item,
+      quantity: pending.quantity || 1,
+      sizeMatch,
+      extras: pending.extras || [],
+      comments: pending.comments || '',
+      cart,
+      pending,
+      items,
+      profile,
+      persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+    });
+  }
+
+  if (pending && pending.kind === 'choose_extra') {
+    const item = items.find((row) => recordKey(row.id) === pending.itemId);
+    const group = item && extraGroups(item).find((row) => recordKey(row.id) === pending.groupId);
+    const match = item ? findModifier(item, body) : null;
+    const numbered = group && group.modifiers && group.modifiers[Number(token) - 1];
+    const chosen = match && (!group || recordKey(match.group.id) === pending.groupId)
+      ? match
+      : (numbered ? { group, modifier: numbered } : null);
+    if (!item || !chosen) {
+      return { handled: true, kind: 'need_extra', text: item && group ? extraPrompt(item, group) : 'Please reply with a dish name.' };
+    }
+    const extras = [...(pending.extras || []), modifierPayload(chosen)];
+    const sizeMatch = pending.sizeToken && item ? findSize(item, pending.sizeToken) : null;
+    return finishAdd({
+      item,
+      quantity: pending.quantity || 1,
+      sizeMatch,
+      extras,
+      comments: pending.comments || '',
+      cart,
+      pending,
+      items,
+      profile,
+      persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+    });
+  }
+
+  const startCheckout = async () => {
+    if (!cart.length) {
+      return { handled: true, kind: 'confirm', text: 'Your cart is empty. Reply with a dish name to add an item.' };
+    }
+    pending = {
+      kind: 'checkout_type',
+      name: profile.name || '',
+      address: profile.address || '',
+    };
+    await persist(cart, pending);
+    const who = profile.name ? `${profile.name}, ` : '';
+    return {
+      handled: true,
+      kind: 'checkout',
+      text: `${who}is this Delivery or Takeaway?\n${formatCart(cart)}`,
+    };
+  };
+
+  if (command === 'confirm' && !(pending && String(pending.kind || '').startsWith('checkout'))) {
+    return startCheckout();
+  }
+
+  if (pending && pending.kind === 'checkout_type') {
+    const type = /deliver/.test(token) ? 'delivery' : (/takeaway|take away|pickup|pick up/.test(token) ? 'takeaway' : '');
+    if (!type) {
+      return { handled: true, kind: 'checkout', text: 'Please reply Delivery or Takeaway.' };
+    }
+    pending = { ...pending, kind: type === 'delivery' ? 'checkout_address' : 'checkout_name', orderType: type };
+    if (type === 'delivery') {
+      await persist(cart, pending);
+      if (pending.address) {
+        return { handled: true, kind: 'checkout', text: `Deliver to ${pending.address}? Reply YES or send a new address.` };
+      }
+      return { handled: true, kind: 'checkout', text: 'What delivery address should we use?' };
+    }
+    if (pending.name) {
+      pending = { ...pending, kind: 'checkout_ready' };
+    } else {
+      await persist(cart, pending);
+      return { handled: true, kind: 'checkout', text: 'What name should we put on the order?' };
+    }
+  }
+
+  if (pending && pending.kind === 'checkout_address') {
+    if (yesNo(body) === 'yes' && pending.address) {
+      // keep saved address
+    } else if (yesNo(body) === 'no') {
+      return { handled: true, kind: 'checkout', text: 'What delivery address should we use?' };
+    } else if (String(body || '').trim().length >= 6) {
+      pending = { ...pending, address: String(body).trim() };
+    } else if (!pending.address) {
+      return { handled: true, kind: 'checkout', text: 'Please send the delivery address.' };
+    }
+    pending = { ...pending, kind: pending.name ? 'checkout_ready' : 'checkout_name' };
+    if (pending.kind === 'checkout_name') {
+      await persist(cart, pending);
+      return { handled: true, kind: 'checkout', text: 'What name should we put on the order?' };
+    }
+  }
+
+  if (pending && pending.kind === 'checkout_name') {
+    const name = String(body || '').trim();
+    if (name.length < 2) {
+      return { handled: true, kind: 'checkout', text: 'Please send the name for the order.' };
+    }
+    pending = { ...pending, name, kind: 'checkout_ready' };
+  }
+
+  if (pending && pending.kind === 'checkout_ready') {
+    const customerId = await (deps.ensureCustomer || ensureCustomer)({
+      profile,
+      name: pending.name,
+      address: pending.address,
+      phone,
+    }, deps.db);
+    const placed = await placeOrder({
+      phone,
+      cart,
+      customerId,
+      orderTypeName: pending.orderType === 'delivery' ? 'delivery' : 'take away|takeaway|pickup',
+      address: pending.address,
+      customerName: pending.name,
+    }, deps.db);
+    const summary = formatCart(cart);
+    const checkoutName = pending.name;
+    await persist([], null, placed.order && placed.order.id);
+    if (conversationId && customerId && !deps.ensureCustomer) {
+      try {
+        const client = await resolveDb(deps.db);
+        await client.query(
+          `UPDATE type::record('whatsapp_conversation', $raw) MERGE { customer: type::record('customer', $customer), customer_name: $name }`,
+          { raw: recordRawId(conversationId), customer: recordRaw(customerId), name: checkoutName },
+        );
+      } catch {
+        // The order is already placed; linking the chat can be retried by staff.
+      }
+    }
+    const thanks = checkoutName ? `Thanks, ${checkoutName}. ` : '';
+    return {
+      handled: true,
+      kind: 'confirm',
+      text: `${thanks}Order ${placed.invoiceNumber} is in the kitchen.\n${summary.replace('\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', '')}\nWe will message you when it is ready. Reply REPEAT next time to order the same again.`,
+    };
   }
 
   const matches = matchItems(body, items);
@@ -453,44 +1296,54 @@ async function handleOrderMessage({ body, conversation, phone }, deps = {}) {
     const withSize = matches.filter((item) => findSize(item, sizeToken));
     if (withSize.length) chosen = withSize;
   }
+  const extrasGuess = chosen.length === 1 ? selectedExtras(chosen[0], body, '') : { extras: [], comments: '' };
+  if (chosen.length === 1 && !(extrasGuess.extras || []).length && !extrasGuess.comments) {
+    const leftover = stripSizes(body).replace(normalizeText(chosen[0].name), ' ').replace(/\s+/g, ' ').trim();
+    if (leftover.length >= 3) extrasGuess.comments = leftover;
+  }
   if (chosen.length > 1) {
     pending = {
       kind: 'choose_item',
       quantity,
       sizeToken,
+      extras: extrasGuess.extras || [],
+      comments: extrasGuess.comments || '',
       options: chosen.map((item) => ({
         itemId: recordKey(item.id),
         name: item.name,
         categories: item.categories,
       })),
     };
-    await persist();
+    await persist(cart, pending);
     return { handled: true, kind: 'choose_item', text: choosePrompt(chosen) };
   }
 
   const item = chosen[0];
+  const parsed = selectedExtras(item, body, '');
   const needsSize = sizeOptions(item).length > 0;
   if (needsSize && !sizeToken) {
-    pending = { kind: 'choose_size', itemId: recordKey(item.id), quantity };
-    await persist();
+    pending = { kind: 'choose_size', itemId: recordKey(item.id), quantity, extras: parsed.extras, comments: parsed.comments };
+    await persist(cart, pending);
     return { handled: true, kind: 'need_size', text: sizePrompt(item) };
   }
   const sizeMatch = sizeToken ? findSize(item, sizeToken) : null;
   if (needsSize && !sizeMatch) {
-    pending = { kind: 'choose_size', itemId: recordKey(item.id), quantity };
-    await persist();
+    pending = { kind: 'choose_size', itemId: recordKey(item.id), quantity, extras: parsed.extras, comments: parsed.comments };
+    await persist(cart, pending);
     return { handled: true, kind: 'need_size', text: sizePrompt(item) };
   }
-  cart.push(buildLine(item, quantity, sizeMatch));
-  pending = null;
-  await persist();
-  const added = cart[cart.length - 1];
-  const sizeLabel = added.sizeName ? ` (${added.sizeName})` : '';
-  return {
-    handled: true,
-    kind: 'added',
-    text: `Added ${added.quantity} x ${added.name}${sizeLabel} — ${formatMoney(lineTotal(added))}.\n${formatCart(cart)}`,
-  };
+  return finishAdd({
+    item,
+    quantity,
+    sizeMatch,
+    extras: parsed.extras,
+    comments: parsed.comments,
+    cart,
+    pending,
+    items,
+    profile,
+    persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+  });
 }
 
 module.exports = {
@@ -507,4 +1360,8 @@ module.exports = {
   loadConversationState,
   saveConversationState,
   placeWhatsappOrder,
+  kitchenStagesForDish,
+  greetingFor,
+  loadGuestProfile,
+  suggestUpsell,
 };

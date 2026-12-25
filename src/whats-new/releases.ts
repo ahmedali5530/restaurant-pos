@@ -34,7 +34,7 @@ export const RELEASES: ReleaseNotes[] = [
       'The WhatsApp inbox fills the Loyalty screen. Staff can take a chat and reply, block a contact, view or add the customer, and see unread counts and message times.',
       'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
       'The on-screen keyboard now opens only on Menu, Quick order, Orders, and Kitchen. Back-office screens use the regular keyboard.',
-      'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
+      'WhatsApp ordering now remembers the customer, can repeat the last order, change or remove cart lines, offer extras, and place a kitchen ticket after Delivery or Takeaway.',
     ],
   },
   {

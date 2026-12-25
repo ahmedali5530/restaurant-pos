@@ -3385,6 +3385,9 @@ DEFINE FIELD blocked ON whatsapp_conversation TYPE bool DEFAULT false PERMISSION
 DEFINE FIELD agent_taken ON whatsapp_conversation TYPE bool DEFAULT false PERMISSIONS FULL;
 DEFINE FIELD taken_by ON whatsapp_conversation TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD taken_at ON whatsapp_conversation TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD cart ON whatsapp_conversation TYPE any PERMISSIONS FULL;
+DEFINE FIELD pending ON whatsapp_conversation TYPE option<object|null> FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD last_order ON whatsapp_conversation TYPE option<record<order>|null> PERMISSIONS FULL;
 DEFINE INDEX whatsapp_conversation_phone ON whatsapp_conversation FIELDS phone UNIQUE;
 DEFINE INDEX whatsapp_conversation_last_message ON whatsapp_conversation FIELDS last_message_at;
 

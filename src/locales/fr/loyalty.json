@@ -50,6 +50,7 @@
     "customerAttachFailed": "Client enregistré, mais le chat n’a pas pu être lié.",
     "blockFailed": "Impossible de mettre à jour le blocage",
     "takeFailed": "Impossible de mettre à jour la prise en charge de cette conversation",
-    "sendFailed": "Impossible d’envoyer la réponse"
+    "sendFailed": "Impossible d’envoyer la réponse",
+    "cart": "Panier"
   }
 }

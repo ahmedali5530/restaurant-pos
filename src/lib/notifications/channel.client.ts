@@ -46,6 +46,12 @@ export type WhatsappConversation = {
   agent_taken?: boolean;
   taken_by?: string | null;
   taken_at?: string | null;
+  cart?: Array<{
+    name: string;
+    quantity: number;
+    sizeName?: string;
+    unitPrice?: number;
+  }>;
 };
 
 export type WhatsappMessage = {

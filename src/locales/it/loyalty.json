@@ -50,6 +50,7 @@
     "customerAttachFailed": "Cliente salvato, ma la chat non è stata collegata.",
     "blockFailed": "Impossibile aggiornare lo stato di blocco",
     "takeFailed": "Impossibile aggiornare chi gestisce questa conversazione",
-    "sendFailed": "Impossibile inviare la risposta"
+    "sendFailed": "Impossibile inviare la risposta",
+    "cart": "Carrello"
   }
 }

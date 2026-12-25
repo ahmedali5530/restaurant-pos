@@ -4,10 +4,10 @@
  * Auto-reply after a newly stored inbound WhatsApp message.
  *
  * First match wins:
- *   1. First customer message in the chat → greetingText + MENU/HOURS/HELP prompt
+ *   1. First hello → personalized greeting, last order, and REPEAT prompt
  *   2. menu → compact live catalog from active menu_item / category
  *   3. hours → saved hoursText
- *   4. cart / confirm / cancel / order, or a matched dish and size
+ *   4. cart / confirm / cancel / repeat / modify, or a matched dish and size
  *   5. help or anything else → saved helpText
  *
  * Skip when inbound auto-reply is off, the inbound result was not stored,
@@ -26,14 +26,14 @@ const {
   recordOutboundMessage,
   getConversation,
 } = require('./whatsapp.inbound.store');
-const { ORDER_HINT, handleOrderMessage } = require('./whatsapp.inbound.order');
+const { ORDER_HINT, handleOrderMessage, greetingFor, loadGuestProfile } = require('./whatsapp.inbound.order');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
-const GREETING_PROMPT = 'Reply MENU, HOURS, or HELP';
+const GREETING_PROMPT = 'Reply MENU, HOURS, HELP, REPEAT, or a dish name';
 const DEFAULT_GREETING = 'Thanks for messaging us.';
 const DEFAULT_HOURS = 'Hours are not listed yet. Reply HELP for more.';
-const DEFAULT_HELP = 'Reply MENU for the catalog, a dish name to order, or HOURS for opening times.';
+const DEFAULT_HELP = 'Reply MENU for the catalog, a dish name to order, CART to review, REPEAT for your last order, or HOURS for opening times.';
 const EMPTY_MENU = 'The menu is empty right now.';
 const CATALOG_ITEM_LIMIT = 500;
 const RATE_WINDOW_MS = 60_000;
@@ -85,6 +85,7 @@ function commandOf(body) {
     .replace(/[.!?]+$/g, '');
   if (token === 'menu' || token === 'hours' || token === 'help') return token;
   if (token === 'cart' || token === 'confirm' || token === 'cancel' || token === 'order') return token;
+  if (token === 'repeat' || token === 'same' || token === 'again') return 'repeat';
   return '';
 }
 
@@ -164,7 +165,10 @@ function formatMenuCatalog(items = [], categories = []) {
   return capWhatsappText(`Menu\n${sections.join('\n\n')}\n\n${ORDER_HINT}`);
 }
 
-function greetingReply(config = {}) {
+function greetingReply(config = {}, profile = {}) {
+  if (profile && (profile.name || profile.lastOrder)) {
+    return capWhatsappText(greetingFor(profile, config));
+  }
   const greeting = savedText(config.greetingText, DEFAULT_GREETING);
   if (greeting.toLowerCase().includes('menu') && greeting.toLowerCase().includes('hours') && greeting.toLowerCase().includes('help')) {
     return capWhatsappText(greeting);
@@ -172,16 +176,19 @@ function greetingReply(config = {}) {
   return capWhatsappText(`${greeting}\n\n${GREETING_PROMPT}`);
 }
 
-function chooseAutoReply({ body, firstMessage, config = {}, catalogText } = {}) {
-  if (firstMessage) {
-    return { kind: 'greeting', text: greetingReply(config) };
-  }
+function chooseAutoReply({ body, firstMessage, config = {}, catalogText, profile } = {}) {
   const command = commandOf(body);
+  if (firstMessage && !command) {
+    return { kind: 'greeting', text: greetingReply(config, profile) };
+  }
   if (command === 'menu') {
     return { kind: 'menu', text: capWhatsappText(catalogText || EMPTY_MENU) };
   }
   if (command === 'hours') {
     return { kind: 'hours', text: capWhatsappText(savedText(config.hoursText, DEFAULT_HOURS)) };
+  }
+  if (firstMessage) {
+    return { kind: 'greeting', text: greetingReply(config, profile) };
   }
   return { kind: 'help', text: capWhatsappText(savedText(config.helpText, DEFAULT_HELP)) };
 }
@@ -273,7 +280,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
 
   const conversationId = result.conversation && result.conversation.id;
   let conversation = result.conversation || {};
-  const usingMocks = Boolean(deps.listMessages || deps.sendWhatsapp || deps.getConversation);
+  const usingMocks = Boolean(deps.listMessages || deps.sendWhatsapp || deps.getConversation || deps.handleOrderMessage || deps.loadGuestProfile);
   if (conversationId && (deps.getConversation || !usingMocks)) {
     const loadConversation = deps.getConversation || getConversation;
     try {
@@ -299,9 +306,16 @@ async function maybeAutoReply(result = {}, deps = {}) {
   const loadMessages = deps.listMessages || listMessages;
   const messages = conversationId ? await loadMessages(conversationId, { limit: 1000 }, deps.db) : [];
   const firstMessage = isFirstCustomerMessage(messages);
+  const loadProfile = deps.loadGuestProfile || (usingMocks ? async () => ({ name: conversation.customer_name || '' }) : loadGuestProfile);
+  let profile = {};
+  try {
+    profile = await loadProfile({ conversation, phone }, deps.db);
+  } catch {
+    profile = { name: conversation.customer_name || '' };
+  }
 
   let catalogText = '';
-  if (!firstMessage && commandOf(result.body) === 'menu') {
+  if (commandOf(result.body) === 'menu') {
     const loadCatalog = deps.loadLiveCatalog || loadLiveCatalog;
     const catalog = await loadCatalog(deps.db);
     catalogText = formatMenuCatalog(catalog.items || catalog, catalog.categories || []);
@@ -312,17 +326,28 @@ async function maybeAutoReply(result = {}, deps = {}) {
     firstMessage,
     config,
     catalogText,
+    profile,
   });
-  if (!firstMessage && chosen.kind === 'help') {
+  const shouldHandleOrder = chosen.kind === 'help' || chosen.kind === 'greeting' || commandOf(result.body) === 'repeat';
+  if (shouldHandleOrder) {
     const order = deps.handleOrderMessage || handleOrderMessage;
     const handled = await order({
       body: result.body,
       conversation: result.conversation,
       phone,
-    }, deps);
+      config,
+    }, { ...deps, profile });
     if (handled && handled.handled) {
-      chosen = { kind: handled.kind, text: capWhatsappText(handled.text) };
+      const prefix = firstMessage && handled.kind !== 'greeting' ? `${greetingReply(config, profile)}\n\n` : '';
+      chosen = { kind: handled.kind, text: capWhatsappText(`${prefix}${handled.text}`) };
+    } else if (firstMessage) {
+      chosen = { kind: 'greeting', text: greetingReply(config, profile) };
     }
+  } else if (firstMessage && chosen.kind === 'menu') {
+    chosen = {
+      kind: 'menu',
+      text: capWhatsappText(`${greetingReply(config, profile)}\n\n${chosen.text}`),
+    };
   }
   if (!chosen.text) {
     return { replied: false, reason: 'empty_reply', kind: chosen.kind };
@@ -378,6 +403,7 @@ module.exports = {
   ORDER_HINT,
   greetingReply,
   chooseAutoReply,
+  greetingFor,
   createReplyRateLimiter,
   isFirstCustomerMessage,
   loadLiveCatalog,

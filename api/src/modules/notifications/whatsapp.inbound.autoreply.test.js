@@ -37,12 +37,22 @@ function enabledConfig(extra = {}) {
   };
 }
 
-test('first match is greeting even when the first message is MENU', () => {
+test('first MENU message can return the catalog instead of only a greeting', () => {
   const chosen = chooseAutoReply({
     body: 'MENU',
     firstMessage: true,
     config: enabledConfig(),
     catalogText: 'Menu\nSoup — 5',
+  });
+  assert.equal(chosen.kind, 'menu');
+  assert.match(chosen.text, /Soup/);
+});
+
+test('first hello still greets the customer', () => {
+  const chosen = chooseAutoReply({
+    body: 'hello',
+    firstMessage: true,
+    config: enabledConfig(),
   });
   assert.equal(chosen.kind, 'greeting');
   assert.match(chosen.text, /Welcome to the cafe/);
@@ -78,7 +88,7 @@ test('catalog text uses active items and visible categories and stays compact', 
     ],
   );
   assert.match(text, /^Menu\nStarters\nSoup — 5/);
-  assert.match(text, /Chicken Fajita small/);
+  assert.match(text, /small Chicken Fajita/);
   assert.match(text, /Tea — 2.50/);
   assert.equal(text.includes('Sold out pie'), false);
   assert.equal(text.includes('Hidden special'), false);
