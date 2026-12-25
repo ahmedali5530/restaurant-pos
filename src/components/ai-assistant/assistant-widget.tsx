@@ -69,6 +69,9 @@ import {
   runAutomationPrompt,
 } from "@/lib/notifications/run-prompt.ts";
 import type {ImportDbLike} from "@/lib/data-import/types.ts";
+import {useSecurity} from "@/hooks/useSecurity.ts";
+import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import {WRITE_TOOL_PERMISSION_MODULES} from "@/lib/ai/tools/write-permissions.ts";
 
 const EXPANDED_STORAGE_KEY = "ai-assistant-expanded";
 const AUTO_EXPAND_MIN_LENGTH = 800;
@@ -102,6 +105,7 @@ export function AiAssistantWidget() {
   const location = useLocation();
   const [{user}] = useAtom(appPage);
   const db = useDB() as unknown as AssistantDbClient;
+  const {protectAction} = useSecurity();
 
   const visible = useMemo(() => {
     if (!user?.id) return false;
@@ -449,7 +453,7 @@ export function AiAssistantWidget() {
     };
   }, [pendingProposalId]);
 
-  const handleConfirm = async () => {
+  const applyConfirmedProposal = async () => {
     if (!pending || loading) return;
     if (promptCheckNeeded && (!promptCheckPassed || promptCheckRunning)) return;
 
@@ -506,6 +510,26 @@ export function AiAssistantWidget() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleConfirm = async () => {
+    if (!pending || loading) return;
+    if (promptCheckNeeded && (!promptCheckPassed || promptCheckRunning)) return;
+
+    const gated = pending.proposal.configId === "printers"
+      || pending.proposal.configId === "automation_rules";
+    const module = WRITE_TOOL_PERMISSION_MODULES[pending.proposal.toolName];
+    if (gated && module) {
+      await protectAction(() => {
+        void applyConfirmedProposal();
+      }, {
+        module,
+        description: getAccessRuleChildLabel(module),
+      });
+      return;
+    }
+
+    await applyConfirmedProposal();
   };
 
   const handleCancel = async () => {

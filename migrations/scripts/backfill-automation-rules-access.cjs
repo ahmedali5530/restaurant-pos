@@ -1,7 +1,9 @@
 'use strict';
 
 /**
- * Grant automation rule permissions to roles that already have Admin access.
+ * Grant automation rule permissions to roles that already have full Admin access.
+ * A leftover admin.* leaf such as printers is not enough — those roles must keep
+ * their existing grants and pick up automation rules only when Admin is assigned.
  */
 
 const WS = require('ws');
@@ -53,7 +55,7 @@ function hasAdminAccess(roles) {
   if (!Array.isArray(roles)) return false;
   return roles.some((r) => {
     const s = String(r);
-    return s === 'admin' || s === 'admin.*' || s === 'super_admin' || s.startsWith('admin.');
+    return s === 'admin' || s === 'admin.*' || s === 'super_admin';
   });
 }
 

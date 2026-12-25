@@ -3,10 +3,11 @@
 const path = require('path');
 const dotenv = require('dotenv');
 
-// Layered env loading: committed `.env` holds non-secret defaults; local
-// `.env.local` (gitignored) holds real credentials and overrides `.env`.
+// Layered env: `.env` defaults, `.env.local` fills gaps only.
+// In Docker, compose `environment:` / `env_file` must win so SURREAL_USER /
+// SURREAL_PASS stay aligned with the database container.
 dotenv.config({ path: path.resolve(__dirname, '.env') });
-dotenv.config({ path: path.resolve(__dirname, '.env.local'), override: true });
+dotenv.config({ path: path.resolve(__dirname, '.env.local'), override: false });
 
 /**
  * Expand ${VAR} references in process.env (dotenv does not do this by itself).

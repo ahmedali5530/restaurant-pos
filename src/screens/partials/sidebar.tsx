@@ -91,7 +91,7 @@ import ScrollContainer from "react-indiana-drag-scroll";
 import { useTranslation } from "react-i18next";
 import { lockSession, logoutSession } from "@/lib/session.actions.ts";
 import { SecurityAlertsBadge } from "@/components/admin/security-alerts/alert-badge.tsx";
-import { TooltipTrigger } from "react-aria-components";
+import { Focusable, TooltipTrigger } from "react-aria-components";
 import { Tooltip } from "@/components/common/react-aria/tooltip.tsx";
 
 const CATALOG_PUBLISH_ENABLED =
@@ -414,38 +414,40 @@ export const Sidebar = () => {
               const flyoutOpen = openSection === item.link;
               return (
                 <TooltipTrigger key={item.link} delay={0} closeDelay={0}>
-                  <button
-                    type="button"
-                    data-testid={SIDEBAR_NAV_TEST_IDS[item.link] ?? undefined}
-                    aria-label={item.title}
-                    aria-expanded={FLYOUT_SECTIONS.has(item.link) ? flyoutOpen : undefined}
-                    title={accessible ? undefined : t('sidebar.requiresApproval', {
-                      defaultValue: 'Requires manager approval',
-                    })}
-                    onClick={() => onRailClick(item)}
-                    className={cn(
-                      'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable no-underline w-full text-foreground min-h-9',
-                      active || flyoutOpen ? 'shadow-xl bg-gradient active:shadow-none' : 'border-[3px] border-transparent'
-                    )}
-                    style={{
-                      '--padding': '0.5rem'
-                    } as CSSProperties}
-                  >
-                    <span className={cn('flex items-center justify-center', !accessible && 'opacity-50 grayscale blur-[1.5px]')}>
-                      <span className="icon text-current">{item.icon}</span>
-                    </span>
-                    {!accessible && (
-                      <FontAwesomeIcon
-                        icon={faLock}
-                        aria-hidden="true"
-                        className="absolute top-0.5 end-0.5 text-[9px] text-muted"
-                      />
-                    )}
-                    {item.link === ADMIN && (
-                      <SecurityAlertsBadge onClick={onSecurityAlertsBadgeClick} />
-                    )}
-                  </button>
-                  <Tooltip>{item.title}</Tooltip>
+                  <Focusable>
+                    <button
+                      type="button"
+                      data-testid={SIDEBAR_NAV_TEST_IDS[item.link] ?? undefined}
+                      aria-label={item.title}
+                      aria-expanded={FLYOUT_SECTIONS.has(item.link) ? flyoutOpen : undefined}
+                      title={accessible ? undefined : t('sidebar.requiresApproval', {
+                        defaultValue: 'Requires manager approval',
+                      })}
+                      onClick={() => onRailClick(item)}
+                      className={cn(
+                        'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable no-underline w-full text-foreground min-h-9',
+                        active || flyoutOpen ? 'shadow-xl bg-gradient active:shadow-none' : 'border-[3px] border-transparent'
+                      )}
+                      style={{
+                        '--padding': '0.5rem'
+                      } as CSSProperties}
+                    >
+                      <span className={cn('flex items-center justify-center', !accessible && 'opacity-50 grayscale blur-[1.5px]')}>
+                        <span className="icon text-current">{item.icon}</span>
+                      </span>
+                      {!accessible && (
+                        <FontAwesomeIcon
+                          icon={faLock}
+                          aria-hidden="true"
+                          className="absolute top-0.5 end-0.5 text-[9px] text-muted"
+                        />
+                      )}
+                      {item.link === ADMIN && (
+                        <SecurityAlertsBadge onClick={onSecurityAlertsBadgeClick} />
+                      )}
+                    </button>
+                  </Focusable>
+                  <Tooltip placement="right">{item.title}</Tooltip>
                 </TooltipTrigger>
               );
             })}
@@ -456,38 +458,42 @@ export const Sidebar = () => {
         <div className="flex flex-col gap-0.5">
           {showSettings ? (
             <TooltipTrigger delay={0} closeDelay={0}>
-              <button
-                type="button"
-                data-testid="nav-settings"
-                aria-label={t('sidebar.settings')}
-                onClick={() => {
-                  closeFlyout();
-                  navigation(SETTINGS);
-                }}
-                className={cn(
-                  'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable w-full min-h-9',
-                  isPathActive(pathInfo, SETTINGS) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
-                )}
-              >
-                <FontAwesomeIcon icon={faWrench} />
-              </button>
-              <Tooltip>{t('sidebar.settings')}</Tooltip>
+              <Focusable>
+                <button
+                  type="button"
+                  data-testid="nav-settings"
+                  aria-label={t('sidebar.settings')}
+                  onClick={() => {
+                    closeFlyout();
+                    navigation(SETTINGS);
+                  }}
+                  className={cn(
+                    'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable w-full min-h-9',
+                    isPathActive(pathInfo, SETTINGS) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
+                  )}
+                >
+                  <FontAwesomeIcon icon={faWrench} />
+                </button>
+              </Focusable>
+              <Tooltip placement="right">{t('sidebar.settings')}</Tooltip>
             </TooltipTrigger>
           ) : null}
           <TooltipTrigger delay={0} closeDelay={0}>
-            <NavLink
-              to={CLOCK}
-              data-testid="nav-clock"
-              aria-label={t('sidebar.clock')}
-              onClick={() => closeFlyout()}
-              className={cn(
-                'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable w-full min-h-9 no-underline text-foreground',
-                isPathActive(pathInfo, CLOCK) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
-              )}
-            >
-              <FontAwesomeIcon icon={faUser} />
-            </NavLink>
-            <Tooltip>{t('sidebar.clock')}</Tooltip>
+            <Focusable>
+              <NavLink
+                to={CLOCK}
+                data-testid="nav-clock"
+                aria-label={t('sidebar.clock')}
+                onClick={() => closeFlyout()}
+                className={cn(
+                  'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable w-full min-h-9 no-underline text-foreground',
+                  isPathActive(pathInfo, CLOCK) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
+                )}
+              >
+                <FontAwesomeIcon icon={faUser} />
+              </NavLink>
+            </Focusable>
+            <Tooltip placement="right">{t('sidebar.clock')}</Tooltip>
           </TooltipTrigger>
         </div>
         <div className="flex flex-col items-center gap-0.5">

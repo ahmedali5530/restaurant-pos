@@ -18,6 +18,7 @@ import {HrAdjustments} from "@/components/hr/adjustments/index.tsx";
 import {HrDocuments} from "@/components/hr/documents/index.tsx";
 import {HrPerformance} from "@/components/hr/performance/index.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
 
 /** Stable permission codes stored in user roles — not translated labels. */
@@ -72,6 +73,7 @@ export const HrScreen = () => {
       <DocumentTitle parts={[active?.title, tNav("sidebar.hr")]} />
       <div data-testid="hr-page">
         <div className="card">
+          <CardPageTitle>{active?.title}</CardPageTitle>
           <div data-testid={`hr-panel-${selectedKey}`}>{active?.component}</div>
         </div>
       </div>

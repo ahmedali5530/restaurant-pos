@@ -16,6 +16,8 @@ import { transformValue } from "@/lib/utils.ts";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
+import {useSecurity} from "@/hooks/useSecurity.ts";
+import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -52,6 +54,8 @@ export const PrinterForm = ({
   open, onClose, data
 }: Props) => {
   const { t } = useTranslation(['admin', 'common', 'validation', 'toast']);
+  const { protectFormSubmit } = useSecurity();
+  const saveModule = data?.id ? 'admin.printers.update' : 'admin.printers.create';
 
   const closeModal = () => {
     onClose();
@@ -156,7 +160,10 @@ export const PrinterForm = ({
         open={open}
         onClose={closeModal}
       >
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={protectFormSubmit(handleSubmit(onSubmit), {
+          module: saveModule,
+          description: getAccessRuleChildLabel(saveModule),
+        })}>
           <div className="flex gap-3 mb-3 flex-col">
             <div className="flex-1">
               <InputField name="name" control={control} label={t('columns.name')} autoFocus error={errors?.name?.message}/>

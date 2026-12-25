@@ -22,6 +22,7 @@ import {BuffetMenus} from "@/components/inventory/buffet/menus/index.tsx";
 import {BuffetSessions} from "@/components/inventory/buffet/sessions/index.tsx";
 import {InventoryUnits} from "@/components/inventory/units/index.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
 import {useDB} from "@/api/db/db.ts";
 import {ensureInventoryUomCatalog} from "@/lib/inventory/uom.catalog.ts";
@@ -93,6 +94,7 @@ export const Inventory = () => {
       <DocumentTitle parts={[active?.title, tNav('sidebar.inventory')]} />
       <div data-testid="inventory-page">
         <div className="card">
+          <CardPageTitle>{active?.title}</CardPageTitle>
           <div data-testid={`inventory-panel-${selectedKey}`}>
             {active?.component}
           </div>

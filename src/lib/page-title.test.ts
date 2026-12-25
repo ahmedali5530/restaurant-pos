@@ -17,7 +17,7 @@ describe('resolvePageTitle', () => {
     expect(resolvePageTitle('/reports/sales-dashboard', t)).toBeNull();
   });
 
-  it('omits the shell title on operational screens', () => {
+  it('omits the card title on operational screens', () => {
     const untitled = [
       '/quick',
       '/orders',

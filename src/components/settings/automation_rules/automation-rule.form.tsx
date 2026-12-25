@@ -37,6 +37,8 @@ import type { AssistantDbClient } from "@/lib/ai/assistant-agent.ts";
 import { AiMarkdown } from "@/components/reports/ai/ai.markdown.tsx";
 import { fetchChannelConfig } from "@/lib/notifications/channel.client.ts";
 import { AUTOMATION_EVENT_NAMES } from "@/lib/notifications/automation-events.ts";
+import { useSecurity } from "@/hooks/useSecurity.ts";
+import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
 
 type Option = { label: string; value: string };
 
@@ -77,6 +79,8 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
   const db = useDB();
   const [{ user }] = useAtom(appPage);
   const allowedModules = useAllowedModules(user);
+  const { protectFormSubmit } = useSecurity();
+  const saveModule = data?.id ? "admin.automation_rules.update" : "admin.automation_rules.create";
   const usersHook = useApi<SettingsData<User>>(Tables.users, ["deleted_at = none"], ["first_name asc"], 0, 200, ["user_role"]);
   const rolesHook = useApi<SettingsData<UserRole>>(Tables.user_roles, ["deleted_at = none"], ["name asc"], 0, 100, []);
   const [checkedPrompt, setCheckedPrompt] = useState<string | null>(null);
@@ -341,7 +345,10 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
 
   return (
     <Modal open={open} onClose={onClose} title={data ? t("automationRules.update", { name: data.name }) : t("automationRules.create")}>
-      <form className="flex flex-col gap-4" onSubmit={handleSubmit(save)}>
+      <form className="flex flex-col gap-4" onSubmit={protectFormSubmit(handleSubmit(save), {
+        module: saveModule,
+        description: getAccessRuleChildLabel(saveModule),
+      })}>
         <InputField name="name" control={control} label={t("columns.name")} error={errors?.name?.message as string}/>
         <div>
           <Controller

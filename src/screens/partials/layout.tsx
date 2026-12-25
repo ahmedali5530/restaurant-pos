@@ -1,12 +1,10 @@
 import {createContext, PropsWithChildren, useContext, useEffect, useMemo, useState} from "react";
 import {Outlet, useLocation, useSearchParams} from "react-router";
 import {useAtomValue} from "jotai";
-import {useTranslation} from "react-i18next";
-import i18n from "@/lib/i18n.ts";
 import {Sidebar} from "@/screens/partials/sidebar.tsx";
 import {cn} from "@/lib/utils.ts";
 import {appState} from "@/store/jotai.ts";
-import {isBareChromePath, resolvePageTitle, usesShellPadding} from "@/lib/page-title.ts";
+import {isBareChromePath, usesShellPadding} from "@/lib/page-title.ts";
 import {DELIVERY, MENU, ORDER_DISPLAY} from "@/routes/posr.ts";
 import {normalizePath} from "@/routes/section-pages.ts";
 
@@ -16,7 +14,6 @@ interface Props extends PropsWithChildren {
   containerClassName?: string
   showSidebar?: boolean
   padded?: boolean
-  pageTitle?: string | null
 }
 
 type LayoutChromeValue = {
@@ -40,7 +37,7 @@ const OVERFLOW_HIDDEN_PATHS = new Set([
 ]);
 
 export const Layout = ({
-  showSidebar = true, padded = false, pageTitle = null, ...props
+  showSidebar = true, padded = false, ...props
 }: Props) => {
   return (
     <div className={
@@ -63,14 +60,6 @@ export const Layout = ({
             props.containerClassName
           )
         }>
-          {pageTitle ? (
-            <h1
-              data-testid="page-title"
-              className="mb-3 shrink-0 text-sm font-semibold text-muted truncate"
-            >
-              {pageTitle}
-            </h1>
-          ) : null}
           <div className="flex-1 min-h-0">
             {props.children}
           </div>
@@ -80,33 +69,13 @@ export const Layout = ({
   );
 };
 
-/** Persistent rail, flyout, padding, and page title around in-app routes. */
+/** Persistent rail, flyout, and padding around in-app routes. */
 export const AppShell = () => {
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const state = useAtomValue(appState);
-  const {t} = useTranslation([
-    'navigation',
-    'inventory',
-    'admin',
-    'delivery',
-    'accounts',
-    'hr',
-    'integrations',
-  ]);
   const [orderDisplaySidebar, setOrderDisplaySidebar] = useState(false);
 
-  useEffect(() => {
-    void i18n.loadNamespaces([
-      'navigation',
-      'inventory',
-      'admin',
-      'delivery',
-      'accounts',
-      'hr',
-      'integrations',
-    ]);
-  }, []);
   const path = normalizePath(location.pathname);
   const docsTableless = searchParams.get('docs_tableless') === '1';
   const menuOrdering = path === MENU && !docsTableless && state.showFloor !== true && state.showPersons !== true;
@@ -144,7 +113,6 @@ export const AppShell = () => {
         showSidebar={showSidebar}
         overflowHidden={overflowHidden || printOrReport}
         padded={!bareChrome && usesShellPadding(path)}
-        pageTitle={bareChrome ? null : resolvePageTitle(path, t)}
         containerClassName={cn(
           menuOrdering && 'overflow-hidden',
           path === ORDER_DISPLAY && 'overflow-hidden',

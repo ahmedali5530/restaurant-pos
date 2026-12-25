@@ -23,6 +23,7 @@ import { AdminExtras } from "@/components/settings/extras";
 import { AdminCoupons } from "@/components/settings/coupons";
 import {useTranslation} from 'react-i18next';
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
 
 /** Build-time module ids (VITE_APP_MODULES / _EXCLUDE). qr_ordering is independent of tables. */
@@ -94,6 +95,7 @@ export const Admin = () => {
       <DocumentTitle parts={[active?.title, tNav('sidebar.manage')]} />
       <div data-testid="admin-page">
         <div className="card">
+          <CardPageTitle>{active?.title}</CardPageTitle>
           <div data-testid={`admin-panel-${selectedKey}`}>
             {active?.component}
           </div>

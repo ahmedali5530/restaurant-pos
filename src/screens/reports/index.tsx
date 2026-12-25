@@ -262,8 +262,8 @@ export const Reports = () => {
       <div className="grid grid-cols-9 gap-5" data-testid="reports-page">
         <div className="col-span-2">
           <div className="card" data-testid="reports-categories">
-            <h1 className="text-xl text-muted">{t('page.title')}</h1>
-            <div className="pt-5">
+            <h2 className="text-xl font-semibold mb-5">{t('page.title')}</h2>
+            <div>
               <ul>
                 {reportCategories.map((category) => (
                   <li
@@ -289,8 +289,8 @@ export const Reports = () => {
         </div>
         <div className="col-span-2">
           <div className="card" data-testid="reports-subreports">
-            <h1 className="text-xl text-muted">{t('page.subReports')}</h1>
-            <div className="pt-5">
+            <h2 className="text-xl font-semibold mb-5">{t('page.subReports')}</h2>
+            <div>
               <ul>
                 {subReports.map((entry) => (
                   <li
@@ -319,12 +319,12 @@ export const Reports = () => {
         </div>
         <div className="col-span-5">
           <div className="card" data-testid="reports-filters">
-            <h1 className="text-xl">
+            <h2 className="text-xl font-semibold mb-5">
               {selectedCategoryId && selectedReportKey ? (
-                <span className="text-muted">{selectedCategoryTitle} <FontAwesomeIcon icon={faChevronRight} size="xs" /> {selectedReportLabel}</span>
+                <span>{selectedCategoryTitle} <FontAwesomeIcon icon={faChevronRight} size="xs" /> {selectedReportLabel}</span>
               ) : t('page.reportFilters')}
-            </h1>
-            <div className="pt-5">
+            </h2>
+            <div>
               {filter && filter}
             </div>
           </div>

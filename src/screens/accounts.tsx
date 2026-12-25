@@ -12,6 +12,7 @@ import {CashFlow} from "@/components/accounts/cash.flow.tsx";
 import {CustomerStatement} from "@/components/accounts/customer.statement.tsx";
 import {SupplierStatement} from "@/components/accounts/supplier.statement.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
 
 /** Stable permission codes stored in user roles — not translated labels. */
@@ -54,6 +55,7 @@ export const AccountsScreen = () => {
       <DocumentTitle parts={[active?.title, tNav('sidebar.accounts')]} />
       <div data-testid="accounts-page">
         <div className="card">
+          <CardPageTitle>{active?.title}</CardPageTitle>
           <div data-testid={`accounts-panel-${selectedKey}`}>
             {active?.component}
           </div>

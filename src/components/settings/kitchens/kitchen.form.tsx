@@ -27,6 +27,8 @@ import { ensureLocationForKitchen } from "@/lib/inventory/location.service.ts";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
+import {useSecurity} from "@/hooks/useSecurity.ts";
+import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -49,6 +51,7 @@ export const KitchenForm = ({
   open, onClose, data
 }: Props) => {
   const { t } = useTranslation(['admin', 'common', 'validation', 'toast']);
+  const { protectAction } = useSecurity();
 
   const [dishSearch, setDishSearch] = useState("");
 
@@ -345,7 +348,12 @@ export const KitchenForm = ({
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPrintersModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => {
+                protectAction(() => setPrintersModal(true), {
+                  module: 'admin.printers.create',
+                  description: getAccessRuleChildLabel('admin.printers.create'),
+                });
+              }}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
             </div>
             <div className="flex-1">
               <Controller

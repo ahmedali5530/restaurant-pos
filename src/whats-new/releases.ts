@@ -8,6 +8,17 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-25',
+    title: 'Page titles inside cards',
+    items: [
+      'Manage, Inventory, HR, Accounts, and Integrations now show the current page title inside the page card.',
+      'Reports cards use the same title style as Settings.',
+      'Mini sidebar icons show their names on hover. Flyout items keep their labels without extra tooltips.',
+      'Saving WhatsApp settings no longer fails with an authentication error.',
+      'Printer and automation rule changes now require the matching Manage permission, including saves from the form and Kashif.',
+    ],
+  },
+  {
+    date: '2026-12-25',
     title: 'Shared cards on section screens',
     items: [
       'Manage, Inventory, HR, Accounts, Integrations, Reports, and Tips now use the same rounded, padded cards as Settings.',

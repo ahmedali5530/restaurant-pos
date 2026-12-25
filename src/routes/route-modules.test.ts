@@ -15,6 +15,8 @@ describe('resolveRouteModule', () => {
     expect(resolveRouteModule('/admin')).toBe('admin');
     expect(resolveRouteModule('/admin/users')).toBe('admin.users');
     expect(resolveRouteModule('/admin/dishes')).toBe('admin.dishes');
+    expect(resolveRouteModule('/admin/printers')).toBe('admin.printers');
+    expect(resolveRouteModule('/admin/automation_rules')).toBe('admin.automation_rules');
     expect(resolveRouteModule('/inventory')).toBe('inventory');
     expect(resolveRouteModule('/inventory/items')).toBe('inventory.items');
     expect(resolveRouteModule('/delivery/areas')).toBe('delivery.areas');

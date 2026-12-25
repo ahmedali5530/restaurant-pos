@@ -118,7 +118,7 @@ const SECTION_PAGE_TITLES: Record<SectionId, Record<string, TitleRef>> = {
   },
 };
 
-/** Screens whose content already identifies the page, so the shell title is omitted. */
+/** Screens whose content already identifies the page, so no card title is shown. */
 const UNTITLED_PATHS = new Set([
   QUICK,
   ORDERS,
@@ -157,7 +157,7 @@ export const isUntitledChromePath = (pathname: string): boolean => {
 const translateTitle = (t: TFunction, ref: TitleRef): string =>
   String(t(ref.key, {ns: ref.ns}));
 
-/** Visible in-app heading for section screens. Operational screens stay untitled. */
+/** Visible card heading for section screens. Operational screens stay untitled. */
 export const resolvePageTitle = (pathname: string, t: TFunction): string | null => {
   const path = normalizePath(pathname);
   if (isUntitledChromePath(path)) return null;

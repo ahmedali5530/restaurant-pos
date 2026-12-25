@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { AvailableProviderEntry } from '@/integrations/core/integration-manager.ts';
 import { DocumentTitle } from '@/components/common/document-title.tsx';
+import { CardPageTitle } from '@/components/common/card.page.title.tsx';
 import { filterPagesByBuildModule, firstPageKey } from '@/lib/build-modules.ts';
 import { INTEGRATIONS, sectionChildPath } from '@/routes/posr.ts';
 
@@ -143,6 +144,7 @@ export const IntegrationsScreen = () => {
       <DocumentTitle parts={[pages[selectedKey as keyof typeof pages]?.title, tNav('sidebar.integrations')]} />
       <div data-testid="integrations-page">
         <div className="card">
+          <CardPageTitle>{pages[selectedKey as keyof typeof pages]?.title}</CardPageTitle>
           {selectedKey === 'providers' && (
             <div data-testid="integrations-panel-providers">
               <ProvidersPanel

@@ -8,6 +8,10 @@
  * Authenticate through connect() so the SDK can renew the session when the
  * access token expires or the socket reconnects. Explicit signin() disables
  * that renewal path and later queries run as anonymous.
+ *
+ * A cached session can still look connected after SurrealDB restarts or the
+ * token is rejected. Queries that fail with InvalidAuth drop the cache and
+ * retry once on a fresh session.
  */
 
 const DB_URL = process.env.SURREAL_URL || 'ws://localhost:8000/rpc';
@@ -48,6 +52,22 @@ function clientIsUsable(client) {
   return Boolean(client?.isConnected && client?.accessToken);
 }
 
+function isSurrealAuthError(err) {
+  if (!err) return false;
+  const message = String(err.message || err).toLowerCase();
+  const kind = String(
+    err.kind ||
+    err.details?.kind ||
+    err.details?.details?.kind ||
+    ''
+  ).toLowerCase();
+  return (
+    kind.includes('auth') ||
+    message.includes('problem with authentication') ||
+    message.includes('invalidauth')
+  );
+}
+
 async function closeClient(client) {
   if (!client) return;
   try {
@@ -68,20 +88,50 @@ async function dropCachedClient() {
   }
 }
 
+function attachAuthRetry(client) {
+  if (client.__authRetryAttached) return client;
+  const originalQuery = client.query.bind(client);
+  client.query = async (...args) => {
+    try {
+      return await originalQuery(...args);
+    } catch (err) {
+      if (!isSurrealAuthError(err) || client.__retriedAuth) throw err;
+      client.__retriedAuth = true;
+      await dropCachedClient();
+      const fresh = await getClient();
+      if (fresh === client) throw err;
+      return fresh.query(...args);
+    }
+  };
+  client.__authRetryAttached = true;
+  return client;
+}
+
 async function createClient() {
   const client = new Surreal();
-  await withTimeout(
-    client.connect(DB_URL, {
-      namespace: DB_NS,
-      database: DB_NAME,
-      authentication: {
-        username: DB_USER,
-        password: DB_PASS,
-      },
-    }),
-    CONNECT_TIMEOUT_MS,
-    `SurrealDB connect (${DB_URL})`
-  );
+  try {
+    await withTimeout(
+      client.connect(DB_URL, {
+        namespace: DB_NS,
+        database: DB_NAME,
+        authentication: {
+          username: DB_USER,
+          password: DB_PASS,
+        },
+      }),
+      CONNECT_TIMEOUT_MS,
+      `SurrealDB connect (${DB_URL})`
+    );
+
+    await withTimeout(
+      client.query('RETURN true'),
+      CONNECT_TIMEOUT_MS,
+      'SurrealDB auth check'
+    );
+  } catch (err) {
+    await closeClient(client);
+    throw err;
+  }
 
   client.subscribe('auth', (tokens) => {
     if (!tokens && clientPromise) {
@@ -94,7 +144,7 @@ async function createClient() {
     }
   });
 
-  return client;
+  return attachAuthRetry(client);
 }
 
 async function getClient() {
@@ -118,4 +168,4 @@ async function getClient() {
   return clientPromise;
 }
 
-module.exports = { getClient };
+module.exports = { getClient, isSurrealAuthError };
