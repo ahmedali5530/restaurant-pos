@@ -32,7 +32,7 @@ import {Kitchen} from "@/api/model/kitchen.ts";
 import {WorkflowForm} from "@/components/settings/workflows/workflow.form.tsx";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 
-import { withCurrency } from "@/lib/utils.ts";
+import { withCurrency, toRecordId } from "@/lib/utils.ts";
 import {
   applyAvailabilityLocally,
   applyModifierAvailabilityLocally,
@@ -58,6 +58,9 @@ import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
 import {toStockLine} from "@/lib/inventory/unit.convert.ts";
 import {QuantityUomFields} from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
+import {fetchNextDishPriority, isBlankPriority} from "@/lib/menu-priority.ts";
+import {normalizeHexColor} from "@/lib/menu-tile-style.ts";
+import {toUint8Array} from "@/utils/files.ts";
 
 const inventoryItemOptionLabel = (item: InventoryItem) =>
   item.uom ? `${item.name} (${item.uom})` : item.name;
@@ -89,7 +92,15 @@ const validationSchema = yup.object({
     )
     .min(0, i18n.t('forms.greaterThanOrEqualZero'))
     .optional(),
-  priority: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
+  priority: yup
+    .number()
+    .nullable()
+    .transform((value, originalValue) =>
+      originalValue === "" || originalValue === null || originalValue === undefined ? null : value,
+    )
+    .typeError(i18n.t('validation:mustBeNumber')),
+  color: yup.string().nullable().optional(),
+  background: yup.string().nullable().optional(),
   // position: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
   price: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
   cost: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
@@ -142,6 +153,7 @@ export const DishForm = ({
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [photoData, setPhotoData] = useState<ArrayBuffer | null>(null);
+  const priorityTouched = React.useRef(false);
 
   const [workflowOption, setWorkflowOption] = useState<{ label: string; value: string } | null>(null);
   const [workflowStages, setWorkflowStages] = useState<any[]>([]);
@@ -170,6 +182,13 @@ export const DishForm = ({
       setWorkflowOption(null);
       setWorkflowStages([]);
       setStageOverrides({});
+      priorityTouched.current = false;
+      reset({
+        priority: null,
+        color: "",
+        background: "",
+        categories: [],
+      });
       return;
     }
     let cancelled = false;
@@ -184,6 +203,8 @@ export const DishForm = ({
         available_qty: src.available_qty ?? null,
         barcodes: Array.isArray(src.barcodes) ? src.barcodes.map(String) : [],
         barcode: src.barcode ?? '',
+        color: src.color ?? '',
+        background: src.background ?? '',
         categories: (src.categories || data.categories || []).map((item: any) => ({
           label: item.name,
           value: item.id
@@ -194,7 +215,24 @@ export const DishForm = ({
 
       setPhotoFile(null);
       setPhotoData(null);
-      if (src.photo || data.photo) {
+      const dishPhotoId = src.dish_photo || data.dish_photo;
+      if (dishPhotoId) {
+        try {
+          const [photo] = await db.query(`SELECT * FROM ONLY $id`, {
+            id: toRecordId(
+              String(dishPhotoId).includes(":") ? String(dishPhotoId) : `document:${dishPhotoId}`,
+            ),
+          });
+          const row = Array.isArray(photo) ? photo[0] : photo;
+          if (row?.content != null) {
+            const bytes = toUint8Array(row.content);
+            const mimeType = detectMimeType(bytes, row.type ? String(row.type) : "image/png");
+            setPhotoPreview(URL.createObjectURL(new Blob([bytes as BlobPart], {type: mimeType})));
+          }
+        } catch {
+          // fall through to legacy bytes
+        }
+      } else if (src.photo || data.photo) {
         const buffer = src.photo || data.photo;
         const mimeType = detectMimeType(buffer, "image/png");
         const blob = new Blob([buffer], {type: mimeType});
@@ -407,6 +445,25 @@ export const DishForm = ({
     resolver: yupResolver(validationSchema)
   });
 
+  const watchedCategories = useWatch({control, name: "categories"});
+  const watchedCategoryKey = Array.isArray(watchedCategories)
+    ? watchedCategories.map((item: any) => String(item?.value ?? item ?? "")).join("|")
+    : "";
+
+  useEffect(() => {
+    if (!open || data?.id || priorityTouched.current) return;
+    if (!watchedCategoryKey) return;
+    let cancelled = false;
+    void fetchNextDishPriority(db, watchedCategories).then((next) => {
+      if (cancelled || priorityTouched.current) return;
+      setValue("priority", next, {shouldDirty: false, shouldValidate: true});
+    }).catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- never put db in hook deps
+  }, [open, data?.id, watchedCategoryKey, setValue]);
+
   const {
     fields: modifierGroupFields,
     append, remove, replace
@@ -436,12 +493,21 @@ export const DishForm = ({
         return;
       }
 
+      let nextPriority = isBlankPriority(values.priority)
+        ? await fetchNextDishPriority(db, values.categories)
+        : parseInt(values.priority);
+      if (!Number.isFinite(nextPriority)) {
+        nextPriority = await fetchNextDishPriority(db, values.categories);
+      }
+
       const formData = {
         ...values,
         // position: parseInt(values.position),
-        priority: parseInt(values.priority),
+        priority: nextPriority,
         price: parseFloat(values.price),
         cost: roundInventory(parseFloat(values.cost)),
+        color: normalizeHexColor(values.color),
+        background: normalizeHexColor(values.background),
         categories: values?.categories?.map(item => new StringRecordId(item.value.toString()))
       };
 
@@ -495,6 +561,8 @@ export const DishForm = ({
         priority: formData.priority,
         price: formData.price,
         cost: formData.cost,
+        color: formData.color,
+        background: formData.background,
         categories: formData.categories,
         workflow: workflowOption?.value ? new StringRecordId(workflowOption.value) : null,
         stage_overrides: workflowOption?.value ? overridesPayload : null,
@@ -511,6 +579,8 @@ export const DishForm = ({
           cost: formData.cost,
           number: formData.number,
           priority: formData.priority,
+          color: formData.color,
+          background: formData.background,
           workflow: dishData.workflow,
           stage_overrides: dishData.stage_overrides,
         },
@@ -800,10 +870,44 @@ export const DishForm = ({
                 render={({field}) => (
                   <Input
                     value={field.value}
-                    onChange={field.onChange}
                     type="number"
                     label={t('columns.priority')}
                     error={errors?.priority?.message}
+                    onChange={(event) => {
+                      priorityTouched.current = true;
+                      field.onChange(event);
+                    }}
+                  />
+                )}
+              />
+            </div>
+          </div>
+
+          <div className="flex gap-3 mb-3">
+            <div className="flex-1">
+              <Controller
+                name="background"
+                control={control}
+                render={({field}) => (
+                  <Input
+                    type="color"
+                    label={t('forms.backgroundColor')}
+                    value={normalizeHexColor(field.value) ?? '#ffffff'}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
+            </div>
+            <div className="flex-1">
+              <Controller
+                name="color"
+                control={control}
+                render={({field}) => (
+                  <Input
+                    type="color"
+                    label={t('forms.fontColor')}
+                    value={normalizeHexColor(field.value) ?? '#404040'}
+                    onChange={field.onChange}
                   />
                 )}
               />

@@ -4,8 +4,9 @@ import {Tables} from "@/api/db/tables.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {DishForm} from "@/components/settings/dishes/dish.form.tsx";
-import {faArrowsRotate, faPencil, faPhotoFilm, faPlus, faEye, faSitemap} from "@fortawesome/free-solid-svg-icons";
+import {faArrowsRotate, faPencil, faPhotoFilm, faPlus, faEye, faSitemap, faPalette} from "@fortawesome/free-solid-svg-icons";
 import {MenuTreeModal} from "@/components/settings/menu_tree/menu-tree.modal.tsx";
+import {MenuDesignerModal} from "@/components/settings/menu_designer/menu-designer.modal.tsx";
 import {toast} from "sonner";
 import {syncAllDishRecipeCosts} from "@/lib/inventory/dish.recipe.cost.ts";
 import {createColumnHelper, RowSelectionState} from "@tanstack/react-table";
@@ -60,6 +61,7 @@ export const AdminDishes = () => {
   });
   const [syncingCosts, setSyncingCosts] = useState(false);
   const [menuTreeModal, setMenuTreeModal] = useState(false);
+  const [menuDesignerModal, setMenuDesignerModal] = useState(false);
 
   const smartImportConfig = useMemo(
     () => createDishImportConfig({db, t}),
@@ -331,6 +333,15 @@ export const AdminDishes = () => {
           >
             {t('buttons.menuTree', {defaultValue: 'Menu tree'})}
           </Button>,
+          <Button
+            key="menu-designer"
+            variant="secondary"
+            icon={faPalette}
+            onClick={() => setMenuDesignerModal(true)}
+            data-testid="admin-menu-designer"
+          >
+            {t('buttons.menuDesigner', {defaultValue: 'Menu designer'})}
+          </Button>,
           <DeleteConfirm
             key="sync-dish-costs"
             title={t('confirm.syncDishCostsTitle', {defaultValue: 'Update dish costs'})}
@@ -555,6 +566,14 @@ export const AdminDishes = () => {
         <MenuTreeModal
           open={menuTreeModal}
           onClose={() => setMenuTreeModal(false)}
+        />
+      )}
+
+      {menuDesignerModal && (
+        <MenuDesignerModal
+          open={menuDesignerModal}
+          onClose={() => setMenuDesignerModal(false)}
+          onSaved={() => loadHook.fetchData()}
         />
       )}
 

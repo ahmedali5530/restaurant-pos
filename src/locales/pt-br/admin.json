@@ -177,7 +177,8 @@
     "syncDishCosts": "Atualizar custos a partir dos itens",
     "menuTree": "Árvore do cardápio",
     "automationRule": "Regra de automação",
-    "customer": "Cliente"
+    "customer": "Cliente",
+    "menuDesigner": "Designer de cardápio"
   },
   "delete": {
     "dish": "Excluir item {{name}}",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "O e-mail não está configurado",
     "smsRequired": "SMS não está configurado",
     "whatsappRequired": "WhatsApp não está configurado"
+  },
+  "menuDesigner": {
+    "title": "Designer de cardápio",
+    "dragHint": "Arraste categorias e pratos para alterar a ordem.",
+    "loading": "Carregando cardápio…",
+    "empty": "Nenhum prato nesta categoria.",
+    "uncategorized": "Sem categoria",
+    "selectHint": "Selecione uma categoria ou prato para alterar a aparência.",
+    "categoryStyle": "Categoria",
+    "dishStyle": "Prato",
+    "clearColors": "Usar cores do tema",
+    "photoLocked": "A foto só pode ser alterada no catálogo compartilhado ou em um prato da filial.",
+    "saved": "Layout do cardápio salvo",
+    "unsavedTitle": "Descartar alterações do cardápio?",
+    "unsavedMessage": "Há alterações de layout ou estilo não salvas."
   }
 }

@@ -177,7 +177,8 @@
     "syncDishCosts": "Kosten aus Artikeln aktualisieren",
     "menuTree": "Menübaum",
     "automationRule": "Automatisierungsregel",
-    "customer": "Kunde"
+    "customer": "Kunde",
+    "menuDesigner": "Menüdesigner"
   },
   "delete": {
     "dish": "Artikel {{name}} löschen",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "E-Mail ist nicht konfiguriert",
     "smsRequired": "SMS ist nicht konfiguriert",
     "whatsappRequired": "WhatsApp ist nicht konfiguriert"
+  },
+  "menuDesigner": {
+    "title": "Menüdesigner",
+    "dragHint": "Kategorien und Gerichte ziehen, um die Reihenfolge zu ändern.",
+    "loading": "Menü wird geladen…",
+    "empty": "Keine Gerichte in dieser Kategorie.",
+    "uncategorized": "Ohne Kategorie",
+    "selectHint": "Wählen Sie eine Kategorie oder ein Gericht, um das Aussehen zu ändern.",
+    "categoryStyle": "Kategorie",
+    "dishStyle": "Gericht",
+    "clearColors": "Themenfarben verwenden",
+    "photoLocked": "Das Foto kann nur im gemeinsamen Katalog oder bei einem filial eigenen Gericht geändert werden.",
+    "saved": "Menülayout gespeichert",
+    "unsavedTitle": "Menüänderungen verwerfen?",
+    "unsavedMessage": "Es gibt ungespeicherte Änderungen an Layout oder Stil."
   }
 }

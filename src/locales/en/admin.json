@@ -240,7 +240,8 @@
     "syncDishCosts": "Update costs from items",
     "menuTree": "Menu tree",
     "automationRule": "Automation rule",
-    "customer": "Customer"
+    "customer": "Customer",
+    "menuDesigner": "Menu designer"
   },
   "delete": {
     "dish": "Delete item {{name}}",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "Email is not configured",
     "smsRequired": "SMS is not configured",
     "whatsappRequired": "WhatsApp is not configured"
+  },
+  "menuDesigner": {
+    "title": "Menu designer",
+    "dragHint": "Drag categories and dishes to change their order.",
+    "loading": "Loading menu…",
+    "empty": "No dishes in this category.",
+    "uncategorized": "Uncategorized",
+    "selectHint": "Select a category or dish to change its look.",
+    "categoryStyle": "Category",
+    "dishStyle": "Dish",
+    "clearColors": "Use theme colors",
+    "photoLocked": "Photo can only be changed on the shared catalog or a branch-owned dish.",
+    "saved": "Menu layout saved",
+    "unsavedTitle": "Discard menu changes?",
+    "unsavedMessage": "You have unsaved menu layout or style changes."
   }
 }

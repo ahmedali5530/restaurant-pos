@@ -18,6 +18,8 @@ const CATALOG_OVERRIDEABLE_FIELDS = {
     'position',
     'allow_half',
     'allow_service_charges',
+    'color',
+    'background',
     'deleted_at',
   ],
   category: ['priority', 'show_in_menu', 'color', 'background', 'deleted_at'],

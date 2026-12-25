@@ -14,6 +14,7 @@ import {toRecordId} from "@/lib/utils.ts";
 import {recordIdToString} from "@/api/reports/shared/records.ts";
 import {fetchNextSequentialNumber} from "@/utils/recordNumbers.ts";
 import {isSizeLikeModifierGroupName} from "@/components/settings/dishes/dish-modifiers.import.config.ts";
+import {fetchNextDishPriority} from "@/lib/menu-priority.ts";
 
 const SIZE_CODE_NAMES: Record<string, string> = {
   S: "Small",
@@ -695,7 +696,6 @@ export function createSmartMenuImportConfig({
         createDefaults: {
           price: 0,
           cost: 0,
-          priority: 0,
           categories: [],
         },
       },
@@ -797,12 +797,13 @@ export function createSmartMenuImportConfig({
       }
       if (field.name === "modifier") {
         const number = await ensureNumber(null);
+        const priority = await fetchNextDishPriority(createDb, []);
         const created = await createDb.create?.(Tables.dishes, {
           name: label,
           number,
           price: 0,
           cost: 0,
-          priority: 0,
+          priority,
           categories: [],
         });
         const row = Array.isArray(created) ? created[0] : created;
@@ -941,12 +942,13 @@ async function importDishRow({
     categories.push(requireRefId(categoryRef, t("toast:admin.invalidCategories")));
   }
 
+  const priority = await fetchNextDishPriority(db, categories);
   const created = await db.create?.(Tables.dishes, {
     name,
     number,
     price: 0,
     cost: 0,
-    priority: 0,
+    priority,
     categories,
   });
   const row = Array.isArray(created) ? created[0] : created;
@@ -984,12 +986,13 @@ async function ensureOptionDishId({
   }
 
   const number = await allocateUniqueDishNumber(db, ensureNumber, null);
+  const priority = await fetchNextDishPriority(db, []);
   const created = await db.create?.(Tables.dishes, {
     name: optionName,
     number,
     price: 0,
     cost: 0,
-    priority: 0,
+    priority,
     categories: [],
   });
   const row = Array.isArray(created) ? created[0] : created;

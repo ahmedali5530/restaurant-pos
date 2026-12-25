@@ -8,6 +8,15 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-25',
+    title: 'Visual menu designer',
+    items: [
+      'Manage → Dishes includes a Menu designer button that opens a full-screen POS-style layout: drag categories and dishes to set order, and set colors, backgrounds, and photos.',
+      'Menu and Quick Order show the category and dish colors saved in the designer.',
+      'New dishes get the next priority in their category automatically, including AI import when priority is left blank.',
+    ],
+  },
+  {
+    date: '2026-12-25',
     title: 'Page titles inside cards',
     items: [
       'Manage, Inventory, HR, Accounts, and Integrations now show the current page title inside the page card.',
@@ -25,6 +34,7 @@ export const RELEASES: ReleaseNotes[] = [
       'The WhatsApp inbox fills the Loyalty screen. Staff can take a chat and reply, block a contact, view or add the customer, and see unread counts and message times.',
       'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
       'The on-screen keyboard now opens only on Menu, Quick order, Orders, and Kitchen. Back-office screens use the regular keyboard.',
+      'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
     ],
   },
   {

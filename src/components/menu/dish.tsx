@@ -33,6 +33,7 @@ import {
 } from "@/lib/dish-availability.ts";
 import {toast} from "sonner";
 import {useTranslation} from "react-i18next";
+import {menuTileStyle} from "@/lib/menu-tile-style.ts";
 
 const dishImageCache = new Map<string, string>();
 
@@ -411,7 +412,8 @@ export const MenuDish = ({
             blocked && "cursor-not-allowed",
           )}
           style={{
-            '--padding': '0'
+            '--padding': '0',
+            ...menuTileStyle(liveItem),
           } as any}
         >
           <div
@@ -438,7 +440,8 @@ export const MenuDish = ({
                 className="bg-neutral-900 text-warning rounded-full border-2 border-warning py-1 px-3 text-sm font-bold">{withCurrency(price)}</span>
             </span>
             <h6 className="text-ellipsis line-clamp-2 flex-shrink flex-grow-0 text-pretty text-foreground"
-                title={item.name}>
+                title={item.name}
+                style={liveItem.color ? {color: liveItem.color} : undefined}>
               {item.name}
             </h6>
             {blocked && (
