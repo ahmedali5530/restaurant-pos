@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-25',
+    title: 'Shared cards on section screens',
+    items: [
+      'Manage, Inventory, HR, Accounts, Integrations, Reports, and Tips now use the same rounded, padded cards as Settings.',
+      'List tables stay inside one page card, and compact tiles keep a denser padding so KPIs remain easy to scan.',
+    ],
+  },
+  {
     date: '2026-12-24',
     title: 'Faster overlays and consistent labels and cards',
     items: [

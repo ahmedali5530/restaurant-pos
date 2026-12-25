@@ -220,31 +220,31 @@ export const KitchenReconciliationReport = () => {
     <ReportsLayout title={t("titles.kitchenReconciliation")} subtitle={subtitle}>
       <div className="space-y-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t("labels.kitchenReconciliationCount")}</p>
             <p className="text-2xl font-bold text-foreground">
               {formatInventoryNumber(summary.reconciliationCount)}
             </p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t("labels.kitchenReconciliationVerified")}</p>
             <p className="text-2xl font-bold text-foreground">
               {formatInventoryNumber(summary.verifiedCount)}
             </p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t("labels.kitchenReconciliationDraft")}</p>
             <p className="text-2xl font-bold text-foreground">
               {formatInventoryNumber(summary.draftCount)}
             </p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t("labels.kitchenReconciliationMissed")}</p>
             <p className="text-2xl font-bold text-foreground">
               {formatInventoryNumber(summary.missedCount)}
             </p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">{t("labels.kitchenReconciliationTotalVariance")}</p>
             <p className="text-2xl font-bold text-foreground">
               {formatInventoryNumber(summary.totalVariance)}

@@ -319,7 +319,7 @@ export const AiReport = () => {
               </div>
             )}
             {response && (
-              <div className="rounded-lg border border-border bg-surface p-4 text-foreground">
+              <div className="card text-foreground">
                 <AiMarkdown orderRefs={orderRefs}>{response}</AiMarkdown>
               </div>
             )}

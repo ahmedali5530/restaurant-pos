@@ -4,7 +4,6 @@ import type {SaleVsConsumptionReportData} from "@/components/reports/sale-vs-con
 import {
   kpiValueClass,
   profitClass,
-  sectionCardClass,
 } from "@/components/reports/sale-vs-consumption/format.ts";
 import {cn} from "@/lib/utils.ts";
 
@@ -19,7 +18,7 @@ const Kpi = ({
   hint?: string;
   valueClassName?: string;
 }) => (
-  <div className={cn(sectionCardClass, "px-4 py-3")}>
+  <div className="card-dense">
     <div className="text-xs font-medium text-muted">{label}</div>
     <div className={cn(kpiValueClass, "mt-1", valueClassName)}>{value}</div>
     {hint ? <div className="mt-1 text-xs text-muted">{hint}</div> : null}

@@ -93,7 +93,7 @@ export const Admin = () => {
     <>
       <DocumentTitle parts={[active?.title, tNav('sidebar.manage')]} />
       <div data-testid="admin-page">
-        <div className="bg-surface-elevated shadow">
+        <div className="card">
           <div data-testid={`admin-panel-${selectedKey}`}>
             {active?.component}
           </div>

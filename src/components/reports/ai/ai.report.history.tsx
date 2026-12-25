@@ -38,7 +38,7 @@ export const AiReportHistory = ({onSelect}: AiReportHistoryProps) => {
   };
 
   return (
-    <div className="rounded-lg border border-border bg-surface print:hidden w-full">
+    <div className="card p-0 overflow-hidden print:hidden w-full">
       <button
         type="button"
         onClick={handleToggle}

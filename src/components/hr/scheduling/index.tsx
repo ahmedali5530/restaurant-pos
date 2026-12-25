@@ -414,7 +414,7 @@ export const HrScheduling = () => {
   };
 
   return (
-    <div className="p-2 space-y-4">
+    <div className="space-y-4">
       <div className="flex flex-wrap gap-2 px-2">
         <Button variant="primary" active={subTab === "schedules"} data-testid="hr-scheduling-tab-schedules" onClick={() => setSubTab("schedules")}>
           {t("tabs.scheduling")}

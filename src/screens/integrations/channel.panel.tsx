@@ -611,7 +611,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
         <Button variant="primary" isLoading={saving} onClick={save}>{t(`channel.${channel}.save`)}</Button>
       </div>
       {channel === "whatsapp" && provider === "web" && config?.configured && (
-        <div className="mt-4 space-y-3 rounded-lg border border-border p-4">
+        <div className="card-nested mt-4 space-y-3">
           <p className="text-sm font-medium">
             {t("channel.webStatus")}: {t(`channel.webStatuses.${session?.status || "disconnected"}`, {
               defaultValue: session?.status || "disconnected",
@@ -645,7 +645,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
       </div>
       {channel === "whatsapp" && (
         <div className="mt-6 space-y-4">
-          <div className="rounded-lg border border-border p-4" data-testid="whatsapp-conversations">
+          <div className="card-nested" data-testid="whatsapp-conversations">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-medium">{t("inbound.conversations")}</p>

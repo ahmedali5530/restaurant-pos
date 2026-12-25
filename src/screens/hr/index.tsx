@@ -71,7 +71,7 @@ export const HrScreen = () => {
     <>
       <DocumentTitle parts={[active?.title, tNav("sidebar.hr")]} />
       <div data-testid="hr-page">
-        <div className="bg-surface-elevated shadow">
+        <div className="card">
           <div data-testid={`hr-panel-${selectedKey}`}>{active?.component}</div>
         </div>
       </div>

@@ -15,7 +15,7 @@ export const AiToolsUsed = ({toolsUsed}: AiToolsUsedProps) => {
   }
 
   return (
-    <div className="rounded-lg border border-border bg-surface print:hidden">
+    <div className="card p-0 overflow-hidden print:hidden">
       <button
         type="button"
         onClick={() => setOpen(prev => !prev)}

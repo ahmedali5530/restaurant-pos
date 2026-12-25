@@ -28,7 +28,7 @@ export const rowHighlightClass = (opts: {
 };
 
 export const sectionCardClass =
-  "overflow-hidden rounded-lg border border-border bg-surface-elevated";
+  "card p-0 overflow-hidden";
 
 export const kpiValueClass = cn(
   "text-lg font-semibold tabular-nums text-foreground",

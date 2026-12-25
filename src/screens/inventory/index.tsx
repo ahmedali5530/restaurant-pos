@@ -92,7 +92,7 @@ export const Inventory = () => {
     <>
       <DocumentTitle parts={[active?.title, tNav('sidebar.inventory')]} />
       <div data-testid="inventory-page">
-        <div className="bg-surface-elevated shadow">
+        <div className="card">
           <div data-testid={`inventory-panel-${selectedKey}`}>
             {active?.component}
           </div>

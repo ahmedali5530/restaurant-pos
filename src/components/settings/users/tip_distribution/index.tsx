@@ -125,8 +125,8 @@ export const AdminTipDistribution = () => {
   };
 
   return (
-    <div className="p-3 grid grid-cols-2 gap-5">
-      <div className="shadow p-4 rounded bg-surface-elevated">
+    <div className="grid grid-cols-2 gap-5">
+      <div className="card">
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold">{t('forms.byRoles')}</h3>
           <Button
@@ -199,7 +199,7 @@ export const AdminTipDistribution = () => {
         </div>
       </div>
 
-      <div className="shadow p-4 rounded bg-surface-elevated">
+      <div className="card">
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold">{t('forms.specificUsers')}</h3>
           <Button

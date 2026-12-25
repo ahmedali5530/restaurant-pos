@@ -113,16 +113,18 @@ textarea {
   @apply block text-sm font-medium text-foreground mb-1;
 }
 
-.card {
-  @apply bg-surface-elevated rounded-lg p-5 shadow;
-}
+@layer components {
+  .card {
+    @apply bg-surface-elevated rounded-lg p-5 shadow;
+  }
 
-.card-dense {
-  @apply bg-surface-elevated rounded-lg p-3 shadow;
-}
+  .card-dense {
+    @apply bg-surface-elevated rounded-lg p-3 shadow;
+  }
 
-.card-nested {
-  @apply bg-surface-elevated rounded-lg p-3 border border-border;
+  .card-nested {
+    @apply bg-surface-elevated rounded-lg p-3 border border-border;
+  }
 }
 
 

@@ -186,7 +186,7 @@ export function CatalogPublishPanel() {
 
   if (!hasAccess) {
     return (
-      <div className="p-6 text-center text-muted" data-testid="catalog-publish-no-access">
+      <div className="text-center text-muted" data-testid="catalog-publish-no-access">
         {t('admin:catalogPublish.noAccess')}
       </div>
     );
@@ -194,15 +194,15 @@ export function CatalogPublishPanel() {
 
   if (loading) {
     return (
-      <div className="p-6 text-center text-muted" data-testid="catalog-publish-loading">
+      <div className="text-center text-muted" data-testid="catalog-publish-loading">
         {t('admin:catalogPublish.loading')}
       </div>
     );
   }
 
   return (
-    <div className="p-4 space-y-8" data-testid="catalog-publish-panel">
-      <section className="space-y-3" data-testid="catalog-publish-branches">
+    <div className="space-y-5" data-testid="catalog-publish-panel">
+      <section className="card space-y-3" data-testid="catalog-publish-branches">
         <h2 className="text-lg font-semibold text-foreground">{t('admin:catalogPublish.branchesTitle')}</h2>
         <p className="text-sm text-muted">{t('admin:catalogPublish.branchesHelp')}</p>
 
@@ -292,7 +292,7 @@ export function CatalogPublishPanel() {
         </div>
       </section>
 
-      <section className="space-y-3" data-testid="catalog-publish-form">
+      <section className="card space-y-3" data-testid="catalog-publish-form">
         <h2 className="text-lg font-semibold text-foreground">{t('admin:catalogPublish.publishTitle')}</h2>
         <p className="text-sm text-muted">{t('admin:catalogPublish.publishHelp')}</p>
 
@@ -396,7 +396,7 @@ export function CatalogPublishPanel() {
         />
       </section>
 
-      <section className="space-y-3" data-testid="catalog-publish-history">
+      <section className="card space-y-3" data-testid="catalog-publish-history">
         <h2 className="text-lg font-semibold text-foreground">{t('admin:catalogPublish.historyTitle')}</h2>
         <div className="overflow-x-auto border border-border rounded">
           <table className="min-w-full text-sm">

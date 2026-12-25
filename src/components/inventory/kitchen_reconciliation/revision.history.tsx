@@ -91,7 +91,7 @@ export const RevisionHistory = ({revisions, items = []}: Props) => {
 
   return (
     <>
-      <div className="rounded-xl border border-border bg-surface-elevated p-4">
+      <div className="card">
         <h3 className="mb-3 text-lg font-semibold">{t("kitchenReconciliation.revisionHistory")}</h3>
         <ul className="max-h-48 space-y-1 overflow-y-auto text-sm">
           {revisions.map((rev) => {

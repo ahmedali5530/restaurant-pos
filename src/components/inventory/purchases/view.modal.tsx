@@ -87,7 +87,7 @@ export const InventoryPurchaseViewModal = ({open, purchase, onClose}: Props) => 
           <InventoryInvoice doc={invoiceDoc} />
 
           {viewPurchase.cost_allocation_snapshot?.summary && (
-            <div className="bg-surface-elevated rounded-xl shadow border border-border p-4 text-sm space-y-1">
+            <div className="card text-sm space-y-1">
               <div className="text-sm font-semibold text-foreground mb-2">
                 {t("totals.finalInventoryValue")}
               </div>
@@ -125,7 +125,7 @@ export const InventoryPurchaseViewModal = ({open, purchase, onClose}: Props) => 
           )}
 
           {viewPurchase.items?.some((item) => item.final_unit_cost != null) && (
-            <div className="bg-surface-elevated rounded-xl shadow border border-border p-4">
+            <div className="card">
               <div className="text-sm font-semibold text-foreground mb-3">
                 {t("totals.finalUnitCost")}
               </div>
