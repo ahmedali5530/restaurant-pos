@@ -149,7 +149,12 @@ async function loadConversation(id, db) {
   return rows[0] || null;
 }
 
-async function upsertConversation({ phone, body, customerName, now }, db) {
+function unreadCountOf(row) {
+  const count = Number(row && row.unread_count);
+  return Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+}
+
+async function upsertConversation({ phone, body, customerName, now, direction }, db) {
   const client = await resolveDb(db);
   const customer = await matchCustomerByPhone(phone, client);
   const existing = await findConversationByPhone(phone, client);
@@ -157,6 +162,7 @@ async function upsertConversation({ phone, body, customerName, now }, db) {
   const profileName = String(customerName || '').trim();
   const nextName = matchedName || profileName || (existing && existing.customer_name) || null;
   const preview = previewOf(body);
+  const inbound = direction === 'in';
 
   if (!existing) {
     const created = rowsOf(await client.query(
@@ -169,6 +175,9 @@ async function upsertConversation({ phone, body, customerName, now }, db) {
           last_message_at: now,
           last_preview: preview,
           created_at: now,
+          unread_count: inbound ? 1 : 0,
+          blocked: false,
+          agent_taken: false,
         }),
       },
     ));
@@ -179,6 +188,7 @@ async function upsertConversation({ phone, body, customerName, now }, db) {
     last_message_at: now,
     last_preview: preview,
   };
+  if (inbound) merge.unread_count = unreadCountOf(existing) + 1;
   if (nextName) merge.customer_name = nextName;
   if (customer?.id && !existing.customer) merge.customer = customer.id;
   await client.query(`UPDATE $id MERGE $data`, { id: existing.id, data: merge });
@@ -224,6 +234,7 @@ async function recordDirectionalMessage(direction, input = {}, db) {
     body,
     customerName: input.customerName,
     now,
+    direction,
   }, db);
 
   try {
@@ -281,6 +292,63 @@ async function listMessages(conversationId, options = {}, db) {
   ));
 }
 
+async function requireConversation(id, db) {
+  const conversation = await loadConversation(id, db);
+  if (!conversation) throw httpError('Conversation not found', 404);
+  return conversation;
+}
+
+async function mergeConversation(id, data, db) {
+  const conversation = await requireConversation(id, db);
+  const client = await resolveDb(db);
+  await client.query(`UPDATE $id MERGE $data`, { id: conversation.id, data });
+  return loadConversation(id, client);
+}
+
+async function markConversationRead(id, db) {
+  return mergeConversation(id, {
+    unread_count: 0,
+    last_read_at: new Date(),
+  }, db);
+}
+
+async function setConversationBlocked(id, blocked, db) {
+  return mergeConversation(id, { blocked: Boolean(blocked) }, db);
+}
+
+async function setConversationTaken(id, { taken, takenBy } = {}, db) {
+  const now = new Date();
+  if (taken) {
+    return mergeConversation(id, {
+      agent_taken: true,
+      taken_by: String(takenBy || '').trim() || 'Staff',
+      taken_at: now,
+    }, db);
+  }
+  return mergeConversation(id, {
+    agent_taken: false,
+    taken_by: null,
+    taken_at: null,
+  }, db);
+}
+
+async function attachConversationCustomer(id, customerId, db) {
+  const rawCustomer = recordRawId(customerId);
+  if (!rawCustomer) throw httpError('Customer id is required', 400);
+  const client = await resolveDb(db);
+  const customers = rowsOf(await client.query(
+    `SELECT id, name, phone FROM customer WHERE id = type::record('customer', $raw) LIMIT 1`,
+    { raw: rawCustomer },
+  ));
+  const customer = customers[0];
+  if (!customer) throw httpError('Customer not found', 404);
+  const name = String(customer.name || '').trim() || null;
+  return mergeConversation(id, {
+    customer: customer.id,
+    customer_name: name,
+  }, db);
+}
+
 module.exports = {
   normalizeWhatsappPhone,
   phonesMatch,
@@ -293,4 +361,10 @@ module.exports = {
   listConversations,
   getConversation,
   listMessages,
+  recordRawId,
+  markConversationRead,
+  setConversationBlocked,
+  setConversationTaken,
+  attachConversationCustomer,
+  unreadCountOf,
 };

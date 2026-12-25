@@ -19,7 +19,9 @@
     "saved": "Client enregistré",
     "saveFailed": "Impossible d'enregistrer le client",
     "attachFailed": "Impossible d'associer le client à cette commande",
-    "removeFailed": "Impossible de retirer le client de cette commande"
+    "removeFailed": "Impossible de retirer le client de cette commande",
+    "email": "E-mail",
+    "empty": "Aucun client enregistré pour le moment"
   },
   "filters": {
     "status": "Sélectionner le statut de commande",

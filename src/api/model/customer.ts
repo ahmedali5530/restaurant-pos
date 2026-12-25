@@ -5,7 +5,7 @@ export interface Customer extends ID, Name{
   email?: string
   lat?: number
   lng?: number
-  phone?: number
+  phone?: string | number
   secondary_address?: string
   postal_code?: number
   points?: number

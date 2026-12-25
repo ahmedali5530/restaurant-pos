@@ -141,7 +141,9 @@
     "loginTaken": "Un autre utilisateur utilise déjà cet identifiant/PIN — choisissez-en un autre.",
     "passwordTaken": "Un autre utilisateur utilise déjà ce mot de passe — choisissez-en un autre.",
     "dishCostsSynced": "Coûts mis à jour pour {{dishes}} plat(s) à partir de {{items}} article(s) d'inventaire",
-    "barcodeInUse": "Le code-barres {{code}} est déjà utilisé par {{name}}"
+    "barcodeInUse": "Le code-barres {{code}} est déjà utilisé par {{name}}",
+    "customerSaved": "Client {{name}} enregistré",
+    "customerSaveFailed": "Impossible d'enregistrer le client"
   },
   "settingsDelete": {
     "deactivated": "{{entity}} est utilisé et a été désactivé.",

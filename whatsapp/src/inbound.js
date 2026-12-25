@@ -13,6 +13,12 @@ function log(message, extra) {
   }
 }
 
+function errorText(err) {
+  if (!err) return 'unknown error';
+  if (typeof err === 'string') return err;
+  return err.message || String(err);
+}
+
 function messageId(message) {
   if (!message || !message.id) return '';
   if (typeof message.id === 'string') return message.id;
@@ -28,6 +34,14 @@ function isStatusJid(jid) {
   return value === 'status@broadcast' || value.endsWith('@broadcast');
 }
 
+function digitsFromJid(jid) {
+  return String(jid || '')
+    .replace(/@c\.us$/i, '')
+    .replace(/@s\.whatsapp\.net$/i, '')
+    .replace(/@lid$/i, '')
+    .replace(/\D/g, '');
+}
+
 function inboundPayloadFromMessage(message) {
   if (!message || message.fromMe) return null;
   if (message.isStatus) return null;
@@ -38,9 +52,25 @@ function inboundPayloadFromMessage(message) {
   if (!body) return null;
   const id = messageId(message);
   if (!id) return null;
-  const from = fromJid.replace(/@c\.us$/i, '').replace(/@s\.whatsapp\.net$/i, '');
+  const from = digitsFromJid(fromJid);
   if (!from) return null;
-  return { from, body, id };
+  return { from, body, id, chatId: fromJid };
+}
+
+async function resolveInboundPhone(message, payload) {
+  const chatId = String((payload && payload.chatId) || (message && message.from) || '');
+  if (!chatId.endsWith('@lid')) return payload;
+  const client = message && message.client;
+  if (!client || typeof client.getContactLidAndPhone !== 'function') return payload;
+  try {
+    const mapped = await client.getContactLidAndPhone([chatId]);
+    const phoneJid = mapped && mapped[0] && mapped[0].pn;
+    const phone = digitsFromJid(phoneJid);
+    if (phone) return { ...payload, from: phone };
+  } catch (err) {
+    log('lid phone lookup failed', errorText(err));
+  }
+  return payload;
 }
 
 function isLanApiUrl(value) {
@@ -100,16 +130,20 @@ async function handleInboundMessage(message, fetchImpl = fetch) {
   const payload = inboundPayloadFromMessage(message);
   if (!payload) return { skipped: true };
   try {
-    return await postInboundToApi(payload, fetchImpl);
+    const resolved = await resolveInboundPhone(message, payload);
+    return await postInboundToApi(resolved, fetchImpl);
   } catch (err) {
-    log('inbound forward failed', err.message);
-    return { ok: false, error: err.message };
+    log('inbound forward failed', errorText(err));
+    return { ok: false, error: errorText(err) };
   }
 }
 
 module.exports = {
   inboundPayloadFromMessage,
+  resolveInboundPhone,
   isLanApiUrl,
   postInboundToApi,
   handleInboundMessage,
+  digitsFromJid,
+  errorText,
 };

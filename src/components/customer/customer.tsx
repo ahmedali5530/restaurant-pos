@@ -10,6 +10,8 @@ import {useTranslation} from "react-i18next";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import { terminalSyncService } from "@/infrastructure/sync/sync-service.ts";
 import { toast } from "sonner";
+import {useDB} from "@/api/db/db.ts";
+import {Tables} from "@/api/db/tables.ts";
 
 export interface Props {
   onAttach?: () => void;
@@ -20,6 +22,7 @@ export const Customers = ({
   onRemove,
 }: Props) => {
   const [state, setState] = useAtom(appState);
+  const db = useDB();
   const {t} = useTranslation(["orders", "common"]);
   const [busy, setBusy] = useState(false);
   /** Form draft — separate from attached order customer until save/attach. */
@@ -28,13 +31,26 @@ export const Customers = ({
   const [search, setSearch] = useState("");
   const [customers, setCustomers] = useState<Customer[]>([]);
   const loadCustomers = async (query: string) => {
-    if(query.trim().length === 0){
-      setCustomers([]);
-      return;
+    const limit = query.trim() ? 50 : 200;
+    let list = await posStore.searchCustomers(query, limit) as Customer[];
+    try {
+      const [rows] = await db.query(`SELECT * FROM ${Tables.customers} ORDER BY name`);
+      const needle = query.trim().toLowerCase();
+      const remote = (Array.isArray(rows) ? rows : []) as Customer[];
+      const matched = remote
+        .filter((row) => {
+          if (!needle) return true;
+          const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''}`.toLowerCase();
+          return hay.includes(needle);
+        })
+        .slice(0, limit);
+      if (matched.length > 0 || list.length === 0) {
+        list = matched;
+      }
+    } catch (error) {
+      console.error('Failed to load registered customers', error);
     }
-
-    const list = await posStore.searchCustomers(query, 10);
-    setCustomers(list as Customer[]);
+    setCustomers(list);
   }
 
   useEffect(() => {
@@ -193,7 +209,7 @@ export const Customers = ({
 
   return (
     <>
-      <div className="grid grid-cols-3 items-end gap-3 mb-3">
+      <div className="grid grid-cols-2 items-end gap-3 mb-3">
         <div>
           <Input
             label={t("customer.name")}
@@ -207,12 +223,23 @@ export const Customers = ({
         </div>
         <div>
           <Input
-            type="number"
             label={t("customer.phone")}
             value={draft?.phone ?? ''}
             onChange={(event) => setDraft((prev) => ({
               ...prev,
-              phone: event.target.value === '' ? undefined : Number(event.target.value)
+              phone: event.target.value.trim() === '' ? undefined : event.target.value
+            }))}
+            enableKeyboard
+          />
+        </div>
+        <div>
+          <Input
+            type="email"
+            label={t("customer.email")}
+            value={draft?.email ?? ''}
+            onChange={(event) => setDraft((prev) => ({
+              ...prev,
+              email: event.target.value
             }))}
             enableKeyboard
           />
@@ -284,6 +311,11 @@ export const Customers = ({
             </tr>
           </thead>
           <tbody>
+          {customers.length === 0 && (
+            <tr>
+              <td colSpan={7} className="text-muted">{t("customer.empty")}</td>
+            </tr>
+          )}
           {customers.map(item => (
             <tr key={String(item.id ?? `${item.name}-${item.phone}`)}>
               <td>

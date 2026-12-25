@@ -26,6 +26,7 @@ const SECTION_TITLES: Record<SectionId, TitleRef> = {
   accounts: {ns: 'navigation', key: 'sidebar.accounts'},
   hr: {ns: 'navigation', key: 'sidebar.hr'},
   integrations: {ns: 'navigation', key: 'sidebar.integrations'},
+  loyalty: {ns: 'navigation', key: 'sidebar.loyalty'},
 };
 
 const SECTION_PAGE_TITLES: Record<SectionId, Record<string, TitleRef>> = {
@@ -115,6 +116,10 @@ const SECTION_PAGE_TITLES: Record<SectionId, Record<string, TitleRef>> = {
     configuration: {ns: 'integrations', key: 'tabs.configuration'},
     health: {ns: 'integrations', key: 'tabs.health'},
     queue: {ns: 'integrations', key: 'tabs.queue'},
+  },
+  loyalty: {
+    customers: {ns: 'loyalty', key: 'tabs.customers'},
+    whatsapp: {ns: 'loyalty', key: 'tabs.whatsapp'},
   },
 };
 

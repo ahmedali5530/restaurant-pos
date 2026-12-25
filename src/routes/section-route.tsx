@@ -1,17 +1,31 @@
 import type {ComponentType, LazyExoticComponent} from 'react';
 import {Navigate, useParams} from 'react-router';
+import {useAtomValue} from 'jotai';
 import {NotFound} from '@/screens/not-found.tsx';
 import {sectionChildPath} from '@/routes/posr.ts';
+import {appPage} from '@/store/jotai.ts';
+import {getUserModules, moduleMatchCandidates} from '@/lib/access.rules.ts';
 import {
+  enabledSectionPages,
   firstEnabledSectionPage,
   isSectionPageEnabled,
   SECTION_DEFS,
   type SectionId,
 } from '@/routes/section-pages.ts';
 
+const userCanOpenModule = (user: unknown, moduleId: string) => {
+  const roles = getUserModules(user as any);
+  return moduleMatchCandidates(moduleId).some((candidate) => roles.includes(candidate));
+};
+
 export const SectionIndexRedirect = ({sectionId}: {sectionId: SectionId}) => {
   const section = SECTION_DEFS[sectionId];
-  const first = firstEnabledSectionPage(section);
+  const {user} = useAtomValue(appPage);
+  const pages = enabledSectionPages(section);
+  const allowed = sectionId === 'loyalty'
+    ? pages.find((key) => userCanOpenModule(user, section.pages[key].module))
+    : undefined;
+  const first = allowed ?? firstEnabledSectionPage(section);
   if (!first) {
     return <NotFound/>;
   }

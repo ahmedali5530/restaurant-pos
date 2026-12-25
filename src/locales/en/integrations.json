@@ -238,7 +238,7 @@
   },
   "inbound": {
     "title": "Inbound auto-reply",
-    "help": "When enabled, customer WhatsApp messages are stored and POSR can reply with greeting, menu, hours, or help.",
+    "help": "When enabled, customer WhatsApp messages are stored and POSR can reply with greeting, menu, hours, dish orders, or help.",
     "enabled": "Enable inbound auto-reply",
     "greeting": "Greeting text",
     "hours": "Hours text",
@@ -247,7 +247,7 @@
     "webhookUrl": "Webhook URL",
     "webhookHelp": "Paste this URL into the {{provider}} console so customer messages reach POSR.",
     "conversations": "Conversations",
-    "conversationsHelp": "Read-only list of stored WhatsApp chats.",
+    "conversationsHelp": "Read-only list of stored WhatsApp chats and dish orders.",
     "empty": "No WhatsApp conversations yet.",
     "select": "Select a conversation to read the thread.",
     "refresh": "Refresh",

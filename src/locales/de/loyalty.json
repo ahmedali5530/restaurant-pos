@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Kunden",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Name",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "address": "Adresse",
+    "actions": "Aktionen"
+  },
+  "buttons": {
+    "customer": "Kunde"
+  },
+  "forms": {
+    "createCustomer": "Neuen Kunden erstellen",
+    "updateCustomer": "{{name}} aktualisieren"
+  },
+  "whatsapp": {
+    "help": "Übernehmen Sie einen Chat, um als Mitarbeiter zu antworten. Die Auto-Antwort pausiert, solange die Unterhaltung übernommen ist.",
+    "empty": "Noch keine WhatsApp-Unterhaltungen.",
+    "select": "Wählen Sie eine Unterhaltung, um den Verlauf zu lesen.",
+    "refresh": "Aktualisieren",
+    "loading": "Unterhaltungen werden geladen…",
+    "unknownCustomer": "Unbekannter Kunde",
+    "inboundMessage": "Kunde",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "WhatsApp-Unterhaltungen konnten nicht geladen werden",
+    "notConfigured": "WhatsApp ist noch nicht eingerichtet. Koppeln Sie den Kanal und legen Sie die Auto-Antwort unter Integrationen fest.",
+    "openIntegrations": "WhatsApp-Einstellungen öffnen",
+    "unread": "{{count}} ungelesen",
+    "blocked": "Blockiert",
+    "takenBy": "Übernommen von {{name}}",
+    "staff": "Mitarbeiter",
+    "botActive": "Auto-Antwort ist aktiv",
+    "take": "Unterhaltung übernehmen",
+    "release": "Zurück zur Auto-Antwort",
+    "takeHint": "Übernehmen Sie diese Unterhaltung, um als Mitarbeiter zu antworten.",
+    "blockedHint": "Dieser Kontakt ist blockiert. Heben Sie die Sperre auf, um zu antworten.",
+    "replyPlaceholder": "Antwort schreiben",
+    "send": "Senden",
+    "viewCustomer": "Kunde anzeigen",
+    "addCustomer": "Kunde hinzufügen",
+    "block": "Blockieren",
+    "unblock": "Freigeben",
+    "blockConfirm": "Diesen Kontakt blockieren? Auto-Antwort und Mitarbeiterantworten stoppen, bis die Sperre aufgehoben wird.",
+    "cancel": "Abbrechen",
+    "customerMissing": "Für diesen Chat ist kein passender Kunde gespeichert.",
+    "customerAttachFailed": "Kunde gespeichert, der Chat konnte aber nicht verknüpft werden.",
+    "blockFailed": "Sperrstatus konnte nicht aktualisiert werden",
+    "takeFailed": "Zuständigkeit für diese Unterhaltung konnte nicht aktualisiert werden",
+    "sendFailed": "Antwort konnte nicht gesendet werden"
+  }
+}

@@ -301,5 +301,25 @@
         "merchant_id": "Prijs van 1 XNO in POS-valuta"
       }
     }
+  },
+  "inbound": {
+    "title": "Inkomend automatisch antwoord",
+    "help": "Indien ingeschakeld worden WhatsApp-berichten van klanten bewaard en kan POSR antwoorden met begroeting, menu, openingstijden, gerechtbestellingen of hulp.",
+    "enabled": "Inkomend automatisch antwoord inschakelen",
+    "greeting": "Begroetingstekst",
+    "hours": "Openingstijden-tekst",
+    "helpText": "Helptekst",
+    "customProvider": "Inkomend WhatsApp vereist de provider Web, Meta of Twilio. Custom is alleen verzenden.",
+    "webhookUrl": "Webhook-URL",
+    "webhookHelp": "Plak deze URL in de {{provider}}-console zodat klantberichten POSR bereiken.",
+    "conversations": "Gesprekken",
+    "conversationsHelp": "Alleen-lezen lijst van opgeslagen WhatsApp-chats en gerechtbestellingen.",
+    "empty": "Nog geen WhatsApp-gesprekken.",
+    "select": "Selecteer een gesprek om de thread te lezen.",
+    "refresh": "Vernieuwen",
+    "unknownCustomer": "Onbekende klant",
+    "inboundMessage": "Klant",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "WhatsApp-gesprekken konden niet worden geladen"
   }
 }

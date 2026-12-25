@@ -26,7 +26,8 @@
     "securityAlerts": "Sicherheitswarnungen",
     "catalogPublish": "Katalog veröffentlichen",
     "availability": "Verfügbarkeit",
-    "automationRules": "Automatisierungsregeln"
+    "automationRules": "Automatisierungsregeln",
+    "customers": "Kunden"
   },
   "columns": {
     "photo": "Foto",
@@ -112,7 +113,8 @@
     "askQuantity": "Menge abfragen",
     "email": "E-Mail",
     "phone": "Telefon",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Adresse"
   },
   "entities": {
     "dish": "Gericht",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "KI-Import Menüstruktur",
     "syncDishCosts": "Kosten aus Artikeln aktualisieren",
     "menuTree": "Menübaum",
-    "automationRule": "Automatisierungsregel"
+    "automationRule": "Automatisierungsregel",
+    "customer": "Kunde"
   },
   "delete": {
     "dish": "Artikel {{name}} löschen",
@@ -496,7 +499,9 @@
     "layoutY": "Layout Y",
     "selectEnabledGateway": "Aktiviertes Gateway auswählen",
     "noEnabledPaymentGateways": "Aktivieren und konfigurieren Sie zuerst ein Zahlungsgateway unter Integrationen.",
-    "configureGatewayInIntegrations": "Gateway-Modus und Zugangsdaten werden unter Integrationen konfiguriert."
+    "configureGatewayInIntegrations": "Gateway-Modus und Zugangsdaten werden unter Integrationen konfiguriert.",
+    "createCustomer": "Neuen Kunden erstellen",
+    "updateCustomer": "{{name}} aktualisieren"
   },
   "dishView": {
     "detailsTitle": "Gerichtdetails",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Integrationen"
+      },
+      "loyalty": {
+        "label": "Treue"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Automatisierungsregeln erstellen",
       "admin.automation_rules.update": "Automatisierungsregeln aktualisieren",
       "admin.automation_rules.delete": "Automatisierungsregeln löschen",
-      "admin.automation_rules.run": "Automatisierungsregeln ausführen"
+      "admin.automation_rules.run": "Automatisierungsregeln ausführen",
+      "loyalty": "Treue",
+      "loyalty.customers": "Kunden",
+      "loyalty.customers.create": "Kunden erstellen",
+      "loyalty.customers.update": "Kunden aktualisieren",
+      "loyalty.whatsapp": "WhatsApp-Unterhaltungen"
     }
   },
   "discountEngine": {

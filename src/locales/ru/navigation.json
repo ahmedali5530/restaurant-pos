@@ -17,7 +17,8 @@
     "hr": "HR",
     "integrations": "Интеграции",
     "requiresApproval": "Требуется одобрение руководителя",
-    "quickOrder": "Быстрый заказ"
+    "quickOrder": "Быстрый заказ",
+    "loyalty": "Лояльность"
   },
   "flyout": {
     "search": "Поиск",
@@ -40,7 +41,8 @@
     "Accounts": "Бухгалтерия",
     "Settings": "Настройки",
     "HR": "Кадры",
-    "Integrations": "Интеграции"
+    "Integrations": "Интеграции",
+    "Loyalty": "Лояльность"
   },
   "authenticateToAccess": "Пройдите аутентификацию для доступа к {{module}}"
 }

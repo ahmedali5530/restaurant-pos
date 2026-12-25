@@ -1,5 +1,5 @@
 import type {ComponentType, LazyExoticComponent} from "react";
-import {Route, Routes} from "react-router";
+import {Navigate, Route, Routes} from "react-router";
 import {Login} from "@/screens/login.tsx";
 import {LicenseScreen} from "@/screens/license.tsx";
 import {NotFound} from "@/screens/not-found.tsx";
@@ -83,6 +83,8 @@ import {
   SETTINGS,
   INTEGRATIONS,
   INTEGRATIONS_PAGE,
+  LOYALTY,
+  LOYALTY_PAGE,
   SUMMARY,
   TIP_DISTRIBUTION, ACCOUNTS, ACCOUNTS_PAGE,
 } from "@/routes/posr.ts";
@@ -97,6 +99,7 @@ import {
   Delivery,
   HrScreen,
   IntegrationsScreen,
+  LoyaltyScreen,
   Inventory,
   KitchenScreen,
   LaborAttendanceReport,
@@ -171,7 +174,7 @@ function gatedSection(
   Comp: LazyExoticComponent<ComponentType<any>> | null,
   base: string,
   pagePath: string,
-  sectionId: 'delivery' | 'inventory' | 'admin' | 'accounts' | 'hr' | 'integrations',
+  sectionId: 'delivery' | 'inventory' | 'admin' | 'accounts' | 'hr' | 'integrations' | 'loyalty',
 ) {
   if (!enabled || !Comp) return null;
   return [
@@ -201,9 +204,11 @@ export const AppRoutes = () => (
           {gated(__BUILD_MODULE_order_display__, OrderDisplayScreen, ORDER_DISPLAY)}
           {gated(__BUILD_MODULE_quick__, QuickOrder, QUICK)}
           {gatedSection(__BUILD_MODULE_delivery__, Delivery, DELIVERY, DELIVERY_PAGE, 'delivery')}
+          <Route path="/admin/customers" element={<Navigate to="/loyalty/customers" replace />} />
           {gatedSection(__BUILD_MODULE_admin__, Admin, ADMIN, ADMIN_PAGE, 'admin')}
           {gated(__BUILD_MODULE_settings__, Settings, SETTINGS)}
           {gatedSection(__BUILD_MODULE_integrations__, IntegrationsScreen, INTEGRATIONS, INTEGRATIONS_PAGE, 'integrations')}
+          {gatedSection(__BUILD_MODULE_loyalty__, LoyaltyScreen, LOYALTY, LOYALTY_PAGE, 'loyalty')}
           {gated(__BUILD_MODULE_inventory__, InventoryDocumentPrintPage, INVENTORY_PRINT)}
           {gatedSection(__BUILD_MODULE_inventory__, Inventory, INVENTORY, INVENTORY_PAGE, 'inventory')}
           {gatedSection(__BUILD_MODULE_hr__, HrScreen, HR, HR_PAGE, 'hr')}

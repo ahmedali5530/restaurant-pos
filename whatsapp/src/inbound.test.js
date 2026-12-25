@@ -10,6 +10,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
   inboundPayloadFromMessage,
+  resolveInboundPhone,
   isLanApiUrl,
   postInboundToApi,
 } = require('./inbound');
@@ -22,8 +23,28 @@ test('forwards a customer text message as { from, body, id }', () => {
       body: ' MENU ',
       id: { _serialized: 'false_15551212@c.us_ABC' },
     }),
-    { from: '15551212', body: 'MENU', id: 'false_15551212@c.us_ABC' },
+    { from: '15551212', body: 'MENU', id: 'false_15551212@c.us_ABC', chatId: '15551212@c.us' },
   );
+});
+
+test('maps a WhatsApp privacy LID to the customer phone number', async () => {
+  const payload = inboundPayloadFromMessage({
+    fromMe: false,
+    from: '109876543210987@lid',
+    body: 'hello',
+    id: { _serialized: 'false_109876543210987@lid_ABC' },
+  });
+  assert.equal(payload.from, '109876543210987');
+  const resolved = await resolveInboundPhone(
+    {
+      from: '109876543210987@lid',
+      client: {
+        getContactLidAndPhone: async () => [{ lid: '109876543210987@lid', pn: '923001234567@c.us' }],
+      },
+    },
+    payload,
+  );
+  assert.equal(resolved.from, '923001234567');
 });
 
 test('ignores fromMe, groups, status, and empty bodies', () => {

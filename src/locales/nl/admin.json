@@ -26,7 +26,8 @@
     "securityAlerts": "Beveiligingsmeldingen",
     "catalogPublish": "Catalogus publiceren",
     "availability": "Beschikbaarheid",
-    "automationRules": "Automatiseringsregels"
+    "automationRules": "Automatiseringsregels",
+    "customers": "Klanten"
   },
   "columns": {
     "photo": "Foto",
@@ -112,7 +113,8 @@
     "askQuantity": "Vraag aantal",
     "email": "E-mail",
     "phone": "Telefoon",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Adres"
   },
   "entities": {
     "dish": "Gerecht",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "AI-import menustructuur",
     "syncDishCosts": "Kosten bijwerken vanuit artikelen",
     "menuTree": "Menuboom",
-    "automationRule": "Automatiseringsregel"
+    "automationRule": "Automatiseringsregel",
+    "customer": "Klant"
   },
   "delete": {
     "dish": "Artikel {{name}} verwijderen",
@@ -496,7 +499,9 @@
     "layoutY": "Layout Y",
     "selectEnabledGateway": "Selecteer een ingeschakelde gateway",
     "noEnabledPaymentGateways": "Schakel eerst een betaalgateway in en configureer die onder Integraties.",
-    "configureGatewayInIntegrations": "Gatewaymodus en inloggegevens worden geconfigureerd onder Integraties."
+    "configureGatewayInIntegrations": "Gatewaymodus en inloggegevens worden geconfigureerd onder Integraties.",
+    "createCustomer": "Nieuwe klant aanmaken",
+    "updateCustomer": "{{name}} bijwerken"
   },
   "dishView": {
     "detailsTitle": "Gerechtdetails",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Integraties"
+      },
+      "loyalty": {
+        "label": "Loyaliteit"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Automatiseringsregels maken",
       "admin.automation_rules.update": "Automatiseringsregels bijwerken",
       "admin.automation_rules.delete": "Automatiseringsregels verwijderen",
-      "admin.automation_rules.run": "Automatiseringsregels uitvoeren"
+      "admin.automation_rules.run": "Automatiseringsregels uitvoeren",
+      "loyalty": "Loyaliteit",
+      "loyalty.customers": "Klanten",
+      "loyalty.customers.create": "Klanten aanmaken",
+      "loyalty.customers.update": "Klanten bijwerken",
+      "loyalty.whatsapp": "WhatsApp-gesprekken"
     }
   },
   "discountEngine": {

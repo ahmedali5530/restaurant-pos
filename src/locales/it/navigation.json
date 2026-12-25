@@ -17,7 +17,8 @@
     "hr": "Risorse umane",
     "integrations": "Integrazioni",
     "requiresApproval": "Richiede l'approvazione del responsabile",
-    "quickOrder": "Ordine rapido"
+    "quickOrder": "Ordine rapido",
+    "loyalty": "Fedeltà"
   },
   "flyout": {
     "search": "Cerca",
@@ -40,7 +41,8 @@
     "Accounts": "Contabilità",
     "Settings": "Impostazioni",
     "HR": "Risorse umane",
-    "Integrations": "Integrazioni"
+    "Integrations": "Integrazioni",
+    "Loyalty": "Fedeltà"
   },
   "authenticateToAccess": "Autenticati per accedere a {{module}}"
 }

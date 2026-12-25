@@ -55,6 +55,10 @@ export const IntegrationsScreen = maybeLazy(
   __BUILD_MODULE_integrations__,
   () => import('@/screens/integrations/index.tsx').then((m) => ({ default: m.IntegrationsScreen })),
 );
+export const LoyaltyScreen = maybeLazy(
+  __BUILD_MODULE_loyalty__,
+  () => import('@/screens/loyalty/index.tsx').then((m) => ({ default: m.LoyaltyScreen })),
+);
 export const Inventory = maybeLazy(
   __BUILD_MODULE_inventory__,
   () => import('@/screens/inventory/').then((m) => ({ default: m.Inventory })),

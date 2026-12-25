@@ -26,7 +26,8 @@
     "securityAlerts": "Güvenlik Uyarıları",
     "catalogPublish": "Katalog yayınla",
     "availability": "Uygunluk",
-    "automationRules": "Otomasyon kuralları"
+    "automationRules": "Otomasyon kuralları",
+    "customers": "Müşteriler"
   },
   "columns": {
     "photo": "Fotoğraf",
@@ -112,7 +113,8 @@
     "askQuantity": "Adet sor",
     "email": "E-posta",
     "phone": "Telefon",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Adres"
   },
   "entities": {
     "dish": "Yemek",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "YZ ile menü yapısı içe aktar",
     "syncDishCosts": "Maliyetleri kalemlerden güncelle",
     "menuTree": "Menü ağacı",
-    "automationRule": "Otomasyon kuralı"
+    "automationRule": "Otomasyon kuralı",
+    "customer": "Müşteri"
   },
   "delete": {
     "dish": "{{name}} ürününü sil",
@@ -496,7 +499,9 @@
     "layoutY": "Düzen Y",
     "selectEnabledGateway": "Etkin bir ağ geçidi seçin",
     "noEnabledPaymentGateways": "Önce Entegrasyonlar altında bir ödeme ağ geçidini etkinleştirip yapılandırın.",
-    "configureGatewayInIntegrations": "Ağ geçidi modu ve kimlik bilgileri Entegrasyonlar altında yapılandırılır."
+    "configureGatewayInIntegrations": "Ağ geçidi modu ve kimlik bilgileri Entegrasyonlar altında yapılandırılır.",
+    "createCustomer": "Yeni müşteri oluştur",
+    "updateCustomer": "{{name}} güncelle"
   },
   "dishView": {
     "detailsTitle": "Yemek detayları",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Entegrasyonlar"
+      },
+      "loyalty": {
+        "label": "Sadakat"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Otomasyon kuralı oluştur",
       "admin.automation_rules.update": "Otomasyon kuralı güncelle",
       "admin.automation_rules.delete": "Otomasyon kuralı sil",
-      "admin.automation_rules.run": "Otomasyon kuralı çalıştır"
+      "admin.automation_rules.run": "Otomasyon kuralı çalıştır",
+      "loyalty": "Sadakat",
+      "loyalty.customers": "Müşteriler",
+      "loyalty.customers.create": "Müşteri oluştur",
+      "loyalty.customers.update": "Müşteri güncelle",
+      "loyalty.whatsapp": "WhatsApp konuşmaları"
     }
   },
   "discountEngine": {

@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Müşteriler",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Ad",
+    "phone": "Telefon",
+    "email": "E-posta",
+    "address": "Adres",
+    "actions": "İşlemler"
+  },
+  "buttons": {
+    "customer": "Müşteri"
+  },
+  "forms": {
+    "createCustomer": "Yeni müşteri oluştur",
+    "updateCustomer": "{{name}} güncelle"
+  },
+  "whatsapp": {
+    "help": "Personel olarak yanıtlamak için sohbeti alın. Konuşma alındığı sürece otomatik yanıt durur.",
+    "empty": "Henüz WhatsApp konuşması yok.",
+    "select": "Konuyu okumak için bir konuşma seçin.",
+    "refresh": "Yenile",
+    "loading": "Konuşmalar yükleniyor…",
+    "unknownCustomer": "Bilinmeyen müşteri",
+    "inboundMessage": "Müşteri",
+    "outboundMessage": "Restoran",
+    "loadFailed": "WhatsApp konuşmaları yüklenemedi",
+    "notConfigured": "WhatsApp henüz yapılandırılmadı. Kanalı eşleştirin ve otomatik yanıtı Entegrasyonlar’da ayarlayın.",
+    "openIntegrations": "WhatsApp ayarlarını aç",
+    "unread": "{{count}} okunmamış",
+    "blocked": "Engellendi",
+    "takenBy": "{{name}} aldı",
+    "staff": "Personel",
+    "botActive": "Otomatik yanıt açık",
+    "take": "Konuşmayı al",
+    "release": "Otomatik yanıta dön",
+    "takeHint": "Personel olarak yanıtlamak için bu konuşmayı alın.",
+    "blockedHint": "Bu kişi engellendi. Yanıtlamak için engeli kaldırın.",
+    "replyPlaceholder": "Yanıt yazın",
+    "send": "Gönder",
+    "viewCustomer": "Müşteriyi görüntüle",
+    "addCustomer": "Müşteri ekle",
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "blockConfirm": "Bu kişi engellensin mi? Engel kalkana kadar otomatik yanıt ve personel yanıtları durur.",
+    "cancel": "İptal",
+    "customerMissing": "Bu sohbet için kayıtlı eşleşen müşteri yok.",
+    "customerAttachFailed": "Müşteri kaydedildi ancak sohbet bağlanamadı.",
+    "blockFailed": "Engel durumu güncellenemedi",
+    "takeFailed": "Bu konuşmayı kimin yönettiği güncellenemedi",
+    "sendFailed": "Yanıt gönderilemedi"
+  }
+}

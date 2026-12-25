@@ -379,6 +379,16 @@ export const ACCESS_RULE_MODULES: Record<string, AccessRuleModule> = {
       "integrations.save_configuration",
     ],
   },
+  loyalty: {
+    label: "Loyalty",
+    children: [
+      "loyalty",
+      "loyalty.customers",
+      "loyalty.customers.create",
+      "loyalty.customers.update",
+      "loyalty.whatsapp",
+    ],
+  },
 };
 
 /** Old English permission strings → new ID(s). Ambiguous collisions expand to all targets. */
@@ -400,6 +410,7 @@ export const LEGACY_MODULE_MAP: Record<string, string | string[]> = {
   Settings: "settings",
   Accounts: "accounts",
   Integrations: "integrations",
+  Loyalty: "loyalty",
 
   // Menu
   "Change table": "menu.change_table",
@@ -523,6 +534,7 @@ export const LEGACY_MODULE_MAP: Record<string, string | string[]> = {
   Floors: "admin.floors",
   Discounts: "admin.discounts",
   Coupons: "admin.coupons",
+  Customers: "loyalty.customers",
   Kitchens: "admin.kitchens",
   Workflows: "admin.workflows",
   Printers: ["admin.printers", "settings.printers"],
@@ -639,6 +651,10 @@ export const LEGACY_MODULE_MAP: Record<string, string | string[]> = {
   "Integration toggle provider": "integrations.toggle_provider",
   "Integration open configuration": "integrations.open_configuration",
   "Integration save configuration": "integrations.save_configuration",
+
+  // Loyalty
+  "Loyalty customers": "loyalty.customers",
+  "Loyalty WhatsApp": "loyalty.whatsapp",
 };
 
 const KNOWN_MODULE_IDS = new Set<string>([

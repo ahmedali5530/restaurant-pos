@@ -41,6 +41,7 @@ import {
   faLayerGroup,
   faPercent,
   faTicket,
+  faAddressBook,
   faPrint,
   faFileLines,
   faMoneyBill,
@@ -58,6 +59,8 @@ import {
   faStar,
   faHeartPulse,
   faListCheck,
+  faComments,
+  faHeart,
 } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { cn } from "@/lib/utils.ts";
@@ -79,6 +82,7 @@ import {
   REPORTS,
   SETTINGS,
   INTEGRATIONS,
+  LOYALTY,
   SUMMARY,
   TIP_DISTRIBUTION, ACCOUNTS, QUICK
 } from "@/routes/posr.ts";
@@ -113,9 +117,10 @@ const SIDEBAR_NAV_TEST_IDS: Partial<Record<string, string>> = {
   [ACCOUNTS]: 'nav-accounts',
   [HR]: 'nav-hr',
   [INTEGRATIONS]: 'nav-integrations',
+  [LOYALTY]: 'nav-loyalty',
 };
 
-const FLYOUT_SECTIONS = new Set([DELIVERY, INVENTORY, ADMIN, ACCOUNTS, HR, INTEGRATIONS]);
+const FLYOUT_SECTIONS = new Set([DELIVERY, INVENTORY, ADMIN, ACCOUNTS, HR, INTEGRATIONS, LOYALTY]);
 const SEARCHABLE_SECTIONS = new Set([INVENTORY, ADMIN, HR]);
 
 type FlyoutChildDef = {
@@ -220,6 +225,11 @@ const INTEGRATIONS_CHILDREN: FlyoutChildDef[] = [
   { key: 'queue', module: 'integrations.queue', titleKey: 'tabs.queue', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: faListCheck },
 ];
 
+const LOYALTY_CHILDREN: FlyoutChildDef[] = [
+  { key: 'customers', module: 'loyalty.customers', titleKey: 'tabs.customers', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faAddressBook },
+  { key: 'whatsapp', module: 'loyalty.whatsapp', titleKey: 'tabs.whatsapp', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faComments },
+];
+
 const SECTION_CHILDREN: Record<string, FlyoutChildDef[]> = {
   [DELIVERY]: DELIVERY_CHILDREN,
   [INVENTORY]: INVENTORY_CHILDREN,
@@ -227,6 +237,7 @@ const SECTION_CHILDREN: Record<string, FlyoutChildDef[]> = {
   [ACCOUNTS]: ACCOUNTS_CHILDREN,
   [HR]: HR_CHILDREN,
   [INTEGRATIONS]: INTEGRATIONS_CHILDREN,
+  [LOYALTY]: LOYALTY_CHILDREN,
 };
 
 const SECTION_TITLE_KEYS: Record<string, string> = {
@@ -236,6 +247,7 @@ const SECTION_TITLE_KEYS: Record<string, string> = {
   [ACCOUNTS]: 'sidebar.accounts',
   [HR]: 'sidebar.hr',
   [INTEGRATIONS]: 'sidebar.integrations',
+  [LOYALTY]: 'sidebar.loyalty',
 };
 
 export function isPathActive(pathname: string, link: string) {
@@ -251,7 +263,7 @@ let persistedFlyoutSection: string | null = null;
 
 export const Sidebar = () => {
   const [page, setPage] = useAtom(appPage);
-  const { t } = useTranslation(['navigation', 'common', 'inventory', 'admin', 'delivery', 'accounts', 'hr', 'integrations']);
+  const { t } = useTranslation(['navigation', 'common', 'inventory', 'admin', 'delivery', 'accounts', 'hr', 'integrations', 'loyalty']);
   const location = useLocation();
   const pathInfo = location.pathname;
 
@@ -309,6 +321,7 @@ export const Sidebar = () => {
     { title: t('sidebar.accounts'), icon: <FontAwesomeIcon icon={faReceipt} size="lg"/>, link: ACCOUNTS, role: 'accounts' },
     { title: t('sidebar.hr'), icon: <FontAwesomeIcon icon={faUsers} size="lg"/>, link: HR, role: 'hr' },
     { title: t('sidebar.integrations'), icon: <FontAwesomeIcon icon={faPlug} size="lg"/>, link: INTEGRATIONS, role: 'integrations' },
+    { title: t('sidebar.loyalty'), icon: <FontAwesomeIcon icon={faHeart} size="lg"/>, link: LOYALTY, role: 'loyalty' },
   ], [t]);
 
   const userRoles = getUserModules(page.user);

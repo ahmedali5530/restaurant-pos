@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Clients",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Nom",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "address": "Adresse",
+    "actions": "Actions"
+  },
+  "buttons": {
+    "customer": "Client"
+  },
+  "forms": {
+    "createCustomer": "Créer un nouveau client",
+    "updateCustomer": "Mettre à jour {{name}}"
+  },
+  "whatsapp": {
+    "help": "Prenez un chat pour répondre en tant que personnel. La réponse automatique est en pause tant que la conversation est prise.",
+    "empty": "Aucune conversation WhatsApp pour le moment.",
+    "select": "Sélectionnez une conversation pour lire le fil.",
+    "refresh": "Actualiser",
+    "loading": "Chargement des conversations…",
+    "unknownCustomer": "Client inconnu",
+    "inboundMessage": "Client",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "Impossible de charger les conversations WhatsApp",
+    "notConfigured": "WhatsApp n’est pas encore configuré. Associez le canal et réglez la réponse automatique dans Intégrations.",
+    "openIntegrations": "Ouvrir les paramètres WhatsApp",
+    "unread": "{{count}} non lus",
+    "blocked": "Bloqué",
+    "takenBy": "Prise par {{name}}",
+    "staff": "Personnel",
+    "botActive": "La réponse automatique est active",
+    "take": "Prendre la conversation",
+    "release": "Revenir à la réponse automatique",
+    "takeHint": "Prenez cette conversation pour répondre en tant que personnel.",
+    "blockedHint": "Ce contact est bloqué. Débloquez-le pour répondre.",
+    "replyPlaceholder": "Écrire une réponse",
+    "send": "Envoyer",
+    "viewCustomer": "Voir le client",
+    "addCustomer": "Ajouter un client",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "blockConfirm": "Bloquer ce contact ? La réponse automatique et les réponses du personnel s’arrêtent jusqu’au déblocage.",
+    "cancel": "Annuler",
+    "customerMissing": "Aucun client correspondant n’est enregistré pour ce chat.",
+    "customerAttachFailed": "Client enregistré, mais le chat n’a pas pu être lié.",
+    "blockFailed": "Impossible de mettre à jour le blocage",
+    "takeFailed": "Impossible de mettre à jour la prise en charge de cette conversation",
+    "sendFailed": "Impossible d’envoyer la réponse"
+  }
+}

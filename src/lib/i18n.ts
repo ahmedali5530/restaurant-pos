@@ -26,6 +26,7 @@ export const I18N_NAMESPACES = [
   'accounts',
   'hr',
   'integrations',
+  'loyalty',
   'validation',
   'license',
 ] as const;

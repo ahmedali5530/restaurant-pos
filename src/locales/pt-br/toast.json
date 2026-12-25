@@ -141,7 +141,9 @@
     "loginTaken": "Outro usuário já tem este login/PIN — escolha outro.",
     "passwordTaken": "Outro usuário já tem esta senha — escolha outra.",
     "dishCostsSynced": "Custos atualizados para {{dishes}} prato(s) a partir de {{items}} item(ns) de inventário",
-    "barcodeInUse": "O código de barras {{code}} já é usado por {{name}}"
+    "barcodeInUse": "O código de barras {{code}} já é usado por {{name}}",
+    "customerSaved": "Cliente {{name}} salvo",
+    "customerSaveFailed": "Não foi possível salvar o cliente"
   },
   "settingsDelete": {
     "deactivated": "{{entity}} está em uso e foi desativado.",

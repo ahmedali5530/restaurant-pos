@@ -13,6 +13,7 @@ const {
   createApiKeyOrSessionMiddleware,
 } = require('./src/lib/session-auth.middleware');
 const session = require('./src/client');
+const { errorText } = require('./src/inbound');
 
 const app = express();
 const PORT = Number(process.env.WHATSAPP_PORT || 3144);
@@ -77,11 +78,13 @@ app.post('/messages/send', requireAuth, async (req, res, next) => {
 });
 
 app.use((err, _req, res, _next) => {
-  const status = err.statusCode || 500;
-  res.status(status).json({ ok: false, error: err.message || 'Unexpected server error' });
+  const status = (err && err.statusCode) || 500;
+  const error = errorText(err) || 'Unexpected server error';
+  if (status >= 500) console.warn('[whatsapp] request failed', error);
+  res.status(status).json({ ok: false, error });
 });
 
-app.listen(PORT, HOST, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`WhatsApp server listening on http://${HOST}:${PORT}`);
   if (!String(process.env.WHATSAPP_API_KEY || '').trim()) {
     console.warn('WHATSAPP_API_KEY is not set. Session and send routes require a POS session JWT.');
@@ -90,3 +93,13 @@ app.listen(PORT, HOST, () => {
     console.warn(`WhatsApp client start failed: ${err.message}`);
   });
 });
+
+function shutdown() {
+  server.close(() => {
+    void session.stopClient().finally(() => process.exit(0));
+  });
+  setTimeout(() => process.exit(0), 4000).unref();
+}
+
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);

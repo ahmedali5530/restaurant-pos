@@ -43,6 +43,8 @@ describe('resolvePageTitle', () => {
     expect(resolvePageTitle('/inventory/items', t)).toBe('inventory:tabs.items');
     expect(resolvePageTitle('/admin/dishes', t)).toBe('admin:tabs.dishes');
     expect(resolvePageTitle('/hr/dashboard', t)).toBe('hr:tabs.dashboard');
+    expect(resolvePageTitle('/loyalty/customers', t)).toBe('loyalty:tabs.customers');
+    expect(resolvePageTitle('/loyalty/whatsapp', t)).toBe('loyalty:tabs.whatsapp');
   });
 });
 

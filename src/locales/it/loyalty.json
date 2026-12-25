@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Clienti",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Nome",
+    "phone": "Telefono",
+    "email": "Email",
+    "address": "Indirizzo",
+    "actions": "Azioni"
+  },
+  "buttons": {
+    "customer": "Cliente"
+  },
+  "forms": {
+    "createCustomer": "Crea nuovo cliente",
+    "updateCustomer": "Aggiorna {{name}}"
+  },
+  "whatsapp": {
+    "help": "Prendi una chat per rispondere come staff. La risposta automatica si ferma finché la conversazione è presa in carico.",
+    "empty": "Nessuna conversazione WhatsApp per ora.",
+    "select": "Seleziona una conversazione per leggere il thread.",
+    "refresh": "Aggiorna",
+    "loading": "Caricamento conversazioni…",
+    "unknownCustomer": "Cliente sconosciuto",
+    "inboundMessage": "Cliente",
+    "outboundMessage": "Ristorante",
+    "loadFailed": "Impossibile caricare le conversazioni WhatsApp",
+    "notConfigured": "WhatsApp non è ancora configurato. Associa il canale e imposta la risposta automatica in Integrazioni.",
+    "openIntegrations": "Apri impostazioni WhatsApp",
+    "unread": "{{count}} non letti",
+    "blocked": "Bloccato",
+    "takenBy": "Presa da {{name}}",
+    "staff": "Staff",
+    "botActive": "La risposta automatica è attiva",
+    "take": "Prendi conversazione",
+    "release": "Torna alla risposta automatica",
+    "takeHint": "Prendi questa conversazione per rispondere come staff.",
+    "blockedHint": "Questo contatto è bloccato. Sbloccalo per rispondere.",
+    "replyPlaceholder": "Scrivi una risposta",
+    "send": "Invia",
+    "viewCustomer": "Vedi cliente",
+    "addCustomer": "Aggiungi cliente",
+    "block": "Blocca",
+    "unblock": "Sblocca",
+    "blockConfirm": "Bloccare questo contatto? La risposta automatica e le risposte dello staff si fermano fino allo sblocco.",
+    "cancel": "Annulla",
+    "customerMissing": "Nessun cliente corrispondente è salvato per questa chat.",
+    "customerAttachFailed": "Cliente salvato, ma la chat non è stata collegata.",
+    "blockFailed": "Impossibile aggiornare lo stato di blocco",
+    "takeFailed": "Impossibile aggiornare chi gestisce questa conversazione",
+    "sendFailed": "Impossibile inviare la risposta"
+  }
+}

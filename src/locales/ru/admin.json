@@ -26,7 +26,8 @@
     "securityAlerts": "Оповещения безопасности",
     "catalogPublish": "Публикация каталога",
     "availability": "Доступность",
-    "automationRules": "Правила автоматизации"
+    "automationRules": "Правила автоматизации",
+    "customers": "Клиенты"
   },
   "columns": {
     "photo": "Фото",
@@ -112,7 +113,8 @@
     "askQuantity": "Спрашивать кол-во",
     "email": "Эл. почта",
     "phone": "Телефон",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Адрес"
   },
   "entities": {
     "dish": "Блюдо",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "ИИ-импорт структуры меню",
     "syncDishCosts": "Обновить себестоимость из товаров",
     "menuTree": "Дерево меню",
-    "automationRule": "Правило автоматизации"
+    "automationRule": "Правило автоматизации",
+    "customer": "Клиент"
   },
   "delete": {
     "dish": "Удалить позицию {{name}}",
@@ -496,7 +499,9 @@
     "layoutY": "Макет Y",
     "selectEnabledGateway": "Выберите включённый шлюз",
     "noEnabledPaymentGateways": "Сначала включите и настройте платёжный шлюз в разделе Интеграции.",
-    "configureGatewayInIntegrations": "Режим и учётные данные шлюза настраиваются в разделе Интеграции."
+    "configureGatewayInIntegrations": "Режим и учётные данные шлюза настраиваются в разделе Интеграции.",
+    "createCustomer": "Создать нового клиента",
+    "updateCustomer": "Обновить {{name}}"
   },
   "dishView": {
     "detailsTitle": "Детали блюда",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Интеграции"
+      },
+      "loyalty": {
+        "label": "Лояльность"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Создавать правила автоматизации",
       "admin.automation_rules.update": "Обновлять правила автоматизации",
       "admin.automation_rules.delete": "Удалять правила автоматизации",
-      "admin.automation_rules.run": "Запускать правила автоматизации"
+      "admin.automation_rules.run": "Запускать правила автоматизации",
+      "loyalty": "Лояльность",
+      "loyalty.customers": "Клиенты",
+      "loyalty.customers.create": "Создавать клиентов",
+      "loyalty.customers.update": "Обновлять клиентов",
+      "loyalty.whatsapp": "Диалоги WhatsApp"
     }
   },
   "discountEngine": {

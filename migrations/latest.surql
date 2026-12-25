@@ -3377,6 +3377,12 @@ DEFINE FIELD customer_name ON whatsapp_conversation TYPE none | string | null PE
 DEFINE FIELD last_message_at ON whatsapp_conversation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD last_preview ON whatsapp_conversation TYPE string DEFAULT '' PERMISSIONS FULL;
 DEFINE FIELD created_at ON whatsapp_conversation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD unread_count ON whatsapp_conversation TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD last_read_at ON whatsapp_conversation TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD blocked ON whatsapp_conversation TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD agent_taken ON whatsapp_conversation TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD taken_by ON whatsapp_conversation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD taken_at ON whatsapp_conversation TYPE none | datetime | null PERMISSIONS FULL;
 DEFINE INDEX whatsapp_conversation_phone ON whatsapp_conversation FIELDS phone UNIQUE;
 DEFINE INDEX whatsapp_conversation_last_message ON whatsapp_conversation FIELDS last_message_at;
 

@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Clientes",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Nome",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "address": "Endereço",
+    "actions": "Ações"
+  },
+  "buttons": {
+    "customer": "Cliente"
+  },
+  "forms": {
+    "createCustomer": "Criar novo cliente",
+    "updateCustomer": "Atualizar {{name}}"
+  },
+  "whatsapp": {
+    "help": "Assuma um chat para responder como equipe. A resposta automática pausa enquanto a conversa estiver assumida.",
+    "empty": "Ainda não há conversas do WhatsApp.",
+    "select": "Selecione uma conversa para ler o fio.",
+    "refresh": "Atualizar",
+    "loading": "Carregando conversas…",
+    "unknownCustomer": "Cliente desconhecido",
+    "inboundMessage": "Cliente",
+    "outboundMessage": "Restaurante",
+    "loadFailed": "Não foi possível carregar as conversas do WhatsApp",
+    "notConfigured": "O WhatsApp ainda não está configurado. Pareie o canal e defina a resposta automática em Integrações.",
+    "openIntegrations": "Abrir configurações do WhatsApp",
+    "unread": "{{count}} não lidas",
+    "blocked": "Bloqueado",
+    "takenBy": "Assumida por {{name}}",
+    "staff": "Equipe",
+    "botActive": "A resposta automática está ativa",
+    "take": "Assumir conversa",
+    "release": "Voltar à resposta automática",
+    "takeHint": "Assuma esta conversa para responder como equipe.",
+    "blockedHint": "Este contato está bloqueado. Desbloqueie para responder.",
+    "replyPlaceholder": "Escreva uma resposta",
+    "send": "Enviar",
+    "viewCustomer": "Ver cliente",
+    "addCustomer": "Adicionar cliente",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "blockConfirm": "Bloquear este contato? A resposta automática e as respostas da equipe param até o desbloqueio.",
+    "cancel": "Cancelar",
+    "customerMissing": "Nenhum cliente correspondente está salvo para este chat.",
+    "customerAttachFailed": "Cliente salvo, mas o chat não pôde ser vinculado.",
+    "blockFailed": "Não foi possível atualizar o bloqueio",
+    "takeFailed": "Não foi possível atualizar quem está atendendo esta conversa",
+    "sendFailed": "Não foi possível enviar a resposta"
+  }
+}

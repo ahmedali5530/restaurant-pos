@@ -17,7 +17,8 @@
     "hr": "الموارد البشرية",
     "integrations": "التكاملات",
     "requiresApproval": "يتطلب موافقة المدير",
-    "quickOrder": "طلب سريع"
+    "quickOrder": "طلب سريع",
+    "loyalty": "الولاء"
   },
   "flyout": {
     "search": "بحث",
@@ -40,7 +41,8 @@
     "Accounts": "الحسابات",
     "Settings": "الإعدادات",
     "HR": "الموارد البشرية",
-    "Integrations": "التكاملات"
+    "Integrations": "التكاملات",
+    "Loyalty": "الولاء"
   },
   "authenticateToAccess": "يُرجى المصادقة للوصول إلى {{module}}"
 }

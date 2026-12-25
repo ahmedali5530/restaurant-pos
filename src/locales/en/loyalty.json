@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Customers",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "actions": "Actions"
+  },
+  "buttons": {
+    "customer": "Customer"
+  },
+  "forms": {
+    "createCustomer": "Create new customer",
+    "updateCustomer": "Update {{name}}"
+  },
+  "whatsapp": {
+    "help": "Take a chat to reply as staff. Auto-reply pauses while the conversation is taken.",
+    "empty": "No WhatsApp conversations yet.",
+    "select": "Select a conversation to read the thread.",
+    "refresh": "Refresh",
+    "loading": "Loading conversations…",
+    "unknownCustomer": "Unknown customer",
+    "inboundMessage": "Customer",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "Unable to load WhatsApp conversations",
+    "notConfigured": "WhatsApp is not configured yet. Pair the channel and set auto-reply in Integrations.",
+    "openIntegrations": "Open WhatsApp settings",
+    "unread": "{{count}} unread",
+    "blocked": "Blocked",
+    "takenBy": "Taken by {{name}}",
+    "staff": "Staff",
+    "botActive": "Auto-reply is on",
+    "take": "Take conversation",
+    "release": "Return to auto-reply",
+    "takeHint": "Take this conversation to reply as a staff member.",
+    "blockedHint": "This contact is blocked. Unblock to reply.",
+    "replyPlaceholder": "Write a reply",
+    "send": "Send",
+    "viewCustomer": "View customer",
+    "addCustomer": "Add customer",
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockConfirm": "Block this contact? Auto-reply and staff replies will stop until you unblock.",
+    "cancel": "Cancel",
+    "customerMissing": "No matching customer is saved for this chat.",
+    "customerAttachFailed": "Customer saved, but the chat could not be linked.",
+    "blockFailed": "Unable to update the block status",
+    "takeFailed": "Unable to update who is handling this conversation",
+    "sendFailed": "Unable to send the reply"
+  }
+}

@@ -24,6 +24,9 @@ const {
   listConversations,
   getConversation,
   listMessages,
+  markConversationRead,
+  setConversationBlocked,
+  setConversationTaken,
 } = require('./whatsapp.inbound.store');
 
 function recordId(table, id) {
@@ -220,6 +223,50 @@ test('records outbound replies on the same conversation', async () => {
   const conversation = await getConversation(listed[0].id, db);
   const thread = await listMessages(conversation.id, { limit: 10 }, db);
   assert.deepEqual(thread.map((row) => row.direction), ['in', 'out']);
+});
+
+test('increments unread on inbound and clears it when marked read', async () => {
+  const db = createFakeDb();
+  const first = await recordInboundMessage({
+    phone: '15550003',
+    body: 'Hello',
+    providerMessageId: 'wamid.unread.1',
+  }, db);
+  assert.equal(first.conversation.unread_count, 1);
+
+  const second = await recordInboundMessage({
+    phone: '15550003',
+    body: 'Still here',
+    providerMessageId: 'wamid.unread.2',
+  }, db);
+  assert.equal(second.conversation.unread_count, 2);
+
+  await recordOutboundMessage({
+    phone: '15550003',
+    body: 'Thanks',
+    providerMessageId: 'wamid.unread.out',
+  }, db);
+  const afterOut = await getConversation(first.conversation.id, db);
+  assert.equal(afterOut.unread_count, 2);
+
+  const read = await markConversationRead(first.conversation.id, db);
+  assert.equal(read.unread_count, 0);
+});
+
+test('stores block and staff takeover flags', async () => {
+  const db = createFakeDb();
+  const stored = await recordInboundMessage({
+    phone: '15550004',
+    body: 'Need help',
+    providerMessageId: 'wamid.flags',
+  }, db);
+  const blocked = await setConversationBlocked(stored.conversation.id, true, db);
+  assert.equal(blocked.blocked, true);
+  const taken = await setConversationTaken(stored.conversation.id, { taken: true, takenBy: 'Alex' }, db);
+  assert.equal(taken.agent_taken, true);
+  assert.equal(taken.taken_by, 'Alex');
+  const released = await setConversationTaken(stored.conversation.id, { taken: false }, db);
+  assert.equal(released.agent_taken, false);
 });
 
 test('rejects a missing phone', async () => {

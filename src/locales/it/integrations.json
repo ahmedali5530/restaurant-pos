@@ -301,5 +301,25 @@
         "merchant_id": "Prezzo di 1 XNO nella valuta POS"
       }
     }
+  },
+  "inbound": {
+    "title": "Risposta automatica in ingresso",
+    "help": "Se attiva, i messaggi WhatsApp dei clienti vengono salvati e POSR può rispondere con saluto, menu, orari, ordini di piatti o aiuto.",
+    "enabled": "Attiva risposta automatica in ingresso",
+    "greeting": "Testo di saluto",
+    "hours": "Testo orari",
+    "helpText": "Testo di aiuto",
+    "customProvider": "WhatsApp in ingresso richiede il provider Web, Meta o Twilio. Custom è solo invio.",
+    "webhookUrl": "URL webhook",
+    "webhookHelp": "Incolla questo URL nella console {{provider}} così i messaggi dei clienti arrivano a POSR.",
+    "conversations": "Conversazioni",
+    "conversationsHelp": "Elenco in sola lettura delle chat WhatsApp e degli ordini di piatti.",
+    "empty": "Nessuna conversazione WhatsApp per ora.",
+    "select": "Seleziona una conversazione per leggere il thread.",
+    "refresh": "Aggiorna",
+    "unknownCustomer": "Cliente sconosciuto",
+    "inboundMessage": "Cliente",
+    "outboundMessage": "Ristorante",
+    "loadFailed": "Impossibile caricare le conversazioni WhatsApp"
   }
 }

@@ -301,5 +301,25 @@
         "merchant_id": "POS para biriminde 1 XNO fiyatı"
       }
     }
+  },
+  "inbound": {
+    "title": "Gelen otomatik yanıt",
+    "help": "Açıkken müşteri WhatsApp iletileri saklanır ve POSR selamlama, menü, saatler, yemek siparişi veya yardım ile yanıtlayabilir.",
+    "enabled": "Gelen otomatik yanıtı aç",
+    "greeting": "Selamlama metni",
+    "hours": "Saat metni",
+    "helpText": "Yardım metni",
+    "customProvider": "Gelen WhatsApp için Web, Meta veya Twilio sağlayıcısı gerekir. Custom yalnızca gönderir.",
+    "webhookUrl": "Webhook URL",
+    "webhookHelp": "Müşteri iletilerinin POSR'ye ulaşması için bu URL'yi {{provider}} konsoluna yapıştırın.",
+    "conversations": "Konuşmalar",
+    "conversationsHelp": "Kayıtlı WhatsApp sohbetleri ve yemek siparişlerinin salt okunur listesi.",
+    "empty": "Henüz WhatsApp konuşması yok.",
+    "select": "Konuyu okumak için bir konuşma seçin.",
+    "refresh": "Yenile",
+    "unknownCustomer": "Bilinmeyen müşteri",
+    "inboundMessage": "Müşteri",
+    "outboundMessage": "Restoran",
+    "loadFailed": "WhatsApp konuşmaları yüklenemedi"
   }
 }

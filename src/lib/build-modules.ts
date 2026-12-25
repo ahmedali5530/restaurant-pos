@@ -13,6 +13,7 @@ import {
   HR,
   INVENTORY,
   INTEGRATIONS,
+  LOYALTY,
   KITCHEN,
   MENU,
   ORDER_DISPLAY,
@@ -150,6 +151,11 @@ export function isTopLevelBuildModuleEnabled(id: TopLevelBuildModule): boolean {
           : undefined,
         'integrations',
       );
+    case 'loyalty':
+      return topLevelFlag(
+        typeof __BUILD_MODULE_loyalty__ !== 'undefined' ? __BUILD_MODULE_loyalty__ : undefined,
+        'loyalty',
+      );
     case 'settings':
       return topLevelFlag(
         typeof __BUILD_MODULE_settings__ !== 'undefined' ? __BUILD_MODULE_settings__ : undefined,
@@ -176,6 +182,7 @@ const HOME_CANDIDATES: { path: string; module: TopLevelBuildModule }[] = [
   { path: ACCOUNTS, module: 'accounts' },
   { path: HR, module: 'hr' },
   { path: INTEGRATIONS, module: 'integrations' },
+  { path: LOYALTY, module: 'loyalty' },
   { path: SETTINGS, module: 'settings' },
 ];
 

@@ -184,9 +184,19 @@ const MIGRATION_PLAN = [
     backfill: 'backfill-payment-gateway-integrations.cjs',
   },
   { id: '2026_12_24_whatsapp_inbound_store', file: '2026_12_24_whatsapp_inbound_store.surql' },
+  { id: '2026_12_25_whatsapp_cart', file: '2026_12_25_whatsapp_cart.surql' },
+  { id: '2026_12_25_whatsapp_inbox', file: '2026_12_25_whatsapp_inbox.surql' },
   {
     id: '2026_12_25_automation_rules_access_revoke',
     backfill: 'backfill-automation-rules-access-revoke.cjs',
+  },
+  {
+    id: '2026_12_25_customers_access_backfill',
+    backfill: 'backfill-customers-access.cjs',
+  },
+  {
+    id: '2026_12_25_loyalty_access_backfill',
+    backfill: 'backfill-loyalty-access.cjs',
   },
 ];
 

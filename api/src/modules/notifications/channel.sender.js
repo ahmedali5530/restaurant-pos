@@ -166,29 +166,54 @@ async function sendAndroid({ config, to, body }) {
   return { sid: payload.messageId || null, to: destination };
 }
 
-async function whatsappGatewayRequest(config, path, options = {}) {
-  const key = String(config.authToken || '').trim().replace(/^Bearer\s+/i, '');
-  if (!key) throw httpError('WhatsApp Web gateway API key is not configured', 400);
-  const origin = await assertLanHttpUrl(config.url, WHATSAPP_LAN_OPTIONS);
-  const response = await fetch(`${origin}${path}`, {
-    method: options.method || 'GET',
-    headers: {
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-    },
-    body: options.body ? JSON.stringify(options.body) : undefined,
-    redirect: 'error',
-  });
-  const { payload, text } = await readResponse(response);
-  if (!response.ok || payload.ok === false) {
-    const detail = payload.error || payload.message || text.slice(0, 300);
-    const status = response.status >= 400 && response.status < 500 ? response.status : 502;
-    throw httpError(detail || `WhatsApp Web gateway request failed (${response.status})`, status);
-  }
-  return payload;
+function bearerToken(value) {
+  return String(value || '').trim().replace(/^Bearer\s+/i, '');
 }
 
-async function sendWeb({ config, to, body }) {
+function whatsappGatewayTokens(config, options = {}) {
+  const tokens = [];
+  const apiKey = bearerToken(config?.authToken);
+  const sessionToken = bearerToken(options.sessionToken);
+  if (apiKey) tokens.push(apiKey);
+  if (sessionToken && sessionToken !== apiKey) tokens.push(sessionToken);
+  return tokens;
+}
+
+async function whatsappGatewayRequest(config, path, options = {}) {
+  const tokens = whatsappGatewayTokens(config, options);
+  if (!tokens.length) throw httpError('WhatsApp Web gateway API key is not configured', 400);
+  const origin = await assertLanHttpUrl(config.url, WHATSAPP_LAN_OPTIONS);
+  let lastFailure = null;
+  for (let index = 0; index < tokens.length; index += 1) {
+    const response = await fetch(`${origin}${path}`, {
+      method: options.method || 'GET',
+      headers: {
+        Authorization: `Bearer ${tokens[index]}`,
+        'Content-Type': 'application/json',
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      redirect: 'error',
+    });
+    const { payload, text } = await readResponse(response);
+    if (response.ok && payload.ok !== false) {
+      return payload;
+    }
+    const detail = payload.error || payload.message || text.slice(0, 300);
+    lastFailure = { response, detail };
+    if (response.status === 401 && index < tokens.length - 1) {
+      continue;
+    }
+    break;
+  }
+  const statusCode = lastFailure.response.status;
+  if (statusCode === 401) {
+    throw httpError('WhatsApp gateway authentication failed', 502);
+  }
+  const status = statusCode >= 400 && statusCode < 500 ? statusCode : 502;
+  throw httpError(lastFailure.detail || `WhatsApp Web gateway request failed (${statusCode})`, status);
+}
+
+async function sendWeb({ config, to, body, sessionToken }) {
   const destination = normalizePhone(to);
   if (!destination) throw httpError('Missing destination number', 400);
   const message = String(body || '').trim();
@@ -196,6 +221,7 @@ async function sendWeb({ config, to, body }) {
   const payload = await whatsappGatewayRequest(config, '/messages/send', {
     method: 'POST',
     body: { to: destination, body: message },
+    sessionToken,
   });
   return { sid: payload.sid || null, to: payload.to || destination };
 }
@@ -243,7 +269,7 @@ async function sendCustom({ config, to, body }) {
   return { sid: null, to: destination };
 }
 
-async function sendChannelMessage({ channel, to, body, title }) {
+async function sendChannelMessage({ channel, to, body, title, sessionToken }) {
   const config = await getChannelTransportConfig(channel);
   if (!config.configured) {
     throw httpError(channel === 'whatsapp' ? 'WhatsApp is not configured' : 'SMS is not configured', 400);
@@ -256,7 +282,7 @@ async function sendChannelMessage({ channel, to, body, title }) {
   if (channel === 'sms' && config.provider === 'messagebird') return sendMessageBird({ config, to, body: text });
   if (channel === 'sms' && config.provider === 'android') return sendAndroid({ config, to, body: text });
   if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body: text });
-  if (channel === 'whatsapp' && config.provider === 'web') return sendWeb({ config, to, body: text });
+  if (channel === 'whatsapp' && config.provider === 'web') return sendWeb({ config, to, body: text, sessionToken });
   if (config.provider === 'custom') return sendCustom({ config, to, body: text });
   throw httpError(`Unsupported ${channel} provider`, 400);
 }
@@ -265,8 +291,8 @@ async function sendSms({ to, body }) {
   return sendChannelMessage({ channel: 'sms', to, body });
 }
 
-async function sendWhatsapp({ to, body, title }) {
-  return sendChannelMessage({ channel: 'whatsapp', to, body, title });
+async function sendWhatsapp({ to, body, title, sessionToken }) {
+  return sendChannelMessage({ channel: 'whatsapp', to, body, title, sessionToken });
 }
 
 module.exports = {
@@ -274,6 +300,7 @@ module.exports = {
   sendWhatsapp,
   sendChannelMessage,
   whatsappGatewayRequest,
+  whatsappGatewayTokens,
   normalizePhone,
   whatsappAddress,
 };

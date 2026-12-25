@@ -17,7 +17,8 @@
     "hr": "HR",
     "integrations": "Integraties",
     "requiresApproval": "Vereist goedkeuring van de manager",
-    "quickOrder": "Snelle bestelling"
+    "quickOrder": "Snelle bestelling",
+    "loyalty": "Loyaliteit"
   },
   "flyout": {
     "search": "Zoeken",
@@ -40,7 +41,8 @@
     "Accounts": "Boekhouding",
     "Settings": "Instellingen",
     "HR": "Personeelszaken",
-    "Integrations": "Integraties"
+    "Integrations": "Integraties",
+    "Loyalty": "Loyaliteit"
   },
   "authenticateToAccess": "Authenticeer om toegang te krijgen tot {{module}}"
 }

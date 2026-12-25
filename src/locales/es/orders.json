@@ -19,7 +19,9 @@
     "saved": "Cliente guardado",
     "saveFailed": "No se pudo guardar el cliente",
     "attachFailed": "No se pudo asociar el cliente a este pedido",
-    "removeFailed": "No se pudo quitar el cliente de este pedido"
+    "removeFailed": "No se pudo quitar el cliente de este pedido",
+    "email": "Correo electrónico",
+    "empty": "Aún no hay clientes registrados"
   },
   "filters": {
     "status": "Seleccionar estado del pedido",

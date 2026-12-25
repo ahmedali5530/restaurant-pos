@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Clientes",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Nombre",
+    "phone": "Teléfono",
+    "email": "Correo",
+    "address": "Dirección",
+    "actions": "Acciones"
+  },
+  "buttons": {
+    "customer": "Cliente"
+  },
+  "forms": {
+    "createCustomer": "Crear nuevo cliente",
+    "updateCustomer": "Actualizar {{name}}"
+  },
+  "whatsapp": {
+    "help": "Tome un chat para responder como personal. La respuesta automática se pausa mientras la conversación esté tomada.",
+    "empty": "Aún no hay conversaciones de WhatsApp.",
+    "select": "Seleccione una conversación para leer el hilo.",
+    "refresh": "Actualizar",
+    "loading": "Cargando conversaciones…",
+    "unknownCustomer": "Cliente desconocido",
+    "inboundMessage": "Cliente",
+    "outboundMessage": "Restaurante",
+    "loadFailed": "No se pudieron cargar las conversaciones de WhatsApp",
+    "notConfigured": "WhatsApp aún no está configurado. Vincule el canal y configure la respuesta automática en Integraciones.",
+    "openIntegrations": "Abrir ajustes de WhatsApp",
+    "unread": "{{count}} sin leer",
+    "blocked": "Bloqueado",
+    "takenBy": "Tomada por {{name}}",
+    "staff": "Personal",
+    "botActive": "La respuesta automática está activa",
+    "take": "Tomar conversación",
+    "release": "Devolver a respuesta automática",
+    "takeHint": "Tome esta conversación para responder como personal.",
+    "blockedHint": "Este contacto está bloqueado. Desbloquéelo para responder.",
+    "replyPlaceholder": "Escriba una respuesta",
+    "send": "Enviar",
+    "viewCustomer": "Ver cliente",
+    "addCustomer": "Añadir cliente",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "blockConfirm": "¿Bloquear este contacto? La respuesta automática y las respuestas del personal se detendrán hasta desbloquearlo.",
+    "cancel": "Cancelar",
+    "customerMissing": "No hay un cliente coincidente guardado para este chat.",
+    "customerAttachFailed": "Cliente guardado, pero no se pudo vincular el chat.",
+    "blockFailed": "No se pudo actualizar el bloqueo",
+    "takeFailed": "No se pudo actualizar quién atiende esta conversación",
+    "sendFailed": "No se pudo enviar la respuesta"
+  }
+}

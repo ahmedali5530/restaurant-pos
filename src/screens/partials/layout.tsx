@@ -34,6 +34,7 @@ const OVERFLOW_HIDDEN_PATHS = new Set([
   '/order-display',
   '/summary',
   '/closing',
+  '/loyalty/whatsapp',
 ]);
 
 export const Layout = ({
@@ -60,7 +61,7 @@ export const Layout = ({
             props.containerClassName
           )
         }>
-          <div className="flex-1 min-h-0">
+          <div className="flex-1 min-h-0 h-full">
             {props.children}
           </div>
         </div>
@@ -116,6 +117,7 @@ export const AppShell = () => {
         containerClassName={cn(
           menuOrdering && 'overflow-hidden',
           path === ORDER_DISPLAY && 'overflow-hidden',
+          path === '/loyalty/whatsapp' && 'overflow-hidden',
           path === '/settings' && '[overflow-anchor:none]',
           path === '/tip-distribution' && 'flex flex-col gap-5',
         )}

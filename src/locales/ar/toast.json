@@ -141,7 +141,9 @@
     "loginTaken": "يوجد مستخدم آخر يستخدم هذا الاسم/PIN بالفعل — اختر غيره.",
     "passwordTaken": "يوجد مستخدم آخر يستخدم كلمة المرور هذه بالفعل — اختر غيرها.",
     "dishCostsSynced": "تم تحديث تكاليف {{dishes}} طبق/أطباق من {{items}} صنف/أصناف مخزون",
-    "barcodeInUse": "الباركود {{code}} مستخدم بالفعل في {{name}}"
+    "barcodeInUse": "الباركود {{code}} مستخدم بالفعل في {{name}}",
+    "customerSaved": "تم حفظ العميل {{name}}",
+    "customerSaveFailed": "تعذر حفظ العميل"
   },
   "settingsDelete": {
     "deactivated": "{{entity}} قيد الاستخدام وتم تعطيله.",

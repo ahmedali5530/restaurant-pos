@@ -1,0 +1,55 @@
+{
+  "tabs": {
+    "customers": "Klanten",
+    "whatsapp": "WhatsApp"
+  },
+  "columns": {
+    "name": "Naam",
+    "phone": "Telefoon",
+    "email": "E-mail",
+    "address": "Adres",
+    "actions": "Acties"
+  },
+  "buttons": {
+    "customer": "Klant"
+  },
+  "forms": {
+    "createCustomer": "Nieuwe klant aanmaken",
+    "updateCustomer": "{{name}} bijwerken"
+  },
+  "whatsapp": {
+    "help": "Neem een chat over om als medewerker te antwoorden. Automatisch antwoorden pauzeert zolang het gesprek is overgenomen.",
+    "empty": "Nog geen WhatsApp-gesprekken.",
+    "select": "Selecteer een gesprek om de thread te lezen.",
+    "refresh": "Vernieuwen",
+    "loading": "Gesprekken laden…",
+    "unknownCustomer": "Onbekende klant",
+    "inboundMessage": "Klant",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "WhatsApp-gesprekken konden niet worden geladen",
+    "notConfigured": "WhatsApp is nog niet geconfigureerd. Koppel het kanaal en stel het automatische antwoord in bij Integraties.",
+    "openIntegrations": "WhatsApp-instellingen openen",
+    "unread": "{{count}} ongelezen",
+    "blocked": "Geblokkeerd",
+    "takenBy": "Overgenomen door {{name}}",
+    "staff": "Medewerker",
+    "botActive": "Automatisch antwoorden staat aan",
+    "take": "Gesprek overnemen",
+    "release": "Terug naar automatisch antwoorden",
+    "takeHint": "Neem dit gesprek over om als medewerker te antwoorden.",
+    "blockedHint": "Dit contact is geblokkeerd. Deblokkeer om te antwoorden.",
+    "replyPlaceholder": "Schrijf een antwoord",
+    "send": "Versturen",
+    "viewCustomer": "Klant bekijken",
+    "addCustomer": "Klant toevoegen",
+    "block": "Blokkeren",
+    "unblock": "Deblokkeren",
+    "blockConfirm": "Dit contact blokkeren? Automatisch antwoorden en antwoorden van medewerkers stoppen tot u deblokkeert.",
+    "cancel": "Annuleren",
+    "customerMissing": "Er is geen passende klant opgeslagen voor deze chat.",
+    "customerAttachFailed": "Klant opgeslagen, maar de chat kon niet worden gekoppeld.",
+    "blockFailed": "Blokkadestatus kon niet worden bijgewerkt",
+    "takeFailed": "Kon niet bijwerken wie dit gesprek afhandelt",
+    "sendFailed": "Antwoord kon niet worden verzonden"
+  }
+}

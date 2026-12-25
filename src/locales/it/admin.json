@@ -26,7 +26,8 @@
     "securityAlerts": "Avvisi di Sicurezza",
     "catalogPublish": "Pubblica catalogo",
     "availability": "Disponibilità",
-    "automationRules": "Regole di automazione"
+    "automationRules": "Regole di automazione",
+    "customers": "Clienti"
   },
   "columns": {
     "photo": "Foto",
@@ -112,7 +113,8 @@
     "askQuantity": "Chiedi quantità",
     "email": "Email",
     "phone": "Telefono",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Indirizzo"
   },
   "entities": {
     "dish": "Piatto",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "Importa struttura menu con IA",
     "syncDishCosts": "Aggiorna costi dagli articoli",
     "menuTree": "Albero del menu",
-    "automationRule": "Regola di automazione"
+    "automationRule": "Regola di automazione",
+    "customer": "Cliente"
   },
   "delete": {
     "dish": "Elimina articolo {{name}}",
@@ -496,7 +499,9 @@
     "layoutY": "Layout Y",
     "selectEnabledGateway": "Seleziona un gateway abilitato",
     "noEnabledPaymentGateways": "Abilita e configura prima un gateway di pagamento in Integrazioni.",
-    "configureGatewayInIntegrations": "Modalità e credenziali del gateway si configurano in Integrazioni."
+    "configureGatewayInIntegrations": "Modalità e credenziali del gateway si configurano in Integrazioni.",
+    "createCustomer": "Crea nuovo cliente",
+    "updateCustomer": "Aggiorna {{name}}"
   },
   "dishView": {
     "detailsTitle": "Dettagli piatto",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Integrazioni"
+      },
+      "loyalty": {
+        "label": "Fedeltà"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Crea regole di automazione",
       "admin.automation_rules.update": "Aggiorna regole di automazione",
       "admin.automation_rules.delete": "Elimina regole di automazione",
-      "admin.automation_rules.run": "Esegui regole di automazione"
+      "admin.automation_rules.run": "Esegui regole di automazione",
+      "loyalty": "Fedeltà",
+      "loyalty.customers": "Clienti",
+      "loyalty.customers.create": "Crea clienti",
+      "loyalty.customers.update": "Aggiorna clienti",
+      "loyalty.whatsapp": "Conversazioni WhatsApp"
     }
   },
   "discountEngine": {

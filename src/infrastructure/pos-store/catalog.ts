@@ -495,11 +495,12 @@ export async function countCouponRedemptions(options: {
 export async function searchCustomers(query: string, limit = 20): Promise<any[]> {
   const db = getPosStoreDatabase();
   const needle = String(query ?? '').trim().toLowerCase();
-  if (!needle) return [];
   const rows = await db.customers.toArray();
-  return rows
+  const sorted = [...rows].sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? '')));
+  if (!needle) return sorted.slice(0, limit);
+  return sorted
     .filter((row) => {
-      const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''}`.toLowerCase();
+      const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''}`.toLowerCase();
       return hay.includes(needle);
     })
     .slice(0, limit);

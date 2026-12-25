@@ -17,7 +17,8 @@
     "hr": "İK",
     "integrations": "Entegrasyonlar",
     "requiresApproval": "Yönetici onayı gerektirir",
-    "quickOrder": "Hızlı sipariş"
+    "quickOrder": "Hızlı sipariş",
+    "loyalty": "Sadakat"
   },
   "flyout": {
     "search": "Ara",
@@ -40,7 +41,8 @@
     "Accounts": "Muhasebe",
     "Settings": "Ayarlar",
     "HR": "İnsan kaynakları",
-    "Integrations": "Entegrasyonlar"
+    "Integrations": "Entegrasyonlar",
+    "Loyalty": "Sadakat"
   },
   "authenticateToAccess": "{{module}} erişimi için kimlik doğrulayın"
 }

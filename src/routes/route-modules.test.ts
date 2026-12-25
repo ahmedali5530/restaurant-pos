@@ -23,6 +23,9 @@ describe('resolveRouteModule', () => {
     expect(resolveRouteModule('/accounts/chart-of-accounts')).toBe('accounts.chart_of_accounts');
     expect(resolveRouteModule('/hr/dashboard')).toBe('hr.dashboard');
     expect(resolveRouteModule('/integrations/providers')).toBe('integrations.providers');
+    expect(resolveRouteModule('/loyalty')).toBe('loyalty');
+    expect(resolveRouteModule('/loyalty/customers')).toBe('loyalty.customers');
+    expect(resolveRouteModule('/loyalty/whatsapp')).toBe('loyalty.whatsapp');
   });
 
   it('requires inventory for print URLs and does not treat print as a tab', () => {

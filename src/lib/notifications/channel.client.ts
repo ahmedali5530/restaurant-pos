@@ -40,6 +40,12 @@ export type WhatsappConversation = {
   last_message_at?: string | null;
   last_preview?: string;
   created_at?: string | null;
+  unread_count?: number;
+  last_read_at?: string | null;
+  blocked?: boolean;
+  agent_taken?: boolean;
+  taken_by?: string | null;
+  taken_at?: string | null;
 };
 
 export type WhatsappMessage = {
@@ -151,6 +157,53 @@ export const fetchWhatsappConversationMessages = async (
   return {
     conversation: body.conversation,
     messages: Array.isArray(body.messages) ? body.messages : [],
+  };
+};
+
+const conversationAction = async (
+  id: string,
+  action: string,
+  payload?: Record<string, unknown>,
+): Promise<WhatsappConversation> => {
+  const response = await fetch(
+    apiUrl(`/notifications/whatsapp/conversations/${encodeURIComponent(id)}/${action}`),
+    {
+      method: "POST",
+      headers: jsonHeaders(),
+      body: JSON.stringify(payload || {}),
+    },
+  );
+  const body = await readJson<{conversation: WhatsappConversation}>(response);
+  return body.conversation;
+};
+
+export const markWhatsappConversationRead = (id: string) => conversationAction(id, "read");
+
+export const takeWhatsappConversation = (id: string, taken: boolean, takenBy?: string) =>
+  conversationAction(id, "take", {taken, takenBy});
+
+export const blockWhatsappConversation = (id: string, blocked: boolean) =>
+  conversationAction(id, "block", {blocked});
+
+export const attachWhatsappConversationCustomer = (id: string, customer: string) =>
+  conversationAction(id, "customer", {customer});
+
+export const replyWhatsappConversation = async (
+  id: string,
+  body: string,
+): Promise<{conversation: WhatsappConversation; messages: WhatsappMessage[]}> => {
+  const response = await fetch(
+    apiUrl(`/notifications/whatsapp/conversations/${encodeURIComponent(id)}/reply`),
+    {
+      method: "POST",
+      headers: jsonHeaders(),
+      body: JSON.stringify({body}),
+    },
+  );
+  const payload = await readJson<{conversation: WhatsappConversation; messages?: WhatsappMessage[]}>(response);
+  return {
+    conversation: payload.conversation,
+    messages: Array.isArray(payload.messages) ? payload.messages : [],
   };
 };
 

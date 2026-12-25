@@ -4,6 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const { handleInboundMessage } = require('./inbound');
+const { clearStaleChromiumLocks } = require('./chromium-lock');
+const { digitsOnly, resolveChatId } = require('./chat-id');
 
 const AUTH_PATH = process.env.WHATSAPP_AUTH_PATH || path.resolve(__dirname, '../data/.wwebjs_auth');
 const MAX_BACKOFF_MS = 60_000;
@@ -145,6 +147,8 @@ async function startClient() {
   try {
     await destroyClient();
     fs.mkdirSync(AUTH_PATH, { recursive: true });
+    const clearedLocks = clearStaleChromiumLocks(AUTH_PATH);
+    if (clearedLocks) log('cleared stale Chromium profile lock');
     setStatus(state.qr ? 'qr' : 'connecting');
     const instance = new Client({
       authStrategy: new LocalAuth({ dataPath: AUTH_PATH }),
@@ -161,6 +165,17 @@ async function startClient() {
   } finally {
     starting = false;
   }
+}
+
+async function stopClient() {
+  wantRunning = false;
+  stopping = true;
+  clearReconnect();
+  await destroyClient();
+  state.qr = null;
+  setStatus('disconnected');
+  stopping = false;
+  return snapshot();
 }
 
 async function logoutClient() {
@@ -189,10 +204,6 @@ async function logoutClient() {
   return snapshot();
 }
 
-function digitsOnly(value) {
-  return String(value || '').trim().replace(/[\s()-]/g, '').replace(/^\+/, '').replace(/^whatsapp:/i, '');
-}
-
 async function sendText({ to, body }) {
   if (state.status !== 'ready' || !client) {
     const err = new Error('WhatsApp session is not ready');
@@ -211,7 +222,7 @@ async function sendText({ to, body }) {
     err.statusCode = 400;
     throw err;
   }
-  const chatId = destination.includes('@') ? destination : `${destination}@c.us`;
+  const chatId = await resolveChatId(to, client);
   const sent = await client.sendMessage(chatId, text.slice(0, 4096));
   return {
     sid: sent?.id?._serialized || sent?.id?.id || null,
@@ -226,6 +237,7 @@ function getQr() {
 module.exports = {
   snapshot,
   startClient,
+  stopClient,
   logoutClient,
   sendText,
   getQr,

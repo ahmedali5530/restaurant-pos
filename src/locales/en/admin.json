@@ -26,7 +26,8 @@
     "securityAlerts": "Security Alerts",
     "catalogPublish": "Catalog publish",
     "availability": "Availability",
-    "automationRules": "Automation rules"
+    "automationRules": "Automation rules",
+    "customers": "Customers"
   },
   "catalogPublish": {
     "noAccess": "You need Catalog publish permission to use this screen.",
@@ -175,7 +176,8 @@
     "askQuantity": "Ask quantity",
     "email": "Email",
     "phone": "Phone",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Address"
   },
   "entities": {
     "dish": "Dish",
@@ -237,7 +239,8 @@
     "smartImportMenuStructure": "AI Import Menu Structure",
     "syncDishCosts": "Update costs from items",
     "menuTree": "Menu tree",
-    "automationRule": "Automation rule"
+    "automationRule": "Automation rule",
+    "customer": "Customer"
   },
   "delete": {
     "dish": "Delete item {{name}}",
@@ -559,7 +562,9 @@
     "layoutY": "Layout Y",
     "selectEnabledGateway": "Select an enabled gateway",
     "noEnabledPaymentGateways": "Enable and configure a payment gateway under Integrations first.",
-    "configureGatewayInIntegrations": "Gateway mode and credentials are configured under Integrations."
+    "configureGatewayInIntegrations": "Gateway mode and credentials are configured under Integrations.",
+    "createCustomer": "Create new customer",
+    "updateCustomer": "Update {{name}}"
   },
   "dishView": {
     "detailsTitle": "Dish details",
@@ -789,6 +794,9 @@
       },
       "integrations": {
         "label": "Integrations"
+      },
+      "loyalty": {
+        "label": "Loyalty"
       }
     },
     "permissions": {
@@ -1089,7 +1097,12 @@
       "admin.automation_rules.create": "Create automation rules",
       "admin.automation_rules.update": "Update automation rules",
       "admin.automation_rules.delete": "Delete automation rules",
-      "admin.automation_rules.run": "Run automation rules"
+      "admin.automation_rules.run": "Run automation rules",
+      "loyalty": "Loyalty",
+      "loyalty.customers": "Customers",
+      "loyalty.customers.create": "Create customers",
+      "loyalty.customers.update": "Update customers",
+      "loyalty.whatsapp": "WhatsApp conversations"
     }
   },
   "securityAlerts": {

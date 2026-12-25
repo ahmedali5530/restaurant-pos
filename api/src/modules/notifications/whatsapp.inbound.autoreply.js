@@ -7,10 +7,12 @@
  *   1. First customer message in the chat → greetingText + MENU/HOURS/HELP prompt
  *   2. menu → compact live catalog from active menu_item / category
  *   3. hours → saved hoursText
- *   4. help or anything else → saved helpText
+ *   4. cart / confirm / cancel / order, or a matched dish and size
+ *   5. help or anything else → saved helpText
  *
  * Skip when inbound auto-reply is off, the inbound result was not stored,
- * the sender is our own number (outbound echo), or the phone is rate-limited.
+ * the sender is our own number (outbound echo), the chat is blocked or taken
+ * by staff, or the phone is rate-limited.
  */
 
 const { getClient } = require('../../lib/surreal-client');
@@ -22,19 +24,21 @@ const {
   phonesMatch,
   listMessages,
   recordOutboundMessage,
+  getConversation,
 } = require('./whatsapp.inbound.store');
+const { ORDER_HINT, handleOrderMessage } = require('./whatsapp.inbound.order');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
 const GREETING_PROMPT = 'Reply MENU, HOURS, or HELP';
 const DEFAULT_GREETING = 'Thanks for messaging us.';
 const DEFAULT_HOURS = 'Hours are not listed yet. Reply HELP for more.';
-const DEFAULT_HELP = 'Reply MENU for the catalog or HOURS for opening times.';
+const DEFAULT_HELP = 'Reply MENU for the catalog, a dish name to order, or HOURS for opening times.';
 const EMPTY_MENU = 'The menu is empty right now.';
 const CATALOG_ITEM_LIMIT = 500;
 const RATE_WINDOW_MS = 60_000;
-const RATE_MAX_PER_WINDOW = 6;
-const RATE_MIN_INTERVAL_MS = 1_000;
+const RATE_MAX_PER_WINDOW = 20;
+const RATE_MIN_INTERVAL_MS = 500;
 
 function rowsOf(result) {
   const first = Array.isArray(result) ? result[0] : result;
@@ -80,6 +84,7 @@ function commandOf(body) {
     .replace(/^[/#]+/, '')
     .replace(/[.!?]+$/g, '');
   if (token === 'menu' || token === 'hours' || token === 'help') return token;
+  if (token === 'cart' || token === 'confirm' || token === 'cancel' || token === 'order') return token;
   return '';
 }
 
@@ -156,7 +161,7 @@ function formatMenuCatalog(items = [], categories = []) {
   }
 
   if (sections.length === 0) return EMPTY_MENU;
-  return capWhatsappText(`Menu\n${sections.join('\n\n')}`);
+  return capWhatsappText(`Menu\n${sections.join('\n\n')}\n\n${ORDER_HINT}`);
 }
 
 function greetingReply(config = {}) {
@@ -266,6 +271,25 @@ async function maybeAutoReply(result = {}, deps = {}) {
     return { replied: false, reason: 'echo' };
   }
 
+  const conversationId = result.conversation && result.conversation.id;
+  let conversation = result.conversation || {};
+  const usingMocks = Boolean(deps.listMessages || deps.sendWhatsapp || deps.getConversation);
+  if (conversationId && (deps.getConversation || !usingMocks)) {
+    const loadConversation = deps.getConversation || getConversation;
+    try {
+      const loaded = await loadConversation(conversationId, deps.db);
+      if (loaded) conversation = loaded;
+    } catch {
+      // Keep the stored conversation snapshot if a reload fails.
+    }
+  }
+  if (conversation.blocked) {
+    return { replied: false, reason: 'blocked' };
+  }
+  if (conversation.agent_taken) {
+    return { replied: false, reason: 'agent_taken' };
+  }
+
   const limiter = deps.rateLimiter || defaultRateLimiter;
   const now = typeof deps.now === 'function' ? deps.now() : Date.now();
   if (!limiter.allow(phone, now)) {
@@ -273,7 +297,6 @@ async function maybeAutoReply(result = {}, deps = {}) {
   }
 
   const loadMessages = deps.listMessages || listMessages;
-  const conversationId = result.conversation && result.conversation.id;
   const messages = conversationId ? await loadMessages(conversationId, { limit: 1000 }, deps.db) : [];
   const firstMessage = isFirstCustomerMessage(messages);
 
@@ -284,12 +307,23 @@ async function maybeAutoReply(result = {}, deps = {}) {
     catalogText = formatMenuCatalog(catalog.items || catalog, catalog.categories || []);
   }
 
-  const chosen = chooseAutoReply({
+  let chosen = chooseAutoReply({
     body: result.body,
     firstMessage,
     config,
     catalogText,
   });
+  if (!firstMessage && chosen.kind === 'help') {
+    const order = deps.handleOrderMessage || handleOrderMessage;
+    const handled = await order({
+      body: result.body,
+      conversation: result.conversation,
+      phone,
+    }, deps);
+    if (handled && handled.handled) {
+      chosen = { kind: handled.kind, text: capWhatsappText(handled.text) };
+    }
+  }
   if (!chosen.text) {
     return { replied: false, reason: 'empty_reply', kind: chosen.kind };
   }
@@ -341,6 +375,7 @@ module.exports = {
   capWhatsappText,
   commandOf,
   formatMenuCatalog,
+  ORDER_HINT,
   greetingReply,
   chooseAutoReply,
   createReplyRateLimiter,

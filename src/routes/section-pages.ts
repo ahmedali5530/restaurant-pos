@@ -6,6 +6,7 @@ import {
   HR,
   INTEGRATIONS,
   INVENTORY,
+  LOYALTY,
 } from '@/routes/posr.ts';
 
 export type SectionPageDef = {
@@ -14,7 +15,7 @@ export type SectionPageDef = {
   enabled?: () => boolean;
 };
 
-export type SectionId = 'delivery' | 'inventory' | 'admin' | 'accounts' | 'hr' | 'integrations';
+export type SectionId = 'delivery' | 'inventory' | 'admin' | 'accounts' | 'hr' | 'integrations' | 'loyalty';
 
 export type SectionDef = {
   id: SectionId;
@@ -142,6 +143,15 @@ export const SECTION_DEFS: Record<SectionId, SectionDef> = {
       configuration: {module: 'integrations.configuration'},
       health: {module: 'integrations.health'},
       queue: {module: 'integrations.queue'},
+    },
+  },
+  loyalty: {
+    id: 'loyalty',
+    base: LOYALTY,
+    parentModule: 'loyalty',
+    pages: {
+      customers: {module: 'loyalty.customers'},
+      whatsapp: {module: 'loyalty.whatsapp'},
     },
   },
 };

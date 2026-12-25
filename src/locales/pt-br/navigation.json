@@ -17,7 +17,8 @@
     "hr": "RH",
     "integrations": "Integrações",
     "requiresApproval": "Requer aprovação do gerente",
-    "quickOrder": "Pedido rápido"
+    "quickOrder": "Pedido rápido",
+    "loyalty": "Fidelidade"
   },
   "flyout": {
     "search": "Buscar",
@@ -40,7 +41,8 @@
     "Accounts": "Contas",
     "Settings": "Configurações",
     "HR": "Recursos humanos",
-    "Integrations": "Integrações"
+    "Integrations": "Integrações",
+    "Loyalty": "Fidelidade"
   },
   "authenticateToAccess": "Autentique-se para acessar {{module}}"
 }

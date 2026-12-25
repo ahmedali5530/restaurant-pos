@@ -17,7 +17,8 @@
     "hr": "Personal",
     "integrations": "Integrationen",
     "requiresApproval": "Erfordert Genehmigung durch die Leitung",
-    "quickOrder": "Schnellbestellung"
+    "quickOrder": "Schnellbestellung",
+    "loyalty": "Treue"
   },
   "flyout": {
     "search": "Suchen",
@@ -40,7 +41,8 @@
     "Accounts": "Buchhaltung",
     "Settings": "Einstellungen",
     "HR": "Personalwesen",
-    "Integrations": "Integrationen"
+    "Integrations": "Integrationen",
+    "Loyalty": "Treue"
   },
   "authenticateToAccess": "Authentifizieren Sie sich, um auf {{module}} zuzugreifen"
 }

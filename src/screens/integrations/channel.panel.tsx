@@ -8,8 +8,6 @@ import { Textarea } from "@/components/common/input/textarea.tsx";
 import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import {
   fetchChannelConfig,
-  fetchWhatsappConversationMessages,
-  fetchWhatsappConversations,
   fetchWhatsappWebQr,
   fetchWhatsappWebSession,
   logoutWhatsappWebSession,
@@ -19,8 +17,6 @@ import {
   whatsappWebhookUrl,
   type ChannelName,
   type ChannelPublicConfig,
-  type WhatsappConversation,
-  type WhatsappMessage,
   type WhatsappWebSession,
 } from "@/lib/notifications/channel.client.ts";
 import { ReactQrCode } from "@/lib/react-qr-code.tsx";
@@ -67,11 +63,6 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
   const [greetingText, setGreetingText] = useState("");
   const [hoursText, setHoursText] = useState("");
   const [helpText, setHelpText] = useState("");
-  const [conversations, setConversations] = useState<WhatsappConversation[]>([]);
-  const [conversationsLoaded, setConversationsLoaded] = useState(false);
-  const [selectedConversationId, setSelectedConversationId] = useState("");
-  const [thread, setThread] = useState<WhatsappMessage[]>([]);
-  const [loadingThread, setLoadingThread] = useState(false);
 
   const providerOptions = useMemo<Option[]>(() => {
     if (channel === "email") {
@@ -173,54 +164,6 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
       window.clearInterval(timer);
     };
   }, [channel, provider, config?.configured]);
-
-  const loadConversations = async () => {
-    try {
-      const rows = await fetchWhatsappConversations();
-      setConversations(rows);
-      setConversationsLoaded(true);
-      if (selectedConversationId && !rows.some((row) => row.id === selectedConversationId)) {
-        setSelectedConversationId("");
-        setThread([]);
-      }
-    } catch (error) {
-      setConversationsLoaded(true);
-      toast.error(error instanceof Error ? error.message : t("inbound.loadFailed"));
-    }
-  };
-
-  useEffect(() => {
-    if (channel !== "whatsapp") {
-      setConversations([]);
-      setConversationsLoaded(false);
-      setSelectedConversationId("");
-      setThread([]);
-      return;
-    }
-    void loadConversations();
-  }, [channel]);
-
-  useEffect(() => {
-    if (channel !== "whatsapp" || !selectedConversationId) {
-      setThread([]);
-      return;
-    }
-    let cancelled = false;
-    setLoadingThread(true);
-    void fetchWhatsappConversationMessages(selectedConversationId).then((payload) => {
-      if (!cancelled) setThread(payload.messages);
-    }).catch((error) => {
-      if (!cancelled) {
-        setThread([]);
-        toast.error(error instanceof Error ? error.message : t("inbound.loadFailed"));
-      }
-    }).finally(() => {
-      if (!cancelled) setLoadingThread(false);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [channel, selectedConversationId]);
 
   const changeProvider = (value: string) => {
     setProvider(value);
@@ -353,7 +296,6 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
   );
 
   const webhookUrl = channel === "whatsapp" ? whatsappWebhookUrl(provider) : "";
-  const selectedConversation = conversations.find((row) => row.id === selectedConversationId) || null;
 
   return (
     <div className={channel === "whatsapp" ? "max-w-3xl" : "max-w-xl"} data-testid={`${channel}-settings`}>
@@ -643,75 +585,6 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
         </div>
         <Button variant="secondary" isLoading={testing} onClick={test}>{t(`channel.${channel}.test`)}</Button>
       </div>
-      {channel === "whatsapp" && (
-        <div className="mt-6 space-y-4">
-          <div className="card-nested" data-testid="whatsapp-conversations">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="text-sm font-medium">{t("inbound.conversations")}</p>
-                <p className="text-sm text-muted">{t("inbound.conversationsHelp")}</p>
-              </div>
-              <Button variant="secondary" onClick={() => { void loadConversations(); }}>
-                {t("inbound.refresh")}
-              </Button>
-            </div>
-            {!conversationsLoaded ? null : conversations.length === 0 ? (
-              <p className="text-sm text-muted" data-testid="whatsapp-conversations-empty">{t("inbound.empty")}</p>
-            ) : (
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                <div className="max-h-72 space-y-2 overflow-y-auto">
-                  {conversations.map((row) => {
-                    const active = row.id === selectedConversationId;
-                    return (
-                      <button
-                        key={row.id}
-                        type="button"
-                        data-testid={`whatsapp-conversation-${row.phone}`}
-                        className={`w-full rounded-lg border p-3 text-left ${active ? "border-primary-500 bg-primary-100" : "border-border"}`}
-                        onClick={() => setSelectedConversationId(row.id)}
-                      >
-                        <span className="block text-sm font-medium">
-                          {row.customer_name || t("inbound.unknownCustomer")}
-                        </span>
-                        <span className="block text-xs text-muted">{row.phone}</span>
-                        {row.last_preview && (
-                          <span className="mt-1 block truncate text-sm">{row.last_preview}</span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="max-h-72 overflow-y-auto rounded-lg border border-border p-3" data-testid="whatsapp-thread">
-                  {!selectedConversation ? (
-                    <p className="text-sm text-muted">{t("inbound.select")}</p>
-                  ) : loadingThread ? (
-                    <p className="text-sm text-muted">{selectedConversation.customer_name || selectedConversation.phone}</p>
-                  ) : thread.length === 0 ? (
-                    <p className="text-sm text-muted">{t("inbound.empty")}</p>
-                  ) : (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium">
-                        {selectedConversation.customer_name || selectedConversation.phone}
-                      </p>
-                      {thread.map((message) => (
-                        <div
-                          key={message.id}
-                          className={`rounded-lg p-2 text-sm ${message.direction === "out" ? "bg-primary-100" : "bg-neutral-100"}`}
-                        >
-                          <p className="text-xs text-muted">
-                            {message.direction === "out" ? t("inbound.outboundMessage") : t("inbound.inboundMessage")}
-                          </p>
-                          <p>{message.body}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 };

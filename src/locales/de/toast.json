@@ -141,7 +141,9 @@
     "loginTaken": "Ein anderer Benutzer hat bereits diese Anmeldung/PIN – wählen Sie eine andere.",
     "passwordTaken": "Ein anderer Benutzer hat bereits dieses Passwort – wählen Sie ein anderes.",
     "dishCostsSynced": "Kosten für {{dishes}} Gericht(e) aus {{items}} Inventarartikel(n) aktualisiert",
-    "barcodeInUse": "Barcode {{code}} wird bereits von {{name}} verwendet"
+    "barcodeInUse": "Barcode {{code}} wird bereits von {{name}} verwendet",
+    "customerSaved": "Kunde {{name}} gespeichert",
+    "customerSaveFailed": "Kunde konnte nicht gespeichert werden"
   },
   "settingsDelete": {
     "deactivated": "{{entity}} wird verwendet und wurde deaktiviert.",

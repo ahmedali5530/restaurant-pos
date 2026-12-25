@@ -37,4 +37,5 @@ declare const __BUILD_MODULE_tips__: boolean;
 declare const __BUILD_MODULE_accounts__: boolean;
 declare const __BUILD_MODULE_hr__: boolean;
 declare const __BUILD_MODULE_integrations__: boolean;
+declare const __BUILD_MODULE_loyalty__: boolean;
 declare const __BUILD_MODULE_settings__: boolean;

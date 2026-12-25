@@ -78,6 +78,7 @@ test('catalog text uses active items and visible categories and stays compact', 
     ],
   );
   assert.match(text, /^Menu\nStarters\nSoup — 5/);
+  assert.match(text, /Chicken Fajita small/);
   assert.match(text, /Tea — 2.50/);
   assert.equal(text.includes('Sold out pie'), false);
   assert.equal(text.includes('Hidden special'), false);
@@ -144,6 +145,46 @@ test('does not reply to duplicates or outbound echoes', async () => {
     },
   );
   assert.equal(echo.reason, 'echo');
+  assert.equal(sent, false);
+});
+
+test('does not reply when the chat is blocked or taken by staff', async () => {
+  let sent = false;
+  const blocked = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'MENU',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212', blocked: true },
+    },
+    {
+      config: enabledConfig(),
+      sendWhatsapp: async () => {
+        sent = true;
+        return { sid: 'out.blocked' };
+      },
+    },
+  );
+  assert.equal(blocked.replied, false);
+  assert.equal(blocked.reason, 'blocked');
+
+  const taken = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'MENU',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212', agent_taken: true },
+    },
+    {
+      config: enabledConfig(),
+      sendWhatsapp: async () => {
+        sent = true;
+        return { sid: 'out.taken' };
+      },
+    },
+  );
+  assert.equal(taken.replied, false);
+  assert.equal(taken.reason, 'agent_taken');
   assert.equal(sent, false);
 });
 

@@ -26,7 +26,8 @@
     "securityAlerts": "Alertes de Sécurité",
     "catalogPublish": "Publication catalogue",
     "availability": "Disponibilité",
-    "automationRules": "Règles d’automatisation"
+    "automationRules": "Règles d’automatisation",
+    "customers": "Clients"
   },
   "columns": {
     "photo": "Photo",
@@ -112,7 +113,8 @@
     "askQuantity": "Demander quantité",
     "email": "E-mail",
     "phone": "Téléphone",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Adresse"
   },
   "entities": {
     "dish": "Plat",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "Import IA structure du menu",
     "syncDishCosts": "Mettre à jour les coûts depuis les articles",
     "menuTree": "Arborescence du menu",
-    "automationRule": "Règle d’automatisation"
+    "automationRule": "Règle d’automatisation",
+    "customer": "Client"
   },
   "delete": {
     "dish": "Supprimer l'article {{name}}",
@@ -496,7 +499,9 @@
     "layoutY": "Disposition Y",
     "selectEnabledGateway": "Sélectionnez une passerelle activée",
     "noEnabledPaymentGateways": "Activez et configurez d’abord une passerelle de paiement dans Intégrations.",
-    "configureGatewayInIntegrations": "Le mode et les identifiants de la passerelle se configurent dans Intégrations."
+    "configureGatewayInIntegrations": "Le mode et les identifiants de la passerelle se configurent dans Intégrations.",
+    "createCustomer": "Créer un nouveau client",
+    "updateCustomer": "Mettre à jour {{name}}"
   },
   "dishView": {
     "detailsTitle": "Détails du plat",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Intégrations"
+      },
+      "loyalty": {
+        "label": "Fidélité"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Créer des règles d’automatisation",
       "admin.automation_rules.update": "Mettre à jour les règles d’automatisation",
       "admin.automation_rules.delete": "Supprimer des règles d’automatisation",
-      "admin.automation_rules.run": "Exécuter des règles d’automatisation"
+      "admin.automation_rules.run": "Exécuter des règles d’automatisation",
+      "loyalty": "Fidélité",
+      "loyalty.customers": "Clients",
+      "loyalty.customers.create": "Créer des clients",
+      "loyalty.customers.update": "Mettre à jour les clients",
+      "loyalty.whatsapp": "Conversations WhatsApp"
     }
   },
   "discountEngine": {

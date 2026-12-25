@@ -26,7 +26,8 @@
     "securityAlerts": "Alertas de Segurança",
     "catalogPublish": "Publicar catálogo",
     "availability": "Disponibilidade",
-    "automationRules": "Regras de automação"
+    "automationRules": "Regras de automação",
+    "customers": "Clientes"
   },
   "columns": {
     "photo": "Foto",
@@ -112,7 +113,8 @@
     "askQuantity": "Pedir quantidade",
     "email": "E-mail",
     "phone": "Telefone",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "address": "Endereço"
   },
   "entities": {
     "dish": "Prato",
@@ -174,7 +176,8 @@
     "smartImportMenuStructure": "Importar estrutura do cardápio com IA",
     "syncDishCosts": "Atualizar custos a partir dos itens",
     "menuTree": "Árvore do cardápio",
-    "automationRule": "Regra de automação"
+    "automationRule": "Regra de automação",
+    "customer": "Cliente"
   },
   "delete": {
     "dish": "Excluir item {{name}}",
@@ -496,7 +499,9 @@
     "layoutY": "Layout Y",
     "selectEnabledGateway": "Selecione um gateway habilitado",
     "noEnabledPaymentGateways": "Habilite e configure primeiro um gateway de pagamento em Integrações.",
-    "configureGatewayInIntegrations": "O modo e as credenciais do gateway são configurados em Integrações."
+    "configureGatewayInIntegrations": "O modo e as credenciais do gateway são configurados em Integrações.",
+    "createCustomer": "Criar novo cliente",
+    "updateCustomer": "Atualizar {{name}}"
   },
   "dishView": {
     "detailsTitle": "Detalhes do prato",
@@ -572,6 +577,9 @@
       },
       "integrations": {
         "label": "Integrações"
+      },
+      "loyalty": {
+        "label": "Fidelidade"
       }
     },
     "permissions": {
@@ -872,7 +880,12 @@
       "admin.automation_rules.create": "Criar regras de automação",
       "admin.automation_rules.update": "Atualizar regras de automação",
       "admin.automation_rules.delete": "Excluir regras de automação",
-      "admin.automation_rules.run": "Executar regras de automação"
+      "admin.automation_rules.run": "Executar regras de automação",
+      "loyalty": "Fidelidade",
+      "loyalty.customers": "Clientes",
+      "loyalty.customers.create": "Criar clientes",
+      "loyalty.customers.update": "Atualizar clientes",
+      "loyalty.whatsapp": "Conversas do WhatsApp"
     }
   },
   "discountEngine": {

@@ -458,18 +458,32 @@ export async function getOrderPrints(orderIds: string[]): Promise<OrderPrintReco
 // Customers
 // ---------------------------------------------------------------------------
 
+/** Keep customer writes schema-safe: drop blank or object timestamps Surreal cannot coerce. */
+function customerWritePayload(record: CustomerRecord): CustomerRecord {
+  const next: CustomerRecord = { ...record, id: String(record.id) };
+  const created = next.created_at;
+  if (created instanceof Date && !Number.isNaN(created.getTime())) {
+    next.created_at = created.toISOString();
+  } else if (typeof created === 'string' && created.trim() !== '') {
+    next.created_at = created;
+  } else {
+    delete next.created_at;
+  }
+  return next;
+}
+
 export async function createCustomer(input: Record<string, any>): Promise<CustomerRecord> {
   const db = getPosStoreDatabase();
   const createdAt = nowIso();
   const id = recordId('customer', input.id ? String(input.id) : undefined);
   const { id: _ignored, ...rest } = input;
-  const customer: CustomerRecord = {
+  const customer = customerWritePayload({
     ...rest,
     id,
     name: String(input.name ?? ''),
     tags: Array.isArray(input.tags) ? input.tags : [],
     created_at: input.created_at ?? createdAt,
-  };
+  });
   await db.transaction('rw', [db.customers, db.domainOperations, db.syncOutbox, db.identity], async () => {
     await db.customers.put(customer);
     await enqueue({
@@ -494,7 +508,7 @@ export async function updateCustomer(input: Record<string, any>): Promise<Custom
   const id = recordId('customer', String(input.id));
   const existing = await db.customers.get(id);
   const { id: _ignored, ...rest } = input;
-  const customer: CustomerRecord = {
+  const customer = customerWritePayload({
     ...(existing ?? {}),
     ...rest,
     id,
@@ -504,7 +518,7 @@ export async function updateCustomer(input: Record<string, any>): Promise<Custom
       : Array.isArray(existing?.tags)
         ? existing.tags
         : [],
-  };
+  });
   await db.transaction('rw', [db.customers, db.domainOperations, db.syncOutbox, db.identity], async () => {
     await db.customers.put(customer);
     await enqueue({
