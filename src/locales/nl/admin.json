@@ -177,7 +177,8 @@
     "syncDishCosts": "Kosten bijwerken vanuit artikelen",
     "menuTree": "Menuboom",
     "automationRule": "Automatiseringsregel",
-    "customer": "Klant"
+    "customer": "Klant",
+    "menuDesigner": "Menu-ontwerper"
   },
   "delete": {
     "dish": "Artikel {{name}} verwijderen",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "E-mail is niet geconfigureerd",
     "smsRequired": "SMS is niet geconfigureerd",
     "whatsappRequired": "WhatsApp is niet geconfigureerd"
+  },
+  "menuDesigner": {
+    "title": "Menu-ontwerper",
+    "dragHint": "Sleep categorieën en gerechten om de volgorde te wijzigen.",
+    "loading": "Menu laden…",
+    "empty": "Geen gerechten in deze categorie.",
+    "uncategorized": "Zonder categorie",
+    "selectHint": "Selecteer een categorie of gerecht om het uiterlijk te wijzigen.",
+    "categoryStyle": "Categorie",
+    "dishStyle": "Gerecht",
+    "clearColors": "Themakleuren gebruiken",
+    "photoLocked": "De foto kan alleen worden gewijzigd in de gedeelde catalogus of bij een filiaal-eigen gerecht.",
+    "saved": "Menu-indeling opgeslagen",
+    "unsavedTitle": "Menuwijzigingen negeren?",
+    "unsavedMessage": "Er zijn niet-opgeslagen wijzigingen in indeling of stijl."
   }
 }

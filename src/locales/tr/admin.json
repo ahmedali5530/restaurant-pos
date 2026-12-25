@@ -177,7 +177,8 @@
     "syncDishCosts": "Maliyetleri kalemlerden güncelle",
     "menuTree": "Menü ağacı",
     "automationRule": "Otomasyon kuralı",
-    "customer": "Müşteri"
+    "customer": "Müşteri",
+    "menuDesigner": "Menü tasarımcısı"
   },
   "delete": {
     "dish": "{{name}} ürününü sil",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "E-posta yapılandırılmadı",
     "smsRequired": "SMS yapılandırılmadı",
     "whatsappRequired": "WhatsApp yapılandırılmadı"
+  },
+  "menuDesigner": {
+    "title": "Menü tasarımcısı",
+    "dragHint": "Sırayı değiştirmek için kategorileri ve yemekleri sürükleyin.",
+    "loading": "Menü yükleniyor…",
+    "empty": "Bu kategoride yemek yok.",
+    "uncategorized": "Kategorisiz",
+    "selectHint": "Görünümü değiştirmek için bir kategori veya yemek seçin.",
+    "categoryStyle": "Kategori",
+    "dishStyle": "Yemek",
+    "clearColors": "Tema renklerini kullan",
+    "photoLocked": "Fotoğraf yalnızca paylaşılan katalogda veya şubeye ait bir yemekte değiştirilebilir.",
+    "saved": "Menü düzeni kaydedildi",
+    "unsavedTitle": "Menü değişiklikleri silinsin mi?",
+    "unsavedMessage": "Kaydedilmemiş menü düzeni veya stil değişiklikleriniz var."
   }
 }

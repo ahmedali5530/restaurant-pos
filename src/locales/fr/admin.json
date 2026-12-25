@@ -177,7 +177,8 @@
     "syncDishCosts": "Mettre à jour les coûts depuis les articles",
     "menuTree": "Arborescence du menu",
     "automationRule": "Règle d’automatisation",
-    "customer": "Client"
+    "customer": "Client",
+    "menuDesigner": "Concepteur de menu"
   },
   "delete": {
     "dish": "Supprimer l'article {{name}}",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "L’e-mail n’est pas configuré",
     "smsRequired": "Le SMS n’est pas configuré",
     "whatsappRequired": "WhatsApp n’est pas configuré"
+  },
+  "menuDesigner": {
+    "title": "Concepteur de menu",
+    "dragHint": "Faites glisser les catégories et les plats pour changer leur ordre.",
+    "loading": "Chargement du menu…",
+    "empty": "Aucun plat dans cette catégorie.",
+    "uncategorized": "Sans catégorie",
+    "selectHint": "Sélectionnez une catégorie ou un plat pour modifier son apparence.",
+    "categoryStyle": "Catégorie",
+    "dishStyle": "Plat",
+    "clearColors": "Utiliser les couleurs du thème",
+    "photoLocked": "La photo ne peut être modifiée que sur le catalogue partagé ou un plat propre à la succursale.",
+    "saved": "Mise en page du menu enregistrée",
+    "unsavedTitle": "Abandonner les modifications du menu ?",
+    "unsavedMessage": "Vous avez des modifications de mise en page ou de style non enregistrées."
   }
 }

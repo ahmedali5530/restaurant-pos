@@ -177,7 +177,8 @@
     "syncDishCosts": "Actualizar costos desde ítems",
     "menuTree": "Árbol del menú",
     "automationRule": "Regla de automatización",
-    "customer": "Cliente"
+    "customer": "Cliente",
+    "menuDesigner": "Diseñador de menú"
   },
   "delete": {
     "dish": "Eliminar artículo {{name}}",
@@ -1356,5 +1357,20 @@
     "smtpRequired": "El correo no está configurado",
     "smsRequired": "SMS no está configurado",
     "whatsappRequired": "WhatsApp no está configurado"
+  },
+  "menuDesigner": {
+    "title": "Diseñador de menú",
+    "dragHint": "Arrastra categorías y platos para cambiar su orden.",
+    "loading": "Cargando menú…",
+    "empty": "No hay platos en esta categoría.",
+    "uncategorized": "Sin categoría",
+    "selectHint": "Selecciona una categoría o un plato para cambiar su aspecto.",
+    "categoryStyle": "Categoría",
+    "dishStyle": "Plato",
+    "clearColors": "Usar colores del tema",
+    "photoLocked": "La foto solo se puede cambiar en el catálogo compartido o en un plato propio de la sucursal.",
+    "saved": "Diseño del menú guardado",
+    "unsavedTitle": "¿Descartar cambios del menú?",
+    "unsavedMessage": "Tienes cambios de diseño o estilo del menú sin guardar."
   }
 }
