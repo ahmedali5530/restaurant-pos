@@ -23,6 +23,7 @@ export const RELEASES: ReleaseNotes[] = [
       'Registered customers are listed under Loyalty, and their name, number, email, and address can be updated later. The order customer screen also shows saved customers and lets staff edit those details.',
       'Loyalty holds the customer directory and WhatsApp conversation threads. Pairing and auto-reply stay in Integrations.',
       'The WhatsApp inbox fills the Loyalty screen. Staff can take a chat and reply, block a contact, view or add the customer, and see unread counts and message times.',
+      'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
       'The on-screen keyboard now opens only on Menu, Quick order, Orders, and Kitchen. Back-office screens use the regular keyboard.',
     ],
   },

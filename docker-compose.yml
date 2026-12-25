@@ -272,7 +272,8 @@ services:
       - LICENSE_PUBLIC_KEY=${LICENSE_PUBLIC_KEY:-}
       - LICENSE_DATA_DIR=${LICENSE_DATA_DIR:-}
       - LICENSE_PRODUCT_CODE=${LICENSE_PRODUCT_CODE:-}
-      - LICENSE_CLOCK_SKEW_TOLERANCE_MS=${LICENSE_CLOCK_SKEW_TOLERANCE_MS:-}
+      # Empty Compose substitution would become 0ms and false-lock the POS.
+      - LICENSE_CLOCK_SKEW_TOLERANCE_MS=${LICENSE_CLOCK_SKEW_TOLERANCE_MS:-1800000}
     command: sh -c "npm install && node server.js"
     ports:
       # Bind to loopback only: nginx (and the Vite dev proxy) reach the
