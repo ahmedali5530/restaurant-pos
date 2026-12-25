@@ -272,6 +272,12 @@ function publicConversation(row) {
     agent_taken: Boolean(row.agent_taken),
     taken_by: row.taken_by ? String(row.taken_by) : null,
     taken_at: jsonDate(row.taken_at),
+    cart: Array.isArray(row.cart) ? row.cart.map((line) => ({
+      name: String(line && line.name || ''),
+      quantity: Number(line && line.quantity || 1),
+      sizeName: line && line.sizeName ? String(line.sizeName) : '',
+      unitPrice: Number(line && line.unitPrice || 0),
+    })) : [],
   };
 }
 

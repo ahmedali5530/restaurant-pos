@@ -50,6 +50,7 @@
     "customerAttachFailed": "Klant opgeslagen, maar de chat kon niet worden gekoppeld.",
     "blockFailed": "Blokkadestatus kon niet worden bijgewerkt",
     "takeFailed": "Kon niet bijwerken wie dit gesprek afhandelt",
-    "sendFailed": "Antwoord kon niet worden verzonden"
+    "sendFailed": "Antwoord kon niet worden verzonden",
+    "cart": "Winkelwagen"
   }
 }

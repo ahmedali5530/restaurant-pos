@@ -24,6 +24,7 @@ export const RELEASES: ReleaseNotes[] = [
       'Loyalty holds the customer directory and WhatsApp conversation threads. Pairing and auto-reply stay in Integrations.',
       'The WhatsApp inbox fills the Loyalty screen. Staff can take a chat and reply, block a contact, view or add the customer, and see unread counts and message times.',
       'The on-screen keyboard now opens only on Menu, Quick order, Orders, and Kitchen. Back-office screens use the regular keyboard.',
+      'WhatsApp ordering now remembers the customer, can repeat the last order, change or remove cart lines, offer extras, and place a kitchen ticket after Delivery or Takeaway.',
     ],
   },
   {

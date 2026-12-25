@@ -50,6 +50,7 @@
     "customerAttachFailed": "Kunde gespeichert, der Chat konnte aber nicht verknüpft werden.",
     "blockFailed": "Sperrstatus konnte nicht aktualisiert werden",
     "takeFailed": "Zuständigkeit für diese Unterhaltung konnte nicht aktualisiert werden",
-    "sendFailed": "Antwort konnte nicht gesendet werden"
+    "sendFailed": "Antwort konnte nicht gesendet werden",
+    "cart": "Warenkorb"
   }
 }

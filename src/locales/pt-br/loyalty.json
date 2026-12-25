@@ -50,6 +50,7 @@
     "customerAttachFailed": "Cliente salvo, mas o chat não pôde ser vinculado.",
     "blockFailed": "Não foi possível atualizar o bloqueio",
     "takeFailed": "Não foi possível atualizar quem está atendendo esta conversa",
-    "sendFailed": "Não foi possível enviar a resposta"
+    "sendFailed": "Não foi possível enviar a resposta",
+    "cart": "Carrinho"
   }
 }

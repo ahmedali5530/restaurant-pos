@@ -50,6 +50,7 @@
     "customerAttachFailed": "Customer saved, but the chat could not be linked.",
     "blockFailed": "Unable to update the block status",
     "takeFailed": "Unable to update who is handling this conversation",
-    "sendFailed": "Unable to send the reply"
+    "sendFailed": "Unable to send the reply",
+    "cart": "Cart"
   }
 }
