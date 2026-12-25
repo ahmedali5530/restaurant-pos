@@ -15,6 +15,7 @@ import i18n from '@/lib/i18n.ts';
 import {Switch} from "@/components/common/input/switch.tsx";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
+import {normalizeHexColor} from "@/lib/menu-tile-style.ts";
 
 interface Props {
   open: boolean
@@ -25,7 +26,9 @@ interface Props {
 const validationSchema = yup.object({
   name: yup.string().required(i18n.t('validation:required')),
   priority: yup.string().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
-  show_in_menu: yup.boolean()
+  show_in_menu: yup.boolean(),
+  color: yup.string().nullable().optional(),
+  background: yup.string().nullable().optional(),
 });
 
 export const CategoryForm = ({
@@ -40,7 +43,9 @@ export const CategoryForm = ({
     reset({
       name: null,
       priority: null,
-      show_in_menu: null
+      show_in_menu: null,
+      color: null,
+      background: null,
     });
   }
 
@@ -56,6 +61,8 @@ export const CategoryForm = ({
         name: src.name,
         priority: String(src.priority ?? ''),
         show_in_menu: src.show_in_menu,
+        color: src.color ?? '',
+        background: src.background ?? '',
       });
     })();
     return () => { cancelled = true; };
@@ -71,6 +78,8 @@ export const CategoryForm = ({
   const onSubmit = async (values: any) => {
     const vals = {...values};
     vals.priority = parseInt(vals.priority);
+    vals.color = normalizeHexColor(vals.color);
+    vals.background = normalizeHexColor(vals.background);
 
     try {
       if (!canCreateEntities && !data?.id) {
@@ -88,6 +97,8 @@ export const CategoryForm = ({
         nextValues: {
           priority: vals.priority,
           show_in_menu: vals.show_in_menu,
+          color: vals.color,
+          background: vals.background,
         },
         structuralWrite: async () => {
           const row = {
@@ -173,6 +184,36 @@ export const CategoryForm = ({
                   <Switch checked={field.value} onChange={field.onChange}>
                     Show this category in menu
                   </Switch>
+                )}
+              />
+            </div>
+          </div>
+          <div className="flex gap-3 mb-3">
+            <div className="flex-1">
+              <Controller
+                name="background"
+                control={control}
+                render={({field}) => (
+                  <Input
+                    type="color"
+                    label={t('forms.backgroundColor')}
+                    value={normalizeHexColor(field.value) ?? '#ffffff'}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
+            </div>
+            <div className="flex-1">
+              <Controller
+                name="color"
+                control={control}
+                render={({field}) => (
+                  <Input
+                    type="color"
+                    label={t('forms.fontColor')}
+                    value={normalizeHexColor(field.value) ?? '#404040'}
+                    onChange={field.onChange}
+                  />
                 )}
               />
             </div>

@@ -4,6 +4,7 @@ import { appSettings, appState } from "@/store/jotai.ts";
 import ScrollContainer from 'react-indiana-drag-scroll'
 import {CSSProperties, useEffect, useMemo} from "react";
 import {resolveMenuAwareData} from "@/lib/menu.resolver.ts";
+import {menuTileStyle} from "@/lib/menu-tile-style.ts";
 
 
 export const MenuCategories = () => {
@@ -47,24 +48,32 @@ export const MenuCategories = () => {
   return (
     <div data-testid="menu-categories" className="min-w-0 w-full">
       <ScrollContainer className="flex flex-row gap-1 p-1" mouseScroll>
-        {categories.map((item, index) => (
+        {categories.map((item, index) => {
+          const selected = state?.category?.id?.toString() === item?.id?.toString();
+          const custom = menuTileStyle(item);
+          return (
           <button
             key={index}
             type="button"
             data-testid={`menu-category-${index}`}
             className={cn(
               categoryClasses,
-              state?.category?.id?.toString() === item?.id?.toString() ? 'bg-gradient' : 'bg-surface-elevated border-3 border-transparent select-none'
+              selected && !custom ? 'bg-gradient' : 'bg-surface-elevated border-3 border-transparent select-none',
+              selected && custom && 'ring-2 ring-warning'
             )}
             onClick={() => setState(prev => ({
               ...prev,
               category: item
             }))}
-            style={categoryStyles}
+            style={{
+              ...categoryStyles,
+              ...custom,
+            }}
           >
             {item.name}
           </button>
-        ))}
+          );
+        })}
       </ScrollContainer>
     </div>
   )
