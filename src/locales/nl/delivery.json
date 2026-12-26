@@ -81,6 +81,8 @@
     "items": "artikelen",
     "customerInformation": "Klantgegevens",
     "deliveryAddress": "Bezorgadres",
+    "deliveryOrder": "Bezorgbestelling",
+    "takeawayOrder": "Afhaalbestelling",
     "deliveryTiming": "Bezorgtijd",
     "assignedRider": "Toegewezen bezorger",
     "selectRider": "Selecteer een bezorger",

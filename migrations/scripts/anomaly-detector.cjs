@@ -33,8 +33,6 @@
  * See: RBAC-DESIGN.md → "Structured alerting" section
  */
 
-const { Surreal } = require('surrealdb');
-
 const DB_NS = process.env.SURREAL_NS || 'posr';
 const DB_NAME = process.env.SURREAL_DB || 'posr';
 const DB_URL = process.env.SURREAL_URL || 'ws://surrealdb:8000/rpc';
@@ -67,12 +65,11 @@ async function detectPermissionDenialBurst(db, rule) {
     FROM audit_log
     WHERE action = 'permission_denied'
       AND occurred_at > time::now() - ${windowMin}m
-    GROUP BY actor_id, actor_login, actor_roles
-    HAVING cnt >= $threshold;
+    GROUP BY actor_id, actor_login, actor_roles;
   `;
   const result = await db.query(query, { threshold });
   const rows = Array.isArray(result) ? result[0] || result : result;
-  const list = Array.isArray(rows) ? rows : [];
+  const list = (Array.isArray(rows) ? rows : []).filter((row) => Number(row.cnt) >= threshold);
   return list.map((row) => ({
     rule_id: rule.id,
     rule_name: rule.name,
@@ -104,12 +101,11 @@ async function detectLoginFailureBurst(db, rule) {
     WHERE action = 'login_failure'
       AND occurred_at > time::now() - ${windowMin}m
       AND details.ip != NONE
-    GROUP BY actor_login, ip
-    HAVING cnt >= $threshold;
+    GROUP BY actor_login, ip;
   `;
   const result = await db.query(query, { threshold });
   const rows = Array.isArray(result) ? result[0] || result : result;
-  const list = Array.isArray(rows) ? rows : [];
+  const list = (Array.isArray(rows) ? rows : []).filter((row) => Number(row.cnt) >= threshold);
   return list.map((row) => ({
     rule_id: rule.id,
     rule_name: rule.name,
@@ -433,6 +429,7 @@ async function runOnce(db) {
 }
 
 async function main() {
+  const { Surreal } = require('surrealdb');
   console.log('Connecting to', DB_URL, 'ns=' + DB_NS, 'db=' + DB_NAME);
   const db = new Surreal();
   await db.connect(DB_URL, {

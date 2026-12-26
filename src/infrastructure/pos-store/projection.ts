@@ -192,6 +192,9 @@ export async function projectSnapshotRecords(table: string, records: any[]): Pro
         order_item: idOf(record.order_item, 'order_item'),
         stage: idOf(record.stage, 'workflow_stage'),
         workflow: idOf(record.workflow, 'workflow'),
+        created_at: toIsoOrNow(record.created_at),
+        activated_at: record.activated_at != null ? toIsoOrNow(record.activated_at) : null,
+        completed_at: record.completed_at != null ? toIsoOrNow(record.completed_at) : record.completed_at,
       })) as OrderItemKitchenRecord[],
     );
     return;

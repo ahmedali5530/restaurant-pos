@@ -7,7 +7,7 @@
 import { PosStoreError, type OrderRecord } from "./types.ts";
 import {
   canAccessOpenOrder,
-  isDeliveryOpenOrder,
+  isSharedOpenOrder,
   normalizeOrderUserId,
 } from "@/lib/own-open-orders.guard.ts";
 
@@ -36,10 +36,10 @@ export function getOwnOpenOrdersEnabledCache(): boolean {
  * dispatch / pay). Does not run for kitchen stage ops (they never call this).
  */
 export function assertOwnOpenOrderAccess(
-  order: Pick<OrderRecord, "user" | "status"> & { delivery?: unknown },
+  order: Pick<OrderRecord, "user" | "status"> & { delivery?: unknown; tags?: unknown },
 ): void {
   if (!ownOpenOrdersEnabled) return;
-  if (isDeliveryOpenOrder(order)) return;
+  if (isSharedOpenOrder(order)) return;
   if (canAccessOpenOrder(order, sessionUserId, true)) return;
   throw new PosStoreError(
     "NOT_ORDER_USER",

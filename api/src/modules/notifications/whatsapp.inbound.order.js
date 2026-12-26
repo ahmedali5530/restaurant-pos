@@ -10,6 +10,8 @@
 
 const { getClient } = require('../../lib/surreal-client');
 const { normalizeWhatsappPhone, recordRawId } = require('./whatsapp.inbound.store');
+const { registerOrderProgressTarget } = require('./order.progress.store');
+const { allocateOrderNumbers } = require('./order.numbers');
 
 const ORDER_HINT = 'Reply with a dish and size, for example small Chicken Fajita. Reply CART to review, REMOVE 1 to drop a line, REPEAT for your last order, CONFIRM to place it, or CANCEL to clear it.';
 const SIZE_WORDS = [
@@ -728,24 +730,10 @@ async function ensureCustomer({ profile, name, address, phone }, db) {
 }
 
 async function nextInvoiceNumber(client) {
-  const maxRows = rowsOf(await client.query(
-    `SELECT math::max(invoice_number) AS invoice_number, math::max(auto_id) AS auto_id FROM order GROUP ALL`,
-  ));
-  let invoiceNumber = Number(maxRows[0] && maxRows[0].invoice_number || 0) + 1;
-  let autoId = Number(maxRows[0] && maxRows[0].auto_id || 0) + 1;
-  for (let attempt = 0; attempt < 8; attempt += 1) {
-    const clash = rowsOf(await client.query(
-      `SELECT id FROM order WHERE invoice_number = $invoice LIMIT 1`,
-      { invoice: invoiceNumber },
-    ));
-    if (!clash.length) return { invoiceNumber, autoId };
-    invoiceNumber += 1;
-    autoId += 1;
-  }
-  return { invoiceNumber, autoId };
+  return allocateOrderNumbers(client);
 }
 
-async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, customerName }, db) {
+async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, customerName, autoAccept, conversationId }, db) {
   const client = await resolveDb(db);
   const types = rowsOf(await client.query(`SELECT id, name FROM order_type`));
   const wanted = String(orderTypeName || '');
@@ -759,8 +747,8 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
   const catalog = await loadOrderCatalog(db);
   const items = catalogItems(catalog);
   const kitchens = catalogKitchens(catalog);
-  const { invoiceNumber, autoId } = await nextInvoiceNumber(client);
   const now = new Date();
+  const { invoiceNumber, invoiceDisplay, autoId } = await nextInvoiceNumber(client);
   const createdItems = [];
   const createdKitchens = [];
   let taxAmount = 0;
@@ -830,6 +818,7 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
     ));
     if (!created[0]) continue;
     createdItems.push(created[0]);
+    if (!autoAccept) continue;
     for (const stage of kitchenStagesForDish(dish, kitchens)) {
       const kitchenRow = rowsOf(await client.query(
         `CREATE order_item_kitchen SET
@@ -867,7 +856,7 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
       auto_id = $autoId,
       invoice_number = $invoiceNumber,
       invoice_display = $invoiceDisplay,
-      status = 'In Progress',
+      status = $status,
       order_type = type::record('order_type', $orderTypeRaw),
       items = $items,
       customer = IF $customerRaw != NONE { type::record('customer', $customerRaw) } ELSE { NONE },
@@ -881,12 +870,13 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
     {
       autoId,
       invoiceNumber,
-      invoiceDisplay: String(invoiceNumber),
+      invoiceDisplay: invoiceDisplay || String(invoiceNumber),
       orderTypeRaw: recordRaw(orderType.id),
       items: createdItems.map((item) => item.id),
       customerRaw: customerId ? recordRaw(customerId) : undefined,
       taxAmount,
       delivery,
+      status: autoAccept ? 'In Progress' : 'Pending',
       now,
     },
   ))[0];
@@ -895,6 +885,19 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
       id: item.id,
       order: order && order.id,
     });
+  }
+  if (order && order.id) {
+    try {
+      await registerOrderProgressTarget({
+        orderId: order.id,
+        channel: 'whatsapp',
+        conversationKey: conversationId ? String(conversationId) : '',
+        recipient: normalizeWhatsappPhone(phone),
+        alreadySent: autoAccept ? ['placed', 'accepted'] : ['placed'],
+      }, client);
+    } catch {
+      // The ticket is already placed; the progress worker can relink later.
+    }
   }
   return { order, invoiceNumber, kitchenCount: createdKitchens.length };
 }
@@ -1189,6 +1192,7 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
       kind: 'checkout_type',
       name: profile.name || '',
       address: profile.address || '',
+      autoAccept: Boolean(profile.lastOrder),
     };
     await persist(cart, pending);
     const who = profile.name ? `${profile.name}, ` : '';
@@ -1250,22 +1254,36 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
   }
 
   if (pending && pending.kind === 'checkout_ready') {
-    const customerId = await (deps.ensureCustomer || ensureCustomer)({
-      profile,
-      name: pending.name,
-      address: pending.address,
-      phone,
-    }, deps.db);
-    const placed = await placeOrder({
-      phone,
-      cart,
-      customerId,
-      orderTypeName: pending.orderType === 'delivery' ? 'delivery' : 'take away|takeaway|pickup',
-      address: pending.address,
-      customerName: pending.name,
-    }, deps.db);
+    let customerId = '';
+    let placed = null;
+    try {
+      customerId = await (deps.ensureCustomer || ensureCustomer)({
+        profile,
+        name: pending.name,
+        address: pending.address,
+        phone,
+      }, deps.db);
+      placed = await placeOrder({
+        phone,
+        cart,
+        customerId,
+        orderTypeName: pending.orderType === 'delivery' ? 'delivery' : 'take away|takeaway|pickup',
+        address: pending.address,
+        customerName: pending.name,
+        autoAccept: Boolean(pending.autoAccept || profile.lastOrder),
+        conversationId,
+      }, deps.db);
+    } catch {
+      await persist(cart, pending);
+      return {
+        handled: true,
+        kind: 'confirm',
+        text: 'I could not place that order just now. Reply CONFIRM to try again, or CANCEL to clear the cart.',
+      };
+    }
     const summary = formatCart(cart);
     const checkoutName = pending.name;
+    const accepted = Boolean(pending.autoAccept || profile.lastOrder);
     await persist([], null, placed.order && placed.order.id);
     if (conversationId && customerId && !deps.ensureCustomer) {
       try {
@@ -1282,7 +1300,9 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
     return {
       handled: true,
       kind: 'confirm',
-      text: `${thanks}Order ${placed.invoiceNumber} is in the kitchen.\n${summary.replace('\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', '')}\nWe will message you when it is ready. Reply REPEAT next time to order the same again.`,
+      text: accepted
+        ? `${thanks}Order ${placed.invoiceNumber} is in the kitchen.\n${summary.replace('\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', '')}\nWe will message you when it is ready. Reply REPEAT next time to order the same again.`
+        : `${thanks}Order ${placed.invoiceNumber} is waiting for the restaurant to accept it.\n${summary.replace('\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', '')}\nWe will message you when it is accepted. Reply REPEAT next time to order the same again.`,
     };
   }
 

@@ -26,6 +26,7 @@ import {
   replyWhatsappConversation,
   takeWhatsappConversation,
   type WhatsappConversation,
+  type WhatsappConversationOrder,
   type WhatsappMessage,
 } from "@/lib/notifications/channel.client.ts";
 import {sectionChildPath, INTEGRATIONS} from "@/routes/posr.ts";
@@ -94,6 +95,7 @@ export const LoyaltyWhatsapp = () => {
   const [conversationsLoaded, setConversationsLoaded] = useState(false);
   const [selectedConversationId, setSelectedConversationId] = useState("");
   const [thread, setThread] = useState<WhatsappMessage[]>([]);
+  const [previousOrders, setPreviousOrders] = useState<WhatsappConversationOrder[]>([]);
   const [loadingThread, setLoadingThread] = useState(false);
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
@@ -126,6 +128,7 @@ export const LoyaltyWhatsapp = () => {
       if (selected && !rows.some((row) => row.id === selected)) {
         setSelectedConversationId("");
         setThread([]);
+        setPreviousOrders([]);
       }
     } catch (error) {
       setConversationsLoaded(true);
@@ -136,6 +139,7 @@ export const LoyaltyWhatsapp = () => {
   const loadThread = useCallback(async (id: string, silent = false) => {
     if (!id) {
       setThread([]);
+      setPreviousOrders([]);
       return;
     }
     if (!silent) setLoadingThread(true);
@@ -143,6 +147,7 @@ export const LoyaltyWhatsapp = () => {
       const payload = await fetchWhatsappConversationMessages(id);
       if (selectedIdRef.current !== id) return;
       setThread(payload.messages);
+      setPreviousOrders(payload.orders);
       setConversations((rows) => rows.map((row) => (
         row.id === id ? {...row, ...payload.conversation} : row
       )));
@@ -156,6 +161,7 @@ export const LoyaltyWhatsapp = () => {
     } catch (error) {
       if (!silent && selectedIdRef.current === id) {
         setThread([]);
+        setPreviousOrders([]);
         toast.error(error instanceof Error ? error.message : t("whatsapp.loadFailed"));
       }
     } finally {
@@ -173,6 +179,7 @@ export const LoyaltyWhatsapp = () => {
   useEffect(() => {
     if (!selectedConversationId) {
       setThread([]);
+      setPreviousOrders([]);
       setReply("");
       return;
     }
@@ -387,6 +394,22 @@ export const LoyaltyWhatsapp = () => {
                           `${line.quantity} x ${line.name}${line.sizeName ? ` (${line.sizeName})` : ""}`
                         )).join(", ")}
                       </p>
+                    )}
+                    {previousOrders.length > 0 && (
+                      <div className="mt-2 max-h-28 space-y-1 overflow-y-auto" data-testid="whatsapp-previous-orders">
+                        <p className="text-xs font-medium text-foreground">{t("whatsapp.previousOrders")}</p>
+                        {previousOrders.map((order) => (
+                          <p key={order.id} className="text-xs text-muted">
+                            {t("whatsapp.previousOrderLine", {
+                              invoice: order.invoice_display || order.invoice_number || "",
+                              type: order.order_type || t("whatsapp.order"),
+                              status: order.status || "",
+                              time: timeOf(order.created_at),
+                              items: (order.items || []).map((line) => `${line.quantity} x ${line.name}`).join(", "),
+                            })}
+                          </p>
+                        ))}
+                      </div>
                     )}
                     <p className="mt-1 flex flex-wrap gap-2 text-xs">
                       {selectedConversation.blocked && (

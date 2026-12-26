@@ -1306,7 +1306,14 @@
       "JournalReversed": "Écriture contrepassée",
       "clock_in": "Arrivée",
       "clock_out": "Départ",
-      "new_employee": "Nouvel employé"
+      "new_employee": "Nouvel employé",
+      "WhatsAppConversationStarted": "Conversation WhatsApp démarrée",
+      "WhatsAppMessageReceived": "Message WhatsApp reçu",
+      "WhatsAppOrderPlaced": "Commande WhatsApp passée",
+      "WhatsAppOrderAccepted": "Commande WhatsApp acceptée",
+      "WhatsAppOrderReady": "Commande WhatsApp prête",
+      "WhatsAppOrderOutForDelivery": "Commande WhatsApp en livraison",
+      "WhatsAppOrderCancelled": "Commande WhatsApp annulée"
     },
     "action": "Action",
     "channels": "Canaux",
@@ -1356,7 +1363,20 @@
     "promptWritePreview": "{{tool}} proposé avec {{count}} enregistrement(s). Rien n’est enregistré tant qu’un destinataire n’a pas confirmé.",
     "smtpRequired": "L’e-mail n’est pas configuré",
     "smsRequired": "Le SMS n’est pas configuré",
-    "whatsappRequired": "WhatsApp n’est pas configuré"
+    "whatsappRequired": "WhatsApp n’est pas configuré",
+    "triggerLive": "Direct",
+    "liveKind": "Surveiller",
+    "liveKindRequired": "Choisissez ce que cette règle en direct doit surveiller",
+    "liveThreshold": "Seuil d’actions",
+    "liveWindowMinutes": "Fenêtre (minutes)",
+    "liveAutoMessage": "Les règles en direct vérifient en continu tant qu’elles sont actives. Les résultats sont envoyés automatiquement. Les achats et les changements de disponibilité restent dans la boîte de réception jusqu’à confirmation.",
+    "liveKinds": {
+      "sync_conflicts": "Conflits de synchronisation",
+      "purchase_reorder": "Articles à acheter",
+      "stock_availability": "Disponibilité des plats selon le stock",
+      "excessive_staff_actions": "Annulations, remises ou remboursements excessifs",
+      "anomaly_detection": "Anomalies de sécurité"
+    }
   },
   "menuDesigner": {
     "title": "Concepteur de menu",

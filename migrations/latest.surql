@@ -3296,6 +3296,9 @@ DEFINE FIELD schedule_time ON automation_rule TYPE none | string | null PERMISSI
 DEFINE FIELD schedule_days ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
 DEFINE FIELD event_name ON automation_rule TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD event_large_discount_only ON automation_rule TYPE none | bool | null PERMISSIONS FULL;
+DEFINE FIELD live_kind ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD live_threshold ON automation_rule TYPE none | number | null PERMISSIONS FULL;
+DEFINE FIELD live_window_minutes ON automation_rule TYPE none | number | null PERMISSIONS FULL;
 DEFINE FIELD last_run_key ON automation_rule TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD action ON automation_rule TYPE string PERMISSIONS FULL;
 DEFINE FIELD channels ON automation_rule TYPE array<string> PERMISSIONS FULL;
@@ -3404,6 +3407,38 @@ DEFINE FIELD provider_message_id ON whatsapp_message TYPE none | string | null P
 DEFINE FIELD created_at ON whatsapp_message TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE INDEX whatsapp_message_conversation ON whatsapp_message FIELDS conversation, created_at;
 DEFINE INDEX whatsapp_message_provider_id ON whatsapp_message FIELDS provider_message_id UNIQUE;
+
+-- ------------------------------
+-- TABLE: order_progress_target
+-- ------------------------------
+
+DEFINE TABLE order_progress_target TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD order ON order_progress_target TYPE record<order> PERMISSIONS FULL;
+DEFINE FIELD channel ON order_progress_target TYPE string PERMISSIONS FULL;
+DEFINE FIELD conversation_key ON order_progress_target TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD recipient ON order_progress_target TYPE string PERMISSIONS FULL;
+DEFINE FIELD created_at ON order_progress_target TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX order_progress_target_order_channel ON order_progress_target FIELDS order, channel UNIQUE;
+DEFINE INDEX order_progress_target_created ON order_progress_target FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: order_progress_notice
+-- ------------------------------
+
+DEFINE TABLE order_progress_notice TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD order ON order_progress_notice TYPE record<order> PERMISSIONS FULL;
+DEFINE FIELD milestone ON order_progress_notice TYPE string PERMISSIONS FULL;
+DEFINE FIELD channel ON order_progress_notice TYPE string PERMISSIONS FULL;
+DEFINE FIELD recipient ON order_progress_notice TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD body ON order_progress_notice TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD status ON order_progress_notice TYPE string PERMISSIONS FULL;
+DEFINE FIELD error ON order_progress_notice TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON order_progress_notice TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON order_progress_notice TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX order_progress_notice_unique ON order_progress_notice FIELDS order, milestone, channel UNIQUE;
+DEFINE INDEX order_progress_notice_order ON order_progress_notice FIELDS order;
 
 
 

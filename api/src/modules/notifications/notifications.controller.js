@@ -12,6 +12,7 @@ const {
   listConversations,
   getConversation,
   listMessages,
+  listConversationOrders,
   recordOutboundMessage,
   markConversationRead,
   setConversationBlocked,
@@ -281,6 +282,25 @@ function publicConversation(row) {
   };
 }
 
+function publicConversationOrder(row) {
+  if (!row) return null;
+  const items = Array.isArray(row.items) ? row.items : [];
+  return {
+    id: jsonId(row.id),
+    invoice_number: row.invoice_number != null ? Number(row.invoice_number) : null,
+    invoice_display: row.invoice_display ? String(row.invoice_display) : (row.invoice_number != null ? String(row.invoice_number) : ''),
+    status: row.status ? String(row.status) : '',
+    created_at: jsonDate(row.created_at),
+    order_type: row.order_type && typeof row.order_type === 'object'
+      ? String(row.order_type.name || '')
+      : '',
+    items: items.map((line) => ({
+      name: line && line.item && line.item.name ? String(line.item.name) : String(line && line.name || 'Item'),
+      quantity: Number(line && line.quantity || 1),
+    })),
+  };
+}
+
 function sessionUserRawId(req) {
   const sub = req.posSession && req.posSession.sub;
   if (!sub) return '';
@@ -372,9 +392,11 @@ async function listWhatsappMessages(req, res, next) {
       return res.status(404).json({ ok: false, error: 'Conversation not found' });
     }
     const messages = await listMessages(id, { limit: req.query?.limit });
+    const orders = await listConversationOrders(conversation, { limit: 8 });
     res.json({
       conversation: publicConversation(conversation),
       messages: messages.map(publicMessage),
+      orders: orders.map(publicConversationOrder),
     });
   } catch (err) {
     next(err);

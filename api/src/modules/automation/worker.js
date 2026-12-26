@@ -12,6 +12,7 @@ const {
   scheduleSlotKey,
 } = require('./helpers');
 const { deliverRule, isLargeDiscount } = require('./delivery');
+const { evaluateLiveRule, liveRunKey } = require('./live-ops');
 const {
   EVENT_SOURCES,
   loadNewSourceRows,
@@ -50,7 +51,7 @@ async function stampLastRun(rule, slot) {
   const db = await getClient();
   await db.query(`UPDATE $id SET last_run_key = $slot, updated_at = $updated_at`, {
     id: rule.id,
-    slot,
+    slot: slot || null,
     updated_at: nowDate(),
   });
 }
@@ -238,6 +239,44 @@ async function runDueEvents(rules) {
   }
 }
 
+async function runLiveRules(rules) {
+  const liveRules = rules.filter((rule) => String(rule.trigger_type || '') === 'live');
+  for (const rule of liveRules) {
+    try {
+      const finding = await evaluateLiveRule(rule);
+      if (!finding) {
+        if (rule.last_run_key) await stampLastRun(rule, null);
+        continue;
+      }
+      const key = liveRunKey(rule, finding);
+      if (String(rule.last_run_key || '') === key) continue;
+      await deliverRule(rule, { live: finding });
+      await new Promise((resolve) => setImmediate(resolve));
+      await stampLastRun(rule, key);
+      logger.info('automation', `live delivered ${rule.name} (${rule.live_kind})`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      logger.error('automation', `live failed ${rule.name}`, message);
+      try {
+        const db = await getClient();
+        await db.query(
+          `CREATE notification_delivery CONTENT {
+            rule: $rule,
+            recipient: none,
+            channel: 'worker',
+            status: 'failed',
+            error: $error,
+            created_at: $created_at
+          }`,
+          { rule: rule.id, error: message, created_at: nowDate() },
+        );
+      } catch {
+        // Logging must not stop POS.
+      }
+    }
+  }
+}
+
 async function tick() {
   if (ticking) return;
   ticking = true;
@@ -245,6 +284,7 @@ async function tick() {
     const rules = await loadEnabledRules();
     await runDueSchedules(rules);
     await runDueEvents(rules);
+    await runLiveRules(rules);
   } catch (error) {
     logger.error('automation', 'worker tick failed', error instanceof Error ? error.message : String(error));
   } finally {
@@ -266,4 +306,5 @@ module.exports = {
   startAutomationWorker,
   tick,
   scheduleMatches,
+  runLiveRules,
 };

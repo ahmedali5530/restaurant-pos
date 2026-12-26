@@ -25,6 +25,9 @@ export interface AutomationRule {
   schedule_days?: string[] | null;
   event_name?: string | null;
   event_large_discount_only?: boolean | null;
+  live_kind?: string | null;
+  live_threshold?: number | null;
+  live_window_minutes?: number | null;
   last_run_key?: string | null;
   action: "send_sales_snapshot" | "send_message" | "run_prompt" | "propose_write" | string;
   channels: string[];

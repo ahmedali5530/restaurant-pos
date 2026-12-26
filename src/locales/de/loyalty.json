@@ -51,6 +51,9 @@
     "blockFailed": "Sperrstatus konnte nicht aktualisiert werden",
     "takeFailed": "Zuständigkeit für diese Unterhaltung konnte nicht aktualisiert werden",
     "sendFailed": "Antwort konnte nicht gesendet werden",
-    "cart": "Warenkorb"
+    "cart": "Warenkorb",
+    "order": "Bestellung",
+    "previousOrders": "Bestellungen",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }

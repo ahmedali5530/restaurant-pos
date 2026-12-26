@@ -51,6 +51,9 @@
     "blockFailed": "Não foi possível atualizar o bloqueio",
     "takeFailed": "Não foi possível atualizar quem está atendendo esta conversa",
     "sendFailed": "Não foi possível enviar a resposta",
-    "cart": "Carrinho"
+    "cart": "Carrinho",
+    "order": "Pedido",
+    "previousOrders": "Pedidos",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }

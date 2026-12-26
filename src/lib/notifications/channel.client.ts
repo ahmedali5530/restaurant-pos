@@ -63,6 +63,19 @@ export type WhatsappMessage = {
   created_at?: string | null;
 };
 
+export type WhatsappConversationOrder = {
+  id: string;
+  invoice_number?: number | null;
+  invoice_display?: string;
+  status?: string;
+  created_at?: string | null;
+  order_type?: string;
+  items?: Array<{
+    name: string;
+    quantity: number;
+  }>;
+};
+
 export type WhatsappWebStatus =
   | "disconnected"
   | "qr"
@@ -154,15 +167,20 @@ export const fetchWhatsappConversations = async (): Promise<WhatsappConversation
 
 export const fetchWhatsappConversationMessages = async (
   id: string,
-): Promise<{conversation: WhatsappConversation; messages: WhatsappMessage[]}> => {
+): Promise<{conversation: WhatsappConversation; messages: WhatsappMessage[]; orders: WhatsappConversationOrder[]}> => {
   const response = await fetch(
     apiUrl(`/notifications/whatsapp/conversations/${encodeURIComponent(id)}/messages`),
     {headers: authHeaders()},
   );
-  const body = await readJson<{conversation: WhatsappConversation; messages?: WhatsappMessage[]}>(response);
+  const body = await readJson<{
+    conversation: WhatsappConversation;
+    messages?: WhatsappMessage[];
+    orders?: WhatsappConversationOrder[];
+  }>(response);
   return {
     conversation: body.conversation,
     messages: Array.isArray(body.messages) ? body.messages : [],
+    orders: Array.isArray(body.orders) ? body.orders : [],
   };
 };
 

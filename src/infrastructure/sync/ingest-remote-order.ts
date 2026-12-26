@@ -8,8 +8,23 @@ import {
   projectSnapshotRecords,
 } from '@/infrastructure/pos-store/projection.ts';
 
+function isWhatsappTags(tags: unknown): boolean {
+  return Array.isArray(tags) && tags.map(String).includes('WhatsApp');
+}
+
 /** Same FETCH shape the gateway snapshot uses for `order` pages. */
-const ORDER_SNAPSHOT_FETCH = 'payments, order_taxes, order_discounts, extras, coupon';
+const ORDER_SNAPSHOT_FETCH = 'payments, order_taxes, order_discounts, extras, coupon, customer, order_type';
+
+async function projectOrderCustomer(order: any): Promise<void> {
+  const customer = order?.customer;
+  if (!customer || typeof customer !== 'object') return;
+  const id = toStoreId(customer.id ?? customer, 'customer');
+  if (!id) return;
+  await getPosStoreDatabase().customers.put({
+    ...customer,
+    id,
+  });
+}
 
 function notifyOperationalOrdersUpdated(): void {
   if (typeof window === 'undefined') return;
@@ -47,16 +62,72 @@ export async function ingestRemoteOrderFromSurreal(
   const key = idOf(orderId, 'order');
   if (!key || !db?.query) return false;
 
+  const storeKey = key.includes(':') ? key : `order:${key}`;
+  const recordId = toRecordId(key);
+
+  const projectChildren = async (items: any[]) => {
+    if (!items.length) return;
+    await projectSnapshotRecords(Tables.order_items, items);
+    const itemIds = items
+      .map((row: any) => idOf(row?.id, 'order_item'))
+      .filter((id): id is string => !!id)
+      .map((id) => toRecordId(id));
+    if (!itemIds.length) return;
+    const [kitchenRows] = await db.query(
+      `SELECT * FROM ${Tables.order_items_kitchen} WHERE order_item IN $itemIds`,
+      { itemIds },
+    );
+    if (Array.isArray(kitchenRows) && kitchenRows.length) {
+      await projectSnapshotRecords(Tables.order_items_kitchen, kitchenRows);
+    }
+  };
+
   // Own-till CREATE already landed in Dexie with catalog-shaped ids. LIVE
   // ingest used to overwrite that row from Surreal RecordIds and drop dish names.
+  // WhatsApp / delivery tickets still need their items and kitchen rows filled in.
   try {
-    const local = await getPosStoreDatabase().orders.get(key.includes(':') ? key : `order:${key}`);
-    if (local) return true;
+    const local = await getPosStoreDatabase().orders.get(storeKey);
+    if (local) {
+      let remote = isWhatsappTags((local as any).tags) || hasDeliveryLivePayload(local);
+      if (!remote) {
+        const [peekRaw] = await db.query(
+          `SELECT tags, delivery FROM ONLY $id`,
+          { id: recordId },
+        );
+        const peek = peekRaw && typeof peekRaw === 'object' ? peekRaw as { tags?: unknown; delivery?: unknown } : null;
+        remote = Boolean(peek && (isWhatsappTags(peek.tags) || hasDeliveryLivePayload(peek)));
+      }
+      if (!remote) return true;
+
+      const [orderRaw] = await db.query(
+        `SELECT * FROM ONLY $id FETCH ${ORDER_SNAPSHOT_FETCH}`,
+        { id: recordId },
+      );
+      const order =
+        parseOrderQueryResult(orderRaw)
+        ?? (orderRaw && typeof orderRaw === 'object' && 'id' in orderRaw ? orderRaw : null);
+      const [itemRows] = await db.query(
+        `SELECT * FROM ${Tables.order_items} WHERE order = $id`,
+        { id: recordId },
+      );
+      const items = Array.isArray(itemRows) ? itemRows : [];
+      if (order) {
+        await projectOrderCustomer(order);
+        await projectSnapshotOrder({
+          ...order,
+          items: items.length
+            ? items.map((row: any) => row?.id).filter(Boolean)
+            : (order as any).items,
+        });
+      }
+      await projectChildren(items);
+      notifyOperationalOrdersUpdated();
+      return true;
+    }
   } catch {
     // PosStore may not be open yet — fall through to the Surreal ingest.
   }
 
-  const recordId = toRecordId(key);
   try {
     const [orderRaw] = await db.query(
       `SELECT * FROM ONLY $id FETCH ${ORDER_SNAPSHOT_FETCH}`,
@@ -73,6 +144,7 @@ export async function ingestRemoteOrderFromSurreal(
     );
     const items = Array.isArray(itemRows) ? itemRows : [];
 
+    await projectOrderCustomer(order);
     await projectSnapshotOrder({
       ...order,
       items: items.length
@@ -80,27 +152,29 @@ export async function ingestRemoteOrderFromSurreal(
         : (order as any).items,
     });
 
-    if (items.length) {
-      await projectSnapshotRecords(Tables.order_items, items);
-      const itemIds = items
-        .map((row: any) => idOf(row?.id, 'order_item'))
-        .filter((id): id is string => !!id)
-        .map((id) => toRecordId(id));
-      if (itemIds.length) {
-        const [kitchenRows] = await db.query(
-          `SELECT * FROM ${Tables.order_items_kitchen} WHERE order_item IN $itemIds`,
-          { itemIds },
-        );
-        if (Array.isArray(kitchenRows) && kitchenRows.length) {
-          await projectSnapshotRecords(Tables.order_items_kitchen, kitchenRows);
-        }
-      }
-    }
+    await projectChildren(items);
 
     notifyOperationalOrdersUpdated();
     return true;
   } catch (error) {
     console.warn('Remote order ingest skipped:', error);
     return false;
+  }
+}
+
+/** Pull open WhatsApp and delivery tickets that never wrote a sync_event. */
+export async function ingestOpenRemoteOrders(db: any): Promise<void> {
+  if (!db?.query) return;
+  try {
+    const [rows] = await db.query(
+      `SELECT id, created_at FROM order WHERE deleted_at = none AND status IN ['Pending', 'In Progress'] AND (tags CONTAINS 'WhatsApp' OR delivery != NONE) ORDER BY created_at DESC LIMIT 40`,
+    );
+    const list = Array.isArray(rows) ? rows : [];
+    for (const row of list) {
+      const orderId = toStoreId(row?.id, 'order') || '';
+      if (orderId) await ingestRemoteOrderFromSurreal(db, orderId);
+    }
+  } catch (error) {
+    console.warn('Open remote order ingest skipped:', error);
   }
 }

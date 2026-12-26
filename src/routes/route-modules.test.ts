@@ -12,18 +12,18 @@ describe('resolveRouteModule', () => {
   });
 
   it('maps nested section children to tab modules', () => {
-    expect(resolveRouteModule('/admin')).toBe('admin');
+    expect(resolveRouteModule('/admin')).toBeUndefined();
     expect(resolveRouteModule('/admin/users')).toBe('admin.users');
     expect(resolveRouteModule('/admin/dishes')).toBe('admin.dishes');
     expect(resolveRouteModule('/admin/printers')).toBe('admin.printers');
     expect(resolveRouteModule('/admin/automation_rules')).toBe('admin.automation_rules');
-    expect(resolveRouteModule('/inventory')).toBe('inventory');
+    expect(resolveRouteModule('/inventory')).toBeUndefined();
     expect(resolveRouteModule('/inventory/items')).toBe('inventory.items');
     expect(resolveRouteModule('/delivery/areas')).toBe('delivery.areas');
     expect(resolveRouteModule('/accounts/chart-of-accounts')).toBe('accounts.chart_of_accounts');
     expect(resolveRouteModule('/hr/dashboard')).toBe('hr.dashboard');
     expect(resolveRouteModule('/integrations/providers')).toBe('integrations.providers');
-    expect(resolveRouteModule('/loyalty')).toBe('loyalty');
+    expect(resolveRouteModule('/loyalty')).toBeUndefined();
     expect(resolveRouteModule('/loyalty/customers')).toBe('loyalty.customers');
     expect(resolveRouteModule('/loyalty/whatsapp')).toBe('loyalty.whatsapp');
   });

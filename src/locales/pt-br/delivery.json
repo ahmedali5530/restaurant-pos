@@ -81,6 +81,8 @@
     "items": "itens",
     "customerInformation": "Informações do Cliente",
     "deliveryAddress": "Endereço de Entrega",
+    "deliveryOrder": "Pedido de Delivery",
+    "takeawayOrder": "Pedido para viagem",
     "deliveryTiming": "Horário de Entrega",
     "assignedRider": "Entregador Atribuído",
     "selectRider": "Selecione um entregador",

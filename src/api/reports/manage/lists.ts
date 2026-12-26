@@ -651,7 +651,7 @@ export const listAutomationRules = async (db: DbClient, options: ListOptions = {
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, enabled, trigger_type, schedule_time, schedule_days, event_name,
-      event_large_discount_only, action, channels, recipient_users, recipient_roles, message, prompt
+      event_large_discount_only, live_kind, live_threshold, live_window_minutes, action, channels, recipient_users, recipient_roles, message, prompt
     FROM ${Tables.automation_rules}
     WHERE deleted_at = none
     ORDER BY name ASC
@@ -666,6 +666,9 @@ export const listAutomationRules = async (db: DbClient, options: ListOptions = {
     schedule_days?: string[];
     event_name?: string;
     event_large_discount_only?: boolean;
+    live_kind?: string;
+    live_threshold?: number;
+    live_window_minutes?: number;
     action?: string;
     channels?: string[];
     recipient_users?: string[];
@@ -684,6 +687,9 @@ export const listAutomationRules = async (db: DbClient, options: ListOptions = {
       schedule_days: row.schedule_days ?? [],
       event_name: row.event_name ?? "",
       event_large_discount_only: Boolean(row.event_large_discount_only),
+      live_kind: row.live_kind ?? "",
+      live_threshold: row.live_threshold ?? null,
+      live_window_minutes: row.live_window_minutes ?? null,
       action: row.action ?? "",
       channels: row.channels ?? [],
       recipient_users: row.recipient_users ?? [],

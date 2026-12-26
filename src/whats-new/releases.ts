@@ -7,6 +7,19 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-26',
+    title: 'Delivery and takeaway tickets on Orders',
+    items: [
+      'Open delivery, WhatsApp, and takeaway tickets show on the Orders screen even when staff can only see their own checks.',
+      'WhatsApp orders take the same daily invoice number as the till, instead of the old sequential order id.',
+      'Takeaway tickets in the delivery popup can be paid after they are accepted.',
+      'Automation rules can subscribe to WhatsApp events: a new conversation, an inbound message, a WhatsApp order, and accepted, ready, out-for-delivery, or cancelled progress.',
+      'Dishes that still stored old KRA fiscal fields can be saved again after those leftover values are cleared.',
+      'Opening a protected Manage page asks for manager approval again when you move to another page or come back, instead of staying unlocked after the first PIN.',
+      'Automation rules can stay live: if a live rule is enabled, the system keeps watching sync conflicts, reorder levels, recipe stock, excessive voids/discounts/refunds, and security anomalies, then notifies the chosen channels. Purchase and dish-availability changes still wait in the inbox until someone confirms.',
+    ],
+  },
+  {
     date: '2026-12-25',
     title: 'Visual menu designer',
     items: [
@@ -35,6 +48,9 @@ export const RELEASES: ReleaseNotes[] = [
       'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
       'The on-screen keyboard now opens only on Menu, Quick order, Orders, and Kitchen. Back-office screens use the regular keyboard.',
       'WhatsApp ordering now remembers the customer, can repeat the last order, change or remove cart lines, offer extras, and place a kitchen ticket after Delivery or Takeaway.',
+      'WhatsApp takeaway and delivery tickets appear on Kitchen and in the incoming order popup. First-time customers wait for staff to accept; returning customers are accepted automatically.',
+      'A WhatsApp conversation lists the customer’s recent orders.',
+      'Customers who order on WhatsApp are messaged when the ticket is accepted, ready, out for delivery, or cancelled. The same progress notices can later go out on Telegram or other chat channels.',
     ],
   },
   {

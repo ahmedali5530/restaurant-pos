@@ -42,6 +42,7 @@ import {
 import {resolveReportDayWindow} from "@/lib/kitchen/business-date.ts";
 import {useCustomerDisplayPublisher} from "@/hooks/useCustomerDisplayPublisher.ts";
 import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
+import {canAccessOpenOrder} from "@/lib/own-open-orders.guard.ts";
 import {toRecordId} from "@/lib/utils.ts";
 
 const ORDERS_LIST_LIMIT = 500;
@@ -95,10 +96,9 @@ const matchesOrdersListFilters = (
     options?.showOnlyOwnOpenOrders
     && options.currentUserId
     && order.status === OrderStatus['In Progress']
+    && !canAccessOpenOrder(order, options.currentUserId, true)
   ) {
-    if (orderRefId(order.user) !== options.currentUserId) {
-      return false;
-    }
+    return false;
   }
 
   if (filters.orderTypes.length > 0) {
@@ -289,7 +289,7 @@ export const Orders = () => {
 
     if (showOnlyOwnOpenOrders && currentUserId) {
       f.push(
-        `(status != "${OrderStatus["In Progress"]}" OR user = $ownOpenOrdersUserId)`
+        `(status != "${OrderStatus["In Progress"]}" OR user = $ownOpenOrdersUserId OR user = NONE OR delivery != NONE OR tags CONTAINS 'WhatsApp' OR tags CONTAINS 'QR Order' OR tags CONTAINS 'Delivery')`
       );
       params.ownOpenOrdersUserId = toRecordId(currentUserId);
     }

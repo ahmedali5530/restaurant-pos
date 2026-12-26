@@ -7,6 +7,10 @@ type GrantMap = Record<string, number>;
 
 const memoryStore = new Map<string, string>();
 
+/** Grants may open the first protected URL in a newly loaded tab, not later in-app visits. */
+let moduleGrantBootOpen = true;
+let moduleGrantBootCloseTimer: ReturnType<typeof setTimeout> | null = null;
+
 const readRaw = (): string | null => {
   try {
     if (typeof localStorage !== 'undefined') {
@@ -54,12 +58,9 @@ const prune = (grants: GrantMap, now: number): GrantMap => {
   return next;
 };
 
-/** Parent covers children; a child grant also covers its parent section. */
+/** A stored grant unlocks only the same module, never a parent, child, or sibling. */
 export const grantCoversModule = (granted: string, required: string): boolean => {
-  if (!granted || !required) return false;
-  return granted === required
-    || required.startsWith(`${granted}.`)
-    || granted.startsWith(`${required}.`);
+  return Boolean(granted && required && granted === required);
 };
 
 export const storeModuleGrant = (module?: string, ttlMs = MODULE_GRANT_TTL_MS) => {
@@ -76,6 +77,41 @@ export const hasModuleGrant = (module?: string): boolean => {
   const grants = prune(readGrants(), now);
   writeGrants(grants);
   return Object.keys(grants).some((granted) => grantCoversModule(granted, module));
+};
+
+export const canUseStoredModuleGrant = (): boolean => moduleGrantBootOpen;
+
+export const closeModuleGrantBoot = (): void => {
+  moduleGrantBootOpen = false;
+  if (moduleGrantBootCloseTimer != null) {
+    clearTimeout(moduleGrantBootCloseTimer);
+    moduleGrantBootCloseTimer = null;
+  }
+};
+
+/** Keep the boot window open across React StrictMode remounts, then close it. */
+export const scheduleModuleGrantBootClose = (): (() => void) => {
+  if (!moduleGrantBootOpen) {
+    return () => undefined;
+  }
+  if (moduleGrantBootCloseTimer != null) {
+    clearTimeout(moduleGrantBootCloseTimer);
+  }
+  moduleGrantBootCloseTimer = setTimeout(() => {
+    moduleGrantBootCloseTimer = null;
+    moduleGrantBootOpen = false;
+  }, 0);
+  return () => {
+    if (moduleGrantBootCloseTimer != null) {
+      clearTimeout(moduleGrantBootCloseTimer);
+      moduleGrantBootCloseTimer = null;
+    }
+  };
+};
+
+export const resetModuleGrantBootForTests = (): void => {
+  closeModuleGrantBoot();
+  moduleGrantBootOpen = true;
 };
 
 export const clearModuleGrants = () => {

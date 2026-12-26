@@ -219,7 +219,7 @@ function isLargeDiscount(event) {
     || (event.applied_amount != null && Number(event.applied_amount) >= LARGE_DISCOUNT_AMOUNT_THRESHOLD);
 }
 
-async function deliverRule(rule, { event } = {}) {
+async function deliverRule(rule, { event, live } = {}) {
   const recipients = await resolveRecipients(rule);
   if (!recipients.length) {
     await logDelivery(rule, null, 'in_app', 'failed', 'No matching recipients');
@@ -238,7 +238,18 @@ async function deliverRule(rule, { event } = {}) {
     ? [eventSummary.text, eventSummary.json].filter(Boolean).join('\n\n')
     : '';
 
-  if (rule.action === 'send_sales_snapshot') {
+  if (live) {
+    title = live.title || rule.name;
+    body = [String(rule.message ?? '').trim(), String(live.body ?? '').trim()].filter(Boolean).join('\n\n');
+    if (live.proposal?.toolName && live.proposal?.args) {
+      payload = {
+        kind: 'write_proposal',
+        status: 'pending',
+        toolName: live.proposal.toolName,
+        args: live.proposal.args,
+      };
+    }
+  } else if (rule.action === 'send_sales_snapshot') {
     title = `${rule.name}: sales snapshot`;
     body = [snapshotText, eventText].filter(Boolean).join('\n\n');
   } else if (rule.action === 'run_prompt' || rule.action === 'propose_write') {
@@ -271,6 +282,9 @@ async function deliverRule(rule, { event } = {}) {
   }
 
   const channels = asArray(rule.channels);
+  if (payload && !channels.includes('in_app')) {
+    channels.push('in_app');
+  }
   let delivered = 0;
   let skipped = 0;
   const emails = [];

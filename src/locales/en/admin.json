@@ -1306,7 +1306,14 @@
       "JournalReversed": "Journal reversed",
       "clock_in": "Clock in",
       "clock_out": "Clock out",
-      "new_employee": "New employee"
+      "new_employee": "New employee",
+      "WhatsAppConversationStarted": "WhatsApp conversation started",
+      "WhatsAppMessageReceived": "WhatsApp message received",
+      "WhatsAppOrderPlaced": "WhatsApp order placed",
+      "WhatsAppOrderAccepted": "WhatsApp order accepted",
+      "WhatsAppOrderReady": "WhatsApp order ready",
+      "WhatsAppOrderOutForDelivery": "WhatsApp order out for delivery",
+      "WhatsAppOrderCancelled": "WhatsApp order cancelled"
     },
     "action": "Action",
     "channels": "Channels",
@@ -1356,7 +1363,20 @@
     "promptWritePreview": "Proposed {{tool}} with {{count}} record(s). Nothing is saved until a recipient confirms.",
     "smtpRequired": "Email is not configured",
     "smsRequired": "SMS is not configured",
-    "whatsappRequired": "WhatsApp is not configured"
+    "whatsappRequired": "WhatsApp is not configured",
+    "triggerLive": "Live",
+    "liveKind": "Watch",
+    "liveKindRequired": "Select what this live rule should watch",
+    "liveThreshold": "Action threshold",
+    "liveWindowMinutes": "Look back (minutes)",
+    "liveAutoMessage": "Live rules check continuously while enabled. Findings are sent automatically. Purchase and availability changes stay in the inbox until a recipient confirms.",
+    "liveKinds": {
+      "sync_conflicts": "Sync conflicts",
+      "purchase_reorder": "Items to purchase",
+      "stock_availability": "Dish availability from stock",
+      "excessive_staff_actions": "Excessive voids, discounts, or refunds",
+      "anomaly_detection": "Security anomalies"
+    }
   },
   "menuDesigner": {
     "title": "Menu designer",

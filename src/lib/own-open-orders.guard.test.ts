@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   canAccessOpenOrder,
   isDeliveryOpenOrder,
+  isSharedOpenOrder,
 } from './own-open-orders.guard.ts';
 
 describe('own-open-orders delivery exemption', () => {
@@ -10,6 +11,17 @@ describe('own-open-orders delivery exemption', () => {
     expect(isDeliveryOpenOrder({ delivery: {} })).toBe(false);
     expect(isDeliveryOpenOrder({ delivery: null })).toBe(false);
     expect(isDeliveryOpenOrder({})).toBe(false);
+  });
+
+  it('treats WhatsApp takeaway tickets as shared floor work', () => {
+    expect(isSharedOpenOrder({
+      tags: ['WhatsApp'],
+      user: null,
+    })).toBe(true);
+    expect(isSharedOpenOrder({
+      tags: ['Normal'],
+      user: 'user:creator',
+    })).toBe(false);
   });
 
   it('allows any user to access open delivery orders when own-only is on', () => {
@@ -24,5 +36,13 @@ describe('own-open-orders delivery exemption', () => {
       'user:other',
       true,
     )).toBe(false);
+  });
+
+  it('allows any user to settle an open WhatsApp takeaway ticket', () => {
+    expect(canAccessOpenOrder(
+      { status: 'In Progress', user: null, tags: ['WhatsApp'] },
+      'user:cashier',
+      true,
+    )).toBe(true);
   });
 });

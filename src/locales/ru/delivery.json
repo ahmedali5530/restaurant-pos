@@ -81,6 +81,8 @@
     "items": "позиций",
     "customerInformation": "Данные клиента",
     "deliveryAddress": "Адрес доставки",
+    "deliveryOrder": "Заказ на доставку",
+    "takeawayOrder": "Заказ навынос",
     "deliveryTiming": "Время доставки",
     "assignedRider": "Назначенный курьер",
     "selectRider": "Выберите курьера",

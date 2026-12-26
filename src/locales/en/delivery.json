@@ -81,6 +81,8 @@
     "items": "items",
     "customerInformation": "Customer Information",
     "deliveryAddress": "Delivery Address",
+    "deliveryOrder": "Delivery Order",
+    "takeawayOrder": "Takeaway Order",
     "deliveryTiming": "Delivery Timing",
     "assignedRider": "Assigned Rider",
     "selectRider": "Select a rider",

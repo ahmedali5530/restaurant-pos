@@ -1306,7 +1306,14 @@
       "JournalReversed": "عكس قيد",
       "clock_in": "تسجيل حضور",
       "clock_out": "تسجيل انصراف",
-      "new_employee": "موظف جديد"
+      "new_employee": "موظف جديد",
+      "WhatsAppConversationStarted": "بدء محادثة واتساب",
+      "WhatsAppMessageReceived": "رسالة واتساب واردة",
+      "WhatsAppOrderPlaced": "طلب واتساب جديد",
+      "WhatsAppOrderAccepted": "قبول طلب واتساب",
+      "WhatsAppOrderReady": "طلب واتساب جاهز",
+      "WhatsAppOrderOutForDelivery": "طلب واتساب خرج للتوصيل",
+      "WhatsAppOrderCancelled": "إلغاء طلب واتساب"
     },
     "action": "الإجراء",
     "channels": "القنوات",
@@ -1356,7 +1363,20 @@
     "promptWritePreview": "تم اقتراح {{tool}} مع {{count}} سجل. لا يُحفظ شيء حتى يؤكد المستلم.",
     "smtpRequired": "البريد غير مُعد",
     "smsRequired": "الرسائل غير مُعدة",
-    "whatsappRequired": "واتساب غير مُعد"
+    "whatsappRequired": "واتساب غير مُعد",
+    "triggerLive": "مباشر",
+    "liveKind": "مراقبة",
+    "liveKindRequired": "اختر ما يجب أن تراقبه هذه القاعدة المباشرة",
+    "liveThreshold": "حد الإجراءات",
+    "liveWindowMinutes": "النافذة (دقائق)",
+    "liveAutoMessage": "القواعد المباشرة تفحص باستمرار طالما هي مفعّلة. تُرسل النتائج تلقائيًا. تبقى تغييرات الشراء والتوفر في صندوق الوارد حتى يؤكد المستلم.",
+    "liveKinds": {
+      "sync_conflicts": "تعارضات المزامنة",
+      "purchase_reorder": "أصناف للشراء",
+      "stock_availability": "توفر الأطباق حسب المخزون",
+      "excessive_staff_actions": "إلغاءات أو خصومات أو مستردات مفرطة",
+      "anomaly_detection": "شذوذ أمني"
+    }
   },
   "menuDesigner": {
     "title": "مصمم القائمة",

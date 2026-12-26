@@ -25,6 +25,7 @@ import {createWorkflowImportConfig} from "@/components/settings/workflows/workfl
 import {createPrinterImportConfig} from "@/components/settings/printers/printer.import.config.ts";
 import {createPrintSettingsImportConfig} from "@/components/settings/prints/print-settings.import.config.ts";
 import {createUserImportConfig} from "@/components/settings/users/user.import.config.ts";
+import {AUTOMATION_EVENT_LIST} from "@/lib/notifications/automation-events.ts";
 import {
   createAutomationRuleDeleteConfig,
   createAutomationRuleImportConfig,
@@ -265,6 +266,7 @@ const DISH_UPDATE_TOOL: OpenAIToolDefinition = {
               tax: {type: "string"},
               workflow: {type: "string", description: "Workflow name for multi-stage kitchen routing"},
               stage_overrides: {type: "string", description: "JSON map of stage name to kitchen name"},
+              available: {type: "boolean", description: "Whether the dish can be sold. False marks it sold out."},
             },
             required: [],
           },
@@ -1526,12 +1528,15 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
         fields: [
           {name: "name", type: "string", requiredOnCreate: true},
           {name: "enabled", type: "boolean"},
-          {name: "trigger_type", type: "string", description: "schedule or event"},
+          {name: "trigger_type", type: "string", description: "schedule, event, or live"},
           {name: "schedule_time", type: "string", description: "HH:mm; required for schedule"},
           {name: "schedule_days", type: "string[]"},
-          {name: "event_name", type: "string", description: "order_void, order_refund, order_discount, OrderCancelled, OrderCreated, SaleCompleted, InvoiceCreated, PaymentCompleted, CustomerCreated, DayClosed, PurchaseReceived, PurchaseReturned, WasteRecorded, InventoryAdjusted, InventoryDocumentAdjusted, InventoryIssued, IssueReturned, InventoryTransferred, ProductionCompleted, InventoryPosted, InventoryReversed, StockCountCompleted, PayrollPosted, JournalPosted, JournalReversed, clock_in, clock_out, or new_employee"},
+          {name: "event_name", type: "string", description: AUTOMATION_EVENT_LIST},
           {name: "event_large_discount_only", type: "boolean", description: "Only for order_discount events"},
-          {name: "action", type: "string", description: "send_sales_snapshot, send_message, run_prompt, or propose_write; required for schedule rules. Event rules omit action and message and send the event details automatically."},
+          {name: "live_kind", type: "string", description: "sync_conflicts, purchase_reorder, stock_availability, excessive_staff_actions, or anomaly_detection; required for live"},
+          {name: "live_threshold", type: "number", description: "Staff-action count for excessive_staff_actions; default 5"},
+          {name: "live_window_minutes", type: "number", description: "Lookback minutes for live kinds that use a window; default 60"},
+          {name: "action", type: "string", description: "send_sales_snapshot, send_message, run_prompt, or propose_write; required for schedule rules. Event and live rules omit action and message and send the finding automatically. Live writes stay in the inbox until a recipient confirms."},
           {name: "channels", type: "string[]", requiredOnCreate: true, description: "in_app, email, sms, and/or whatsapp"},
           {name: "recipient_users", type: "string[]", description: "User ids or names; saved as user ids"},
           {name: "recipient_roles", type: "string[]", description: "Role ids or names; saved as role ids"},
@@ -1539,7 +1544,7 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
           {name: "prompt", type: "string", description: "Read-only Kashif prompt for run_prompt"},
         ],
         createDescription:
-          "Propose creating automation rules. Confirm only saves the rule; it does not send. The always-on worker delivers schedule and event rules; Run now is a manual override. Use trigger_type schedule or event. Event rules send the event details automatically, so omit action and message. Schedule rules need an action. run_prompt is read-only. propose_write stores a proposal in the inbox until a recipient confirms. A new or changed prompt must be checked before save. Call list_users / list_roles first to resolve recipients.",
+          "Propose creating automation rules. Confirm only saves the rule; it does not send. The always-on worker delivers schedule, event, and live rules; Run now is a manual override. Use trigger_type schedule, event, or live. Event rules send the event details automatically, so omit action and message. Live rules need live_kind and stay always-on while enabled; they notify on findings and keep any purchase or availability write gated in the inbox until a recipient confirms. Schedule rules need an action. run_prompt is read-only. propose_write stores a proposal in the inbox until a recipient confirms. A new or changed prompt must be checked before save. Call list_users / list_roles first to resolve recipients.",
       }),
       buildDeleteToolDefinitionFromFields({
         entityLabel: "Automation rule",

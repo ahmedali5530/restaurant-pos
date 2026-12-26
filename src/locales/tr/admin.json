@@ -1306,7 +1306,14 @@
       "JournalReversed": "Yevmiye geri alındı",
       "clock_in": "Giriş",
       "clock_out": "Çıkış",
-      "new_employee": "Yeni çalışan"
+      "new_employee": "Yeni çalışan",
+      "WhatsAppConversationStarted": "WhatsApp görüşmesi başladı",
+      "WhatsAppMessageReceived": "WhatsApp mesajı alındı",
+      "WhatsAppOrderPlaced": "WhatsApp siparişi oluşturuldu",
+      "WhatsAppOrderAccepted": "WhatsApp siparişi kabul edildi",
+      "WhatsAppOrderReady": "WhatsApp siparişi hazır",
+      "WhatsAppOrderOutForDelivery": "WhatsApp siparişi teslimata çıktı",
+      "WhatsAppOrderCancelled": "WhatsApp siparişi iptal edildi"
     },
     "action": "Eylem",
     "channels": "Kanallar",
@@ -1356,7 +1363,20 @@
     "promptWritePreview": "{{tool}} için {{count}} kayıt önerildi. Bir alıcı onaylayana kadar hiçbir şey kaydedilmez.",
     "smtpRequired": "E-posta yapılandırılmadı",
     "smsRequired": "SMS yapılandırılmadı",
-    "whatsappRequired": "WhatsApp yapılandırılmadı"
+    "whatsappRequired": "WhatsApp yapılandırılmadı",
+    "triggerLive": "Canlı",
+    "liveKind": "İzle",
+    "liveKindRequired": "Bu canlı kuralın neyi izleyeceğini seçin",
+    "liveThreshold": "İşlem eşiği",
+    "liveWindowMinutes": "Geriye bakış (dakika)",
+    "liveAutoMessage": "Canlı kurallar açıkken sürekli kontrol eder. Bulgular otomatik gönderilir. Satın alma ve müsaitlik değişiklikleri bir alıcı onaylayana kadar gelen kutusunda kalır.",
+    "liveKinds": {
+      "sync_conflicts": "Senkronizasyon çakışmaları",
+      "purchase_reorder": "Satın alınacak ürünler",
+      "stock_availability": "Stoka göre yemek müsaitliği",
+      "excessive_staff_actions": "Aşırı iptal, indirim veya iade",
+      "anomaly_detection": "Güvenlik anomalileri"
+    }
   },
   "menuDesigner": {
     "title": "Menü tasarımcısı",

@@ -1306,7 +1306,14 @@
       "JournalReversed": "Проводка сторнирована",
       "clock_in": "Приход",
       "clock_out": "Уход",
-      "new_employee": "Новый сотрудник"
+      "new_employee": "Новый сотрудник",
+      "WhatsAppConversationStarted": "Начат чат WhatsApp",
+      "WhatsAppMessageReceived": "Получено сообщение WhatsApp",
+      "WhatsAppOrderPlaced": "Создан заказ WhatsApp",
+      "WhatsAppOrderAccepted": "Заказ WhatsApp принят",
+      "WhatsAppOrderReady": "Заказ WhatsApp готов",
+      "WhatsAppOrderOutForDelivery": "Заказ WhatsApp передан в доставку",
+      "WhatsAppOrderCancelled": "Заказ WhatsApp отменён"
     },
     "action": "Действие",
     "channels": "Каналы",
@@ -1356,7 +1363,20 @@
     "promptWritePreview": "Предложено {{tool}} с {{count}} записью(ями). Ничего не сохраняется, пока получатель не подтвердит.",
     "smtpRequired": "Почта не настроена",
     "smsRequired": "SMS не настроен",
-    "whatsappRequired": "WhatsApp не настроен"
+    "whatsappRequired": "WhatsApp не настроен",
+    "triggerLive": "Постоянно",
+    "liveKind": "Наблюдать",
+    "liveKindRequired": "Выберите, что должно отслеживать это постоянное правило",
+    "liveThreshold": "Порог действий",
+    "liveWindowMinutes": "Окно (минуты)",
+    "liveAutoMessage": "Постоянные правила проверяют данные непрерывно, пока включены. Результаты отправляются автоматически. Закупки и смена доступности остаются во входящих, пока получатель не подтвердит.",
+    "liveKinds": {
+      "sync_conflicts": "Конфликты синхронизации",
+      "purchase_reorder": "Позиции к закупке",
+      "stock_availability": "Доступность блюд по остаткам",
+      "excessive_staff_actions": "Чрезмерные отмены, скидки или возвраты",
+      "anomaly_detection": "Аномалии безопасности"
+    }
   },
   "menuDesigner": {
     "title": "Дизайнер меню",

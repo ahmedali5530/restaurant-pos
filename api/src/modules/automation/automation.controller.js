@@ -4,6 +4,7 @@ const { getClient } = require('../../lib/surreal-client');
 const { requireModule, rowsOf } = require('../notifications/permissions');
 const { recordId } = require('./helpers');
 const { deliverRule } = require('./delivery');
+const { evaluateLiveRule } = require('./live-ops');
 
 async function loadRule(id) {
   const db = await getClient();
@@ -25,6 +26,24 @@ async function runRule(req, res, next) {
     const rule = await loadRule(req.params.id);
     if (!rule) {
       return res.status(404).json({ ok: false, error: 'Rule not found' });
+    }
+    if (String(rule.trigger_type || '') === 'live') {
+      const finding = await evaluateLiveRule(rule);
+      if (!finding) {
+        return res.json({
+          ok: true,
+          delivered: 0,
+          skipped: 0,
+          id: recordId(rule.id),
+        });
+      }
+      const result = await deliverRule(rule, { live: finding });
+      return res.json({
+        ok: true,
+        delivered: result.delivered,
+        skipped: result.skipped,
+        id: recordId(rule.id),
+      });
     }
     const result = await deliverRule(rule);
     res.json({

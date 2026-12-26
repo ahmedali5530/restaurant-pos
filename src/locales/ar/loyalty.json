@@ -51,6 +51,9 @@
     "blockFailed": "تعذّر تحديث حالة الحظر",
     "takeFailed": "تعذّر تحديث من يتولى هذه المحادثة",
     "sendFailed": "تعذّر إرسال الرد",
-    "cart": "السلة"
+    "cart": "السلة",
+    "order": "طلب",
+    "previousOrders": "الطلبات",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }
