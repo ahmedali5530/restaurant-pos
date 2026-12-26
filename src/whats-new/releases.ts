@@ -15,6 +15,7 @@ export const RELEASES: ReleaseNotes[] = [
       'Takeaway tickets in the delivery popup can be paid after they are accepted.',
       'Automation rules can subscribe to WhatsApp events: a new conversation, an inbound message, a WhatsApp order, and accepted, ready, out-for-delivery, or cancelled progress.',
       'Dishes that still stored old KRA fiscal fields can be saved again after those leftover values are cleared.',
+      'Opening a protected Manage page asks for manager approval again when you move to another page or come back, instead of staying unlocked after the first PIN.',
     ],
   },
   {

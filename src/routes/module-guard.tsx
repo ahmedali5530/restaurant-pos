@@ -5,16 +5,28 @@ import {useTranslation} from 'react-i18next';
 import {appPage} from '@/store/jotai.ts';
 import {useSecurity} from '@/hooks/useSecurity.ts';
 import {getDefaultAppPath} from '@/lib/build-modules.ts';
-import {hasModuleGrant, storeModuleGrant} from '@/lib/module-grant.ts';
+import {
+  canUseStoredModuleGrant,
+  hasModuleGrant,
+  scheduleModuleGrantBootClose,
+  storeModuleGrant,
+} from '@/lib/module-grant.ts';
 import {getUserModules, moduleMatchCandidates} from '@/lib/access.rules.ts';
 import {PageLoader} from '@/components/common/loader/page-loader.tsx';
 import {resolveRouteModule} from '@/routes/route-modules.ts';
 
-const memoryAllowsModule = (user: unknown, module?: string) => {
+const userHasModule = (user: unknown, module?: string) => {
   if (!module) return true;
-  if (hasModuleGrant(module)) return true;
   const roles = getUserModules(user as any);
   return moduleMatchCandidates(module).some((candidate) => roles.includes(candidate));
+};
+
+const bootGrantAllows = (module?: string) => {
+  return Boolean(module && canUseStoredModuleGrant() && hasModuleGrant(module));
+};
+
+const memoryAllowsModule = (user: unknown, module?: string) => {
+  return userHasModule(user, module) || bootGrantAllows(module);
 };
 
 export const ModuleGuard = () => {
@@ -38,6 +50,8 @@ export const ModuleGuard = () => {
   navigateRef.current = navigate;
   tRef.current = t;
 
+  useEffect(() => scheduleModuleGrantBootClose(), []);
+
   useEffect(() => {
     const module = resolveRouteModule(location.pathname);
     if (!module) {
@@ -45,7 +59,11 @@ export const ModuleGuard = () => {
       setAllowedKey(visitKey);
       return;
     }
-    if (allowedVisit.current === visitKey || hasModuleGrant(module) || memoryAllowsModule(user, module)) {
+    if (
+      allowedVisit.current === visitKey
+      || userHasModule(user, module)
+      || bootGrantAllows(module)
+    ) {
       allowedVisit.current = visitKey;
       setAllowedKey(visitKey);
       return;

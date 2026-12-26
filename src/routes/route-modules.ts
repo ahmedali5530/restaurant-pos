@@ -160,8 +160,9 @@ export const resolveRouteModule = (pathname: string): string | undefined => {
   const section = findSectionByPath(path);
   if (!section) return undefined;
 
+  // Section indexes only redirect to a child URL, which carries the real module.
   if (path === section.base) {
-    return section.parentModule;
+    return undefined;
   }
 
   const child = path.slice(section.base.length + 1);
