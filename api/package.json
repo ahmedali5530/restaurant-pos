@@ -15,7 +15,7 @@
     "express-rate-limit": "^7.5.1",
     "jose": "^5.9.6",
     "marked": "^18.4.2",
-    "nodemailer": "^10.6.8",
+    "nodemailer": "^11.1.0",
     "surrealdb": "^2.0.3",
     "ws": "^8.23.0"
   },
