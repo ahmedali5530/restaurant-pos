@@ -27,6 +27,7 @@ import { toLuxonDateTime } from "@/lib/datetime.ts";
 import {assertOrderTakingAllowed} from "@/lib/closing.guard.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
+import {kitchenStagesFromDish} from "@/infrastructure/pos-store/kitchen-from-dish.ts";
 import {listRiders} from "@/lib/delivery/list-riders.ts";
 import {useAtomValue} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -86,10 +87,12 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
   const orderId = String(order.id);
   const orderStatus = String(order.status);
   const hasAssignedRider = Boolean(delivery?.rider);
+  const orderTypeName = String((order.order_type as any)?.name || "");
+  const isDeliveryTicket = /deliver/i.test(orderTypeName) || Boolean(delivery?.address || delivery?.phone);
   // Stable gate — do not depend on `db` / `t` / whole `order` (useDB returns a
   // new object every render and deliveryOrders refresh would re-flash loading).
   const needsRiderPicker =
-    open && orderStatus === OrderStatus["In Progress"] && !hasAssignedRider;
+    open && isDeliveryTicket && orderStatus === OrderStatus["In Progress"] && !hasAssignedRider;
 
   const dbRef = useRef(db);
   dbRef.current = db;
@@ -174,11 +177,31 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
       await assertOrderTakingAllowed(db);
       await mergeDeliveryOrder({
         status: OrderStatus["In Progress"],
-        delivery: {
-          ...order.delivery,
-          state: 'accepted'
-        }
+        ...(isDeliveryTicket ? {
+          delivery: {
+            ...order.delivery,
+            state: 'accepted'
+          }
+        } : {}),
       });
+
+      const kitchens = await posStore.getKitchensHydrated();
+      const pendingKitchenItems = [];
+      for (const line of items) {
+        const existing = await posStore.getOrderItemKitchens([String(line.id)]);
+        if (existing.length > 0) continue;
+        pendingKitchenItems.push({
+          itemId: String(line.id),
+          kitchenStages: kitchenStagesFromDish(line.item, kitchens),
+        });
+      }
+      if (pendingKitchenItems.length > 0) {
+        await posStore.fireOrderItems({
+          orderId,
+          items: pendingKitchenItems,
+          seed: { order, items: order.items as any[] },
+        });
+      }
 
       toast.success(t('order.accepted', { invoice: getInvoiceNumber(order) }));
       onOrderUpdate?.();
@@ -252,7 +275,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
       <Modal
         open={open}
         onClose={onClose}
-        title={`Delivery Order - ${getInvoiceNumber(order)}`}
+        title={`${isDeliveryTicket ? t('order.deliveryOrder') : (orderTypeName || t('order.takeawayOrder'))} - ${getInvoiceNumber(order)}`}
         size="lg"
         shouldCloseOnOverlayClick={true}
         shouldCloseOnEsc={true}
@@ -322,7 +345,8 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               </Button>
             )}
 
-            {order.status === OrderStatus["In Progress"] && delivery?.state === 'on_the_way' && (
+            {order.status === OrderStatus["In Progress"]
+              && (!isDeliveryTicket || delivery?.state === 'on_the_way') && (
               <Button
                 variant="success"
                 onClick={() => {
@@ -335,22 +359,22 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 icon={faCreditCard}
                 size="lg"
               >
-                Payment
+                {t('order.payment')}
               </Button>
             )}
           </div>
 
           {/* Rider Selection Section - Show when order is accepted but no rider assigned */}
-          {order.status === OrderStatus["In Progress"] && !delivery?.rider && (
-            <div className="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
-              <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                <FontAwesomeIcon icon={faUser} className="text-blue-600"/>
+            {isDeliveryTicket && order.status === OrderStatus["In Progress"] && !delivery?.rider && (
+            <div className="bg-info-100 p-4 rounded-lg border border-info-200">
+              <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-info-900">
+                <FontAwesomeIcon icon={faUser} className="text-info-700"/>
                 <span>Select Rider</span>
               </h3>
               {loadingRiders ? (
-                <p className="text-sm text-muted">Loading riders...</p>
+                <p className="text-sm text-info-800">Loading riders...</p>
               ) : riders.length === 0 ? (
-                <p className="text-sm text-muted">No riders available</p>
+                <p className="text-sm text-info-800">No riders available</p>
               ) : (
                 <>
                   <div className="grid grid-cols-4 gap-2 mb-4">
@@ -384,32 +408,33 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
 
           {/* Show attached rider info */}
           {delivery?.rider && (
-            <div className="bg-green-50 p-4 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-semibold mb-2 flex items-center gap-2">
-                <FontAwesomeIcon icon={faUser} className="text-green-600"/>
+            <div className="bg-success-100 p-4 rounded-lg border border-success-200">
+              <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-success-900">
+                <FontAwesomeIcon icon={faUser} className="text-success-700"/>
                 <span>{t('order.assignedRider')}</span>
               </h3>
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium">
+                  <p className="font-medium text-success-900">
                     {delivery.rider.first_name} {delivery.rider.last_name}
                   </p>
                   {delivery.rider.login && (
-                    <p className="text-sm text-muted">{delivery.rider.login}</p>
+                    <p className="text-sm text-success-800">{delivery.rider.login}</p>
                   )}
                 </div>
               </div>
             </div>
           )}
 
-          <div className="bg-danger-200 p-4 rounded-lg border-2 border-danger-300">
+          <div className="bg-warning-100 p-4 rounded-lg border border-warning-200">
             {order?.created_at && (
               <div className="space-y-2">
-                <p className="text-2xl font-medium">Ordered at: {toLuxonDateTime(order.created_at).toFormat(import.meta.env.VITE_TIME_FORMAT)}</p>
+                <p className="text-2xl font-medium text-warning-900">Ordered at: {toLuxonDateTime(order.created_at).toFormat(import.meta.env.VITE_TIME_FORMAT)}</p>
               </div>
             )}
+            {isDeliveryTicket && (
             <div className="space-y-2">
-              <p className="text-2xl font-medium">
+              <p className="text-2xl font-medium text-warning-900">
                 Delivery time: {
                   !delivery?.deliveryTime || delivery.deliveryTime === 'now' || delivery.deliveryTime === 'asap'
                     ? 'ASAP'
@@ -417,11 +442,12 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 }
               </p>
             </div>
+            )}
           </div>
 
           {/* Customer Information */}
           {customer && (
-            <div className="bg-surface p-4 rounded-lg border-2 border-border">
+            <div className="bg-surface-elevated p-4 rounded-lg border border-border">
               <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                 <span>{t('order.customerInformation')}</span>
               </h3>
@@ -447,42 +473,44 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
           )}
 
           {/* Delivery Address Section */}
-          <div className="bg-primary-100 p-4 rounded-lg border-2 border-primary/40">
-            <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <FontAwesomeIcon icon={faMapMarkerAlt} className="text-primary-600"/>
+          {isDeliveryTicket && (
+          <div className="bg-primary-100 p-4 rounded-lg border border-primary-200">
+            <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-primary-900">
+              <FontAwesomeIcon icon={faMapMarkerAlt} className="text-primary-700"/>
               <span>{t('order.deliveryAddress')}</span>
             </h3>
             <div className="space-y-2">
               {delivery?.place ? (
-                <p className="text-base font-medium">{delivery.place}</p>
+                <p className="text-base font-medium text-primary-900">{delivery.place}</p>
               ) : delivery?.address ? (
-                <p className="text-base font-medium">{delivery.address}</p>
+                <p className="text-base font-medium text-primary-900">{delivery.address}</p>
               ) : customer?.address ? (
-                <p className="text-base font-medium">{customer.address}</p>
+                <p className="text-base font-medium text-primary-900">{customer.address}</p>
               ) : (
-                <p className="text-base text-muted italic">No delivery address provided</p>
+                <p className="text-base text-primary-800 italic">No delivery address provided</p>
               )}
               {(delivery?.lat && delivery?.lng) && (
-                <div className="mt-2 pt-2 border-t border-primary/40">
-                  <label className="text-sm font-medium text-muted flex items-center gap-2">
+                <div className="mt-2 pt-2 border-t border-primary-200">
+                  <label className="text-sm font-medium text-primary-800 flex items-center gap-2">
                     <span>Coordinates</span>
-                    <span className="text-xs text-muted">({delivery.lat}, {delivery.lng})</span>
+                    <span className="text-xs text-primary-800">({delivery.lat}, {delivery.lng})</span>
                   </label>
                 </div>
               )}
               {(customer?.lat && customer?.lng && !delivery?.lat) && (
-                <div className="mt-2 pt-2 border-t border-primary/40">
-                  <label className="text-sm font-medium text-primary-600 flex items-center gap-2">
+                <div className="mt-2 pt-2 border-t border-primary-200">
+                  <label className="text-sm font-medium text-primary-800 flex items-center gap-2">
                     <span>Coordinates</span>
-                    <span className="text-xs text-muted">({customer.lat}, {customer.lng})</span>
+                    <span className="text-xs text-primary-800">({customer.lat}, {customer.lng})</span>
                   </label>
                 </div>
               )}
             </div>
           </div>
+          )}
 
           {/* Order Information */}
-          <div className="bg-success-100 p-4 rounded-lg border-2 border-success-200">
+          <div className="bg-surface-elevated p-4 rounded-lg border border-border">
             <h3 className="text-lg font-semibold mb-3">Order Details</h3>
             <div className="space-y-2 mb-4">
               <div className="flex justify-between">
@@ -508,7 +536,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
             </div>
 
             {/* Order Totals */}
-            <div className="mt-4 pt-4 border-t border-success-200">
+            <div className="mt-4 pt-4 border-t border-border">
               <div className="space-y-2">
                 <div className="flex justify-between">
                   <span className="text-sm font-medium">Subtotal:</span>
@@ -548,7 +576,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                   </span>
                   </div>
                 ) : null}
-                <div className="flex justify-between pt-2 border-t border-success-200">
+                <div className="flex justify-between pt-2 border-t border-border">
                   <span className="text-lg font-bold">Total:</span>
                   <span className="text-lg font-bold">{total.toFixed(2)}</span>
                 </div>

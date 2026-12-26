@@ -131,10 +131,12 @@ export const DeliveryOrdersProvider: React.FC<DeliveryOrdersProviderProps> = ({ 
           const fullOrder =
             ((await posStore.getOrderHydrated(String(newestOrder.id))) as Order | null) ??
             newestOrder;
-          void dispatchPrint(dbRef.current, PRINT_TYPE.delivery_bill, {
-            order: fullOrder,
-            userId: user?.id,
-          });
+          if (hasDeliveryLivePayload(fullOrder) || hasDeliveryLivePayload(newestOrder)) {
+            void dispatchPrint(dbRef.current, PRINT_TYPE.delivery_bill, {
+              order: fullOrder,
+              userId: user?.id,
+            });
+          }
         } catch (err) {
           console.error("Error printing delivery order:", err);
         }
@@ -189,12 +191,10 @@ export const DeliveryOrdersProvider: React.FC<DeliveryOrdersProviderProps> = ({ 
               queueIngest(orderId);
               return;
             }
-            if (hasDeliveryLivePayload(row)) {
-              const local = await posStore.getOrder(orderId).catch(() => null);
-              if (!local) {
-                queueIngest(orderId);
-                return;
-              }
+            const tags = Array.isArray(row?.tags) ? row.tags.map(String) : [];
+            if (hasDeliveryLivePayload(row) || tags.includes("WhatsApp")) {
+              queueIngest(orderId);
+              return;
             }
           }
 

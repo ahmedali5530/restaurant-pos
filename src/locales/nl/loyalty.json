@@ -51,6 +51,9 @@
     "blockFailed": "Blokkadestatus kon niet worden bijgewerkt",
     "takeFailed": "Kon niet bijwerken wie dit gesprek afhandelt",
     "sendFailed": "Antwoord kon niet worden verzonden",
-    "cart": "Winkelwagen"
+    "cart": "Winkelwagen",
+    "order": "Bestelling",
+    "previousOrders": "Bestellingen",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }

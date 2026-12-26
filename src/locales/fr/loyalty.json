@@ -51,6 +51,9 @@
     "blockFailed": "Impossible de mettre à jour le blocage",
     "takeFailed": "Impossible de mettre à jour la prise en charge de cette conversation",
     "sendFailed": "Impossible d’envoyer la réponse",
-    "cart": "Panier"
+    "cart": "Panier",
+    "order": "Commande",
+    "previousOrders": "Commandes",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }

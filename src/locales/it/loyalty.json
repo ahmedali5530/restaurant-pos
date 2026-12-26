@@ -51,6 +51,9 @@
     "blockFailed": "Impossibile aggiornare lo stato di blocco",
     "takeFailed": "Impossibile aggiornare chi gestisce questa conversazione",
     "sendFailed": "Impossibile inviare la risposta",
-    "cart": "Carrello"
+    "cart": "Carrello",
+    "order": "Ordine",
+    "previousOrders": "Ordini",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }

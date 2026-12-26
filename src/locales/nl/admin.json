@@ -1306,7 +1306,14 @@
       "JournalReversed": "Journaal teruggedraaid",
       "clock_in": "Ingeklokt",
       "clock_out": "Uitgeklokt",
-      "new_employee": "Nieuwe medewerker"
+      "new_employee": "Nieuwe medewerker",
+      "WhatsAppConversationStarted": "WhatsApp-gesprek gestart",
+      "WhatsAppMessageReceived": "WhatsApp-bericht ontvangen",
+      "WhatsAppOrderPlaced": "WhatsApp-bestelling geplaatst",
+      "WhatsAppOrderAccepted": "WhatsApp-bestelling geaccepteerd",
+      "WhatsAppOrderReady": "WhatsApp-bestelling klaar",
+      "WhatsAppOrderOutForDelivery": "WhatsApp-bestelling onderweg",
+      "WhatsAppOrderCancelled": "WhatsApp-bestelling geannuleerd"
     },
     "action": "Actie",
     "channels": "Kanalen",

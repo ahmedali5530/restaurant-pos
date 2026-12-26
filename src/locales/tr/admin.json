@@ -1306,7 +1306,14 @@
       "JournalReversed": "Yevmiye geri alındı",
       "clock_in": "Giriş",
       "clock_out": "Çıkış",
-      "new_employee": "Yeni çalışan"
+      "new_employee": "Yeni çalışan",
+      "WhatsAppConversationStarted": "WhatsApp görüşmesi başladı",
+      "WhatsAppMessageReceived": "WhatsApp mesajı alındı",
+      "WhatsAppOrderPlaced": "WhatsApp siparişi oluşturuldu",
+      "WhatsAppOrderAccepted": "WhatsApp siparişi kabul edildi",
+      "WhatsAppOrderReady": "WhatsApp siparişi hazır",
+      "WhatsAppOrderOutForDelivery": "WhatsApp siparişi teslimata çıktı",
+      "WhatsAppOrderCancelled": "WhatsApp siparişi iptal edildi"
     },
     "action": "Eylem",
     "channels": "Kanallar",

@@ -1059,6 +1059,11 @@ function hasDeliveryPayload(order: OrderRecord): boolean {
   return Boolean(delivery);
 }
 
+function isWhatsappOrder(order: OrderRecord): boolean {
+  const tags = Array.isArray((order as any).tags) ? (order as any).tags : [];
+  return tags.map(String).includes('WhatsApp');
+}
+
 /** Open tableless checks (counter / quick-service sidebar). */
 export async function getOpenTablelessOrdersHydrated(): Promise<HydratedOrder[]> {
   await reconcileOrderItemLinks();
@@ -1083,7 +1088,7 @@ export async function getDeliveryOrdersHydrated(
       (order) =>
         !order.deleted_at &&
         statusSet.has(String(order.status)) &&
-        hasDeliveryPayload(order) &&
+        (hasDeliveryPayload(order) || isWhatsappOrder(order)) &&
         !isGhostOperationalOrder(order),
     )
     .toArray();

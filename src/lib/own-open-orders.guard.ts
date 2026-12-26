@@ -47,20 +47,40 @@ export function isDeliveryOpenOrder(
   return Boolean(delivery);
 }
 
+function orderTags(order: { tags?: unknown } | null | undefined): string[] {
+  return Array.isArray(order?.tags) ? order.tags.map(String) : [];
+}
+
+/**
+ * Shared remote tickets (delivery, WhatsApp takeaway, QR) have no cashier
+ * `user`. Own-open-orders must not hide them from the floor.
+ */
+export function isSharedOpenOrder(
+  order: { delivery?: unknown; tags?: unknown; user?: unknown } | null | undefined,
+): boolean {
+  if (!order) return false;
+  if (isDeliveryOpenOrder(order)) return true;
+  const tags = orderTags(order);
+  if (tags.includes("WhatsApp") || tags.includes("QR Order") || tags.includes("Delivery")) {
+    return true;
+  }
+  return order.user == null || order.user === "";
+}
+
 /**
  * When the global setting is on, open checks may only be used by order.user.
- * Closed/history checks are not restricted. Delivery tickets are exempt —
- * accept / rider / dispatch is shared work. Independent of terminal ownership.
+ * Closed/history checks are not restricted. Delivery / WhatsApp / QR tickets
+ * are exempt — accept / rider / dispatch / payment is shared work.
  */
 export function canAccessOpenOrder(
-  order: { user?: unknown; status?: unknown; delivery?: unknown } | null | undefined,
+  order: { user?: unknown; status?: unknown; delivery?: unknown; tags?: unknown } | null | undefined,
   currentUserId: string | null | undefined,
   enabled: boolean,
 ): boolean {
   if (!enabled) return true;
   if (!order) return true;
   if (!isOpenOrderStatus(order.status)) return true;
-  if (isDeliveryOpenOrder(order)) return true;
+  if (isSharedOpenOrder(order)) return true;
   if (!currentUserId) return false;
   return orderUsersMatch(order.user, currentUserId);
 }

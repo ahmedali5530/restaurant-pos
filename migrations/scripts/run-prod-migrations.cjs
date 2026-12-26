@@ -200,6 +200,11 @@ const MIGRATION_PLAN = [
     id: '2026_12_25_loyalty_access_backfill',
     backfill: 'backfill-loyalty-access.cjs',
   },
+  { id: '2026_12_25_order_progress_notify', file: '2026_12_25_order_progress_notify.surql' },
+  {
+    id: '2026_12_26_kra_unset_legacy_dish_fields',
+    backfill: 'backfill-kra-unset-legacy-dish-fields.cjs',
+  },
 ];
 
 const rows = (result) => {

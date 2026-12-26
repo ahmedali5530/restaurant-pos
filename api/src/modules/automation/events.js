@@ -36,7 +36,21 @@ const EVENT_NAMES = [
   'clock_in',
   'clock_out',
   'new_employee',
+  'WhatsAppConversationStarted',
+  'WhatsAppMessageReceived',
+  'WhatsAppOrderPlaced',
+  'WhatsAppOrderAccepted',
+  'WhatsAppOrderReady',
+  'WhatsAppOrderOutForDelivery',
+  'WhatsAppOrderCancelled',
 ];
+
+const WHATSAPP_PROGRESS_EVENTS = {
+  accepted: 'WhatsAppOrderAccepted',
+  ready: 'WhatsAppOrderReady',
+  out_for_delivery: 'WhatsAppOrderOutForDelivery',
+  cancelled: 'WhatsAppOrderCancelled',
+};
 
 const EVENT_NAME_SET = new Set(EVENT_NAMES);
 
@@ -169,6 +183,40 @@ const EVENT_SOURCES = [
     events: ['clock_out'],
   }),
   source({ key: 'new_employee', table: 'employee', timeField: 'created_at', events: ['new_employee'] }),
+  source({
+    key: 'WhatsAppConversationStarted',
+    table: 'whatsapp_conversation',
+    timeField: 'created_at',
+    events: ['WhatsAppConversationStarted'],
+  }),
+  source({
+    key: 'WhatsAppMessageReceived',
+    table: 'whatsapp_message',
+    timeField: 'created_at',
+    where: "direction = 'in'",
+    events: ['WhatsAppMessageReceived'],
+  }),
+  source({
+    key: 'WhatsAppOrderPlaced',
+    table: 'order',
+    timeField: 'created_at',
+    where: "tags CONTAINS 'WhatsApp'",
+    events: ['WhatsAppOrderPlaced'],
+  }),
+  source({
+    key: 'whatsapp_progress',
+    table: 'order_progress_notice',
+    timeField: 'updated_at',
+    timeFields: ['updated_at', 'created_at'],
+    where: "channel = 'whatsapp' AND status IN ['sent', 'skipped'] AND milestone IN ['accepted', 'ready', 'out_for_delivery', 'cancelled']",
+    events: [
+      'WhatsAppOrderAccepted',
+      'WhatsAppOrderReady',
+      'WhatsAppOrderOutForDelivery',
+      'WhatsAppOrderCancelled',
+    ],
+    expand: 'whatsapp_progress',
+  }),
 ];
 
 function assertIdent(value, label) {
@@ -466,7 +514,53 @@ async function enrichEvent(event) {
     return facts;
   }
 
-  if (eventName === 'OrderCreated' || eventName === 'SaleCompleted' || eventName === 'InvoiceCreated' || eventName === 'OrderCancelled') {
+  if (eventName === 'WhatsAppConversationStarted') {
+    const row = (await loadRecord(event.id, 'customer', tableHint || 'whatsapp_conversation')) || event;
+    Object.assign(facts, {
+      name: row.customer_name || named(row.customer) || null,
+      customer: named(row.customer) || row.customer_name || null,
+      phone: row.phone != null ? String(row.phone) : null,
+      message: row.last_preview || null,
+      at: formatWhen(row.created_at),
+    });
+    return facts;
+  }
+
+  if (eventName === 'WhatsAppMessageReceived') {
+    const row = (await loadRecord(event.id, 'conversation, conversation.customer', tableHint || 'whatsapp_message')) || event;
+    const conversation = row.conversation && typeof row.conversation === 'object' ? row.conversation : null;
+    Object.assign(facts, {
+      name: conversation?.customer_name || named(conversation?.customer) || null,
+      customer: named(conversation?.customer) || conversation?.customer_name || null,
+      phone: conversation?.phone != null ? String(conversation.phone) : null,
+      message: row.body || null,
+      at: formatWhen(row.created_at),
+    });
+    return facts;
+  }
+
+  if (
+    eventName === 'WhatsAppOrderAccepted'
+    || eventName === 'WhatsAppOrderReady'
+    || eventName === 'WhatsAppOrderOutForDelivery'
+    || eventName === 'WhatsAppOrderCancelled'
+  ) {
+    const notice = (await loadRecord(event.id, 'order', tableHint || 'order_progress_notice')) || event.record || event;
+    const order = await loadOrder(notice.order || event.record?.order);
+    Object.assign(facts, {
+      invoice: invoiceLabel(order),
+      status: order?.status || null,
+      items: formatOrderItems((order?.items || []).filter((item) => eventName === 'WhatsAppOrderCancelled' || !item?.deleted_at)),
+      customer: named(order?.customer) || null,
+      phone: notice.recipient || order?.customer?.phone || null,
+      place: orderPlace(order),
+      message: notice.body || null,
+      at: formatWhen(notice.updated_at || notice.created_at || order?.updated_at),
+    });
+    return facts;
+  }
+
+  if (eventName === 'OrderCreated' || eventName === 'SaleCompleted' || eventName === 'InvoiceCreated' || eventName === 'OrderCancelled' || eventName === 'WhatsAppOrderPlaced') {
     const order = await loadOrder(event.record || event.id);
     Object.assign(facts, {
       invoice: invoiceLabel(order),
@@ -479,6 +573,9 @@ async function enrichEvent(event) {
       customer: named(order?.customer) || null,
       cashier: personName(order?.cashier) || personName(order?.user) || null,
       place: orderPlace(order),
+      phone: order?.customer && typeof order.customer === 'object' && order.customer.phone != null
+        ? String(order.customer.phone)
+        : null,
       at: formatWhen(order?.completed_at || order?.updated_at || order?.created_at),
     });
     return facts;
@@ -730,6 +827,13 @@ function formatEventFacts(facts) {
     clock_in: 'Clock in',
     clock_out: 'Clock out',
     new_employee: 'New employee',
+    WhatsAppConversationStarted: 'WhatsApp conversation started',
+    WhatsAppMessageReceived: 'WhatsApp message received',
+    WhatsAppOrderPlaced: 'WhatsApp order placed',
+    WhatsAppOrderAccepted: 'WhatsApp order accepted',
+    WhatsAppOrderReady: 'WhatsApp order ready',
+    WhatsAppOrderOutForDelivery: 'WhatsApp order out for delivery',
+    WhatsAppOrderCancelled: 'WhatsApp order cancelled',
   };
   const title = titleMap[facts.event] || facts.event || 'Event';
   const headline = [title, facts.invoice ? `Invoice ${facts.invoice}` : '', facts.name || facts.employee || '']
@@ -740,6 +844,7 @@ function formatEventFacts(facts) {
   pushLine(lines, 'Items', Array.isArray(facts.items) ? facts.items.join(', ') : '');
   pushLine(lines, 'Quantity', facts.quantity);
   pushLine(lines, 'Reason', facts.reason);
+  pushLine(lines, 'Message', facts.message);
   pushLine(lines, 'Comments', facts.comments);
   pushLine(lines, 'Discount', facts.detail || facts.discount);
   pushLine(lines, 'Amount', facts.amount || facts.applied_amount);
@@ -826,6 +931,18 @@ async function expandSourceEvents(sourceConfig, row) {
     return events;
   }
 
+  if (sourceConfig.expand === 'whatsapp_progress') {
+    const eventName = WHATSAPP_PROGRESS_EVENTS[String(row.milestone || '')];
+    if (!eventName) return [];
+    return [{
+      eventName,
+      table: 'order_progress_notice',
+      id: row.id,
+      stamp,
+      record: row,
+    }];
+  }
+
   if (sourceConfig.expand === 'paid') {
     const order = await loadOrder(row.id) || row;
     const events = [
@@ -883,6 +1000,7 @@ module.exports = {
   EVENT_NAMES,
   EVENT_NAME_SET,
   EVENT_SOURCES,
+  WHATSAPP_PROGRESS_EVENTS,
   rowStamp,
   compareSourceCursor,
   loadNewSourceRows,

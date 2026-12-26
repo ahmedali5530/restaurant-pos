@@ -1306,7 +1306,14 @@
       "JournalReversed": "Проводка сторнирована",
       "clock_in": "Приход",
       "clock_out": "Уход",
-      "new_employee": "Новый сотрудник"
+      "new_employee": "Новый сотрудник",
+      "WhatsAppConversationStarted": "Начат чат WhatsApp",
+      "WhatsAppMessageReceived": "Получено сообщение WhatsApp",
+      "WhatsAppOrderPlaced": "Создан заказ WhatsApp",
+      "WhatsAppOrderAccepted": "Заказ WhatsApp принят",
+      "WhatsAppOrderReady": "Заказ WhatsApp готов",
+      "WhatsAppOrderOutForDelivery": "Заказ WhatsApp передан в доставку",
+      "WhatsAppOrderCancelled": "Заказ WhatsApp отменён"
     },
     "action": "Действие",
     "channels": "Каналы",

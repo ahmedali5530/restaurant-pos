@@ -281,6 +281,32 @@ async function getConversation(id, db) {
   return loadConversation(id, db);
 }
 
+async function listConversationOrders(conversation, options = {}, db) {
+  if (!conversation) return [];
+  const client = await resolveDb(db);
+  const limit = Math.max(1, Math.min(20, Number(options.limit) || 8));
+  const customerId = conversation.customer
+    ? recordRawId(conversation.customer.id || conversation.customer)
+    : '';
+  let rows = [];
+  if (customerId) {
+    rows = rowsOf(await client.query(
+      `SELECT id, invoice_number, invoice_display, status, created_at, order_type, items, tags FROM order WHERE customer = type::record('customer', $raw) AND deleted_at = none ORDER BY created_at DESC LIMIT $limit FETCH order_type, items, items.item`,
+      { raw: customerId, limit },
+    ));
+  }
+  if (!rows.length && conversation.last_order) {
+    const lastId = recordRawId(conversation.last_order.id || conversation.last_order);
+    if (lastId) {
+      rows = rowsOf(await client.query(
+        `SELECT id, invoice_number, invoice_display, status, created_at, order_type, items, tags FROM order WHERE id = type::record('order', $raw) LIMIT 1 FETCH order_type, items, items.item`,
+        { raw: lastId },
+      ));
+    }
+  }
+  return rows;
+}
+
 async function listMessages(conversationId, options = {}, db) {
   const raw = recordRawId(conversationId);
   if (!raw) return [];
@@ -361,6 +387,7 @@ module.exports = {
   listConversations,
   getConversation,
   listMessages,
+  listConversationOrders,
   recordRawId,
   markConversationRead,
   setConversationBlocked,

@@ -51,6 +51,9 @@
     "blockFailed": "Engel durumu güncellenemedi",
     "takeFailed": "Bu konuşmayı kimin yönettiği güncellenemedi",
     "sendFailed": "Yanıt gönderilemedi",
-    "cart": "Sepet"
+    "cart": "Sepet",
+    "order": "Sipariş",
+    "previousOrders": "Siparişler",
+    "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
   }
 }

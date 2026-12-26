@@ -81,6 +81,8 @@
     "items": "ürün",
     "customerInformation": "Müşteri Bilgileri",
     "deliveryAddress": "Teslimat Adresi",
+    "deliveryOrder": "Teslimat Siparişi",
+    "takeawayOrder": "Gel-al sipariş",
     "deliveryTiming": "Teslimat Zamanlaması",
     "assignedRider": "Atanan Kurye",
     "selectRider": "Kurye seçin",

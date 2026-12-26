@@ -227,8 +227,81 @@ test('confirm asks delivery or takeaway before placing', async () => {
   );
   assert.equal(done.kind, 'confirm');
   assert.match(done.text, /Order 77/);
+  assert.match(done.text, /waiting for the restaurant to accept/);
   assert.equal(placed.orderTypeName.includes('take'), true);
+  assert.equal(placed.autoAccept, false);
   assert.equal(state.cart.length, 0);
+});
+
+test('returning customer checkout auto-accepts the order', async () => {
+  const state = {
+    cart: [{
+      itemId: 'menu_item:soup',
+      name: 'Soup',
+      quantity: 1,
+      unitPrice: 400,
+      sizeName: '',
+      modifiers: [],
+    }],
+    pending: null,
+  };
+  const lastOrder = {
+    items: [{
+      quantity: 1,
+      price: 400,
+      item: { id: 'menu_item:soup', name: 'Soup' },
+      modifiers: [],
+    }],
+  };
+  let placed = null;
+  await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { lastOrder }),
+  );
+  const done = await handleOrderMessage(
+    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, {
+      lastOrder,
+      placeWhatsappOrder: async (payload) => {
+        placed = payload;
+        return { invoiceNumber: 78, order: { id: 'order:78' } };
+      },
+    }),
+  );
+  assert.equal(done.kind, 'confirm');
+  assert.match(done.text, /in the kitchen/);
+  assert.equal(placed.autoAccept, true);
+  assert.equal(placed.conversationId, 'whatsapp_conversation:c1');
+});
+
+test('confirm keeps the cart and asks to retry when placing fails', async () => {
+  const state = {
+    cart: [{
+      itemId: 'menu_item:soup',
+      name: 'Soup',
+      quantity: 1,
+      unitPrice: 400,
+      sizeName: '',
+      modifiers: [],
+    }],
+    pending: null,
+  };
+  await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state),
+  );
+  const failed = await handleOrderMessage(
+    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, {
+      placeWhatsappOrder: async () => {
+        throw new Error('order_item coerce');
+      },
+    }),
+  );
+  assert.equal(failed.kind, 'confirm');
+  assert.match(failed.text, /could not place/);
+  assert.equal(state.cart.length, 1);
+  assert.equal(state.pending.kind, 'checkout_ready');
 });
 
 test('builds kitchen stages from a dish workflow', () => {

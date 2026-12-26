@@ -81,6 +81,8 @@
     "items": "Artikel",
     "customerInformation": "Kundeninformationen",
     "deliveryAddress": "Lieferadresse",
+    "deliveryOrder": "Lieferbestellung",
+    "takeawayOrder": "Abholbestellung",
     "deliveryTiming": "Lieferzeit",
     "assignedRider": "Zugewiesener Fahrer",
     "selectRider": "Fahrer auswählen",

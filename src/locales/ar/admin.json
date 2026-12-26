@@ -1306,7 +1306,14 @@
       "JournalReversed": "عكس قيد",
       "clock_in": "تسجيل حضور",
       "clock_out": "تسجيل انصراف",
-      "new_employee": "موظف جديد"
+      "new_employee": "موظف جديد",
+      "WhatsAppConversationStarted": "بدء محادثة واتساب",
+      "WhatsAppMessageReceived": "رسالة واتساب واردة",
+      "WhatsAppOrderPlaced": "طلب واتساب جديد",
+      "WhatsAppOrderAccepted": "قبول طلب واتساب",
+      "WhatsAppOrderReady": "طلب واتساب جاهز",
+      "WhatsAppOrderOutForDelivery": "طلب واتساب خرج للتوصيل",
+      "WhatsAppOrderCancelled": "إلغاء طلب واتساب"
     },
     "action": "الإجراء",
     "channels": "القنوات",

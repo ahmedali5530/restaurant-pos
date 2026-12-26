@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Order, OrderStatus } from "@/api/model/order.ts";
 import { posStore } from "@/infrastructure/pos-store/pos-store.ts";
+import { useDB } from "@/api/db/db.ts";
+import { ingestOpenRemoteOrders } from "@/infrastructure/sync/ingest-remote-order.ts";
 
 export interface UseFetchDeliveryOrdersOptions {
   enabled?: boolean;
@@ -30,6 +32,9 @@ function deliveryOrdersFingerprint(list: Order[]): string {
 
 export const useFetchDeliveryOrders = (options: UseFetchDeliveryOrdersOptions = {}) => {
   const { enabled = true } = options;
+  const db = useDB();
+  const dbRef = useRef(db);
+  dbRef.current = db;
 
   const [deliveryOrders, setDeliveryOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(enabled);
@@ -46,6 +51,7 @@ export const useFetchDeliveryOrders = (options: UseFetchDeliveryOrdersOptions = 
       if (showLoading) setLoading(true);
       setError(null);
 
+      await ingestOpenRemoteOrders(dbRef.current);
       const orders = (await posStore.getDeliveryOrdersHydrated([
         OrderStatus["In Progress"],
         OrderStatus.Pending,

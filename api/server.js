@@ -51,6 +51,7 @@ const { createHttpRateLimit } = require('./src/lib/http-rate-limit');
 const { modules } = require('./src/modules');
 const logger = require('./src/lib/logger');
 const { startAutomationWorker } = require('./src/modules/automation/worker');
+const { startOrderProgressWorker } = require('./src/modules/notifications/order.progress.worker');
 
 const app = express();
 const PORT = Number(process.env.API_PORT || 3140);
@@ -131,6 +132,7 @@ function start() {
       logger.info('server', `Mounted module '${module.name}' at ${module.basePath}`);
     }
     startAutomationWorker();
+    startOrderProgressWorker();
   });
 }
 

@@ -1306,7 +1306,14 @@
       "JournalReversed": "Registrazione stornata",
       "clock_in": "Entrata",
       "clock_out": "Uscita",
-      "new_employee": "Nuovo dipendente"
+      "new_employee": "Nuovo dipendente",
+      "WhatsAppConversationStarted": "Conversazione WhatsApp avviata",
+      "WhatsAppMessageReceived": "Messaggio WhatsApp ricevuto",
+      "WhatsAppOrderPlaced": "Ordine WhatsApp inserito",
+      "WhatsAppOrderAccepted": "Ordine WhatsApp accettato",
+      "WhatsAppOrderReady": "Ordine WhatsApp pronto",
+      "WhatsAppOrderOutForDelivery": "Ordine WhatsApp in consegna",
+      "WhatsAppOrderCancelled": "Ordine WhatsApp annullato"
     },
     "action": "Azione",
     "channels": "Canali",

@@ -21,6 +21,7 @@ const {
   createReplyRateLimiter,
   isFirstCustomerMessage,
   maybeAutoReply,
+  maybeAutoReplySafe,
 } = require('./whatsapp.inbound.autoreply');
 const { receiveInboundText } = require('./whatsapp.inbound.receive');
 
@@ -233,6 +234,39 @@ test('sends through sendWhatsapp and records the outbound reply', async () => {
   assert.deepEqual(sends, [{ to: '15551212', body: 'Open 9am to 9pm.' }]);
   assert.equal(recorded[0].providerMessageId, 'wamid.out.hours');
   assert.equal(recorded[0].body, 'Open 9am to 9pm.');
+});
+
+test('sends a retry reply when confirm handling throws', async () => {
+  const sends = [];
+  const reply = await maybeAutoReplySafe(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'confirm',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+    },
+    {
+      config: enabledConfig(),
+      rateLimiter: createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 }),
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: 'confirm' },
+      ],
+      handleOrderMessage: async () => {
+        throw new Error('order_item coerce');
+      },
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.retry' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+    },
+  );
+  assert.equal(reply.replied, true);
+  assert.equal(reply.kind, 'error');
+  assert.match(reply.body, /CONFIRM to try again/);
+  assert.deepEqual(sends, [{ to: '15551212', body: reply.body }]);
 });
 
 test('receiveInboundText replies only after a newly stored message', async () => {

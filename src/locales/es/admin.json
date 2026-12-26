@@ -1306,7 +1306,14 @@
       "JournalReversed": "Asiento revertido",
       "clock_in": "Entrada",
       "clock_out": "Salida",
-      "new_employee": "Nuevo empleado"
+      "new_employee": "Nuevo empleado",
+      "WhatsAppConversationStarted": "Conversación de WhatsApp iniciada",
+      "WhatsAppMessageReceived": "Mensaje de WhatsApp recibido",
+      "WhatsAppOrderPlaced": "Pedido de WhatsApp creado",
+      "WhatsAppOrderAccepted": "Pedido de WhatsApp aceptado",
+      "WhatsAppOrderReady": "Pedido de WhatsApp listo",
+      "WhatsAppOrderOutForDelivery": "Pedido de WhatsApp en camino",
+      "WhatsAppOrderCancelled": "Pedido de WhatsApp cancelado"
     },
     "action": "Acción",
     "channels": "Canales",

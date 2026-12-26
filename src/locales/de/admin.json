@@ -1306,7 +1306,14 @@
       "JournalReversed": "Journal storniert",
       "clock_in": "Kommen",
       "clock_out": "Gehen",
-      "new_employee": "Neuer Mitarbeiter"
+      "new_employee": "Neuer Mitarbeiter",
+      "WhatsAppConversationStarted": "WhatsApp-Unterhaltung gestartet",
+      "WhatsAppMessageReceived": "WhatsApp-Nachricht empfangen",
+      "WhatsAppOrderPlaced": "WhatsApp-Bestellung aufgegeben",
+      "WhatsAppOrderAccepted": "WhatsApp-Bestellung angenommen",
+      "WhatsAppOrderReady": "WhatsApp-Bestellung fertig",
+      "WhatsAppOrderOutForDelivery": "WhatsApp-Bestellung unterwegs",
+      "WhatsAppOrderCancelled": "WhatsApp-Bestellung storniert"
     },
     "action": "Aktion",
     "channels": "Kanäle",

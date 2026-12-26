@@ -378,6 +378,8 @@ async function maybeAutoReply(result = {}, deps = {}) {
   };
 }
 
+const ORDER_RETRY = 'Sorry, I could not finish that just now. Reply CART to review, CONFIRM to try again, or HELP.';
+
 async function maybeAutoReplySafe(result = {}, deps = {}) {
   try {
     return await maybeAutoReply(result, deps);
@@ -386,7 +388,45 @@ async function maybeAutoReplySafe(result = {}, deps = {}) {
       phone: result && result.phone,
       error: err.message,
     });
-    return { replied: false, reason: 'error', error: err.message };
+    try {
+      if (!result || result.stored !== true) {
+        return { replied: false, reason: 'error', error: err.message };
+      }
+      const getConfig = deps.getChannelTransportConfig || getChannelTransportConfig;
+      const config = deps.config || result.config || await getConfig('whatsapp');
+      const phone = normalizeWhatsappPhone(result.phone || (result.conversation && result.conversation.phone));
+      if (!config || !config.inboundEnabled || !phone || isOwnNumber(phone, config)) {
+        return { replied: false, reason: 'error', error: err.message };
+      }
+      const send = deps.sendWhatsapp || sendWhatsapp;
+      const sent = await send({ to: phone, body: ORDER_RETRY });
+      const record = deps.recordOutboundMessage || recordOutboundMessage;
+      try {
+        await record({
+          phone,
+          body: ORDER_RETRY,
+          providerMessageId: sent && sent.sid ? sent.sid : undefined,
+        }, deps.db);
+      } catch (storeErr) {
+        logger.warn('notifications.whatsapp.autoreply', 'Retry reply sent but was not stored', {
+          phone,
+          error: storeErr.message,
+        });
+      }
+      return {
+        replied: true,
+        kind: 'error',
+        body: ORDER_RETRY,
+        sid: sent && sent.sid ? sent.sid : null,
+        error: err.message,
+      };
+    } catch (replyErr) {
+      logger.warn('notifications.whatsapp.autoreply', 'Auto-reply failed and retry reply was not sent', {
+        phone: result && result.phone,
+        error: replyErr.message,
+      });
+      return { replied: false, reason: 'error', error: err.message };
+    }
   }
 }
 

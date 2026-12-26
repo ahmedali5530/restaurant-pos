@@ -27,6 +27,13 @@ export const AUTOMATION_EVENT_NAMES = [
   "clock_in",
   "clock_out",
   "new_employee",
+  "WhatsAppConversationStarted",
+  "WhatsAppMessageReceived",
+  "WhatsAppOrderPlaced",
+  "WhatsAppOrderAccepted",
+  "WhatsAppOrderReady",
+  "WhatsAppOrderOutForDelivery",
+  "WhatsAppOrderCancelled",
 ] as const;
 
 export type AutomationEventName = (typeof AUTOMATION_EVENT_NAMES)[number];

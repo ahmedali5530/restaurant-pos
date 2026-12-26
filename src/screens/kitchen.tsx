@@ -26,6 +26,7 @@ import {appPage, closingEnforcementAtom} from "@/store/jotai.ts";
 import {completeStages, recallStage} from "@/lib/kitchen/workflow.service.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {terminalSyncService} from "@/infrastructure/sync/sync-service.ts";
+import {ingestOpenRemoteOrders, ingestRemoteOrderFromSurreal} from "@/infrastructure/sync/ingest-remote-order.ts";
 import {useDatabase} from "@/hooks/useDatabase.ts";
 import {useTranslation} from "react-i18next";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
@@ -167,6 +168,8 @@ export const KitchenScreen = () => {
   const {t} = useTranslation(["kitchen", "toast"]);
   const {t: tNav} = useTranslation('navigation');
   const db = useDB();
+  const dbRef = useRef(db);
+  dbRef.current = db;
   const {isEffectivelyConnected} = useDatabase();
   const [enforcement] = useAtom(closingEnforcementAtom);
   const [page] = useAtom(appPage);
@@ -333,6 +336,7 @@ export const KitchenScreen = () => {
   // KDS reads Dexie (`orderItemKitchens` joined with items / orders); Surreal
   // live subscriptions below only wake the sync so other terminals' rows land.
   const loadKitchenRows = useCallback(async (kitchenId: string) => {
+    await ingestOpenRemoteOrders(dbRef.current);
     const rows = await posStore.getKitchenRowsHydrated(kitchenId, {
       sinceIso: getAppStartOfDay().toISO() ?? undefined,
     });
@@ -450,9 +454,20 @@ export const KitchenScreen = () => {
     const refresh = () => scheduleLoadOrders(kitchenId);
 
     // Surreal live = sync wake-up only; the refresh itself reads Dexie after pull.
-    const wake = (action: string) => {
+    const wake = (action: string, row?: any) => {
       if (action === 'CREATE' || action === 'UPDATE') {
-        void terminalSyncService.scheduleSynchronize().finally(refresh);
+        void (async () => {
+          const orderId = row?.id != null && String(row.id).startsWith('order:')
+            ? String(row.id)
+            : '';
+          if (orderId) {
+            await ingestRemoteOrderFromSurreal(dbRef.current, orderId);
+          } else {
+            await ingestOpenRemoteOrders(dbRef.current);
+          }
+          await terminalSyncService.scheduleSynchronize();
+          refresh();
+        })();
       }
     };
     try {

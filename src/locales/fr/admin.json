@@ -1306,7 +1306,14 @@
       "JournalReversed": "Écriture contrepassée",
       "clock_in": "Arrivée",
       "clock_out": "Départ",
-      "new_employee": "Nouvel employé"
+      "new_employee": "Nouvel employé",
+      "WhatsAppConversationStarted": "Conversation WhatsApp démarrée",
+      "WhatsAppMessageReceived": "Message WhatsApp reçu",
+      "WhatsAppOrderPlaced": "Commande WhatsApp passée",
+      "WhatsAppOrderAccepted": "Commande WhatsApp acceptée",
+      "WhatsAppOrderReady": "Commande WhatsApp prête",
+      "WhatsAppOrderOutForDelivery": "Commande WhatsApp en livraison",
+      "WhatsAppOrderCancelled": "Commande WhatsApp annulée"
     },
     "action": "Action",
     "channels": "Canaux",
