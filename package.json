@@ -65,7 +65,7 @@
     "openai": "^6.42.0",
     "patch-package": "^8.0.1",
     "path": "^0.12.7",
-    "pdfjs-dist": "^4.10.38",
+    "pdfjs-dist": "^6.5.438",
     "qs": "^6.16.1",
     "react": "^18.2.0",
     "react-aria-components": "^1.13.0",
