@@ -37,6 +37,11 @@ import type { AssistantDbClient } from "@/lib/ai/assistant-agent.ts";
 import { AiMarkdown } from "@/components/reports/ai/ai.markdown.tsx";
 import { fetchChannelConfig } from "@/lib/notifications/channel.client.ts";
 import { AUTOMATION_EVENT_NAMES } from "@/lib/notifications/automation-events.ts";
+import {
+  AUTOMATION_LIVE_KINDS,
+  DEFAULT_LIVE_THRESHOLD,
+  DEFAULT_LIVE_WINDOW_MINUTES,
+} from "@/lib/notifications/automation-live.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
 
@@ -56,11 +61,14 @@ const optionSchema = yup.object({
 const validationSchema = yup.object({
   name: yup.string().required(i18n.t("validation:required")),
   enabled: yup.boolean(),
-  trigger_type: yup.string().oneOf(["schedule", "event"]).required(i18n.t("validation:required")),
+  trigger_type: yup.string().oneOf(["schedule", "event", "live"]).required(i18n.t("validation:required")),
   schedule_time: yup.string().nullable(),
   schedule_days: yup.array().of(optionSchema),
   event_name: optionSchema.nullable(),
   event_large_discount_only: yup.boolean(),
+  live_kind: optionSchema.nullable(),
+  live_threshold: yup.mixed().nullable(),
+  live_window_minutes: yup.mixed().nullable(),
   action: optionSchema.required(i18n.t("validation:required")),
   channels: yup.array().of(optionSchema).min(1, i18n.t("validation:required")),
   recipient_users: yup.array().of(optionSchema),
@@ -97,6 +105,9 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       schedule_days: [] as Option[],
       event_name: { label: t("automationRules.events.order_void"), value: "order_void" } as Option,
       event_large_discount_only: false,
+      live_kind: { label: t("automationRules.liveKinds.sync_conflicts"), value: "sync_conflicts" } as Option,
+      live_threshold: String(DEFAULT_LIVE_THRESHOLD),
+      live_window_minutes: String(DEFAULT_LIVE_WINDOW_MINUTES),
       action: { label: t("automationRules.actions.send_sales_snapshot"), value: "send_sales_snapshot" },
       channels: [{ label: t("automationRules.channelOptions.in_app"), value: "in_app" }] as Option[],
       recipient_users: [] as Option[],
@@ -111,7 +122,8 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
   const eventName = watch("event_name")?.value;
   const promptValue = String(watch("prompt") ?? "");
   const savedPrompt = isAutomationPromptAction(String(data?.action ?? "")) ? String(data?.prompt ?? "").trim() : "";
-  const promptNeedsCheck = triggerType !== "event"
+  const liveKind = watch("live_kind")?.value;
+  const promptNeedsCheck = triggerType === "schedule"
     && isAutomationPromptAction(String(actionValue ?? ""))
     && (
       !promptValue.trim()
@@ -138,7 +150,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
     reset({
       name: data.name,
       enabled: data.enabled !== false,
-      trigger_type: data.trigger_type === "event" ? "event" : "schedule",
+      trigger_type: data.trigger_type === "event" || data.trigger_type === "live" ? data.trigger_type : "schedule",
       schedule_time: data.schedule_time ?? "",
       schedule_days: (data.schedule_days ?? []).map((day) => ({
         label: t(`automationRules.days.${day}`, { defaultValue: day }),
@@ -149,6 +161,12 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
         value: data.event_name || "order_void",
       },
       event_large_discount_only: Boolean(data.event_large_discount_only),
+      live_kind: {
+        label: t(`automationRules.liveKinds.${data.live_kind || "sync_conflicts"}`, { defaultValue: data.live_kind || "sync_conflicts" }),
+        value: data.live_kind || "sync_conflicts",
+      },
+      live_threshold: String(data.live_threshold ?? DEFAULT_LIVE_THRESHOLD),
+      live_window_minutes: String(data.live_window_minutes ?? DEFAULT_LIVE_WINDOW_MINUTES),
       action: {
         label: t(`automationRules.actions.${data.action}`, { defaultValue: data.action }),
         value: data.action,
@@ -196,7 +214,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
   }, [checkedPrompt, promptValue]);
 
   useEffect(() => {
-    if (!open || triggerType !== "event") return;
+    if (!open || (triggerType !== "event" && triggerType !== "live")) return;
     setValue("action", { label: t("automationRules.actions.send_message"), value: "send_message" });
   }, [open, setValue, t, triggerType]);
 
@@ -240,9 +258,11 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       toast.error(t("automationRules.recipientsRequired"));
       return;
     }
-    const nextTrigger = values.trigger_type === "event" ? "event" : "schedule";
-    const nextAction = nextTrigger === "event" ? "send_message" : values.action?.value;
-    if (nextTrigger !== "event" && nextAction === "send_message" && !String(values.message ?? "").trim()) {
+    const nextTrigger = values.trigger_type === "event" || values.trigger_type === "live"
+      ? values.trigger_type
+      : "schedule";
+    const nextAction = nextTrigger === "schedule" ? values.action?.value : "send_message";
+    if (nextTrigger === "schedule" && nextAction === "send_message" && !String(values.message ?? "").trim()) {
       toast.error(t("automationRules.messageRequired"));
       return;
     }
@@ -272,7 +292,11 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       toast.error(t("automationRules.eventRequired"));
       return;
     }
-    if (nextTrigger !== "event" && isAutomationPromptAction(String(nextAction ?? ""))) {
+    if (nextTrigger === "live" && !AUTOMATION_LIVE_KINDS.includes(values.live_kind?.value)) {
+      toast.error(t("automationRules.liveKindRequired"));
+      return;
+    }
+    if (nextTrigger === "schedule" && isAutomationPromptAction(String(nextAction ?? ""))) {
       const prompt = String(values.prompt ?? "").trim();
       if (!prompt) {
         toast.error(t("automationRules.promptRequired"));
@@ -301,12 +325,15 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
       event_large_discount_only: nextTrigger === "event" && values.event_name?.value === "order_discount"
         ? Boolean(values.event_large_discount_only)
         : false,
+      live_kind: nextTrigger === "live" ? String(values.live_kind?.value ?? "") : null,
+      live_threshold: nextTrigger === "live" ? Number(values.live_threshold || DEFAULT_LIVE_THRESHOLD) : null,
+      live_window_minutes: nextTrigger === "live" ? Number(values.live_window_minutes || DEFAULT_LIVE_WINDOW_MINUTES) : null,
       action: nextAction,
       channels: splitValues(values.channels),
       recipient_users: recipientUsers,
       recipient_roles: recipientRoles,
       message: String(values.message ?? "").trim() || null,
-      prompt: nextTrigger === "event" ? null : (String(values.prompt ?? "").trim() || null),
+      prompt: nextTrigger === "schedule" ? (String(values.prompt ?? "").trim() || null) : null,
       updated_at: nowSurrealDateTime(),
     };
     try {
@@ -384,6 +411,14 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
                     label={t("automationRules.triggerEvent")}
                   />
                 </div>
+                <div>
+                  <Radio
+                    name="automation-trigger"
+                    checked={field.value === "live"}
+                    onChange={() => field.onChange("live")}
+                    label={t("automationRules.triggerLive")}
+                  />
+                </div>
               </div>
             )}
           />
@@ -448,7 +483,51 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
             <p className="text-sm text-muted">{t("automationRules.eventAutoMessage")}</p>
           </>
         )}
-        {triggerType !== "event" && (
+        {triggerType === "live" && (
+          <>
+            <div>
+              <label className="form-label">{t("automationRules.liveKind")}</label>
+              <Controller
+                name="live_kind"
+                control={control}
+                render={({ field }) => (
+                  <ReactSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    options={AUTOMATION_LIVE_KINDS.map((kind) => ({
+                      label: t(`automationRules.liveKinds.${kind}`),
+                      value: kind,
+                    }))}
+                  />
+                )}
+              />
+            </div>
+            {(liveKind === "sync_conflicts" || liveKind === "excessive_staff_actions") && (
+              <div>
+                <InputField
+                  name="live_window_minutes"
+                  control={control}
+                  type="number"
+                  label={t("automationRules.liveWindowMinutes")}
+                  error={errors?.live_window_minutes?.message as string}
+                />
+              </div>
+            )}
+            {liveKind === "excessive_staff_actions" && (
+              <div>
+                <InputField
+                  name="live_threshold"
+                  control={control}
+                  type="number"
+                  label={t("automationRules.liveThreshold")}
+                  error={errors?.live_threshold?.message as string}
+                />
+              </div>
+            )}
+            <p className="text-sm text-muted">{t("automationRules.liveAutoMessage")}</p>
+          </>
+        )}
+        {triggerType === "schedule" && (
           <div>
             <label className="form-label">{t("automationRules.action")}</label>
             <Controller
@@ -510,10 +589,10 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
             )}
           />
         </div>
-        {triggerType !== "event" && !isAutomationPromptAction(String(actionValue ?? "")) && (
+        {(triggerType === "live" || (triggerType === "schedule" && !isAutomationPromptAction(String(actionValue ?? "")))) && (
           <InputField name="message" control={control} label={t("automationRules.message")} error={errors?.message?.message as string}/>
         )}
-        {triggerType !== "event" && isAutomationPromptAction(String(actionValue ?? "")) && (
+        {triggerType === "schedule" && isAutomationPromptAction(String(actionValue ?? "")) && (
           <>
             <div>
               <label className="form-label">{t("automationRules.prompt")}</label>
@@ -552,7 +631,7 @@ export const AutomationRuleForm = ({ open, onClose, data }: Props) => {
             ) : null}
           </>
         )}
-        <Button type="submit" variant="primary" disabled={triggerType !== "event" && (!promptReady || checkingPrompt)}>
+        <Button type="submit" variant="primary" disabled={triggerType === "schedule" && (!promptReady || checkingPrompt)}>
           {t("common:actions.save")}
         </Button>
       </form>

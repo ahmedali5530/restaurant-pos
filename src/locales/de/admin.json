@@ -1363,7 +1363,20 @@
     "promptWritePreview": "{{tool}} mit {{count}} Datensatz/Datensätzen vorgeschlagen. Nichts wird gespeichert, bis ein Empfänger bestätigt.",
     "smtpRequired": "E-Mail ist nicht konfiguriert",
     "smsRequired": "SMS ist nicht konfiguriert",
-    "whatsappRequired": "WhatsApp ist nicht konfiguriert"
+    "whatsappRequired": "WhatsApp ist nicht konfiguriert",
+    "triggerLive": "Live",
+    "liveKind": "Überwachen",
+    "liveKindRequired": "Wählen Sie, was diese Live-Regel überwachen soll",
+    "liveThreshold": "Aktionsschwelle",
+    "liveWindowMinutes": "Zeitraum (Minuten)",
+    "liveAutoMessage": "Live-Regeln prüfen fortlaufend, solange sie aktiv sind. Befunde werden automatisch gesendet. Einkaufs- und Verfügbarkeitsänderungen bleiben im Posteingang, bis ein Empfänger bestätigt.",
+    "liveKinds": {
+      "sync_conflicts": "Sync-Konflikte",
+      "purchase_reorder": "Artikel zum Einkauf",
+      "stock_availability": "Gerichtverfügbarkeit nach Bestand",
+      "excessive_staff_actions": "Übermäßige Stornos, Rabatte oder Erstattungen",
+      "anomaly_detection": "Sicherheitsanomalien"
+    }
   },
   "menuDesigner": {
     "title": "Menüdesigner",

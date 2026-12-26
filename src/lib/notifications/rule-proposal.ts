@@ -9,6 +9,7 @@ import {
   userMatchesRecipientToken,
 } from "@/lib/notifications/rule-recipients.ts";
 import {AUTOMATION_EVENT_LIST, AUTOMATION_EVENT_NAME_SET} from "@/lib/notifications/automation-events.ts";
+import {AUTOMATION_LIVE_KIND_SET, AUTOMATION_LIVE_KINDS} from "@/lib/notifications/automation-live.ts";
 
 const splitList = (value: unknown): string[] => {
   if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean);
@@ -80,10 +81,10 @@ export async function annotateAutomationRuleProposal(
     }
 
     const triggerType = String(record.values.trigger_type ?? "schedule").trim() || "schedule";
-    const action = triggerType === "event"
+    const action = triggerType === "event" || triggerType === "live"
       ? "send_message"
       : String(record.values.action ?? "").trim();
-    if (triggerType !== "event" && !action) {
+    if (triggerType === "schedule" && !action) {
       record.issues.push({
         field: "action",
         code: "required",
@@ -100,12 +101,12 @@ export async function annotateAutomationRuleProposal(
       });
     }
 
-    if (!["schedule", "event"].includes(triggerType)) {
+    if (!["schedule", "event", "live"].includes(triggerType)) {
       record.issues.push({
         field: "trigger_type",
         code: "cross_field",
         severity: "error",
-        message: "trigger_type must be schedule or event",
+        message: "trigger_type must be schedule, event, or live",
       });
     }
     const scheduleTime = String(record.values.schedule_time ?? "").trim();
@@ -134,6 +135,15 @@ export async function annotateAutomationRuleProposal(
         message: `event_name must be one of: ${AUTOMATION_EVENT_LIST}`,
       });
     }
+    const liveKind = String(record.values.live_kind ?? "").trim();
+    if (triggerType === "live" && !AUTOMATION_LIVE_KIND_SET.has(liveKind)) {
+      record.issues.push({
+        field: "live_kind",
+        code: "required",
+        severity: "error",
+        message: `live_kind must be one of: ${AUTOMATION_LIVE_KINDS.join(", ")}`,
+      });
+    }
     const largeOnly = record.values.event_large_discount_only;
     const largeOnlyOn = largeOnly === true || largeOnly === "true" || largeOnly === "1" || largeOnly === "yes";
     if (largeOnlyOn && eventName !== "order_discount") {
@@ -152,7 +162,7 @@ export async function annotateAutomationRuleProposal(
         message: "prompt is required for run_prompt or propose_write",
       });
     }
-    if (triggerType !== "event" && action === "send_message" && !String(record.values.message ?? "").trim()) {
+    if (triggerType === "schedule" && action === "send_message" && !String(record.values.message ?? "").trim()) {
       record.issues.push({
         field: "message",
         code: "required",

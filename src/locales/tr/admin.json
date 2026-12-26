@@ -1363,7 +1363,20 @@
     "promptWritePreview": "{{tool}} için {{count}} kayıt önerildi. Bir alıcı onaylayana kadar hiçbir şey kaydedilmez.",
     "smtpRequired": "E-posta yapılandırılmadı",
     "smsRequired": "SMS yapılandırılmadı",
-    "whatsappRequired": "WhatsApp yapılandırılmadı"
+    "whatsappRequired": "WhatsApp yapılandırılmadı",
+    "triggerLive": "Canlı",
+    "liveKind": "İzle",
+    "liveKindRequired": "Bu canlı kuralın neyi izleyeceğini seçin",
+    "liveThreshold": "İşlem eşiği",
+    "liveWindowMinutes": "Geriye bakış (dakika)",
+    "liveAutoMessage": "Canlı kurallar açıkken sürekli kontrol eder. Bulgular otomatik gönderilir. Satın alma ve müsaitlik değişiklikleri bir alıcı onaylayana kadar gelen kutusunda kalır.",
+    "liveKinds": {
+      "sync_conflicts": "Senkronizasyon çakışmaları",
+      "purchase_reorder": "Satın alınacak ürünler",
+      "stock_availability": "Stoka göre yemek müsaitliği",
+      "excessive_staff_actions": "Aşırı iptal, indirim veya iade",
+      "anomaly_detection": "Güvenlik anomalileri"
+    }
   },
   "menuDesigner": {
     "title": "Menü tasarımcısı",

@@ -205,6 +205,7 @@ const MIGRATION_PLAN = [
     id: '2026_12_26_kra_unset_legacy_dish_fields',
     backfill: 'backfill-kra-unset-legacy-dish-fields.cjs',
   },
+  { id: '2026_12_26_automation_live_rules', file: '2026_12_26_automation_live_rules.surql' },
 ];
 
 const rows = (result) => {

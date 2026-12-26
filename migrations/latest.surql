@@ -3296,6 +3296,9 @@ DEFINE FIELD schedule_time ON automation_rule TYPE none | string | null PERMISSI
 DEFINE FIELD schedule_days ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
 DEFINE FIELD event_name ON automation_rule TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD event_large_discount_only ON automation_rule TYPE none | bool | null PERMISSIONS FULL;
+DEFINE FIELD live_kind ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD live_threshold ON automation_rule TYPE none | number | null PERMISSIONS FULL;
+DEFINE FIELD live_window_minutes ON automation_rule TYPE none | number | null PERMISSIONS FULL;
 DEFINE FIELD last_run_key ON automation_rule TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD action ON automation_rule TYPE string PERMISSIONS FULL;
 DEFINE FIELD channels ON automation_rule TYPE array<string> PERMISSIONS FULL;

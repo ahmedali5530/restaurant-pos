@@ -1363,7 +1363,20 @@
     "promptWritePreview": "Proposto {{tool}} con {{count}} record. Nulla viene salvato finché un destinatario non conferma.",
     "smtpRequired": "L’email non è configurata",
     "smsRequired": "SMS non è configurato",
-    "whatsappRequired": "WhatsApp non è configurato"
+    "whatsappRequired": "WhatsApp non è configurato",
+    "triggerLive": "Live",
+    "liveKind": "Controlla",
+    "liveKindRequired": "Seleziona cosa deve controllare questa regola live",
+    "liveThreshold": "Soglia azioni",
+    "liveWindowMinutes": "Finestra (minuti)",
+    "liveAutoMessage": "Le regole live controllano in continuo finché sono attive. I risultati vengono inviati automaticamente. Acquisti e cambi di disponibilità restano nella casella finché un destinatario conferma.",
+    "liveKinds": {
+      "sync_conflicts": "Conflitti di sincronizzazione",
+      "purchase_reorder": "Articoli da acquistare",
+      "stock_availability": "Disponibilità piatti in base alle scorte",
+      "excessive_staff_actions": "Annullamenti, sconti o rimborsi eccessivi",
+      "anomaly_detection": "Anomalie di sicurezza"
+    }
   },
   "menuDesigner": {
     "title": "Designer del menu",

@@ -1363,7 +1363,20 @@
     "promptWritePreview": "{{tool}} voorgesteld met {{count}} record(s). Er wordt niets opgeslagen tot een ontvanger bevestigt.",
     "smtpRequired": "E-mail is niet geconfigureerd",
     "smsRequired": "SMS is niet geconfigureerd",
-    "whatsappRequired": "WhatsApp is niet geconfigureerd"
+    "whatsappRequired": "WhatsApp is niet geconfigureerd",
+    "triggerLive": "Live",
+    "liveKind": "Bewaken",
+    "liveKindRequired": "Kies wat deze live-regel moet bewaken",
+    "liveThreshold": "Actiedrempel",
+    "liveWindowMinutes": "Terugkijkperiode (minuten)",
+    "liveAutoMessage": "Live-regels controleren continu zolang ze aan staan. Bevindingen worden automatisch verzonden. Inkoop- en beschikbaarheids­wijzigingen blijven in de inbox tot een ontvanger bevestigt.",
+    "liveKinds": {
+      "sync_conflicts": "Synchronisatieconflicten",
+      "purchase_reorder": "Artikelen om in te kopen",
+      "stock_availability": "Beschikbaarheid van gerechten op voorraad",
+      "excessive_staff_actions": "Buitensporige annuleringen, kortingen of terugbetalingen",
+      "anomaly_detection": "Beveiligingsanomalieën"
+    }
   },
   "menuDesigner": {
     "title": "Menu-ontwerper",

@@ -1363,7 +1363,20 @@
     "promptWritePreview": "Se propuso {{tool}} con {{count}} registro(s). No se guarda nada hasta que un destinatario confirme.",
     "smtpRequired": "El correo no está configurado",
     "smsRequired": "SMS no está configurado",
-    "whatsappRequired": "WhatsApp no está configurado"
+    "whatsappRequired": "WhatsApp no está configurado",
+    "triggerLive": "En vivo",
+    "liveKind": "Vigilar",
+    "liveKindRequired": "Seleccione qué debe vigilar esta regla en vivo",
+    "liveThreshold": "Umbral de acciones",
+    "liveWindowMinutes": "Ventana (minutos)",
+    "liveAutoMessage": "Las reglas en vivo comprueban de forma continua mientras están activas. Los hallazgos se envían automáticamente. Los cambios de compra y disponibilidad quedan en la bandeja hasta que un destinatario confirme.",
+    "liveKinds": {
+      "sync_conflicts": "Conflictos de sincronización",
+      "purchase_reorder": "Artículos para comprar",
+      "stock_availability": "Disponibilidad de platos según stock",
+      "excessive_staff_actions": "Anulaciones, descuentos o reembolsos excesivos",
+      "anomaly_detection": "Anomalías de seguridad"
+    }
   },
   "menuDesigner": {
     "title": "Diseñador de menú",

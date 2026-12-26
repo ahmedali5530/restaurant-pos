@@ -16,6 +16,7 @@ export const RELEASES: ReleaseNotes[] = [
       'Automation rules can subscribe to WhatsApp events: a new conversation, an inbound message, a WhatsApp order, and accepted, ready, out-for-delivery, or cancelled progress.',
       'Dishes that still stored old KRA fiscal fields can be saved again after those leftover values are cleared.',
       'Opening a protected Manage page asks for manager approval again when you move to another page or come back, instead of staying unlocked after the first PIN.',
+      'Automation rules can stay live: if a live rule is enabled, the system keeps watching sync conflicts, reorder levels, recipe stock, excessive voids/discounts/refunds, and security anomalies, then notifies the chosen channels. Purchase and dish-availability changes still wait in the inbox until someone confirms.',
     ],
   },
   {

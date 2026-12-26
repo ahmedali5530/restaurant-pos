@@ -1363,7 +1363,20 @@
     "promptWritePreview": "{{tool}} proposto com {{count}} registro(s). Nada é salvo até um destinatário confirmar.",
     "smtpRequired": "O e-mail não está configurado",
     "smsRequired": "SMS não está configurado",
-    "whatsappRequired": "WhatsApp não está configurado"
+    "whatsappRequired": "WhatsApp não está configurado",
+    "triggerLive": "Ao vivo",
+    "liveKind": "Monitorar",
+    "liveKindRequired": "Selecione o que esta regra ao vivo deve monitorar",
+    "liveThreshold": "Limite de ações",
+    "liveWindowMinutes": "Janela (minutos)",
+    "liveAutoMessage": "Regras ao vivo verificam continuamente enquanto estão ativas. Os achados são enviados automaticamente. Compras e mudanças de disponibilidade ficam na caixa de entrada até um destinatário confirmar.",
+    "liveKinds": {
+      "sync_conflicts": "Conflitos de sincronização",
+      "purchase_reorder": "Itens para comprar",
+      "stock_availability": "Disponibilidade de pratos pelo estoque",
+      "excessive_staff_actions": "Cancelamentos, descontos ou reembolsos excessivos",
+      "anomaly_detection": "Anomalias de segurança"
+    }
   },
   "menuDesigner": {
     "title": "Designer de cardápio",

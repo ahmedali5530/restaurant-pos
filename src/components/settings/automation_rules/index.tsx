@@ -37,9 +37,12 @@ export const AdminAutomationRules = () => {
     }),
     columnHelper.accessor("trigger_type", {
       header: t("automationRules.trigger"),
-      cell: (info) => info.getValue() === "event"
-        ? t("automationRules.triggerEvent")
-        : t("automationRules.triggerSchedule"),
+      cell: (info) => {
+        const trigger = info.getValue();
+        if (trigger === "event") return t("automationRules.triggerEvent");
+        if (trigger === "live") return t("automationRules.triggerLive");
+        return t("automationRules.triggerSchedule");
+      },
     }),
     columnHelper.accessor("schedule_time", {
       header: t("automationRules.when"),
@@ -50,6 +53,9 @@ export const AdminAutomationRules = () => {
           return row.event_name === "order_discount" && row.event_large_discount_only
             ? `${eventLabel} · ${t("automationRules.largeDiscountOnly")}`
             : eventLabel;
+        }
+        if (row.trigger_type === "live") {
+          return t(`automationRules.liveKinds.${row.live_kind}`, { defaultValue: row.live_kind || t("automationRules.triggerLive") });
         }
         return info.getValue() || "-";
       },
