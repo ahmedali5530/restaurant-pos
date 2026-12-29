@@ -7,6 +7,13 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-27',
+    title: 'Database export without the Surreal CLI',
+    items: [
+      'Settings → Database backup can export and restore the full database even when the gateway image does not include the Surreal CLI binary.',
+    ],
+  },
+  {
     date: '2026-12-26',
     title: 'Delivery and takeaway tickets on Orders',
     items: [

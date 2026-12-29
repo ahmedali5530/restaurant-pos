@@ -11,7 +11,9 @@ const {
   hasDatabaseBackupAccess,
   surrealHttpEndpoint,
   maxUploadBytes,
+  resolveSurrealBin,
 } = require('./backup.helpers');
+const { exportDatabaseHttp, importDatabaseHttp } = require('./backup.http');
 
 const router = express.Router();
 
@@ -26,7 +28,7 @@ function surrealCliConfig() {
   // Remote WS export against SurrealKV returns "Backups are not supported".
   // Always use HTTP for CLI export/import.
   return {
-    bin: process.env.SURREAL_BIN || '/surreal',
+    bin: resolveSurrealBin(),
     endpoint: surrealHttpEndpoint(),
     user,
     pass,
@@ -109,7 +111,21 @@ function spawnSurreal(command, filePath) {
   return child;
 }
 
-function runSurrealToFile(command, filePath) {
+async function runBackupCommand(command, filePath) {
+  try {
+    if (command === 'export') {
+      await exportDatabaseHttp(filePath);
+      return;
+    }
+    await importDatabaseHttp(filePath);
+    return;
+  } catch (httpError) {
+    console.error(`database ${command} HTTP failed, trying Surreal CLI:`, httpError.message);
+  }
+  await runSurrealCliToFile(command, filePath);
+}
+
+function runSurrealCliToFile(command, filePath) {
   return new Promise((resolve, reject) => {
     const child = spawnSurreal(command, filePath);
     let stderr = '';
@@ -118,6 +134,14 @@ function runSurrealToFile(command, filePath) {
       if (stderr.length > 8000) stderr = stderr.slice(-8000);
     });
     child.on('error', (err) => {
+      if (err && err.code === 'ENOENT') {
+        const missing = new Error(
+          `Surreal CLI was not found (${resolveSurrealBin()}). Database backup uses HTTP export when the CLI is missing; rebuild the gateway image if you need the CLI fallback.`,
+        );
+        missing.status = 500;
+        reject(missing);
+        return;
+      }
       reject(err);
     });
     child.on('close', (code) => {
@@ -146,7 +170,7 @@ router.get('/database', requireDatabaseBackupAccess, async (req, res) => {
   );
 
   try {
-    await runSurrealToFile('export', tmp);
+    await runBackupCommand('export', tmp);
 
     const stat = await fs.promises.stat(tmp);
     if (!stat.size) {
@@ -222,7 +246,7 @@ router.post('/database', requireDatabaseBackupAccess, async (req, res) => {
       throw err;
     }
 
-    await runSurrealToFile('import', tmp);
+    await runBackupCommand('import', tmp);
     return res.json({ ok: true, bytes: size });
   } catch (err) {
     console.error('database restore failed:', err.message);

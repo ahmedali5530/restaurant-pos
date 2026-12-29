@@ -29,8 +29,22 @@ function maxUploadBytes(env = process.env) {
   return 512 * 1024 * 1024;
 }
 
+function resolveSurrealBin(env = process.env, existsSync = require('fs').existsSync) {
+  const candidates = [
+    env.SURREAL_BIN,
+    '/surreal',
+    '/usr/local/bin/surreal',
+    '/usr/bin/surreal',
+  ].map((value) => String(value || '').trim()).filter(Boolean);
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) return candidate;
+  }
+  return String(env.SURREAL_BIN || '').trim() || 'surreal';
+}
+
 module.exports = {
   hasDatabaseBackupAccess,
   surrealHttpEndpoint,
   maxUploadBytes,
+  resolveSurrealBin,
 };

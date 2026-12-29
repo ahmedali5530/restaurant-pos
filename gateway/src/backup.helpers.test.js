@@ -6,6 +6,7 @@ const {
   hasDatabaseBackupAccess,
   surrealHttpEndpoint,
   maxUploadBytes,
+  resolveSurrealBin,
 } = require('./backup.helpers');
 
 describe('hasDatabaseBackupAccess', () => {
@@ -46,6 +47,22 @@ describe('surrealHttpEndpoint', () => {
         SURREAL_URL: 'ws://ignored:8000/rpc',
       }),
       'http://db:9000',
+    );
+  });
+});
+
+describe('resolveSurrealBin', () => {
+  it('prefers SURREAL_BIN when that path exists', () => {
+    assert.equal(
+      resolveSurrealBin({ SURREAL_BIN: '/opt/surreal' }, (candidate) => candidate === '/opt/surreal'),
+      '/opt/surreal',
+    );
+  });
+
+  it('falls back to /surreal when the configured path is missing', () => {
+    assert.equal(
+      resolveSurrealBin({ SURREAL_BIN: '/missing/surreal' }, (candidate) => candidate === '/surreal'),
+      '/surreal',
     );
   });
 });
