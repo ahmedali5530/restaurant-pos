@@ -361,6 +361,8 @@
     "writeBlocked": "Cette proposition contient des erreurs et ne peut pas être appliquée",
     "writeCancelled": "Proposition abandonnée",
     "writeLoading": "Chargement de la proposition…",
-    "writeCancel": "Annuler"
+    "writeCancel": "Annuler",
+    "userRequired": "Connectez-vous pour confirmer ce changement",
+    "writeFailed": "Cette proposition n’a pas pu être appliquée"
   }
 }

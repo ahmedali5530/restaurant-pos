@@ -361,6 +361,8 @@
     "writeBlocked": "Questa proposta contiene errori e non può essere applicata",
     "writeCancelled": "Proposta scartata",
     "writeLoading": "Caricamento proposta…",
-    "writeCancel": "Annulla"
+    "writeCancel": "Annulla",
+    "userRequired": "Accedi per confermare questa modifica",
+    "writeFailed": "Impossibile applicare questa proposta"
   }
 }

@@ -361,6 +361,8 @@
     "writeBlocked": "Dieser Vorschlag enthält Fehler und kann nicht angewendet werden",
     "writeCancelled": "Vorschlag verworfen",
     "writeLoading": "Vorschlag wird geladen…",
-    "writeCancel": "Abbrechen"
+    "writeCancel": "Abbrechen",
+    "userRequired": "Melden Sie sich an, um diese Änderung zu bestätigen",
+    "writeFailed": "Dieser Vorschlag konnte nicht angewendet werden"
   }
 }

@@ -72,10 +72,11 @@ export const AdminAutomationRules = () => {
       enableColumnFilter: false,
       cell: (info) => {
         const id = recordIdToString(info.row.original.id);
-        const isEventRule = info.row.original.trigger_type === "event";
+        const triggerType = info.row.original.trigger_type;
+        const canRunNow = triggerType !== "event" && triggerType !== "live";
         return (
           <div className="flex gap-3 items-center">
-            {!isEventRule && (
+            {canRunNow && (
               <IconTooltipButton
                 label={t("automationRules.runNow")}
                 variant="success"

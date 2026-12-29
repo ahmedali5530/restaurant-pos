@@ -361,6 +361,8 @@
     "writeBlocked": "This proposal has errors and cannot be applied",
     "writeCancelled": "Proposal discarded",
     "writeLoading": "Loading proposal…",
-    "writeCancel": "Cancel"
+    "writeCancel": "Cancel",
+    "userRequired": "Sign in to confirm this change",
+    "writeFailed": "This proposal could not be applied"
   }
 }

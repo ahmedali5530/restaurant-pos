@@ -117,6 +117,7 @@ export function InboxToolbarButton() {
           onArchiveRead={inbox.archiveRead}
           canAcknowledge={canAcknowledge}
           allowedModules={allowedModules}
+          userId={user?.id ? recordIdToString(user.id) : undefined}
           onProposalChanged={async () => {
             await inbox.refreshList();
             await inbox.refreshCount();
@@ -145,6 +146,7 @@ function InboxSidebar({
   onProposalChanged,
   canAcknowledge,
   allowedModules,
+  userId,
 }: {
   items: UserNotification[];
   loading: boolean;
@@ -158,6 +160,7 @@ function InboxSidebar({
   onProposalChanged: () => Promise<void>;
   canAcknowledge: boolean;
   allowedModules: string[];
+  userId?: string;
 }) {
   const {t} = useTranslation(["common", "admin"]);
   const [group, setGroup] = useState<InboxGroup>("all");
@@ -247,6 +250,7 @@ function InboxSidebar({
                 item={item}
                 canAcknowledge={canAcknowledge}
                 allowedModules={allowedModules}
+                userId={userId}
                 onMarkRead={onMarkRead}
                 onArchive={onArchive}
                 onAcknowledged={onAcknowledged}
@@ -264,6 +268,7 @@ function InboxRow({
   item,
   canAcknowledge,
   allowedModules,
+  userId,
   onMarkRead,
   onArchive,
   onAcknowledged,
@@ -272,6 +277,7 @@ function InboxRow({
   item: UserNotification;
   canAcknowledge: boolean;
   allowedModules: string[];
+  userId?: string;
   onMarkRead: (id: string) => Promise<void>;
   onArchive: (id: string) => Promise<void>;
   onAcknowledged: (alertId: string) => Promise<void>;
@@ -306,6 +312,7 @@ function InboxRow({
         t,
         item,
         allowedModules,
+        userId,
       });
       toast.success(summary);
       await onProposalChanged();

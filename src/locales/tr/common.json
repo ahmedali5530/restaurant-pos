@@ -361,6 +361,8 @@
     "writeBlocked": "Bu öneride hatalar var ve uygulanamaz",
     "writeCancelled": "Öneri iptal edildi",
     "writeLoading": "Öneri yükleniyor…",
-    "writeCancel": "İptal"
+    "writeCancel": "İptal",
+    "userRequired": "Bu değişikliği onaylamak için oturum açın",
+    "writeFailed": "Bu öneri uygulanamadı"
   }
 }

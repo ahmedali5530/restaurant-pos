@@ -361,6 +361,8 @@
     "writeBlocked": "يحتوي هذا الاقتراح على أخطاء ولا يمكن تطبيقه",
     "writeCancelled": "تم تجاهل الاقتراح",
     "writeLoading": "جارٍ تحميل الاقتراح…",
-    "writeCancel": "إلغاء"
+    "writeCancel": "إلغاء",
+    "userRequired": "سجّل الدخول لتأكيد هذا التغيير",
+    "writeFailed": "تعذر تطبيق هذا الاقتراح"
   }
 }

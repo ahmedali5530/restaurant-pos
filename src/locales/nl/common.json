@@ -361,6 +361,8 @@
     "writeBlocked": "Dit voorstel bevat fouten en kan niet worden toegepast",
     "writeCancelled": "Voorstel verwijderd",
     "writeLoading": "Voorstel laden…",
-    "writeCancel": "Annuleren"
+    "writeCancel": "Annuleren",
+    "userRequired": "Meld u aan om deze wijziging te bevestigen",
+    "writeFailed": "Dit voorstel kon niet worden toegepast"
   }
 }

@@ -56,6 +56,7 @@ export async function confirmInboxWriteProposal(options: {
   t: TFunc;
   item: UserNotification;
   allowedModules: string[];
+  userId?: string;
 }): Promise<string> {
   const payload = readInboxWritePayload(options.item);
   if (!payload) {
@@ -66,13 +67,26 @@ export async function confirmInboxWriteProposal(options: {
       defaultValue: "You do not have permission to confirm this change",
     }));
   }
+  const userId = String(options.userId ?? "").trim();
+  if (!userId) {
+    throw new Error(options.t("common:inbox.userRequired", {
+      defaultValue: "Sign in to confirm this change",
+    }));
+  }
   const proposal = await rebuildInboxWriteProposal(options.db, options.t, options.item);
   if (proposal.hasBlockingErrors) {
     throw new Error(options.t("common:inbox.writeBlocked", {
       defaultValue: "This proposal has errors and cannot be applied",
     }));
   }
-  const summary = await commitWriteProposal(options.db, options.t, proposal);
+  const summary = await commitWriteProposal(options.db, options.t, proposal, {
+    context: {userId, user: {id: userId}},
+  });
+  if (summary.imported === 0 && summary.failed > 0) {
+    throw new Error(summary.errors[0]?.message || options.t("common:inbox.writeFailed", {
+      defaultValue: "This proposal could not be applied",
+    }));
+  }
   await options.db.query(
     `UPDATE $id SET payload = $payload, read_at = $read_at`,
     {

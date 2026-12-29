@@ -345,7 +345,7 @@ export const AI_MANAGE_READ_TOOLS: OpenAIToolDefinition[] = [
       name: "list_automation_rules",
       description:
         "List saved automation rules (name, trigger, schedule, event, or live, action, channels, recipients, prompt). "
-        + "Rules are confirm-to-save; the always-on worker delivers them and Run now is a manual override. "
+        + "Rules are confirm-to-save; the always-on worker delivers them. Run now is a manual override for schedule rules. Event and live rules deliver automatically. "
         + "Live rules stay always-on and keep writes gated in the inbox until a recipient confirms. "
         + "run_prompt is a read-only Kashif prompt that must be checked before save when it is new or changed."
         + ID_NOTE,

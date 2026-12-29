@@ -7,6 +7,14 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-29',
+    title: 'Live automation rules stay always-on',
+    items: [
+      'Live automation rules no longer show Run now. They keep watching while enabled and deliver when a finding appears.',
+      'Confirming a live purchase proposal now saves the draft purchases as the signed-in user.',
+    ],
+  },
+  {
     date: '2026-12-27',
     title: 'Database export without the Surreal CLI',
     items: [
