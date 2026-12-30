@@ -88,7 +88,8 @@
     "laborTrend": "İşgücü trendi",
     "laborForecast": "İşgücü tahmini",
     "laborDashboard": "İşgücü paneli",
-    "purchaseOrder": "Satın Alma Siparişi"
+    "purchaseOrder": "Satın Alma Siparişi",
+    "customerAnalytics": "Müşteri analitiği"
   },
   "titles": {
     "aiReport": "AI Raporu",
@@ -160,7 +161,8 @@
     "laborTrend": "İşgücü trendi",
     "laborForecast": "İşgücü tahmini",
     "laborDashboard": "İşgücü paneli",
-    "purchaseOrder": "Satın Alma Siparişi Raporu"
+    "purchaseOrder": "Satın Alma Siparişi Raporu",
+    "customerAnalytics": "Müşteri analitiği"
   },
   "weekdays": {
     "1": "Pzt",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "Şubeye göre",
     "taxPercent": "Vergi yüzdesi",
     "paymentTypes": "Ödeme türleri",
-    "allLocations": "Tüm lokasyonlar"
+    "allLocations": "Tüm lokasyonlar",
+    "customerSearch": "Müşteri",
+    "customerSearchPlaceholder": "Ad, telefon veya kart"
   },
   "datePresets": {
     "today": "Bugün",
@@ -301,7 +305,8 @@
     "sessions": "Oturumlar yükleniyor...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "İndirim raporu yükleniyor…",
-    "purchaseOrder": "Satın alma siparişi raporu yükleniyor…"
+    "purchaseOrder": "Satın alma siparişi raporu yükleniyor…",
+    "customerAnalytics": "Müşteri analitiği yükleniyor…"
   },
   "errors": {
     "unableToLoad": "Rapor yüklenemedi",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Müşteri",
+    "phone": "Telefon"
   },
   "labels": {
     "modifiers": "Değiştiriciler",
@@ -863,5 +870,19 @@
     "downloadCsv": "CSV indir",
     "collapse": "Daralt",
     "expand": "Genişlet"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Bağlı müşteriler",
+    "linkedOrders": "Bağlı siparişler",
+    "linkedSales": "Bağlı satışlar",
+    "unattached": "Müşterisiz siparişler",
+    "relatedReports": "Sipariş türüne göre satışlar Satış Özeti’nde kalır. Restoran genelinde en çok satan yemekler Ürün Karması Özeti’nde kalır.",
+    "orders": "Siparişler",
+    "frequency": "Sıklık",
+    "sales": "Satış",
+    "averageTicket": "Ortalama fiş",
+    "lastOrder": "Son sipariş",
+    "topDish": "En çok alınan yemek",
+    "per30Days": "{{count}} / 30 gün"
   }
 }

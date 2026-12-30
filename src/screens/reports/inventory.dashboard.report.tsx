@@ -237,7 +237,7 @@ const DataTable = ({
 }) => {
   const {t} = useTranslation("reports");
   const colorMap: Record<string, {bg: string; icon: string; badge: string; badgeText: string}> = {
-    primary: {bg: "bg-primary-100", icon: "text-primary-600", badge: "bg-primary-100", badgeText: "text-primary"},
+    primary: {bg: "bg-primary-100", icon: "text-primary", badge: "bg-primary-100", badgeText: "text-primary"},
     success: {bg: "bg-success-100", icon: "text-success-600", badge: "bg-success-100", badgeText: "text-success-500"},
     warning: {bg: "bg-warning-100", icon: "text-warning-600", badge: "bg-warning-100", badgeText: "text-warning"},
     danger: {bg: "bg-danger-100", icon: "text-danger-600", badge: "bg-danger-100", badgeText: "text-danger-500"},
@@ -684,8 +684,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(totals?.purchaseValue ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.purchaseReturns")}
@@ -732,8 +732,8 @@ export const InventoryDashboardReport = () => {
               value={formatInventoryNumber(totals?.productionOutputQty ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.buffetConsumption")}
@@ -777,8 +777,8 @@ export const InventoryDashboardReport = () => {
               value={formatInventoryNumber(reconciliationKpis.reconciliationCount)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.kitchenReconciliationVerified")}
@@ -825,8 +825,8 @@ export const InventoryDashboardReport = () => {
               value={formatInventoryNumber(compare?.totals.consumedQty ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.netVarianceIssuedConsumed")}
@@ -896,8 +896,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(today?.netSales ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.todayOrders")}
@@ -928,8 +928,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(today?.purchaseValue ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.todayWaste")}
@@ -998,8 +998,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(needed?.totalProjectedNeedCost ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.shortfallCost")}
@@ -1077,7 +1077,7 @@ export const InventoryDashboardReport = () => {
             </div>
             <div className="flex flex-col gap-2 justify-center text-sm text-muted">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-primary-600" />
+                <Clock className="w-4 h-4 text-primary" />
                 <span>{t("labels.forecastBasedOnSales")}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -1147,7 +1147,7 @@ export const InventoryDashboardReport = () => {
         <div className="card">
           <div className="flex items-center gap-2 mb-4">
             <div className="p-3 rounded-full bg-primary-100">
-              <Package className="w-5 h-5 text-primary-600" />
+              <Package className="w-5 h-5 text-primary" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-foreground">{t("inventory:tabs.locations")}</h2>

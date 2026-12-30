@@ -85,6 +85,18 @@ describe("selectAssistantToolsForPrompt", () => {
     expect(names).toContain("list_modifier_groups");
   });
 
+  it("routes customer frequency, order-type sales, and top dishes to the right tools", () => {
+    const customer = toolNames("how often does this customer order");
+    expect(customer).toContain("get_customer_sales");
+    expect(customer[0] === "lookup_user_guide" ? customer[1] : customer[0]).toBe("get_customer_sales");
+
+    const orderTypes = toolNames("sales by order type this week");
+    expect(orderTypes).toContain("get_sales_summary");
+
+    const dishes = toolNames("top dishes this month");
+    expect(dishes).toContain("get_top_selling_dishes");
+  });
+
   it("always includes lookup_user_guide", () => {
     const names = toolNames("show me today's sales");
     expect(names).toContain("lookup_user_guide");

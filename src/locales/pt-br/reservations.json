@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Reservas"
+  },
+  "columns": {
+    "when": "Quando",
+    "name": "Nome",
+    "phone": "Telefone",
+    "party": "Pessoas",
+    "table": "Mesa",
+    "status": "Status",
+    "source": "Origem",
+    "actions": "Ações"
+  },
+  "buttons": {
+    "reservation": "Reserva"
+  },
+  "status": {
+    "pending": "Pendente",
+    "confirmed": "Confirmada",
+    "seated": "Sentados",
+    "cancelled": "Cancelada",
+    "no_show": "Não compareceu"
+  },
+  "source": {
+    "staff": "Equipe",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "seat": "Marcar sentados",
+    "noShow": "Marcar não compareceu"
+  },
+  "form": {
+    "create": "Criar reserva",
+    "update": "Atualizar {{name}}",
+    "duration": "Duração (minutos)",
+    "customer": "Cliente",
+    "customerPlaceholder": "Cliente opcional",
+    "tablePlaceholder": "Atribuir a mesa depois",
+    "notes": "Observações",
+    "whenRequired": "Escolha data e hora",
+    "overlap": "Essa mesa já tem uma reserva neste horário",
+    "saveFailed": "Não foi possível salvar a reserva"
+  }
+}

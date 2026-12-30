@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "الحجوزات"
+  },
+  "columns": {
+    "when": "الموعد",
+    "name": "الاسم",
+    "phone": "الهاتف",
+    "party": "العدد",
+    "table": "الطاولة",
+    "status": "الحالة",
+    "source": "المصدر",
+    "actions": "إجراءات"
+  },
+  "buttons": {
+    "reservation": "حجز"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "confirmed": "مؤكد",
+    "seated": "جالس",
+    "cancelled": "ملغى",
+    "no_show": "لم يحضر"
+  },
+  "source": {
+    "staff": "الموظفون",
+    "whatsapp": "واتساب"
+  },
+  "actions": {
+    "confirm": "تأكيد",
+    "cancel": "إلغاء",
+    "seat": "تعليم كجالس",
+    "noShow": "تعليم كعدم حضور"
+  },
+  "form": {
+    "create": "إنشاء حجز",
+    "update": "تحديث {{name}}",
+    "duration": "المدة (دقائق)",
+    "customer": "العميل",
+    "customerPlaceholder": "عميل اختياري",
+    "tablePlaceholder": "يمكن تعيين الطاولة لاحقاً",
+    "notes": "ملاحظات",
+    "whenRequired": "اختر التاريخ والوقت",
+    "overlap": "هذه الطاولة لديها حجز في هذا الوقت",
+    "saveFailed": "تعذر حفظ الحجز"
+  }
+}

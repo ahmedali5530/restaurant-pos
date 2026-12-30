@@ -233,6 +233,7 @@ const LOYALTY_CHILDREN: FlyoutChildDef[] = [
   { key: 'groups', module: 'loyalty.groups', titleKey: 'tabs.groups', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faUsers },
   { key: 'campaigns', module: 'loyalty.campaigns', titleKey: 'tabs.campaigns', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faBullhorn },
   { key: 'feedback', module: 'loyalty.feedback', titleKey: 'tabs.feedback', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faQrcode },
+  { key: 'reservations', module: 'loyalty.reservations', titleKey: 'tabs.reservations', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faCalendarCheck },
 ];
 
 const SECTION_CHILDREN: Record<string, FlyoutChildDef[]> = {

@@ -1026,6 +1026,10 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
     return { handled: true, kind: 'cart', text: formatCart(cart) };
   }
   if (command === 'cancel') {
+    if (pending && String(pending.kind || '').startsWith('reserve_')) {
+      await persist(cart, null);
+      return { handled: true, kind: 'reserve_cancel', text: 'Reservation request cancelled. Reply RESERVE to start again.' };
+    }
     await persist([], null);
     return { handled: true, kind: 'cancel', text: 'Cart cleared. Reply with a dish name to start again.' };
   }

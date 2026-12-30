@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Boekingen"
+  },
+  "columns": {
+    "when": "Wanneer",
+    "name": "Naam",
+    "phone": "Telefoon",
+    "party": "Personen",
+    "table": "Tafel",
+    "status": "Status",
+    "source": "Bron",
+    "actions": "Acties"
+  },
+  "buttons": {
+    "reservation": "Reservering"
+  },
+  "status": {
+    "pending": "In afwachting",
+    "confirmed": "Bevestigd",
+    "seated": "Gezeten",
+    "cancelled": "Geannuleerd",
+    "no_show": "Niet verschenen"
+  },
+  "source": {
+    "staff": "Personeel",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Bevestigen",
+    "cancel": "Annuleren",
+    "seat": "Markeer als gezeten",
+    "noShow": "Markeer als niet verschenen"
+  },
+  "form": {
+    "create": "Reservering aanmaken",
+    "update": "{{name}} bijwerken",
+    "duration": "Duur (minuten)",
+    "customer": "Klant",
+    "customerPlaceholder": "Optionele klant",
+    "tablePlaceholder": "Tafel later toewijzen",
+    "notes": "Notities",
+    "whenRequired": "Kies een datum en tijd",
+    "overlap": "Die tafel heeft al een boeking in dit tijdvak",
+    "saveFailed": "Kon de reservering niet opslaan"
+  }
+}

@@ -928,7 +928,7 @@ const DeliverySection = ({orders}: {orders: Order[]}) => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-3 rounded-full bg-primary-100">
-            <Truck className="w-5 h-5 text-primary-600" />
+            <Truck className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-foreground">Delivery Orders</h2>
@@ -1101,7 +1101,7 @@ const UserSessionsWidget = () => {
                   </span>
                 </td>
                 <td className="py-3 px-3 text-sm text-muted">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary">
                     {session.shift}
                   </span>
                 </td>
@@ -1712,8 +1712,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title="Total Revenue"
@@ -1732,8 +1732,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t('reports.tax')}
@@ -1772,8 +1772,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title="Total Order"
@@ -1842,8 +1842,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t('reports.coupon')}
@@ -1894,7 +1894,7 @@ const SalesDashboardBody = ({
             subtitle="Exclude deleted/refunded/suspended items"
             rows={topItemsBreakdown}
             icon={Package}
-            colorClass={{bg: 'bg-primary-100', text: 'text-primary-600'}}
+            colorClass={{bg: 'bg-primary-100', text: 'text-primary'}}
             countLabel="Quantity"
           />
           <DayPartsWidget dayParts={dayParts} />
@@ -1927,7 +1927,7 @@ const SalesDashboardBody = ({
             subtitle="By total revenue"
             rows={orderTypesBreakdown}
             icon={Package}
-            colorClass={{bg: 'bg-primary-100', text: 'text-primary-600'}}
+            colorClass={{bg: 'bg-primary-100', text: 'text-primary'}}
             countLabel="Orders"
           />
           <BreakdownTabsWidget

@@ -128,6 +128,10 @@ export const SalesSummaryReport = maybeLazy(
   __BUILD_MODULE_reports__,
   () => import('@/screens/reports/sales.summary.report.tsx').then((m) => ({ default: m.SalesSummaryReport })),
 );
+export const CustomerAnalyticsReport = maybeLazy(
+  __BUILD_MODULE_reports__,
+  () => import('@/screens/reports/customer.analytics.report.tsx').then((m) => ({ default: m.CustomerAnalyticsReport })),
+);
 export const SalesSummary2Report = maybeLazy(
   __BUILD_MODULE_reports__,
   () => import('@/screens/reports/sales.summary2.report.tsx').then((m) => ({ default: m.SalesSummary2Report })),

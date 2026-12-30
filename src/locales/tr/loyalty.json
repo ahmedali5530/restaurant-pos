@@ -5,7 +5,8 @@
     "program": "Program",
     "groups": "Gruplar",
     "campaigns": "Kampanyalar",
-    "feedback": "Geri bildirim"
+    "feedback": "Geri bildirim",
+    "reservations": "Rezervasyonlar"
   },
   "columns": {
     "name": "Ad",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "Müşteri",
-    "printCard": "Kartı yazdır"
+    "printCard": "Kartı yazdır",
+    "smartImport": "YZ içe aktarma",
+    "analytics": "Analitik"
   },
   "forms": {
     "createCustomer": "Yeni müşteri oluştur",
     "updateCustomer": "{{name}} güncelle",
-    "marketingOptIn": "Pazarlama mesajlarına izin ver"
+    "marketingOptIn": "Pazarlama mesajlarına izin ver",
+    "smartImportCustomersTitle": "Yapay zeka müşteri içe aktarma (CSV, Excel, PDF, görsel)"
   },
   "whatsapp": {
     "help": "Personel olarak yanıtlamak için sohbeti alın. Konuşma alındığı sürece otomatik yanıt durur.",
@@ -162,5 +166,23 @@
       "textarea": "Uzun metin",
       "yesno": "Evet / Hayır"
     }
+  },
+  "analytics": {
+    "action": "Analitik",
+    "title": "{{name}} analitiği",
+    "empty": "Bu müşteri için analitik yok.",
+    "orders": "Siparişler",
+    "sales": "Satış",
+    "averageTicket": "Ortalama fiş",
+    "frequency": "Sıklık",
+    "per30Days": "{{count}} / 30 gün",
+    "lastVisit": "Son ziyaret",
+    "daysBetween": "Siparişler arası ort. gün",
+    "topOrderType": "En sık sipariş türü",
+    "topDish": "En çok alınan yemek",
+    "orderTypes": "Sipariş türleri",
+    "topDishes": "En çok alınan yemekler",
+    "recentOrders": "Son siparişler",
+    "noOrders": "Bu dönemde ödenmiş sipariş yok."
   }
 }

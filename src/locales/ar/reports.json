@@ -88,7 +88,8 @@
     "laborTrend": "اتجاه العمالة",
     "laborForecast": "توقعات العمالة",
     "laborDashboard": "لوحة معلومات العمالة",
-    "purchaseOrder": "أمر الشراء"
+    "purchaseOrder": "أمر الشراء",
+    "customerAnalytics": "تحليلات العملاء"
   },
   "titles": {
     "aiReport": "تقرير AI",
@@ -160,7 +161,8 @@
     "laborTrend": "اتجاه العمالة",
     "laborForecast": "توقعات العمالة",
     "laborDashboard": "لوحة معلومات العمالة",
-    "purchaseOrder": "تقرير أمر الشراء"
+    "purchaseOrder": "تقرير أمر الشراء",
+    "customerAnalytics": "تحليلات العملاء"
   },
   "weekdays": {
     "1": "الاثنين",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "حسب الفرع",
     "taxPercent": "نسبة الضريبة",
     "paymentTypes": "أنواع الدفع",
-    "allLocations": "جميع المواقع"
+    "allLocations": "جميع المواقع",
+    "customerSearch": "العميل",
+    "customerSearchPlaceholder": "الاسم أو الهاتف أو البطاقة"
   },
   "datePresets": {
     "today": "اليوم",
@@ -301,7 +305,8 @@
     "sessions": "جارٍ تحميل الجلسات...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "جاري تحميل تقرير الخصومات…",
-    "purchaseOrder": "جارٍ تحميل تقرير أمر الشراء…"
+    "purchaseOrder": "جارٍ تحميل تقرير أمر الشراء…",
+    "customerAnalytics": "جارٍ تحميل تحليلات العملاء…"
   },
   "errors": {
     "unableToLoad": "تعذّر تحميل التقرير",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "العميل",
+    "phone": "الهاتف"
   },
   "labels": {
     "modifiers": "الإضافات",
@@ -863,5 +870,19 @@
     "downloadCsv": "تنزيل CSV",
     "collapse": "طي",
     "expand": "توسيع"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "عملاء مرتبطون",
+    "linkedOrders": "طلبات مرتبطة",
+    "linkedSales": "مبيعات مرتبطة",
+    "unattached": "طلبات غير مرتبطة",
+    "relatedReports": "مبيعات نوع الطلب تبقى في ملخص المبيعات. أفضل الأطباق على مستوى المطعم تبقى في ملخص مزيج المنتجات.",
+    "orders": "الطلبات",
+    "frequency": "التكرار",
+    "sales": "المبيعات",
+    "averageTicket": "متوسط الفاتورة",
+    "lastOrder": "آخر طلب",
+    "topDish": "أفضل طبق",
+    "per30Days": "{{count}} / 30 يوماً"
   }
 }

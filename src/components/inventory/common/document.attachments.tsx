@@ -39,7 +39,7 @@ export const InventoryDocumentAttachments = ({
               className="flex items-center justify-between px-3 py-2 rounded-lg border border-border bg-surface"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <div className="h-8 w-8 rounded-md bg-primary/10 text-primary-600 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-md bg-primary/10 text-primary flex items-center justify-center">
                   <FontAwesomeIcon icon={faFile} />
                 </div>
                 <div className="flex flex-col min-w-0">

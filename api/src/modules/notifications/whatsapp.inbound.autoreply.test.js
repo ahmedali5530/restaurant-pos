@@ -73,6 +73,14 @@ test('command matching ignores case, slash, and trailing punctuation', () => {
   assert.equal(commandOf('/hours'), 'hours');
   assert.equal(commandOf('Help?'), 'help');
   assert.equal(commandOf('menu please'), '');
+  assert.equal(commandOf('POINTS'), 'points');
+  assert.equal(commandOf('reservation'), 'reserve');
+});
+
+test('POINTS and RESERVE skip the greeting so the command can run', () => {
+  const config = enabledConfig();
+  assert.equal(chooseAutoReply({ body: 'POINTS', firstMessage: true, config }).kind, 'points');
+  assert.equal(chooseAutoReply({ body: 'RESERVE', firstMessage: false, config }).kind, 'reserve');
 });
 
 test('catalog text uses active items and visible categories and stays compact', () => {

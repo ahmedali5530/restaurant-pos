@@ -5,7 +5,8 @@
     "program": "Programm",
     "groups": "Gruppen",
     "campaigns": "Kampagnen",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "reservations": "Reservierungen"
   },
   "columns": {
     "name": "Name",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "Kunde",
-    "printCard": "Karte drucken"
+    "printCard": "Karte drucken",
+    "smartImport": "KI-Import",
+    "analytics": "Analyse"
   },
   "forms": {
     "createCustomer": "Neuen Kunden erstellen",
     "updateCustomer": "{{name}} aktualisieren",
-    "marketingOptIn": "Marketingnachrichten erlauben"
+    "marketingOptIn": "Marketingnachrichten erlauben",
+    "smartImportCustomersTitle": "KI-Import Kunden (CSV, Excel, PDF, Bild)"
   },
   "whatsapp": {
     "help": "Übernehmen Sie einen Chat, um als Mitarbeiter zu antworten. Die Auto-Antwort pausiert, solange die Unterhaltung übernommen ist.",
@@ -162,5 +166,23 @@
       "textarea": "Langtext",
       "yesno": "Ja / Nein"
     }
+  },
+  "analytics": {
+    "action": "Analyse",
+    "title": "Analyse für {{name}}",
+    "empty": "Keine Analyse für diesen Kunden.",
+    "orders": "Bestellungen",
+    "sales": "Umsatz",
+    "averageTicket": "Durchschnittlicher Bon",
+    "frequency": "Häufigkeit",
+    "per30Days": "{{count}} / 30 Tage",
+    "lastVisit": "Letzter Besuch",
+    "daysBetween": "Ø Tage zwischen Bestellungen",
+    "topOrderType": "Häufigste Bestellart",
+    "topDish": "Top-Gericht",
+    "orderTypes": "Bestellarten",
+    "topDishes": "Top-Gerichte",
+    "recentOrders": "Letzte Bestellungen",
+    "noOrders": "Keine bezahlten Bestellungen in diesem Zeitraum."
   }
 }

@@ -3568,3 +3568,20 @@ UPSERT loyalty_program:default SET
   card_prefix = 'LC',
   is_active = true,
   updated_at = time::now();
+
+-- Table reservations for dine-in bookings.
+DEFINE TABLE reservation TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+DEFINE FIELD customer ON reservation TYPE none | record<customer> | null PERMISSIONS FULL;
+DEFINE FIELD name ON reservation TYPE string PERMISSIONS FULL;
+DEFINE FIELD phone ON reservation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD party_size ON reservation TYPE int PERMISSIONS FULL;
+DEFINE FIELD starts_at ON reservation TYPE datetime PERMISSIONS FULL;
+DEFINE FIELD duration_minutes ON reservation TYPE int DEFAULT 90 PERMISSIONS FULL;
+DEFINE FIELD table ON reservation TYPE none | record<floor_table> | null PERMISSIONS FULL;
+DEFINE FIELD status ON reservation TYPE string DEFAULT 'pending' PERMISSIONS FULL;
+DEFINE FIELD source ON reservation TYPE string DEFAULT 'staff' PERMISSIONS FULL;
+DEFINE FIELD notes ON reservation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON reservation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON reservation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX reservation_starts_at ON reservation FIELDS starts_at;
+DEFINE INDEX reservation_status ON reservation FIELDS status;

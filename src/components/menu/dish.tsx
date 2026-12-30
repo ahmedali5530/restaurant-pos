@@ -430,7 +430,7 @@ export const MenuDish = ({
             <span className="flex flex-row gap-2 mb-1 flex-wrap">
               {showDishNumber && item.number != null && String(item.number).trim() !== '' && (
                 <span
-                  className="bg-primary-100 text-primary-700 rounded-full border-2 border-primary-300 py-1 px-3 text-sm font-bold"
+                  className="bg-primary-100 text-primary rounded-full border-2 border-primary-300 py-1 px-3 text-sm font-bold"
                   title={String(item.number)}
                 >
                   #{String(item.number).trim()}

@@ -889,6 +889,7 @@
       "loyalty.customers": "العملاء",
       "loyalty.customers.create": "إنشاء العملاء",
       "loyalty.customers.update": "تحديث العملاء",
+      "loyalty.customers.import": "استيراد العملاء",
       "loyalty.whatsapp": "محادثات واتساب",
       "loyalty.program": "برنامج الولاء",
       "loyalty.program.update": "تحديث برنامج الولاء",
@@ -900,7 +901,11 @@
       "loyalty.campaigns.update": "إرسال حملات الولاء",
       "loyalty.feedback": "تقييم الضيوف",
       "loyalty.feedback.create": "إنشاء نماذج التقييم",
-      "loyalty.feedback.update": "تحديث نماذج التقييم"
+      "loyalty.feedback.update": "تحديث نماذج التقييم",
+      "loyalty.reservations": "الحجوزات",
+      "loyalty.reservations.create": "إنشاء حجوزات",
+      "loyalty.reservations.update": "تحديث الحجوزات",
+      "reports.customer_analytics": "تحليلات العملاء"
     }
   },
   "discountEngine": {

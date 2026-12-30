@@ -889,6 +889,7 @@
       "loyalty.customers": "Kunden",
       "loyalty.customers.create": "Kunden erstellen",
       "loyalty.customers.update": "Kunden aktualisieren",
+      "loyalty.customers.import": "Kunden importieren",
       "loyalty.whatsapp": "WhatsApp-Unterhaltungen",
       "loyalty.program": "Treueprogramm",
       "loyalty.program.update": "Treueprogramm aktualisieren",
@@ -900,7 +901,11 @@
       "loyalty.campaigns.update": "Treuekampagnen senden",
       "loyalty.feedback": "Gästefeedback",
       "loyalty.feedback.create": "Feedback-Formulare anlegen",
-      "loyalty.feedback.update": "Feedback-Formulare aktualisieren"
+      "loyalty.feedback.update": "Feedback-Formulare aktualisieren",
+      "loyalty.reservations": "Reservierungen",
+      "loyalty.reservations.create": "Reservierungen erstellen",
+      "loyalty.reservations.update": "Reservierungen aktualisieren",
+      "reports.customer_analytics": "Kundenanalyse"
     }
   },
   "discountEngine": {

@@ -5,7 +5,7 @@ import {
   resolveNaturalDateRange,
 } from "@/api/reports/shared/filters.ts";
 import type {DateRangeFilter, DbClient} from "@/api/reports/shared/types.ts";
-import {getDishRecipe, getProductMix, getSalesSummary, getTopSellingDishes, getUnsoldProducts, listMenuItems} from "@/api/reports/sales";
+import {getCustomerAnalytics, getCustomerSales, getDishRecipe, getProductMix, getSalesSummary, getTopSellingDishes, getUnsoldProducts, listMenuItems} from "@/api/reports/sales";
 import {getDiscountSummary} from "@/api/reports/sales/discounts.ts";
 import {
   getHourlyProductSales,
@@ -198,6 +198,22 @@ export const executeAiReportTool = async (
         orderTypeBreakdown: summary.orderTypeBreakdown,
         discountRows: summary.discountRows,
       };
+    }
+
+    case "get_customer_analytics": {
+      return getCustomerAnalytics(db, {
+        ...parseDateRangeWithPhrase(args),
+        query: args.query ? String(args.query) : undefined,
+        limit: args.limit ? Number(args.limit) : 20,
+      });
+    }
+
+    case "get_customer_sales": {
+      return getCustomerSales(db, {
+        ...parseDateRangeWithPhrase(args),
+        query: args.query ? String(args.query) : (args.name ? String(args.name) : undefined),
+        customerId: args.customerId ? String(args.customerId) : undefined,
+      });
     }
 
     case "get_unsold_products":

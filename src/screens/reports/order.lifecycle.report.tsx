@@ -320,7 +320,7 @@ export const OrderLifecycleReport = () => {
             })}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-2 text-sm font-medium text-primary-700 underline"
+            className="inline-block mt-2 text-sm font-medium text-primary underline"
           >
             {t('filters.viewReceipt')}
           </a>

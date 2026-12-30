@@ -5,7 +5,8 @@
     "program": "Programma",
     "groups": "Groepen",
     "campaigns": "Campagnes",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "reservations": "Reserveringen"
   },
   "columns": {
     "name": "Naam",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "Klant",
-    "printCard": "Kaart printen"
+    "printCard": "Kaart printen",
+    "smartImport": "AI-import",
+    "analytics": "Analyse"
   },
   "forms": {
     "createCustomer": "Nieuwe klant aanmaken",
     "updateCustomer": "{{name}} bijwerken",
-    "marketingOptIn": "Marketingberichten toestaan"
+    "marketingOptIn": "Marketingberichten toestaan",
+    "smartImportCustomersTitle": "AI-import klanten (CSV, Excel, PDF, afbeelding)"
   },
   "whatsapp": {
     "help": "Neem een chat over om als medewerker te antwoorden. Automatisch antwoorden pauzeert zolang het gesprek is overgenomen.",
@@ -162,5 +166,23 @@
       "textarea": "Lange tekst",
       "yesno": "Ja / Nee"
     }
+  },
+  "analytics": {
+    "action": "Analyse",
+    "title": "Analyse van {{name}}",
+    "empty": "Geen analyse voor deze klant.",
+    "orders": "Bestellingen",
+    "sales": "Omzet",
+    "averageTicket": "Gemiddelde bon",
+    "frequency": "Frequentie",
+    "per30Days": "{{count}} / 30 dagen",
+    "lastVisit": "Laatste bezoek",
+    "daysBetween": "Gem. dagen tussen bestellingen",
+    "topOrderType": "Meest gebruikte besteltype",
+    "topDish": "Topgerecht",
+    "orderTypes": "Besteltypen",
+    "topDishes": "Topgerechten",
+    "recentOrders": "Recente bestellingen",
+    "noOrders": "Geen betaalde bestellingen in deze periode."
   }
 }

@@ -213,6 +213,19 @@ const MIGRATION_PLAN = [
   },
   { id: '2026_12_29_feedback_fields_flexible', file: '2026_12_29_feedback_fields_flexible.surql' },
   { id: '2026_12_30_loyalty_campaign_channels', file: '2026_12_30_loyalty_campaign_channels.surql' },
+  { id: '2026_12_30_reservations', file: '2026_12_30_reservations.surql' },
+  {
+    id: '2026_12_30_reservations_access_backfill',
+    backfill: 'backfill-reservations-access.cjs',
+  },
+  {
+    id: '2026_12_30_reservations_loyalty_access_backfill',
+    backfill: 'backfill-reservations-access.cjs',
+  },
+  {
+    id: '2026_12_30_customer_analytics_access_backfill',
+    backfill: 'backfill-customer-analytics-access.cjs',
+  },
 ];
 
 const rows = (result) => {

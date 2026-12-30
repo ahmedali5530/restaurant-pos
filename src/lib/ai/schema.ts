@@ -71,6 +71,8 @@ ${KPI_WIDGET_INSTRUCTIONS}`,
 
 export const DOMAIN_PROMPT_SNIPPETS: Record<AiReportToolDomain, string> = {
   sales: `- Paid orders have status = 'Paid'. Use get_sales_summary for KPIs.
+- Order-type sales for the restaurant: use get_sales_summary (orderTypeBreakdown). Overall top dishes: get_top_selling_dishes.
+- Customer frequency, spend, last visit, and ranking: get_customer_analytics. One customer by name, phone, or card: get_customer_sales.
 - Unsold products: use get_unsold_products (not get_top_selling_dishes alone).
 - Tips: use get_tips with phrase. Current session sales: get_current_session_sales (not get_server_sales).
 - Server speed: get_server_ticket_times (ticket time = created to completed). Accountability: get_staff_accountability_metrics.
@@ -170,6 +172,7 @@ const FULL_WORKFLOW = `Workflow:
 7e. For HR employees / employee# / employee number: use get_employee_detail or list_employees — never list_users (POS login accounts). get_employee_detail includes all linked HR data automatically.
 7f. For HR departments/positions/cost centers: list_departments, list_positions, list_cost_centers. For leave requests: list_hr_leave_requests.
 8. For unsold / no-sales products: use get_unsold_products with phrase like "last 60 days" — never infer unsold items from get_top_selling_dishes or get_product_mix alone.
+8a. For sales by order type: use get_sales_summary and report orderTypeBreakdown. For restaurant-wide top dishes: get_top_selling_dishes. For how often a customer orders: get_customer_sales. For top or searched customers: get_customer_analytics.
 8a. For dish ingredients / recipe / BOM: use get_dish_recipe (never list_menu_items alone, never propose_create_dish_ingredients for read-only). One dish: dishName/dishNumber/dishId. Catalog: omit dish filters. Dish→recipe counts only: countsOnly=true. Dishes with no ingredients: onlyMissingIngredients=true. Cross-compare: onlyWithIngredients=false. Omit modifier category: omitModifierCategories=true. When listing dishes, use name, number, and category (or Dish | Recipes for counts). Never print tool-call markup or DSML — use function calling only.
 9. For current clock-in session sales per order taker: use get_current_session_sales — not get_server_sales (which uses date ranges, not time_entry sessions).
 10. For tips collected / tip distribution shares: use get_tips with phrase (e.g. today). tipsCollected sums order tip_amount on paid orders. projectedShares shows each staff member's weighted share from tip_distribution settings.

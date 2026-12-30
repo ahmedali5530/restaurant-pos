@@ -5,7 +5,8 @@
     "program": "البرنامج",
     "groups": "المجموعات",
     "campaigns": "الحملات",
-    "feedback": "التقييم"
+    "feedback": "التقييم",
+    "reservations": "الحجوزات"
   },
   "columns": {
     "name": "الاسم",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "عميل",
-    "printCard": "طباعة البطاقة"
+    "printCard": "طباعة البطاقة",
+    "smartImport": "استيراد بالذكاء الاصطناعي",
+    "analytics": "التحليلات"
   },
   "forms": {
     "createCustomer": "إنشاء عميل جديد",
     "updateCustomer": "تحديث {{name}}",
-    "marketingOptIn": "السماح برسائل التسويق"
+    "marketingOptIn": "السماح برسائل التسويق",
+    "smartImportCustomersTitle": "استيراد العملاء بالذكاء الاصطناعي (CSV، Excel، PDF، صورة)"
   },
   "whatsapp": {
     "help": "تولَّ المحادثة للرد كموظف. يتوقف الرد التلقائي أثناء تولّي المحادثة.",
@@ -162,5 +166,23 @@
       "textarea": "نص طويل",
       "yesno": "نعم / لا"
     }
+  },
+  "analytics": {
+    "action": "التحليلات",
+    "title": "تحليلات {{name}}",
+    "empty": "لا توجد تحليلات لهذا العميل.",
+    "orders": "الطلبات",
+    "sales": "المبيعات",
+    "averageTicket": "متوسط الفاتورة",
+    "frequency": "التكرار",
+    "per30Days": "{{count}} / 30 يوماً",
+    "lastVisit": "آخر زيارة",
+    "daysBetween": "متوسط الأيام بين الطلبات",
+    "topOrderType": "أكثر نوع طلب",
+    "topDish": "أفضل طبق",
+    "orderTypes": "أنواع الطلب",
+    "topDishes": "أفضل الأطباق",
+    "recentOrders": "الطلبات الأخيرة",
+    "noOrders": "لا توجد طلبات مدفوعة في هذه الفترة."
   }
 }

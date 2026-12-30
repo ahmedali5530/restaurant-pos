@@ -889,6 +889,7 @@
       "loyalty.customers": "Клиенты",
       "loyalty.customers.create": "Создавать клиентов",
       "loyalty.customers.update": "Обновлять клиентов",
+      "loyalty.customers.import": "Импортировать клиентов",
       "loyalty.whatsapp": "Диалоги WhatsApp",
       "loyalty.program": "Программа лояльности",
       "loyalty.program.update": "Обновить программу лояльности",
@@ -900,7 +901,11 @@
       "loyalty.campaigns.update": "Отправлять кампании лояльности",
       "loyalty.feedback": "Отзывы гостей",
       "loyalty.feedback.create": "Создавать формы отзывов",
-      "loyalty.feedback.update": "Обновлять формы отзывов"
+      "loyalty.feedback.update": "Обновлять формы отзывов",
+      "loyalty.reservations": "Бронирования",
+      "loyalty.reservations.create": "Создавать бронирования",
+      "loyalty.reservations.update": "Обновлять бронирования",
+      "reports.customer_analytics": "Аналитика клиентов"
     }
   },
   "discountEngine": {

@@ -58,7 +58,7 @@ Traditional restaurant POS software often depends on cloud connectivity and sepa
 
 **Ask Kashif (read-only, live data)**
 
-- **Sales & service** — today's sales, voids, tips, discounts, coupons, menu mix, unsold items, server speed, staff accountability
+- **Sales & service** — today's sales, voids, tips, discounts, coupons, menu mix, unsold items, server speed, staff accountability, order-type sales, top dishes, and customer visit frequency
 - **Orders** — open orders by status, full **order dossier** (items, payments, kitchen, fiscal, prints)
 - **Inventory** — stock on hand, purchases, issues, waste, adjustments, transfers, consumption vs issuance, purchase orders, suppliers, locations, **what to buy** (forecast from history, on-hand, holidays, weather, events)
 - **Recipes** — dish ingredients by name or number; dishes with vs without recipes; recipe line counts
@@ -108,6 +108,7 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 - **AI Import** — OCR/parse CSV, Excel, PDF, images, clipboard for master data, document lines, journals, HR shifts (create / update / upsert); assistant CSV cleanse for messy files
 - **Recipe lookup** — dish ingredients, missing recipes, and recipe line counts from live menu data
 - **Long-range reports** — filters (taxes, discounts, categories, payments, shifts, locations, and more) applied in the database; Advanced Sales tax filter; HQ multi-branch Combined / By branch views
+- **Customer analytics** — Reports → Sales → Customer Analytics ranks linked guests by visit frequency, spend, last order, and top dish; Sales Summary still shows order-type sales and Product Mix Summary still ranks restaurant-wide dishes
 - **AI usage controls** — daily/monthly quotas; disable AI entirely
 
 ### Restaurant ordering & POS
@@ -183,14 +184,15 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 
 ### Loyalty, WhatsApp, and notifications
 
-- **Loyalty customers** — directory with name, number, email, address, points, card, and groups; order customer screen lists and edits saved customers; marketing opt-in gates campaign sends
+- **Loyalty customers** — directory with name, number, email, address, points, card, and groups; order customer screen lists and edits saved customers; marketing opt-in gates campaign sends; AI Import/Export can create or update guests without changing points; Analytics opens visit frequency, spend, order types, and top dishes
+- **Reservations** — Loyalty → Reservations lists table bookings; party size and time are enough; a table is optional; WhatsApp RESERVE creates a pending request for staff to confirm or cancel
 - **Loyalty program** — Loyalty → Program sets earn rate, minimum redeem, card prefix, and Google review URL; staff can apply a manual points adjustment
 - **Cards** — customers get a loyalty card number and printable QR; attach a guest at the till by phone, name, card, or a scanned `LOYALTY:` code
 - **Groups** — named customer groups with members; the group tag still drives existing discounts and campaigns
 - **Points tender** — redeem wallet points as payment; the till converts points with the payment-type rate, requires an attached customer, and caps the line at remaining due and the wallet. After payment, points are earned only on cash, card, and remote amounts. Refunds reverse earn and restore redeemed points
 - **Campaigns** — Loyalty → Campaigns sends opt-in SMS, email, and WhatsApp to a group; one send can use several channels; campaigns can be edited or deleted
 - **QR feedback** — Loyalty → Feedback builds guest forms by hand or with Kashif, prints a QR, and lists responses with the full answers, table, rating, and time
-- **WhatsApp inbox** — Loyalty holds conversation threads; staff can take a chat, reply, block a contact, and open the customer; pairing and auto-reply stay in Integrations
+- **WhatsApp inbox** — Loyalty holds conversation threads; staff can take a chat, reply, block a contact, and open the customer; pairing and auto-reply stay in Integrations. Guests can send POINTS for a balance or RESERVE to request a booking
 - **Inbox** — toolbar bell opens in-app notifications, including security alerts; markdown bodies; archive and mark-read
 - **Automation rules** — Manage → Automation rules can run on a schedule, a business event, or stay **live** while enabled. Live rules watch sync conflicts, reorder levels, recipe stock, excessive voids/discounts/refunds, and security anomalies. Findings go to in-app, email, SMS, or WhatsApp. Purchase and dish-availability changes stay in the inbox until a recipient confirms
 - **Channels** — Email (SMTP, Gmail, Outlook), SMS (Twilio, Vonage, MessageBird, Custom, POSR SMS Gateway), WhatsApp (Twilio, Meta Cloud API, Custom, POSR WhatsApp Web)

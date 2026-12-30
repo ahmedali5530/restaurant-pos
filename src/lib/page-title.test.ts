@@ -49,6 +49,7 @@ describe('resolvePageTitle', () => {
     expect(resolvePageTitle('/loyalty/groups', t)).toBe('loyalty:tabs.groups');
     expect(resolvePageTitle('/loyalty/campaigns', t)).toBe('loyalty:tabs.campaigns');
     expect(resolvePageTitle('/loyalty/feedback', t)).toBe('loyalty:tabs.feedback');
+    expect(resolvePageTitle('/loyalty/reservations', t)).toBe('loyalty:tabs.reservations');
   });
 });
 

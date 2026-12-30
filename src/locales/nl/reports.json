@@ -88,7 +88,8 @@
     "laborTrend": "Arbeidstrend",
     "laborForecast": "Arbeidsprognose",
     "laborDashboard": "Arbeidsdashboard",
-    "purchaseOrder": "Inkooporder"
+    "purchaseOrder": "Inkooporder",
+    "customerAnalytics": "Klantanalyse"
   },
   "titles": {
     "aiReport": "AI-rapport",
@@ -160,7 +161,8 @@
     "laborTrend": "Arbeidstrend",
     "laborForecast": "Arbeidsprognose",
     "laborDashboard": "Arbeidsdashboard",
-    "purchaseOrder": "Inkooporderrapport"
+    "purchaseOrder": "Inkooporderrapport",
+    "customerAnalytics": "Klantanalyse"
   },
   "weekdays": {
     "1": "Ma",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "Per vestiging",
     "taxPercent": "Belastingpercentage",
     "paymentTypes": "Betaalwijzen",
-    "allLocations": "Alle locaties"
+    "allLocations": "Alle locaties",
+    "customerSearch": "Klant",
+    "customerSearchPlaceholder": "Naam, telefoon of kaart"
   },
   "datePresets": {
     "today": "Vandaag",
@@ -301,7 +305,8 @@
     "sessions": "Sessies laden...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "Kortingsrapport laden…",
-    "purchaseOrder": "Inkooporderrapport laden…"
+    "purchaseOrder": "Inkooporderrapport laden…",
+    "customerAnalytics": "Klantanalyse laden…"
   },
   "errors": {
     "unableToLoad": "Kan rapport niet laden",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Klant",
+    "phone": "Telefoon"
   },
   "labels": {
     "modifiers": "Modifiers",
@@ -863,5 +870,19 @@
     "downloadCsv": "CSV downloaden",
     "collapse": "Inklappen",
     "expand": "Uitklappen"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Gekoppelde klanten",
+    "linkedOrders": "Gekoppelde bestellingen",
+    "linkedSales": "Gekoppelde omzet",
+    "unattached": "Bestellingen zonder klant",
+    "relatedReports": "Omzet per besteltype blijft in het verkoopoverzicht. De best verkopende gerechten van het restaurant blijven in het productmixoverzicht.",
+    "orders": "Bestellingen",
+    "frequency": "Frequentie",
+    "sales": "Omzet",
+    "averageTicket": "Gemiddelde bon",
+    "lastOrder": "Laatste bestelling",
+    "topDish": "Topgerecht",
+    "per30Days": "{{count}} / 30 dagen"
   }
 }

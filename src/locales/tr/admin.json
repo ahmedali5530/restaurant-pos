@@ -889,6 +889,7 @@
       "loyalty.customers": "Müşteriler",
       "loyalty.customers.create": "Müşteri oluştur",
       "loyalty.customers.update": "Müşteri güncelle",
+      "loyalty.customers.import": "Müşteri içe aktar",
       "loyalty.whatsapp": "WhatsApp konuşmaları",
       "loyalty.program": "Sadakat programı",
       "loyalty.program.update": "Sadakat programını güncelle",
@@ -900,7 +901,11 @@
       "loyalty.campaigns.update": "Sadakat kampanyası gönder",
       "loyalty.feedback": "Misafir geri bildirimi",
       "loyalty.feedback.create": "Geri bildirim formu oluştur",
-      "loyalty.feedback.update": "Geri bildirim formunu güncelle"
+      "loyalty.feedback.update": "Geri bildirim formunu güncelle",
+      "loyalty.reservations": "Rezervasyonlar",
+      "loyalty.reservations.create": "Rezervasyon oluştur",
+      "loyalty.reservations.update": "Rezervasyonları güncelle",
+      "reports.customer_analytics": "Müşteri analitiği"
     }
   },
   "discountEngine": {

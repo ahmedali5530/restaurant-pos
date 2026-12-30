@@ -475,33 +475,33 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
           {/* Delivery Address Section */}
           {isDeliveryTicket && (
           <div className="bg-primary-100 p-4 rounded-lg border border-primary-200">
-            <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-primary-900">
-              <FontAwesomeIcon icon={faMapMarkerAlt} className="text-primary-700"/>
+            <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-primary">
+              <FontAwesomeIcon icon={faMapMarkerAlt} className="text-primary"/>
               <span>{t('order.deliveryAddress')}</span>
             </h3>
             <div className="space-y-2">
               {delivery?.place ? (
-                <p className="text-base font-medium text-primary-900">{delivery.place}</p>
+                <p className="text-base font-medium text-primary">{delivery.place}</p>
               ) : delivery?.address ? (
-                <p className="text-base font-medium text-primary-900">{delivery.address}</p>
+                <p className="text-base font-medium text-primary">{delivery.address}</p>
               ) : customer?.address ? (
-                <p className="text-base font-medium text-primary-900">{customer.address}</p>
+                <p className="text-base font-medium text-primary">{customer.address}</p>
               ) : (
-                <p className="text-base text-primary-800 italic">No delivery address provided</p>
+                <p className="text-base text-primary italic">No delivery address provided</p>
               )}
               {(delivery?.lat && delivery?.lng) && (
                 <div className="mt-2 pt-2 border-t border-primary-200">
-                  <label className="text-sm font-medium text-primary-800 flex items-center gap-2">
+                  <label className="text-sm font-medium text-primary flex items-center gap-2">
                     <span>Coordinates</span>
-                    <span className="text-xs text-primary-800">({delivery.lat}, {delivery.lng})</span>
+                    <span className="text-xs text-primary">({delivery.lat}, {delivery.lng})</span>
                   </label>
                 </div>
               )}
               {(customer?.lat && customer?.lng && !delivery?.lat) && (
                 <div className="mt-2 pt-2 border-t border-primary-200">
-                  <label className="text-sm font-medium text-primary-800 flex items-center gap-2">
+                  <label className="text-sm font-medium text-primary flex items-center gap-2">
                     <span>Coordinates</span>
-                    <span className="text-xs text-primary-800">({customer.lat}, {customer.lng})</span>
+                    <span className="text-xs text-primary">({customer.lat}, {customer.lng})</span>
                   </label>
                 </div>
               )}

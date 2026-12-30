@@ -11,6 +11,7 @@ import {SalesHourlyLabourFilter} from "@/components/reports/filters/sales.hourly
 import {SalesHourlyLabourWeeklyFilter} from "@/components/reports/filters/sales.hourly.labour.weekly.filter.tsx";
 import {SalesServerFilter} from "@/components/reports/filters/sales.server.filter.tsx";
 import {SalesSummaryFilter} from "@/components/reports/filters/sales.summary.filter.tsx";
+import {CustomerAnalyticsFilter} from "@/components/reports/filters/customer.analytics.filter.tsx";
 import {ProductMixSummaryFilter} from "@/components/reports/filters/product.mix.summary.filter.tsx";
 import {ProductHourlyFilter} from "@/components/reports/filters/product.hourly.filter.tsx";
 import {ProductListFilter} from "@/components/reports/filters/product.list.filter.tsx";
@@ -78,6 +79,7 @@ const REPORT_PERMISSION_MODULES: Record<string, string> = {
   salesHourlyLabourWeekly: 'reports.sales_hourly_labour_weekly',
   serverSales: 'reports.server_sales',
   salesSummary: 'reports.sales_summary',
+  customerAnalytics: 'reports.customer_analytics',
   salesSummary2: 'reports.sales_summary_2',
   salesWeekly: 'reports.sales_weekly',
   tips: 'reports.tips',
@@ -159,6 +161,7 @@ export const Reports = () => {
           { reportKey: 'salesHourlyLabourWeekly', filter: <SalesHourlyLabourWeeklyFilter /> },
           { reportKey: 'serverSales', filter: <SalesServerFilter /> },
           { reportKey: 'salesSummary', filter: <SalesSummaryFilter /> },
+          { reportKey: 'customerAnalytics', filter: <CustomerAnalyticsFilter /> },
           { reportKey: 'salesSummary2', filter: <SalesSummary2Filter /> },
           { reportKey: 'salesWeekly', filter: <SalesWeeklyFilter /> },
           { reportKey: 'tips', filter: <TipsFilter /> },

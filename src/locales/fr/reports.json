@@ -88,7 +88,8 @@
     "laborTrend": "Tendance de la main-d'œuvre",
     "laborForecast": "Prévision de la main-d'œuvre",
     "laborDashboard": "Tableau de bord de la main-d'œuvre",
-    "purchaseOrder": "Bon de commande"
+    "purchaseOrder": "Bon de commande",
+    "customerAnalytics": "Analyses clients"
   },
   "titles": {
     "aiReport": "Rapport IA",
@@ -160,7 +161,8 @@
     "laborTrend": "Tendance de la main-d'œuvre",
     "laborForecast": "Prévision de la main-d'œuvre",
     "laborDashboard": "Tableau de bord de la main-d'œuvre",
-    "purchaseOrder": "Rapport des bons de commande"
+    "purchaseOrder": "Rapport des bons de commande",
+    "customerAnalytics": "Analyses clients"
   },
   "weekdays": {
     "1": "Lun",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "Par établissement",
     "taxPercent": "Pourcentage de taxe",
     "paymentTypes": "Types de paiement",
-    "allLocations": "Tous les emplacements"
+    "allLocations": "Tous les emplacements",
+    "customerSearch": "Client",
+    "customerSearchPlaceholder": "Nom, téléphone ou carte"
   },
   "datePresets": {
     "today": "Aujourd'hui",
@@ -301,7 +305,8 @@
     "sessions": "Chargement des sessions...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "Chargement du rapport des remises…",
-    "purchaseOrder": "Chargement du rapport des bons de commande…"
+    "purchaseOrder": "Chargement du rapport des bons de commande…",
+    "customerAnalytics": "Chargement des analyses clients…"
   },
   "errors": {
     "unableToLoad": "Impossible de charger le rapport",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Client",
+    "phone": "Téléphone"
   },
   "labels": {
     "modifiers": "Modificateurs",
@@ -863,5 +870,19 @@
     "downloadCsv": "Télécharger CSV",
     "collapse": "Réduire",
     "expand": "Développer"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Clients liés",
+    "linkedOrders": "Commandes liées",
+    "linkedSales": "Ventes liées",
+    "unattached": "Commandes sans client",
+    "relatedReports": "Les ventes par type de commande restent dans le résumé des ventes. Les plats les plus vendus du restaurant restent dans le résumé du mix produit.",
+    "orders": "Commandes",
+    "frequency": "Fréquence",
+    "sales": "Ventes",
+    "averageTicket": "Ticket moyen",
+    "lastOrder": "Dernière commande",
+    "topDish": "Plat principal",
+    "per30Days": "{{count}} / 30 jours"
   }
 }

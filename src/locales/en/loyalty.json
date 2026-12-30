@@ -5,7 +5,8 @@
     "program": "Program",
     "groups": "Groups",
     "campaigns": "Campaigns",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "reservations": "Reservations"
   },
   "columns": {
     "name": "Name",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "Customer",
-    "printCard": "Print card"
+    "printCard": "Print card",
+    "smartImport": "AI Import",
+    "analytics": "Analytics"
   },
   "forms": {
     "createCustomer": "Create new customer",
     "updateCustomer": "Update {{name}}",
-    "marketingOptIn": "Allow marketing messages"
+    "marketingOptIn": "Allow marketing messages",
+    "smartImportCustomersTitle": "AI Import customers (CSV, Excel, PDF, image)"
   },
   "whatsapp": {
     "help": "Take a chat to reply as staff. Auto-reply pauses while the conversation is taken.",
@@ -162,5 +166,23 @@
       "textarea": "Long text",
       "yesno": "Yes / No"
     }
+  },
+  "analytics": {
+    "action": "Analytics",
+    "title": "{{name}} analytics",
+    "empty": "No analytics for this customer.",
+    "orders": "Orders",
+    "sales": "Sales",
+    "averageTicket": "Average ticket",
+    "frequency": "Frequency",
+    "per30Days": "{{count}} / 30 days",
+    "lastVisit": "Last visit",
+    "daysBetween": "Avg. days between orders",
+    "topOrderType": "Top order type",
+    "topDish": "Top dish",
+    "orderTypes": "Order types",
+    "topDishes": "Top dishes",
+    "recentOrders": "Recent orders",
+    "noOrders": "No paid orders in this period."
   }
 }
