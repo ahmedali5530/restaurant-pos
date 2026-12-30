@@ -21,6 +21,7 @@ import {
 } from "@/lib/notifications/channel.client.ts";
 import { ReactQrCode } from "@/lib/react-qr-code.tsx";
 import { useSecurity } from "@/hooks/useSecurity.ts";
+import { isTauriDesktop } from "@/lib/desktop.ts";
 
 type Option = { label: string; value: string };
 
@@ -421,7 +422,7 @@ export const ChannelSettingsPanel = ({ channel }: { channel: ChannelName }) => {
             <div className="md:col-span-2">
               <Input
                 label={t("channel.gatewayUrl")}
-                placeholder="http://whatsapp:3144"
+                placeholder={isTauriDesktop() ? "http://127.0.0.1:3144" : "http://whatsapp:3144"}
                 value={url}
                 onChange={(event) => setUrl(event.target.value)}
               />

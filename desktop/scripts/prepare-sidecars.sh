@@ -161,7 +161,7 @@ fi
 echo "Binaries ready under $BIN_DIR"
 
 # --- Stage sidecar sources (+ npm install for release packaging) ---
-SERVICES=(gateway printing payments tracking-api api sync-service)
+SERVICES=(gateway printing payments tracking-api api sync-service whatsapp)
 for svc in "${SERVICES[@]}"; do
   src="$ROOT/$svc"
   dest="$RES_DIR/sidecars/$svc"
@@ -184,10 +184,18 @@ for svc in "${SERVICES[@]}"; do
     --exclude '.env' \
     --exclude '.env.local' \
     --exclude '.env.*.local' \
+    --exclude 'data/.wwebjs_auth' \
+    --exclude 'data/.wwebjs_cache' \
+    --exclude '.wwebjs_auth' \
+    --exclude '.wwebjs_cache' \
     "$src/" "$dest/"
   if [[ "$SKIP_NPM" -eq 0 ]]; then
     echo "npm install --omit=dev in $dest"
     (cd "$dest" && npm install --omit=dev --no-fund --no-audit)
+    if [[ "$svc" == "whatsapp" ]]; then
+      echo "Installing Puppeteer Chromium into $dest/.puppeteer"
+      (cd "$dest" && PUPPETEER_CACHE_DIR="$dest/.puppeteer" npx --yes puppeteer browsers install chrome)
+    fi
   fi
 done
 

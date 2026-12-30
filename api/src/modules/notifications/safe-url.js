@@ -150,7 +150,18 @@ function lanOptions(options = {}) {
     label: String(options.label || 'POSR SMS Gateway'),
     defaultPort: String(options.defaultPort || '8080'),
     targetHint: String(options.targetHint || 'the phone on the local network'),
+    allowLoopback: options.allowLoopback === true,
   };
+}
+
+function isLoopbackHost(hostname) {
+  const host = hostOf(hostname);
+  if (host === 'localhost' || host.endsWith('.localhost')) return true;
+  if (host === '::1' || host === '0:0:0:0:0:0:0:1') return true;
+  const v4 = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) ? host : embeddedIPv4(host);
+  if (!v4) return false;
+  const first = Number(v4.split('.')[0]);
+  return first === 127;
 }
 
 function coerceLanUrl(value, options) {
@@ -183,6 +194,9 @@ function normalizeLanHttpUrl(value, options) {
     throw Object.assign(new Error(`${opts.label} URL must not include credentials`), { statusCode: 400 });
   }
   const host = hostOf(url.hostname);
+  if (opts.allowLoopback && isLoopbackHost(host)) {
+    return originOf(url, opts.defaultPort);
+  }
   if (isBlockedLanName(host)) {
     throw Object.assign(new Error(`${opts.label} URL must target ${opts.targetHint}`), { statusCode: 400 });
   }
@@ -197,6 +211,7 @@ async function assertLanHttpUrl(value, options) {
   const opts = lanOptions(options);
   const origin = normalizeLanHttpUrl(value, opts);
   const url = new URL(origin);
+  if (opts.allowLoopback && isLoopbackHost(url.hostname)) return origin;
   if (isLanAddress(url.hostname)) return origin;
   let records = [];
   try {
@@ -204,7 +219,9 @@ async function assertLanHttpUrl(value, options) {
   } catch {
     throw Object.assign(new Error(`${opts.label} host could not be resolved`), { statusCode: 400 });
   }
-  if (!records.length || records.some((record) => !isLanAddress(record.address))) {
+  const allowed = (address) =>
+    isLanAddress(address) || (opts.allowLoopback && isLoopbackHost(address));
+  if (!records.length || records.some((record) => !allowed(record.address))) {
     throw Object.assign(new Error(`${opts.label} URL must target a private LAN address`), { statusCode: 400 });
   }
   return origin;
@@ -214,6 +231,7 @@ const WHATSAPP_LAN_OPTIONS = {
   label: 'WhatsApp Web gateway',
   defaultPort: '3144',
   targetHint: 'the WhatsApp sidecar on the local network',
+  allowLoopback: true,
 };
 
 function normalizeHttpsUrl(value) {

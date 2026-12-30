@@ -15,6 +15,8 @@ pub struct DesktopConfig {
   pub surreal_db: String,
   #[serde(default)]
   pub integration_token_encryption_key: String,
+  #[serde(default)]
+  pub whatsapp_api_key: String,
 }
 
 impl DesktopConfig {
@@ -26,6 +28,7 @@ impl DesktopConfig {
       surreal_ns: "posr".to_string(),
       surreal_db: "posr".to_string(),
       integration_token_encryption_key: random_hex(32),
+      whatsapp_api_key: random_hex(32),
     }
   }
 
@@ -35,6 +38,9 @@ impl DesktopConfig {
     }
     if self.integration_token_encryption_key.len() < 16 {
       self.integration_token_encryption_key = random_hex(32);
+    }
+    if self.whatsapp_api_key.len() < 16 {
+      self.whatsapp_api_key = random_hex(32);
     }
     if self.surreal_pass.is_empty() {
       self.surreal_pass = random_hex(24);

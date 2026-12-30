@@ -178,7 +178,7 @@
     "androidApiKey": "Clé API",
     "androidApiKeyKeep": "Clé API (laisser vide pour conserver)",
     "androidHelp": "Envoie des SMS via l’application Android POSR en utilisant la SIM du téléphone. Copiez l’URL du réseau local et la clé API depuis le téléphone. Le HTTP sur le réseau local est prévu.",
-    "webHelp": "Associe un compte WhatsApp au service POSR WhatsApp Web. Avec Docker Compose, utilisez http://whatsapp:3144. Utilisez la même clé API que WHATSAPP_API_KEY sur le service. Le HTTP sur le réseau local est prévu.",
+    "webHelp": "Associe un compte WhatsApp au service POSR WhatsApp Web. Avec Docker Compose, utilisez http://whatsapp:3144. Sur POSR Desktop, utilisez http://127.0.0.1:3144 et la clé API du fichier whatsapp/api-key.txt dans les données de l’application. Le HTTP sur le réseau local est prévu.",
     "webApiKey": "Clé API",
     "webApiKeyKeep": "Clé API (laisser vide pour conserver)",
     "webPair": "Associer WhatsApp",

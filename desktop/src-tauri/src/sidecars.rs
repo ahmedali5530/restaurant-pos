@@ -68,7 +68,7 @@ impl SidecarSupervisor {
 
   pub fn snapshot_statuses(&self) -> Vec<ServiceStatusDto> {
     let names = [
-      "surreal", "gateway", "print", "payment", "tracking", "api", "sync",
+      "surreal", "gateway", "print", "payment", "tracking", "api", "sync", "whatsapp",
     ];
     let guard = self.statuses.lock().ok();
     names
@@ -95,7 +95,9 @@ impl SidecarSupervisor {
       ("tracking", "127.0.0.1:3138", "ok"),
       ("api", "127.0.0.1:3140", "ok"),
       ("sync", "127.0.0.1:3136", "ok"),
+      ("whatsapp", "127.0.0.1:3144", "posr-whatsapp-server"),
     ];
+
     for (name, addr, needle) in checks {
       let up = if *name == "surreal" {
         wait_tcp(addr, 1, 0)
@@ -307,6 +309,7 @@ fn apply_common_env(
     .env("PAYMENT_ALLOWED_ORIGINS", origins)
     .env("API_ALLOWED_ORIGINS", origins)
     .env("ALLOWED_ORIGINS", origins)
+    .env("WHATSAPP_ALLOWED_ORIGINS", origins)
     .env("SURREAL_URL", "ws://127.0.0.1:8000/rpc")
     .env("TRACKING_DB_URL", "ws://127.0.0.1:8000/rpc")
     .env("TRACKING_DB_NS", &cfg.surreal_ns)
@@ -411,6 +414,129 @@ fn spawn_node_service(
   cmd
     .spawn()
     .map_err(|e| format!("spawn {label} ({}): {e}", node.display()))
+}
+
+fn first_existing_file(candidates: &[&str]) -> Option<String> {
+  candidates
+    .iter()
+    .map(|p| p.trim())
+    .find(|p| !p.is_empty() && Path::new(p).is_file())
+    .map(|p| p.to_string())
+}
+
+fn resolve_chrome_executable() -> Option<String> {
+  if let Ok(from_env) = std::env::var("PUPPETEER_EXECUTABLE_PATH") {
+    if Path::new(from_env.trim()).is_file() {
+      return Some(from_env.trim().to_string());
+    }
+  }
+  #[cfg(windows)]
+  {
+    return first_existing_file(&[
+      r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+      r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+      r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+      r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ]);
+  }
+  #[cfg(target_os = "macos")]
+  {
+    return first_existing_file(&[
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+      "/Applications/Chromium.app/Contents/MacOS/Chromium",
+    ]);
+  }
+  #[cfg(not(any(windows, target_os = "macos")))]
+  {
+    first_existing_file(&[
+      "/usr/bin/google-chrome",
+      "/usr/bin/google-chrome-stable",
+      "/usr/bin/chromium",
+      "/usr/bin/chromium-browser",
+      "/snap/bin/chromium",
+    ])
+  }
+}
+
+fn start_whatsapp_sidecar(
+  app: &AppHandle,
+  cfg: &DesktopConfig,
+  origins: &str,
+  installer: Option<&InstallerSettings>,
+  app_data: &Path,
+  hub: &LogHub,
+  supervisor: &SidecarSupervisor,
+) {
+  if http_health("127.0.0.1:3144", "posr-whatsapp-server") {
+    hub.shell("whatsapp already healthy — reusing");
+    supervisor.set_status("whatsapp", "up");
+    return;
+  }
+
+  let auth_dir = app_data.join("whatsapp").join(".wwebjs_auth");
+  if let Err(err) = std::fs::create_dir_all(&auth_dir) {
+    hub.shell(&format!("whatsapp auth dir failed: {err}"));
+  }
+  let key_file = app_data.join("whatsapp").join("api-key.txt");
+  if let Err(err) = std::fs::write(&key_file, format!("{}\n", cfg.whatsapp_api_key)) {
+    hub.shell(&format!("whatsapp api key file failed: {err}"));
+  } else {
+    hub.shell(&format!(
+      "WhatsApp API key written to {} — paste it in Integrations → WhatsApp Web",
+      key_file.display()
+    ));
+  }
+
+  let auth_path = auth_dir.display().to_string();
+  let chrome = resolve_chrome_executable();
+  let cache_dir = paths::resolve_service_dir(Some(app), "whatsapp")
+    .map(|dir| dir.join(".puppeteer"))
+    .filter(|dir| dir.is_dir())
+    .map(|dir| dir.display().to_string());
+
+  let mut extra: Vec<(&str, &str)> = vec![
+    ("WHATSAPP_HOST", "0.0.0.0"),
+    ("WHATSAPP_PORT", "3144"),
+    ("POSR_API_URL", "http://127.0.0.1:3140"),
+    ("WHATSAPP_AUTH_PATH", auth_path.as_str()),
+    ("WHATSAPP_API_KEY", cfg.whatsapp_api_key.as_str()),
+    ("WHATSAPP_ALLOWED_ORIGINS", origins),
+  ];
+  if let Some(path) = chrome.as_deref() {
+    extra.push(("PUPPETEER_EXECUTABLE_PATH", path));
+    extra.push(("PUPPETEER_SKIP_CHROMIUM_DOWNLOAD", "true"));
+    hub.shell(&format!("whatsapp Chromium: {path}"));
+  } else if let Some(cache) = cache_dir.as_deref() {
+    extra.push(("PUPPETEER_CACHE_DIR", cache));
+    hub.shell(&format!("whatsapp Puppeteer cache: {cache}"));
+  } else {
+    hub.shell("whatsapp Chromium not found — install Chrome/Edge or stage Puppeteer Chromium");
+  }
+
+  match spawn_node_service(
+    app,
+    cfg,
+    origins,
+    installer,
+    "whatsapp",
+    "whatsapp",
+    &extra,
+    hub,
+  ) {
+    Ok(child) => {
+      push_child(supervisor, "whatsapp", child);
+      if wait_health("127.0.0.1:3144", "posr-whatsapp-server", 25) {
+        supervisor.set_status("whatsapp", "up");
+      } else {
+        supervisor.set_status("whatsapp", "starting");
+      }
+    }
+    Err(err) => {
+      hub.shell(&format!("whatsapp skipped: {err}"));
+      supervisor.set_status("whatsapp", "down");
+    }
+  }
 }
 
 fn skip_migrations() -> bool {
@@ -703,6 +829,16 @@ pub fn start_all(app: &AppHandle) -> Result<SidecarSupervisor, String> {
       }
     }
   }
+
+  start_whatsapp_sidecar(
+    app,
+    &cfg,
+    &origins,
+    installer.as_ref(),
+    &app_data,
+    &log_hub,
+    &supervisor,
+  );
 
   let _ = wait_health("127.0.0.1:3132", "posr-print-server", 25);
   supervisor.refresh_health();

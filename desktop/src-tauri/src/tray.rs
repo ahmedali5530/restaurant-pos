@@ -23,6 +23,7 @@ pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
   let tracking = MenuItemBuilder::with_id("st_tracking", "Tracking: …").enabled(false).build(app)?;
   let api = MenuItemBuilder::with_id("st_api", "API: …").enabled(false).build(app)?;
   let sync = MenuItemBuilder::with_id("st_sync", "Sync: …").enabled(false).build(app)?;
+  let whatsapp = MenuItemBuilder::with_id("st_whatsapp", "WhatsApp: …").enabled(false).build(app)?;
 
   let services = SubmenuBuilder::new(app, "Services")
     .item(&surreal)
@@ -32,6 +33,7 @@ pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     .item(&tracking)
     .item(&api)
     .item(&sync)
+    .item(&whatsapp)
     .build()?;
 
   let menu = MenuBuilder::new(app)
@@ -44,7 +46,7 @@ pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     .build()?;
 
   let status_items = Mutex::new(vec![
-    surreal, gateway, print, payment, tracking, api, sync,
+    surreal, gateway, print, payment, tracking, api, sync, whatsapp,
   ]);
   app.manage(status_items);
 
@@ -110,6 +112,7 @@ pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
                 "tracking" => "Tracking",
                 "api" => "API",
                 "sync" => "Sync",
+                "whatsapp" => "WhatsApp",
                 other => other,
               },
               st.status

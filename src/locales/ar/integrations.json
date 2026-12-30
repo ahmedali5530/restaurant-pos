@@ -178,7 +178,7 @@
     "androidApiKey": "مفتاح API",
     "androidApiKeyKeep": "مفتاح API (اتركه فارغًا للإبقاء)",
     "androidHelp": "يرسل الرسائل عبر تطبيق POSR على أندرويد باستخدام شريحة الهاتف. انسخ رابط الشبكة المحلية ومفتاح API من الهاتف. يُتوقع استخدام HTTP على الشبكة المحلية.",
-    "webHelp": "يربط حساب واتساب بخدمة POSR WhatsApp Web. من Docker Compose استخدم http://whatsapp:3144. استخدم نفس مفتاح API الموجود في WHATSAPP_API_KEY على الخدمة. يُتوقع HTTP على الشبكة المحلية.",
+    "webHelp": "يربط حساب واتساب بخدمة POSR WhatsApp Web. من Docker Compose استخدم http://whatsapp:3144. على POSR Desktop استخدم http://127.0.0.1:3144 ومفتاح API الموجود في ملف whatsapp/api-key.txt داخل بيانات التطبيق. يُتوقع HTTP على الشبكة المحلية.",
     "webApiKey": "مفتاح API",
     "webApiKeyKeep": "مفتاح API (اتركه فارغًا للإبقاء)",
     "webPair": "ربط واتساب",

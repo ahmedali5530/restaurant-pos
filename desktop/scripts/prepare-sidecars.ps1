@@ -47,16 +47,23 @@ if (-not (Test-Path $surrealDest)) {
   Invoke-WebRequest -Uri $url -OutFile $surrealDest
 }
 
-$services = @("gateway", "printing", "payments", "tracking-api", "api", "sync-service")
+$services = @("gateway", "printing", "payments", "tracking-api", "api", "sync-service", "whatsapp")
 foreach ($svc in $services) {
   $src = Join-Path $Root $svc
   $dest = Join-Path $ResDir "sidecars/$svc"
   if (-not (Test-Path $src)) { Write-Warning "missing $src"; continue }
   New-Item -ItemType Directory -Force -Path $dest | Out-Null
-  robocopy $src $dest /MIR /XD node_modules .git coverage /XF .env .env.local /NFL /NDL /NJH /NJS /nc /ns /np | Out-Null
+  robocopy $src $dest /MIR /XD node_modules .git coverage .wwebjs_auth .wwebjs_cache .puppeteer /XF .env .env.local /NFL /NDL /NJH /NJS /nc /ns /np | Out-Null
   if (-not $SkipNpm) {
     Push-Location $dest
     npm install --omit=dev --no-fund --no-audit
+    if ($svc -eq "whatsapp") {
+      $cache = Join-Path $dest ".puppeteer"
+      Write-Host "Installing Puppeteer Chromium into $cache"
+      $env:PUPPETEER_CACHE_DIR = $cache
+      npx --yes puppeteer browsers install chrome
+      Remove-Item Env:PUPPETEER_CACHE_DIR -ErrorAction SilentlyContinue
+    }
     Pop-Location
   }
 }

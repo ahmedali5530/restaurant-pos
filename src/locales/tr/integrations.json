@@ -175,7 +175,7 @@
     "androidApiKey": "API anahtarı",
     "androidApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
     "androidHelp": "POSR Android uygulaması üzerinden telefon SIM’i ile SMS gönderir. Telefondaki yerel ağ URL’sini ve API anahtarını kopyalayın. Yerel ağda HTTP beklenir.",
-    "webHelp": "Bir WhatsApp hesabını POSR WhatsApp Web hizmetine bağlar. Docker Compose’da http://whatsapp:3144 kullanın. Hizmetteki WHATSAPP_API_KEY ile aynı API anahtarını girin. Yerel ağda HTTP beklenir.",
+    "webHelp": "Bir WhatsApp hesabını POSR WhatsApp Web hizmetine bağlar. Docker Compose’da http://whatsapp:3144 kullanın. POSR Desktop’ta http://127.0.0.1:3144 adresini ve uygulama verisindeki whatsapp/api-key.txt dosyasındaki API anahtarını kullanın. Yerel ağda HTTP beklenir.",
     "webApiKey": "API anahtarı",
     "webApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
     "webPair": "WhatsApp eşleştir",
