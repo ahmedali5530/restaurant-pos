@@ -568,7 +568,8 @@ fn log_bytes(hub: &LogHub, source: &str, bytes: &[u8]) {
 }
 
 /// Same runner as Docker Compose `migrate`: baseline `latest.surql` on an empty
-/// database, then pending files tracked in `_schema_migration`.
+/// database, then pending files tracked in `_schema_migration`. Desktop also
+/// seeds `demo-data.surql` on that first run so a new store can log in.
 fn run_schema_migrations(app: &AppHandle, cfg: &DesktopConfig, _app_data: &Path, hub: &LogHub) {
   if skip_migrations() {
     hub.shell("POSR_SKIP_MIGRATIONS set — not applying schema");
@@ -614,6 +615,7 @@ fn run_schema_migrations(app: &AppHandle, cfg: &DesktopConfig, _app_data: &Path,
     .env("MIGRATIONS_DIR", migrations_dir)
     .env("PAYMENTS_ROOT", &payments)
     .env("NODE_PATH", node_path_with(&modules))
+    .env("SEED_DEMO_DATA", "1")
     .env(
       "INTEGRATION_TOKEN_ENCRYPTION_KEY",
       &cfg.integration_token_encryption_key,
@@ -632,8 +634,8 @@ fn run_schema_migrations(app: &AppHandle, cfg: &DesktopConfig, _app_data: &Path,
       log_bytes(hub, "migrate", &output.stdout);
       log_bytes(hub, "migrate", &output.stderr);
       if output.status.success() {
-        // Leave the first-run import screen up. The operator marks setup
-        // complete from that screen after importing demo data, or skipping it.
+        // Leave the first-run import screen up so the operator can apply an
+        // extra .surql patch if needed, then mark setup complete.
         hub.shell("schema migrations finished — import screen stays available");
       } else {
         let code = output

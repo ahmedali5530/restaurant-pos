@@ -283,7 +283,7 @@ POSR runs the same React app either as a browser stack behind Docker Compose or 
 
 - **What it is** — a [Tauri 2](https://tauri.app/) shell around the same Vite React app. On launch it starts the **Docker-parity stack locally** (no Docker required for day-to-day POS): SurrealDB `127.0.0.1:8000`, gateway `3142`, print `3132`, payment `3134`, tracking `3138`, API `3140`, sync `3136`, WhatsApp `3144`.
 - **When to use** — a single register PC that should own the database, installers for Windows/Linux, and stores that prefer a native window plus system tray over managing containers.
-- **First run** — an empty database gets `latest.surql` and pending migrations (same runner as Compose `migrate`); demo data is not seeded. The installer asks for store name, locale, currency, decimals, and timezone. A tray shows sidecar health; logs live under app data (`logs/sidecars.log`, in-app `/desktop-logs`).
+- **First run** — an empty database gets `latest.surql`, pending migrations, and `demo-data.surql` (same runner as Compose `migrate`, with demo seed on). The installer asks for store name, locale, currency, decimals, and timezone. A tray shows sidecar health; logs live under app data (`logs/sidecars.log`, in-app `/desktop-logs`).
 - **LAN screens** — other computers on the same network open `http://<this-pc-ip>:5173` in a browser (Kitchen `/kitchen`, order display `/order-display`, customer display `/customer-display`). The database stays on the desktop PC — allow inbound TCP **5173** and **3142**.
 - **Packages** — Linux `.deb` and AppImage; Windows NSIS `*-setup.exe` (WebView2, usually present on Windows 10/11).
 - **Dev & build**

@@ -13,7 +13,7 @@ Native shell around the Vite React app that **starts the full Docker-parity stac
 | Sync | `3136` |
 | WhatsApp | `3144` |
 
-When the app starts its own SurrealDB, it runs `migrations/scripts/run-prod-migrations.cjs` (the same runner as Docker Compose `migrate`): an empty database gets `latest.surql`, then only pending migrations are applied. Demo data is not seeded. If Surreal is already running on port 8000, migrations are skipped. `POSR_SKIP_MIGRATIONS=1` skips them too. The database setup screen remains for an extra `.surql` import when automatic setup did not finish.
+When the app starts its own SurrealDB, it runs `migrations/scripts/run-prod-migrations.cjs` (the same runner as Docker Compose `migrate`): an empty database gets `latest.surql`, pending migrations, then `demo-data.surql`. If Surreal is already running on port 8000, migrations are skipped. `POSR_SKIP_MIGRATIONS=1` skips them too. The database setup screen remains for an extra `.surql` import when automatic setup did not finish.
 
 ## Ops UX (logs, tray, installer config)
 
@@ -64,7 +64,7 @@ export POSR_REPO_ROOT="$(pwd)"
 bun run desktop:dev
 ```
 
-On first run the schema is applied automatically. Optional demo data can be imported later from settings (`migrations/demo-data.surql`).
+On first run the schema and demo data are applied automatically (`latest.surql` then `demo-data.surql`). Extra `.surql` patches can still be imported from setup or Settings.
 
 ### USB printing (host Node)
 

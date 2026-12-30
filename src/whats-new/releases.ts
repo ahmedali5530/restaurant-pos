@@ -15,6 +15,13 @@ export const RELEASES: ReleaseNotes[] = [
   },
   {
     date: '2026-12-30',
+    title: 'Desktop demo data on first run',
+    items: [
+      'A new POSR Desktop database now imports demo-data.surql together with latest.surql, so sample users, roles, and print settings are ready on first launch.',
+    ],
+  },
+  {
+    date: '2026-12-30',
     title: 'Manrope and Inter',
     items: [
       'Page titles, card titles, and table headers now use Manrope. Body text, labels, and controls use Inter.',

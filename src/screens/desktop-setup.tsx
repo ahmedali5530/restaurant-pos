@@ -1,6 +1,6 @@
 /**
  * First-run / update screen for the Tauri offline shell.
- * Operator picks one or more .surql files (schema, demo, or patches) to import.
+ * Schema and demo data apply automatically; the operator can still import extra .surql patches.
  */
 
 import { useCallback, useEffect, useState } from 'react';

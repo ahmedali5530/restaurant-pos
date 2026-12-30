@@ -368,7 +368,7 @@
 ,
   "desktopSetup": {
     "title": "Configuração do banco desktop",
-    "subtitle": "As atualizações de esquema são aplicadas automaticamente quando este aplicativo inicia o próprio banco. Use esta tela para importar um arquivo .surql extra (dados de demonstração ou um patch) se isso não aconteceu.",
+    "subtitle": "O esquema e os dados de demonstração são aplicados automaticamente quando este aplicativo inicia o próprio banco. Use esta tela para importar um patch .surql extra se a configuração automática não tiver terminado.",
     "surreal": "SurrealDB",
     "gateway": "Gateway",
     "ready": "Pronto",

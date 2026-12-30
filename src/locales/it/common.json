@@ -368,7 +368,7 @@
 ,
   "desktopSetup": {
     "title": "Configurazione database desktop",
-    "subtitle": "Gli aggiornamenti dello schema vengono applicati automaticamente quando questa app avvia il proprio database. Usa questa schermata per importare un file .surql aggiuntivo (dati demo o una patch) se non è successo.",
+    "subtitle": "Schema e dati demo vengono applicati automaticamente quando questa app avvia il proprio database. Usa questa schermata per importare una patch .surql aggiuntiva se la configurazione automatica non è riuscita.",
     "surreal": "SurrealDB",
     "gateway": "Gateway",
     "ready": "Pronto",

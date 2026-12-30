@@ -368,7 +368,7 @@
 ,
   "desktopSetup": {
     "title": "Desktop-Datenbank einrichten",
-    "subtitle": "Schema-Updates werden automatisch angewendet, wenn diese App ihre eigene Datenbank startet. Nutzen Sie diesen Bildschirm, um eine zusätzliche .surql-Datei (Demodaten oder Patch) zu importieren, falls das nicht geschehen ist.",
+    "subtitle": "Schema und Demodaten werden automatisch angewendet, wenn diese App ihre eigene Datenbank startet. Nutzen Sie diesen Bildschirm, um einen zusätzlichen .surql-Patch zu importieren, falls die automatische Einrichtung nicht abgeschlossen wurde.",
     "surreal": "SurrealDB",
     "gateway": "Gateway",
     "ready": "Bereit",
