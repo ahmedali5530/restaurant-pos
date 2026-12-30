@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Klanten",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Programma",
+    "groups": "Groepen",
+    "campaigns": "Campagnes",
+    "feedback": "Feedback"
   },
   "columns": {
     "name": "Naam",
     "phone": "Telefoon",
     "email": "E-mail",
     "address": "Adres",
-    "actions": "Acties"
+    "actions": "Acties",
+    "points": "Punten",
+    "card": "Kaart",
+    "groups": "Groepen"
   },
   "buttons": {
-    "customer": "Klant"
+    "customer": "Klant",
+    "printCard": "Kaart printen"
   },
   "forms": {
     "createCustomer": "Nieuwe klant aanmaken",
-    "updateCustomer": "{{name}} bijwerken"
+    "updateCustomer": "{{name}} bijwerken",
+    "marketingOptIn": "Marketingberichten toestaan"
   },
   "whatsapp": {
     "help": "Neem een chat over om als medewerker te antwoorden. Automatisch antwoorden pauzeert zolang het gesprek is overgenomen.",
@@ -55,5 +64,103 @@
     "order": "Bestelling",
     "previousOrders": "Bestellingen",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Punten per munteenheid",
+    "minRedeem": "Minimumpunten om in te wisselen",
+    "cardPrefix": "Kaartnummerprefix",
+    "googleReview": "Google-review-URL",
+    "active": "Programma is actief",
+    "saved": "Loyaliteitsprogramma opgeslagen",
+    "adjustTitle": "Punten aanpassen",
+    "adjustPoints": "Punten (+ erbij, − eraf)",
+    "adjustReason": "Reden",
+    "applyAdjust": "Aanpassing toepassen",
+    "adjusted": "Punten bijgewerkt",
+    "adjustNeedPoints": "Voer een puntenaantal in",
+    "adjustNegative": "Saldo kan niet onder nul",
+    "manualAdjust": "Handmatige aanpassing"
+  },
+  "groups": {
+    "slug": "Tag",
+    "add": "Groep",
+    "create": "Groep maken",
+    "update": "{{name}} bijwerken",
+    "saved": "Groep opgeslagen",
+    "saveFailed": "Groep kon niet worden opgeslagen",
+    "members": "Leden",
+    "membersPlaceholder": "Klanten aan deze groep toevoegen",
+    "membersHelp": "Leden blijven op de klantkaart, zodat kortingen en campagnes dezelfde groep gebruiken."
+  },
+  "campaigns": {
+    "add": "Campagne",
+    "create": "Campagne maken",
+    "update": "{{name}} bijwerken",
+    "saved": "Campagne opgeslagen",
+    "deleted": "Campagne verwijderd",
+    "deleteConfirm": "Campagne {{name}} verwijderen?",
+    "send": "Campagne versturen",
+    "channel": "Kanaal",
+    "channelsLabel": "Kanalen",
+    "status": "Status",
+    "sent": "Verzonden",
+    "body": "Bericht",
+    "subject": "Onderwerp",
+    "template": "WhatsApp-sjabloonnaam",
+    "help": "Campagnes gaan alleen naar klanten in de groep die marketing hebben toegestaan.",
+    "required": "Naam, minstens één kanaal, groep en bericht zijn verplicht",
+    "sentResult": "Verzonden {{sent}}, mislukt {{failed}}, overgeslagen {{skipped}}",
+    "channels": {
+      "sms": "Sms",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Formulier",
+    "create": "Feedbackformulier maken",
+    "update": "Formulier bijwerken",
+    "saved": "Formulier opgeslagen",
+    "printAll": "QR-codes printen",
+    "print": "Printen",
+    "copy": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "responses": "Reacties",
+    "average": "Gemiddelde {{value}}",
+    "form": "Formulier",
+    "rating": "Score",
+    "table": "Tafel",
+    "when": "Wanneer",
+    "summary": "Samenvatting",
+    "view": "Bekijken",
+    "responseTitle": "Reactie {{name}}",
+    "noAnswers": "Deze reactie heeft geen antwoorden.",
+    "yes": "Ja",
+    "no": "Nee",
+    "empty": "Nog geen reacties",
+    "nameRequired": "Formuliernaam is verplicht",
+    "thankYou": "Bedankbericht",
+    "askTable": "Vraag naar tafelnummer",
+    "printOnReceipt": "Print deze QR op de eindrekening",
+    "enabled": "Formulier is open",
+    "aiPrompt": "Beschrijf het formulier dat Kashif moet maken",
+    "aiBuild": "Maken met AI",
+    "aiReady": "Concept geladen — controleer en sla op",
+    "addField": "Veld toevoegen",
+    "fieldLabel": "Vraag",
+    "answer": "Antwoord",
+    "fieldType": "Type",
+    "options": "Opties, kommagescheiden",
+    "required": "Verplicht",
+    "removeField": "Verwijderen",
+    "types": {
+      "stars": "Sterren",
+      "nps": "NPS 0–10",
+      "single": "Enkele keuze",
+      "multi": "Meerdere keuzes",
+      "text": "Korte tekst",
+      "textarea": "Lange tekst",
+      "yesno": "Ja / Nee"
+    }
   }
 }

@@ -30,6 +30,7 @@ export type SettlePaidPaymentLine = {
   amount: number;
   payable: number;
   comments?: string | null;
+  pointsSpent?: number | null;
 };
 
 export type SettlePaidOrderInput = {
@@ -207,6 +208,7 @@ export async function settlePaidOrder(
         amount: Number(payment.amount),
         payable: Number(payment.payable ?? total),
         comments: payment.comments ?? null,
+        pointsSpent: payment.pointsSpent ?? null,
       })),
     cashierId: cashierId ?? null,
     taxId: taxId !== undefined ? taxId : tax?.id ? String(tax.id) : null,

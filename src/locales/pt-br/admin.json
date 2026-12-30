@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Habilite e configure primeiro um gateway de pagamento em Integrações.",
     "configureGatewayInIntegrations": "O modo e as credenciais do gateway são configurados em Integrações.",
     "createCustomer": "Criar novo cliente",
-    "updateCustomer": "Atualizar {{name}}"
+    "updateCustomer": "Atualizar {{name}}",
+    "pointsPerCurrency": "Pontos por unidade monetária",
+    "minRedeemPoints": "Pontos mínimos para resgate",
+    "maxRedeemPoints": "Pontos máximos para resgate"
   },
   "dishView": {
     "detailsTitle": "Detalhes do prato",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Clientes",
       "loyalty.customers.create": "Criar clientes",
       "loyalty.customers.update": "Atualizar clientes",
-      "loyalty.whatsapp": "Conversas do WhatsApp"
+      "loyalty.whatsapp": "Conversas do WhatsApp",
+      "loyalty.program": "Programa de fidelidade",
+      "loyalty.program.update": "Atualizar programa de fidelidade",
+      "loyalty.groups": "Grupos de clientes",
+      "loyalty.groups.create": "Criar grupos de clientes",
+      "loyalty.groups.update": "Atualizar grupos de clientes",
+      "loyalty.campaigns": "Campanhas de fidelidade",
+      "loyalty.campaigns.create": "Criar campanhas de fidelidade",
+      "loyalty.campaigns.update": "Enviar campanhas de fidelidade",
+      "loyalty.feedback": "Feedback dos clientes",
+      "loyalty.feedback.create": "Criar formulários de feedback",
+      "loyalty.feedback.update": "Atualizar formulários de feedback"
     }
   },
   "discountEngine": {

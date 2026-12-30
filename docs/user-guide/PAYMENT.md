@@ -184,15 +184,20 @@ Each tender appears in the list on the far right of the receiving panel.
 
 ### Points tender
 
-When a Points payment type exists, redeem loyalty points as tender on the check.
+When a Points payment type exists, redeem loyalty points as tender on the check. Attach a customer first. The till converts points with the payment type rate (default 100 points = 1 currency unit), caps the line at the remaining due and the customer wallet, and stores both the currency amount and the points spent.
 
-1. Open Payment and select the Points payment type.
-2. Enter or confirm the points amount / value to redeem.
-3. Complete remaining balance with another tender if needed.
+1. Attach the customer on the order.
+2. Open Payment and select the Points payment type.
+3. Enter the currency value to redeem, or leave the remaining amount. The till converts that value to points and refuses the line if the wallet is short or below the minimum redeem.
+4. Complete remaining balance with cash, card, or another tender if needed.
+5. After the check is paid, the customer earns points only on the cash, card, and remote portion. Paying with points does not earn more points.
+6. A full refund restores redeemed points and reverses points earned on that check.
 
 **Fields**
 
-- **Points type** — Payment type with kind Points; converts points to currency per configuration.
+- **Points type** — Payment type with kind Points.
+- **Points per currency unit** — How many points equal 1 currency unit (default 100).
+- **Minimum / maximum redeem points** — Optional caps on a single Points tender line.
 
 ![Points payment type on the tender panel.](images/en/payment-points.png)
 

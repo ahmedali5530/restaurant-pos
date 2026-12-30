@@ -306,6 +306,7 @@ async function paymentMethods(db, settings) {
   const selected = new Set((settings.paymentTypeIds || []).map(paymentTypeKey).filter(Boolean));
   const methods = types
     .filter((pt) => selected.has(paymentTypeKey(pt.id)))
+    .filter((pt) => String(pt.type || '').toLowerCase() !== 'points')
     .filter((pt) => isRemotePaymentTypeAvailable(pt, gatewayStatus))
     .map((pt) => ({
       id: pt.id,

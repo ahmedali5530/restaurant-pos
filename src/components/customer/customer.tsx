@@ -12,6 +12,7 @@ import { terminalSyncService } from "@/infrastructure/sync/sync-service.ts";
 import { toast } from "sonner";
 import {useDB} from "@/api/db/db.ts";
 import {Tables} from "@/api/db/tables.ts";
+import {cardLookupValue} from "@/lib/loyalty/points.ts";
 
 export interface Props {
   onAttach?: () => void;
@@ -35,12 +36,12 @@ export const Customers = ({
     let list = await posStore.searchCustomers(query, limit) as Customer[];
     try {
       const [rows] = await db.query(`SELECT * FROM ${Tables.customers} ORDER BY name`);
-      const needle = query.trim().toLowerCase();
+      const needle = cardLookupValue(query).toLowerCase();
       const remote = (Array.isArray(rows) ? rows : []) as Customer[];
       const matched = remote
         .filter((row) => {
           if (!needle) return true;
-          const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''}`.toLowerCase();
+          const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''} ${row.card_number ?? ''}`.toLowerCase();
           return hay.includes(needle);
         })
         .slice(0, limit);

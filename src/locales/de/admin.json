@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Aktivieren und konfigurieren Sie zuerst ein Zahlungsgateway unter Integrationen.",
     "configureGatewayInIntegrations": "Gateway-Modus und Zugangsdaten werden unter Integrationen konfiguriert.",
     "createCustomer": "Neuen Kunden erstellen",
-    "updateCustomer": "{{name}} aktualisieren"
+    "updateCustomer": "{{name}} aktualisieren",
+    "pointsPerCurrency": "Punkte pro Währungseinheit",
+    "minRedeemPoints": "Mindestpunkte zum Einlösen",
+    "maxRedeemPoints": "Höchstpunkte zum Einlösen"
   },
   "dishView": {
     "detailsTitle": "Gerichtdetails",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Kunden",
       "loyalty.customers.create": "Kunden erstellen",
       "loyalty.customers.update": "Kunden aktualisieren",
-      "loyalty.whatsapp": "WhatsApp-Unterhaltungen"
+      "loyalty.whatsapp": "WhatsApp-Unterhaltungen",
+      "loyalty.program": "Treueprogramm",
+      "loyalty.program.update": "Treueprogramm aktualisieren",
+      "loyalty.groups": "Kundengruppen",
+      "loyalty.groups.create": "Kundengruppen anlegen",
+      "loyalty.groups.update": "Kundengruppen aktualisieren",
+      "loyalty.campaigns": "Treuekampagnen",
+      "loyalty.campaigns.create": "Treuekampagnen anlegen",
+      "loyalty.campaigns.update": "Treuekampagnen senden",
+      "loyalty.feedback": "Gästefeedback",
+      "loyalty.feedback.create": "Feedback-Formulare anlegen",
+      "loyalty.feedback.update": "Feedback-Formulare aktualisieren"
     }
   },
   "discountEngine": {

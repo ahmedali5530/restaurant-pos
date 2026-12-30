@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Customers",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Program",
+    "groups": "Groups",
+    "campaigns": "Campaigns",
+    "feedback": "Feedback"
   },
   "columns": {
     "name": "Name",
     "phone": "Phone",
     "email": "Email",
     "address": "Address",
-    "actions": "Actions"
+    "actions": "Actions",
+    "points": "Points",
+    "card": "Card",
+    "groups": "Groups"
   },
   "buttons": {
-    "customer": "Customer"
+    "customer": "Customer",
+    "printCard": "Print card"
   },
   "forms": {
     "createCustomer": "Create new customer",
-    "updateCustomer": "Update {{name}}"
+    "updateCustomer": "Update {{name}}",
+    "marketingOptIn": "Allow marketing messages"
   },
   "whatsapp": {
     "help": "Take a chat to reply as staff. Auto-reply pauses while the conversation is taken.",
@@ -55,5 +64,103 @@
     "order": "Order",
     "previousOrders": "Orders",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Points earned per currency unit",
+    "minRedeem": "Minimum points to redeem",
+    "cardPrefix": "Card number prefix",
+    "googleReview": "Google review URL",
+    "active": "Program is active",
+    "saved": "Loyalty program saved",
+    "adjustTitle": "Adjust points",
+    "adjustPoints": "Points (+ earn, − remove)",
+    "adjustReason": "Reason",
+    "applyAdjust": "Apply adjustment",
+    "adjusted": "Points updated",
+    "adjustNeedPoints": "Enter a points amount",
+    "adjustNegative": "Balance cannot go below zero",
+    "manualAdjust": "Manual adjustment"
+  },
+  "groups": {
+    "slug": "Tag",
+    "add": "Group",
+    "create": "Create group",
+    "update": "Update {{name}}",
+    "saved": "Group saved",
+    "saveFailed": "Group could not be saved",
+    "members": "Members",
+    "membersPlaceholder": "Add customers to this group",
+    "membersHelp": "Members stay on the customer record, so discounts and campaigns use the same group."
+  },
+  "campaigns": {
+    "add": "Campaign",
+    "create": "Create campaign",
+    "update": "Update {{name}}",
+    "saved": "Campaign saved",
+    "deleted": "Campaign deleted",
+    "deleteConfirm": "Delete campaign {{name}}?",
+    "send": "Send campaign",
+    "channel": "Channel",
+    "channelsLabel": "Channels",
+    "status": "Status",
+    "sent": "Sent",
+    "body": "Message",
+    "subject": "Subject",
+    "template": "WhatsApp template name",
+    "help": "Campaigns send only to customers in the group who opted in to marketing.",
+    "required": "Name, at least one channel, group, and message are required",
+    "sentResult": "Sent {{sent}}, failed {{failed}}, skipped {{skipped}}",
+    "channels": {
+      "sms": "SMS",
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Form",
+    "create": "Create feedback form",
+    "update": "Update feedback form",
+    "saved": "Feedback form saved",
+    "printAll": "Print QR codes",
+    "print": "Print",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "responses": "Responses",
+    "average": "Average {{value}}",
+    "form": "Form",
+    "rating": "Rating",
+    "table": "Table",
+    "when": "When",
+    "summary": "Summary",
+    "view": "View",
+    "responseTitle": "{{name}} response",
+    "noAnswers": "This response has no answers.",
+    "yes": "Yes",
+    "no": "No",
+    "empty": "No responses yet",
+    "nameRequired": "Form name is required",
+    "thankYou": "Thank-you message",
+    "askTable": "Ask for table number",
+    "printOnReceipt": "Print this QR on the final bill",
+    "enabled": "Form is open",
+    "aiPrompt": "Describe the form Kashif should draft",
+    "aiBuild": "Build with AI",
+    "aiReady": "Draft loaded — review and save",
+    "addField": "Add field",
+    "fieldLabel": "Question",
+    "answer": "Answer",
+    "fieldType": "Type",
+    "options": "Options, comma separated",
+    "required": "Required",
+    "removeField": "Remove",
+    "types": {
+      "stars": "Star rating",
+      "nps": "NPS 0–10",
+      "single": "Single choice",
+      "multi": "Multiple choice",
+      "text": "Short text",
+      "textarea": "Long text",
+      "yesno": "Yes / No"
+    }
   }
 }

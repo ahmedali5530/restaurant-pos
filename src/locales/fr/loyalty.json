@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Clients",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Programme",
+    "groups": "Groupes",
+    "campaigns": "Campagnes",
+    "feedback": "Avis"
   },
   "columns": {
     "name": "Nom",
     "phone": "Téléphone",
     "email": "E-mail",
     "address": "Adresse",
-    "actions": "Actions"
+    "actions": "Actions",
+    "points": "Points",
+    "card": "Carte",
+    "groups": "Groupes"
   },
   "buttons": {
-    "customer": "Client"
+    "customer": "Client",
+    "printCard": "Imprimer la carte"
   },
   "forms": {
     "createCustomer": "Créer un nouveau client",
-    "updateCustomer": "Mettre à jour {{name}}"
+    "updateCustomer": "Mettre à jour {{name}}",
+    "marketingOptIn": "Autoriser les messages marketing"
   },
   "whatsapp": {
     "help": "Prenez un chat pour répondre en tant que personnel. La réponse automatique est en pause tant que la conversation est prise.",
@@ -55,5 +64,103 @@
     "order": "Commande",
     "previousOrders": "Commandes",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Points gagnés par unité monétaire",
+    "minRedeem": "Points minimum pour utiliser",
+    "cardPrefix": "Préfixe de carte",
+    "googleReview": "URL d’avis Google",
+    "active": "Le programme est actif",
+    "saved": "Programme de fidélité enregistré",
+    "adjustTitle": "Ajuster les points",
+    "adjustPoints": "Points (+ ajouter, − retirer)",
+    "adjustReason": "Motif",
+    "applyAdjust": "Appliquer l’ajustement",
+    "adjusted": "Points mis à jour",
+    "adjustNeedPoints": "Saisissez un montant de points",
+    "adjustNegative": "Le solde ne peut pas être négatif",
+    "manualAdjust": "Ajustement manuel"
+  },
+  "groups": {
+    "slug": "Tag",
+    "add": "Groupe",
+    "create": "Créer un groupe",
+    "update": "Mettre à jour {{name}}",
+    "saved": "Groupe enregistré",
+    "saveFailed": "Le groupe n’a pas pu être enregistré",
+    "members": "Membres",
+    "membersPlaceholder": "Ajouter des clients à ce groupe",
+    "membersHelp": "Les membres restent sur la fiche client, donc remises et campagnes utilisent le même groupe."
+  },
+  "campaigns": {
+    "add": "Campagne",
+    "create": "Créer une campagne",
+    "update": "Mettre à jour {{name}}",
+    "saved": "Campagne enregistrée",
+    "deleted": "Campagne supprimée",
+    "deleteConfirm": "Supprimer la campagne {{name}} ?",
+    "send": "Envoyer la campagne",
+    "channel": "Canal",
+    "channelsLabel": "Canaux",
+    "status": "Statut",
+    "sent": "Envoyés",
+    "body": "Message",
+    "subject": "Objet",
+    "template": "Nom du modèle WhatsApp",
+    "help": "Les campagnes ne partent qu’aux clients du groupe qui ont accepté le marketing.",
+    "required": "Le nom, au moins un canal, le groupe et le message sont requis",
+    "sentResult": "Envoyés {{sent}}, échecs {{failed}}, ignorés {{skipped}}",
+    "channels": {
+      "sms": "SMS",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Formulaire",
+    "create": "Créer un formulaire",
+    "update": "Mettre à jour le formulaire",
+    "saved": "Formulaire enregistré",
+    "printAll": "Imprimer les QR",
+    "print": "Imprimer",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "responses": "Réponses",
+    "average": "Moyenne {{value}}",
+    "form": "Formulaire",
+    "rating": "Note",
+    "table": "Table",
+    "when": "Quand",
+    "summary": "Résumé",
+    "view": "Voir",
+    "responseTitle": "Réponse {{name}}",
+    "noAnswers": "Cette réponse n’a pas de réponses.",
+    "yes": "Oui",
+    "no": "Non",
+    "empty": "Pas encore de réponses",
+    "nameRequired": "Le nom du formulaire est requis",
+    "thankYou": "Message de remerciement",
+    "askTable": "Demander le numéro de table",
+    "printOnReceipt": "Imprimer ce QR sur l’addition",
+    "enabled": "Le formulaire est ouvert",
+    "aiPrompt": "Décrivez le formulaire que Kashif doit préparer",
+    "aiBuild": "Créer avec l’IA",
+    "aiReady": "Brouillon chargé — vérifiez et enregistrez",
+    "addField": "Ajouter un champ",
+    "fieldLabel": "Question",
+    "answer": "Réponse",
+    "fieldType": "Type",
+    "options": "Options, séparées par des virgules",
+    "required": "Obligatoire",
+    "removeField": "Retirer",
+    "types": {
+      "stars": "Étoiles",
+      "nps": "NPS 0–10",
+      "single": "Choix unique",
+      "multi": "Choix multiple",
+      "text": "Texte court",
+      "textarea": "Texte long",
+      "yesno": "Oui / Non"
+    }
   }
 }

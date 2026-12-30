@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Müşteriler",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Program",
+    "groups": "Gruplar",
+    "campaigns": "Kampanyalar",
+    "feedback": "Geri bildirim"
   },
   "columns": {
     "name": "Ad",
     "phone": "Telefon",
     "email": "E-posta",
     "address": "Adres",
-    "actions": "İşlemler"
+    "actions": "İşlemler",
+    "points": "Puan",
+    "card": "Kart",
+    "groups": "Gruplar"
   },
   "buttons": {
-    "customer": "Müşteri"
+    "customer": "Müşteri",
+    "printCard": "Kartı yazdır"
   },
   "forms": {
     "createCustomer": "Yeni müşteri oluştur",
-    "updateCustomer": "{{name}} güncelle"
+    "updateCustomer": "{{name}} güncelle",
+    "marketingOptIn": "Pazarlama mesajlarına izin ver"
   },
   "whatsapp": {
     "help": "Personel olarak yanıtlamak için sohbeti alın. Konuşma alındığı sürece otomatik yanıt durur.",
@@ -55,5 +64,103 @@
     "order": "Sipariş",
     "previousOrders": "Siparişler",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Para birimi başına kazanılan puan",
+    "minRedeem": "Kullanmak için minimum puan",
+    "cardPrefix": "Kart numarası öneki",
+    "googleReview": "Google yorum URL’si",
+    "active": "Program aktif",
+    "saved": "Sadakat programı kaydedildi",
+    "adjustTitle": "Puan düzelt",
+    "adjustPoints": "Puan (+ ekle, − düş)",
+    "adjustReason": "Neden",
+    "applyAdjust": "Düzeltmeyi uygula",
+    "adjusted": "Puanlar güncellendi",
+    "adjustNeedPoints": "Bir puan miktarı girin",
+    "adjustNegative": "Bakiye sıfırın altına inemez",
+    "manualAdjust": "Elle düzeltme"
+  },
+  "groups": {
+    "slug": "Etiket",
+    "add": "Grup",
+    "create": "Grup oluştur",
+    "update": "{{name}} güncelle",
+    "saved": "Grup kaydedildi",
+    "saveFailed": "Grup kaydedilemedi",
+    "members": "Üyeler",
+    "membersPlaceholder": "Bu gruba müşteri ekleyin",
+    "membersHelp": "Üyeler müşteri kaydında kalır; indirimler ve kampanyalar aynı grubu kullanır."
+  },
+  "campaigns": {
+    "add": "Kampanya",
+    "create": "Kampanya oluştur",
+    "update": "{{name}} güncelle",
+    "saved": "Kampanya kaydedildi",
+    "deleted": "Kampanya silindi",
+    "deleteConfirm": "{{name}} kampanyası silinsin mi?",
+    "send": "Kampanyayı gönder",
+    "channel": "Kanal",
+    "channelsLabel": "Kanallar",
+    "status": "Durum",
+    "sent": "Gönderilen",
+    "body": "Mesaj",
+    "subject": "Konu",
+    "template": "WhatsApp şablon adı",
+    "help": "Kampanyalar yalnızca gruptaki ve pazarlamayı kabul eden müşterilere gider.",
+    "required": "Ad, en az bir kanal, grup ve mesaj gerekli",
+    "sentResult": "Gönderilen {{sent}}, başarısız {{failed}}, atlanan {{skipped}}",
+    "channels": {
+      "sms": "SMS",
+      "email": "E-posta",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Form",
+    "create": "Geri bildirim formu oluştur",
+    "update": "Formu güncelle",
+    "saved": "Form kaydedildi",
+    "printAll": "QR kodlarını yazdır",
+    "print": "Yazdır",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "responses": "Yanıtlar",
+    "average": "Ortalama {{value}}",
+    "form": "Form",
+    "rating": "Puan",
+    "table": "Masa",
+    "when": "Zaman",
+    "summary": "Özet",
+    "view": "Görüntüle",
+    "responseTitle": "{{name}} yanıtı",
+    "noAnswers": "Bu yanıtta cevap yok.",
+    "yes": "Evet",
+    "no": "Hayır",
+    "empty": "Henüz yanıt yok",
+    "nameRequired": "Form adı gerekli",
+    "thankYou": "Teşekkür mesajı",
+    "askTable": "Masa numarası sor",
+    "printOnReceipt": "Bu QR’yi nihai hesaba yazdır",
+    "enabled": "Form açık",
+    "aiPrompt": "Kashif’in hazırlaması gereken formu anlatın",
+    "aiBuild": "Yapay zeka ile oluştur",
+    "aiReady": "Taslak yüklendi — kontrol edip kaydedin",
+    "addField": "Alan ekle",
+    "fieldLabel": "Soru",
+    "answer": "Yanıt",
+    "fieldType": "Tür",
+    "options": "Seçenekler, virgülle",
+    "required": "Zorunlu",
+    "removeField": "Kaldır",
+    "types": {
+      "stars": "Yıldız",
+      "nps": "NPS 0–10",
+      "single": "Tek seçim",
+      "multi": "Çoklu seçim",
+      "text": "Kısa metin",
+      "textarea": "Uzun metin",
+      "yesno": "Evet / Hayır"
+    }
   }
 }

@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Abilita e configura prima un gateway di pagamento in Integrazioni.",
     "configureGatewayInIntegrations": "Modalità e credenziali del gateway si configurano in Integrazioni.",
     "createCustomer": "Crea nuovo cliente",
-    "updateCustomer": "Aggiorna {{name}}"
+    "updateCustomer": "Aggiorna {{name}}",
+    "pointsPerCurrency": "Punti per unità di valuta",
+    "minRedeemPoints": "Punti minimi da riscattare",
+    "maxRedeemPoints": "Punti massimi da riscattare"
   },
   "dishView": {
     "detailsTitle": "Dettagli piatto",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Clienti",
       "loyalty.customers.create": "Crea clienti",
       "loyalty.customers.update": "Aggiorna clienti",
-      "loyalty.whatsapp": "Conversazioni WhatsApp"
+      "loyalty.whatsapp": "Conversazioni WhatsApp",
+      "loyalty.program": "Programma fedeltà",
+      "loyalty.program.update": "Aggiorna programma fedeltà",
+      "loyalty.groups": "Gruppi clienti",
+      "loyalty.groups.create": "Crea gruppi clienti",
+      "loyalty.groups.update": "Aggiorna gruppi clienti",
+      "loyalty.campaigns": "Campagne fedeltà",
+      "loyalty.campaigns.create": "Crea campagne fedeltà",
+      "loyalty.campaigns.update": "Invia campagne fedeltà",
+      "loyalty.feedback": "Feedback ospiti",
+      "loyalty.feedback.create": "Crea moduli feedback",
+      "loyalty.feedback.update": "Aggiorna moduli feedback"
     }
   },
   "discountEngine": {

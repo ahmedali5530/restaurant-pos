@@ -145,7 +145,12 @@ export const parseOrderQueryResult = (result: unknown): Order | undefined => {
   }
 
   if (row && typeof row === 'object' && 'id' in row) {
-    return row as Order;
+    const order = row as Order;
+    // Surreal FETCH can collapse a one-item `items` array into a single record.
+    if (order.items != null && !Array.isArray(order.items)) {
+      return { ...order, items: [order.items as any] };
+    }
+    return order;
   }
 
   return undefined;

@@ -42,7 +42,7 @@ Traditional restaurant POS software often depends on cloud connectivity and sepa
 - **AI-native** — **Kashif** for natural-language reporting, inventory/staff forecasts, and proposed configuration changes; plus AI Import for bulk file uploads
 - **Real-time** — WebSocket sync across POS, KDS, manager, and delivery apps
 - **Restaurant-specific** — tables, seats, modifiers, recipes, kitchen production, buffet, fiscalization
-- **Guest messaging** — WhatsApp ordering, Loyalty customer threads, and automation alerts over in-app, email, SMS, and WhatsApp
+- **Guest messaging** — WhatsApp ordering, Loyalty customer threads, campaigns, QR feedback, and automation alerts over in-app, email, SMS, and WhatsApp
 - **Extensible** — event-driven Integration Manager for fiscal, accounting, logging, and more
 
 ---
@@ -183,7 +183,13 @@ Write proposals use the same review-and-confirm pipeline as **AI Import** — Ka
 
 ### Loyalty, WhatsApp, and notifications
 
-- **Loyalty** — customer directory with name, number, email, and address; order customer screen lists and edits saved customers
+- **Loyalty customers** — directory with name, number, email, address, points, card, and groups; order customer screen lists and edits saved customers; marketing opt-in gates campaign sends
+- **Loyalty program** — Loyalty → Program sets earn rate, minimum redeem, card prefix, and Google review URL; staff can apply a manual points adjustment
+- **Cards** — customers get a loyalty card number and printable QR; attach a guest at the till by phone, name, card, or a scanned `LOYALTY:` code
+- **Groups** — named customer groups with members; the group tag still drives existing discounts and campaigns
+- **Points tender** — redeem wallet points as payment; the till converts points with the payment-type rate, requires an attached customer, and caps the line at remaining due and the wallet. After payment, points are earned only on cash, card, and remote amounts. Refunds reverse earn and restore redeemed points
+- **Campaigns** — Loyalty → Campaigns sends opt-in SMS, email, and WhatsApp to a group; one send can use several channels; campaigns can be edited or deleted
+- **QR feedback** — Loyalty → Feedback builds guest forms by hand or with Kashif, prints a QR, and lists responses with the full answers, table, rating, and time
 - **WhatsApp inbox** — Loyalty holds conversation threads; staff can take a chat, reply, block a contact, and open the customer; pairing and auto-reply stay in Integrations
 - **Inbox** — toolbar bell opens in-app notifications, including security alerts; markdown bodies; archive and mark-read
 - **Automation rules** — Manage → Automation rules can run on a schedule, a business event, or stay **live** while enabled. Live rules watch sync conflicts, reorder levels, recipe stock, excessive voids/discounts/refunds, and security anomalies. Findings go to in-app, email, SMS, or WhatsApp. Purchase and dish-availability changes stay in the inbox until a recipient confirms
@@ -294,8 +300,8 @@ Full prerequisites, USB printing notes, and env overrides: [desktop/README.md](d
 
 ## Roadmap
 
-1. [ ] Multi-branch synchronization improvements
-2. [ ] Extend AI to CRUD / autonomous operations
+1. [x] Multi-branch synchronization improvements
+2. [x] Extend AI to CRUD / autonomous operations
 3. [x] QR code and self-ordering
 4. [ ] Tap-to-pay on mobile apps
 5. [ ] Targeted sales / performance

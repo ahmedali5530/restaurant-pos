@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "تمت طباعة الفاتورة المؤقتة مسبقاً",
     "alreadyClosed": "هذا الطلب مغلق بالفعل.",
     "notOwner": "يتم التعامل مع هذا الطلب من جهاز آخر.",
-    "notOrderUser": "هذا الطلب المفتوح يخص مستخدماً آخر"
+    "notOrderUser": "هذا الطلب المفتوح يخص مستخدماً آخر",
+    "pointsNeedCustomer": "اربط عميلاً قبل استبدال النقاط",
+    "pointsInsufficient": "هذا العميل لا يملك نقاطًا كافية",
+    "pointsMin": "استبدل {{count}} نقطة على الأقل"
   },
   "remote": {
     "remoteLabel": "{{name}} (عن بُعد)",

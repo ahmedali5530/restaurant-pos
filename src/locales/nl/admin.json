@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Schakel eerst een betaalgateway in en configureer die onder Integraties.",
     "configureGatewayInIntegrations": "Gatewaymodus en inloggegevens worden geconfigureerd onder Integraties.",
     "createCustomer": "Nieuwe klant aanmaken",
-    "updateCustomer": "{{name}} bijwerken"
+    "updateCustomer": "{{name}} bijwerken",
+    "pointsPerCurrency": "Punten per munteenheid",
+    "minRedeemPoints": "Minimum in te wisselen punten",
+    "maxRedeemPoints": "Maximum in te wisselen punten"
   },
   "dishView": {
     "detailsTitle": "Gerechtdetails",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Klanten",
       "loyalty.customers.create": "Klanten aanmaken",
       "loyalty.customers.update": "Klanten bijwerken",
-      "loyalty.whatsapp": "WhatsApp-gesprekken"
+      "loyalty.whatsapp": "WhatsApp-gesprekken",
+      "loyalty.program": "Loyaliteitsprogramma",
+      "loyalty.program.update": "Loyaliteitsprogramma bijwerken",
+      "loyalty.groups": "Klantgroepen",
+      "loyalty.groups.create": "Klantgroepen maken",
+      "loyalty.groups.update": "Klantgroepen bijwerken",
+      "loyalty.campaigns": "Loyaliteitscampagnes",
+      "loyalty.campaigns.create": "Loyaliteitscampagnes maken",
+      "loyalty.campaigns.update": "Loyaliteitscampagnes versturen",
+      "loyalty.feedback": "Gastfeedback",
+      "loyalty.feedback.create": "Feedbackformulieren maken",
+      "loyalty.feedback.update": "Feedbackformulieren bijwerken"
     }
   },
   "discountEngine": {

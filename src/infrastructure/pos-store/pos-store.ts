@@ -468,6 +468,11 @@ export class PosStore {
     return catalog.searchCustomers(query, limit);
   }
 
+  async getCustomer(id: string) {
+    const key = String(id).includes(":") ? String(id) : `customer:${id}`;
+    return getPosStoreDatabase().customers.get(key);
+  }
+
   upsertCatalogRecords(table: string, records: any[]) {
     return catalog.upsertCatalogRecords(table, records);
   }

@@ -295,6 +295,20 @@ export async function printFinalBillAfterSettle(opts: {
   const qrcodes = await getFiscalQrcodesForOrderPrint(opts.db as any, opts.orderId).catch(
     () => [],
   );
+  try {
+    const [forms] = await (opts.db as any).query(
+      `SELECT name, token FROM feedback_form WHERE enabled = true AND print_on_receipt = true LIMIT 1`,
+    );
+    const form = Array.isArray(forms) ? forms[0] : null;
+    if (form?.token) {
+      qrcodes.push({
+        value: `${window.location.origin}/feedback.html?t=${encodeURIComponent(form.token)}`,
+        description: form.name || 'Feedback',
+      });
+    }
+  } catch {
+    // Receipt still prints when feedback tables are not migrated yet.
+  }
 
   await requestBillPrint({
     db: opts.db,

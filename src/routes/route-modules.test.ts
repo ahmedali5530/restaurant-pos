@@ -26,6 +26,10 @@ describe('resolveRouteModule', () => {
     expect(resolveRouteModule('/loyalty')).toBeUndefined();
     expect(resolveRouteModule('/loyalty/customers')).toBe('loyalty.customers');
     expect(resolveRouteModule('/loyalty/whatsapp')).toBe('loyalty.whatsapp');
+    expect(resolveRouteModule('/loyalty/program')).toBe('loyalty.program');
+    expect(resolveRouteModule('/loyalty/groups')).toBe('loyalty.groups');
+    expect(resolveRouteModule('/loyalty/campaigns')).toBe('loyalty.campaigns');
+    expect(resolveRouteModule('/loyalty/feedback')).toBe('loyalty.feedback');
   });
 
   it('requires inventory for print URLs and does not treat print as a tab', () => {

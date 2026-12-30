@@ -43,6 +43,9 @@ const validationSchema = yup.object({
   type: selectOptionSchema.required(i18n.t('validation:required')),
   gateway: selectOptionSchema.nullable().optional(),
   tax: selectOptionSchema.optional().nullable(),
+  points_per_currency_unit: yup.mixed().optional().nullable(),
+  min_redeem_points: yup.mixed().optional().nullable(),
+  max_redeem_points: yup.mixed().optional().nullable(),
 });
 
 function resolveSelectRecordId(option: { value?: unknown } | null | undefined) {
@@ -91,10 +94,13 @@ export const PaymentTypeForm = ({
           label: descriptor?.label || gatewayId,
           value: gatewayId
         } : null),
-        tax: (data.tax ? {
+          tax: (data.tax ? {
           label: `${data?.tax?.name} ${data?.tax?.rate}%`,
           value: data?.tax?.id != null ? String(data.tax.id) : undefined
         } : null),
+        points_per_currency_unit: src.points_per_currency_unit ?? data.points_per_currency_unit ?? 100,
+        min_redeem_points: src.min_redeem_points ?? data.min_redeem_points ?? "",
+        max_redeem_points: src.max_redeem_points ?? data.max_redeem_points ?? "",
       });
     })();
     return () => { cancelled = true; };
@@ -119,6 +125,7 @@ export const PaymentTypeForm = ({
   ];
   const selectedType = watch('type');
   const isRemoteType = selectedType?.value === 'Remote';
+  const isPointsType = selectedType?.value === 'Points';
   const [enabledGateways, setEnabledGateways] = useState<PaymentGatewayPublicConfig[]>([]);
   const [gatewaysLoaded, setGatewaysLoaded] = useState(false);
 
@@ -141,6 +148,15 @@ export const PaymentTypeForm = ({
       tax: resolveSelectRecordId(values.tax),
       discounts: null,
       has_discount: false,
+      points_per_currency_unit: values.type?.value === 'Points'
+        ? (Number.isFinite(Number(values.points_per_currency_unit)) ? Number(values.points_per_currency_unit) : 100)
+        : null,
+      min_redeem_points: values.type?.value === 'Points' && values.min_redeem_points !== '' && values.min_redeem_points != null
+        ? (Number.isFinite(Number(values.min_redeem_points)) ? Number(values.min_redeem_points) : null)
+        : null,
+      max_redeem_points: values.type?.value === 'Points' && values.max_redeem_points !== '' && values.max_redeem_points != null
+        ? (Number.isFinite(Number(values.max_redeem_points)) ? Number(values.max_redeem_points) : null)
+        : null,
     };
 
     try {
@@ -190,7 +206,7 @@ export const PaymentTypeForm = ({
           : t('toast:admin.paymentTypeSaved', { name: values.name })
       );
     }catch(e){
-      toast.error(e);
+      toast.error(e instanceof Error ? e.message : String(e));
       console.log(e)
     }
   }
@@ -287,6 +303,53 @@ export const PaymentTypeForm = ({
               />
             </div>
           </div>
+
+          {isPointsType && (
+            <div className="grid grid-cols-3 gap-3 mb-3">
+              <div>
+                <Controller
+                  name="points_per_currency_unit"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      type="number"
+                      label={t('forms.pointsPerCurrency')}
+                      value={String(field.value ?? 100)}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </div>
+              <div>
+                <Controller
+                  name="min_redeem_points"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      type="number"
+                      label={t('forms.minRedeemPoints')}
+                      value={String(field.value ?? "")}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </div>
+              <div>
+                <Controller
+                  name="max_redeem_points"
+                  control={control}
+                  render={({ field }) => (
+                    <Input
+                      type="number"
+                      label={t('forms.maxRedeemPoints')}
+                      value={String(field.value ?? "")}
+                      onChange={field.onChange}
+                    />
+                  )}
+                />
+              </div>
+            </div>
+          )}
 
           {isRemoteType && (
             <div className="mb-3">

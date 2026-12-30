@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Activez et configurez d’abord une passerelle de paiement dans Intégrations.",
     "configureGatewayInIntegrations": "Le mode et les identifiants de la passerelle se configurent dans Intégrations.",
     "createCustomer": "Créer un nouveau client",
-    "updateCustomer": "Mettre à jour {{name}}"
+    "updateCustomer": "Mettre à jour {{name}}",
+    "pointsPerCurrency": "Points par unité monétaire",
+    "minRedeemPoints": "Points minimum à utiliser",
+    "maxRedeemPoints": "Points maximum à utiliser"
   },
   "dishView": {
     "detailsTitle": "Détails du plat",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Clients",
       "loyalty.customers.create": "Créer des clients",
       "loyalty.customers.update": "Mettre à jour les clients",
-      "loyalty.whatsapp": "Conversations WhatsApp"
+      "loyalty.whatsapp": "Conversations WhatsApp",
+      "loyalty.program": "Programme de fidélité",
+      "loyalty.program.update": "Mettre à jour le programme de fidélité",
+      "loyalty.groups": "Groupes clients",
+      "loyalty.groups.create": "Créer des groupes clients",
+      "loyalty.groups.update": "Mettre à jour les groupes clients",
+      "loyalty.campaigns": "Campagnes de fidélité",
+      "loyalty.campaigns.create": "Créer des campagnes de fidélité",
+      "loyalty.campaigns.update": "Envoyer des campagnes de fidélité",
+      "loyalty.feedback": "Avis clients",
+      "loyalty.feedback.create": "Créer des formulaires d’avis",
+      "loyalty.feedback.update": "Mettre à jour les formulaires d’avis"
     }
   },
   "discountEngine": {

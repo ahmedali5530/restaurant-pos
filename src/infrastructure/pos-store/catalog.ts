@@ -494,14 +494,14 @@ export async function countCouponRedemptions(options: {
 
 export async function searchCustomers(query: string, limit = 20): Promise<any[]> {
   const db = getPosStoreDatabase();
-  const needle = String(query ?? '').trim().toLowerCase();
+  const needle = String(query ?? '').trim().toLowerCase().replace(/^loyalty:/, '');
   const rows = await db.customers.toArray();
   const sorted = [...rows].sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? '')));
   if (!needle) return sorted.slice(0, limit);
   return sorted
     .filter((row) => {
-      const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''}`.toLowerCase();
-      return hay.includes(needle);
+      const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''} ${row.card_number ?? ''}`.toLowerCase();
+      return hay.includes(needle.replace(/^loyalty:/, ''));
     })
     .slice(0, limit);
 }
@@ -873,7 +873,7 @@ export async function hydrateOrders(orders: OrderRecord[]): Promise<HydratedOrde
     // used to be re-pushed into Surreal via MERGE of the full items array.
     const items = sortOrderItems(known).map((row) => ({
       ...row,
-      item: resolveOne(row.item, dishMap),
+      item: row.item == null ? row.item : resolveOne(row.item, dishMap),
       taxes: resolveMany(row.taxes ?? [], taxMap),
       // Cart matches `item.seat === state.seat`; "no seat" is `undefined`, never `null`.
       seat: row.seat ?? undefined,
@@ -1297,7 +1297,21 @@ export async function applyRemoteOrderProjection(payload: {
       }
       await db.orders.put(next);
     }
-    if (payload.items?.length) await db.orderItems.bulkPut(payload.items);
+    if (payload.items?.length) {
+      const incomingIds = payload.items.map((row) => toStoreId(row.id, 'order_item') ?? String(row.id));
+      const existingRows = await db.orderItems.bulkGet(incomingIds);
+      await db.orderItems.bulkPut(payload.items.map((row, index) => {
+        const existing = existingRows[index];
+        const dish = row.item ?? existing?.item;
+        const dishId = dish == null ? dish : (toStoreId(dish, 'menu_item') ?? dish);
+        return {
+          ...(existing ?? {}),
+          ...row,
+          id: incomingIds[index],
+          item: dishId,
+        } as OrderItemRecord;
+      }));
+    }
   });
 }
 

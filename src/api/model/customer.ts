@@ -10,4 +10,7 @@ export interface Customer extends ID, Name{
   postal_code?: number
   points?: number
   tags?: string[]
+  card_number?: string | null
+  groups?: Array<string | { id: string; name?: string; slug?: string }>
+  marketing_opt_in?: boolean | null
 }

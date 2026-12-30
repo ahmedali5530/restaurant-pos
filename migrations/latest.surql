@@ -421,10 +421,15 @@ DEFINE FIELD number ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD OVERWRITE phone ON customer TYPE none | string | null | int PERMISSIONS FULL;
 DEFINE FIELD created_at ON customer TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD points ON customer TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD card_number ON customer TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD groups ON customer TYPE array<record<customer_group>> DEFAULT [] PERMISSIONS FULL;
+DEFINE FIELD groups.* ON customer TYPE record<customer_group> PERMISSIONS FULL;
+DEFINE FIELD marketing_opt_in ON customer TYPE none | bool | null PERMISSIONS FULL;
 DEFINE FIELD postal_code ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD secondary_address ON customer TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD tags ON customer TYPE array<string> DEFAULT [] PERMISSIONS FULL;
 DEFINE FIELD tags.* ON customer TYPE string PERMISSIONS FULL;
+DEFINE INDEX customer_card_number ON customer FIELDS card_number UNIQUE;
 
 
 
@@ -2342,6 +2347,7 @@ DEFINE FIELD amount ON order_payment TYPE float PERMISSIONS FULL;
 DEFINE FIELD comments ON order_payment TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD payable ON order_payment TYPE float PERMISSIONS FULL;
 DEFINE FIELD payment_type ON order_payment TYPE record<payment_type> PERMISSIONS FULL;
+DEFINE FIELD points_spent ON order_payment TYPE none | int | null PERMISSIONS FULL;
 
 
 
@@ -2462,6 +2468,9 @@ DEFINE FIELD name ON payment_type TYPE string PERMISSIONS FULL;
 DEFINE FIELD priority ON payment_type TYPE int PERMISSIONS FULL;
 DEFINE FIELD tax ON payment_type TYPE none | record<tax> | null PERMISSIONS FULL;
 DEFINE FIELD type ON payment_type TYPE string PERMISSIONS FULL;
+DEFINE FIELD points_per_currency_unit ON payment_type TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD min_redeem_points ON payment_type TYPE none | int | null PERMISSIONS FULL;
+DEFINE FIELD max_redeem_points ON payment_type TYPE none | int | null PERMISSIONS FULL;
 
 
 DEFINE EVENT audit_payment_type_update ON payment_type WHEN $event == 'UPDATE' OR $event == 'CREATE' THEN { CREATE audit_log CONTENT { actor_id: (IF $auth = NONE OR $auth.sub = NONE { NONE } ELSE { type::string($auth.sub) }), actor_login: (IF $auth = NONE { NONE } ELSE { $auth.login }), actor_roles: (IF $auth = NONE OR $auth.roles = NONE { [] } ELSE { $auth.roles }), action: type::string($event), table_name: 'payment_type', record_id: type::string($after.id), changed_fields: object::keys($after) ?? [], source: 'surreal-event' } };
@@ -3440,5 +3449,122 @@ DEFINE FIELD updated_at ON order_progress_notice TYPE datetime DEFAULT time::now
 DEFINE INDEX order_progress_notice_unique ON order_progress_notice FIELDS order, milestone, channel UNIQUE;
 DEFINE INDEX order_progress_notice_order ON order_progress_notice FIELDS order;
 
+-- ------------------------------
+-- TABLE: loyalty_program
+-- ------------------------------
 
+DEFINE TABLE loyalty_program TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
 
+DEFINE FIELD name ON loyalty_program TYPE string PERMISSIONS FULL;
+DEFINE FIELD earn_points_per_currency ON loyalty_program TYPE float DEFAULT 1 PERMISSIONS FULL;
+DEFINE FIELD min_redeem_points ON loyalty_program TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD card_prefix ON loyalty_program TYPE string DEFAULT 'LC' PERMISSIONS FULL;
+DEFINE FIELD google_review_url ON loyalty_program TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD is_active ON loyalty_program TYPE bool DEFAULT true PERMISSIONS FULL;
+DEFINE FIELD updated_at ON loyalty_program TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+
+-- ------------------------------
+-- TABLE: customer_group
+-- ------------------------------
+
+DEFINE TABLE customer_group TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON customer_group TYPE string PERMISSIONS FULL;
+DEFINE FIELD slug ON customer_group TYPE string PERMISSIONS FULL;
+DEFINE FIELD created_at ON customer_group TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX customer_group_slug ON customer_group FIELDS slug UNIQUE;
+
+-- ------------------------------
+-- TABLE: loyalty_transaction
+-- ------------------------------
+
+DEFINE TABLE loyalty_transaction TYPE NORMAL SCHEMAFULL CHANGEFEED 2w PERMISSIONS NONE;
+
+DEFINE FIELD customer ON loyalty_transaction TYPE record<customer> PERMISSIONS FULL;
+DEFINE FIELD type ON loyalty_transaction TYPE string PERMISSIONS FULL;
+DEFINE FIELD points ON loyalty_transaction TYPE int PERMISSIONS FULL;
+DEFINE FIELD balance_after ON loyalty_transaction TYPE int PERMISSIONS FULL;
+DEFINE FIELD order ON loyalty_transaction TYPE none | record<order> | null PERMISSIONS FULL;
+DEFINE FIELD payment ON loyalty_transaction TYPE none | record<order_payment> | null PERMISSIONS FULL;
+DEFINE FIELD amount ON loyalty_transaction TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD description ON loyalty_transaction TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON loyalty_transaction TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD created_by ON loyalty_transaction TYPE none | record<user> | null PERMISSIONS FULL;
+DEFINE INDEX loyalty_txn_customer ON loyalty_transaction FIELDS customer;
+DEFINE INDEX loyalty_txn_order ON loyalty_transaction FIELDS order;
+DEFINE INDEX loyalty_txn_created ON loyalty_transaction FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: feedback_form
+-- ------------------------------
+
+DEFINE TABLE feedback_form TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON feedback_form TYPE string PERMISSIONS FULL;
+DEFINE FIELD token ON feedback_form TYPE string PERMISSIONS FULL;
+DEFINE FIELD enabled ON feedback_form TYPE bool DEFAULT true PERMISSIONS FULL;
+DEFINE FIELD fields ON feedback_form TYPE array DEFAULT [] PERMISSIONS FULL;
+DEFINE FIELD fields.* ON feedback_form TYPE object FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD thank_you ON feedback_form TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD google_review_url ON feedback_form TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD ask_table ON feedback_form TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD print_on_receipt ON feedback_form TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD created_at ON feedback_form TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON feedback_form TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX feedback_form_token ON feedback_form FIELDS token UNIQUE;
+
+-- ------------------------------
+-- TABLE: feedback_response
+-- ------------------------------
+
+DEFINE TABLE feedback_response TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD form ON feedback_response TYPE record<feedback_form> PERMISSIONS FULL;
+DEFINE FIELD answers ON feedback_response TYPE object FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD rating ON feedback_response TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD table_number ON feedback_response TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON feedback_response TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX feedback_response_form ON feedback_response FIELDS form;
+DEFINE INDEX feedback_response_created ON feedback_response FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: loyalty_campaign
+-- ------------------------------
+
+DEFINE TABLE loyalty_campaign TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON loyalty_campaign TYPE string PERMISSIONS FULL;
+DEFINE FIELD group ON loyalty_campaign TYPE none | record<customer_group> | null PERMISSIONS FULL;
+DEFINE FIELD channel ON loyalty_campaign TYPE string PERMISSIONS FULL;
+DEFINE FIELD channels ON loyalty_campaign TYPE none | array<string> | null DEFAULT [] PERMISSIONS FULL;
+DEFINE FIELD body ON loyalty_campaign TYPE string PERMISSIONS FULL;
+DEFINE FIELD subject ON loyalty_campaign TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD whatsapp_template ON loyalty_campaign TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD status ON loyalty_campaign TYPE string DEFAULT 'draft' PERMISSIONS FULL;
+DEFINE FIELD sent_count ON loyalty_campaign TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD failed_count ON loyalty_campaign TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD created_at ON loyalty_campaign TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD sent_at ON loyalty_campaign TYPE none | datetime | null PERMISSIONS FULL;
+
+-- ------------------------------
+-- TABLE: loyalty_campaign_recipient
+-- ------------------------------
+
+DEFINE TABLE loyalty_campaign_recipient TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD campaign ON loyalty_campaign_recipient TYPE record<loyalty_campaign> PERMISSIONS FULL;
+DEFINE FIELD customer ON loyalty_campaign_recipient TYPE none | record<customer> | null PERMISSIONS FULL;
+DEFINE FIELD destination ON loyalty_campaign_recipient TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD channel ON loyalty_campaign_recipient TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD status ON loyalty_campaign_recipient TYPE string PERMISSIONS FULL;
+DEFINE FIELD error ON loyalty_campaign_recipient TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD sent_at ON loyalty_campaign_recipient TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE INDEX loyalty_campaign_recipient_campaign ON loyalty_campaign_recipient FIELDS campaign;
+
+UPSERT loyalty_program:default SET
+  name = 'Loyalty',
+  earn_points_per_currency = 1,
+  min_redeem_points = 0,
+  card_prefix = 'LC',
+  is_active = true,
+  updated_at = time::now();

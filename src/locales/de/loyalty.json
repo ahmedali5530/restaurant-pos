@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Kunden",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Programm",
+    "groups": "Gruppen",
+    "campaigns": "Kampagnen",
+    "feedback": "Feedback"
   },
   "columns": {
     "name": "Name",
     "phone": "Telefon",
     "email": "E-Mail",
     "address": "Adresse",
-    "actions": "Aktionen"
+    "actions": "Aktionen",
+    "points": "Punkte",
+    "card": "Karte",
+    "groups": "Gruppen"
   },
   "buttons": {
-    "customer": "Kunde"
+    "customer": "Kunde",
+    "printCard": "Karte drucken"
   },
   "forms": {
     "createCustomer": "Neuen Kunden erstellen",
-    "updateCustomer": "{{name}} aktualisieren"
+    "updateCustomer": "{{name}} aktualisieren",
+    "marketingOptIn": "Marketingnachrichten erlauben"
   },
   "whatsapp": {
     "help": "Übernehmen Sie einen Chat, um als Mitarbeiter zu antworten. Die Auto-Antwort pausiert, solange die Unterhaltung übernommen ist.",
@@ -55,5 +64,103 @@
     "order": "Bestellung",
     "previousOrders": "Bestellungen",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Punkte pro Währungseinheit",
+    "minRedeem": "Mindestpunkte zum Einlösen",
+    "cardPrefix": "Kartennummer-Präfix",
+    "googleReview": "Google-Bewertungs-URL",
+    "active": "Programm ist aktiv",
+    "saved": "Treueprogramm gespeichert",
+    "adjustTitle": "Punkte anpassen",
+    "adjustPoints": "Punkte (+ gutschreiben, − abziehen)",
+    "adjustReason": "Grund",
+    "applyAdjust": "Anpassung anwenden",
+    "adjusted": "Punkte aktualisiert",
+    "adjustNeedPoints": "Punktbetrag eingeben",
+    "adjustNegative": "Saldo darf nicht unter null fallen",
+    "manualAdjust": "Manuelle Anpassung"
+  },
+  "groups": {
+    "slug": "Tag",
+    "add": "Gruppe",
+    "create": "Gruppe anlegen",
+    "update": "{{name}} aktualisieren",
+    "saved": "Gruppe gespeichert",
+    "saveFailed": "Gruppe konnte nicht gespeichert werden",
+    "members": "Mitglieder",
+    "membersPlaceholder": "Kunden zu dieser Gruppe hinzufügen",
+    "membersHelp": "Mitglieder bleiben im Kundendatensatz, damit Rabatte und Kampagnen dieselbe Gruppe nutzen."
+  },
+  "campaigns": {
+    "add": "Kampagne",
+    "create": "Kampagne anlegen",
+    "update": "{{name}} aktualisieren",
+    "saved": "Kampagne gespeichert",
+    "deleted": "Kampagne gelöscht",
+    "deleteConfirm": "Kampagne {{name}} löschen?",
+    "send": "Kampagne senden",
+    "channel": "Kanal",
+    "channelsLabel": "Kanäle",
+    "status": "Status",
+    "sent": "Gesendet",
+    "body": "Nachricht",
+    "subject": "Betreff",
+    "template": "WhatsApp-Vorlagenname",
+    "help": "Kampagnen gehen nur an Kunden der Gruppe, die Marketing erlaubt haben.",
+    "required": "Name, mindestens ein Kanal, Gruppe und Nachricht sind erforderlich",
+    "sentResult": "Gesendet {{sent}}, fehlgeschlagen {{failed}}, übersprungen {{skipped}}",
+    "channels": {
+      "sms": "SMS",
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Formular",
+    "create": "Feedback-Formular anlegen",
+    "update": "Formular aktualisieren",
+    "saved": "Formular gespeichert",
+    "printAll": "QR-Codes drucken",
+    "print": "Drucken",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "responses": "Antworten",
+    "average": "Durchschnitt {{value}}",
+    "form": "Formular",
+    "rating": "Bewertung",
+    "table": "Tisch",
+    "when": "Wann",
+    "summary": "Zusammenfassung",
+    "view": "Anzeigen",
+    "responseTitle": "Antwort von {{name}}",
+    "noAnswers": "Diese Antwort enthält keine Angaben.",
+    "yes": "Ja",
+    "no": "Nein",
+    "empty": "Noch keine Antworten",
+    "nameRequired": "Formularname ist erforderlich",
+    "thankYou": "Dankesnachricht",
+    "askTable": "Tischnummer abfragen",
+    "printOnReceipt": "Diesen QR auf die Rechnung drucken",
+    "enabled": "Formular ist offen",
+    "aiPrompt": "Beschreiben Sie das Formular, das Kashif entwerfen soll",
+    "aiBuild": "Mit KI erstellen",
+    "aiReady": "Entwurf geladen — prüfen und speichern",
+    "addField": "Feld hinzufügen",
+    "fieldLabel": "Frage",
+    "answer": "Antwort",
+    "fieldType": "Typ",
+    "options": "Optionen, kommagetrennt",
+    "required": "Pflicht",
+    "removeField": "Entfernen",
+    "types": {
+      "stars": "Sterne",
+      "nps": "NPS 0–10",
+      "single": "Einfachauswahl",
+      "multi": "Mehrfachauswahl",
+      "text": "Kurztext",
+      "textarea": "Langtext",
+      "yesno": "Ja / Nein"
+    }
   }
 }

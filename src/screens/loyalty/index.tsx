@@ -3,6 +3,10 @@ import {useParams} from "react-router";
 import {useTranslation} from "react-i18next";
 import {AdminCustomers} from "@/components/settings/customers";
 import {LoyaltyWhatsapp} from "@/screens/loyalty/whatsapp.tsx";
+import {LoyaltyProgramPanel} from "@/components/loyalty/program.tsx";
+import {LoyaltyGroupsPanel} from "@/components/loyalty/groups.tsx";
+import {LoyaltyCampaignsPanel} from "@/components/loyalty/campaigns.tsx";
+import {LoyaltyFeedbackPanel} from "@/components/loyalty/feedback.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
@@ -12,6 +16,10 @@ import {cn} from "@/lib/utils.ts";
 export const LOYALTY_TAB_MODULES: Record<string, string> = {
   customers: "loyalty.customers",
   whatsapp: "loyalty.whatsapp",
+  program: "loyalty.program",
+  groups: "loyalty.groups",
+  campaigns: "loyalty.campaigns",
+  feedback: "loyalty.feedback",
 };
 
 export const LoyaltyScreen = () => {
@@ -22,6 +30,10 @@ export const LoyaltyScreen = () => {
   const pages = useMemo(() => filterPagesByBuildModule({
     customers: {component: <AdminCustomers/>, title: t("tabs.customers")},
     whatsapp: {component: <LoyaltyWhatsapp/>, title: t("tabs.whatsapp")},
+    program: {component: <LoyaltyProgramPanel/>, title: t("tabs.program")},
+    groups: {component: <LoyaltyGroupsPanel/>, title: t("tabs.groups")},
+    campaigns: {component: <LoyaltyCampaignsPanel/>, title: t("tabs.campaigns")},
+    feedback: {component: <LoyaltyFeedbackPanel/>, title: t("tabs.feedback")},
   }, LOYALTY_TAB_MODULES), [t]);
 
   const selectedKey = firstPageKey(pages, page);

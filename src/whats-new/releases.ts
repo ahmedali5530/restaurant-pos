@@ -7,6 +7,28 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-30',
+    title: 'Loyalty groups, campaigns, and feedback detail',
+    items: [
+      'Loyalty group forms can add and remove members, not just name the group.',
+      'Campaigns can be edited or deleted, and one send can use SMS, email, and WhatsApp together.',
+      'A feedback response opens the full answers, table, rating, and time instead of only the inbox summary.',
+      'Printing feedback QR codes or a customer loyalty card now opens the printable page instead of a blank tab.',
+    ],
+  },
+  {
+    date: '2026-12-29',
+    title: 'Loyalty points, groups, campaigns, and QR feedback',
+    items: [
+      'Loyalty now has a program page for earn rate, minimum redeem, card prefix, and Google review URL, plus a manual points adjustment.',
+      'Customers get a loyalty card number and printable QR. Attach a guest at the till by phone, name, or card, including a scanned LOYALTY: code.',
+      'Named customer groups can be assigned on the customer. The group tag still drives existing discounts.',
+      'The Points tender converts wallet points to money, requires an attached customer, and caps the line at the remaining due and the wallet. After payment, points are earned only on cash, card, and remote amounts. Refunds reverse earn and restore redeemed points.',
+      'Loyalty → Campaigns sends opt-in SMS, email, or WhatsApp messages to a group. WhatsApp can use an approved template name.',
+      'Loyalty → Feedback builds guest forms by hand or with Kashif, prints a QR, and lists responses. Guests open the form on their phone from the printed code.',
+    ],
+  },
+  {
     date: '2026-12-29',
     title: 'Live automation rules stay always-on',
     items: [

@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "العملاء",
-    "whatsapp": "واتساب"
+    "whatsapp": "واتساب",
+    "program": "البرنامج",
+    "groups": "المجموعات",
+    "campaigns": "الحملات",
+    "feedback": "التقييم"
   },
   "columns": {
     "name": "الاسم",
     "phone": "الهاتف",
     "email": "البريد الإلكتروني",
     "address": "العنوان",
-    "actions": "الإجراءات"
+    "actions": "الإجراءات",
+    "points": "النقاط",
+    "card": "البطاقة",
+    "groups": "المجموعات"
   },
   "buttons": {
-    "customer": "عميل"
+    "customer": "عميل",
+    "printCard": "طباعة البطاقة"
   },
   "forms": {
     "createCustomer": "إنشاء عميل جديد",
-    "updateCustomer": "تحديث {{name}}"
+    "updateCustomer": "تحديث {{name}}",
+    "marketingOptIn": "السماح برسائل التسويق"
   },
   "whatsapp": {
     "help": "تولَّ المحادثة للرد كموظف. يتوقف الرد التلقائي أثناء تولّي المحادثة.",
@@ -55,5 +64,103 @@
     "order": "طلب",
     "previousOrders": "الطلبات",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "النقاط لكل وحدة عملة",
+    "minRedeem": "الحد الأدنى للنقاط للاستبدال",
+    "cardPrefix": "بادئة رقم البطاقة",
+    "googleReview": "رابط تقييم Google",
+    "active": "البرنامج نشط",
+    "saved": "تم حفظ برنامج الولاء",
+    "adjustTitle": "تعديل النقاط",
+    "adjustPoints": "النقاط (+ إضافة، − خصم)",
+    "adjustReason": "السبب",
+    "applyAdjust": "تطبيق التعديل",
+    "adjusted": "تم تحديث النقاط",
+    "adjustNeedPoints": "أدخل كمية النقاط",
+    "adjustNegative": "لا يمكن أن يصبح الرصيد سالبًا",
+    "manualAdjust": "تعديل يدوي"
+  },
+  "groups": {
+    "slug": "الوسم",
+    "add": "مجموعة",
+    "create": "إنشاء مجموعة",
+    "update": "تحديث {{name}}",
+    "saved": "تم حفظ المجموعة",
+    "saveFailed": "تعذّر حفظ المجموعة",
+    "members": "الأعضاء",
+    "membersPlaceholder": "أضف عملاء إلى هذه المجموعة",
+    "membersHelp": "يبقى الأعضاء على سجل العميل، لذلك تستخدم الخصومات والحملات المجموعة نفسها."
+  },
+  "campaigns": {
+    "add": "حملة",
+    "create": "إنشاء حملة",
+    "update": "تحديث {{name}}",
+    "saved": "تم حفظ الحملة",
+    "deleted": "تم حذف الحملة",
+    "deleteConfirm": "حذف الحملة {{name}}؟",
+    "send": "إرسال الحملة",
+    "channel": "القناة",
+    "channelsLabel": "القنوات",
+    "status": "الحالة",
+    "sent": "المرسل",
+    "body": "الرسالة",
+    "subject": "الموضوع",
+    "template": "اسم قالب واتساب",
+    "help": "تُرسل الحملات فقط لعملاء المجموعة الذين وافقوا على التسويق.",
+    "required": "الاسم وقناة واحدة على الأقل والمجموعة والرسالة مطلوبة",
+    "sentResult": "أُرسل {{sent}}، فشل {{failed}}، تُرك {{skipped}}",
+    "channels": {
+      "sms": "رسالة نصية",
+      "email": "البريد",
+      "whatsapp": "واتساب"
+    }
+  },
+  "feedback": {
+    "add": "نموذج",
+    "create": "إنشاء نموذج تقييم",
+    "update": "تحديث النموذج",
+    "saved": "تم حفظ النموذج",
+    "printAll": "طباعة رموز QR",
+    "print": "طباعة",
+    "copy": "نسخ الرابط",
+    "copied": "تم نسخ الرابط",
+    "responses": "الردود",
+    "average": "المتوسط {{value}}",
+    "form": "النموذج",
+    "rating": "التقييم",
+    "table": "الطاولة",
+    "when": "الوقت",
+    "summary": "الملخص",
+    "view": "عرض",
+    "responseTitle": "رد {{name}}",
+    "noAnswers": "لا توجد إجابات في هذا الرد.",
+    "yes": "نعم",
+    "no": "لا",
+    "empty": "لا توجد ردود بعد",
+    "nameRequired": "اسم النموذج مطلوب",
+    "thankYou": "رسالة الشكر",
+    "askTable": "طلب رقم الطاولة",
+    "printOnReceipt": "طباعة هذا الرمز على الفاتورة النهائية",
+    "enabled": "النموذج مفتوح",
+    "aiPrompt": "صف النموذج الذي يجب أن يعده كاشف",
+    "aiBuild": "إنشاء بالذكاء الاصطناعي",
+    "aiReady": "تم تحميل المسودة — راجعها واحفظ",
+    "addField": "إضافة حقل",
+    "fieldLabel": "السؤال",
+    "answer": "الإجابة",
+    "fieldType": "النوع",
+    "options": "الخيارات مفصولة بفواصل",
+    "required": "مطلوب",
+    "removeField": "إزالة",
+    "types": {
+      "stars": "نجوم",
+      "nps": "NPS 0–10",
+      "single": "اختيار واحد",
+      "multi": "اختيارات متعددة",
+      "text": "نص قصير",
+      "textarea": "نص طويل",
+      "yesno": "نعم / لا"
+    }
   }
 }

@@ -585,6 +585,37 @@ describe('order item link reconcile', () => {
     expect(hydrated.user.first_name).toBe('Ada');
   });
 
+  it('hydrates a line whose dish link is missing without throwing', async () => {
+    resetPosStoreDatabaseForTests();
+    await posStore.initialize();
+    await upsertCatalogRecords('user', [{ id: 'user:u1', first_name: 'Ada', last_name: 'L' }]);
+    const db = (await import('@/infrastructure/pos-store/db.ts')).getPosStoreDatabase();
+    await db.orders.put({
+      id: 'order:nodish',
+      status: 'In Progress',
+      invoice_number: 8,
+      items: ['order_item:nodish1'],
+      user: 'u1',
+      created_at: new Date().toISOString(),
+      owner_terminal_id: 'terminal-test',
+      owner_heartbeat_at: new Date().toISOString(),
+      server_version: 1,
+    });
+    await db.orderItems.put({
+      id: 'order_item:nodish1',
+      order: 'order:nodish',
+      price: 5,
+      quantity: 1,
+      position: 0,
+      level: 0,
+      created_at: new Date().toISOString(),
+    } as any);
+
+    const [hydrated] = await getOpenOrdersHydrated();
+    expect(hydrated.items).toHaveLength(1);
+    expect(hydrated.items[0].item).toBeUndefined();
+  });
+
   it('keeps table:id links when projecting Surreal RecordId objects', async () => {
     resetPosStoreDatabaseForTests();
     await posStore.initialize();

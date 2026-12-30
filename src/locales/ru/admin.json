@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Сначала включите и настройте платёжный шлюз в разделе Интеграции.",
     "configureGatewayInIntegrations": "Режим и учётные данные шлюза настраиваются в разделе Интеграции.",
     "createCustomer": "Создать нового клиента",
-    "updateCustomer": "Обновить {{name}}"
+    "updateCustomer": "Обновить {{name}}",
+    "pointsPerCurrency": "Баллы за единицу валюты",
+    "minRedeemPoints": "Минимум баллов для списания",
+    "maxRedeemPoints": "Максимум баллов для списания"
   },
   "dishView": {
     "detailsTitle": "Детали блюда",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Клиенты",
       "loyalty.customers.create": "Создавать клиентов",
       "loyalty.customers.update": "Обновлять клиентов",
-      "loyalty.whatsapp": "Диалоги WhatsApp"
+      "loyalty.whatsapp": "Диалоги WhatsApp",
+      "loyalty.program": "Программа лояльности",
+      "loyalty.program.update": "Обновить программу лояльности",
+      "loyalty.groups": "Группы клиентов",
+      "loyalty.groups.create": "Создавать группы клиентов",
+      "loyalty.groups.update": "Обновлять группы клиентов",
+      "loyalty.campaigns": "Кампании лояльности",
+      "loyalty.campaigns.create": "Создавать кампании лояльности",
+      "loyalty.campaigns.update": "Отправлять кампании лояльности",
+      "loyalty.feedback": "Отзывы гостей",
+      "loyalty.feedback.create": "Создавать формы отзывов",
+      "loyalty.feedback.update": "Обновлять формы отзывов"
     }
   },
   "discountEngine": {

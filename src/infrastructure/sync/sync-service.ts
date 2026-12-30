@@ -46,6 +46,8 @@ const CATALOG_SNAPSHOT_TABLES = [
   Tables.workflows,
   Tables.workflow_stages,
   Tables.payment_types,
+  Tables.loyalty_programs,
+  Tables.customer_groups,
   Tables.taxes,
   Tables.menus,
   Tables.menu_menu_items,

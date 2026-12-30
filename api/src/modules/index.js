@@ -37,6 +37,11 @@ const modules = [
     basePath: '/automation',
     router: require('./automation/automation.routes'),
   },
+  {
+    name: 'loyalty',
+    basePath: '/loyalty',
+    router: require('./loyalty/loyalty.routes'),
+  },
 ];
 
 module.exports = { modules };

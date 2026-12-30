@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Note provisoire déjà imprimée",
     "alreadyClosed": "Cette commande est déjà clôturée.",
     "notOwner": "Cette commande est traitée par un autre terminal.",
-    "notOrderUser": "Cette commande ouverte appartient à un autre utilisateur"
+    "notOrderUser": "Cette commande ouverte appartient à un autre utilisateur",
+    "pointsNeedCustomer": "Associez un client avant d’utiliser des points",
+    "pointsInsufficient": "Ce client n’a pas assez de points",
+    "pointsMin": "Utilisez au moins {{count}} points"
   },
   "remote": {
     "remoteLabel": "{{name}} (À distance)",

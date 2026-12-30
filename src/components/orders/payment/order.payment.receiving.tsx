@@ -17,7 +17,9 @@ import {useAtom} from "jotai";
 import {appAlert, appPage, appSettings} from "@/store/jotai.ts";
 import {dispatchPrint} from "@/lib/print.service.ts";
 import {PRINT_TYPE} from "@/lib/print.registry.tsx";
-import {getDraftPaymentChangeDisplay, isCardPaymentType} from "@/lib/order.ts";
+import {getDraftPaymentChangeDisplay, isCardPaymentType, isPointsPaymentType} from "@/lib/order.ts";
+import {asPoints, currencyFromPoints, maxRedeemCurrency, pointsFromCurrency, pointsRate} from "@/lib/loyalty/points.ts";
+import {loadLoyaltyProgram} from "@/lib/loyalty/ledger.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {
   isRemotePaymentType,
@@ -201,6 +203,7 @@ const OrderPaymentReceivingContent = ({
             amount: Number(payment.amount),
             payable: Number(payment.payable ?? total),
             comments: payment.comments ?? null,
+            pointsSpent: payment.points_spent ?? null,
           })),
         cashierId: page?.user?.id ? String(page.user.id) : null,
         tax,
@@ -312,6 +315,65 @@ const OrderPaymentReceivingContent = ({
       return;
     }
 
+    let pointsSpent: number | null = null;
+    if (isPointsPaymentType(paymentType)) {
+      const customerRef = order.customer as any;
+      const customerId = customerRef?.id ? String(customerRef.id) : (typeof customerRef === "string" ? customerRef : "");
+      if (!customerId) {
+        setAlert(prev => ({
+          ...prev,
+          opened: true,
+          type: "error",
+          message: t("receiving.pointsNeedCustomer"),
+        }));
+        return;
+      }
+      const alreadyRedeemed = payments
+        .filter((row) => isPointsPaymentType(row.payment_type))
+        .reduce((sum, row) => sum + asPoints(row.points_spent), 0);
+      const local = await posStore.getCustomer(customerId).catch(() => null);
+      const balance = asPoints((local as any)?.points ?? customerRef?.points) - alreadyRedeemed;
+      const program = await loadLoyaltyProgram();
+      const rate = pointsRate(paymentType);
+      const remaining = Math.max(0, payable - tendered);
+      const maxCurrency = maxRedeemCurrency(balance, rate, remaining);
+      const requested = Math.min(Number(amount) || remaining, maxCurrency);
+      pointsSpent = pointsFromCurrency(requested, rate);
+      const minRedeem = Math.max(asPoints(paymentType.min_redeem_points), asPoints(program.min_redeem_points));
+      const maxRedeem = paymentType.max_redeem_points != null ? asPoints(paymentType.max_redeem_points) : null;
+      if (!(requested > 0) || pointsSpent <= 0) {
+        setAlert(prev => ({
+          ...prev,
+          opened: true,
+          type: "error",
+          message: t("receiving.pointsInsufficient"),
+        }));
+        return;
+      }
+      if (pointsSpent < minRedeem) {
+        setAlert(prev => ({
+          ...prev,
+          opened: true,
+          type: "error",
+          message: t("receiving.pointsMin", { count: minRedeem }),
+        }));
+        return;
+      }
+      if (maxRedeem != null && pointsSpent > maxRedeem) {
+        pointsSpent = maxRedeem;
+      }
+      if (pointsSpent > balance) {
+        setAlert(prev => ({
+          ...prev,
+          opened: true,
+          type: "error",
+          message: t("receiving.pointsInsufficient"),
+        }));
+        return;
+      }
+      amount = currencyFromPoints(pointsSpent, rate);
+    }
+
     // Compute change due relative to this payable (may include tax for selected payment type)
     const localChangeDue = tendered - payable;
 
@@ -343,6 +405,7 @@ const OrderPaymentReceivingContent = ({
         payment_type: paymentType,
         amount: Number(amount),
         payable: payable,
+        points_spent: pointsSpent,
         id: nanoid()
       }
     ])

@@ -61,6 +61,7 @@ import {
   faListCheck,
   faComments,
   faHeart,
+  faBullhorn,
 } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { cn } from "@/lib/utils.ts";
@@ -228,6 +229,10 @@ const INTEGRATIONS_CHILDREN: FlyoutChildDef[] = [
 const LOYALTY_CHILDREN: FlyoutChildDef[] = [
   { key: 'customers', module: 'loyalty.customers', titleKey: 'tabs.customers', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faAddressBook },
   { key: 'whatsapp', module: 'loyalty.whatsapp', titleKey: 'tabs.whatsapp', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faComments },
+  { key: 'program', module: 'loyalty.program', titleKey: 'tabs.program', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faStar },
+  { key: 'groups', module: 'loyalty.groups', titleKey: 'tabs.groups', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faUsers },
+  { key: 'campaigns', module: 'loyalty.campaigns', titleKey: 'tabs.campaigns', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faBullhorn },
+  { key: 'feedback', module: 'loyalty.feedback', titleKey: 'tabs.feedback', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: faQrcode },
 ];
 
 const SECTION_CHILDREN: Record<string, FlyoutChildDef[]> = {

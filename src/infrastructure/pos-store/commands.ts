@@ -477,11 +477,23 @@ export async function createCustomer(input: Record<string, any>): Promise<Custom
   const createdAt = nowIso();
   const id = recordId('customer', input.id ? String(input.id) : undefined);
   const { id: _ignored, ...rest } = input;
+  let cardNumber = input.card_number ? String(input.card_number).trim() : '';
+  if (!cardNumber) {
+    const { getCatalogTable } = await import('./catalog.ts');
+    const { nextCardNumber } = await import('@/lib/loyalty/points.ts');
+    const programs = await getCatalogTable<any>('loyalty_program');
+    const existing = (await db.customers.toArray()).map((row) => String(row.card_number ?? '')).filter(Boolean);
+    cardNumber = nextCardNumber(programs[0]?.card_prefix || 'LC', existing);
+  }
   const customer = customerWritePayload({
     ...rest,
     id,
     name: String(input.name ?? ''),
     tags: Array.isArray(input.tags) ? input.tags : [],
+    card_number: cardNumber,
+    points: input.points ?? 0,
+    marketing_opt_in: Boolean(input.marketing_opt_in),
+    groups: Array.isArray(input.groups) ? input.groups : [],
     created_at: input.created_at ?? createdAt,
   });
   await db.transaction('rw', [db.customers, db.domainOperations, db.syncOutbox, db.identity], async () => {

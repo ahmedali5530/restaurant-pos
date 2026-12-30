@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "Önce Entegrasyonlar altında bir ödeme ağ geçidini etkinleştirip yapılandırın.",
     "configureGatewayInIntegrations": "Ağ geçidi modu ve kimlik bilgileri Entegrasyonlar altında yapılandırılır.",
     "createCustomer": "Yeni müşteri oluştur",
-    "updateCustomer": "{{name}} güncelle"
+    "updateCustomer": "{{name}} güncelle",
+    "pointsPerCurrency": "Para birimi başına puan",
+    "minRedeemPoints": "Minimum kullanılacak puan",
+    "maxRedeemPoints": "Maksimum kullanılacak puan"
   },
   "dishView": {
     "detailsTitle": "Yemek detayları",
@@ -886,7 +889,18 @@
       "loyalty.customers": "Müşteriler",
       "loyalty.customers.create": "Müşteri oluştur",
       "loyalty.customers.update": "Müşteri güncelle",
-      "loyalty.whatsapp": "WhatsApp konuşmaları"
+      "loyalty.whatsapp": "WhatsApp konuşmaları",
+      "loyalty.program": "Sadakat programı",
+      "loyalty.program.update": "Sadakat programını güncelle",
+      "loyalty.groups": "Müşteri grupları",
+      "loyalty.groups.create": "Müşteri grubu oluştur",
+      "loyalty.groups.update": "Müşteri grubunu güncelle",
+      "loyalty.campaigns": "Sadakat kampanyaları",
+      "loyalty.campaigns.create": "Sadakat kampanyası oluştur",
+      "loyalty.campaigns.update": "Sadakat kampanyası gönder",
+      "loyalty.feedback": "Misafir geri bildirimi",
+      "loyalty.feedback.create": "Geri bildirim formu oluştur",
+      "loyalty.feedback.update": "Geri bildirim formunu güncelle"
     }
   },
   "discountEngine": {

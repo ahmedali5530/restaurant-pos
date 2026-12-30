@@ -565,7 +565,10 @@
     "noEnabledPaymentGateways": "Enable and configure a payment gateway under Integrations first.",
     "configureGatewayInIntegrations": "Gateway mode and credentials are configured under Integrations.",
     "createCustomer": "Create new customer",
-    "updateCustomer": "Update {{name}}"
+    "updateCustomer": "Update {{name}}",
+    "pointsPerCurrency": "Points per currency unit",
+    "minRedeemPoints": "Minimum redeem points",
+    "maxRedeemPoints": "Maximum redeem points"
   },
   "dishView": {
     "detailsTitle": "Dish details",
@@ -1103,7 +1106,18 @@
       "loyalty.customers": "Customers",
       "loyalty.customers.create": "Create customers",
       "loyalty.customers.update": "Update customers",
-      "loyalty.whatsapp": "WhatsApp conversations"
+      "loyalty.whatsapp": "WhatsApp conversations",
+      "loyalty.program": "Loyalty program",
+      "loyalty.program.update": "Update loyalty program",
+      "loyalty.groups": "Customer groups",
+      "loyalty.groups.create": "Create customer groups",
+      "loyalty.groups.update": "Update customer groups",
+      "loyalty.campaigns": "Loyalty campaigns",
+      "loyalty.campaigns.create": "Create loyalty campaigns",
+      "loyalty.campaigns.update": "Send loyalty campaigns",
+      "loyalty.feedback": "Guest feedback",
+      "loyalty.feedback.create": "Create feedback forms",
+      "loyalty.feedback.update": "Update feedback forms"
     }
   },
   "securityAlerts": {

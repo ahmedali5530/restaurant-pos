@@ -14,6 +14,7 @@ const cors = require('cors');
 const authRoutes = require('./src/auth.routes');
 const syncRoutes = require('./src/sync.routes');
 const selfOrderRoutes = require('./src/self-order/routes');
+const feedbackRoutes = require('./src/feedback/routes');
 const customerDisplayRoutes = require('./src/customer-display.routes');
 const { router: backupRoutes } = require('./src/backup.routes');
 const licenseRoutes = require('./src/license/routes');
@@ -94,6 +95,7 @@ app.get('/health', (_req, res) => {
 app.use('/auth', authRoutes);
 app.use('/sync', syncRoutes);
 app.use('/self-order', selfOrderRoutes);
+app.use('/feedback', feedbackRoutes);
 // Distinct from the SPA route /customer-display so nginx/vite can proxy safely.
 app.use('/customer-display-api', customerDisplayRoutes);
 app.use('/backup', backupRoutes);

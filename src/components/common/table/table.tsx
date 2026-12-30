@@ -9,7 +9,7 @@ import {
   SortingState,
   useReactTable,
 } from "@tanstack/react-table";
-import React, {FC, ReactNode, useEffect, useRef, useState,} from "react";
+import React, {FC, ReactNode, useEffect, useMemo, useRef, useState,} from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClose, faRefresh, faSearch, } from "@fortawesome/free-solid-svg-icons";
@@ -20,11 +20,6 @@ import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import { Loader } from "@/components/common/loader/loader.tsx";
 import { UseApiResult } from "@/api/db/use.api.ts";
 import {LabelValue} from "@/api/model/common.ts";
-
-interface ButtonProps {
-  title?: ReactNode;
-  html: ReactNode;
-}
 
 interface DropdownFilter {
   name: string
@@ -61,6 +56,8 @@ interface TableComponentProps {
   // box below submits, instead of one wiping out the other.
   externalFilters?: string[]
   externalParameters?: Record<string, any>
+
+  enablePagination?: boolean
 }
 
 export const TableComponent: FC<TableComponentProps> = ({
@@ -75,6 +72,7 @@ export const TableComponent: FC<TableComponentProps> = ({
   defaultSort = [],
   externalFilters = [],
   externalParameters = {},
+  enablePagination = true
 }) => {
   const { t } = useTranslation();
 
@@ -88,7 +86,7 @@ export const TableComponent: FC<TableComponentProps> = ({
   }, [sorting]);
 
   const [{ pageIndex, pageSize }, setPagination] =
-    React.useState<PaginationState>({
+    useState<PaginationState>({
       pageIndex: 0,
       pageSize: 10,
     });
@@ -98,7 +96,7 @@ export const TableComponent: FC<TableComponentProps> = ({
     handleLimitChange!(pageSize);
   }, [pageIndex, pageSize]);
 
-  const pagination = React.useMemo(
+  const pagination = useMemo(
     () => ({
       pageIndex,
       pageSize,
@@ -410,70 +408,81 @@ export const TableComponent: FC<TableComponentProps> = ({
         </table>
       </div>
       <div className="flex items-center gap-2 mt-3 flex-wrap">
-        <nav className="input-group">
-          <button
-            className="btn btn-primary"
-            onClick={() => table.setPageIndex(0)}
-            disabled={!table.getCanPreviousPage()}>
-            {"<<"}
-          </button>
-          <button
-            className="btn btn-primary"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}>
-            {"<"}
-          </button>
-          <button
-            className="btn btn-primary"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}>
-            {">"}
-          </button>
-          <button
-            className="btn btn-primary"
-            onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-            disabled={!table.getCanNextPage()}>
-            {">>"}
-          </button>
-        </nav>
-        &bull;
-        <span className="flex items-center gap-1">
-          <div>{t("table.page")}</div>
-          <strong>
-            {table.getState().pagination.pageIndex + 1} {t("table.of")}{" "}
-            {table.getPageCount()}
-          </strong>
-        </span>
-        &bull; <span>{t("table.goToPage")}</span>
+        {enablePagination && (
+          <>
+            <nav className="input-group">
+              <button
+                className="btn btn-primary"
+                onClick={() => table.setPageIndex(0)}
+                disabled={!table.getCanPreviousPage()}>
+                {"<<"}
+              </button>
+              <button
+                className="btn btn-primary"
+                onClick={() => table.previousPage()}
+                disabled={!table.getCanPreviousPage()}>
+                {"<"}
+              </button>
+              <button
+                className="btn btn-primary"
+                onClick={() => table.nextPage()}
+                disabled={!table.getCanNextPage()}>
+                {">"}
+              </button>
+              <button
+                className="btn btn-primary"
+                onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                disabled={!table.getCanNextPage()}>
+                {">>"}
+              </button>
+            </nav>
+            &bull;
+            <span className="flex items-center gap-1">
+              <div>{t("table.page")}</div>
+              <strong>
+                {table.getState().pagination.pageIndex + 1} {t("table.of")}{" "}
+                {table.getPageCount()}
+              </strong>
+            </span>
+            &bull; <span>{t("table.goToPage")}</span>
+            <span className="flex items-center gap-2">
+              <select
+                value={table.getState().pagination.pageIndex + 1}
+                onChange={(e) => {
+                  table.setPageIndex(Number(e.target.value) - 1);
+                }}
+                className="w-auto form-control">
+                {Array.from({length: table.getPageCount()}, (_, i) => i).map((pageSize) => (
+                  <option key={pageSize} value={pageSize + 1}>
+                    {pageSize + 1}
+                  </option>
+                ))}
+              </select>
+            </span>
+            &bull;
+          </>
+        )}
+
         <span className="flex items-center gap-2">
-          <select
-            value={table.getState().pagination.pageIndex + 1}
-            onChange={(e) => {
-              table.setPageIndex(Number(e.target.value) - 1);
-            }}
-            className="w-auto form-control">
-            {Array.from({length: table.getPageCount()}, (_, i) => i).map((pageSize) => (
-              <option key={pageSize} value={pageSize + 1}>
-                {pageSize + 1}
-              </option>
-            ))}
-          </select>
-        </span>
-        &bull;
-        <span className="flex items-center gap-2">
-          <select
-            value={table.getState().pagination.pageSize}
-            onChange={(e) => {
-              table.setPageSize(Number(e.target.value));
-            }}
-            className="w-auto form-control">
-            {Object.keys(pageSizes).map((pageSize: string | number) => (
-              <option key={pageSize} value={pageSizes[pageSize]}>
-                {t("table.show")} {pageSize}
-              </option>
-            ))}
-          </select>{" "}
-          &bull; <span className="flex-grow flex-shrink-0">{t("table.totalRecords")}</span>{" "}
+          {enablePagination && (
+            <>
+              <select
+                value={table.getState().pagination.pageSize}
+                onChange={(e) => {
+                  table.setPageSize(Number(e.target.value));
+                }}
+                className="w-auto form-control">
+                {Object.keys(pageSizes).map((pageSize: string | number) => (
+                  <option key={pageSize} value={pageSizes[pageSize]}>
+                    {t("table.show")} {pageSize}
+                  </option>
+                ))}
+              </select>{" "}
+              &bull;
+            </>
+          )}
+
+          <span className="flex-grow flex-shrink-0">{t("table.totalRecords")}</span>{" "}
           <strong>{total}</strong>
         </span>
       </div>

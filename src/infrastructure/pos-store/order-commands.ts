@@ -35,6 +35,7 @@ import {
   type OrderTaxRecord,
   type OrderVoidRecord,
 } from './types.ts';
+import { applyLoyaltyOnSettle, reverseLoyaltyOnRefund } from '@/lib/loyalty/ledger.ts';
 
 type Seed = { order: any; items?: any[] };
 
@@ -358,6 +359,7 @@ export interface SettlePaymentInput {
   amount: number;
   payable: number;
   comments?: string | null;
+  pointsSpent?: number | null;
 }
 
 export interface SettleOrderInput {
@@ -653,6 +655,8 @@ export async function settleOrder(input: SettleOrderInput): Promise<SettleOrderR
       db.orderTaxes,
       db.orderCoupons,
       db.couponRedemptions,
+      db.customers,
+      db.catalog,
       db.domainOperations,
       db.syncOutbox,
       db.identity,
@@ -713,6 +717,7 @@ export async function settleOrder(input: SettleOrderInput): Promise<SettleOrderR
           payable: Number(payment.payable ?? payment.amount),
           payment_type: payment.paymentTypeId,
           comments: payment.comments ?? null,
+          points_spent: payment.pointsSpent != null ? Number(payment.pointsSpent) : null,
           created_at: createdAt,
         };
         await db.orderPayments.put(row);
@@ -727,6 +732,25 @@ export async function settleOrder(input: SettleOrderInput): Promise<SettleOrderR
           createdAt,
         });
         expectedVersion += 1;
+      }
+
+      try {
+        await applyLoyaltyOnSettle({
+          orderId: key,
+          customerId: working.customer ?? null,
+          payments: payments.map((row) => ({
+            id: row.id,
+            amount: row.amount,
+            paymentTypeId: String(row.payment_type),
+            pointsSpent: row.points_spent,
+          })),
+          cashierId: input.cashierId ?? null,
+          createdAt,
+          enqueue,
+        });
+      } catch (error) {
+        if (error instanceof PosStoreError) throw error;
+        throw new PosStoreError('LOYALTY', error instanceof Error ? error.message : 'Loyalty points failed');
       }
 
       if (input.couponRedemption && working.coupon) {
@@ -871,7 +895,7 @@ export async function refundOrder(input: RefundOrderInput): Promise<{
 
   const result = await db.transaction(
     'rw',
-    [db.orders, db.orderItems, db.orderRefunds, db.domainOperations, db.syncOutbox, db.identity],
+    [db.orders, db.orderItems, db.orderRefunds, db.orderPayments, db.customers, db.catalog, db.domainOperations, db.syncOutbox, db.identity],
     async () => {
       const current = await db.orders.get(key);
       if (!current) throw new PosStoreError('NOT_FOUND', `Order ${key} not found`);
@@ -912,6 +936,25 @@ export async function refundOrder(input: RefundOrderInput): Promise<{
         (row) => !row.deleted_at && Number(row.quantity ?? 0) > 0,
       );
       const fullRefund = live.length > 0 && live.every((row) => (row as any).is_refunded);
+      const payments = await db.orderPayments.where('order').equals(key).toArray();
+      const originalTotal = live.reduce((sum, row) => sum + Number(row.price ?? 0) * Number(row.quantity ?? 0), 0);
+      const refundedTotal = live
+        .filter((row) => itemIds.includes(row.id))
+        .reduce((sum, row) => sum + Number(row.price ?? 0) * Number(row.quantity ?? 0), 0);
+      try {
+        await reverseLoyaltyOnRefund({
+          orderId: key,
+          customerId: current.customer ?? null,
+          payments,
+          refundRatio: originalTotal > 0 ? refundedTotal / originalTotal : (fullRefund ? 1 : 0),
+          fullRefund,
+          cashierId: userId,
+          createdAt,
+          enqueue,
+        });
+      } catch (error) {
+        console.warn('Loyalty refund reverse skipped', error);
+      }
       const patch: Record<string, any> = {
         tags: withTag(current.tags, 'Refunded'),
         ...(fullRefund ? { status: 'Refunded' } : {}),

@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Factura temporal ya impresa",
     "alreadyClosed": "Este pedido ya está cerrado.",
     "notOwner": "Este pedido está siendo gestionado por otro terminal.",
-    "notOrderUser": "Este pedido abierto pertenece a otro usuario"
+    "notOrderUser": "Este pedido abierto pertenece a otro usuario",
+    "pointsNeedCustomer": "Asocia un cliente antes de canjear puntos",
+    "pointsInsufficient": "Este cliente no tiene suficientes puntos",
+    "pointsMin": "Canjea al menos {{count}} puntos"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remoto)",

@@ -290,6 +290,7 @@ export interface OrderPaymentRecord extends ChildRecord {
   payable: number;
   payment_type: string;
   comments?: string | null;
+  points_spent?: number | null;
 }
 
 export interface OrderVoidRecord extends ChildRecord {

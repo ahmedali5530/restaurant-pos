@@ -206,6 +206,13 @@ const MIGRATION_PLAN = [
     backfill: 'backfill-kra-unset-legacy-dish-fields.cjs',
   },
   { id: '2026_12_26_automation_live_rules', file: '2026_12_26_automation_live_rules.surql' },
+  { id: '2026_12_29_loyalty_program', file: '2026_12_29_loyalty_program.surql' },
+  {
+    id: '2026_12_29_loyalty_program_access_backfill',
+    backfill: 'backfill-loyalty-program-access.cjs',
+  },
+  { id: '2026_12_29_feedback_fields_flexible', file: '2026_12_29_feedback_fields_flexible.surql' },
+  { id: '2026_12_30_loyalty_campaign_channels', file: '2026_12_30_loyalty_campaign_channels.surql' },
 ];
 
 const rows = (result) => {

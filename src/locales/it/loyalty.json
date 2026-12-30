@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Clienti",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Programma",
+    "groups": "Gruppi",
+    "campaigns": "Campagne",
+    "feedback": "Feedback"
   },
   "columns": {
     "name": "Nome",
     "phone": "Telefono",
     "email": "Email",
     "address": "Indirizzo",
-    "actions": "Azioni"
+    "actions": "Azioni",
+    "points": "Punti",
+    "card": "Carta",
+    "groups": "Gruppi"
   },
   "buttons": {
-    "customer": "Cliente"
+    "customer": "Cliente",
+    "printCard": "Stampa carta"
   },
   "forms": {
     "createCustomer": "Crea nuovo cliente",
-    "updateCustomer": "Aggiorna {{name}}"
+    "updateCustomer": "Aggiorna {{name}}",
+    "marketingOptIn": "Consenti messaggi di marketing"
   },
   "whatsapp": {
     "help": "Prendi una chat per rispondere come staff. La risposta automatica si ferma finché la conversazione è presa in carico.",
@@ -55,5 +64,103 @@
     "order": "Ordine",
     "previousOrders": "Ordini",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Punti per unità di valuta",
+    "minRedeem": "Punti minimi da riscattare",
+    "cardPrefix": "Prefisso carta",
+    "googleReview": "URL recensione Google",
+    "active": "Il programma è attivo",
+    "saved": "Programma fedeltà salvato",
+    "adjustTitle": "Modifica punti",
+    "adjustPoints": "Punti (+ aggiungi, − togli)",
+    "adjustReason": "Motivo",
+    "applyAdjust": "Applica modifica",
+    "adjusted": "Punti aggiornati",
+    "adjustNeedPoints": "Inserisci un importo punti",
+    "adjustNegative": "Il saldo non può scendere sotto zero",
+    "manualAdjust": "Modifica manuale"
+  },
+  "groups": {
+    "slug": "Tag",
+    "add": "Gruppo",
+    "create": "Crea gruppo",
+    "update": "Aggiorna {{name}}",
+    "saved": "Gruppo salvato",
+    "saveFailed": "Impossibile salvare il gruppo",
+    "members": "Membri",
+    "membersPlaceholder": "Aggiungi clienti a questo gruppo",
+    "membersHelp": "I membri restano sulla scheda cliente, così sconti e campagne usano lo stesso gruppo."
+  },
+  "campaigns": {
+    "add": "Campagna",
+    "create": "Crea campagna",
+    "update": "Aggiorna {{name}}",
+    "saved": "Campagna salvata",
+    "deleted": "Campagna eliminata",
+    "deleteConfirm": "Eliminare la campagna {{name}}?",
+    "send": "Invia campagna",
+    "channel": "Canale",
+    "channelsLabel": "Canali",
+    "status": "Stato",
+    "sent": "Inviati",
+    "body": "Messaggio",
+    "subject": "Oggetto",
+    "template": "Nome modello WhatsApp",
+    "help": "Le campagne vanno solo ai clienti del gruppo che hanno accettato il marketing.",
+    "required": "Nome, almeno un canale, gruppo e messaggio sono obbligatori",
+    "sentResult": "Inviati {{sent}}, non riusciti {{failed}}, saltati {{skipped}}",
+    "channels": {
+      "sms": "SMS",
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Modulo",
+    "create": "Crea modulo feedback",
+    "update": "Aggiorna modulo",
+    "saved": "Modulo salvato",
+    "printAll": "Stampa QR",
+    "print": "Stampa",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "responses": "Risposte",
+    "average": "Media {{value}}",
+    "form": "Modulo",
+    "rating": "Voto",
+    "table": "Tavolo",
+    "when": "Quando",
+    "summary": "Riepilogo",
+    "view": "Apri",
+    "responseTitle": "Risposta {{name}}",
+    "noAnswers": "Questa risposta non contiene risposte.",
+    "yes": "Sì",
+    "no": "No",
+    "empty": "Nessuna risposta ancora",
+    "nameRequired": "Il nome del modulo è obbligatorio",
+    "thankYou": "Messaggio di ringraziamento",
+    "askTable": "Chiedi il numero del tavolo",
+    "printOnReceipt": "Stampa questo QR sul conto finale",
+    "enabled": "Il modulo è aperto",
+    "aiPrompt": "Descrivi il modulo che Kashif deve preparare",
+    "aiBuild": "Crea con IA",
+    "aiReady": "Bozza caricata — controlla e salva",
+    "addField": "Aggiungi campo",
+    "fieldLabel": "Domanda",
+    "answer": "Risposta",
+    "fieldType": "Tipo",
+    "options": "Opzioni, separate da virgola",
+    "required": "Obbligatorio",
+    "removeField": "Rimuovi",
+    "types": {
+      "stars": "Stelle",
+      "nps": "NPS 0–10",
+      "single": "Scelta singola",
+      "multi": "Scelta multipla",
+      "text": "Testo breve",
+      "textarea": "Testo lungo",
+      "yesno": "Sì / No"
+    }
   }
 }

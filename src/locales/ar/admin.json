@@ -502,7 +502,10 @@
     "noEnabledPaymentGateways": "فعّل بوابة دفع واضبطها أولاً ضمن التكاملات.",
     "configureGatewayInIntegrations": "يتم ضبط وضع البوابة وبيانات الاعتماد ضمن التكاملات.",
     "createCustomer": "إنشاء عميل جديد",
-    "updateCustomer": "تحديث {{name}}"
+    "updateCustomer": "تحديث {{name}}",
+    "pointsPerCurrency": "النقاط لكل وحدة عملة",
+    "minRedeemPoints": "الحد الأدنى للنقاط",
+    "maxRedeemPoints": "الحد الأقصى للنقاط"
   },
   "dishView": {
     "detailsTitle": "تفاصيل الطبق",
@@ -886,7 +889,18 @@
       "loyalty.customers": "العملاء",
       "loyalty.customers.create": "إنشاء العملاء",
       "loyalty.customers.update": "تحديث العملاء",
-      "loyalty.whatsapp": "محادثات واتساب"
+      "loyalty.whatsapp": "محادثات واتساب",
+      "loyalty.program": "برنامج الولاء",
+      "loyalty.program.update": "تحديث برنامج الولاء",
+      "loyalty.groups": "مجموعات العملاء",
+      "loyalty.groups.create": "إنشاء مجموعات العملاء",
+      "loyalty.groups.update": "تحديث مجموعات العملاء",
+      "loyalty.campaigns": "حملات الولاء",
+      "loyalty.campaigns.create": "إنشاء حملات الولاء",
+      "loyalty.campaigns.update": "إرسال حملات الولاء",
+      "loyalty.feedback": "تقييم الضيوف",
+      "loyalty.feedback.create": "إنشاء نماذج التقييم",
+      "loyalty.feedback.update": "تحديث نماذج التقييم"
     }
   },
   "discountEngine": {

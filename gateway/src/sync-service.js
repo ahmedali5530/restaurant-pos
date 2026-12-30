@@ -34,6 +34,8 @@ const SNAPSHOT_TABLES = [
   'workflow',
   'workflow_stage',
   'payment_type',
+  'loyalty_program',
+  'customer_group',
   'tax',
   'menu',
   'menu_menu_item',

@@ -108,22 +108,37 @@ async function sendMessageBird({ config, to, body }) {
   return { sid: payload.id || null, to: destination };
 }
 
-async function sendMeta({ config, to, body }) {
+async function sendMeta({ config, to, body, template }) {
   const destination = digitsOnly(to);
   if (!destination) throw httpError('Missing destination number', 400);
   const url = `https://graph.facebook.com/v21.0/${encodeURIComponent(config.phoneNumberId)}/messages`;
+  const templateName = String(template || '').trim();
+  const message = templateName
+    ? {
+        messaging_product: 'whatsapp',
+        to: destination,
+        type: 'template',
+        template: {
+          name: templateName,
+          language: { code: 'en' },
+          ...(String(body || '').trim()
+            ? { components: [{ type: 'body', parameters: [{ type: 'text', text: String(body).slice(0, 1024) }] }] }
+            : {}),
+        },
+      }
+    : {
+        messaging_product: 'whatsapp',
+        to: destination,
+        type: 'text',
+        text: { body: String(body || '').slice(0, 4096) },
+      };
   const response = await fetch(url, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${config.accessToken}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      messaging_product: 'whatsapp',
-      to: destination,
-      type: 'text',
-      text: { body: String(body || '').slice(0, 4096) },
-    }),
+    body: JSON.stringify(message),
     redirect: 'error',
   });
   const { payload } = await readResponse(response);
@@ -269,7 +284,7 @@ async function sendCustom({ config, to, body }) {
   return { sid: null, to: destination };
 }
 
-async function sendChannelMessage({ channel, to, body, title, sessionToken }) {
+async function sendChannelMessage({ channel, to, body, title, sessionToken, template }) {
   const config = await getChannelTransportConfig(channel);
   if (!config.configured) {
     throw httpError(channel === 'whatsapp' ? 'WhatsApp is not configured' : 'SMS is not configured', 400);
@@ -281,7 +296,7 @@ async function sendChannelMessage({ channel, to, body, title, sessionToken }) {
   if (channel === 'sms' && config.provider === 'vonage') return sendVonage({ config, to, body: text });
   if (channel === 'sms' && config.provider === 'messagebird') return sendMessageBird({ config, to, body: text });
   if (channel === 'sms' && config.provider === 'android') return sendAndroid({ config, to, body: text });
-  if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body: text });
+  if (channel === 'whatsapp' && config.provider === 'meta') return sendMeta({ config, to, body: text, template });
   if (channel === 'whatsapp' && config.provider === 'web') return sendWeb({ config, to, body: text, sessionToken });
   if (config.provider === 'custom') return sendCustom({ config, to, body: text });
   throw httpError(`Unsupported ${channel} provider`, 400);
@@ -291,8 +306,8 @@ async function sendSms({ to, body }) {
   return sendChannelMessage({ channel: 'sms', to, body });
 }
 
-async function sendWhatsapp({ to, body, title, sessionToken }) {
-  return sendChannelMessage({ channel: 'whatsapp', to, body, title, sessionToken });
+async function sendWhatsapp({ to, body, title, sessionToken, template }) {
+  return sendChannelMessage({ channel: 'whatsapp', to, body, title, sessionToken, template });
 }
 
 module.exports = {

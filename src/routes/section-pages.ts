@@ -152,6 +152,10 @@ export const SECTION_DEFS: Record<SectionId, SectionDef> = {
     pages: {
       customers: {module: 'loyalty.customers'},
       whatsapp: {module: 'loyalty.whatsapp'},
+      program: {module: 'loyalty.program'},
+      groups: {module: 'loyalty.groups'},
+      campaigns: {module: 'loyalty.campaigns'},
+      feedback: {module: 'loyalty.feedback'},
     },
   },
 };

@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Tijdelijke rekening al afgedrukt",
     "alreadyClosed": "Deze bestelling is al gesloten.",
     "notOwner": "Deze bestelling wordt door een andere terminal afgehandeld.",
-    "notOrderUser": "Deze openstaande order hoort bij een andere gebruiker"
+    "notOrderUser": "Deze openstaande order hoort bij een andere gebruiker",
+    "pointsNeedCustomer": "Koppel een klant voordat je punten inwisselt",
+    "pointsInsufficient": "Deze klant heeft niet genoeg punten",
+    "pointsMin": "Wissel minstens {{count}} punten in"
   },
   "remote": {
     "remoteLabel": "{{name}} (Op afstand)",

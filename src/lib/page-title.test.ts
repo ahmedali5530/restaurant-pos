@@ -45,6 +45,10 @@ describe('resolvePageTitle', () => {
     expect(resolvePageTitle('/hr/dashboard', t)).toBe('hr:tabs.dashboard');
     expect(resolvePageTitle('/loyalty/customers', t)).toBe('loyalty:tabs.customers');
     expect(resolvePageTitle('/loyalty/whatsapp', t)).toBe('loyalty:tabs.whatsapp');
+    expect(resolvePageTitle('/loyalty/program', t)).toBe('loyalty:tabs.program');
+    expect(resolvePageTitle('/loyalty/groups', t)).toBe('loyalty:tabs.groups');
+    expect(resolvePageTitle('/loyalty/campaigns', t)).toBe('loyalty:tabs.campaigns');
+    expect(resolvePageTitle('/loyalty/feedback', t)).toBe('loyalty:tabs.feedback');
   });
 });
 

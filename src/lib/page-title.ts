@@ -120,6 +120,10 @@ const SECTION_PAGE_TITLES: Record<SectionId, Record<string, TitleRef>> = {
   loyalty: {
     customers: {ns: 'loyalty', key: 'tabs.customers'},
     whatsapp: {ns: 'loyalty', key: 'tabs.whatsapp'},
+    program: {ns: 'loyalty', key: 'tabs.program'},
+    groups: {ns: 'loyalty', key: 'tabs.groups'},
+    campaigns: {ns: 'loyalty', key: 'tabs.campaigns'},
+    feedback: {ns: 'loyalty', key: 'tabs.feedback'},
   },
 };
 

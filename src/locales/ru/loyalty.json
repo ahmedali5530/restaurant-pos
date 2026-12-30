@@ -1,21 +1,30 @@
 {
   "tabs": {
     "customers": "Клиенты",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "program": "Программа",
+    "groups": "Группы",
+    "campaigns": "Кампании",
+    "feedback": "Отзывы"
   },
   "columns": {
     "name": "Имя",
     "phone": "Телефон",
     "email": "Эл. почта",
     "address": "Адрес",
-    "actions": "Действия"
+    "actions": "Действия",
+    "points": "Баллы",
+    "card": "Карта",
+    "groups": "Группы"
   },
   "buttons": {
-    "customer": "Клиент"
+    "customer": "Клиент",
+    "printCard": "Печать карты"
   },
   "forms": {
     "createCustomer": "Создать нового клиента",
-    "updateCustomer": "Обновить {{name}}"
+    "updateCustomer": "Обновить {{name}}",
+    "marketingOptIn": "Разрешить маркетинговые сообщения"
   },
   "whatsapp": {
     "help": "Возьмите чат, чтобы ответить как сотрудник. Автоответ приостанавливается, пока диалог взят в работу.",
@@ -55,5 +64,103 @@
     "order": "Заказ",
     "previousOrders": "Заказы",
     "previousOrderLine": "#{{invoice}} · {{type}} · {{status}} · {{time}} — {{items}}"
+  },
+  "program": {
+    "earnRate": "Баллы за единицу валюты",
+    "minRedeem": "Минимум баллов для списания",
+    "cardPrefix": "Префикс номера карты",
+    "googleReview": "Ссылка на отзыв Google",
+    "active": "Программа активна",
+    "saved": "Программа лояльности сохранена",
+    "adjustTitle": "Корректировка баллов",
+    "adjustPoints": "Баллы (+ начислить, − списать)",
+    "adjustReason": "Причина",
+    "applyAdjust": "Применить",
+    "adjusted": "Баллы обновлены",
+    "adjustNeedPoints": "Укажите количество баллов",
+    "adjustNegative": "Баланс не может быть ниже нуля",
+    "manualAdjust": "Ручная корректировка"
+  },
+  "groups": {
+    "slug": "Тег",
+    "add": "Группа",
+    "create": "Создать группу",
+    "update": "Обновить {{name}}",
+    "saved": "Группа сохранена",
+    "saveFailed": "Не удалось сохранить группу",
+    "members": "Участники",
+    "membersPlaceholder": "Добавить клиентов в эту группу",
+    "membersHelp": "Участники сохраняются в карточке клиента, поэтому скидки и кампании используют ту же группу."
+  },
+  "campaigns": {
+    "add": "Кампания",
+    "create": "Создать кампанию",
+    "update": "Обновить {{name}}",
+    "saved": "Кампания сохранена",
+    "deleted": "Кампания удалена",
+    "deleteConfirm": "Удалить кампанию {{name}}?",
+    "send": "Отправить кампанию",
+    "channel": "Канал",
+    "channelsLabel": "Каналы",
+    "status": "Статус",
+    "sent": "Отправлено",
+    "body": "Сообщение",
+    "subject": "Тема",
+    "template": "Имя шаблона WhatsApp",
+    "help": "Кампании уходят только клиентам группы, которые согласились на маркетинг.",
+    "required": "Нужны название, хотя бы один канал, группа и сообщение",
+    "sentResult": "Отправлено {{sent}}, ошибок {{failed}}, пропущено {{skipped}}",
+    "channels": {
+      "sms": "SMS",
+      "email": "Эл. почта",
+      "whatsapp": "WhatsApp"
+    }
+  },
+  "feedback": {
+    "add": "Форма",
+    "create": "Создать форму отзыва",
+    "update": "Обновить форму",
+    "saved": "Форма сохранена",
+    "printAll": "Печать QR-кодов",
+    "print": "Печать",
+    "copy": "Копировать ссылку",
+    "copied": "Ссылка скопирована",
+    "responses": "Ответы",
+    "average": "Среднее {{value}}",
+    "form": "Форма",
+    "rating": "Оценка",
+    "table": "Стол",
+    "when": "Когда",
+    "summary": "Кратко",
+    "view": "Открыть",
+    "responseTitle": "Ответ {{name}}",
+    "noAnswers": "В этом ответе нет данных.",
+    "yes": "Да",
+    "no": "Нет",
+    "empty": "Ответов пока нет",
+    "nameRequired": "Нужно имя формы",
+    "thankYou": "Текст благодарности",
+    "askTable": "Спрашивать номер стола",
+    "printOnReceipt": "Печатать этот QR на итоговом счёте",
+    "enabled": "Форма открыта",
+    "aiPrompt": "Опишите форму, которую должен подготовить Kashif",
+    "aiBuild": "Собрать с ИИ",
+    "aiReady": "Черновик загружен — проверьте и сохраните",
+    "addField": "Добавить поле",
+    "fieldLabel": "Вопрос",
+    "answer": "Ответ",
+    "fieldType": "Тип",
+    "options": "Варианты через запятую",
+    "required": "Обязательно",
+    "removeField": "Удалить",
+    "types": {
+      "stars": "Звёзды",
+      "nps": "NPS 0–10",
+      "single": "Один вариант",
+      "multi": "Несколько вариантов",
+      "text": "Короткий текст",
+      "textarea": "Длинный текст",
+      "yesno": "Да / Нет"
+    }
   }
 }

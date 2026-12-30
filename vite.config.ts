@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/self-order': { target: gatewayTarget, changeOrigin: true },
+        '/feedback/': { target: gatewayTarget, changeOrigin: true },
         '/customer-display-api': { target: gatewayTarget, changeOrigin: true },
         '/backup': { target: gatewayTarget, changeOrigin: true },
       },
@@ -42,6 +43,7 @@ export default defineConfig(({ mode }) => {
     preview: {
       proxy: {
         '/self-order': { target: gatewayTarget, changeOrigin: true },
+        '/feedback/': { target: gatewayTarget, changeOrigin: true },
         '/customer-display-api': { target: gatewayTarget, changeOrigin: true },
         '/backup': { target: gatewayTarget, changeOrigin: true },
       },
@@ -54,12 +56,12 @@ export default defineConfig(({ mode }) => {
         configureServer(server) {
           return () => {
             server.middlewares.use((req, res, next) => {
-              if (!req.url?.startsWith('/self-order')) return next()
+              if (!req.url?.startsWith('/self-order') && !req.url?.startsWith('/feedback/')) return next()
               res.setHeader('Content-Type', 'application/json')
               res.statusCode = 502
               res.end(JSON.stringify({
                 ok: false,
-                error: 'Self-order proxy did not reach the gateway. Is the gateway container running?',
+                error: 'Guest proxy did not reach the gateway. Is the gateway container running?',
                 code: 'PROXY_MISS',
               }))
             })
@@ -68,12 +70,12 @@ export default defineConfig(({ mode }) => {
         configurePreviewServer(server) {
           return () => {
             server.middlewares.use((req, res, next) => {
-              if (!req.url?.startsWith('/self-order')) return next()
+              if (!req.url?.startsWith('/self-order') && !req.url?.startsWith('/feedback/')) return next()
               res.setHeader('Content-Type', 'application/json')
               res.statusCode = 502
               res.end(JSON.stringify({
                 ok: false,
-                error: 'Self-order proxy did not reach the gateway. Is the gateway container running?',
+                error: 'Guest proxy did not reach the gateway. Is the gateway container running?',
                 code: 'PROXY_MISS',
               }))
             })
@@ -116,7 +118,7 @@ export default defineConfig(({ mode }) => {
         workbox: {
           navigateFallback: '/index.html',
           // The customer QR menu is a separate page; never serve the POS shell for it.
-          navigateFallbackDenylist: [/^\/order\.html/, /^\/self-order\//],
+          navigateFallbackDenylist: [/^\/order\.html/, /^\/self-order\//, /^\/feedback\.html/, /^\/feedback\//],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,webp}'],
           globIgnores: ['**/stats.html'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
@@ -126,6 +128,7 @@ export default defineConfig(({ mode }) => {
                 url.pathname.startsWith('/auth/') ||
                 url.pathname.startsWith('/sync/') ||
                 url.pathname.startsWith('/self-order/') ||
+                url.pathname.startsWith('/feedback/') ||
                 url.port === '3142' ||
                 url.pathname.includes('/rpc'),
               handler: 'NetworkOnly',
@@ -167,6 +170,7 @@ export default defineConfig(({ mode }) => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           order: path.resolve(__dirname, 'order.html'),
+          feedback: path.resolve(__dirname, 'feedback.html'),
         },
         output: {
           manualChunks(id) {
