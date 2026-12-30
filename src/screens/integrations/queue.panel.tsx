@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/common/input/button.tsx';
 import { useIntegrationManager } from '@/providers/integration.provider.tsx';
 import { useDB } from '@/api/db/db.ts';
+import { runtimeDateFormat, runtimeTimeFormat } from '@/lib/runtime-config.ts';
 import { ArrowClockwise } from "@phosphor-icons/react";
 
 interface QueuePanelProps {
@@ -26,8 +27,8 @@ const STATUS_STYLES: Record<IntegrationQueueStatus, string> = {
 const formatQueueDate = (value?: string) => {
   const dt = toLuxonDateTime(value);
   if (!dt.isValid) return '—';
-  const dateFormat = import.meta.env.VITE_DATE_FORMAT || 'yyyy-MM-dd';
-  const timeFormat = import.meta.env.VITE_TIME_FORMAT || 'HH:mm';
+  const dateFormat = runtimeDateFormat() || 'yyyy-MM-dd';
+  const timeFormat = runtimeTimeFormat() || 'HH:mm';
   return dt.toFormat(`${dateFormat} ${timeFormat}`);
 };
 

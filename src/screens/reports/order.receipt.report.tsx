@@ -1,5 +1,8 @@
 import {useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
+import {useNavigate} from "react-router";
+import {CaretLeft, File as FileIcon, Image as ImageIcon, Printer} from "@phosphor-icons/react";
+import {inlineReportBackTarget, isInlineReport} from "@/lib/inline-report.ts";
 import {useDB} from "@/api/db/db.ts";
 import type {Order} from "@/api/model/order.ts";
 import type {GetOrderDetailOptions} from "@/api/reports/operations/order-detail.ts";
@@ -18,7 +21,6 @@ import {
 
 import {useReportBranchScope} from "@/hooks/useReportBranchScope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
-import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
 
 const parseFilters = () => {
   const params = new URLSearchParams(window.location.search);
@@ -70,6 +72,9 @@ const hasLookup = (options: GetOrderDetailOptions) =>
 export const OrderReceiptReport = () => {
   const {t} = useTranslation("reports");
   const {t: tNav} = useTranslation("navigation");
+  const {t: tCommon} = useTranslation("common");
+  const navigate = useNavigate();
+  const inline = isInlineReport();
   const db = useDB();
   const branchScope = useReportBranchScope();
   const queryRef = useRef(db.query);
@@ -204,6 +209,20 @@ export const OrderReceiptReport = () => {
 
       <div className="mx-auto max-w-xl flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2 print:hidden sticky top-0 z-10 bg-surface py-2">
+          {inline && (
+            <Button
+              variant="secondary"
+              size="sm"
+              icon={CaretLeft}
+              onClick={() => {
+                const target = inlineReportBackTarget();
+                if (target === -1) navigate(-1);
+                else navigate(target);
+              }}
+            >
+              {tCommon("actions.back")}
+            </Button>
+          )}
           <Button
             variant="primary"
             size="sm"

@@ -10,6 +10,7 @@
  *   SURREAL_URL, SURREAL_NS, SURREAL_DB, SURREAL_USER, SURREAL_PASS
  *   REPO_ROOT / MIGRATIONS_DIR
  *   SKIP_BACKFILL=1 — skip Node backfill scripts
+ *   SEED_DEMO_DATA=1 — on a brand-new database, import demo-data.surql after schema
  */
 
 const fs = require('fs');

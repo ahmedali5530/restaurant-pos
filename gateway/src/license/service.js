@@ -9,7 +9,7 @@ const {
   renew,
   status: crmStatus,
 } = require('./client');
-const { loadLicense, saveLicense } = require('./store');
+const { loadLicense, saveLicense, loadPublicKey, savePublicKey } = require('./store');
 const { verifyLicense } = require('./verify');
 const { evaluateLicense } = require('./evaluate');
 const { observeClock } = require('./clock');
@@ -33,13 +33,30 @@ function productCodeExpected() {
   return code || null;
 }
 
+/**
+ * Resolve Ed25519 public key for offline blob verification.
+ * Order: LICENSE_PUBLIC_KEY env → process memory → LICENSE_DATA_DIR disk cache → CRM.
+ * Env/CRM keys are written to disk so a restart without CRM still verifies.
+ */
 async function resolvePublicKey() {
   const fromEnv = String(process.env.LICENSE_PUBLIC_KEY || '').trim();
   if (fromEnv) {
     cachedPublicKey = fromEnv;
+    try {
+      savePublicKey(fromEnv);
+    } catch (err) {
+      console.warn('[license] failed to persist public key from env:', err.message || err);
+    }
     return fromEnv;
   }
   if (cachedPublicKey) return cachedPublicKey;
+
+  const fromDisk = loadPublicKey();
+  if (fromDisk) {
+    cachedPublicKey = fromDisk;
+    return fromDisk;
+  }
+
   if (!isEnforcementEnabled()) {
     throw Object.assign(new Error('License public key not available'), {
       code: 'not_configured',
@@ -55,6 +72,11 @@ async function resolvePublicKey() {
     });
   }
   cachedPublicKey = key;
+  try {
+    savePublicKey(key);
+  } catch (err) {
+    console.warn('[license] failed to persist public key from CRM:', err.message || err);
+  }
   return key;
 }
 
@@ -79,6 +101,16 @@ function attachClock(status, clock) {
  * 6h heartbeat timer.
  * @param {ReturnType<typeof loadLicense>} stored
  */
+/** Brief wait so a fast CRM reply updates status; offline POS never hangs on CRM. */
+const ONLINE_SYNC_WAIT_MS = 1_500;
+
+function waitBriefly(promise, ms = ONLINE_SYNC_WAIT_MS) {
+  return Promise.race([
+    Promise.resolve(promise).catch(() => null),
+    new Promise((resolve) => setTimeout(resolve, ms)),
+  ]);
+}
+
 async function syncOnlineIfDue(stored) {
   if (!stored?.instance_token || !isEnforcementEnabled()) return stored;
 
@@ -89,11 +121,7 @@ async function syncOnlineIfDue(stored) {
   }
 
   if (onlineCheckInFlight) {
-    try {
-      await onlineCheckInFlight;
-    } catch {
-      // ignore — caller falls back to disk blob
-    }
+    await waitBriefly(onlineCheckInFlight);
     return loadLicense() || stored;
   }
 
@@ -123,7 +151,7 @@ async function syncOnlineIfDue(stored) {
     }
   })();
 
-  await onlineCheckInFlight;
+  await waitBriefly(onlineCheckInFlight);
   return loadLicense() || stored;
 }
 
@@ -468,5 +496,8 @@ module.exports = {
   _internals: {
     nextHeartbeatDelayMs,
     defaultFingerprint,
+    resetPublicKeyCache() {
+      cachedPublicKey = null;
+    },
   },
 };

@@ -7,6 +7,7 @@ const dotenv = require('dotenv');
 // In Docker, compose `environment:` / `env_file` must win so SURREAL_USER /
 // SURREAL_PASS stay aligned with the database container.
 dotenv.config({ path: path.resolve(__dirname, '.env') });
+// Process env (Tauri supervisor) must win over any packaged .env.local.
 dotenv.config({ path: path.resolve(__dirname, '.env.local'), override: false });
 
 /**
@@ -81,7 +82,15 @@ app.use(
     // cross-origin request). Same-origin / non-browser callers (no Origin
     // header) are still accepted.
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      let lanUi = false;
+      if (origin) {
+        try {
+          lanUi = new URL(origin).port === '5173';
+        } catch {
+          lanUi = false;
+        }
+      }
+      if (!origin || allowedOrigins.includes(origin) || lanUi) {
         return callback(null, true);
       }
       return callback(new Error(`Origin ${origin} is not allowed by API_ALLOWED_ORIGINS`));

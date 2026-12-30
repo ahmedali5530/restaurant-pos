@@ -1,5 +1,8 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+
 function hasDatabaseBackupAccess(roleModules) {
   if (!Array.isArray(roleModules)) return false;
   return roleModules.some((r) => {
@@ -29,7 +32,48 @@ function maxUploadBytes(env = process.env) {
   return 512 * 1024 * 1024;
 }
 
-function resolveSurrealBin(env = process.env, existsSync = require('fs').existsSync) {
+/**
+ * Resolve the Surreal CLI used as a backup fallback.
+ * Accepts either master-style `(env, existsSync)` or the desktop object form
+ * `{ bin, execDir, entries, exists }`. Docker prefers SURREAL_BIN / known
+ * install paths; desktop finds `posr-surreal*` beside the Node sidecar.
+ */
+function resolveSurrealBin(envOrInput = process.env, existsSync = fs.existsSync) {
+  const isDesktopInput =
+    envOrInput &&
+    typeof envOrInput === 'object' &&
+    (Object.prototype.hasOwnProperty.call(envOrInput, 'bin') ||
+      Object.prototype.hasOwnProperty.call(envOrInput, 'execDir') ||
+      Object.prototype.hasOwnProperty.call(envOrInput, 'entries'));
+
+  if (isDesktopInput) {
+    const input = envOrInput;
+    const exists = input.exists || (() => false);
+    const configured = String(input.bin || '').trim();
+    if (configured && exists(configured)) {
+      return configured;
+    }
+    const execDir = String(input.execDir || '').trim();
+    const entries = input.entries || (() => []);
+    let names = [];
+    if (execDir) {
+      try {
+        names = entries(execDir) || [];
+      } catch {
+        names = [];
+      }
+    }
+    const preferred = names.find((name) => /^posr-surreal/i.test(name))
+      || names.find((name) => /^surreal([.-]|$)/i.test(name));
+    if (preferred && execDir) {
+      const full = path.join(execDir, preferred);
+      if (exists(full)) return full;
+    }
+    return configured || 'surreal';
+  }
+
+  const env = envOrInput || process.env;
+  const exists = typeof existsSync === 'function' ? existsSync : fs.existsSync;
   const candidates = [
     env.SURREAL_BIN,
     '/surreal',
@@ -37,8 +81,22 @@ function resolveSurrealBin(env = process.env, existsSync = require('fs').existsS
     '/usr/bin/surreal',
   ].map((value) => String(value || '').trim()).filter(Boolean);
   for (const candidate of candidates) {
-    if (existsSync(candidate)) return candidate;
+    if (exists(candidate)) return candidate;
   }
+
+  const execDir = path.dirname(process.execPath);
+  try {
+    const names = fs.readdirSync(execDir);
+    const preferred = names.find((name) => /^posr-surreal/i.test(name))
+      || names.find((name) => /^surreal([.-]|$)/i.test(name));
+    if (preferred) {
+      const full = path.join(execDir, preferred);
+      if (exists(full)) return full;
+    }
+  } catch {
+    // ignore unreadable exec dir
+  }
+
   return String(env.SURREAL_BIN || '').trim() || 'surreal';
 }
 

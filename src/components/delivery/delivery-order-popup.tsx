@@ -16,6 +16,7 @@ import { toLuxonDateTime } from "@/lib/datetime.ts";
 import {assertOrderTakingAllowed} from "@/lib/closing.guard.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
+import { runtimeTimeFormat } from "@/lib/runtime-config.ts";
 import {kitchenStagesFromDish} from "@/infrastructure/pos-store/kitchen-from-dish.ts";
 import {listRiders} from "@/lib/delivery/list-riders.ts";
 import {useAtomValue} from "jotai";
@@ -419,7 +420,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
           <div className="bg-warning-100 p-4 rounded-lg border border-warning-200">
             {order?.created_at && (
               <div className="space-y-2">
-                <p className="text-2xl font-medium text-warning-900">Ordered at: {toLuxonDateTime(order.created_at).toFormat(import.meta.env.VITE_TIME_FORMAT)}</p>
+                <p className="text-2xl font-medium text-warning-900">Ordered at: {toLuxonDateTime(order.created_at).toFormat(runtimeTimeFormat())}</p>
               </div>
             )}
             {isDeliveryTicket && (
@@ -428,7 +429,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 Delivery time: {
                   !delivery?.deliveryTime || delivery.deliveryTime === 'now' || delivery.deliveryTime === 'asap'
                     ? 'ASAP'
-                    : toLuxonDateTime(delivery.deliveryTime).toFormat(import.meta.env.VITE_TIME_FORMAT)
+                    : toLuxonDateTime(delivery.deliveryTime).toFormat(runtimeTimeFormat())
                 }
               </p>
             </div>

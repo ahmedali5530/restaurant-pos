@@ -8,6 +8,7 @@ import { terminalSyncService } from '@/infrastructure/sync/sync-service.ts';
 import { setSyncStatus } from '@/infrastructure/sync/sync-status.ts';
 import { appSettings } from '@/store/jotai.ts';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
+import { desktopKeepsLocalSession } from '@/lib/desktop-connectivity.ts';
 import {
   fetchCatalogRefreshNudge,
   observeCatalogRefreshNudge,
@@ -124,7 +125,10 @@ export function TerminalSyncProvider({ children }: { children: ReactNode }) {
   }, [isReady, hasSession, isEffectivelyConnected, setAppSettings]);
 
   useEffect(() => {
-    const onOffline = () => setSyncStatus({ phase: 'offline' });
+    const onOffline = () => {
+      if (desktopKeepsLocalSession()) return;
+      setSyncStatus({ phase: 'offline' });
+    };
     const onOnline = () => {
       void terminalSyncService
         .initialize(true)

@@ -8,6 +8,20 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-30',
+    title: 'Desktop WhatsApp sidebar',
+    items: [
+      'POSR Desktop starts the WhatsApp Web sidecar on port 3144, so Loyalty → WhatsApp and Integrations pairing work on a single-PC install. Use http://127.0.0.1:3144 and the API key from the app-data whatsapp/api-key.txt file.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Desktop demo data on first run',
+    items: [
+      'A new POSR Desktop database now imports demo-data.surql together with latest.surql, so sample users, roles, and print settings are ready on first launch.',
+    ],
+  },
+  {
+    date: '2026-12-30',
     title: 'Manrope and Inter',
     items: [
       'Page titles, card titles, and table headers now use Manrope. Body text, labels, and controls use Inter.',
@@ -307,6 +321,13 @@ export const RELEASES: ReleaseNotes[] = [
     ],
   },
   {
+    date: '2026-12-17',
+    title: 'Offline product license',
+    items: [
+      'Product license verification no longer locks after an offline restart: the CRM Ed25519 public key is cached next to license.json, and CRM status checks time out instead of hanging when the network is down.',
+    ],
+  },
+  {
     date: '2026-12-13',
     title: 'Gateway clock check',
     items: [
@@ -378,6 +399,14 @@ export const RELEASES: ReleaseNotes[] = [
       'Manage → QR Ordering can enable any payment types (Cash, Card, Points, and all remote gateways), not only Stripe/PayPal — multi-select which ones guests see.',
       'Guest checkout applies payment-type tax and automatic discounts tied to the selected tender, supports coupon codes, and links the guest name to a customer on the order.',
       'Local Cash/Card complete without an online charge; remote methods (Stripe, PayPal, M-Pesa, Telebirr, Razorpay, JazzCash, …) use their payment flow.',
+    ],
+  },
+  {
+    date: '2026-12-04',
+    title: 'Desktop product licensing via CRM',
+    items: [
+      'POSR Desktop enables CRM product licensing against https://crm.ahmedali5530.xyz. Enter the license key and secret on the license screen when prompted.',
+      'Change installer-settings.json license.enabled, license.api_base_url, license.public_key, or license.product_code. License files are stored under the app data license folder.',
     ],
   },
   {

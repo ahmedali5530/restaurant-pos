@@ -10,8 +10,8 @@ const { getUserRoleModules } = require('./auth.service');
 const {
   hasDatabaseBackupAccess,
   surrealHttpEndpoint,
-  maxUploadBytes,
   resolveSurrealBin,
+  maxUploadBytes,
 } = require('./backup.helpers');
 const { exportDatabaseHttp, importDatabaseHttp } = require('./backup.http');
 
@@ -27,8 +27,14 @@ function surrealCliConfig() {
   }
   // Remote WS export against SurrealKV returns "Backups are not supported".
   // Always use HTTP for CLI export/import.
+  const bin = resolveSurrealBin({
+    bin: process.env.SURREAL_BIN || '',
+    execDir: path.dirname(process.execPath),
+    entries: (dir) => fs.readdirSync(dir),
+    exists: (file) => fs.existsSync(file),
+  });
   return {
-    bin: resolveSurrealBin(),
+    bin,
     endpoint: surrealHttpEndpoint(),
     user,
     pass,
@@ -85,32 +91,6 @@ function formatSurrealCliError(command, code, stderr) {
 }
 
 /** @param {'export'|'import'} command @param {string} filePath */
-function spawnSurreal(command, filePath) {
-  const cfg = surrealCliConfig();
-  const child = spawn(
-    cfg.bin,
-    [
-      // Keep error/warn so "builder error" and auth failures reach stderr.
-      '--log',
-      'error',
-      command,
-      '--endpoint',
-      cfg.endpoint,
-      '--username',
-      cfg.user,
-      '--password',
-      cfg.pass,
-      '--namespace',
-      cfg.namespace,
-      '--database',
-      cfg.database,
-      filePath,
-    ],
-    { stdio: ['ignore', 'pipe', 'pipe'] },
-  );
-  return child;
-}
-
 async function runBackupCommand(command, filePath) {
   try {
     if (command === 'export') {
@@ -127,16 +107,38 @@ async function runBackupCommand(command, filePath) {
 
 function runSurrealCliToFile(command, filePath) {
   return new Promise((resolve, reject) => {
-    const child = spawnSurreal(command, filePath);
-    let stderr = '';
-    child.stderr.on('data', (chunk) => {
-      stderr += chunk.toString();
-      if (stderr.length > 8000) stderr = stderr.slice(-8000);
-    });
+    const cfg = surrealCliConfig();
+    const child = spawn(
+      cfg.bin,
+      [
+        '--log',
+        'error',
+        command,
+        '--endpoint',
+        cfg.endpoint,
+        '--username',
+        cfg.user,
+        '--password',
+        cfg.pass,
+        '--namespace',
+        cfg.namespace,
+        '--database',
+        cfg.database,
+        filePath,
+      ],
+      { stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+    let output = '';
+    const capture = (chunk) => {
+      output += chunk.toString();
+      if (output.length > 8000) output = output.slice(-8000);
+    };
+    child.stdout.on('data', capture);
+    child.stderr.on('data', capture);
     child.on('error', (err) => {
       if (err && err.code === 'ENOENT') {
         const missing = new Error(
-          `Surreal CLI was not found (${resolveSurrealBin()}). Database backup uses HTTP export when the CLI is missing; rebuild the gateway image if you need the CLI fallback.`,
+          `Surreal CLI was not found (${cfg.bin}). Database backup uses HTTP export when the CLI is missing; rebuild the gateway image if you need the CLI fallback.`,
         );
         missing.status = 500;
         reject(missing);
@@ -146,10 +148,10 @@ function runSurrealCliToFile(command, filePath) {
     });
     child.on('close', (code) => {
       if (code === 0) {
-        resolve({ stderr });
+        resolve({ stderr: output });
         return;
       }
-      const err = new Error(formatSurrealCliError(command, code, stderr));
+      const err = new Error(formatSurrealCliError(command, code, output));
       err.status = 500;
       reject(err);
     });
