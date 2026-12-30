@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 import {TooltipTrigger} from "react-aria-components";
 import {Button} from "@/components/common/input/button.tsx";
 import {Tooltip} from "@/components/common/react-aria/tooltip.tsx";
-import {IconProp} from "@fortawesome/fontawesome-svg-core";
+import type {Icon} from "@phosphor-icons/react";
 import type {ComponentProps} from "react";
 
 type ButtonProps = ComponentProps<typeof Button>;
@@ -10,7 +10,7 @@ type ButtonProps = ComponentProps<typeof Button>;
 interface Props extends Omit<ButtonProps, "children" | "aria-label"> {
   label: string;
   children?: ReactNode;
-  icon?: IconProp;
+  icon?: Icon;
 }
 
 /** Icon-only button wrapped with a localized tooltip and aria-label. */

@@ -11,8 +11,6 @@ import {
 } from "@tanstack/react-table";
 import React, {FC, ReactNode, useEffect, useMemo, useRef, useState,} from "react";
 import { useTranslation } from "react-i18next";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClose, faRefresh, faSearch, } from "@fortawesome/free-solid-svg-icons";
 import { Input } from "@/components/common/input/input.tsx";
 import { Controller, useForm } from "react-hook-form";
 import classNames from "classnames";
@@ -20,6 +18,7 @@ import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import { Loader } from "@/components/common/loader/loader.tsx";
 import { UseApiResult } from "@/api/db/use.api.ts";
 import {LabelValue} from "@/api/model/common.ts";
+import { ArrowClockwise, Columns, MagnifyingGlass, X } from "@phosphor-icons/react";
 
 interface DropdownFilter {
   name: string
@@ -305,14 +304,14 @@ export const TableComponent: FC<TableComponentProps> = ({
               ))}
 
               <button className="btn btn-primary w-12" type="submit">
-                <FontAwesomeIcon icon={faSearch}/>
+                <MagnifyingGlass />
               </button>
               {Object.keys(filters).length > 0 && (
                 <button
                   className="btn btn-danger"
                   type="button"
                   onClick={clearSearch}>
-                  <FontAwesomeIcon icon={faClose}/>
+                  <X />
                 </button>
               )}
             </form>
@@ -322,7 +321,7 @@ export const TableComponent: FC<TableComponentProps> = ({
           <div className="flex gap-3">
             {enableRefresh && (
               <button className="btn btn-primary w-12" onClick={fetchData}>
-                <FontAwesomeIcon icon={faRefresh}/>
+                <ArrowClockwise />
               </button>
             )}
 

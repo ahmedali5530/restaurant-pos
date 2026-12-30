@@ -18,13 +18,12 @@ import {toRecordId} from "@/lib/utils.ts";
 import {useTranslation} from 'react-i18next';
 import i18n from '@/lib/i18n.ts';
 import { getGatewayDescriptor } from "@/lib/payment/gateway-catalog.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TaxForm } from "@/components/settings/taxes/tax.form.tsx";
 import { fetchPaymentGateways, type PaymentGatewayPublicConfig } from "@/lib/payment.service.ts";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
+import { Plus } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -394,7 +393,7 @@ export const PaymentTypeForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTaxModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTaxModal(true)}><Plus /></IconTooltipButton>
           </div>
 
           <div>

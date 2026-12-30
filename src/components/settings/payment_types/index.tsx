@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { PaymentType } from "@/api/model/payment_type.ts";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { PaymentTypeForm } from "@/components/settings/payment_types/payment_type.form.tsx";
@@ -20,6 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createPaymentTypeImportConfig} from "@/components/settings/payment_types/payment-type.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminPaymentTypes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -83,7 +82,7 @@ export const AdminPaymentTypes = () => {
                   description: getAccessRuleChildLabel('admin.payment_types.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.paymentType', { name: info.row.original.name })}
@@ -139,7 +138,7 @@ export const AdminPaymentTypes = () => {
               module: 'admin.payment_types.create',
               description: getAccessRuleChildLabel('admin.payment_types.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-payment_types">{t('buttons.paymentType')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={Plus} data-testid="admin-add-payment_types">{t('buttons.paymentType')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

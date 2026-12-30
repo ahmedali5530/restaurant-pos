@@ -6,8 +6,6 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryPurchaseReturn} from "@/api/model/inventory_purchase_return.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faFile, faPencil, faPlus, faPrint} from "@fortawesome/free-solid-svg-icons";
 import {InventoryPurchaseReturnForm} from "@/components/inventory/purchase_returns/form.tsx";
 import {InventoryPurchaseReturnViewModal} from "@/components/inventory/purchase_returns/view.modal.tsx";
 import {inventoryPrintUrl} from "@/routes/posr.ts";
@@ -18,6 +16,7 @@ import {formatDateTime} from "@/lib/datetime.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { purchaseReturnListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
+import { File as FileIcon, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
 
 export const InventoryPurchaseReturns = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -92,7 +91,7 @@ export const InventoryPurchaseReturns = () => {
                 setViewModalOpen(true);
               }}
             >
-              <FontAwesomeIcon icon={faFile}/>
+              <FileIcon />
             </IconTooltipButton>
             <IconTooltipButton label={t('print.printReceipt')}
               variant="secondary"
@@ -100,7 +99,7 @@ export const InventoryPurchaseReturns = () => {
              
               onClick={() => window.open(inventoryPrintUrl("purchase-return", String(row.id)), "_blank")}
             >
-              <FontAwesomeIcon icon={faPrint}/>
+              <Printer />
             </IconTooltipButton>
             <IconTooltipButton label={t('common:actions.edit')}
               variant="primary"
@@ -114,7 +113,7 @@ export const InventoryPurchaseReturns = () => {
                 });
               }}
             >
-              <FontAwesomeIcon icon={faPencil}/>
+              <PencilSimple />
             </IconTooltipButton>
             <DeleteConfirm
               message={`Do you want to delete purchase return #${row.invoice_number}?`}
@@ -151,7 +150,7 @@ export const InventoryPurchaseReturns = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Purchase return
           </Button>

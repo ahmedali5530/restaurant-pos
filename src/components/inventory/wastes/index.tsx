@@ -6,8 +6,6 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryWaste} from "@/api/model/inventory_waste.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faFile, faPencil, faPlus, faPrint} from "@fortawesome/free-solid-svg-icons";
 import {InventoryWasteForm} from "@/components/inventory/wastes/form.tsx";
 import {useDB} from "@/api/db/db.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
@@ -18,6 +16,7 @@ import {formatDateTime} from "@/lib/datetime.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { wasteListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
+import { File as FileIcon, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
 
 export const InventoryWastes = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -105,7 +104,7 @@ export const InventoryWastes = () => {
                 setViewModalOpen(true);
               }}
             >
-              <FontAwesomeIcon icon={faFile}/>
+              <FileIcon />
             </IconTooltipButton>
             <IconTooltipButton label={t('print.printReceipt')}
               variant="secondary"
@@ -113,7 +112,7 @@ export const InventoryWastes = () => {
              
               onClick={() => window.open(inventoryPrintUrl("waste", String(info.row.original.id)), "_blank")}
             >
-              <FontAwesomeIcon icon={faPrint}/>
+              <Printer />
             </IconTooltipButton>
             <IconTooltipButton label={t('common:actions.edit')}
               variant="primary"
@@ -127,7 +126,7 @@ export const InventoryWastes = () => {
                 });
               }}
             >
-              <FontAwesomeIcon icon={faPencil}/>
+              <PencilSimple />
             </IconTooltipButton>
 
             <DeleteConfirm onConfirm={() =>
@@ -164,7 +163,7 @@ export const InventoryWastes = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Waste
           </Button>

@@ -1,11 +1,10 @@
 import React, { FunctionComponent, PropsWithChildren, ReactNode, useCallback, useEffect, useState, } from "react";
 import { Dialog, Heading, Modal as ReactAriaModal, ModalOverlay, TooltipTrigger } from 'react-aria-components';
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { cn } from "@/lib/utils.ts";
 import {createPortal} from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "@/components/common/react-aria/tooltip.tsx";
+import { X } from "@phosphor-icons/react";
 
 const isReactAriaTopLayer = (element: Element) =>
   !!element.closest(
@@ -119,7 +118,7 @@ export const Modal: FunctionComponent<ModalProps> = ({
                       aria-label={t('actions.close')}
                       data-testid="modal-close"
                     >
-                      <FontAwesomeIcon icon={faTimes} size="lg"/>
+                      <X size={24} />
                     </button>
                     <Tooltip>{t('actions.close')}</Tooltip>
                   </TooltipTrigger>

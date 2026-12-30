@@ -8,12 +8,11 @@ import {DatePicker} from '@/components/common/antd/datepicker.tsx';
 import {DateTimePicker} from '@/components/common/antd/datetime.picker.tsx';
 import {TimePicker} from '@/components/common/antd/time.picker.tsx';
 import {Button} from '@/components/common/input/button.tsx';
-import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-import {faPlus} from '@fortawesome/free-solid-svg-icons';
 import {Tooltip} from '@/components/common/react-aria/tooltip.tsx';
 import {useTranslation} from 'react-i18next';
 import type {Dayjs} from 'dayjs';
 import type {SelectOption} from '@/components/common/form/types.ts';
+import { Plus } from "@phosphor-icons/react";
 
 interface FormFieldProps {
   label?: string;
@@ -120,7 +119,7 @@ export const SelectField = <T extends FieldValues = FieldValues>({
               onClick={onAdd}
               aria-label={t('actions.add')}
             >
-              <FontAwesomeIcon icon={faPlus}/>
+              <Plus />
             </Button>
             <Tooltip>{t('actions.add')}</Tooltip>
           </TooltipTrigger>

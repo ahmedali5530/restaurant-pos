@@ -4,8 +4,6 @@ import {Tables} from "@/api/db/tables.ts";
 import {useCallback, useEffect, useMemo, useRef, useState, useTransition} from "react";
 import {DateValue} from "react-aria-components";
 import {getLocalTimeZone, today} from "@internationalized/date";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faArrowLeft, faArrowRight, faPrint, faSpinner} from "@fortawesome/free-solid-svg-icons";
 import {Calendar} from "@/components/common/antd/calendar.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {DailySalesSummaryReport} from '@/components/summary/daily.sales.summary.report.tsx';
@@ -18,7 +16,7 @@ import {useQueryBuilder} from "@/api/db/query-builder.ts";
 import {getOrderFilteredItems} from "@/lib/order.ts";
 import {calculateOrderItemPrice} from "@/lib/cart.ts";
 import {getOrderTaxAmount} from "@/lib/tax-calculator.ts";
-import {formatNumber, withCurrency} from "@/lib/utils.ts";
+import {cn, formatNumber, withCurrency} from "@/lib/utils.ts";
 import {toast} from "sonner";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {useSecurity} from "@/hooks/useSecurity.ts";
@@ -29,6 +27,7 @@ import {
 import { formatBusinessDateWindow, resolveReportDayWindow } from "@/lib/kitchen/business-date.ts";
 import {useTranslation} from "react-i18next";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import { ArrowLeft, ArrowRight, Printer, SpinnerGap } from "@phosphor-icons/react";
 
 const safeNumber = (value: unknown) => {
   const parsed = Number(value);
@@ -331,14 +330,14 @@ export const Summary = () => {
             </div>
             <div className="flex gap-3 mt-3">
               <Button
-                icon={faArrowLeft} size="lg" variant="primary" filled
+                icon={ArrowLeft} size="lg" variant="primary" filled
                 onClick={() => {
                   selectDate(prevState => prevState.subtract({days: 1}));
                 }}
               >
                 {t("summary:screen.previousDate")}</Button>
               <Button
-                rightIcon={faArrowRight} size="lg" variant="primary" filled
+                rightIcon={ArrowRight} size="lg" variant="primary" filled
                 onClick={() => {
                   selectDate(prevState => prevState.add({days: 1}));
                 }}
@@ -347,7 +346,7 @@ export const Summary = () => {
             </div>
             <div className="flex gap-3 mt-3 flex-wrap" data-testid="summary-print-actions">
               <Button
-                icon={faPrint}
+                icon={Printer}
                 variant="lg"
                 onClick={() => {
                   protectAction(handlePrintSummary, {
@@ -357,7 +356,7 @@ export const Summary = () => {
                 }}
               >{t("summary:screen.printSummary")}</Button>
               <Button
-                icon={faPrint}
+                icon={Printer}
                 variant="lg"
                 onClick={() => {
                   protectAction(handlePrintMinimalSummary, {
@@ -367,7 +366,7 @@ export const Summary = () => {
                 }}
               >{t("summary:screen.printMinimalSummary")}</Button>
               <Button
-                icon={faPrint}
+                icon={Printer}
                 variant="lg"
                 isLoading={isPrintingMix}
                 onClick={() => {
@@ -380,7 +379,7 @@ export const Summary = () => {
                 {t("summary:screen.productMixReport")}
               </Button>
               <Button
-                icon={faPrint}
+                icon={Printer}
                 variant="lg"
                 isLoading={isPrintingServerSales}
                 onClick={() => {
@@ -401,7 +400,7 @@ export const Summary = () => {
                 data-testid="summary-report-loading"
                 aria-busy="true"
               >
-                <FontAwesomeIcon icon={faSpinner} spin size="5x"/>
+                <SpinnerGap size={80} className={cn("animate-spin")} />
                 <p className="text-sm text-muted">{t("summary:screen.loadingSaleData")}</p>
               </div>
             ) : (

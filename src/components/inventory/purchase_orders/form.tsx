@@ -16,8 +16,6 @@ import {InventoryPurchaseOrder, PurchaseOrderStatus} from "@/api/model/inventory
 import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {InventorySupplier} from "@/api/model/inventory_supplier.ts";
 import {RecordId, StringRecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {SupplierForm} from "@/components/inventory/suppliers/form.tsx";
 import {useAtom} from "jotai";
@@ -43,6 +41,7 @@ import {
   QuantityUomFields,
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface PurchaseOrderItemFormValue {
   item: { label: string; value: string } | null;
@@ -479,7 +478,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                     <InputError error={get(errors, ["supplier", "message"])}/>
                   </div>
                   <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setSupplierModal(true)}>
-                    <FontAwesomeIcon icon={faPlus}/>
+                    <Plus />
                   </IconTooltipButton>
                 </div>
               </div>
@@ -519,7 +518,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
               <div className="mb-3 flex gap-2">
                 <Button
                   type="button"
-                  icon={faPlus}
+                  icon={Plus}
                   variant="primary"
                   onClick={() => append({item: null, quantity: 1, price: 0, entered_uom: "", supplier: null})}
                 >
@@ -667,7 +666,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                          
                           onClick={() => remove(index)}
                         >
-                          <FontAwesomeIcon icon={faTrash}/>
+                          <Trash />
                         </IconTooltipButton>
                       </div>
                     </div>

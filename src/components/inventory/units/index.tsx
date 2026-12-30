@@ -1,8 +1,6 @@
 import {useState} from "react";
 import {useTranslation} from "react-i18next";
 import {createColumnHelper} from "@tanstack/react-table";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {
@@ -14,6 +12,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {InventoryUomForm} from "@/components/inventory/units/form.tsx";
 import {useInventoryUomCatalog} from "@/hooks/useInventoryUomCatalog.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryUnits = () => {
   const {t} = useTranslation(["inventory", "common"]);
@@ -76,7 +75,7 @@ export const InventoryUnits = () => {
             setFormModal(true);
           }}
         >
-          <FontAwesomeIcon icon={faPencil} />
+          <PencilSimple />
         </IconTooltipButton>
       ),
     }),
@@ -111,7 +110,7 @@ export const InventoryUnits = () => {
               setData(undefined);
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             {t("uom.actions.add")}
           </Button>,

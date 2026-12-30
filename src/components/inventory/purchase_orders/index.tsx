@@ -6,8 +6,6 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryPurchaseOrder, PurchaseOrderStatus} from "@/api/model/inventory_purchase_order.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCheck, faFile, faPaperPlane, faPencil, faPlus, faPrint, faXmark} from "@fortawesome/free-solid-svg-icons";
 import {InventoryPurchaseOrderForm} from "@/components/inventory/purchase_orders/form.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {useDB} from "@/api/db/db.ts";
@@ -27,6 +25,7 @@ import { toast } from "sonner";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { purchaseOrderListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
+import { Check, File as FileIcon, PaperPlaneTilt, PencilSimple, Plus, Printer, X } from "@phosphor-icons/react";
 
 export const InventoryPurchaseOrders = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -164,13 +163,13 @@ export const InventoryPurchaseOrders = () => {
                 setViewModal(true);
               }}
             >
-              <FontAwesomeIcon icon={faFile}/>
+              <FileIcon />
             </IconTooltipButton>
             <IconTooltipButton label={t('print.printReceipt')}
               variant="secondary"
               onClick={() => window.open(inventoryPrintUrl("purchase-order", String(row.id)), "_blank")}
             >
-              <FontAwesomeIcon icon={faPrint}/>
+              <Printer />
             </IconTooltipButton>
             {isDraft && (
               <>
@@ -180,7 +179,7 @@ export const InventoryPurchaseOrders = () => {
                   disabled={busy}
                   onClick={() => handleSubmit(row)}
                 >
-                  <FontAwesomeIcon icon={faPaperPlane}/>
+                  <PaperPlaneTilt />
                 </IconTooltipButton>
                 <IconTooltipButton
                   label={t('common:actions.edit')}
@@ -195,7 +194,7 @@ export const InventoryPurchaseOrders = () => {
                     });
                   }}
                 >
-                  <FontAwesomeIcon icon={faPencil}/>
+                  <PencilSimple />
                 </IconTooltipButton>
 
                 <DeleteConfirm
@@ -224,7 +223,7 @@ export const InventoryPurchaseOrders = () => {
                   disabled={busy}
                   onClick={() => handleApprove(row)}
                 >
-                  <FontAwesomeIcon icon={faCheck}/>
+                  <Check />
                 </IconTooltipButton>
                 <DeleteConfirm
                   title={t('common:actions.reject')}
@@ -236,7 +235,7 @@ export const InventoryPurchaseOrders = () => {
                     variant="danger"
                     disabled={busy}
                   >
-                    <FontAwesomeIcon icon={faXmark}/>
+                    <X />
                   </IconTooltipButton>
                 </DeleteConfirm>
               </>
@@ -261,7 +260,7 @@ export const InventoryPurchaseOrders = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Purchase order
           </Button>

@@ -3,14 +3,6 @@ import {Link} from "react-router";
 import {useTranslation} from "react-i18next";
 import {useAtomValue} from "jotai";
 import {toast} from "sonner";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {
-  faBan,
-  faEllipsisV,
-  faUnlock,
-  faUser,
-  faUserPlus,
-} from "@fortawesome/free-solid-svg-icons";
 import {Button} from "@/components/common/input/button.tsx";
 import {Textarea} from "@/components/common/input/textarea.tsx";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
@@ -40,6 +32,7 @@ import {moduleMatchCandidates} from "@/lib/access.rules.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import type {Customer} from "@/api/model/customer.ts";
+import { DotsThreeVertical, LockOpen, Prohibit, User, UserPlus } from "@phosphor-icons/react";
 
 const POLL_MS = 4000;
 
@@ -446,7 +439,7 @@ export const LoyaltyWhatsapp = () => {
                       </Button>
                     )}
                     <Dropdown
-                      label={<FontAwesomeIcon icon={faEllipsisV} />}
+                      label={<DotsThreeVertical />}
                       btnSize="lg"
                       btnFlat
                       btnIconButton
@@ -455,13 +448,13 @@ export const LoyaltyWhatsapp = () => {
                     >
                       {canViewCustomers && (
                         <DropdownItem id="view">
-                          <FontAwesomeIcon icon={faUser} className="mr-2" />
+                          <User className="mr-2" />
                           {t("whatsapp.viewCustomer")}
                         </DropdownItem>
                       )}
                       {canCreateCustomers && !selectedConversation.customer && (
                         <DropdownItem id="add">
-                          <FontAwesomeIcon icon={faUserPlus} className="mr-2" />
+                          <UserPlus className="mr-2" />
                           {t("whatsapp.addCustomer")}
                         </DropdownItem>
                       )}
@@ -470,12 +463,12 @@ export const LoyaltyWhatsapp = () => {
                       )}
                       {selectedConversation.blocked ? (
                         <DropdownItem id="unblock">
-                          <FontAwesomeIcon icon={faUnlock} className="mr-2" />
+                          <LockOpen className="mr-2" />
                           {t("whatsapp.unblock")}
                         </DropdownItem>
                       ) : (
                         <DropdownItem id="block">
-                          <FontAwesomeIcon icon={faBan} className="mr-2" />
+                          <Prohibit className="mr-2" />
                           {t("whatsapp.block")}
                         </DropdownItem>
                       )}

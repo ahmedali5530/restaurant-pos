@@ -14,22 +14,20 @@ import {ResponsivePie} from "@nivo/pie";
 import {useNivoTheme, useNivoColors} from "@/lib/nivo-theme.ts";
 import {cssVarRgb} from "@/lib/theme.ts";
 import {DateTime} from "luxon";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import type {IconDefinition} from "@fortawesome/fontawesome-svg-core";
 import {
-  faArrowRightArrowLeft,
-  faArrowTrendUp,
-  faBox,
-  faCartShopping,
-  faClock,
-  faDollarSign,
-  faHashtag,
-  faTag,
-  faTable,
-  faTrash,
-  faTruck,
-  faUserCheck,
-} from "@fortawesome/free-solid-svg-icons";
+  ArrowsLeftRight,
+  Clock,
+  CurrencyDollar,
+  Hash,
+  Package,
+  ShoppingCart,
+  Table,
+  Tag,
+  Trash,
+  TrendUp,
+  Truck,
+  UserCheck,
+} from "@phosphor-icons/react";
 import {TabList, Tabs} from "react-aria-components";
 import {Tab, TabPanel} from "@/components/common/react-aria/tabs.tsx";
 import { toJsDate, toLuxonDateTime } from "@/lib/datetime.ts";
@@ -43,21 +41,11 @@ import {BranchBreakdown} from "@/components/reports/branch.breakdown.tsx";
 import {getRowBranchId} from "@/api/reports/shared/branch-scope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
 
-const faIcon = (icon: IconDefinition) =>
-  ({className}: {className?: string}) => <FontAwesomeIcon icon={icon} className={className} />;
-
-const Package = faIcon(faBox);
-const Tag = faIcon(faTag);
-const TableIcon = faIcon(faTable);
-const UserCheck = faIcon(faUserCheck);
-const Truck = faIcon(faTruck);
-const Clock = faIcon(faClock);
-const DollarSign = faIcon(faDollarSign);
-const TrendingUp = faIcon(faArrowTrendUp);
-const ArrowLeftRight = faIcon(faArrowRightArrowLeft);
-const Trash2 = faIcon(faTrash);
-const Hash = faIcon(faHashtag);
-const ShoppingCart = faIcon(faCartShopping);
+const TableIcon = Table;
+const DollarSign = CurrencyDollar;
+const TrendingUp = TrendUp;
+const ArrowLeftRight = ArrowsLeftRight;
+const Trash2 = Trash;
 
 
 // ==================== Types ====================

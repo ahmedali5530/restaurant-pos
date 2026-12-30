@@ -7,13 +7,6 @@ import { useDB } from "@/api/db/db.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { Popover } from "@/components/common/react-aria/popover.tsx";
 import { DialogTrigger } from "react-aria-components";
-import {
-  faEllipsisVertical,
-  faExclamationCircle,
-  faLock,
-  faTrash,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Slider } from "@/components/common/react-aria/slider.tsx";
 import { Order } from "@/api/model/order.ts";
 import { getOrderSettlementFigures } from "@/lib/order.ts";
@@ -39,6 +32,7 @@ import {
 import { toast } from "sonner";
 import { posStore } from "@/infrastructure/pos-store/pos-store.ts";
 import { Tables } from "@/api/db/tables.ts";
+import { DotsThreeVertical, File, Lock, Trash, WarningCircle } from "@phosphor-icons/react";
 
 interface Props {
   table: Table
@@ -383,7 +377,7 @@ export const FloorTable = ({
             background: table.color
           }}
         >
-          <FontAwesomeIcon icon={faLock} size="sm"/>
+          <Lock size={14} />
         </span>
       )}
       {order && (
@@ -393,7 +387,7 @@ export const FloorTable = ({
               className="absolute -top-3 -left-3 rounded-full h-6 w-6 flex items-center justify-center bg-surface-elevated text-danger-500 shadow z-[3]"
               title={t('forms.moreThanTwoHours')}
             >
-              <FontAwesomeIcon icon={faExclamationCircle}/>
+              <WarningCircle />
             </span>
           )}
           <span className="text-xs font-bold rounded-2xl py-[2px] px-2 absolute -top-3 left-1/2 -translate-x-1/2 shadow-lg z-[3]" style={{
@@ -424,7 +418,7 @@ export const FloorTable = ({
             } as CSSProperties}
             className="absolute -top-3 -right-3 z-[4]"
           >
-            <FontAwesomeIcon icon={faEllipsisVertical}/>
+            <DotsThreeVertical />
           </IconTooltipButton>
           <Popover>
             <div className="w-[280px] p-3 flex gap-5 flex-col" onClick={(e) => e.stopPropagation()}>
@@ -497,7 +491,7 @@ export const FloorTable = ({
                         type="button"
                         variant="danger"
                         flat
-                        icon={faTrash}
+                        icon={Trash}
                         aria-label={t('forms.removeBackgroundImage', {defaultValue: 'Remove image'})}
                         onClick={clearBgImage}
                       />

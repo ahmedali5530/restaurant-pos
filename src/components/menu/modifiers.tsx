@@ -10,8 +10,6 @@ import {appAlert, appState} from "@/store/jotai.ts";
 import {nanoid} from "nanoid";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faTimes} from "@fortawesome/free-solid-svg-icons";
 import {
   cloneCartModifierGroups,
   findNextActiveGroup,
@@ -25,6 +23,7 @@ import {
 } from "@/lib/modifier-groups.ts";
 import {useTranslation} from "react-i18next";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { PencilSimple, X } from "@phosphor-icons/react";
 
 interface Props {
   dish?: Dish
@@ -394,13 +393,13 @@ export const MenuDishModifiers = (props: Props) => {
                        
                         onClick={() => removeItem(g, mIndex)}
                       >
-                        <FontAwesomeIcon icon={faTimes}/>
+                        <X />
                       </IconTooltipButton>
                       <div className="min-w-0 flex-1">
                         {m?.selectedGroups?.length > 0 ? (
                           <>
                             <Button
-                              icon={faPencil}
+                              icon={PencilSimple}
                               onClick={() => setEditingNestedFor(m.id)}
                               className="flex w-full !justify-between"
                               flat

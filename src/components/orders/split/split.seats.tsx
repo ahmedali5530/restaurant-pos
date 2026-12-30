@@ -6,7 +6,6 @@ import {OrderItemName} from "@/components/common/order/order.item.tsx";
 import {calculateOrderItemPrice} from "@/lib/cart.ts";
 import {formatNumber, withCurrency} from "@/lib/utils.ts";
 import React, {useEffect, useMemo, useState} from "react";
-import {faArrowLeft, faCheck, faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {toast} from "sonner";
 import ScrollContainer from "react-indiana-drag-scroll";
@@ -18,6 +17,7 @@ import {appPage} from "@/store/jotai.ts";
 import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {useTranslation} from "react-i18next";
+import { Check } from "@phosphor-icons/react";
 
 interface Props {
   order: OrderModel
@@ -326,7 +326,7 @@ export const SplitBySeats = ({
             <div className="pt-4 border-t border-border mt-4 flex-shrink-0">
               <Button
                 variant="success"
-                icon={faCheck}
+                icon={Check}
                 onClick={handleSaveSplits}
                 disabled={!canSave || isSaving}
                 isLoading={isSaving}

@@ -1,7 +1,5 @@
 import {useMemo, useState} from "react";
 import {createColumnHelper} from "@tanstack/react-table";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencilAlt, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {StringRecordId} from "surrealdb";
 import {useTranslation} from "react-i18next";
 import {Button} from "@/components/common/input/button.tsx";
@@ -14,6 +12,7 @@ import {AccountGroup} from "@/api/model/account.group.ts";
 import {CreateAccountGroup} from "@/components/accounts/create.account.group.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AccountGroups = () => {
   const {t} = useTranslation(['accounts', 'common']);
@@ -73,7 +72,7 @@ export const AccountGroups = () => {
               }}
               tabIndex={-1}
             >
-              <FontAwesomeIcon icon={faPencilAlt}/>
+              <PencilSimple />
             </IconTooltipButton>
             <span className="mx-2 text-gray-300">|</span>
             <Switch
@@ -102,7 +101,7 @@ export const AccountGroups = () => {
               setModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPlus} className="mr-2"/> {t('actions.group')}
+            <Plus className="mr-2" /> {t('actions.group')}
           </Button>,
         ]}
       />

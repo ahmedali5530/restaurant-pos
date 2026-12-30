@@ -1,8 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import dayjs, {type Dayjs} from "dayjs";
 import {Controller, useForm} from "react-hook-form";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye} from "@fortawesome/free-solid-svg-icons";
 import {useTranslation} from "react-i18next";
 import {DateTimePicker} from "@/components/common/antd/datetime.picker.tsx";
 import {Button} from "@/components/common/input/button.tsx";
@@ -17,6 +15,7 @@ import {Account} from "@/api/model/account.ts";
 import {toQueryDateTime} from "@/components/accounts/reports.utils.ts";
 import {LedgerEntriesModal} from "@/components/accounts/ledger.entries.modal.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { Eye } from "@phosphor-icons/react";
 
 interface LedgerRow {
   account: {
@@ -256,7 +255,7 @@ export const GeneralLedger = () => {
                       setLedgerDetailOpen(true);
                     }}
                   >
-                    <FontAwesomeIcon icon={faEye}/>
+                    <Eye />
                   </IconTooltipButton>
                 </td>
               </tr>

@@ -1,6 +1,5 @@
 import {useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {faFile, faImage, faPrint} from "@fortawesome/free-solid-svg-icons";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {InventoryInvoice} from "@/components/inventory/common/inventory.invoice.tsx";
@@ -10,6 +9,7 @@ import {
   exportElementAsPdf,
   printDocument,
 } from "@/lib/export.document.ts";
+import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean;
@@ -86,7 +86,7 @@ export const InventoryDocumentPrintModal = ({open, doc, onClose}: Props) => {
           <Button
             variant="primary"
             size="sm"
-            icon={faPrint}
+            icon={Printer}
             onClick={handlePrint}
             disabled={exporting}
           >
@@ -95,7 +95,7 @@ export const InventoryDocumentPrintModal = ({open, doc, onClose}: Props) => {
           <Button
             variant="primary"
             size="sm"
-            icon={faFile}
+            icon={FileIcon}
             onClick={handleExportPdf}
             disabled={exporting}
           >
@@ -104,7 +104,7 @@ export const InventoryDocumentPrintModal = ({open, doc, onClose}: Props) => {
           <Button
             variant="primary"
             size="sm"
-            icon={faImage}
+            icon={ImageIcon}
             onClick={handleExportImage}
             disabled={exporting}
           >

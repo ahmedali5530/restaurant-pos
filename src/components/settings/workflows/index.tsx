@@ -4,8 +4,6 @@ import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Workflow } from "@/api/model/workflow.ts";
 import { WorkflowForm } from "@/components/settings/workflows/workflow.form.tsx";
@@ -15,6 +13,7 @@ import {useTranslation} from 'react-i18next';
 import { executeSettingsDelete } from "@/lib/settings-delete.service.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminWorkflows = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -50,7 +49,7 @@ export const AdminWorkflows = () => {
                   description: getAccessRuleChildLabel('admin.workflows.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.workflow', { name: info.row.original.name })}
@@ -101,7 +100,7 @@ export const AdminWorkflows = () => {
               module: 'admin.workflows.create',
               description: getAccessRuleChildLabel('admin.workflows.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-workflows">{t('buttons.workflow')}</Button>
+          }} icon={Plus} data-testid="admin-add-workflows">{t('buttons.workflow')}</Button>
         ]}
       />
 

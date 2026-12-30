@@ -2,8 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useAtom } from 'jotai';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { useDB } from '@/api/db/db.ts';
 import { Button } from '@/components/common/input/button.tsx';
 import { Input } from '@/components/common/input/input.tsx';
@@ -25,6 +23,8 @@ import {
 import { formatDateTime } from '@/lib/datetime.ts';
 import { getUserModules, moduleMatchCandidates } from '@/lib/access.rules.ts';
 import { appPage } from '@/store/jotai.ts';
+import { PencilSimple, Plus } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const MODULE = 'admin.catalog_publish';
 
@@ -240,7 +240,7 @@ export function CatalogPublishPanel() {
               disabled={savingBranch || !branchClientId.trim()}
               isLoading={savingBranch}
             >
-              <FontAwesomeIcon icon={editingClientId ? faPencil : faPlus} className="mr-2" />
+              <AppIcon icon={editingClientId ? PencilSimple : Plus} className="mr-2" />
               {editingClientId
                 ? t('admin:catalogPublish.updateBranch')
                 : t('admin:catalogPublish.addBranch')}
@@ -282,7 +282,7 @@ export function CatalogPublishPanel() {
                   </td>
                   <td className="px-3 py-2">
                     <Button flat size="sm" onClick={() => startEditBranch(branch)}>
-                      <FontAwesomeIcon icon={faPencil} />
+                      <PencilSimple />
                     </Button>
                   </td>
                 </tr>

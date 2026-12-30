@@ -1,6 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {faFile, faImage, faPrint} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import type {Order} from "@/api/model/order.ts";
 import type {GetOrderDetailOptions} from "@/api/reports/operations/order-detail.ts";
@@ -19,6 +18,7 @@ import {
 
 import {useReportBranchScope} from "@/hooks/useReportBranchScope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
+import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
 
 const parseFilters = () => {
   const params = new URLSearchParams(window.location.search);
@@ -207,7 +207,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faPrint}
+            icon={Printer}
             onClick={() => printDocument()}
             disabled={exporting || !order}
           >
@@ -216,7 +216,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faFile}
+            icon={FileIcon}
             onClick={() => void handleExportPdf()}
             disabled={exporting || !order}
           >
@@ -225,7 +225,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faImage}
+            icon={ImageIcon}
             onClick={() => void handleExportImage()}
             disabled={exporting || !order}
           >

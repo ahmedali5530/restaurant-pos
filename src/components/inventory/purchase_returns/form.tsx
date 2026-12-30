@@ -18,8 +18,6 @@ import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {InventoryPurchase} from "@/api/model/inventory_purchase.ts";
 import {InventoryLocation} from "@/api/model/inventory_location.ts";
 import {RecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTrash, faPlus} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -52,6 +50,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import { roundInventory } from "@/lib/inventory/rounding.ts";
+import { Invoice, Plus, Trash } from "@phosphor-icons/react";
 
 type SelectOption = { label: string; value: string } | null;
 
@@ -866,7 +865,7 @@ export const InventoryPurchaseReturnForm = ({open, onClose, data}: Props) => {
             <div className="mb-3 flex gap-2">
               <Button
                 type="button"
-                icon={faPlus}
+                icon={Plus}
                 variant="primary"
                 onClick={() => append({
                   item: null,
@@ -982,7 +981,7 @@ export const InventoryPurchaseReturnForm = ({open, onClose, data}: Props) => {
                           variant="danger"
                           onClick={() => remove(index)}
                         >
-                          <FontAwesomeIcon icon={faTrash}/>
+                          <Trash />
                         </IconTooltipButton>
                       )}
                     </div>

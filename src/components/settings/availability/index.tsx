@@ -15,10 +15,10 @@ import {
   applyAvailabilityLocally,
   buildAvailabilityPatch,
 } from "@/lib/dish-availability.ts";
-import {faCheck, faBan, faHashtag, faInfinity} from "@fortawesome/free-solid-svg-icons";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {Loader} from "@/components/common/loader/loader.tsx";
+import { Check, Hash, Infinity as InfinityIcon, Prohibit } from "@phosphor-icons/react";
 
 const dishInCategory = (dish: Dish, categoryId: string | null): boolean => {
   if (!categoryId) {
@@ -244,7 +244,7 @@ export const AdminAvailability = () => {
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="success"
-            icon={faCheck}
+            icon={Check}
             disabled={saving}
             onClick={() => markAvailable(true)}
             data-testid="availability-mark-available"
@@ -253,7 +253,7 @@ export const AdminAvailability = () => {
           </Button>
           <Button
             variant="danger"
-            icon={faBan}
+            icon={Prohibit}
             disabled={saving}
             onClick={() => markAvailable(false)}
             data-testid="availability-mark-unavailable"
@@ -274,7 +274,7 @@ export const AdminAvailability = () => {
           </div>
           <Button
             variant="primary"
-            icon={faHashtag}
+            icon={Hash}
             disabled={saving}
             onClick={setSaleLimit}
             data-testid="availability-set-qty"
@@ -283,7 +283,7 @@ export const AdminAvailability = () => {
           </Button>
           <Button
             variant="secondary"
-            icon={faInfinity}
+            icon={InfinityIcon}
             disabled={saving}
             onClick={clearSaleLimit}
             data-testid="availability-clear-qty"

@@ -1,8 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Button} from "@/components/common/input/button.tsx";
 import {DENOMINATION_COINS, DENOMINATION_NOTES, toRecordId, withCurrency, safeNumber} from "@/lib/utils.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faPrint, faSave, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {
@@ -50,6 +48,7 @@ import {
   SelfOrderClosingSummary,
 } from "@/lib/self-order-closing.ts";
 import {buildClosingPrintRows as buildClosingPrintTableRows} from "@/lib/closing-print.ts";
+import { FloppyDisk, Plus, Printer, Trash } from "@phosphor-icons/react";
 
 const DEFAULT_TERMINALS: TerminalCash[] = [
   {terminal_id: "terminal_1", terminal_name: "Terminal 1", cash_amount: 0},
@@ -788,7 +787,7 @@ export const Closing = () => {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold mb-4">{t("closing:sections.terminalCash")}</h2>
               <Button onClick={addTerminal} variant="primary" size="lg" type="button" disabled={isReadOnly}>
-                <FontAwesomeIcon icon={faPlus} className="mr-2"/>
+                <Plus className="mr-2" />
                 {t("closing:terminal.add")}
               </Button>
             </div>
@@ -799,7 +798,7 @@ export const Closing = () => {
                     <label className="text-lg font-semibold">{terminal.terminal_name}</label>
                     <IconTooltipButton
                       label={t('common:actions.remove')}
-                      icon={faTrash}
+                      icon={Trash}
                       size="lg"
                       variant="danger"
                       disabled={isReadOnly}
@@ -977,7 +976,7 @@ export const Closing = () => {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold">{t("closing:sections.expenses")}</h2>
               <Button onClick={addExpense} variant="primary" size="lg" type="button" disabled={isReadOnly}>
-                <FontAwesomeIcon icon={faPlus} className="mr-2"/>
+                <Plus className="mr-2" />
                 {t("closing:actions.addExpense")}
               </Button>
             </div>
@@ -1019,7 +1018,7 @@ export const Closing = () => {
                   type="button"
                   disabled={isReadOnly}
                 >
-                  <FontAwesomeIcon icon={faTrash}/>
+                  <Trash />
                 </Button>
               </div>
             ))}
@@ -1186,7 +1185,7 @@ export const Closing = () => {
                   size="lg"
                   type="button"
                 >
-                  <FontAwesomeIcon icon={faSave} className="mr-2"/>
+                  <FloppyDisk className="mr-2" />
                   {saving ? t("closing:actions.saving") : t("closing:actions.saveClosing")}
                 </Button>
                 <Button
@@ -1196,7 +1195,7 @@ export const Closing = () => {
                   size="lg"
                   type="button"
                 >
-                  <FontAwesomeIcon icon={faSave} className="mr-2"/>
+                  <FloppyDisk className="mr-2" />
                   {saving ? t("closing:actions.saving") : t("closing:actions.closeClosing")}
                 </Button>
               </>
@@ -1216,7 +1215,7 @@ export const Closing = () => {
                 type="button"
                 disabled={saving}
               >
-                <FontAwesomeIcon icon={faSave} className="mr-2"/>
+                <FloppyDisk className="mr-2" />
                 {saving ? t("closing:actions.reopening") : t("closing:actions.reopen")}
               </Button>
             )}
@@ -1228,7 +1227,7 @@ export const Closing = () => {
               size="lg"
               type="button"
             >
-              <FontAwesomeIcon icon={faPrint} className="mr-2"/>
+              <Printer className="mr-2" />
               {t("closing:actions.printClosing")}
             </Button>
           </div>

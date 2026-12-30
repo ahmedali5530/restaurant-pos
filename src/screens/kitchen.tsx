@@ -1,6 +1,4 @@
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faClose} from "@fortawesome/free-solid-svg-icons";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {
   Kitchen,
@@ -33,6 +31,7 @@ import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {useKitchenOrderAnnouncements} from "@/hooks/useKitchenOrderAnnouncements.ts";
 import {unlockSpeech} from "@/lib/order-ready-announcement.ts";
+import { X } from "@phosphor-icons/react";
 
 /** Approximate vertical budget (px) for chrome around item rows on a ticket. */
 const CARD_CHROME_PX = 168;
@@ -668,7 +667,7 @@ export const KitchenScreen = () => {
               <button
                 onClick={() => setDishesModal(false)}
                 className="bg-black text-white self-end mb-5 inline-flex h-12 w-12 justify-center items-center">
-                <FontAwesomeIcon icon={faClose}/>
+                <X />
               </button>
               <ScrollContainer className={cn(
                 'flex-1 min-h-0 select-none',

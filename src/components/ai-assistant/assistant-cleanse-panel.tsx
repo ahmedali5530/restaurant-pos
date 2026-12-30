@@ -1,7 +1,5 @@
 import {useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPaperclip, faSpinner, faTimes} from "@fortawesome/free-solid-svg-icons";
 import {Button} from "@/components/common/input/button.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {
@@ -21,6 +19,7 @@ import {
   recordsToImportCsv,
 } from "@/lib/data-import/records-to-csv.ts";
 import type {ImportDbLike} from "@/lib/data-import/types.ts";
+import { Paperclip, SpinnerGap, X } from "@phosphor-icons/react";
 
 export type CleanseResultPayload = {
   summaryMarkdown: string;
@@ -195,7 +194,7 @@ export function AssistantCleansePanel({
           type="button"
           flat
           size="sm"
-          icon={faPaperclip}
+          icon={Paperclip}
           disabled={disabled || busy}
           onClick={() => fileInputRef.current?.click()}
         >
@@ -211,7 +210,7 @@ export function AssistantCleansePanel({
               disabled={busy}
               onClick={clearFile}
             >
-              <FontAwesomeIcon icon={faTimes} />
+              <X />
             </button>
           </span>
         )}
@@ -258,7 +257,7 @@ export function AssistantCleansePanel({
                   onClick={() => void runCleanse()}
                 >
                   {busy ? (
-                    <FontAwesomeIcon icon={faSpinner} spin />
+                    <SpinnerGap className="animate-spin" />
                   ) : (
                     t("aiAssistant.cleanseRun", {defaultValue: "Cleanse & prepare CSV"})
                   )}
@@ -285,7 +284,7 @@ export function AssistantCleansePanel({
                   onClick={() => void prepareAnalyze()}
                 >
                   {busy ? (
-                    <FontAwesomeIcon icon={faSpinner} spin />
+                    <SpinnerGap className="animate-spin" />
                   ) : (
                     t("aiAssistant.analyzePrepare", {defaultValue: "Prepare for questions"})
                   )}

@@ -13,8 +13,6 @@ import {Input, InputError} from "@/components/common/input/input.tsx";
 import {InputField} from "@/components/common/form/rhf-fields.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {SupplierForm} from "@/components/inventory/suppliers/form.tsx";
 import {InventoryCategory} from "@/api/model/inventory_category.ts";
@@ -35,6 +33,7 @@ import {useInventoryLocations} from "@/hooks/useInventoryLocations.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {assertItemUomChangeAllowed} from "@/lib/inventory/item.uom.lock.ts";
+import { Plus } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -329,7 +328,7 @@ export const InventoryItemForm = ({
                 {errors?.category && <InputError error={errors?.category?.message}/>}
               </div>
               <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}>
-                <FontAwesomeIcon icon={faPlus}/>
+                <Plus />
               </IconTooltipButton>
             </div>
           </div>
@@ -413,7 +412,7 @@ export const InventoryItemForm = ({
                 {errors?.locations?.message && <InputError error={errors?.locations?.message}/>}
               </div>
               <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setLocationsModal(true)}>
-                <FontAwesomeIcon icon={faPlus}/>
+                <Plus />
               </IconTooltipButton>
             </div>
           </div>
@@ -470,7 +469,7 @@ export const InventoryItemForm = ({
             </div>
             <div className="flex-0">
               <IconTooltipButton label={t('common:actions.add')} onClick={() => setSuppliersModal(true)} type="button" variant="primary">
-                <FontAwesomeIcon icon={faPlus}/>
+                <Plus />
               </IconTooltipButton>
             </div>
           </div>

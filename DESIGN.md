@@ -68,6 +68,7 @@ components:
 Name: POSR
 Colors: primary: primary rgb(0 70 254); neutral: canvas rgb(212 212 212); status: success rgb(61 229 103); primary: primary-fg rgb(255 255 255); neutral: surface rgb(250 250 250) (+7 more in the sidecar)
 Fonts: Urbanist (body, label); Quicksand (title); Orbitron (digital)
+Icons: Phosphor regular (`@phosphor-icons/react`)
 Type sizes: body 14px, title 1.125rem, label 0.875rem
 Spacing: sm 8px, md 12px, lg 20px
 Radius: lg 8px, xl 12px, 2xl 16px
@@ -75,7 +76,7 @@ North Star: "The Service Counter"
 Rules:
 - The Semantic Token Rule. Components use `canvas`, `surface`, `surface-elevated`, `foreground`, `muted`, `border`, `primary`, `success`, `danger`, `info`, and `warning`.
 Don't:
-- Don't invent a new palette, font pairing, or marketing layout.
+- Don't invent a new palette, font pairing, icon set, or marketing layout.
 - Don't replace React Aria or React Select, or add Framer Motion.
 Do:
 - Do keep brand presets, semantic tokens, built-in inputs, and every locale.

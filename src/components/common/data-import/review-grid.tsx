@@ -1,8 +1,6 @@
 import {memo, useCallback, useEffect, useMemo, useRef, useState, startTransition} from "react";
 import {useTranslation} from "react-i18next";
 import {useVirtualizer} from "@tanstack/react-virtual";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {Button} from "@/components/common/input/button.tsx";
 import {Checkbox} from "@/components/common/input/checkbox.tsx";
 import {Radio} from "@/components/common/input/radio.tsx";
@@ -15,6 +13,7 @@ import {cn} from "@/lib/utils.ts";
 import type {CsvImportMode} from "@/utils/csv-import.ts";
 import type {ImportConfiguration, ImportField, ImportRecord} from "@/lib/data-import/types.ts";
 import type {RecordsUpdater} from "@/hooks/useDataImport.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 const ROW_HEIGHT = 53;
 const VIRTUAL_OVERSCAN = 8;
@@ -173,7 +172,7 @@ const ImportReviewRow = memo(function ImportReviewRow({
           title={removeLabel}
           onClick={() => onRemove(rowIndex)}
         >
-          <FontAwesomeIcon icon={faTrash} />
+          <Trash />
         </button>
       </td>
     </tr>
@@ -395,7 +394,7 @@ export const DataImportReviewGrid = ({
           <Button type="button" size="sm" onClick={() => void onRevalidate()} flat>
             {t("dataImport.revalidate")}
           </Button>
-          <Button type="button" size="sm" icon={faPlus} onClick={addRow} flat>
+          <Button type="button" size="sm" icon={Plus} onClick={addRow} flat>
             {t("dataImport.addRow")}
           </Button>
         </div>

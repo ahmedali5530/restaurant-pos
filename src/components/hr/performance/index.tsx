@@ -7,9 +7,9 @@ import {EmployeePerformanceNote} from "@/api/model/employee_performance_note.ts"
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {PerformanceForm} from "@/components/hr/performance/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const HrPerformance = () => {
   const {t} = useTranslation("hr");
@@ -67,7 +67,7 @@ export const HrPerformance = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -81,7 +81,7 @@ export const HrPerformance = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="performance-create" variant="primary" data-testid="hr-add-performance" onClick={() => { setData(undefined); setFormModal(true); }} icon={faPlus}>
+          <Button key="performance-create" variant="primary" data-testid="hr-add-performance" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
             {t("buttons.performanceNote")}
           </Button>,
         ]}

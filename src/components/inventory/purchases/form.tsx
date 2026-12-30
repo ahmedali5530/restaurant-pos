@@ -19,8 +19,6 @@ import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {InventoryLocation} from "@/api/model/inventory_location.ts";
 import {InventoryPurchaseOrder, PurchaseOrderStatus} from "@/api/model/inventory_purchase_order.ts";
 import {RecordId, StringRecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {InventoryPurchaseOrderForm} from "@/components/inventory/purchase_orders/form.tsx";
 import {useAtom} from "jotai";
@@ -69,6 +67,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import {getLastPurchasePrice} from "@/lib/inventory/last.purchase.price.ts";
+import { Invoice, Plus, Trash } from "@phosphor-icons/react";
 
 type PurchaseMethod = "manual" | "csv" | "purchase_order";
 
@@ -883,7 +882,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 <IconTooltipButton label={t('common:actions.add')}
                   disabled={data?.purchase_order !== undefined}
                   type="button" variant="primary" onClick={() => setPurchaseOrderModal(true)}>
-                  <FontAwesomeIcon icon={faPlus}/>
+                  <Plus />
                 </IconTooltipButton>
               </div>
             )}
@@ -954,7 +953,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
               <div className="mb-3">
                 <Button
                   type="button"
-                  icon={faPlus}
+                  icon={Plus}
                   variant="primary"
                   disabled={!isManualMethod}
                   onClick={() => append({
@@ -1254,7 +1253,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                           disabled={isPurchaseOrderMethod}
                           onClick={() => remove(index)}
                         >
-                          <FontAwesomeIcon icon={faTrash}/>
+                          <Trash />
                         </IconTooltipButton>
                       </div>
                     </div>
@@ -1371,7 +1370,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 <div className="mb-3">
                   <Button
                     type="button"
-                    icon={faPlus}
+                    icon={Plus}
                     variant="primary"
                     onClick={() =>
                       appendExtra({
@@ -1469,7 +1468,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                        
                         onClick={() => removeExtra(index)}
                       >
-                        <FontAwesomeIcon icon={faTrash}/>
+                        <Trash />
                       </IconTooltipButton>
                     </div>
                   </div>

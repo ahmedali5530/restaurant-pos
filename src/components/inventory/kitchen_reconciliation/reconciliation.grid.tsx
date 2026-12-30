@@ -2,7 +2,6 @@ import {useEffect, useMemo} from "react";
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
 import {useTranslation} from "react-i18next";
 import {Controller, useForm, useFieldArray} from "react-hook-form";
-import {faSave} from "@fortawesome/free-solid-svg-icons";
 import {KitchenReconciliationItem} from "@/api/model/kitchen_reconciliation_item.ts";
 import {computeLine} from "@/lib/kitchen/reconciliation.calculations.ts";
 import {normalizeInventoryItemId, ManualLineInput} from "@/lib/kitchen/reconciliation.service.ts";
@@ -17,6 +16,7 @@ import {
   isNonConvertibleStockUom,
   normalizeUom,
 } from "@/utils/inventoryUom.ts";
+import { FloppyDisk } from "@phosphor-icons/react";
 
 type GridRow = {
   itemId: string;
@@ -255,7 +255,7 @@ export const ReconciliationGrid = ({items, status, readOnly, saving, onSave}: Pr
         <div className="flex flex-col items-end gap-1">
           <Button
             variant="primary"
-            icon={faSave}
+            icon={FloppyDisk}
             onClick={() => void handleSaveDraft()}
             isLoading={saving}
           >

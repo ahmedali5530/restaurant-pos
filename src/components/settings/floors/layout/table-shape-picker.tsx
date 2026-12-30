@@ -1,5 +1,3 @@
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCircle, faSquare, faSquareFull} from "@fortawesome/free-solid-svg-icons";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {useTranslation} from "react-i18next";
 import {
@@ -7,6 +5,7 @@ import {
   TABLE_SHAPE_TOKENS,
   type TableShapeToken,
 } from "@/components/settings/floors/layout/table-shape.ts";
+import { Circle, Square } from "@phosphor-icons/react";
 
 const SHAPE_LABEL_KEYS: Record<TableShapeToken, string> = {
   square: "forms.roundnessSquare",
@@ -19,9 +18,9 @@ const SHAPE_LABEL_KEYS: Record<TableShapeToken, string> = {
 };
 
 function ShapeGlyph({shape}: {shape: TableShapeToken}) {
-  if (shape === "square") return <FontAwesomeIcon icon={faSquareFull} />;
-  if (shape === "rounded") return <FontAwesomeIcon icon={faSquare} />;
-  if (shape === "circle") return <FontAwesomeIcon icon={faCircle} />;
+  if (shape === "square") return <Square />;
+  if (shape === "rounded") return <Square />;
+  if (shape === "circle") return <Circle />;
   if (shape === "pill") {
     return (
       <span

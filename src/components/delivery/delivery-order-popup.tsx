@@ -3,17 +3,6 @@ import { useTranslation } from 'react-i18next';
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {Order, OrderStatus} from "@/api/model/order.ts";
 import {Button} from "@/components/common/input/button.tsx";
-import {
-  faCheck,
-  faChevronLeft,
-  faChevronRight,
-  faMapMarkerAlt,
-  faPersonBiking,
-  faTimes,
-  faCreditCard,
-  faUser
-} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {calculateOrderTotal} from "@/lib/cart.ts";
 import {getInvoiceNumber, getOrderFilteredItems} from "@/lib/order.ts";
 import {useDB} from "@/api/db/db.ts";
@@ -36,6 +25,7 @@ import {
   canAccessOpenOrder,
   getOwnOpenOrderBlockedMessage,
 } from "@/lib/own-open-orders.guard.ts";
+import { Bicycle, CaretLeft, CaretRight, Check, CreditCard, MapPin, Selection, User as UserIcon, X } from "@phosphor-icons/react";
 
 interface DeliveryOrderPopupProps {
   order: Order;
@@ -287,7 +277,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               <Button
                 variant="primary"
                 onClick={handlePrevious}
-                icon={faChevronLeft}
+                icon={CaretLeft}
                 disabled={!hasPrevious}
               >
                 Previous
@@ -298,7 +288,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               <Button
                 variant="primary"
                 onClick={handleNext}
-                rightIcon={faChevronRight}
+                rightIcon={CaretRight}
                 disabled={!hasNext}
               >
                 Next
@@ -317,7 +307,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 >
                   <Button
                     variant="danger"
-                    icon={faTimes}
+                    icon={X}
                     size="lg"
                   >
                     {t('order.reject')}
@@ -326,7 +316,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 <Button
                   variant="success"
                   onClick={handleAccept}
-                  icon={faCheck}
+                  icon={Check}
                   size="lg"
                 >
                   Accept
@@ -338,7 +328,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               <Button
                 variant="success"
                 onClick={sendForDelivery}
-                icon={faPersonBiking}
+                icon={Bicycle}
                 size="lg"
               >
                 Send for delivery
@@ -356,7 +346,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                   }
                   setPayment(true);
                 }}
-                icon={faCreditCard}
+                icon={CreditCard}
                 size="lg"
               >
                 {t('order.payment')}
@@ -368,7 +358,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
             {isDeliveryTicket && order.status === OrderStatus["In Progress"] && !delivery?.rider && (
             <div className="bg-info-100 p-4 rounded-lg border border-info-200">
               <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-info-900">
-                <FontAwesomeIcon icon={faUser} className="text-info-700"/>
+                <UserIcon className="text-info-700" />
                 <span>Select Rider</span>
               </h3>
               {loadingRiders ? (
@@ -394,7 +384,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                   <Button
                     variant="success"
                     onClick={handleAttachRider}
-                    icon={faUser}
+                    icon={UserIcon}
                     size="lg"
                     disabled={!selectedRider}
                     className="w-full"
@@ -410,7 +400,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
           {delivery?.rider && (
             <div className="bg-success-100 p-4 rounded-lg border border-success-200">
               <h3 className="text-lg font-semibold mb-2 flex items-center gap-2 text-success-900">
-                <FontAwesomeIcon icon={faUser} className="text-success-700"/>
+                <UserIcon className="text-success-700" />
                 <span>{t('order.assignedRider')}</span>
               </h3>
               <div className="flex items-center justify-between">
@@ -476,7 +466,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
           {isDeliveryTicket && (
           <div className="bg-primary-100 p-4 rounded-lg border border-primary-200">
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-primary">
-              <FontAwesomeIcon icon={faMapMarkerAlt} className="text-primary"/>
+              <MapPin className="text-primary" />
               <span>{t('order.deliveryAddress')}</span>
             </h3>
             <div className="space-y-2">

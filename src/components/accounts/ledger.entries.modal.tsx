@@ -1,8 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import {DateTime} from "luxon";
 import type {Dayjs} from "dayjs";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye} from "@fortawesome/free-solid-svg-icons";
 import {useTranslation} from "react-i18next";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {Button} from "@/components/common/input/button.tsx";
@@ -14,6 +12,7 @@ import {formatMoney} from "@/components/accounts/account.constants.ts";
 import {computeRunningBalances, sortJournalLinesByEntry, toQueryDateTime} from "@/components/accounts/reports.utils.ts";
 import {ViewJournalEntry} from "@/components/accounts/view.journal.entry.tsx";
 import {AccountJournalEntry} from "@/api/model/account.journal.entry.ts";
+import { Eye } from "@phosphor-icons/react";
 
 interface LedgerAccount {
   id?: string;
@@ -222,7 +221,7 @@ export const LedgerEntriesModal = ({
                           setViewEntryOpen(true);
                         }}
                       >
-                        <FontAwesomeIcon icon={faEye}/>
+                        <Eye />
                       </Button>
                     )}
                   </td>

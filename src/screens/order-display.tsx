@@ -19,12 +19,12 @@ import {
 import { OrderTile } from '@/components/order-display/order-tile.tsx';
 import { OrderReadyCelebration } from '@/components/order-display/order-ready-celebration.tsx';
 import { useOrderReadyAnnouncements } from '@/hooks/useOrderReadyAnnouncements.ts';
-import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { DocumentTitle } from '@/components/common/document-title.tsx';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
 import { terminalSyncService } from '@/infrastructure/sync/sync-service.ts';
 import { useDatabase } from '@/hooks/useDatabase.ts';
 import { useLayoutChrome } from '@/screens/partials/layout.tsx';
+import { List } from "@phosphor-icons/react";
 
 export const OrderDisplayScreen = () => {
   const { t } = useTranslation(['order-display', 'orders']);
@@ -208,7 +208,7 @@ export const OrderDisplayScreen = () => {
           </div>
           <div className="flex-1 flex justify-end">
             <Button
-              icon={faBars}
+              icon={List}
               variant="neutral"
               active={showSidebar}
               onClick={() => setShowSidebar((prev) => !prev)}

@@ -2,8 +2,6 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBan, faCheck, faChair, faPencil, faPlus, faUserSlash } from "@fortawesome/free-solid-svg-icons";
 import { Tables } from "@/api/db/tables.ts";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { useDB } from "@/api/db/db.ts";
@@ -17,6 +15,7 @@ import { setReservationStatus } from "@/lib/reservations/save.ts";
 import { notifyReservationGuest } from "@/lib/reservations/notify.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
+import { Chair, Check, PencilSimple, Plus, Prohibit, UserMinus } from "@phosphor-icons/react";
 
 const tableLabel = (row: Reservation) => {
   const table = row.table;
@@ -96,7 +95,7 @@ export const ReservationsList = () => {
                 }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
               }}
             >
-              <FontAwesomeIcon icon={faPencil} />
+              <PencilSimple />
             </IconTooltipButton>
             {row.status === "pending" && (
               <IconTooltipButton
@@ -106,7 +105,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "confirmed"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <FontAwesomeIcon icon={faCheck} />
+                <Check />
               </IconTooltipButton>
             )}
             {canAct && (
@@ -117,7 +116,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "seated"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <FontAwesomeIcon icon={faChair} />
+                <Chair />
               </IconTooltipButton>
             )}
             {canAct && (
@@ -128,7 +127,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "no_show"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <FontAwesomeIcon icon={faUserSlash} />
+                <UserMinus />
               </IconTooltipButton>
             )}
             {canAct && (
@@ -139,7 +138,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "cancelled"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <FontAwesomeIcon icon={faBan} />
+                <Prohibit />
               </IconTooltipButton>
             )}
           </div>
@@ -158,7 +157,7 @@ export const ReservationsList = () => {
           <Button
             variant="primary"
             data-testid="reservations-add"
-            icon={faPlus}
+            icon={Plus}
             key="new-reservation"
             onClick={() => {
               protectAction(() => {

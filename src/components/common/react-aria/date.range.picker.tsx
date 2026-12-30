@@ -16,9 +16,8 @@ import {
   DateValue,
   CalendarGridHeader, CalendarHeaderCell, CalendarGridBody
 } from 'react-aria-components';
-import {faCalendar, faChevronLeft, faChevronRight} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {RoundButton} from "@/components/common/react-aria/calendar.tsx";
+import { Calendar, CaretLeft, CaretRight } from "@phosphor-icons/react";
 
 
 interface DateRangePickerProps<T extends DateValue> extends BaseDateRangePickerProps<T> {
@@ -46,7 +45,7 @@ export function DateRangePicker<T extends DateValue>({
           )}
         </DateInput>
         <Button>
-          <FontAwesomeIcon icon={faCalendar} size="xs"/>
+          <Calendar size={12} />
         </Button>
       </Group>
       <Popover>
@@ -55,10 +54,10 @@ export function DateRangePicker<T extends DateValue>({
             <header className="flex items-center gap-1 pb-4 px-1 font-serif w-full">
               <Heading className="flex-1 font-semibold text-2xl ml-2"/>
               <RoundButton slot="previous">
-                <FontAwesomeIcon icon={faChevronLeft}/>
+                <CaretLeft />
               </RoundButton>
               <RoundButton slot="next">
-                <FontAwesomeIcon icon={faChevronRight}/>
+                <CaretRight />
               </RoundButton>
             </header>
             <CalendarGrid className="border-spacing-1 border-separate">

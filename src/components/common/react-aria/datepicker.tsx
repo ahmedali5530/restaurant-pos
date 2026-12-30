@@ -10,11 +10,10 @@ import {
   Label,
   ValidationResult
 } from 'react-aria-components';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faCalendar} from "@fortawesome/free-solid-svg-icons";
 import { Popover } from "@/components/common/react-aria/popover.tsx";
 import { useContext } from "react";
 import { Calendar } from "@/components/common/react-aria/calendar.tsx";
+import { Calendar as CalendarIcon } from "@phosphor-icons/react";
 
 interface Props<T extends DateValue> extends DatePickerProps<T> {
   label?: string;
@@ -44,7 +43,7 @@ export function DatePicker<T extends DateValue>({
           )}
           <Button
             className="outline-none px-3 flex items-center text-foreground transition border-0 border-solid border-l border-l-purple-200 bg-transparent rounded-r-lg pressed:bg-purple-100 focus-visible:ring-2 ring-black">
-            <FontAwesomeIcon icon={faCalendar} size="xs"/>
+            <CalendarIcon size={12} />
           </Button>
         </Group>
         <Popover>

@@ -2,8 +2,6 @@ import {ReactNode, useMemo, useState} from "react";
 import { useTranslation } from 'react-i18next';
 import {SalesWeeklyFilter} from "@/components/reports/filters/sales.weekly.filter.tsx";
 import {ProductMixWeeklyReportFilter} from "@/components/reports/filters/product.mix.weekly.filter.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCheckCircle, faChevronRight} from "@fortawesome/free-solid-svg-icons";
 import {AuditFilter} from "@/components/reports/filters/audit.filter.tsx";
 import {CashClosingFilter} from "@/components/reports/filters/cash.closing.filter.tsx";
 import {DiscountsFilter} from "@/components/reports/filters/discounts.filter.tsx";
@@ -56,6 +54,7 @@ import {LaborScheduledVsActualFilter} from "@/components/reports/filters/labor.s
 import {LaborScheduleRosterFilter} from "@/components/reports/filters/labor.schedule.roster.filter.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {isBuildModuleEnabled} from "@/lib/build-modules.ts";
+import { CaretRight, CheckCircle } from "@phosphor-icons/react";
 
 type ReportEntry = {
   filter: ReactNode;
@@ -282,7 +281,7 @@ export const Reports = () => {
                   >
                     {category.title}
                     {selectedCategoryId === category.id && (
-                      <FontAwesomeIcon icon={faCheckCircle} className="text-success-700" size="lg" />
+                      <CheckCircle size={20} className="text-success-700" />
                     )}
                   </li>
                 ))}
@@ -312,7 +311,7 @@ export const Reports = () => {
                   >
                     {entry.label}
                     {selectedReportKey === entry.reportKey && (
-                      <FontAwesomeIcon icon={faCheckCircle} className="text-success-700" size="lg" />
+                      <CheckCircle size={20} className="text-success-700" />
                     )}
                   </li>
                 ))}
@@ -324,7 +323,7 @@ export const Reports = () => {
           <div className="card" data-testid="reports-filters">
             <h2 className="text-xl font-semibold mb-5">
               {selectedCategoryId && selectedReportKey ? (
-                <span>{selectedCategoryTitle} <FontAwesomeIcon icon={faChevronRight} size="xs" /> {selectedReportLabel}</span>
+                <span>{selectedCategoryTitle} <CaretRight size={12} /> {selectedReportLabel}</span>
               ) : t('page.reportFilters')}
             </h2>
             <div>

@@ -1,7 +1,6 @@
 import ScrollContainer from "react-indiana-drag-scroll";
 import {Button} from "@/components/common/input/button.tsx";
 import {cn, DENOMINATION_COINS, DENOMINATION_NOTES, withCurrency} from "@/lib/utils.ts";
-import {faClose, faPrint} from "@fortawesome/free-solid-svg-icons";
 import * as React from "react";
 import {useEffect, useMemo, useState} from "react";
 import {PaymentType} from "@/api/model/payment_type.ts";
@@ -12,7 +11,6 @@ import {DiscountType} from "@/api/model/discount.ts";
 import {Coupon} from "@/api/model/coupon.ts";
 import {OrderPayment} from "@/api/model/order_payment.ts";
 import {nanoid} from "nanoid";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {useAtom} from "jotai";
 import {appAlert, appPage, appSettings} from "@/store/jotai.ts";
 import {dispatchPrint} from "@/lib/print.service.ts";
@@ -34,6 +32,7 @@ import { hasTempPrint, requestBillPrint } from "@/lib/order-print.ts";
 import { fetchOrderFull } from "@/lib/order-fetch.ts";
 import {settlePaidOrder} from "@/lib/order-settle.ts";
 import {toast} from "sonner";
+import { Printer, X } from "@phosphor-icons/react";
 
 interface Props {
   order: Order
@@ -557,7 +556,7 @@ const OrderPaymentReceivingContent = ({
                   variant={tempPrinted ? "warning" : "primary"}
                   className="flex-1"
                   flat
-                  icon={faPrint}
+                  icon={Printer}
                   size="lg"
                   data-testid="payment-temp-bill"
                   onClick={() => {
@@ -635,8 +634,7 @@ const OrderPaymentReceivingContent = ({
             }}
           >
             <strong className="flex gap-3 justify-center items-center">
-              <FontAwesomeIcon icon={faClose}
-                               className="text-danger-500 p-2 px-3 rounded border border-danger-500"/>
+              <X className="text-danger-500 p-2 px-3 rounded border border-danger-500" />
               {payment.payment_type.name}
             </strong>
             <span>{withCurrency(payment.amount)}</span>

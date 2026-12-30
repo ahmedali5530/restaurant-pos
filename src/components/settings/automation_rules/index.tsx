@@ -4,8 +4,6 @@ import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlay, faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import type { AutomationRule } from "@/api/model/user_notification.ts";
 import { AutomationRuleForm } from "@/components/settings/automation_rules/automation-rule.form.tsx";
@@ -18,6 +16,7 @@ import { useSecurity } from "@/hooks/useSecurity.ts";
 import { toast } from "sonner";
 import { loadAutomationRule, runAutomationRule } from "@/lib/notifications/run-rule.ts";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
+import { PencilSimple, Play, Plus } from "@phosphor-icons/react";
 
 export const AdminAutomationRules = () => {
   const { t } = useTranslation(["admin", "common", "toast"]);
@@ -87,7 +86,7 @@ export const AdminAutomationRules = () => {
                   });
                 }}
               >
-                <FontAwesomeIcon icon={faPlay}/>
+                <Play />
               </IconTooltipButton>
             )}
             <IconTooltipButton
@@ -103,7 +102,7 @@ export const AdminAutomationRules = () => {
                 });
               }}
             >
-              <FontAwesomeIcon icon={faPencil}/>
+              <PencilSimple />
             </IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
@@ -177,7 +176,7 @@ export const AdminAutomationRules = () => {
                 description: getAccessRuleChildLabel("admin.automation_rules.create"),
               });
             }}
-            icon={faPlus}
+            icon={Plus}
             data-testid="admin-add-automation-rules"
           >
             {t("buttons.automationRule")}

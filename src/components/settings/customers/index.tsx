@@ -6,8 +6,6 @@ import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChartColumn, faPencil, faPlus, faPrint } from "@fortawesome/free-solid-svg-icons";
 import { CustomerAnalyticsDossier } from "@/components/customers/customer.analytics.dossier.tsx";
 import { getCustomerSales, type CustomerAnalyticsRow } from "@/api/reports/sales/customers.ts";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
@@ -22,6 +20,7 @@ import { escapePrintHtml, openPrintDocument } from "@/lib/print-window.ts";
 import { DataImportModal } from "@/components/common/data-import/data-import-modal.tsx";
 import { AiSparklesIcon } from "@/components/common/icons/ai-sparkles.tsx";
 import { createCustomerImportConfig } from "@/components/settings/customers/customer.import.config.ts";
+import { ChartBar, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
 
 export const AdminCustomers = () => {
   const { t } = useTranslation(["loyalty", "common"]);
@@ -95,14 +94,14 @@ export const AdminCustomers = () => {
               });
             }}
           >
-            <FontAwesomeIcon icon={faPencil} />
+            <PencilSimple />
           </IconTooltipButton>
           <IconTooltipButton
             label={t("buttons.printCard")}
             variant="secondary"
             onClick={() => setPrintCard(info.row.original)}
           >
-            <FontAwesomeIcon icon={faPrint} />
+            <Printer />
           </IconTooltipButton>
           <IconTooltipButton
             label={t("buttons.analytics")}
@@ -134,7 +133,7 @@ export const AdminCustomers = () => {
               });
             }}
           >
-            <FontAwesomeIcon icon={faChartColumn} />
+            <ChartBar />
           </IconTooltipButton>
         </div>
       ),
@@ -174,7 +173,7 @@ export const AdminCustomers = () => {
                 description: getAccessRuleChildLabel("loyalty.customers.create"),
               });
             }}
-            icon={faPlus}
+            icon={Plus}
             key="new-customer"
           >
             {t("buttons.customer")}
@@ -220,7 +219,7 @@ export const AdminCustomers = () => {
             <div>{printCard.card_number || "—"}</div>
             <Button
               variant="primary"
-              icon={faPrint}
+              icon={Printer}
               onClick={() => {
                 const svg = qrRef.current?.innerHTML ?? "";
                 openPrintDocument(`<!doctype html><html><head><meta charset="utf-8"><title>${escapePrintHtml(t("buttons.printCard"))}</title></head><body style="font-family:sans-serif;text-align:center;padding:24px"><h2>${escapePrintHtml(printCard.name || "")}</h2>${svg}<p>${escapePrintHtml(printCard.card_number || "")}</p><script>window.onload=function(){window.focus();window.print();}</script></body></html>`);

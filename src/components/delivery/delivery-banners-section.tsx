@@ -2,8 +2,6 @@ import {useEffect, useRef, useState, type ChangeEvent} from "react";
 import {useTranslation} from "react-i18next";
 import {toast} from "sonner";
 import {nanoid} from "nanoid";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import {
@@ -15,6 +13,7 @@ import {
   saveDeliveryBanners,
 } from "@/lib/delivery/banners.service.ts";
 import {detectMimeType} from "@/utils/files.ts";
+import { Trash } from "@phosphor-icons/react";
 
 type ExistingBannerItem = DeliveryBanner & {
   previewUrl: string;
@@ -246,7 +245,7 @@ export const DeliveryBannersSection = () => {
                     onClick={() => removeExistingBanner(banner)}
                     aria-label={t("settings.banners.remove")}
                   >
-                    <FontAwesomeIcon icon={faTrash} size="sm" />
+                    <Trash size={14} />
                   </Button>
                 </div>
               ))}
@@ -269,7 +268,7 @@ export const DeliveryBannersSection = () => {
                     onClick={() => removePendingBanner(banner)}
                     aria-label={t("settings.banners.remove")}
                   >
-                    <FontAwesomeIcon icon={faTrash} size="sm" />
+                    <Trash size={14} />
                   </Button>
                 </div>
               ))}

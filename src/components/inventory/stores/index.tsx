@@ -6,10 +6,9 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryStore} from "@/api/model/inventory_store.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {InventoryStoreForm} from "@/components/inventory/stores/form.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryStores = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -38,7 +37,7 @@ export const InventoryStores = () => {
               setFormModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPencil}/>
+            <PencilSimple />
           </IconTooltipButton>
         );
       },
@@ -58,7 +57,7 @@ export const InventoryStores = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Store
           </Button>

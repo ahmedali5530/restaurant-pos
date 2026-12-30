@@ -4,9 +4,9 @@ import { toLuxonDateTime } from '@/lib/datetime.ts';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Button } from '@/components/common/input/button.tsx';
-import { faRotateRight } from '@fortawesome/free-solid-svg-icons';
 import { useIntegrationManager } from '@/providers/integration.provider.tsx';
 import { useDB } from '@/api/db/db.ts';
+import { ArrowClockwise } from "@phosphor-icons/react";
 
 interface QueuePanelProps {
   rows: IntegrationQueueJob[];
@@ -147,7 +147,7 @@ export const QueuePanel = ({ rows, onRefresh }: QueuePanelProps) => {
                   <Button
                     size="sm"
                     variant="secondary"
-                    icon={faRotateRight}
+                    icon={ArrowClockwise}
                     isLoading={retryingId === row.id}
                     disabled={retryingId != null}
                     onClick={() => void onRetry(row)}

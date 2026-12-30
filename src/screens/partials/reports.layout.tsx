@@ -1,13 +1,6 @@
 import { ReactNode, useRef, useState } from "react";
 import { useTranslation } from 'react-i18next';
 import { Button } from "@/components/common/input/button.tsx";
-import {
-  faPrint,
-  faFile,
-  faRefresh,
-  faChevronLeft,
-  faChevronRight, faImage,
-} from "@fortawesome/free-solid-svg-icons";
 import { cn } from "@/lib/utils.ts";
 import {
   exportElementAsImage,
@@ -17,6 +10,7 @@ import {
 import * as XLSX from "xlsx";
 import { DateTime } from "luxon";
 import { DocumentTitle } from "@/components/common/document-title.tsx";
+import { ArrowClockwise, CaretLeft, CaretRight, File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
 
 export interface ReportsLayoutProps {
   /** Report title */
@@ -146,7 +140,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handlePrint}
-            icon={faPrint}
+            icon={Printer}
             size="sm"
           >
             Print
@@ -154,7 +148,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handleExportExcel}
-            icon={faFile}
+            icon={FileIcon}
             size="sm"
           >
             Download as XLSX
@@ -162,7 +156,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handleExportPdf}
-            icon={faFile}
+            icon={FileIcon}
             size="sm"
           >
             Download as PDF
@@ -170,7 +164,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handleExportImage}
-            icon={faImage}
+            icon={ImageIcon}
             size="sm"
           >
             Download as Image
@@ -178,7 +172,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handleRefresh}
-            icon={faRefresh}
+            icon={ArrowClockwise}
             size="sm"
           >
             Refresh
@@ -219,7 +213,7 @@ export const ReportsLayout = ({
                 variant="primary"
                 onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
                 disabled={pagination.currentPage === 1}
-                icon={faChevronLeft}
+                icon={CaretLeft}
                 size="sm"
               >
                 Previous
@@ -231,7 +225,7 @@ export const ReportsLayout = ({
                 variant="primary"
                 onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
                 disabled={pagination.currentPage === pagination.totalPages}
-                rightIcon={faChevronRight}
+                rightIcon={CaretRight}
                 size="sm"
               >
                 Next

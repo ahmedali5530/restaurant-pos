@@ -16,8 +16,6 @@ import { ModifierGroup } from "@/api/model/modifier_group.ts";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import { Dish } from "@/api/model/dish.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { DishForm } from "@/components/settings/dishes/dish.form.tsx";
 import {toRecordId} from "@/lib/utils.ts";
 import { Switch } from "@/components/common/input/switch.tsx";
@@ -36,6 +34,7 @@ import {
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
+import { PencilSimple, Plus, Trash } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -202,7 +201,7 @@ const ModifierNextGroups = ({
                     filled
                     flat
                     onClick={() => openCustomize(groupId, row.out.name)}
-                    icon={faPencil}
+                    icon={PencilSimple}
                   />
                 )}
               </div>
@@ -468,11 +467,11 @@ export const ModifierGroupForm = ({ open, onClose, data }: Props) => {
                     allowed_next_groups: [],
                     next_group_overrides: [],
                   })
-                }} variant="primary" type="button" icon={faPlus} disabled={structuralLocked}>{t('entities.modifier')}</Button>
+                }} variant="primary" type="button" icon={Plus} disabled={structuralLocked}>{t('entities.modifier')}</Button>
 
                 <Button onClick={() => {
                   setDishModal(true)
-                }} variant="primary" type="button" icon={faPlus} flat disabled={structuralLocked}>{t('forms.newModifier')}</Button>
+                }} variant="primary" type="button" icon={Plus} flat disabled={structuralLocked}>{t('forms.newModifier')}</Button>
               </div>
 
               {fields.map((item, index) => (
@@ -529,7 +528,7 @@ export const ModifierGroupForm = ({ open, onClose, data }: Props) => {
                   </div>
                   <div className="self-start flex flex-col">
                     <label className="form-label" htmlFor="">&nbsp;</label>
-                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)} disabled={structuralLocked}><FontAwesomeIcon icon={faTrash} /></IconTooltipButton>
+                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)} disabled={structuralLocked}><Trash /></IconTooltipButton>
                   </div>
                   <ModifierNextGroups
                     index={index}

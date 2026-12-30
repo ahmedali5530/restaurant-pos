@@ -27,9 +27,7 @@ import { appPage } from "@/store/jotai.ts";
 import { getGatewayBaseUrl, authHeaders } from "@/lib/session.ts";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDeleteLeft } from "@fortawesome/free-solid-svg-icons";
-
+import { Backspace } from "@phosphor-icons/react";
 const PIN_LENGTH = 4;
 
 export const Lock = () => {
@@ -192,7 +190,7 @@ export const Lock = () => {
           className="w-20 h-20 rounded-xl bg-neutral-800 hover:bg-neutral-700 active:bg-neutral-600 text-white text-xl transition-colors disabled:opacity-30"
           data-testid="lock-pinpad-backspace"
         >
-          <FontAwesomeIcon icon={faDeleteLeft} />
+          <Backspace />
         </button>
       </div>
 

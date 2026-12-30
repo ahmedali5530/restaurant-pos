@@ -2,13 +2,12 @@ import {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {useDB} from "@/api/db/db.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faDownload, faFile} from "@fortawesome/free-solid-svg-icons";
 import {downloadArrayBuffer} from "@/utils/files.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import {toJsDate} from "@/lib/datetime.ts";
 import {AccountJournalEntry} from "@/api/model/account.journal.entry.ts";
 import {formatMoney} from "@/components/accounts/account.constants.ts";
+import { DownloadSimple, File as FileIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean;
@@ -162,7 +161,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
             <div className="card">
               <div className="flex items-center justify-between mb-3">
                 <div className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <FontAwesomeIcon icon={faFile}/>
+                  <FileIcon />
                   <span>{t('upload.documents')}</span>
                 </div>
               </div>
@@ -174,7 +173,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <div className="h-8 w-8 rounded-md bg-primary/10 text-primary flex items-center justify-center">
-                        <FontAwesomeIcon icon={faFile}/>
+                        <FileIcon />
                       </div>
                       <div className="flex flex-col min-w-0">
                         <span className="text-sm font-medium text-foreground truncate">
@@ -196,7 +195,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
                         )
                       }
                     >
-                      <FontAwesomeIcon icon={faDownload} className="mr-1"/>
+                      <DownloadSimple className="mr-1" />
                       {t('actions.download')}
                     </Button>
                   </div>

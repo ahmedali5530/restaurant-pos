@@ -34,6 +34,7 @@ import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
 import {SessionRefreshProvider} from "@/providers/session-refresh.provider.tsx";
 import {LicenseProvider} from "@/providers/license.provider.tsx";
 import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
+import {IconContext} from "@phosphor-icons/react";
 
 const queryClient = new QueryClient();
 
@@ -88,6 +89,7 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <IconContext.Provider value={{weight: "regular", size: "1.25em"}}>
       <ThemeProvider>
         <AntdThemeBridge>
           <DatabaseProvider>
@@ -137,6 +139,7 @@ function App() {
           </DatabaseProvider>
         </AntdThemeBridge>
       </ThemeProvider>
+      </IconContext.Provider>
     </QueryClientProvider>
   );
 }

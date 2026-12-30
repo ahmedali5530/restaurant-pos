@@ -1,10 +1,10 @@
 import {useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {faMinus, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {VirtualKeyboardPad} from "@/components/common/input/virtual.keyboard.tsx";
 import type {Dish} from "@/api/model/dish.ts";
+import { Minus, Plus } from "@phosphor-icons/react";
 
 const QUICK_QTY = [1, 2, 3, 4, 5, 6, 10, 12] as const;
 const DEFAULT_QTY = "1";
@@ -100,7 +100,7 @@ export const DishQtyPrompt = ({dish, open, onConfirm, onCancel}: Props) => {
                 className="flex-1 !min-h-[4.5rem] !text-2xl"
                 onClick={() => bump(1)}
                 data-testid="dish-qty-plus"
-                icon={faPlus}
+                icon={Plus}
               />
               <Button
                 type="button"
@@ -109,7 +109,7 @@ export const DishQtyPrompt = ({dish, open, onConfirm, onCancel}: Props) => {
                 className="flex-1 !min-h-[4.5rem] !text-2xl"
                 onClick={() => bump(-1)}
                 data-testid="dish-qty-minus"
-                icon={faMinus}
+                icon={Minus}
               />
             </div>
 

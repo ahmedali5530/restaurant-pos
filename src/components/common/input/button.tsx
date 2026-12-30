@@ -1,8 +1,6 @@
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { IconProp } from "@fortawesome/fontawesome-svg-core";
-import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import { SpinnerGap, type Icon } from "@phosphor-icons/react";
 import { Button as AriaButton, ButtonProps as BaseProps } from 'react-aria-components';
 
 type Variant =
@@ -14,8 +12,8 @@ interface ButtonProps extends BaseProps {
   variant?: Variant
   iconButton?: boolean;
   flat?: boolean;
-  icon?: IconProp;
-  rightIcon?: IconProp;
+  icon?: Icon;
+  rightIcon?: Icon;
   isLoading?: boolean;
   disabled?: boolean;
   tabIndex?: number;
@@ -24,7 +22,7 @@ interface ButtonProps extends BaseProps {
 }
 
 export const Button = (props: ButtonProps) => {
-  const { active, variant, size, iconButton, flat, icon, isLoading, disabled, children, filled, onClick, rightIcon, ...rest } = props;
+  const { active, variant, size, iconButton, flat, icon: IconCmp, isLoading, disabled, children, filled, onClick, rightIcon: RightIcon, ...rest } = props;
 
   return (
     <AriaButton
@@ -52,18 +50,18 @@ export const Button = (props: ButtonProps) => {
       }
       isDisabled={props.disabled || isLoading}
     >
-      {icon && (
+      {IconCmp && (
         <span className={children === undefined ? '' : 'mr-2'}>
-          <FontAwesomeIcon icon={icon} />
+          <IconCmp />
         </span>
       )}
       {isLoading && (
-        <FontAwesomeIcon icon={faSpinner} spin className={children === undefined ? '' : 'mr-2'} />
+        <SpinnerGap className={cn('animate-spin', children === undefined ? '' : 'mr-2')} />
       )}
       {children as ReactNode}
-      {rightIcon && (
+      {RightIcon && (
         <span className={children === undefined ? '' : 'ml-2'}>
-          <FontAwesomeIcon icon={rightIcon} />
+          <RightIcon />
         </span>
       )}
     </AriaButton>

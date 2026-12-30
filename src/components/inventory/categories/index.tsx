@@ -6,14 +6,13 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryCategory} from "@/api/model/inventory_category.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {InventoryCategoryForm} from "@/components/inventory/categories/form.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createInventoryCategoryImportConfig} from "@/components/inventory/categories/inventory-category.import.config.ts";
 import {useDB} from "@/api/db/db.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryCategories = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -53,7 +52,7 @@ export const InventoryCategories = () => {
               setFormModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPencil}/>
+            <PencilSimple />
           </IconTooltipButton>
         );
       },
@@ -73,7 +72,7 @@ export const InventoryCategories = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Category
           </Button>,
