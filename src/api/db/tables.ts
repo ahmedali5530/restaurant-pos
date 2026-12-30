@@ -9,6 +9,7 @@ export enum Tables {
   feedback_responses = 'feedback_response',
   loyalty_campaigns = 'loyalty_campaign',
   loyalty_campaign_recipients = 'loyalty_campaign_recipient',
+  reservations = 'reservation',
   discounts = 'discount',
   discount_reasons = 'discount_reason',
   role_discount_policies = 'role_discount_policy',

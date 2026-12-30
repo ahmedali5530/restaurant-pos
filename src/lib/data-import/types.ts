@@ -67,6 +67,8 @@ export type ImportField = {
   required?: boolean;
   /** When true, field need not be mapped for structured imports */
   optional?: boolean;
+  /** Include on export only; omit from template, mapping, review, and import */
+  exportOnly?: boolean;
   description?: string;
   /** Alternate CSV/Excel header names for auto-mapping */
   aliases?: string[];

@@ -103,6 +103,17 @@ export {
   getMenuSalesTrends,
 } from "@/api/reports/sales/menu-engineering.ts";
 export {getUnsoldProducts, listMenuItems} from "@/api/reports/sales/products.ts";
+export {
+  aggregateCustomerAnalytics,
+  getCustomerAnalytics,
+  getCustomerSales,
+  CUSTOMER_ANALYTICS_FETCHES,
+} from "@/api/reports/sales/customers.ts";
+export type {
+  CustomerAnalyticsResult,
+  CustomerAnalyticsRow,
+  CustomerSalesResult,
+} from "@/api/reports/sales/customers.ts";
 export type {GetUnsoldProductsOptions, ListMenuItemsOptions, MenuItemSummary} from "@/api/reports/sales/products.ts";
 export {
   formatDishRecipeAsAnswer,

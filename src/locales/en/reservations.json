@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Bookings"
+  },
+  "columns": {
+    "when": "When",
+    "name": "Name",
+    "phone": "Phone",
+    "party": "Party",
+    "table": "Table",
+    "status": "Status",
+    "source": "Source",
+    "actions": "Actions"
+  },
+  "buttons": {
+    "reservation": "Reservation"
+  },
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "seated": "Seated",
+    "cancelled": "Cancelled",
+    "no_show": "No-show"
+  },
+  "source": {
+    "staff": "Staff",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "seat": "Mark seated",
+    "noShow": "Mark no-show"
+  },
+  "form": {
+    "create": "Create reservation",
+    "update": "Update {{name}}",
+    "duration": "Duration (minutes)",
+    "customer": "Customer",
+    "customerPlaceholder": "Optional customer",
+    "tablePlaceholder": "Assign later if needed",
+    "notes": "Notes",
+    "whenRequired": "Choose a date and time",
+    "overlap": "That table already has a booking in this time window",
+    "saveFailed": "Could not save the reservation"
+  }
+}

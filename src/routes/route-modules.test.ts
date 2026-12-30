@@ -30,6 +30,7 @@ describe('resolveRouteModule', () => {
     expect(resolveRouteModule('/loyalty/groups')).toBe('loyalty.groups');
     expect(resolveRouteModule('/loyalty/campaigns')).toBe('loyalty.campaigns');
     expect(resolveRouteModule('/loyalty/feedback')).toBe('loyalty.feedback');
+    expect(resolveRouteModule('/loyalty/reservations')).toBe('loyalty.reservations');
   });
 
   it('requires inventory for print URLs and does not treat print as a tab', () => {
@@ -39,6 +40,7 @@ describe('resolveRouteModule', () => {
 
   it('maps report URLs to the same modules as the reports picker', () => {
     expect(resolveRouteModule('/reports/sales-dashboard')).toBe('reports.sales_dashboard');
+    expect(resolveRouteModule('/reports/customer-analytics')).toBe('reports.customer_analytics');
     expect(resolveRouteModule('/reports/audit')).toBe('reports.changefeed');
     expect(resolveRouteModule('/reports/labor-dashboard')).toBe('reports.labor_dashboard');
   });

@@ -251,7 +251,7 @@ export const PayrollRunSnapshots = ({open, onClose, run, onChanged}: Props) => {
                       <td className="px-3 py-2 text-sm">
                         <button
                           type="button"
-                          className="text-left text-primary-700 underline"
+                          className="text-left text-primary underline"
                           onClick={() => setExpandedId(expanded ? undefined : snapshot.id)}
                         >
                           {employeeLabel(snapshot)}
@@ -276,7 +276,7 @@ export const PayrollRunSnapshots = ({open, onClose, run, onChanged}: Props) => {
                         ) : (
                           <button
                             type="button"
-                            className="text-primary-700 underline"
+                            className="text-primary underline"
                             onClick={() => setExpandedId(expanded ? undefined : snapshot.id)}
                           >
                             {apps.length} {t("forms.payRule.effects").toLowerCase()}

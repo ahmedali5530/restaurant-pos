@@ -130,7 +130,7 @@ export const KitchenOrder = ({
           "flex justify-between p-2 rounded-t-xl",
           diff >= 30 && diff <= 59 && 'bg-warning-200 text-warning-700',
           diff >= 60 && 'bg-danger-200 text-danger-700',
-          !(diff >= 30) && isNew && 'bg-primary-100 text-primary-800',
+          !(diff >= 30) && isNew && 'bg-primary-100 text-primary',
         )
       }>
         <div className="flex gap-2 min-w-0">

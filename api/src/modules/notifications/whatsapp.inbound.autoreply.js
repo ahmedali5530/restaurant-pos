@@ -26,14 +26,15 @@ const {
   recordOutboundMessage,
   getConversation,
 } = require('./whatsapp.inbound.store');
-const { ORDER_HINT, handleOrderMessage, greetingFor, loadGuestProfile } = require('./whatsapp.inbound.order');
+const { ORDER_HINT, handleOrderMessage, greetingFor, loadGuestProfile, loadConversationState } = require('./whatsapp.inbound.order');
+const { handleLoyaltyMessage, loyaltyCommandOf, isReservePending } = require('./whatsapp.inbound.loyalty');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
-const GREETING_PROMPT = 'Reply MENU, HOURS, HELP, REPEAT, or a dish name';
+const GREETING_PROMPT = 'Reply MENU, HOURS, HELP, REPEAT, POINTS, RESERVE, or a dish name';
 const DEFAULT_GREETING = 'Thanks for messaging us.';
 const DEFAULT_HOURS = 'Hours are not listed yet. Reply HELP for more.';
-const DEFAULT_HELP = 'Reply MENU for the catalog, a dish name to order, CART to review, REPEAT for your last order, or HOURS for opening times.';
+const DEFAULT_HELP = 'Reply MENU for the catalog, a dish name to order, CART to review, REPEAT for your last order, POINTS for your loyalty balance, RESERVE to request a table, or HOURS for opening times.';
 const EMPTY_MENU = 'The menu is empty right now.';
 const CATALOG_ITEM_LIMIT = 500;
 const RATE_WINDOW_MS = 60_000;
@@ -86,6 +87,8 @@ function commandOf(body) {
   if (token === 'menu' || token === 'hours' || token === 'help') return token;
   if (token === 'cart' || token === 'confirm' || token === 'cancel' || token === 'order') return token;
   if (token === 'repeat' || token === 'same' || token === 'again') return 'repeat';
+  if (token === 'points') return 'points';
+  if (token === 'reserve' || token === 'reservation') return 'reserve';
   return '';
 }
 
@@ -186,6 +189,9 @@ function chooseAutoReply({ body, firstMessage, config = {}, catalogText, profile
   }
   if (command === 'hours') {
     return { kind: 'hours', text: capWhatsappText(savedText(config.hoursText, DEFAULT_HOURS)) };
+  }
+  if (command === 'points' || command === 'reserve') {
+    return { kind: command, text: '' };
   }
   if (firstMessage) {
     return { kind: 'greeting', text: greetingReply(config, profile) };
@@ -328,7 +334,31 @@ async function maybeAutoReply(result = {}, deps = {}) {
     catalogText,
     profile,
   });
-  const shouldHandleOrder = chosen.kind === 'help' || chosen.kind === 'greeting' || commandOf(result.body) === 'repeat';
+  const inboundCommand = commandOf(result.body);
+  const loadState = deps.loadConversationState || (usingMocks ? async () => ({ pending: null }) : loadConversationState);
+  const conversationState = conversationId
+    ? await loadState(conversationId, deps.db).catch(() => ({ pending: null }))
+    : { pending: null };
+  const reservePending = isReservePending(conversationState && conversationState.pending);
+  const loyaltyCommand = loyaltyCommandOf(result.body);
+  const shouldHandleLoyalty = loyaltyCommand === 'points'
+    || loyaltyCommand === 'reserve'
+    || reservePending
+    || (loyaltyCommand === 'cancel' && reservePending);
+  if (shouldHandleLoyalty) {
+    const loyalty = deps.handleLoyaltyMessage || handleLoyaltyMessage;
+    const handled = await loyalty({
+      body: result.body,
+      conversation: { ...(result.conversation || {}), ...(conversation || {}) },
+      phone,
+    }, { ...deps, profile });
+    if (handled && handled.handled) {
+      chosen = { kind: handled.kind, text: capWhatsappText(handled.text) };
+    }
+  }
+  const shouldHandleOrder = !shouldHandleLoyalty && (
+    chosen.kind === 'help' || chosen.kind === 'greeting' || inboundCommand === 'repeat'
+  );
   if (shouldHandleOrder) {
     const order = deps.handleOrderMessage || handleOrderMessage;
     const handled = await order({

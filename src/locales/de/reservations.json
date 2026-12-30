@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Buchungen"
+  },
+  "columns": {
+    "when": "Zeit",
+    "name": "Name",
+    "phone": "Telefon",
+    "party": "Personen",
+    "table": "Tisch",
+    "status": "Status",
+    "source": "Quelle",
+    "actions": "Aktionen"
+  },
+  "buttons": {
+    "reservation": "Reservierung"
+  },
+  "status": {
+    "pending": "Ausstehend",
+    "confirmed": "Bestätigt",
+    "seated": "Platziert",
+    "cancelled": "Storniert",
+    "no_show": "Nicht erschienen"
+  },
+  "source": {
+    "staff": "Personal",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Bestätigen",
+    "cancel": "Stornieren",
+    "seat": "Als platziert markieren",
+    "noShow": "Als nicht erschienen markieren"
+  },
+  "form": {
+    "create": "Reservierung erstellen",
+    "update": "{{name}} aktualisieren",
+    "duration": "Dauer (Minuten)",
+    "customer": "Kunde",
+    "customerPlaceholder": "Optionaler Kunde",
+    "tablePlaceholder": "Tisch später zuweisen",
+    "notes": "Notizen",
+    "whenRequired": "Datum und Uhrzeit wählen",
+    "overlap": "Dieser Tisch ist in diesem Zeitraum bereits belegt",
+    "saveFailed": "Reservierung konnte nicht gespeichert werden"
+  }
+}

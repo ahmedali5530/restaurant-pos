@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Prenotazioni"
+  },
+  "columns": {
+    "when": "Quando",
+    "name": "Nome",
+    "phone": "Telefono",
+    "party": "Coperti",
+    "table": "Tavolo",
+    "status": "Stato",
+    "source": "Origine",
+    "actions": "Azioni"
+  },
+  "buttons": {
+    "reservation": "Prenotazione"
+  },
+  "status": {
+    "pending": "In attesa",
+    "confirmed": "Confermata",
+    "seated": "Seduti",
+    "cancelled": "Annullata",
+    "no_show": "Non presentato"
+  },
+  "source": {
+    "staff": "Staff",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "seat": "Segna come seduti",
+    "noShow": "Segna come non presentato"
+  },
+  "form": {
+    "create": "Crea prenotazione",
+    "update": "Aggiorna {{name}}",
+    "duration": "Durata (minuti)",
+    "customer": "Cliente",
+    "customerPlaceholder": "Cliente facoltativo",
+    "tablePlaceholder": "Assegna il tavolo più tardi",
+    "notes": "Note",
+    "whenRequired": "Scegli data e ora",
+    "overlap": "Quel tavolo ha già una prenotazione in questo orario",
+    "saveFailed": "Impossibile salvare la prenotazione"
+  }
+}

@@ -35,7 +35,7 @@ export const AI_REPORT_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "get_top_selling_dishes",
-      description: "Get the top selling dishes by revenue or quantity.",
+      description: "Get the top selling dishes by revenue or quantity for the whole restaurant. For one customer's favorite dishes, use get_customer_sales.",
       parameters: {
         type: "object",
         properties: {
@@ -50,8 +50,38 @@ export const AI_REPORT_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "get_sales_summary",
-      description: "Get sales summary KPIs including net sales, payments, taxes, discounts, voids, and day parts.",
+      description: "Get sales summary KPIs including net sales, payments, taxes, discounts, voids, day parts, and orderTypeBreakdown (sales by order type).",
       parameters: {type: "object", properties: dateRangeProps},
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_customer_analytics",
+      description: "Rank loyalty customers from paid orders: visit frequency, spend, last visit, favorite order type, and top dishes. Use for top or searched customers. Overall top dishes without a customer belong to get_top_selling_dishes; order-type sales for the restaurant belong to get_sales_summary.",
+      parameters: {
+        type: "object",
+        properties: {
+          ...dateRangeProps,
+          query: {type: "string", description: "Optional customer name, phone, or card search"},
+          limit: {type: "number", description: "Max customers to return", default: 20},
+        },
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_customer_sales",
+      description: "One customer's frequency, spend, last visit, order-type mix, top dishes, and recent paid orders. Look up by name, phone, card, or customer id. Use this for 'how often does this customer order' questions.",
+      parameters: {
+        type: "object",
+        properties: {
+          ...dateRangeProps,
+          query: {type: "string", description: "Customer name, phone, or card number"},
+          customerId: {type: "string", description: "Customer record id when known"},
+        },
+      },
     },
   },
   {

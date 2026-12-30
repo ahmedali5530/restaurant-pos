@@ -5,7 +5,7 @@ import type {AiOrderRef} from "@/lib/ai/order-refs.ts";
 const ORDER_RECORD_RE = /\border:[A-Za-z0-9_-]+\b/g;
 const HASH_INVOICE_RE = /#(\d+)(?:\/\d+)?/g;
 const LABELED_ID_RE = /^(?:invoice|inv|order(?:\s*id)?|auto[_\s-]?id)\s*#?\s*(\d+)$/i;
-const receiptLinkClass = "text-primary-700 underline font-medium";
+const receiptLinkClass = "text-primary underline font-medium";
 
 export const ReceiptMarkdownLink = ({
   href,

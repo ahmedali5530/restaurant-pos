@@ -88,7 +88,8 @@
     "laborTrend": "Personaltrend",
     "laborForecast": "Personalprognose",
     "laborDashboard": "Personal-Dashboard",
-    "purchaseOrder": "Bestellung"
+    "purchaseOrder": "Bestellung",
+    "customerAnalytics": "Kundenanalyse"
   },
   "titles": {
     "aiReport": "KI-Bericht",
@@ -160,7 +161,8 @@
     "laborTrend": "Personaltrend",
     "laborForecast": "Personalprognose",
     "laborDashboard": "Personal-Dashboard",
-    "purchaseOrder": "Bestellbericht"
+    "purchaseOrder": "Bestellbericht",
+    "customerAnalytics": "Kundenanalyse"
   },
   "weekdays": {
     "1": "Mo",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "Nach Filiale",
     "taxPercent": "Steuerprozent",
     "paymentTypes": "Zahlungsarten",
-    "allLocations": "Alle Standorte"
+    "allLocations": "Alle Standorte",
+    "customerSearch": "Kunde",
+    "customerSearchPlaceholder": "Name, Telefon oder Karte"
   },
   "datePresets": {
     "today": "Heute",
@@ -301,7 +305,8 @@
     "sessions": "Sitzungen werden geladen...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "Rabattbericht wird geladen…",
-    "purchaseOrder": "Bestellbericht wird geladen…"
+    "purchaseOrder": "Bestellbericht wird geladen…",
+    "customerAnalytics": "Kundenanalyse wird geladen…"
   },
   "errors": {
     "unableToLoad": "Bericht konnte nicht geladen werden",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Kunde",
+    "phone": "Telefon"
   },
   "labels": {
     "modifiers": "Modifikatoren",
@@ -863,5 +870,19 @@
     "downloadCsv": "CSV herunterladen",
     "collapse": "Einklappen",
     "expand": "Ausklappen"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Verknüpfte Kunden",
+    "linkedOrders": "Verknüpfte Bestellungen",
+    "linkedSales": "Verknüpfter Umsatz",
+    "unattached": "Bestellungen ohne Kunde",
+    "relatedReports": "Umsatz nach Bestellart bleibt in der Umsatzübersicht. Die meistverkauften Gerichte des Restaurants bleiben in der Produktmix-Übersicht.",
+    "orders": "Bestellungen",
+    "frequency": "Häufigkeit",
+    "sales": "Umsatz",
+    "averageTicket": "Durchschnittlicher Bon",
+    "lastOrder": "Letzte Bestellung",
+    "topDish": "Top-Gericht",
+    "per30Days": "{{count}} / 30 Tage"
   }
 }

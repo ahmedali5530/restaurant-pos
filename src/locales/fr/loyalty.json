@@ -5,7 +5,8 @@
     "program": "Programme",
     "groups": "Groupes",
     "campaigns": "Campagnes",
-    "feedback": "Avis"
+    "feedback": "Avis",
+    "reservations": "Réservations"
   },
   "columns": {
     "name": "Nom",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "Client",
-    "printCard": "Imprimer la carte"
+    "printCard": "Imprimer la carte",
+    "smartImport": "Import IA",
+    "analytics": "Analyses"
   },
   "forms": {
     "createCustomer": "Créer un nouveau client",
     "updateCustomer": "Mettre à jour {{name}}",
-    "marketingOptIn": "Autoriser les messages marketing"
+    "marketingOptIn": "Autoriser les messages marketing",
+    "smartImportCustomersTitle": "Import IA des clients (CSV, Excel, PDF, image)"
   },
   "whatsapp": {
     "help": "Prenez un chat pour répondre en tant que personnel. La réponse automatique est en pause tant que la conversation est prise.",
@@ -162,5 +166,23 @@
       "textarea": "Texte long",
       "yesno": "Oui / Non"
     }
+  },
+  "analytics": {
+    "action": "Analyses",
+    "title": "Analyses de {{name}}",
+    "empty": "Aucune analyse pour ce client.",
+    "orders": "Commandes",
+    "sales": "Ventes",
+    "averageTicket": "Ticket moyen",
+    "frequency": "Fréquence",
+    "per30Days": "{{count}} / 30 jours",
+    "lastVisit": "Dernière visite",
+    "daysBetween": "Jours moyens entre commandes",
+    "topOrderType": "Type de commande principal",
+    "topDish": "Plat principal",
+    "orderTypes": "Types de commande",
+    "topDishes": "Plats principaux",
+    "recentOrders": "Commandes récentes",
+    "noOrders": "Aucune commande payée sur cette période."
   }
 }

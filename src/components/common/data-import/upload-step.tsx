@@ -16,6 +16,7 @@ import {formatFileSize, MAX_IMPORT_UPLOAD_BYTES} from "@/utils/files.ts";
 type Props = {
   disabled?: boolean;
   fields: ImportField[];
+  exportFields?: ImportField[];
   onFile: (file: File) => void;
   onExport?: () => Promise<Record<string, string>[]> | Record<string, string>[];
 };
@@ -31,6 +32,7 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export const DataImportUploadStep = ({
   disabled,
   fields,
+  exportFields,
   onFile,
   onExport,
 }: Props) => {
@@ -93,9 +95,10 @@ export const DataImportUploadStep = ({
     setIsExporting(true);
     try {
       const exportRows = await onExport();
-      const labels = fields.map((f) => f.label);
+      const columns = exportFields ?? fields;
+      const labels = columns.map((f) => f.label);
       const dataRows = (exportRows ?? []).map((row) =>
-        fields.map((field) => row[field.name] ?? "")
+        columns.map((field) => row[field.name] ?? "")
       );
       const ws = XLSX.utils.aoa_to_sheet([labels, ...dataRows]);
       const wb = XLSX.utils.book_new();

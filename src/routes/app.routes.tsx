@@ -72,6 +72,7 @@ import {
   REPORTS_SALES_HOURLY_LABOUR_WEEKLY,
   REPORTS_SALES_SERVER,
   REPORTS_SALES_SUMMARY,
+  REPORTS_CUSTOMER_ANALYTICS,
   REPORTS_SALES_SUMMARY2,
   REPORTS_SALES_WEEKLY,
   REPORTS_SPLIT_ORDERS,
@@ -148,6 +149,7 @@ import {
   SalesServerReport,
   SalesSummary2Report,
   SalesSummaryReport,
+  CustomerAnalyticsReport,
   SalesWeeklyReport,
   Settings,
   SplitOrdersReport,
@@ -209,6 +211,8 @@ export const AppRoutes = () => (
           {gated(__BUILD_MODULE_settings__, Settings, SETTINGS)}
           {gatedSection(__BUILD_MODULE_integrations__, IntegrationsScreen, INTEGRATIONS, INTEGRATIONS_PAGE, 'integrations')}
           {gatedSection(__BUILD_MODULE_loyalty__, LoyaltyScreen, LOYALTY, LOYALTY_PAGE, 'loyalty')}
+          <Route path="/reservations" element={<Navigate to="/loyalty/reservations" replace />} />
+          <Route path="/reservations/list" element={<Navigate to="/loyalty/reservations" replace />} />
           {gated(__BUILD_MODULE_inventory__, InventoryDocumentPrintPage, INVENTORY_PRINT)}
           {gatedSection(__BUILD_MODULE_inventory__, Inventory, INVENTORY, INVENTORY_PAGE, 'inventory')}
           {gatedSection(__BUILD_MODULE_hr__, HrScreen, HR, HR_PAGE, 'hr')}
@@ -240,6 +244,7 @@ export const AppRoutes = () => (
           {gated(__BUILD_MODULE_reports__, SalesHourlyLabourWeeklyReport, REPORTS_SALES_HOURLY_LABOUR_WEEKLY)}
           {gated(__BUILD_MODULE_reports__, SalesServerReport, REPORTS_SALES_SERVER)}
           {gated(__BUILD_MODULE_reports__, SalesSummaryReport, REPORTS_SALES_SUMMARY)}
+          {gated(__BUILD_MODULE_reports__, CustomerAnalyticsReport, REPORTS_CUSTOMER_ANALYTICS)}
           {gated(__BUILD_MODULE_reports__, SalesSummary2Report, REPORTS_SALES_SUMMARY2)}
           {gated(__BUILD_MODULE_reports__, TipsReport, REPORTS_TIPS)}
           {gated(__BUILD_MODULE_reports__, SalesWeeklyReport, REPORTS_SALES_WEEKLY)}

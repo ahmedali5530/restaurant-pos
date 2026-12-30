@@ -67,6 +67,7 @@ export const ACCESS_RULE_MODULES: Record<string, AccessRuleModule> = {
       "reports.sales_hourly_labour_weekly",
       "reports.server_sales",
       "reports.sales_summary",
+      "reports.customer_analytics",
       "reports.sales_summary_2",
       "reports.sales_weekly",
       "reports.tips",
@@ -386,6 +387,7 @@ export const ACCESS_RULE_MODULES: Record<string, AccessRuleModule> = {
       "loyalty.customers",
       "loyalty.customers.create",
       "loyalty.customers.update",
+      "loyalty.customers.import",
       "loyalty.whatsapp",
       "loyalty.program",
       "loyalty.program.update",
@@ -398,6 +400,9 @@ export const ACCESS_RULE_MODULES: Record<string, AccessRuleModule> = {
       "loyalty.feedback",
       "loyalty.feedback.create",
       "loyalty.feedback.update",
+      "loyalty.reservations",
+      "loyalty.reservations.create",
+      "loyalty.reservations.update",
     ],
   },
 };
@@ -666,6 +671,10 @@ export const LEGACY_MODULE_MAP: Record<string, string | string[]> = {
   // Loyalty
   "Loyalty customers": "loyalty.customers",
   "Loyalty WhatsApp": "loyalty.whatsapp",
+  reservations: "loyalty",
+  "reservations.list": "loyalty.reservations",
+  "reservations.list.create": "loyalty.reservations.create",
+  "reservations.list.update": "loyalty.reservations.update",
 };
 
 const KNOWN_MODULE_IDS = new Set<string>([

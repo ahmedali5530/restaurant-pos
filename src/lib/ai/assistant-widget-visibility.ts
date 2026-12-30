@@ -5,7 +5,7 @@ import {
   HR,
   INTEGRATIONS,
   INVENTORY,
-  LOGIN, ORDERS,
+  LOGIN, LOYALTY, ORDERS,
   REPORTS,
   REPORTS_AI, SETTINGS, SUMMARY,
   TIP_DISTRIBUTION,
@@ -28,6 +28,7 @@ export const isAssistantWidgetPath = (pathname: string): boolean => {
   if (pathname === SUMMARY) return true;
   if (pathname === CLOSING) return true;
   if (pathname === ORDERS) return true;
+  if (pathname === LOYALTY || pathname.startsWith(`${LOYALTY}/`)) return true;
 
   if (pathname === INVENTORY || pathname.startsWith(`${INVENTORY}/`)) return true;
 

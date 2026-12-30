@@ -1106,6 +1106,7 @@
       "loyalty.customers": "Customers",
       "loyalty.customers.create": "Create customers",
       "loyalty.customers.update": "Update customers",
+      "loyalty.customers.import": "Import customers",
       "loyalty.whatsapp": "WhatsApp conversations",
       "loyalty.program": "Loyalty program",
       "loyalty.program.update": "Update loyalty program",
@@ -1117,7 +1118,11 @@
       "loyalty.campaigns.update": "Send loyalty campaigns",
       "loyalty.feedback": "Guest feedback",
       "loyalty.feedback.create": "Create feedback forms",
-      "loyalty.feedback.update": "Update feedback forms"
+      "loyalty.feedback.update": "Update feedback forms",
+      "loyalty.reservations": "Reservations",
+      "loyalty.reservations.create": "Create reservations",
+      "loyalty.reservations.update": "Update reservations",
+      "reports.customer_analytics": "Customer Analytics"
     }
   },
   "securityAlerts": {

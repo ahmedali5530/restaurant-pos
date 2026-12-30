@@ -380,7 +380,7 @@ function InboxRow({
             <InboxIconButton
               label={t("common:inbox.markRead")}
               icon={faCheck}
-              className="text-primary-600"
+              className="text-primary"
               testId="inbox-mark-read"
               onClick={() => void onMarkRead(recordIdToString(item.id))}
             />

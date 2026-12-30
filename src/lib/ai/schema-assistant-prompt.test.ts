@@ -57,6 +57,8 @@ describe("getAiAssistantSystemPrompt", () => {
     const inventoryOnly = getAiAssistantSystemPrompt(["inventory"], true);
 
     expect(salesOnly).toContain("get_sales_summary");
+    expect(salesOnly).toContain("get_customer_analytics");
+    expect(salesOnly).toContain("get_customer_sales");
     expect(salesOnly).not.toContain("forecast_inventory_need");
     expect(inventoryOnly).toContain("forecast_inventory_need");
   });

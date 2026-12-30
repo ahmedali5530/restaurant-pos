@@ -889,6 +889,7 @@
       "loyalty.customers": "Klanten",
       "loyalty.customers.create": "Klanten aanmaken",
       "loyalty.customers.update": "Klanten bijwerken",
+      "loyalty.customers.import": "Klanten importeren",
       "loyalty.whatsapp": "WhatsApp-gesprekken",
       "loyalty.program": "Loyaliteitsprogramma",
       "loyalty.program.update": "Loyaliteitsprogramma bijwerken",
@@ -900,7 +901,11 @@
       "loyalty.campaigns.update": "Loyaliteitscampagnes versturen",
       "loyalty.feedback": "Gastfeedback",
       "loyalty.feedback.create": "Feedbackformulieren maken",
-      "loyalty.feedback.update": "Feedbackformulieren bijwerken"
+      "loyalty.feedback.update": "Feedbackformulieren bijwerken",
+      "loyalty.reservations": "Reserveringen",
+      "loyalty.reservations.create": "Reserveringen aanmaken",
+      "loyalty.reservations.update": "Reserveringen bijwerken",
+      "reports.customer_analytics": "Klantanalyse"
     }
   },
   "discountEngine": {

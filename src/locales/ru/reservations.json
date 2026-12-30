@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Брони"
+  },
+  "columns": {
+    "when": "Когда",
+    "name": "Имя",
+    "phone": "Телефон",
+    "party": "Гости",
+    "table": "Стол",
+    "status": "Статус",
+    "source": "Источник",
+    "actions": "Действия"
+  },
+  "buttons": {
+    "reservation": "Бронь"
+  },
+  "status": {
+    "pending": "Ожидает",
+    "confirmed": "Подтверждена",
+    "seated": "Посажены",
+    "cancelled": "Отменена",
+    "no_show": "Не пришли"
+  },
+  "source": {
+    "staff": "Персонал",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Подтвердить",
+    "cancel": "Отменить",
+    "seat": "Отметить посадку",
+    "noShow": "Отметить неявку"
+  },
+  "form": {
+    "create": "Создать бронь",
+    "update": "Обновить {{name}}",
+    "duration": "Длительность (минуты)",
+    "customer": "Клиент",
+    "customerPlaceholder": "Необязательный клиент",
+    "tablePlaceholder": "Стол можно назначить позже",
+    "notes": "Заметки",
+    "whenRequired": "Выберите дату и время",
+    "overlap": "На этот стол уже есть бронь в это время",
+    "saveFailed": "Не удалось сохранить бронь"
+  }
+}

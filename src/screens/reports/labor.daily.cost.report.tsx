@@ -25,8 +25,8 @@ const DailyCostSection = ({rows}: {rows: LaborCostResult[]}) => {
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-4">
         <div className="card-dense bg-primary/10 border border-primary/40">
-          <p className="text-sm text-primary-700">Total cost</p>
-          <p className="text-xl font-bold text-primary-900">{withCurrency(totals.totalCost)}</p>
+          <p className="text-sm text-primary">Total cost</p>
+          <p className="text-xl font-bold text-primary">{withCurrency(totals.totalCost)}</p>
         </div>
         <div className="card-dense bg-info/10 border border-info-200">
           <p className="text-sm text-info-700">Total hours</p>

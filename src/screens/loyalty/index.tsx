@@ -7,6 +7,7 @@ import {LoyaltyProgramPanel} from "@/components/loyalty/program.tsx";
 import {LoyaltyGroupsPanel} from "@/components/loyalty/groups.tsx";
 import {LoyaltyCampaignsPanel} from "@/components/loyalty/campaigns.tsx";
 import {LoyaltyFeedbackPanel} from "@/components/loyalty/feedback.tsx";
+import {ReservationsList} from "@/components/reservations/list.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
@@ -20,6 +21,7 @@ export const LOYALTY_TAB_MODULES: Record<string, string> = {
   groups: "loyalty.groups",
   campaigns: "loyalty.campaigns",
   feedback: "loyalty.feedback",
+  reservations: "loyalty.reservations",
 };
 
 export const LoyaltyScreen = () => {
@@ -34,6 +36,7 @@ export const LoyaltyScreen = () => {
     groups: {component: <LoyaltyGroupsPanel/>, title: t("tabs.groups")},
     campaigns: {component: <LoyaltyCampaignsPanel/>, title: t("tabs.campaigns")},
     feedback: {component: <LoyaltyFeedbackPanel/>, title: t("tabs.feedback")},
+    reservations: {component: <ReservationsList/>, title: t("tabs.reservations")},
   }, LOYALTY_TAB_MODULES), [t]);
 
   const selectedKey = firstPageKey(pages, page);

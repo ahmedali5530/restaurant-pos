@@ -156,6 +156,7 @@ export const SECTION_DEFS: Record<SectionId, SectionDef> = {
       groups: {module: 'loyalty.groups'},
       campaigns: {module: 'loyalty.campaigns'},
       feedback: {module: 'loyalty.feedback'},
+      reservations: {module: 'loyalty.reservations'},
     },
   },
 };

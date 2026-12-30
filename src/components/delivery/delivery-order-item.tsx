@@ -37,7 +37,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
   // Status colors
   const statusColors = {
     [OrderStatus.Pending]: "bg-warning-100 text-warning-700 border-warning-300",
-    [OrderStatus["In Progress"]]: "bg-primary-100 text-primary-700 border-primary-300",
+    [OrderStatus["In Progress"]]: "bg-primary-100 text-primary border-primary-300",
   };
 
   // Get delivery state display
@@ -58,7 +58,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
             ? `Rider assigned: ${delivery.rider.first_name} ${delivery.rider.last_name}`
             : 'Rider assigned',
           icon: faUser,
-          className: 'bg-primary-100 text-primary-700 border-primary-300'
+          className: 'bg-primary-100 text-primary border-primary-300'
         };
       case 'on_the_way':
         return {
@@ -146,7 +146,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
           </span>
         </div>
         <div className="text-right">
-          <p className="text-lg font-bold text-primary-700">
+          <p className="text-lg font-bold text-primary">
             {withCurrency(total)}
           </p>
         </div>

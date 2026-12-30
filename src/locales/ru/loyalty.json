@@ -5,7 +5,8 @@
     "program": "Программа",
     "groups": "Группы",
     "campaigns": "Кампании",
-    "feedback": "Отзывы"
+    "feedback": "Отзывы",
+    "reservations": "Бронирования"
   },
   "columns": {
     "name": "Имя",
@@ -19,12 +20,15 @@
   },
   "buttons": {
     "customer": "Клиент",
-    "printCard": "Печать карты"
+    "printCard": "Печать карты",
+    "smartImport": "ИИ-импорт",
+    "analytics": "Аналитика"
   },
   "forms": {
     "createCustomer": "Создать нового клиента",
     "updateCustomer": "Обновить {{name}}",
-    "marketingOptIn": "Разрешить маркетинговые сообщения"
+    "marketingOptIn": "Разрешить маркетинговые сообщения",
+    "smartImportCustomersTitle": "ИИ-импорт клиентов (CSV, Excel, PDF, изображение)"
   },
   "whatsapp": {
     "help": "Возьмите чат, чтобы ответить как сотрудник. Автоответ приостанавливается, пока диалог взят в работу.",
@@ -162,5 +166,23 @@
       "textarea": "Длинный текст",
       "yesno": "Да / Нет"
     }
+  },
+  "analytics": {
+    "action": "Аналитика",
+    "title": "Аналитика: {{name}}",
+    "empty": "Нет аналитики по этому клиенту.",
+    "orders": "Заказы",
+    "sales": "Продажи",
+    "averageTicket": "Средний чек",
+    "frequency": "Частота",
+    "per30Days": "{{count}} / 30 дней",
+    "lastVisit": "Последний визит",
+    "daysBetween": "Среднее число дней между заказами",
+    "topOrderType": "Основной тип заказа",
+    "topDish": "Топ-блюдо",
+    "orderTypes": "Типы заказов",
+    "topDishes": "Топ блюд",
+    "recentOrders": "Недавние заказы",
+    "noOrders": "Нет оплаченных заказов за этот период."
   }
 }

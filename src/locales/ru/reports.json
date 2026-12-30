@@ -88,7 +88,8 @@
     "laborTrend": "Тренд персонала",
     "laborForecast": "Прогноз персонала",
     "laborDashboard": "Панель персонала",
-    "purchaseOrder": "Заказ на закупку"
+    "purchaseOrder": "Заказ на закупку",
+    "customerAnalytics": "Аналитика клиентов"
   },
   "titles": {
     "aiReport": "ИИ-отчёт",
@@ -160,7 +161,8 @@
     "laborTrend": "Тренд персонала",
     "laborForecast": "Прогноз персонала",
     "laborDashboard": "Панель персонала",
-    "purchaseOrder": "Отчёт по заказам на закупку"
+    "purchaseOrder": "Отчёт по заказам на закупку",
+    "customerAnalytics": "Аналитика клиентов"
   },
   "weekdays": {
     "1": "Пн",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "По филиалам",
     "taxPercent": "Процент налога",
     "paymentTypes": "Типы оплаты",
-    "allLocations": "Все локации"
+    "allLocations": "Все локации",
+    "customerSearch": "Клиент",
+    "customerSearchPlaceholder": "Имя, телефон или карта"
   },
   "datePresets": {
     "today": "Сегодня",
@@ -301,7 +305,8 @@
     "sessions": "Загрузка сессий...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "Загрузка отчёта по скидкам…",
-    "purchaseOrder": "Загрузка отчёта по заказам на закупку…"
+    "purchaseOrder": "Загрузка отчёта по заказам на закупку…",
+    "customerAnalytics": "Загрузка аналитики клиентов…"
   },
   "errors": {
     "unableToLoad": "Не удалось загрузить отчёт",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Клиент",
+    "phone": "Телефон"
   },
   "labels": {
     "modifiers": "Модификаторы",
@@ -863,5 +870,19 @@
     "downloadCsv": "Скачать CSV",
     "collapse": "Свернуть",
     "expand": "Развернуть"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Клиенты с заказами",
+    "linkedOrders": "Связанные заказы",
+    "linkedSales": "Связанные продажи",
+    "unattached": "Заказы без клиента",
+    "relatedReports": "Продажи по типу заказа остаются в сводке продаж. Самые продаваемые блюда ресторана остаются в сводке товарного микса.",
+    "orders": "Заказы",
+    "frequency": "Частота",
+    "sales": "Продажи",
+    "averageTicket": "Средний чек",
+    "lastOrder": "Последний заказ",
+    "topDish": "Топ-блюдо",
+    "per30Days": "{{count}} / 30 дней"
   }
 }

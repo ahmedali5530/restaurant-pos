@@ -21,6 +21,7 @@ import {
 import {
   isDishRecipeCatalogPrompt,
   isDishRecipePrompt,
+  isUnsoldProductsPrompt,
   resolveDishRecipeCatalogOptionsFromPrompt,
   resolveDishRecipeQueryFromPrompt,
   resolveUnsoldProductsDateRange,

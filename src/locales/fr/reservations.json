@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Réservations"
+  },
+  "columns": {
+    "when": "Quand",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "party": "Couverts",
+    "table": "Table",
+    "status": "Statut",
+    "source": "Source",
+    "actions": "Actions"
+  },
+  "buttons": {
+    "reservation": "Réservation"
+  },
+  "status": {
+    "pending": "En attente",
+    "confirmed": "Confirmée",
+    "seated": "Installée",
+    "cancelled": "Annulée",
+    "no_show": "Absent"
+  },
+  "source": {
+    "staff": "Personnel",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "seat": "Marquer installée",
+    "noShow": "Marquer absent"
+  },
+  "form": {
+    "create": "Créer une réservation",
+    "update": "Mettre à jour {{name}}",
+    "duration": "Durée (minutes)",
+    "customer": "Client",
+    "customerPlaceholder": "Client facultatif",
+    "tablePlaceholder": "Attribuer la table plus tard",
+    "notes": "Notes",
+    "whenRequired": "Choisissez une date et une heure",
+    "overlap": "Cette table a déjà une réservation sur ce créneau",
+    "saveFailed": "Impossible d’enregistrer la réservation"
+  }
+}

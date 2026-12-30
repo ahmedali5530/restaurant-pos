@@ -88,7 +88,8 @@
     "laborTrend": "Tendencia de mano de obra",
     "laborForecast": "Pronóstico de mano de obra",
     "laborDashboard": "Panel de mano de obra",
-    "purchaseOrder": "Orden de compra"
+    "purchaseOrder": "Orden de compra",
+    "customerAnalytics": "Analítica de clientes"
   },
   "titles": {
     "aiReport": "Informe de IA",
@@ -160,7 +161,8 @@
     "laborTrend": "Tendencia de mano de obra",
     "laborForecast": "Pronóstico de mano de obra",
     "laborDashboard": "Panel de mano de obra",
-    "purchaseOrder": "Informe de orden de compra"
+    "purchaseOrder": "Informe de orden de compra",
+    "customerAnalytics": "Analítica de clientes"
   },
   "weekdays": {
     "1": "Lun",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "Por sucursal",
     "taxPercent": "Porcentaje de impuesto",
     "paymentTypes": "Tipos de pago",
-    "allLocations": "Todas las ubicaciones"
+    "allLocations": "Todas las ubicaciones",
+    "customerSearch": "Cliente",
+    "customerSearchPlaceholder": "Nombre, teléfono o tarjeta"
   },
   "datePresets": {
     "today": "Hoy",
@@ -301,7 +305,8 @@
     "sessions": "Cargando sesiones...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "Cargando informe de descuentos…",
-    "purchaseOrder": "Cargando informe de orden de compra…"
+    "purchaseOrder": "Cargando informe de orden de compra…",
+    "customerAnalytics": "Cargando analítica de clientes…"
   },
   "errors": {
     "unableToLoad": "No se pudo cargar el informe",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Cliente",
+    "phone": "Teléfono"
   },
   "labels": {
     "modifiers": "Modificadores",
@@ -863,5 +870,19 @@
     "downloadCsv": "Descargar CSV",
     "collapse": "Contraer",
     "expand": "Expandir"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Clientes vinculados",
+    "linkedOrders": "Pedidos vinculados",
+    "linkedSales": "Ventas vinculadas",
+    "unattached": "Pedidos sin cliente",
+    "relatedReports": "Las ventas por tipo de pedido siguen en Resumen de ventas. Los platos más vendidos del restaurante siguen en Resumen de mix de productos.",
+    "orders": "Pedidos",
+    "frequency": "Frecuencia",
+    "sales": "Ventas",
+    "averageTicket": "Ticket medio",
+    "lastOrder": "Último pedido",
+    "topDish": "Plato principal",
+    "per30Days": "{{count}} / 30 días"
   }
 }

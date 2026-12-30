@@ -8,6 +8,24 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-30',
+    title: 'Customer analytics',
+    items: [
+      'Reports → Sales → Customer Analytics ranks guests by paid visits, spend, last order, frequency, and top dish.',
+      'Loyalty → Customers has an Analytics action that opens that guest’s order types, top dishes, and recent orders.',
+      'AI Report and Kashif answer customer frequency, sales by order type, and top dishes from live paid orders.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Customer import, reservations, and WhatsApp bookings',
+    items: [
+      'Loyalty → Customers can import and export guests. Points stay on the ledger and are not overwritten by a file.',
+      'Loyalty → Reservations lists table bookings. Staff can confirm, cancel, seat, or mark a no-show, and assign a table later.',
+      'WhatsApp POINTS replies with the loyalty balance. RESERVE asks for party size and time, then leaves a pending booking for staff.',
+    ],
+  },
+  {
+    date: '2026-12-30',
     title: 'Loyalty groups, campaigns, and feedback detail',
     items: [
       'Loyalty group forms can add and remove members, not just name the group.',
