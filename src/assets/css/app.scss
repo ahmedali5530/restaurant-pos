@@ -82,18 +82,19 @@ html[data-app-toolbar='1'] {
 }
 
 @font-face {
-  font-family: "Poppins";
-  src: url("../fonts/Poppins-Regular.ttf");
+  font-family: "Manrope";
+  src: url("../fonts/Manrope-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: "Quicksand";
-  src: url("../fonts/Quicksand-Bold.ttf");
-}
-
-@font-face {
-  font-family: "Urbanist";
-  src: url("../fonts/Urbanist-SemiBold.ttf");
+  font-family: "Inter";
+  src: url("../fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -113,7 +114,8 @@ input,
 optgroup,
 select,
 textarea {
-  font-family: "Urbanist", sans-serif;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
 }
 
 .form-label {
@@ -136,7 +138,7 @@ textarea {
 
 
 .digital {
-  font-family: "Orbitron", "Poppins", "sans-serif";
+  font-family: "Orbitron", "sans-serif";
 }
 
 a {
@@ -147,7 +149,8 @@ a {
   text-decoration: underline;
 }
 h1, h2, h3, h4, h5, h6, .title, .card-title, th{
-  font-family: "Quicksand", sans-serif;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
   @apply text-foreground;
 }
 
@@ -196,7 +199,7 @@ h1, h2, h3, h4, h5, h6, .title, .card-title, th{
     vertical-align: middle;
   }
   th{
-    font-weight: 500;
+    font-weight: 600;
   }
   th, td{
     border-collapse: collapse;
@@ -259,6 +262,8 @@ h1, h2, h3, h4, h5, h6, .title, .card-title, th{
   --font-size: 14px;
   --padding: 0.5rem 0.75rem;
   --height: 40px;
+
+  font-family: "Manrope", sans-serif;
 
   @apply inline-flex justify-center items-center px-3 py-2 align-middle h-[40px]
   active:shadow-none bg-surface-elevated uppercase font-bold border-2;
@@ -489,7 +494,7 @@ select.input{
 
 .app-ant-picker .ant-picker-input > input {
   @apply text-muted;
-  font-family: "Urbanist", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .app-ant-picker .ant-picker-separator,

@@ -1,6 +1,22 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  font-family: Urbanist, system-ui, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 400;
   background: #f5f5f5;
   color: #404040;
 }
@@ -19,7 +35,7 @@ body { margin: 0; }
   box-shadow: 0 8px 24px rgb(0 0 0 / 6%);
 }
 .fb-card h1 {
-  font-family: Quicksand, sans-serif;
+  font-family: Manrope, sans-serif;
   font-size: 1.35rem;
   margin: 0 0 8px;
 }

@@ -16,20 +16,20 @@ colors:
   warning: "rgb(255 165 20)"
 typography:
   body:
-    fontFamily: "Urbanist, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.25
   title:
-    fontFamily: "Quicksand, sans-serif"
+    fontFamily: "Manrope, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 600
   label:
-    fontFamily: "Urbanist, sans-serif"
+    fontFamily: "Inter, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
   digital:
-    fontFamily: "Orbitron, Poppins, sans-serif"
+    fontFamily: "Orbitron, sans-serif"
 rounded:
   lg: "8px"
   xl: "12px"
@@ -67,7 +67,7 @@ components:
 <!-- impeccable:design-map -->
 Name: POSR
 Colors: primary: primary rgb(0 70 254); neutral: canvas rgb(212 212 212); status: success rgb(61 229 103); primary: primary-fg rgb(255 255 255); neutral: surface rgb(250 250 250) (+7 more in the sidecar)
-Fonts: Urbanist (body, label); Quicksand (title); Orbitron (digital)
+Fonts: Inter (body, label); Manrope (title); Orbitron (digital)
 Icons: Phosphor regular (`@phosphor-icons/react`)
 Type sizes: body 14px, title 1.125rem, label 0.875rem
 Spacing: sm 8px, md 12px, lg 20px
