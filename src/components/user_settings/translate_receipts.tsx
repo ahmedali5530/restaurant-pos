@@ -76,7 +76,7 @@ export const TranslateReceiptsSettingsCard = () => {
   }, [settings, reset]);
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-translate-receipts">
+    <div className="card" data-testid="settings-card-translate-receipts">
       <h2 className="text-xl font-semibold mb-1">{t("settings:translateReceipts.title")}</h2>
       <p className="text-sm text-muted mb-5">
         {t("settings:translateReceipts.description")}

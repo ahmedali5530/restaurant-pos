@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T06:50:00.000Z",
+  "title": "Design System: POSR",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "rgb(212 212 212)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#e5e5e5",
+          "#f5f5f5"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "rgb(250 250 250)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#f5f5f5",
+          "#fafafa"
+        ]
+      },
+      "surface-elevated": {
+        "role": "neutral",
+        "displayName": "Surface elevated",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#f5f5f5",
+          "#ffffff"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "canonical": "rgb(64 64 64)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#f5f5f5"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "rgb(82 82 82)",
+        "tonalRamp": [
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#f5f5f5"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "rgb(229 229 229)",
+        "tonalRamp": [
+          "#171717",
+          "#404040",
+          "#525252",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#e5e5e5",
+          "#fafafa"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "canonical": "rgb(0 70 254)",
+        "tonalRamp": [
+          "#001379",
+          "#001C93",
+          "#0027B6",
+          "#0035DA",
+          "#0046FE",
+          "#3F79FE",
+          "#98BDFE",
+          "#CBDFFE"
+        ]
+      },
+      "primary-fg": {
+        "role": "primary",
+        "displayName": "Primary foreground",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "#171717",
+          "#404040",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#e5e5e5",
+          "#f5f5f5",
+          "#ffffff"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "rgb(61 229 103)",
+        "tonalRamp": [
+          "#0B6D4A",
+          "#138450",
+          "#1EA45A",
+          "#2CC461",
+          "#3DE567",
+          "#6BEF7F",
+          "#B5FCB2",
+          "#DDFDD8"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "rgb(244 58 48)",
+        "tonalRamp": [
+          "#750927",
+          "#8D0F28",
+          "#AF1829",
+          "#D12328",
+          "#F43A30",
+          "#F87662",
+          "#FDC4AC",
+          "#FEE5D5"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Info",
+        "canonical": "rgb(48 198 232)",
+        "tonalRamp": [
+          "#093D6F",
+          "#0F5586",
+          "#1877A7",
+          "#239CC7",
+          "#30C6E8",
+          "#61E1F1",
+          "#ACFCF9",
+          "#D5FDF9"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "rgb(255 165 20)",
+        "tonalRamp": [
+          "#7A3A03",
+          "#934D06",
+          "#B7670A",
+          "#DB840E",
+          "#FFA514",
+          "#FFC24E",
+          "#FFE6A1",
+          "#FFF4D0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Screens, tables, and controls."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and page titles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stacked field labels."
+      },
+      "digital": {
+        "displayName": "Digital",
+        "purpose": "Numeric readouts only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06)",
+        "purpose": "Resting cards on surface-elevated."
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion-fast",
+        "value": "120ms",
+        "purpose": "Hover, press, tooltip, dropdown."
+      },
+      {
+        "name": "motion-base",
+        "value": "160ms",
+        "purpose": "Modal, confirm, catalog prompt."
+      },
+      {
+        "name": "motion-panel",
+        "value": "180ms",
+        "purpose": "Sidebar flyout and inbox drawer."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Enter."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Exit."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default POS action. Outlined primary until pressed or filled.",
+      "html": "<button class=\"ds-btn-primary\">SAVE</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:8px 12px; border:2px solid rgb(0 70 254); border-radius:8px; background:rgb(255 255 255); color:rgb(0 70 254); font:700 14px/1 Urbanist,sans-serif; text-transform:uppercase; } .ds-btn-primary:hover { background:rgb(0 70 254 / 0.1); } .ds-btn-primary:active { background:rgb(0 70 254); color:rgb(255 255 255); transform:scale(0.9); }"
+    },
+    {
+      "name": "Filled Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-filled",
+      "description": "Filled primary for the main confirm action.",
+      "html": "<button class=\"ds-btn-primary-filled\">PAY</button>",
+      "css": ".ds-btn-primary-filled { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:8px 12px; border:2px solid rgb(0 70 254); border-radius:8px; background:rgb(0 70 254); color:rgb(255 255 255); font:700 14px/1 Urbanist,sans-serif; text-transform:uppercase; } .ds-btn-primary-filled:active { transform:scale(0.9); }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Built-in text field with stacked label.",
+      "html": "<label class=\"ds-label\">Name</label><input class=\"ds-input\" value=\"Kitchen\" />",
+      "css": ".ds-label { display:block; margin-bottom:4px; color:rgb(64 64 64); font:500 14px/1.25 Urbanist,sans-serif; } .ds-input { display:block; width:100%; height:40px; padding:8px 12px; border:2px solid rgb(229 229 229); border-radius:8px; background:rgb(255 255 255); color:rgb(82 82 82); font:400 14px/1.25 Urbanist,sans-serif; } .ds-input:focus { outline:none; border-color:rgb(0 70 254); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Settings and section page card.",
+      "html": "<section class=\"ds-card\"><h1 class=\"ds-card-title\">Printers</h1><p>Manage receipt and kitchen printers.</p></section>",
+      "css": ".ds-card { background:rgb(255 255 255); border-radius:8px; padding:20px; box-shadow:0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06); color:rgb(64 64 64); font:400 14px/1.4 Urbanist,sans-serif; } .ds-card-title { margin:0 0 16px; font:600 18px/1.2 Quicksand,sans-serif; }"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "custom",
+      "description": "40px checkbox with primary checked fill.",
+      "html": "<label class=\"ds-check\"><input class=\"ds-checkbox\" type=\"checkbox\" checked /> Active</label>",
+      "css": ".ds-check { display:inline-flex; align-items:center; gap:8px; color:rgb(64 64 64); font:500 14px/1 Urbanist,sans-serif; } .ds-checkbox { appearance:none; width:40px; height:40px; border:none; border-radius:12px; background:rgb(0 70 254); box-shadow:0 0 0 2px rgb(0 70 254); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Service Counter",
+    "overview": "Restaurant POS used all day on desktop, tablet, and phone. Screens are operational: menu, cart, kitchen, payment, orders, inventory, reports, settings, self-order. Motion exists to show what opened, closed, or changed. High-frequency till actions stay fast.",
+    "keyCharacteristics": [
+      "Semantic tokens and brand presets, never one-off hex in components",
+      "Urbanist for body and controls, Quicksand for headings",
+      "40px controls, 8px radius, shared overlay chrome"
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Token Rule.",
+        "body": "Components use `canvas`, `surface`, `surface-elevated`, `foreground`, `muted`, `border`, `primary`, `success`, `danger`, `info`, and `warning`. They do not hard-code hex.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep brand presets, semantic tokens, built-in inputs, and every locale.",
+      "Do use `rounded-lg`, 40px controls, and shared overlay chrome."
+    ],
+    "donts": [
+      "Don't invent a new palette, font pairing, or marketing layout.",
+      "Don't replace React Aria or React Select, or add Framer Motion."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ab00bdf1218360a20060f04d2996c345cb59d601ab6a472251734ecba37e59eb"
+  }
+}

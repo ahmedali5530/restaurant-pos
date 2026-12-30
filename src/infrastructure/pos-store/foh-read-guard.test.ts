@@ -99,7 +99,7 @@ const ALLOWLIST: Array<{ file: string; pattern: RegExp; reason: string }> = [
   {
     file: 'providers/delivery-orders.provider.tsx',
     pattern: /\bdb\.live\s*\(/,
-    reason: 'Surreal live is sync-wake only; list data comes from PosStore',
+    reason: 'Surreal live wakes sync + online Dexie ingest for remote delivery creates; list still reads PosStore',
   },
   {
     file: 'screens/order-display.tsx',

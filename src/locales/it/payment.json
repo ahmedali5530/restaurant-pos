@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Preconto già stampato",
     "alreadyClosed": "Questo ordine è già chiuso.",
     "notOwner": "Questo ordine è gestito da un altro terminale.",
-    "notOrderUser": "Questo ordine aperto appartiene a un altro utente"
+    "notOrderUser": "Questo ordine aperto appartiene a un altro utente",
+    "pointsNeedCustomer": "Collega un cliente prima di riscattare i punti",
+    "pointsInsufficient": "Questo cliente non ha abbastanza punti",
+    "pointsMin": "Riscatta almeno {{count}} punti"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remoto)",

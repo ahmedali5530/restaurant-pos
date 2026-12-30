@@ -21,14 +21,13 @@ import { Switch } from "@/components/common/input/switch.tsx";
 import {useTranslation} from 'react-i18next';
 import i18n from '@/lib/i18n.ts';
 import { StringRecordId } from "surrealdb";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FloorForm } from "@/components/settings/floors/floor.form.tsx";
 import { CategoryForm } from "@/components/settings/categories/category.form.tsx";
 import { OrderTypeForm } from "@/components/settings/order_types/order_type.form.tsx";
 import { PaymentTypeForm } from "@/components/settings/payment_types/payment_type.form.tsx";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
+import { Plus } from "@phosphor-icons/react";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -248,7 +247,7 @@ export const TableForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.floor')}</label>
+              <label className="form-label" htmlFor="">{t('columns.floor')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -266,7 +265,7 @@ export const TableForm = ({
               />
               <InputError error={errors?.floor?.message} />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setFloorModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setFloorModal(true)}><Plus /></IconTooltipButton>
           </div>
 
           <div className="flex gap-3 mb-3">
@@ -288,7 +287,7 @@ export const TableForm = ({
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.categories')}</label>
+              <label className="form-label" htmlFor="">{t('columns.categories')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -306,11 +305,11 @@ export const TableForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}><Plus /></IconTooltipButton>
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.orderTypes')}</label>
+              <label className="form-label" htmlFor="">{t('columns.orderTypes')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -328,11 +327,11 @@ export const TableForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><Plus /></IconTooltipButton>
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.paymentTypes')}</label>
+              <label className="form-label" htmlFor="">{t('columns.paymentTypes')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -350,7 +349,7 @@ export const TableForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><Plus /></IconTooltipButton>
           </div>
 
           <div>

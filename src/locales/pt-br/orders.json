@@ -19,7 +19,9 @@
     "saved": "Cliente salvo",
     "saveFailed": "Não foi possível salvar o cliente",
     "attachFailed": "Não foi possível vincular o cliente a este pedido",
-    "removeFailed": "Não foi possível remover o cliente deste pedido"
+    "removeFailed": "Não foi possível remover o cliente deste pedido",
+    "email": "E-mail",
+    "empty": "Ainda não há clientes cadastrados"
   },
   "filters": {
     "status": "Selecionar status do pedido",

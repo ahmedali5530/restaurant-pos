@@ -7,10 +7,10 @@ import {EmployeePayProfile} from "@/api/model/employee_pay_profile.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {PayProfileForm} from "@/components/hr/pay_profiles/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {withCurrency} from "@/lib/utils.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const HrPayProfiles = () => {
   const {t} = useTranslation("hr");
@@ -59,7 +59,7 @@ export const HrPayProfiles = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -73,7 +73,7 @@ export const HrPayProfiles = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="pay-profile-create" variant="primary" data-testid="hr-add-pay-profiles" onClick={() => { setData(undefined); setFormModal(true); }} icon={faPlus}>
+          <Button key="pay-profile-create" variant="primary" data-testid="hr-add-pay-profiles" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
             {t("buttons.payProfile")}
           </Button>,
         ]}

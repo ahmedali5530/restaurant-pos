@@ -20,8 +20,8 @@ import {
 } from "@/lib/modifier-groups.ts";
 import { toRecordId } from "@/lib/utils.ts";
 import { useTranslation } from "react-i18next";
-import { faPencil } from "@fortawesome/free-solid-svg-icons";
 import ScrollContainer from "react-indiana-drag-scroll";
+import { PencilSimple } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -369,7 +369,7 @@ export const MenuItemModifierOverridesEditor = ({
                                     variant={customized ? "warning" : "secondary"}
                                     flat
                                     filled
-                                    icon={faPencil}
+                                    icon={PencilSimple}
                                     onClick={() => openNestedEditor(mod, groupId, groupName)}
                                   >
                                     {t("forms.nestedModifierPrices", { name: groupName })}

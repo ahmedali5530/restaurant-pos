@@ -14,6 +14,7 @@ const cors = require('cors');
 const authRoutes = require('./src/auth.routes');
 const syncRoutes = require('./src/sync.routes');
 const selfOrderRoutes = require('./src/self-order/routes');
+const feedbackRoutes = require('./src/feedback/routes');
 const customerDisplayRoutes = require('./src/customer-display.routes');
 const { router: backupRoutes } = require('./src/backup.routes');
 const licenseRoutes = require('./src/license/routes');
@@ -23,6 +24,7 @@ const { attachRpcRelay } = require('./src/ws-relay');
 const { getClient, initSurrealClient } = require('./src/surreal-client');
 const { verifySession, extractBearer, _revocationStore } = require('./src/jwt');
 const auditLog = require('./src/audit-log');
+const { createHttpRateLimit } = require('./src/http-rate-limit');
 
 const app = express();
 const PORT = Number(process.env.GATEWAY_PORT || 3142);
@@ -86,6 +88,7 @@ app.use(
 );
 
 app.use(express.json({ limit: '256kb' }));
+app.use(createHttpRateLimit({ limit: 1200 }));
 
 app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'posr-gateway' });
@@ -94,6 +97,7 @@ app.get('/health', (_req, res) => {
 app.use('/auth', authRoutes);
 app.use('/sync', syncRoutes);
 app.use('/self-order', selfOrderRoutes);
+app.use('/feedback', feedbackRoutes);
 // Distinct from the SPA route /customer-display so nginx/vite can proxy safely.
 app.use('/customer-display-api', customerDisplayRoutes);
 app.use('/backup', backupRoutes);
@@ -175,23 +179,34 @@ app.post('/alerts/:id/acknowledge', async (req, res) => {
 
     const { getClient } = require('./src/surreal-client');
     const client = await getClient();
-    const alertId = String(req.params.id || '').trim();
+    const rawAlertId = String(req.params.id || '').trim();
+    const alertId = rawAlertId.includes(':') ? rawAlertId.slice(rawAlertId.lastIndexOf(':') + 1) : rawAlertId;
     if (!alertId) {
       return res.status(400).json({ ok: false, error: 'Alert id is required' });
     }
 
-    await client.query(
+    const updated = await client.query(
       `UPDATE type::record('security_alerts', $id) MERGE {
          status: 'acknowledged',
          acknowledged_by: $actor,
          acknowledged_at: time::now(),
          resolution_notes: $notes,
-       };`,
+       } RETURN AFTER;`,
       {
         id: alertId,
         actor: payload.sub,
         notes: req.body?.resolutionNotes || null,
       }
+    );
+    const updatedRows = Array.isArray(updated?.[0]) ? updated[0] : (Array.isArray(updated) ? updated : []);
+    if (!updatedRows.length) {
+      return res.status(404).json({ ok: false, error: 'Alert not found' });
+    }
+
+    await client.query(
+      `UPDATE user_notification SET read_at = time::now()
+       WHERE security_alert = $alert AND read_at = none`,
+      { alert: alertId },
     );
 
     return res.json({ ok: true, id: alertId, status: 'acknowledged' });

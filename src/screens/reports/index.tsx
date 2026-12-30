@@ -1,10 +1,7 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {ReactNode, useMemo, useState} from "react";
 import { useTranslation } from 'react-i18next';
 import {SalesWeeklyFilter} from "@/components/reports/filters/sales.weekly.filter.tsx";
 import {ProductMixWeeklyReportFilter} from "@/components/reports/filters/product.mix.weekly.filter.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCheckCircle, faChevronRight} from "@fortawesome/free-solid-svg-icons";
 import {AuditFilter} from "@/components/reports/filters/audit.filter.tsx";
 import {CashClosingFilter} from "@/components/reports/filters/cash.closing.filter.tsx";
 import {DiscountsFilter} from "@/components/reports/filters/discounts.filter.tsx";
@@ -12,6 +9,7 @@ import {SalesHourlyLabourFilter} from "@/components/reports/filters/sales.hourly
 import {SalesHourlyLabourWeeklyFilter} from "@/components/reports/filters/sales.hourly.labour.weekly.filter.tsx";
 import {SalesServerFilter} from "@/components/reports/filters/sales.server.filter.tsx";
 import {SalesSummaryFilter} from "@/components/reports/filters/sales.summary.filter.tsx";
+import {CustomerAnalyticsFilter} from "@/components/reports/filters/customer.analytics.filter.tsx";
 import {ProductMixSummaryFilter} from "@/components/reports/filters/product.mix.summary.filter.tsx";
 import {ProductHourlyFilter} from "@/components/reports/filters/product.hourly.filter.tsx";
 import {ProductListFilter} from "@/components/reports/filters/product.list.filter.tsx";
@@ -56,6 +54,7 @@ import {LaborScheduledVsActualFilter} from "@/components/reports/filters/labor.s
 import {LaborScheduleRosterFilter} from "@/components/reports/filters/labor.schedule.roster.filter.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {isBuildModuleEnabled} from "@/lib/build-modules.ts";
+import { CaretRight, CheckCircle } from "@phosphor-icons/react";
 
 type ReportEntry = {
   filter: ReactNode;
@@ -79,6 +78,7 @@ const REPORT_PERMISSION_MODULES: Record<string, string> = {
   salesHourlyLabourWeekly: 'reports.sales_hourly_labour_weekly',
   serverSales: 'reports.server_sales',
   salesSummary: 'reports.sales_summary',
+  customerAnalytics: 'reports.customer_analytics',
   salesSummary2: 'reports.sales_summary_2',
   salesWeekly: 'reports.sales_weekly',
   tips: 'reports.tips',
@@ -160,6 +160,7 @@ export const Reports = () => {
           { reportKey: 'salesHourlyLabourWeekly', filter: <SalesHourlyLabourWeeklyFilter /> },
           { reportKey: 'serverSales', filter: <SalesServerFilter /> },
           { reportKey: 'salesSummary', filter: <SalesSummaryFilter /> },
+          { reportKey: 'customerAnalytics', filter: <CustomerAnalyticsFilter /> },
           { reportKey: 'salesSummary2', filter: <SalesSummary2Filter /> },
           { reportKey: 'salesWeekly', filter: <SalesWeeklyFilter /> },
           { reportKey: 'tips', filter: <TipsFilter /> },
@@ -258,17 +259,17 @@ export const Reports = () => {
     subReports.find((r) => r.reportKey === selectedReportKey)?.label ?? '';
 
   return (
-    <Layout containerClassName="p-5">
+    <>
       <DocumentTitle parts={[tNav('sidebar.reports')]} />
       <div className="grid grid-cols-9 gap-5" data-testid="reports-page">
         <div className="col-span-2">
-          <div className="bg-surface-elevated shadow py-5 rounded-lg" data-testid="reports-categories">
-            <h1 className="text-xl text-muted px-5">{t('page.title')}</h1>
-            <div className="py-5">
+          <div className="card" data-testid="reports-categories">
+            <h2 className="text-xl font-semibold mb-5">{t('page.title')}</h2>
+            <div>
               <ul>
                 {reportCategories.map((category) => (
                   <li
-                    className="border-b py-2 px-5 flex justify-between cursor-pointer hover:bg-surface dark:hover:bg-neutral-700 items-center"
+                    className="border-b py-2 flex justify-between cursor-pointer hover:bg-surface dark:hover:bg-neutral-700 items-center"
                     data-testid={`reports-category-${category.id}`}
                     onClick={() => {
                       setSelectedCategoryId(category.id);
@@ -280,7 +281,7 @@ export const Reports = () => {
                   >
                     {category.title}
                     {selectedCategoryId === category.id && (
-                      <FontAwesomeIcon icon={faCheckCircle} className="text-success-700" size="lg" />
+                      <CheckCircle size={20} className="text-success-700" />
                     )}
                   </li>
                 ))}
@@ -289,13 +290,13 @@ export const Reports = () => {
           </div>
         </div>
         <div className="col-span-2">
-          <div className="bg-surface-elevated shadow py-5 rounded-lg" data-testid="reports-subreports">
-            <h1 className="text-xl text-muted px-5">{t('page.subReports')}</h1>
-            <div className="py-5">
+          <div className="card" data-testid="reports-subreports">
+            <h2 className="text-xl font-semibold mb-5">{t('page.subReports')}</h2>
+            <div>
               <ul>
                 {subReports.map((entry) => (
                   <li
-                    className="border-b py-2 px-5 flex justify-between cursor-pointer hover:bg-surface dark:hover:bg-neutral-700 items-center"
+                    className="border-b py-2 flex justify-between cursor-pointer hover:bg-surface dark:hover:bg-neutral-700 items-center"
                     data-testid={`reports-report-${entry.reportKey}`}
                     onClick={() => {
                       protectAction(() => {
@@ -310,7 +311,7 @@ export const Reports = () => {
                   >
                     {entry.label}
                     {selectedReportKey === entry.reportKey && (
-                      <FontAwesomeIcon icon={faCheckCircle} className="text-success-700" size="lg" />
+                      <CheckCircle size={20} className="text-success-700" />
                     )}
                   </li>
                 ))}
@@ -319,19 +320,19 @@ export const Reports = () => {
           </div>
         </div>
         <div className="col-span-5">
-          <div className="bg-surface-elevated shadow p-5 rounded-lg" data-testid="reports-filters">
-            <h1 className="text-xl">
+          <div className="card" data-testid="reports-filters">
+            <h2 className="text-xl font-semibold mb-5">
               {selectedCategoryId && selectedReportKey ? (
-                <span className="text-muted">{selectedCategoryTitle} <FontAwesomeIcon icon={faChevronRight} size="xs" /> {selectedReportLabel}</span>
+                <span>{selectedCategoryTitle} <CaretRight size={12} /> {selectedReportLabel}</span>
               ) : t('page.reportFilters')}
-            </h1>
-            <div className="py-5">
+            </h2>
+            <div>
               {filter && filter}
             </div>
           </div>
         </div>
       </div>
 
-    </Layout>
+    </>
   );
 }

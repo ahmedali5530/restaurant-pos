@@ -1,4 +1,3 @@
-import { Layout } from '@/screens/partials/layout.tsx';
 import { Order as OrderModel, OrderStatus } from '@/api/model/order.ts';
 import { OrderItemKitchen } from '@/api/model/order_item_kitchen.ts';
 import { Tables } from '@/api/db/tables.ts';
@@ -20,11 +19,12 @@ import {
 import { OrderTile } from '@/components/order-display/order-tile.tsx';
 import { OrderReadyCelebration } from '@/components/order-display/order-ready-celebration.tsx';
 import { useOrderReadyAnnouncements } from '@/hooks/useOrderReadyAnnouncements.ts';
-import { faBars } from '@fortawesome/free-solid-svg-icons';
 import { DocumentTitle } from '@/components/common/document-title.tsx';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
 import { terminalSyncService } from '@/infrastructure/sync/sync-service.ts';
 import { useDatabase } from '@/hooks/useDatabase.ts';
+import { useLayoutChrome } from '@/screens/partials/layout.tsx';
+import { List } from "@phosphor-icons/react";
 
 export const OrderDisplayScreen = () => {
   const { t } = useTranslation(['order-display', 'orders']);
@@ -37,7 +37,7 @@ export const OrderDisplayScreen = () => {
   const [kitchenRowsByOrderItemId, setKitchenRowsByOrderItemId] = useState(
     buildKitchenRowsMap()
   );
-  const [showSidebar, setShowSidebar] = useState(false);
+  const { orderDisplaySidebar: showSidebar, setOrderDisplaySidebar: setShowSidebar } = useLayoutChrome();
   const displaySnapRef = useRef('');
   const liveOrdersRef = useRef<{ kill: () => Promise<void> } | null>(null);
   const liveKitchenRef = useRef<{ kill: () => Promise<void> } | null>(null);
@@ -165,7 +165,7 @@ export const OrderDisplayScreen = () => {
     useOrderReadyAnnouncements(ready);
 
   return (
-    <Layout showSidebar={showSidebar} overflowHidden containerClassName="overflow-hidden">
+    <>
       <DocumentTitle parts={[tNav('sidebar.orderDisplay')]} />
       {activeCelebration && (
         <OrderReadyCelebration
@@ -173,7 +173,7 @@ export const OrderDisplayScreen = () => {
           onComplete={completeCelebration}
         />
       )}
-      <div className="flex flex-col gap-3 p-3 h-full" data-testid="order-display-page">
+      <div className="flex flex-col gap-3 h-full" data-testid="order-display-page">
         <div className="h-[60px] flex-shrink-0 rounded-xl bg-surface-elevated flex items-center px-3 gap-3" data-testid="order-display-filters">
           <div className="min-w-[200px]">
             <ReactSelect
@@ -208,7 +208,7 @@ export const OrderDisplayScreen = () => {
           </div>
           <div className="flex-1 flex justify-end">
             <Button
-              icon={faBars}
+              icon={List}
               variant="neutral"
               active={showSidebar}
               onClick={() => setShowSidebar((prev) => !prev)}
@@ -255,6 +255,6 @@ export const OrderDisplayScreen = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };

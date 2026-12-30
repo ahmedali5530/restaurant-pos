@@ -1,10 +1,15 @@
 import { getPosStoreDatabase } from './db.ts';
+import { toStoreId } from './record-id.ts';
 import {
   isGhostOperationalOrder,
   preserveOrderHeaderOnMerge,
   shouldMaterializeNewOrder,
 } from './order-validity.ts';
 import type { CatalogRecord, OrderItemRecord, OrderRecord } from './types.ts';
+import {
+  isRemotePaymentTypeAvailable,
+  readPaymentGatewayStatus,
+} from '@/lib/payment/gateway-status.ts';
 
 export async function upsertCatalogRecords(
   table: string,
@@ -55,7 +60,14 @@ function byId(list: any[]): Map<string, any> {
   const map = new Map<string, any>();
   for (const item of list) {
     const id = String(item?.id ?? '');
-    if (id) map.set(id, item);
+    if (!id) continue;
+    map.set(id, item);
+    const colon = id.indexOf(':');
+    if (colon > 0) {
+      const bare = id.slice(colon + 1);
+      // Same-table maps only — heal rows written with a stripped RecordId.
+      if (bare && !map.has(bare)) map.set(bare, item);
+    }
   }
   return map;
 }
@@ -63,11 +75,10 @@ function byId(list: any[]): Map<string, any> {
 function resolveOne(value: unknown, map: Map<string, any>): any {
   if (value == null) return value;
   if (typeof value === 'object' && value !== null && 'id' in (value as object)) {
-    const obj = value as { id: unknown };
-    const key = String(obj.id);
+    const key = toStoreId(value) ?? String((value as { id: unknown }).id);
     return map.get(key) ?? value;
   }
-  const key = String(value);
+  const key = toStoreId(value) ?? String(value);
   // Prefer joined record; fall back to a minimal { id } so callers that expect
   // FETCH-shaped refs (e.g. table.floor.id) do not crash on raw record strings.
   return map.get(key) ?? { id: key };
@@ -185,8 +196,10 @@ export async function loadHydratedCatalog(): Promise<{
   const kitchens = kitchensRaw.filter(isActive);
   const taxes = taxesRaw.filter(isActive).sort(sortByPriorityName);
   const taxMap = byId(taxes);
+  const gatewayStatus = readPaymentGatewayStatus(settingsRaw);
   const payment_types = payment_typesRaw
     .filter(isActive)
+    .filter((pt) => isRemotePaymentTypeAvailable(pt, gatewayStatus))
     .map((pt) => ({ ...pt, tax: resolveOne(pt.tax, taxMap) }))
     .sort(sortByPriorityName);
   const extras = extrasRaw.filter(isActive);
@@ -481,13 +494,14 @@ export async function countCouponRedemptions(options: {
 
 export async function searchCustomers(query: string, limit = 20): Promise<any[]> {
   const db = getPosStoreDatabase();
-  const needle = String(query ?? '').trim().toLowerCase();
-  if (!needle) return [];
+  const needle = String(query ?? '').trim().toLowerCase().replace(/^loyalty:/, '');
   const rows = await db.customers.toArray();
-  return rows
+  const sorted = [...rows].sort((a, b) => String(a.name ?? '').localeCompare(String(b.name ?? '')));
+  if (!needle) return sorted.slice(0, limit);
+  return sorted
     .filter((row) => {
-      const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''}`.toLowerCase();
-      return hay.includes(needle);
+      const hay = `${row.name ?? ''} ${row.phone ?? ''} ${row.email ?? ''} ${row.address ?? ''} ${row.card_number ?? ''}`.toLowerCase();
+      return hay.includes(needle.replace(/^loyalty:/, ''));
     })
     .slice(0, limit);
 }
@@ -859,7 +873,7 @@ export async function hydrateOrders(orders: OrderRecord[]): Promise<HydratedOrde
     // used to be re-pushed into Surreal via MERGE of the full items array.
     const items = sortOrderItems(known).map((row) => ({
       ...row,
-      item: resolveOne(row.item, dishMap),
+      item: row.item == null ? row.item : resolveOne(row.item, dishMap),
       taxes: resolveMany(row.taxes ?? [], taxMap),
       // Cart matches `item.seat === state.seat`; "no seat" is `undefined`, never `null`.
       seat: row.seat ?? undefined,
@@ -1045,6 +1059,11 @@ function hasDeliveryPayload(order: OrderRecord): boolean {
   return Boolean(delivery);
 }
 
+function isWhatsappOrder(order: OrderRecord): boolean {
+  const tags = Array.isArray((order as any).tags) ? (order as any).tags : [];
+  return tags.map(String).includes('WhatsApp');
+}
+
 /** Open tableless checks (counter / quick-service sidebar). */
 export async function getOpenTablelessOrdersHydrated(): Promise<HydratedOrder[]> {
   await reconcileOrderItemLinks();
@@ -1069,7 +1088,7 @@ export async function getDeliveryOrdersHydrated(
       (order) =>
         !order.deleted_at &&
         statusSet.has(String(order.status)) &&
-        hasDeliveryPayload(order) &&
+        (hasDeliveryPayload(order) || isWhatsappOrder(order)) &&
         !isGhostOperationalOrder(order),
     )
     .toArray();
@@ -1198,12 +1217,7 @@ const ORDER_RELATION_ARRAYS = ['payments', 'order_taxes', 'order_discounts', 'ex
 const ORDER_RELATION_LINKS = ['coupon', 'customer', 'discount', 'cashier', 'discount_manager'] as const;
 
 function relationId(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === 'object' && 'id' in (value as object)) {
-    return relationId((value as { id: unknown }).id);
-  }
-  const raw = String(value);
-  return raw && raw !== '[object Object]' ? raw : null;
+  return toStoreId(value);
 }
 
 export async function applyRemoteOrderProjection(payload: {
@@ -1283,7 +1297,21 @@ export async function applyRemoteOrderProjection(payload: {
       }
       await db.orders.put(next);
     }
-    if (payload.items?.length) await db.orderItems.bulkPut(payload.items);
+    if (payload.items?.length) {
+      const incomingIds = payload.items.map((row) => toStoreId(row.id, 'order_item') ?? String(row.id));
+      const existingRows = await db.orderItems.bulkGet(incomingIds);
+      await db.orderItems.bulkPut(payload.items.map((row, index) => {
+        const existing = existingRows[index];
+        const dish = row.item ?? existing?.item;
+        const dishId = dish == null ? dish : (toStoreId(dish, 'menu_item') ?? dish);
+        return {
+          ...(existing ?? {}),
+          ...row,
+          id: incomingIds[index],
+          item: dishId,
+        } as OrderItemRecord;
+      }));
+    }
   });
 }
 

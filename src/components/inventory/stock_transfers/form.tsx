@@ -14,8 +14,6 @@ import {Button} from "@/components/common/input/button.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {StockTransfer} from "@/api/model/stock_transfer.ts";
 import {InventoryItem} from "@/api/model/inventory_item.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -41,6 +39,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 type SelectOption = {label: string; value: string} | null;
 
@@ -406,7 +405,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
         <div className="flex flex-col gap-4 mb-4">
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t("stockTransfer.fromLocation")}</label>
+              <label className="form-label">{t("stockTransfer.fromLocation")}</label>
               <Controller
                 name="fromLocation"
                 control={control}
@@ -424,7 +423,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["fromLocation", "message"])} />
             </div>
             <div className="flex-1">
-              <label>{t("stockTransfer.toLocation")}</label>
+              <label className="form-label">{t("stockTransfer.toLocation")}</label>
               <Controller
                 name="toLocation"
                 control={control}
@@ -475,7 +474,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
             <div className="mb-3">
               <Button
                 type="button"
-                icon={faPlus}
+                icon={Plus}
                 variant="primary"
                 onClick={() => append(createEmptyItem() as any)}
               >
@@ -487,7 +486,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
             {fields.map((field, index) => (
               <div className="flex gap-3 mb-3 items-end" key={field.id}>
                 <div className="flex-1">
-                  <label>{t("buttons.item")}</label>
+                  <label className="form-label">{t("buttons.item")}</label>
                   <Controller
                     name={`items.${index}.item`}
                     control={control}
@@ -542,7 +541,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
                   onClick={() => remove(index)}
                   disabled={fields.length <= 1}
                 >
-                  <FontAwesomeIcon icon={faTrash} />
+                  <Trash />
                 </IconTooltipButton>
               </div>
             ))}

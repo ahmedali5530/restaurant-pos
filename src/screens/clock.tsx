@@ -1,4 +1,3 @@
-import { Layout } from "@/screens/partials/layout.tsx";
 import { Button } from "@/components/common/input/button.tsx";
 import { useState, useEffect, useMemo } from "react";
 import { useAtom } from "jotai";
@@ -10,8 +9,6 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router";
 import { LOGIN } from "@/routes/posr.ts";
 import { Countdown } from "@/components/floor/countdown.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBriefcase, faClock, faUser, faTriangleExclamation, faThumbsUp, faClipboardCheck, faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import { TimeEntry } from "@/api/model/time_entry.ts";
 import { EmployeePerformanceNote } from "@/api/model/employee_performance_note.ts";
 import { findEmployeeByUser } from "@/lib/labor-engine/employee.resolver.ts";
@@ -26,6 +23,8 @@ import { nowSurrealDateTime, toJsDate, toLuxonDateTime } from "@/lib/datetime.ts
 import { clockOut as laborClockOut } from "@/lib/labor-engine/attendance/attendance.service.ts";
 import {useTranslation} from "react-i18next";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import { Briefcase, ClipboardText, Clock as ClockIcon, ThumbsUp, User, Warning, WarningCircle } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const formatShiftClock = (time: string) => {
   const trimmed = time.trim();
@@ -35,31 +34,31 @@ const formatShiftClock = (time: string) => {
 };
 
 const NOTE_STYLES: Record<string, {
-  icon: typeof faTriangleExclamation;
+  icon: typeof Warning;
   icon_color: string;
   container: string;
   badge: string;
 }> = {
   warning: {
-    icon: faTriangleExclamation,
+    icon: Warning,
     icon_color: 'text-warning-600 dark:text-warning-400',
     container: 'border-warning-300 bg-warning-100 dark:border-warning-700 dark:bg-warning-900/30',
     badge: 'bg-warning-200 text-warning-800 dark:bg-warning-800/60 dark:text-warning-200',
   },
   compliment: {
-    icon: faThumbsUp,
+    icon: ThumbsUp,
     icon_color: 'text-success-600 dark:text-success-400',
     container: 'border-success-300 bg-success-100 dark:border-success-700 dark:bg-success-900/30',
     badge: 'bg-success-200 text-success-800 dark:bg-success-800/60 dark:text-success-200',
   },
   incident: {
-    icon: faCircleExclamation,
+    icon: WarningCircle,
     icon_color: 'text-danger-600 dark:text-danger-400',
     container: 'border-danger-300 bg-danger-100 dark:border-danger-700 dark:bg-danger-900/30',
     badge: 'bg-danger-200 text-danger-800 dark:bg-danger-800/60 dark:text-danger-200',
   },
   review: {
-    icon: faClipboardCheck,
+    icon: ClipboardText,
     icon_color: 'text-info-600 dark:text-info-400',
     container: 'border-info-300 bg-info-100 dark:border-info-700 dark:bg-info-900/30',
     badge: 'bg-info-200 text-info-800 dark:bg-info-800/60 dark:text-info-200',
@@ -373,12 +372,12 @@ export const Clock = () => {
 
   if (isLoading) {
     return (
-      <Layout containerClassName="p-5">
+      <>
         <DocumentTitle parts={[tNav('sidebar.clock')]} />
         <div className="bg-surface-elevated shadow p-5 rounded-lg">
           <p>{t("summary:clock.loading")}</p>
         </div>
-      </Layout>
+      </>
     );
   }
 
@@ -396,7 +395,7 @@ export const Clock = () => {
     : '';
 
   return (
-    <Layout containerClassName="p-5">
+    <>
       <DocumentTitle parts={[tNav('sidebar.clock')]} />
       {/* Sale Summary Widgets */}
       <div className="bg-surface-elevated p-5 rounded-lg shadow" data-testid="clock-page">
@@ -462,7 +461,7 @@ export const Clock = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-5">
           <div className="flex items-center gap-3 shrink-0">
             <div className="p-4 rounded-full bg-warning-100 dark:bg-warning-900/40">
-              <FontAwesomeIcon icon={faClock} size="2x" className="text-warning-600 dark:text-warning-400" />
+              <ClockIcon size={32} className="text-warning-600 dark:text-warning-400" />
             </div>
             <div>
               <h1 className="text-3xl font-bold text-foreground">{t("summary:clock.title")}</h1>
@@ -472,7 +471,7 @@ export const Clock = () => {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:max-w-3xl sm:flex-row sm:flex-wrap lg:flex-nowrap">
             <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3" data-testid="clock-in-time">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-warning-100 dark:bg-warning-900/40 text-warning-700 dark:text-warning-400">
-                <FontAwesomeIcon icon={faClock} className="text-lg" />
+                <ClockIcon className="text-lg" />
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("summary:clock.clockInTime")}</p>
@@ -483,7 +482,7 @@ export const Clock = () => {
             {user && (
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3" data-testid="clock-user-card">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface dark:bg-neutral-700 text-muted">
-                  <FontAwesomeIcon icon={faUser} className="text-lg" />
+                  <User className="text-lg" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("summary:clock.signedInAs")}</p>
@@ -497,7 +496,7 @@ export const Clock = () => {
             {resolvedShift && (
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3" data-testid="clock-shift-card">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-warning-100 dark:bg-warning-900/40 text-warning-700 dark:text-warning-400">
-                  <FontAwesomeIcon icon={faBriefcase} className="text-lg" />
+                  <Briefcase className="text-lg" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("summary:clock.shift")}</p>
@@ -521,7 +520,7 @@ export const Clock = () => {
                   key={note.id}
                   className={`flex items-start gap-3 rounded-lg border p-4 ${style.container}`}
                 >
-                  <FontAwesomeIcon icon={style.icon} className={`mt-0.5 text-lg ${style.icon_color}`} />
+                  <AppIcon icon={style.icon} className={`mt-0.5 text-lg ${style.icon_color}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold text-foreground">{note.title}</p>
@@ -556,7 +555,7 @@ export const Clock = () => {
               variant="danger"
               onClick={handleClockOut}
               size="xl"
-              icon={faClock}
+              icon={ClockIcon}
               data-testid="clock-out"
             >
               {t("summary:clock.clockOut")}
@@ -564,7 +563,7 @@ export const Clock = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </>
   );
 };
 

@@ -27,7 +27,7 @@ export const ScaleBarcodeSettings = () => {
   };
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-scale-barcode">
+    <div className="card" data-testid="settings-card-scale-barcode">
       <div className="flex items-start mb-4">
         <div>
           <h2 className="text-xl font-semibold mb-1">{t("settings:scaleBarcode.title")}</h2>

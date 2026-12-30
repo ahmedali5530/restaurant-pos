@@ -8,6 +8,8 @@ const {
   isEncrypted,
   isLegacyPlaintext,
 } = require('./payment-credential.crypto');
+const { loadGatewayRuntimeConfig } = require('./gateway-settings.store');
+const { isKnownGatewayId, normalizeGatewayId } = require('./gateway-ids');
 
 function normalizeRecordId(id) {
   const text = String(id || '').trim();
@@ -58,16 +60,8 @@ function resolveGatewayConfig(paymentType) {
   return raw;
 }
 
-async function loadPaymentTypeGatewayConfig(paymentTypeId, gatewayId) {
+async function loadPaymentTypeRow(recordId) {
   const client = await getClient();
-  const recordId = normalizeRecordId(paymentTypeId);
-  const expectedGateway = String(gatewayId || '').toLowerCase();
-
-  logger.info('gateway-config', 'Loading payment type config', {
-    paymentTypeId: recordId,
-    gateway: expectedGateway,
-  });
-
   let result;
   try {
     result = await client.query(
@@ -86,7 +80,6 @@ async function loadPaymentTypeGatewayConfig(paymentTypeId, gatewayId) {
 
   const rows = Array.isArray(result) ? result[0] : result;
   const paymentType = Array.isArray(rows) ? rows[0] : rows;
-
   if (!paymentType) {
     logger.warn('gateway-config', 'Payment type not found', {
       paymentTypeId: recordId,
@@ -94,6 +87,19 @@ async function loadPaymentTypeGatewayConfig(paymentTypeId, gatewayId) {
     });
     throw new Error(`Payment type not found: ${recordId}`);
   }
+  return paymentType;
+}
+
+async function loadPaymentTypeGatewayConfig(paymentTypeId, gatewayId) {
+  const recordId = normalizeRecordId(paymentTypeId);
+  const expectedGateway = String(gatewayId || '').toLowerCase();
+
+  logger.info('gateway-config', 'Loading payment type config', {
+    paymentTypeId: recordId,
+    gateway: expectedGateway,
+  });
+
+  const paymentType = await loadPaymentTypeRow(recordId);
 
   const gateway = String(paymentType.gateway || '').toLowerCase();
   if (gateway !== expectedGateway) {
@@ -107,14 +113,29 @@ async function loadPaymentTypeGatewayConfig(paymentTypeId, gatewayId) {
     throw new Error(`Payment type ${recordId} must be Remote for ${expectedGateway}`);
   }
 
-  // SECURITY: resolve the (possibly encrypted) gateway_config transparently.
-  // Drivers never see the ciphertext — they receive a plain config object.
-  const gatewayConfig = resolveGatewayConfig(paymentType);
+  let gatewayConfig = null;
+  let mode = paymentType.gateway_mode === 'live' ? 'live' : 'sandbox';
+  let source = 'payment_type';
+
+  if (isKnownGatewayId(expectedGateway)) {
+    const runtime = await loadGatewayRuntimeConfig(normalizeGatewayId(expectedGateway));
+    if (runtime?.config) {
+      gatewayConfig = runtime.config;
+      mode = runtime.mode === 'live' ? 'live' : 'sandbox';
+      source = 'payment_gateway';
+    }
+  }
+
+  if (!gatewayConfig) {
+    // SECURITY: resolve the (possibly encrypted) gateway_config transparently.
+    // Drivers never see the ciphertext — they receive a plain config object.
+    gatewayConfig = resolveGatewayConfig(paymentType);
+  }
+
   if (!gatewayConfig || typeof gatewayConfig !== 'object') {
     throw new Error(`Payment type ${recordId} has no gateway_config`);
   }
 
-  const mode = paymentType.gateway_mode === 'live' ? 'live' : 'sandbox';
   const driver = getGatewayDriver(expectedGateway);
 
   if (!driver.requiresServerConfig) {
@@ -135,7 +156,8 @@ async function loadPaymentTypeGatewayConfig(paymentTypeId, gatewayId) {
     paymentTypeId: recordId,
     gateway,
     mode,
-    encrypted: paymentType.gateway_config_encrypted != null,
+    source,
+    encrypted: source === 'payment_gateway' || paymentType.gateway_config_encrypted != null,
   });
 
   return {

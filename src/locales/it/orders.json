@@ -19,7 +19,9 @@
     "saved": "Cliente salvato",
     "saveFailed": "Impossibile salvare il cliente",
     "attachFailed": "Impossibile associare il cliente a questo ordine",
-    "removeFailed": "Impossibile rimuovere il cliente da questo ordine"
+    "removeFailed": "Impossibile rimuovere il cliente da questo ordine",
+    "email": "Email",
+    "empty": "Nessun cliente registrato"
   },
   "filters": {
     "status": "Seleziona stato ordine",

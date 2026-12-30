@@ -25,7 +25,9 @@
     "ariaLabel": "Pestañas de administración",
     "securityAlerts": "Alertas de Seguridad",
     "catalogPublish": "Publicar catálogo",
-    "availability": "Disponibilidad"
+    "availability": "Disponibilidad",
+    "automationRules": "Reglas de automatización",
+    "customers": "Clientes"
   },
   "columns": {
     "photo": "Foto",
@@ -108,7 +110,11 @@
     "available": "Disponible",
     "availableQty": "Límite de venta",
     "extraBarcodes": "Códigos adicionales",
-    "askQuantity": "Pedir cantidad"
+    "askQuantity": "Pedir cantidad",
+    "email": "Correo",
+    "phone": "Teléfono",
+    "whatsapp": "WhatsApp",
+    "address": "Dirección"
   },
   "entities": {
     "dish": "Plato",
@@ -169,7 +175,10 @@
     "smartImportModifierGroups": "Importación IA de grupos de modificadores",
     "smartImportMenuStructure": "Importar estructura del menú con IA",
     "syncDishCosts": "Actualizar costos desde ítems",
-    "menuTree": "Árbol del menú"
+    "menuTree": "Árbol del menú",
+    "automationRule": "Regla de automatización",
+    "customer": "Cliente",
+    "menuDesigner": "Diseñador de menú"
   },
   "delete": {
     "dish": "Eliminar artículo {{name}}",
@@ -189,7 +198,8 @@
     "tax": "Eliminar impuesto {{name}}",
     "user": "Eliminar usuario {{name}}",
     "role": "Eliminar rol {{name}}",
-    "shift": "Eliminar turno {{name}}"
+    "shift": "Eliminar turno {{name}}",
+    "automationRule": "Eliminar regla {{name}}"
   },
   "forms": {
     "createDish": "Crear nuevo plato",
@@ -487,7 +497,15 @@
     "roundnessHexagon": "Hexágono",
     "smartImportFloorLayoutTitle": "Importación IA del plano (CSV, Excel, PDF, imagen)",
     "layoutX": "Diseño X",
-    "layoutY": "Diseño Y"
+    "layoutY": "Diseño Y",
+    "selectEnabledGateway": "Seleccione una pasarela habilitada",
+    "noEnabledPaymentGateways": "Primero habilite y configure una pasarela de pago en Integraciones.",
+    "configureGatewayInIntegrations": "El modo y las credenciales de la pasarela se configuran en Integraciones.",
+    "createCustomer": "Crear nuevo cliente",
+    "updateCustomer": "Actualizar {{name}}",
+    "pointsPerCurrency": "Puntos por unidad de moneda",
+    "minRedeemPoints": "Puntos mínimos a canjear",
+    "maxRedeemPoints": "Puntos máximos a canjear"
   },
   "dishView": {
     "detailsTitle": "Detalles del plato",
@@ -563,6 +581,9 @@
       },
       "integrations": {
         "label": "Integraciones"
+      },
+      "loyalty": {
+        "label": "Fidelización"
       }
     },
     "permissions": {
@@ -858,7 +879,33 @@
       "settings.backup": "Copia de configuración",
       "settings.restore": "Restaurar configuración",
       "settings.database": "Copia de base de datos",
-      "settings.customer_display": "Pantalla del cliente"
+      "settings.customer_display": "Pantalla del cliente",
+      "admin.automation_rules": "Reglas de automatización",
+      "admin.automation_rules.create": "Crear reglas de automatización",
+      "admin.automation_rules.update": "Actualizar reglas de automatización",
+      "admin.automation_rules.delete": "Eliminar reglas de automatización",
+      "admin.automation_rules.run": "Ejecutar reglas de automatización",
+      "loyalty": "Fidelización",
+      "loyalty.customers": "Clientes",
+      "loyalty.customers.create": "Crear clientes",
+      "loyalty.customers.update": "Actualizar clientes",
+      "loyalty.customers.import": "Importar clientes",
+      "loyalty.whatsapp": "Conversaciones de WhatsApp",
+      "loyalty.program": "Programa de fidelización",
+      "loyalty.program.update": "Actualizar programa de fidelización",
+      "loyalty.groups": "Grupos de clientes",
+      "loyalty.groups.create": "Crear grupos de clientes",
+      "loyalty.groups.update": "Actualizar grupos de clientes",
+      "loyalty.campaigns": "Campañas de fidelización",
+      "loyalty.campaigns.create": "Crear campañas de fidelización",
+      "loyalty.campaigns.update": "Enviar campañas de fidelización",
+      "loyalty.feedback": "Opiniones de clientes",
+      "loyalty.feedback.create": "Crear formularios de opinión",
+      "loyalty.feedback.update": "Actualizar formularios de opinión",
+      "loyalty.reservations": "Reservas",
+      "loyalty.reservations.create": "Crear reservas",
+      "loyalty.reservations.update": "Actualizar reservas",
+      "reports.customer_analytics": "Analítica de clientes"
     }
   },
   "discountEngine": {
@@ -1039,7 +1086,8 @@
     "hideDetails": "▼ Ocultar detalles",
     "showDetails": "▶ Mostrar detalles",
     "badgeTooltip": "{{count}} alerta(s) crítica(s) abierta(s)",
-    "badgeTooltipPlural": "{{count}} alertas críticas abiertas"
+    "badgeTooltipPlural": "{{count}} alertas críticas abiertas",
+    "acknowledged": "Alerta confirmada"
   },
   "catalogPublish": {
     "noAccess": "Necesita el permiso Publicar catálogo para usar esta pantalla.",
@@ -1236,5 +1284,132 @@
       "address": "Dirección",
       "ok": "Si puede leer esto, la impresora está conectada."
     }
+  },
+  "automationRules": {
+    "entity": "Regla de automatización",
+    "trigger": "Disparador",
+    "triggerSchedule": "Horario",
+    "triggerEvent": "Evento",
+    "scheduleTime": "Hora",
+    "scheduleDays": "Días",
+    "scheduleTimeRequired": "La hora es obligatoria",
+    "eventName": "Evento",
+    "eventRequired": "Seleccione un evento",
+    "largeDiscountOnly": "Solo descuentos grandes",
+    "when": "Cuándo",
+    "events": {
+      "order_void": "Anulación de pedido",
+      "order_refund": "Reembolso de pedido",
+      "order_discount": "Descuento de pedido",
+      "OrderCancelled": "Pedido cancelado",
+      "OrderCreated": "Pedido creado",
+      "SaleCompleted": "Venta completada",
+      "InvoiceCreated": "Factura creada",
+      "PaymentCompleted": "Pago completado",
+      "CustomerCreated": "Cliente creado",
+      "DayClosed": "Día cerrado",
+      "PurchaseReceived": "Compra recibida",
+      "PurchaseReturned": "Compra devuelta",
+      "WasteRecorded": "Merma registrada",
+      "InventoryAdjusted": "Inventario ajustado",
+      "InventoryDocumentAdjusted": "Documento de inventario ajustado",
+      "InventoryIssued": "Inventario emitido",
+      "IssueReturned": "Emisión devuelta",
+      "InventoryTransferred": "Inventario transferido",
+      "ProductionCompleted": "Producción completada",
+      "InventoryPosted": "Inventario contabilizado",
+      "InventoryReversed": "Inventario revertido",
+      "StockCountCompleted": "Conteo de stock completado",
+      "PayrollPosted": "Nómina contabilizada",
+      "JournalPosted": "Asiento contabilizado",
+      "JournalReversed": "Asiento revertido",
+      "clock_in": "Entrada",
+      "clock_out": "Salida",
+      "new_employee": "Nuevo empleado",
+      "WhatsAppConversationStarted": "Conversación de WhatsApp iniciada",
+      "WhatsAppMessageReceived": "Mensaje de WhatsApp recibido",
+      "WhatsAppOrderPlaced": "Pedido de WhatsApp creado",
+      "WhatsAppOrderAccepted": "Pedido de WhatsApp aceptado",
+      "WhatsAppOrderReady": "Pedido de WhatsApp listo",
+      "WhatsAppOrderOutForDelivery": "Pedido de WhatsApp en camino",
+      "WhatsAppOrderCancelled": "Pedido de WhatsApp cancelado"
+    },
+    "action": "Acción",
+    "channels": "Canales",
+    "recipientUsers": "Usuarios destinatarios",
+    "recipientRoles": "Roles destinatarios",
+    "message": "Mensaje",
+    "prompt": "Prompt",
+    "runNow": "Ejecutar ahora",
+    "running": "Ejecutando regla…",
+    "notFound": "Regla no encontrada",
+    "create": "Crear regla de automatización",
+    "update": "Actualizar {{name}}",
+    "recipientsRequired": "Seleccione al menos un usuario o rol",
+    "messageRequired": "El mensaje es obligatorio para enviar mensaje",
+    "eventAutoMessage": "Las reglas por evento envían los detalles del evento automáticamente. No se requiere un mensaje personalizado.",
+    "promptRequired": "El prompt es obligatorio para una acción de prompt personalizado",
+    "promptCheckRequired": "Compruebe el prompt y revise la vista previa antes de guardar",
+    "checkPrompt": "Comprobar prompt",
+    "checkingPrompt": "Comprobando prompt…",
+    "promptCheckPassed": "La comprobación del prompt se completó",
+    "promptPreview": "Vista previa del prompt",
+    "promptReadOnly": "Los prompts de automatización personalizados son de solo lectura y no pueden proponer cambios",
+    "promptAiRequired": "Se necesita acceso a Kashif para comprobar o ejecutar un prompt personalizado",
+    "promptEmptyAnswer": "La comprobación del prompt devolvió una respuesta vacía",
+    "runSuccess": "Entregados {{delivered}}, omitidos {{skipped}}",
+    "actions": {
+      "send_sales_snapshot": "Enviar resumen de ventas",
+      "send_message": "Enviar mensaje",
+      "run_prompt": "Prompt personalizado",
+      "propose_write": "Proponer escritura"
+    },
+    "channelOptions": {
+      "in_app": "En la app",
+      "email": "Correo",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    },
+    "promptWritePreview": "Se propuso {{tool}} con {{count}} registro(s). No se guarda nada hasta que un destinatario confirme.",
+    "smtpRequired": "El correo no está configurado",
+    "smsRequired": "SMS no está configurado",
+    "whatsappRequired": "WhatsApp no está configurado",
+    "triggerLive": "En vivo",
+    "liveKind": "Vigilar",
+    "liveKindRequired": "Seleccione qué debe vigilar esta regla en vivo",
+    "liveThreshold": "Umbral de acciones",
+    "liveWindowMinutes": "Ventana (minutos)",
+    "liveAutoMessage": "Las reglas en vivo comprueban de forma continua mientras están activas. Los hallazgos se envían automáticamente. Los cambios de compra y disponibilidad quedan en la bandeja hasta que un destinatario confirme.",
+    "liveKinds": {
+      "sync_conflicts": "Conflictos de sincronización",
+      "purchase_reorder": "Artículos para comprar",
+      "stock_availability": "Disponibilidad de platos según stock",
+      "excessive_staff_actions": "Anulaciones, descuentos o reembolsos excesivos",
+      "anomaly_detection": "Anomalías de seguridad"
+    }
+  },
+  "menuDesigner": {
+    "title": "Diseñador de menú",
+    "dragHint": "Arrastra categorías y platos para cambiar su orden.",
+    "loading": "Cargando menú…",
+    "empty": "No hay platos en esta categoría.",
+    "uncategorized": "Sin categoría",
+    "selectHint": "Selecciona una categoría o un plato para cambiar su aspecto.",
+    "categoryStyle": "Categoría",
+    "dishStyle": "Plato",
+    "clearColors": "Usar colores del tema",
+    "photoLocked": "La foto solo se puede cambiar en el catálogo compartido o en un plato propio de la sucursal.",
+    "saved": "Diseño del menú guardado",
+    "unsavedTitle": "¿Descartar cambios del menú?",
+    "unsavedMessage": "Tienes cambios de diseño o estilo del menú sin guardar."
   }
 }

@@ -15,10 +15,10 @@ import {
   applyAvailabilityLocally,
   buildAvailabilityPatch,
 } from "@/lib/dish-availability.ts";
-import {faCheck, faBan, faHashtag, faInfinity} from "@fortawesome/free-solid-svg-icons";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {Loader} from "@/components/common/loader/loader.tsx";
+import { Check, Hash, Infinity as InfinityIcon, Prohibit } from "@phosphor-icons/react";
 
 const dishInCategory = (dish: Dish, categoryId: string | null): boolean => {
   if (!categoryId) {
@@ -182,7 +182,7 @@ export const AdminAvailability = () => {
     filtered.length > 0 && filtered.every((d) => selected.has(String(d.id)));
 
   return (
-    <div className="flex flex-col gap-4 p-2" data-testid="admin-availability">
+    <div className="flex flex-col gap-4" data-testid="admin-availability">
       <div>
         <h2 className="text-xl font-semibold text-foreground">{t("admin:availability.title")}</h2>
         <p className="text-sm text-muted">{t("admin:availability.description")}</p>
@@ -216,7 +216,7 @@ export const AdminAvailability = () => {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl bg-surface-elevated border border-border p-3">
+      <div className="flex flex-col gap-3 card-nested">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center min-h-12">
             <Checkbox
@@ -244,7 +244,7 @@ export const AdminAvailability = () => {
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="success"
-            icon={faCheck}
+            icon={Check}
             disabled={saving}
             onClick={() => markAvailable(true)}
             data-testid="availability-mark-available"
@@ -253,7 +253,7 @@ export const AdminAvailability = () => {
           </Button>
           <Button
             variant="danger"
-            icon={faBan}
+            icon={Prohibit}
             disabled={saving}
             onClick={() => markAvailable(false)}
             data-testid="availability-mark-unavailable"
@@ -274,7 +274,7 @@ export const AdminAvailability = () => {
           </div>
           <Button
             variant="primary"
-            icon={faHashtag}
+            icon={Hash}
             disabled={saving}
             onClick={setSaleLimit}
             data-testid="availability-set-qty"
@@ -283,7 +283,7 @@ export const AdminAvailability = () => {
           </Button>
           <Button
             variant="secondary"
-            icon={faInfinity}
+            icon={InfinityIcon}
             disabled={saving}
             onClick={clearSaleLimit}
             data-testid="availability-clear-qty"
@@ -293,7 +293,7 @@ export const AdminAvailability = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-border overflow-hidden bg-surface relative min-h-[200px]">
+      <div className="rounded-lg border border-border overflow-hidden bg-surface relative min-h-[200px]">
         {loading && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface/60">
             <Loader />

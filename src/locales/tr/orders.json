@@ -19,7 +19,9 @@
     "saved": "Müşteri kaydedildi",
     "saveFailed": "Müşteri kaydedilemedi",
     "attachFailed": "Müşteri bu siparişe eklenemedi",
-    "removeFailed": "Müşteri siparişten kaldırılamadı"
+    "removeFailed": "Müşteri siparişten kaldırılamadı",
+    "email": "E-posta",
+    "empty": "Henüz kayıtlı müşteri yok"
   },
   "filters": {
     "status": "Sipariş durumu seçin",

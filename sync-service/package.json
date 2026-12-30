@@ -15,11 +15,12 @@
     "dotenv": "^16.4.5",
     "express": "^4.22.2",
     "surrealdb": "^2.0.3",
-    "ws": "^8.21.3"
+    "ws": "^8.23.0"
   },
   "overrides": {
-    "qs": "^6.16.0",
-    "body-parser": "^1.20.6",
-    "path-to-regexp": "0.1.13"
+    "qs": "^6.16.1",
+    "body-parser": "^1.20.9",
+    "path-to-regexp": "0.1.13",
+    "proxy-addr": "^2.0.8"
   }
 }

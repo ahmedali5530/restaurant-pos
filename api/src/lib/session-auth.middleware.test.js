@@ -165,6 +165,38 @@ test('session middleware: rejects an invalid/forged bearer token', async () => {
   );
 });
 
+test('extractBearer: reads a normal Bearer token and ignores non-string query tokens', () => {
+  const { extractBearer } = loadFresh();
+  assert.equal(
+    extractBearer({
+      headers: { authorization: 'Bearer abc.def' },
+      get(name) {
+        return this.headers[name.toLowerCase()];
+      },
+      query: {},
+    }),
+    'abc.def'
+  );
+  assert.equal(
+    extractBearer({
+      headers: { authorization: 'bearer\t\tabc.def' },
+      get(name) {
+        return this.headers[name.toLowerCase()];
+      },
+      query: {},
+    }),
+    'abc.def'
+  );
+  assert.equal(
+    extractBearer({
+      headers: {},
+      get: () => undefined,
+      query: { token: ['a', 'b'] },
+    }),
+    null
+  );
+});
+
 test('session middleware: accepts a valid token signed with the same secret', async () => {
   await withEnv(
     { GATEWAY_AUTH_REQUIRED: 'true', GATEWAY_JWT_SECRET: 'a-real-secret' },

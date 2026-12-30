@@ -111,5 +111,215 @@
   "kraItemOverridesDirty": "kaydedilmedi",
   "kraItemClsCd": "Ürün sınıf kodu",
   "kraTaxTyCd": "Vergi türü (A–E)",
-  "kraItemClsCdPlaceholder": "Sağlayıcı varsayılanı"
+  "kraItemClsCdPlaceholder": "Sağlayıcı varsayılanı",
+  "smtp": {
+    "title": "Bildirim e-postası (SMTP)",
+    "help": "Otomasyon kuralı e-postaları için kullanılır. Şifre yalnızca API sunucusunda saklanır. 587 STARTTLS, 465 SSL kullanır.",
+    "host": "SMTP sunucusu",
+    "port": "Port",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "passwordKeep": "Şifre (korumak için boş bırakın)",
+    "from": "Gönderen adresi",
+    "secure": "TLS kullan",
+    "save": "SMTP kaydet",
+    "saved": "SMTP ayarları kaydedildi",
+    "testTo": "Test gönder",
+    "test": "Test gönder",
+    "testSent": "Test e-postası gönderildi"
+  },
+  "twilio": {
+    "accountSid": "Hesap SID",
+    "authToken": "Kimlik jetonu",
+    "authTokenKeep": "Kimlik jetonu (korumak için boş bırakın)"
+  },
+  "twilioSms": {
+    "title": "Bildirim SMS (Twilio)",
+    "help": "Otomasyon kuralı SMS’leri için kullanılır. Kimlik jetonu yalnızca API sunucusunda saklanır.",
+    "from": "SMS gönderen numara",
+    "save": "Twilio SMS kaydet",
+    "saved": "Twilio SMS ayarları kaydedildi",
+    "testTo": "Test SMS gönder",
+    "test": "Test SMS gönder",
+    "testSent": "Test SMS gönderildi"
+  },
+  "twilioWhatsapp": {
+    "title": "Bildirim WhatsApp (Twilio)",
+    "help": "Otomasyon kuralı WhatsApp mesajları için kullanılır. Kimlik jetonu yalnızca API sunucusunda saklanır.",
+    "from": "WhatsApp gönderen numara",
+    "save": "Twilio WhatsApp kaydet",
+    "saved": "Twilio WhatsApp ayarları kaydedildi",
+    "testTo": "Test WhatsApp gönder",
+    "test": "Test WhatsApp gönder",
+    "testSent": "Test WhatsApp gönderildi"
+  },
+  "channel": {
+    "provider": "Sağlayıcı",
+    "from": "Gönderen numara",
+    "apiKey": "API anahtarı",
+    "apiSecret": "API gizli anahtarı",
+    "apiSecretKeep": "API gizli anahtarı (korumak için boş bırakın)",
+    "accessKey": "Erişim anahtarı",
+    "accessKeyKeep": "Erişim anahtarı (korumak için boş bırakın)",
+    "phoneNumberId": "Telefon numarası kimliği",
+    "wabaId": "WhatsApp Business hesap kimliği",
+    "accessToken": "Erişim jetonu",
+    "accessTokenKeep": "Erişim jetonu (korumak için boş bırakın)",
+    "url": "HTTPS URL",
+    "method": "Yöntem",
+    "authHeader": "Kimlik doğrulama başlığı",
+    "authToken": "Kimlik doğrulama jetonu",
+    "extraHeaders": "Ek başlıklar (JSON)",
+    "bodyTemplate": "Gövde şablonu",
+    "gatewayUrl": "Yerel ağ URL’si",
+    "androidApiKey": "API anahtarı",
+    "androidApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
+    "androidHelp": "POSR Android uygulaması üzerinden telefon SIM’i ile SMS gönderir. Telefondaki yerel ağ URL’sini ve API anahtarını kopyalayın. Yerel ağda HTTP beklenir.",
+    "webHelp": "Bir WhatsApp hesabını POSR WhatsApp Web hizmetine bağlar. Docker Compose’da http://whatsapp:3144 kullanın. Hizmetteki WHATSAPP_API_KEY ile aynı API anahtarını girin. Yerel ağda HTTP beklenir.",
+    "webApiKey": "API anahtarı",
+    "webApiKeyKeep": "API anahtarı (korumak için boş bırakın)",
+    "webPair": "WhatsApp eşleştir",
+    "webPairStarted": "WhatsApp eşleştirmesi başladı",
+    "webRefreshQr": "QR yenile",
+    "webLogout": "Çıkış yap",
+    "webLoggedOut": "WhatsApp oturumu kapatıldı",
+    "webQrHint": "Telefonda WhatsApp → Bağlı cihazlar → Cihaz bağla yolunu açın ve bu QR’yi tarayın.",
+    "webStatus": "Oturum",
+    "webStatuses": {
+      "disconnected": "Bağlantı yok",
+      "qr": "QR taraması bekleniyor",
+      "connecting": "Bağlanıyor",
+      "ready": "Hazır",
+      "auth_failure": "Kimlik doğrulama başarısız",
+      "reconnecting": "Yeniden bağlanıyor"
+    },
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
+      "custom": "Özel"
+    },
+    "email": {
+      "title": "Bildirim e-postası",
+      "help": "Otomasyon kuralı e-postaları için kullanılır. Gizli bilgiler API sunucusunda kalır.",
+      "save": "E-postayı kaydet",
+      "saved": "E-posta ayarları kaydedildi",
+      "testTo": "Test gönder",
+      "test": "Test gönder",
+      "testSent": "Test e-postası gönderildi"
+    },
+    "sms": {
+      "title": "Bildirim SMS",
+      "help": "Otomasyon kuralı SMS’leri için kullanılır. Gizli bilgiler API sunucusunda kalır.",
+      "save": "SMS kaydet",
+      "saved": "SMS ayarları kaydedildi",
+      "testTo": "Test SMS gönder",
+      "test": "Test SMS gönder",
+      "testSent": "Test SMS gönderildi"
+    },
+    "whatsapp": {
+      "title": "Bildirim WhatsApp",
+      "help": "Otomasyon kuralı WhatsApp iletileri için kullanılır. Gizli bilgiler API sunucusunda kalır.",
+      "save": "WhatsApp kaydet",
+      "saved": "WhatsApp ayarları kaydedildi",
+      "testTo": "Test WhatsApp gönder",
+      "test": "Test WhatsApp gönder",
+      "testSent": "Test WhatsApp gönderildi"
+    }
+  },
+  "payment": {
+    "title": "{{name}} ödemeleri",
+    "helpDefault": "Remote ödeme türleri için bu ağ geçidini yapılandırın. Sırlar ödeme sunucusunda kalır.",
+    "credentialsHint": "Kimlik bilgileri şifreli saklanır. Mevcut değerleri korumak için gizli alanları boş bırakın.",
+    "mode": "Ağ geçidi modu",
+    "sandbox": "Sandbox",
+    "live": "Canlı",
+    "secretKeep": "Korumak için boş bırakın",
+    "save": "Ağ geçidini kaydet",
+    "saving": "Kaydediliyor…",
+    "saved": "{{name}} ayarları kaydedildi",
+    "loadFailed": "Ağ geçidi ayarları yüklenemedi",
+    "saveFailed": "Ağ geçidi ayarları kaydedilemedi",
+    "unknown": "Bilinmeyen ödeme ağ geçidi",
+    "help": {
+      "stripe": "Gömülü Stripe Elements ödemesi. Modu sandbox (test anahtarları) veya canlı yapın.",
+      "paypal": "Gömülü PayPal düğmeleri. Sandbox veya canlı seçin. Webhook kimliği isteğe bağlıdır ancak önerilir.",
+      "razorpay": "Gömülü Razorpay Checkout. Sandbox (test anahtarları) veya canlı seçin.",
+      "jazzcash": "Barındırılan JazzCash sayfasına yönlendirme. Sandbox veya canlı seçin. Varsayılan tür CARD’dır.",
+      "mpesa": "Ödeme sunucusu Daraja STK Push için kullanır. Sandbox veya canlı seçin.",
+      "telebirr": "POS’ta QR olarak gösterilen bir Telebirr ödeme URL’si oluşturur. Sandbox veya canlı seçin.",
+      "nano": "Yalnızca alma: özel anahtar saklanmaz. POS bir nano: QR gösterir ve yapılandırdığınız HTTPS düğümünü sorgulayarak onaylar. Özel veya yerel URL’ler reddedilir."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Yayınlanabilir anahtar",
+        "secret_key": "Gizli anahtar",
+        "webhook_secret": "Webhook imza sırrı"
+      },
+      "paypal": {
+        "client_id": "İstemci kimliği",
+        "client_secret": "İstemci sırrı",
+        "webhook_secret": "Webhook kimliği"
+      },
+      "razorpay": {
+        "public_key": "Anahtar kimliği",
+        "secret_key": "Anahtar sırrı",
+        "webhook_secret": "Webhook sırrı"
+      },
+      "jazzcash": {
+        "merchant_id": "Üye iş yeri kimliği",
+        "client_secret": "Parola",
+        "integrity_salt": "Bütünlük tuzu",
+        "public_key": "İşlem türü (isteğe bağlı)",
+        "webhook_secret": "IPN tuz geçersiz kılma (isteğe bağlı)"
+      },
+      "mpesa": {
+        "client_id": "Tüketici anahtarı",
+        "client_secret": "Tüketici sırrı",
+        "integrity_salt": "Lipa na M-Pesa geçiş anahtarı",
+        "merchant_id": "İşletme ShortCode",
+        "public_key": "İşlem türü (isteğe bağlı)"
+      },
+      "telebirr": {
+        "client_id": "Fabric uygulama kimliği",
+        "client_secret": "Uygulama sırrı",
+        "public_key": "Üye iş yeri uygulama kimliği",
+        "merchant_id": "Üye iş yeri kodu",
+        "secret_key": "RSA özel anahtarı (PEM)",
+        "integrity_salt": "Web taban URL geçersiz kılma (isteğe bağlı)",
+        "webhook_secret": "Bildirim doğrulama anahtarı (isteğe bağlı)"
+      },
+      "nano": {
+        "public_key": "Alma adresi",
+        "client_id": "Düğüm RPC URL",
+        "merchant_id": "POS para biriminde 1 XNO fiyatı"
+      }
+    }
+  },
+  "inbound": {
+    "title": "Gelen otomatik yanıt",
+    "help": "Açıkken müşteri WhatsApp iletileri saklanır ve POSR selamlama, menü, saatler, yemek siparişi veya yardım ile yanıtlayabilir.",
+    "enabled": "Gelen otomatik yanıtı aç",
+    "greeting": "Selamlama metni",
+    "hours": "Saat metni",
+    "helpText": "Yardım metni",
+    "customProvider": "Gelen WhatsApp için Web, Meta veya Twilio sağlayıcısı gerekir. Custom yalnızca gönderir.",
+    "webhookUrl": "Webhook URL",
+    "webhookHelp": "Müşteri iletilerinin POSR'ye ulaşması için bu URL'yi {{provider}} konsoluna yapıştırın.",
+    "conversations": "Konuşmalar",
+    "conversationsHelp": "Kayıtlı WhatsApp sohbetleri ve yemek siparişlerinin salt okunur listesi.",
+    "empty": "Henüz WhatsApp konuşması yok.",
+    "select": "Konuyu okumak için bir konuşma seçin.",
+    "refresh": "Yenile",
+    "unknownCustomer": "Bilinmeyen müşteri",
+    "inboundMessage": "Müşteri",
+    "outboundMessage": "Restoran",
+    "loadFailed": "WhatsApp konuşmaları yüklenemedi"
+  }
 }

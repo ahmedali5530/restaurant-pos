@@ -7,9 +7,9 @@ import {Position} from "@/api/model/position.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {PositionForm} from "@/components/hr/positions/form.tsx";
 import {entityLabel} from "@/components/hr/shared/form.utils.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const HrPositions = () => {
   const {t} = useTranslation("hr");
@@ -54,7 +54,7 @@ export const HrPositions = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -68,7 +68,7 @@ export const HrPositions = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="position-create" variant="primary" data-testid="hr-add-positions" onClick={() => { setData(undefined); setFormModal(true); }} icon={faPlus}>
+          <Button key="position-create" variant="primary" data-testid="hr-add-positions" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
             {t("buttons.position")}
           </Button>,
         ]}

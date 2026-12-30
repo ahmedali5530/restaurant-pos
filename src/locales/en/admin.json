@@ -25,7 +25,9 @@
     "ariaLabel": "Administration tabs",
     "securityAlerts": "Security Alerts",
     "catalogPublish": "Catalog publish",
-    "availability": "Availability"
+    "availability": "Availability",
+    "automationRules": "Automation rules",
+    "customers": "Customers"
   },
   "catalogPublish": {
     "noAccess": "You need Catalog publish permission to use this screen.",
@@ -171,7 +173,11 @@
     "available": "Available",
     "availableQty": "Sale limit",
     "extraBarcodes": "Extra barcodes",
-    "askQuantity": "Ask quantity"
+    "askQuantity": "Ask quantity",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "address": "Address"
   },
   "entities": {
     "dish": "Dish",
@@ -232,7 +238,10 @@
     "smartImportModifierGroups": "AI Import Modifier Groups",
     "smartImportMenuStructure": "AI Import Menu Structure",
     "syncDishCosts": "Update costs from items",
-    "menuTree": "Menu tree"
+    "menuTree": "Menu tree",
+    "automationRule": "Automation rule",
+    "customer": "Customer",
+    "menuDesigner": "Menu designer"
   },
   "delete": {
     "dish": "Delete item {{name}}",
@@ -252,7 +261,8 @@
     "tax": "Delete tax {{name}}",
     "user": "Delete user {{name}}",
     "role": "Delete role {{name}}",
-    "shift": "Delete shift {{name}}"
+    "shift": "Delete shift {{name}}",
+    "automationRule": "Delete automation rule {{name}}"
   },
   "forms": {
     "createDish": "Create new dish",
@@ -550,7 +560,15 @@
     "roundnessHexagon": "Hexagon",
     "smartImportFloorLayoutTitle": "AI Import floor layout (CSV, Excel, PDF, image)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Select an enabled gateway",
+    "noEnabledPaymentGateways": "Enable and configure a payment gateway under Integrations first.",
+    "configureGatewayInIntegrations": "Gateway mode and credentials are configured under Integrations.",
+    "createCustomer": "Create new customer",
+    "updateCustomer": "Update {{name}}",
+    "pointsPerCurrency": "Points per currency unit",
+    "minRedeemPoints": "Minimum redeem points",
+    "maxRedeemPoints": "Maximum redeem points"
   },
   "dishView": {
     "detailsTitle": "Dish details",
@@ -780,6 +798,9 @@
       },
       "integrations": {
         "label": "Integrations"
+      },
+      "loyalty": {
+        "label": "Loyalty"
       }
     },
     "permissions": {
@@ -1075,7 +1096,33 @@
       "settings.backup": "Settings backup",
       "settings.restore": "Settings restore",
       "settings.database": "Database backup",
-      "settings.customer_display": "Customer display"
+      "settings.customer_display": "Customer display",
+      "admin.automation_rules": "Automation rules",
+      "admin.automation_rules.create": "Create automation rules",
+      "admin.automation_rules.update": "Update automation rules",
+      "admin.automation_rules.delete": "Delete automation rules",
+      "admin.automation_rules.run": "Run automation rules",
+      "loyalty": "Loyalty",
+      "loyalty.customers": "Customers",
+      "loyalty.customers.create": "Create customers",
+      "loyalty.customers.update": "Update customers",
+      "loyalty.customers.import": "Import customers",
+      "loyalty.whatsapp": "WhatsApp conversations",
+      "loyalty.program": "Loyalty program",
+      "loyalty.program.update": "Update loyalty program",
+      "loyalty.groups": "Customer groups",
+      "loyalty.groups.create": "Create customer groups",
+      "loyalty.groups.update": "Update customer groups",
+      "loyalty.campaigns": "Loyalty campaigns",
+      "loyalty.campaigns.create": "Create loyalty campaigns",
+      "loyalty.campaigns.update": "Send loyalty campaigns",
+      "loyalty.feedback": "Guest feedback",
+      "loyalty.feedback.create": "Create feedback forms",
+      "loyalty.feedback.update": "Update feedback forms",
+      "loyalty.reservations": "Reservations",
+      "loyalty.reservations.create": "Create reservations",
+      "loyalty.reservations.update": "Update reservations",
+      "reports.customer_analytics": "Customer Analytics"
     }
   },
   "securityAlerts": {
@@ -1102,7 +1149,8 @@
     "hideDetails": "▼ Hide details",
     "showDetails": "▶ Show details",
     "badgeTooltip": "{{count}} open critical alert(s)",
-    "badgeTooltipPlural": "{{count}} open critical alerts"
+    "badgeTooltipPlural": "{{count}} open critical alerts",
+    "acknowledged": "Alert acknowledged"
   },
   "hqBranchEdit": {
     "bannerTitle": "Editing for",
@@ -1236,5 +1284,132 @@
       "address": "Address",
       "ok": "If you can read this, the printer is connected."
     }
+  },
+  "automationRules": {
+    "entity": "Automation rule",
+    "trigger": "Trigger",
+    "triggerSchedule": "Schedule",
+    "triggerEvent": "Event",
+    "scheduleTime": "Schedule time",
+    "scheduleDays": "Days",
+    "scheduleTimeRequired": "Schedule time is required",
+    "eventName": "Event",
+    "eventRequired": "Select an event",
+    "largeDiscountOnly": "Large discounts only",
+    "when": "When",
+    "events": {
+      "order_void": "Order void",
+      "order_refund": "Order refund",
+      "order_discount": "Order discount",
+      "OrderCancelled": "Order cancelled",
+      "OrderCreated": "Order created",
+      "SaleCompleted": "Sale completed",
+      "InvoiceCreated": "Invoice created",
+      "PaymentCompleted": "Payment completed",
+      "CustomerCreated": "Customer created",
+      "DayClosed": "Day closed",
+      "PurchaseReceived": "Purchase received",
+      "PurchaseReturned": "Purchase returned",
+      "WasteRecorded": "Waste recorded",
+      "InventoryAdjusted": "Inventory adjusted",
+      "InventoryDocumentAdjusted": "Inventory document adjusted",
+      "InventoryIssued": "Inventory issued",
+      "IssueReturned": "Issue returned",
+      "InventoryTransferred": "Inventory transferred",
+      "ProductionCompleted": "Production completed",
+      "InventoryPosted": "Inventory posted",
+      "InventoryReversed": "Inventory reversed",
+      "StockCountCompleted": "Stock count completed",
+      "PayrollPosted": "Payroll posted",
+      "JournalPosted": "Journal posted",
+      "JournalReversed": "Journal reversed",
+      "clock_in": "Clock in",
+      "clock_out": "Clock out",
+      "new_employee": "New employee",
+      "WhatsAppConversationStarted": "WhatsApp conversation started",
+      "WhatsAppMessageReceived": "WhatsApp message received",
+      "WhatsAppOrderPlaced": "WhatsApp order placed",
+      "WhatsAppOrderAccepted": "WhatsApp order accepted",
+      "WhatsAppOrderReady": "WhatsApp order ready",
+      "WhatsAppOrderOutForDelivery": "WhatsApp order out for delivery",
+      "WhatsAppOrderCancelled": "WhatsApp order cancelled"
+    },
+    "action": "Action",
+    "channels": "Channels",
+    "recipientUsers": "Recipient users",
+    "recipientRoles": "Recipient roles",
+    "message": "Message",
+    "prompt": "Prompt",
+    "runNow": "Run now",
+    "running": "Running rule…",
+    "notFound": "Rule not found",
+    "create": "Create automation rule",
+    "update": "Update {{name}}",
+    "recipientsRequired": "Select at least one user or role",
+    "messageRequired": "Message is required for send message",
+    "eventAutoMessage": "Event rules send the event details automatically. A custom message is not required.",
+    "promptRequired": "Prompt is required for a custom prompt action",
+    "promptCheckRequired": "Check the prompt and review the preview before saving",
+    "checkPrompt": "Check prompt",
+    "checkingPrompt": "Checking prompt…",
+    "promptCheckPassed": "Prompt check passed",
+    "promptPreview": "Prompt preview",
+    "promptReadOnly": "Custom automation prompts are read-only and cannot propose changes",
+    "promptAiRequired": "Kashif access is required to check or run a custom prompt",
+    "promptEmptyAnswer": "The prompt check returned an empty answer",
+    "runSuccess": "Delivered {{delivered}}, skipped {{skipped}}",
+    "actions": {
+      "send_sales_snapshot": "Send sales snapshot",
+      "send_message": "Send message",
+      "run_prompt": "Custom prompt",
+      "propose_write": "Propose write"
+    },
+    "channelOptions": {
+      "in_app": "In-app",
+      "email": "Email",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "promptWritePreview": "Proposed {{tool}} with {{count}} record(s). Nothing is saved until a recipient confirms.",
+    "smtpRequired": "Email is not configured",
+    "smsRequired": "SMS is not configured",
+    "whatsappRequired": "WhatsApp is not configured",
+    "triggerLive": "Live",
+    "liveKind": "Watch",
+    "liveKindRequired": "Select what this live rule should watch",
+    "liveThreshold": "Action threshold",
+    "liveWindowMinutes": "Look back (minutes)",
+    "liveAutoMessage": "Live rules check continuously while enabled. Findings are sent automatically. Purchase and availability changes stay in the inbox until a recipient confirms.",
+    "liveKinds": {
+      "sync_conflicts": "Sync conflicts",
+      "purchase_reorder": "Items to purchase",
+      "stock_availability": "Dish availability from stock",
+      "excessive_staff_actions": "Excessive voids, discounts, or refunds",
+      "anomaly_detection": "Security anomalies"
+    }
+  },
+  "menuDesigner": {
+    "title": "Menu designer",
+    "dragHint": "Drag categories and dishes to change their order.",
+    "loading": "Loading menu…",
+    "empty": "No dishes in this category.",
+    "uncategorized": "Uncategorized",
+    "selectHint": "Select a category or dish to change its look.",
+    "categoryStyle": "Category",
+    "dishStyle": "Dish",
+    "clearColors": "Use theme colors",
+    "photoLocked": "Photo can only be changed on the shared catalog or a branch-owned dish.",
+    "saved": "Menu layout saved",
+    "unsavedTitle": "Discard menu changes?",
+    "unsavedMessage": "You have unsaved menu layout or style changes."
   }
 }

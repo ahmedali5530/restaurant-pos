@@ -31,7 +31,7 @@ export const AI_REPORT_COMPACT_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "get_top_selling_dishes",
-      description: "Top dishes by revenue or quantity.",
+      description: "Restaurant-wide top dishes by revenue or quantity.",
       parameters: {
         type: "object",
         properties: {...dateParams, sortBy: {type: "string", enum: ["revenue", "quantity"]}},
@@ -42,8 +42,30 @@ export const AI_REPORT_COMPACT_TOOLS: OpenAIToolDefinition[] = [
     type: "function",
     function: {
       name: "get_sales_summary",
-      description: "Sales KPIs: net sales, payments, taxes, discounts, voids, day parts.",
+      description: "Sales KPIs: net sales, payments, taxes, discounts, voids, day parts, orderTypeBreakdown.",
       parameters: dateOnly,
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_customer_analytics",
+      description: "Customer visit frequency, spend, last visit, order types, and top dishes.",
+      parameters: {
+        type: "object",
+        properties: {...dateParams, query: {type: "string"}},
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "get_customer_sales",
+      description: "One customer's frequency, order types, top dishes, and recent orders.",
+      parameters: {
+        type: "object",
+        properties: {...dateParams, query: {type: "string"}, customerId: {type: "string"}},
+      },
     },
   },
   {

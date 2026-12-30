@@ -34,7 +34,14 @@ export const DataImportModal = ({
   onExport,
 }: Props) => {
   const {t} = useTranslation("common");
-  const importer = useDataImport({config});
+  const importConfig = useMemo(
+    () => ({
+      ...config,
+      fields: config.fields.filter((field) => !field.exportOnly),
+    }),
+    [config],
+  );
+  const importer = useDataImport({config: importConfig});
   const [sheetIndex, setSheetIndex] = useState(0);
   const [importMode, setImportMode] = useState<CsvImportMode>(
     config.defaultMode ?? "create"
@@ -100,7 +107,8 @@ export const DataImportModal = ({
 
         {importer.step === "upload" && (
           <DataImportUploadStep
-            fields={config.fields}
+            fields={importConfig.fields}
+            exportFields={config.fields}
             onExport={onExport}
             onFile={(file) => {
               void importer.startWithFile(file).catch((err) => {
@@ -114,7 +122,7 @@ export const DataImportModal = ({
 
         {importer.step === "mapping" && structuredForMapping && (
           <DataImportMappingStep
-            fields={config.fields}
+            fields={importConfig.fields}
             structured={structuredForMapping}
             mapping={importer.mapping}
             onChangeMapping={importer.setMapping}
@@ -125,7 +133,7 @@ export const DataImportModal = ({
                 importer.setMapping(
                   autoMapColumns(
                     sheet.headers,
-                    config.fields.map((f) => ({
+                    importConfig.fields.map((f) => ({
                       name: f.name,
                       label: f.label,
                       aliases: f.aliases,
@@ -153,7 +161,7 @@ export const DataImportModal = ({
 
         {importer.step === "review" && (
           <DataImportReviewGrid
-            config={config}
+            config={importConfig}
             records={importer.records}
             onChange={importer.updateRecords}
             onRevalidate={async () => importer.revalidate()}

@@ -1,7 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faDownload, faFileExport, faUpload} from "@fortawesome/free-solid-svg-icons";
 import * as XLSX from "xlsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {cn} from "@/lib/utils.ts";
@@ -12,10 +10,12 @@ import {
 import {IMPORT_ACCEPT} from "@/lib/data-import/extract/detect.ts";
 import type {ImportField} from "@/lib/data-import/types.ts";
 import {formatFileSize, MAX_IMPORT_UPLOAD_BYTES} from "@/utils/files.ts";
+import { DownloadSimple, Export, UploadSimple } from "@phosphor-icons/react";
 
 type Props = {
   disabled?: boolean;
   fields: ImportField[];
+  exportFields?: ImportField[];
   onFile: (file: File) => void;
   onExport?: () => Promise<Record<string, string>[]> | Record<string, string>[];
 };
@@ -31,6 +31,7 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export const DataImportUploadStep = ({
   disabled,
   fields,
+  exportFields,
   onFile,
   onExport,
 }: Props) => {
@@ -93,9 +94,10 @@ export const DataImportUploadStep = ({
     setIsExporting(true);
     try {
       const exportRows = await onExport();
-      const labels = fields.map((f) => f.label);
+      const columns = exportFields ?? fields;
+      const labels = columns.map((f) => f.label);
       const dataRows = (exportRows ?? []).map((row) =>
-        fields.map((field) => row[field.name] ?? "")
+        columns.map((field) => row[field.name] ?? "")
       );
       const ws = XLSX.utils.aoa_to_sheet([labels, ...dataRows]);
       const wb = XLSX.utils.book_new();
@@ -114,7 +116,7 @@ export const DataImportUploadStep = ({
         <Button
           type="button"
           flat
-          icon={faDownload}
+          icon={DownloadSimple}
           disabled={disabled || isExporting}
           onClick={downloadTemplate}
         >
@@ -124,7 +126,7 @@ export const DataImportUploadStep = ({
           <Button
             type="button"
             flat
-            icon={faFileExport}
+            icon={Export}
             disabled={disabled || isExporting}
             isLoading={isExporting}
             onClick={() => void handleExport()}
@@ -163,7 +165,7 @@ export const DataImportUploadStep = ({
           handlePasteEvent(e.nativeEvent);
         }}
       >
-        <FontAwesomeIcon icon={faUpload} className="text-2xl text-muted mb-3" />
+        <UploadSimple className="text-2xl text-muted mb-3" />
         <p className="text-foreground font-medium mb-1">
           {t("dataImport.dropOrBrowse")}
         </p>

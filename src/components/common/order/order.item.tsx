@@ -6,6 +6,14 @@ import {
   getOrderItemDisplayUnitPrice,
   getOrderItemModifierDisplayPrice,
 } from "@/lib/order-item-display.ts";
+import { useTranslation } from "react-i18next";
+
+const dishDisplayName = (dish: unknown, fallback: string) => {
+  if (dish && typeof dish === "object" && "name" in dish && (dish as { name?: unknown }).name) {
+    return String((dish as { name: unknown }).name);
+  }
+  return fallback;
+};
 
 export const OrderItemName = ({
   item, showGroups, showQuantity, showPrice, showModifierPrice, showTotal, showModifiers = true
@@ -18,16 +26,21 @@ export const OrderItemName = ({
   showModifierPrice?: boolean
   showModifiers?: boolean
 }) => {
+  const { t } = useTranslation("orders");
   const { enabled: showInclusive } = useShowInclusivePrices();
+  if (!item || typeof item !== "object") {
+    return null;
+  }
   const unitPrice = getOrderItemDisplayUnitPrice(item, showInclusive);
   const lineTotal = unitPrice * (item.quantity || 1);
+  const unknownItem = t("cancel.unknownItem");
 
   return (
     <div className="hover:bg-surface dark:bg-neutral-700 flex-1">
       <div className="pl-x flex text-lg gap-1" style={{
-        '--padding': (item.level * 0.875) + 'rem'
+        '--padding': ((item.level ?? 0) * 0.875) + 'rem'
       } as any}>
-        <span className="flex-1">{item.item.name}</span>
+        <span className="flex-1">{dishDisplayName(item.item, unknownItem)}</span>
         <div className="flex gap-1 text-right">
           {showQuantity && <span className="flex-0 w-[50px]">{formatNumber(item.quantity)}</span>}
           {showPrice && <span className="flex-0 w-[70px]">{formatNumber(unitPrice)}</span>}
@@ -39,9 +52,9 @@ export const OrderItemName = ({
       {item.comments && (
         <span className="flex-1 text-sm italic text-danger-500">({item.comments})</span>
       )}
-      {showModifiers && item?.modifiers?.length > 0 && (
+      {showModifiers && (item.modifiers?.length ?? 0) > 0 && (
         <div className="pl-3 flex flex-col">
-          {item?.modifiers?.map((modifier, k) => (
+          {item.modifiers?.map((modifier, k) => (
             <OrderItemModifiers
               modifier={modifier}
               key={k}
@@ -66,10 +79,18 @@ export const OrderItemModifiers = ({
   parentItem?: OrderItem
   showInclusive?: boolean
 }) => {
+  const { t } = useTranslation("orders");
+  const unknownItem = t("cancel.unknownItem");
+  if (!modifier || typeof modifier !== "object") {
+    return null;
+  }
   return (
     <div key={modifier.id} className="flex flex-col kitchen-order-modifier-group">
-      {showGroups && <strong>{modifier.out.name}</strong>}
-      {modifier.selectedModifiers.map(selectedModifier => {
+      {showGroups && modifier.out?.name && <strong>{modifier.out.name}</strong>}
+      {(modifier.selectedModifiers ?? []).map(selectedModifier => {
+        if (!selectedModifier) {
+          return null;
+        }
         const price = parentItem
           ? getOrderItemModifierDisplayPrice(selectedModifier.price, parentItem, showInclusive)
           : selectedModifier.price;
@@ -77,7 +98,7 @@ export const OrderItemModifiers = ({
         return (
           <div key={selectedModifier.id} className="pl-3 text-sm">
             <div className="flex">
-              <span className="flex-1">{selectedModifier.dish.name}</span>
+              <span className="flex-1">{dishDisplayName(selectedModifier.dish, unknownItem)}</span>
               {showPrice && <span className="flex-0 w-[70px] text-right">{formatNumber(price)}</span>}
             </div>
 

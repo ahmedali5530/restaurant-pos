@@ -19,6 +19,7 @@ export const TOP_LEVEL_BUILD_MODULES = [
   'accounts',
   'hr',
   'integrations',
+  'loyalty',
   'settings',
 ] as const;
 

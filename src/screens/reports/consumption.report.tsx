@@ -142,15 +142,15 @@ export const ConsumptionReport = () => {
     >
       <div className="space-y-8">
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Items</p>
             <p className="text-2xl font-bold text-foreground">{formatInventoryNumber(consumptionData.length)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Sale Price</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalSalePrice)}</p>
           </div>
-          <div className="bg-surface p-4 rounded-lg">
+          <div className="card-dense">
             <p className="text-sm text-muted">Total Cost (Average)</p>
             <p className="text-2xl font-bold text-foreground">{withInventoryCurrency(totals.totalCostAverage)}</p>
           </div>

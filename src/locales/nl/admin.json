@@ -25,7 +25,9 @@
     "ariaLabel": "Beheertabs",
     "securityAlerts": "Beveiligingsmeldingen",
     "catalogPublish": "Catalogus publiceren",
-    "availability": "Beschikbaarheid"
+    "availability": "Beschikbaarheid",
+    "automationRules": "Automatiseringsregels",
+    "customers": "Klanten"
   },
   "columns": {
     "photo": "Foto",
@@ -108,7 +110,11 @@
     "available": "Beschikbaar",
     "availableQty": "Verkooplimiet",
     "extraBarcodes": "Extra barcodes",
-    "askQuantity": "Vraag aantal"
+    "askQuantity": "Vraag aantal",
+    "email": "E-mail",
+    "phone": "Telefoon",
+    "whatsapp": "WhatsApp",
+    "address": "Adres"
   },
   "entities": {
     "dish": "Gerecht",
@@ -169,7 +175,10 @@
     "smartImportModifierGroups": "Modifiergroepen AI-importeren",
     "smartImportMenuStructure": "AI-import menustructuur",
     "syncDishCosts": "Kosten bijwerken vanuit artikelen",
-    "menuTree": "Menuboom"
+    "menuTree": "Menuboom",
+    "automationRule": "Automatiseringsregel",
+    "customer": "Klant",
+    "menuDesigner": "Menu-ontwerper"
   },
   "delete": {
     "dish": "Artikel {{name}} verwijderen",
@@ -189,7 +198,8 @@
     "tax": "Belasting {{name}} verwijderen",
     "user": "Gebruiker {{name}} verwijderen",
     "role": "Rol {{name}} verwijderen",
-    "shift": "Dienst {{name}} verwijderen"
+    "shift": "Dienst {{name}} verwijderen",
+    "automationRule": "Automatiseringsregel {{name}} verwijderen"
   },
   "forms": {
     "createDish": "Nieuw gerecht aanmaken",
@@ -487,7 +497,15 @@
     "roundnessHexagon": "Zeshoek",
     "smartImportFloorLayoutTitle": "AI-import plattegrond (CSV, Excel, PDF, afbeelding)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Selecteer een ingeschakelde gateway",
+    "noEnabledPaymentGateways": "Schakel eerst een betaalgateway in en configureer die onder Integraties.",
+    "configureGatewayInIntegrations": "Gatewaymodus en inloggegevens worden geconfigureerd onder Integraties.",
+    "createCustomer": "Nieuwe klant aanmaken",
+    "updateCustomer": "{{name}} bijwerken",
+    "pointsPerCurrency": "Punten per munteenheid",
+    "minRedeemPoints": "Minimum in te wisselen punten",
+    "maxRedeemPoints": "Maximum in te wisselen punten"
   },
   "dishView": {
     "detailsTitle": "Gerechtdetails",
@@ -563,6 +581,9 @@
       },
       "integrations": {
         "label": "Integraties"
+      },
+      "loyalty": {
+        "label": "Loyaliteit"
       }
     },
     "permissions": {
@@ -858,7 +879,33 @@
       "settings.backup": "Instellingenback-up",
       "settings.restore": "Instellingen herstellen",
       "settings.database": "Databaseback-up",
-      "settings.customer_display": "Klantenscherm"
+      "settings.customer_display": "Klantenscherm",
+      "admin.automation_rules": "Automatiseringsregels",
+      "admin.automation_rules.create": "Automatiseringsregels maken",
+      "admin.automation_rules.update": "Automatiseringsregels bijwerken",
+      "admin.automation_rules.delete": "Automatiseringsregels verwijderen",
+      "admin.automation_rules.run": "Automatiseringsregels uitvoeren",
+      "loyalty": "Loyaliteit",
+      "loyalty.customers": "Klanten",
+      "loyalty.customers.create": "Klanten aanmaken",
+      "loyalty.customers.update": "Klanten bijwerken",
+      "loyalty.customers.import": "Klanten importeren",
+      "loyalty.whatsapp": "WhatsApp-gesprekken",
+      "loyalty.program": "Loyaliteitsprogramma",
+      "loyalty.program.update": "Loyaliteitsprogramma bijwerken",
+      "loyalty.groups": "Klantgroepen",
+      "loyalty.groups.create": "Klantgroepen maken",
+      "loyalty.groups.update": "Klantgroepen bijwerken",
+      "loyalty.campaigns": "Loyaliteitscampagnes",
+      "loyalty.campaigns.create": "Loyaliteitscampagnes maken",
+      "loyalty.campaigns.update": "Loyaliteitscampagnes versturen",
+      "loyalty.feedback": "Gastfeedback",
+      "loyalty.feedback.create": "Feedbackformulieren maken",
+      "loyalty.feedback.update": "Feedbackformulieren bijwerken",
+      "loyalty.reservations": "Reserveringen",
+      "loyalty.reservations.create": "Reserveringen aanmaken",
+      "loyalty.reservations.update": "Reserveringen bijwerken",
+      "reports.customer_analytics": "Klantanalyse"
     }
   },
   "discountEngine": {
@@ -1039,7 +1086,8 @@
     "hideDetails": "▼ Details verbergen",
     "showDetails": "▶ Details tonen",
     "badgeTooltip": "{{count}} open kritieke melding(en)",
-    "badgeTooltipPlural": "{{count}} open kritieke waarschuwingen"
+    "badgeTooltipPlural": "{{count}} open kritieke waarschuwingen",
+    "acknowledged": "Melding bevestigd"
   },
   "catalogPublish": {
     "noAccess": "U heeft de rechten Catalogus publiceren nodig voor dit scherm.",
@@ -1236,5 +1284,132 @@
       "address": "Adres",
       "ok": "Als u dit kunt lezen, is de printer verbonden."
     }
+  },
+  "automationRules": {
+    "entity": "Automatiseringsregel",
+    "trigger": "Trigger",
+    "triggerSchedule": "Planning",
+    "triggerEvent": "Gebeurtenis",
+    "scheduleTime": "Tijd",
+    "scheduleDays": "Dagen",
+    "scheduleTimeRequired": "Tijd is verplicht",
+    "eventName": "Gebeurtenis",
+    "eventRequired": "Selecteer een gebeurtenis",
+    "largeDiscountOnly": "Alleen grote kortingen",
+    "when": "Wanneer",
+    "events": {
+      "order_void": "Bestelling geannuleerd",
+      "order_refund": "Bestelling terugbetaald",
+      "order_discount": "Bestelkorting",
+      "OrderCancelled": "Bestelling geannuleerd",
+      "OrderCreated": "Bestelling aangemaakt",
+      "SaleCompleted": "Verkoop voltooid",
+      "InvoiceCreated": "Factuur aangemaakt",
+      "PaymentCompleted": "Betaling voltooid",
+      "CustomerCreated": "Klant aangemaakt",
+      "DayClosed": "Dag afgesloten",
+      "PurchaseReceived": "Inkoop ontvangen",
+      "PurchaseReturned": "Inkoop geretourneerd",
+      "WasteRecorded": "Derving geregistreerd",
+      "InventoryAdjusted": "Voorraad aangepast",
+      "InventoryDocumentAdjusted": "Voorraaddocument aangepast",
+      "InventoryIssued": "Voorraad uitgegeven",
+      "IssueReturned": "Uitgifte geretourneerd",
+      "InventoryTransferred": "Voorraad verplaatst",
+      "ProductionCompleted": "Productie voltooid",
+      "InventoryPosted": "Voorraad geboekt",
+      "InventoryReversed": "Voorraad teruggedraaid",
+      "StockCountCompleted": "Voorraadtelling voltooid",
+      "PayrollPosted": "Salaris geboekt",
+      "JournalPosted": "Journaal geboekt",
+      "JournalReversed": "Journaal teruggedraaid",
+      "clock_in": "Ingeklokt",
+      "clock_out": "Uitgeklokt",
+      "new_employee": "Nieuwe medewerker",
+      "WhatsAppConversationStarted": "WhatsApp-gesprek gestart",
+      "WhatsAppMessageReceived": "WhatsApp-bericht ontvangen",
+      "WhatsAppOrderPlaced": "WhatsApp-bestelling geplaatst",
+      "WhatsAppOrderAccepted": "WhatsApp-bestelling geaccepteerd",
+      "WhatsAppOrderReady": "WhatsApp-bestelling klaar",
+      "WhatsAppOrderOutForDelivery": "WhatsApp-bestelling onderweg",
+      "WhatsAppOrderCancelled": "WhatsApp-bestelling geannuleerd"
+    },
+    "action": "Actie",
+    "channels": "Kanalen",
+    "recipientUsers": "Ontvangers",
+    "recipientRoles": "Ontvangerrollen",
+    "message": "Bericht",
+    "prompt": "Prompt",
+    "runNow": "Nu uitvoeren",
+    "running": "Regel wordt uitgevoerd…",
+    "notFound": "Regel niet gevonden",
+    "create": "Automatiseringsregel maken",
+    "update": "{{name}} bijwerken",
+    "recipientsRequired": "Selecteer minstens één gebruiker of rol",
+    "messageRequired": "Bericht is verplicht voor bericht verzenden",
+    "eventAutoMessage": "Gebeurtenisregels sturen de gebeurtenisdetails automatisch. Een aangepast bericht is niet verplicht.",
+    "promptRequired": "Prompt is verplicht voor een aangepaste promptactie",
+    "promptCheckRequired": "Controleer de prompt en bekijk het voorbeeld voordat u opslaat",
+    "checkPrompt": "Prompt controleren",
+    "checkingPrompt": "Prompt wordt gecontroleerd…",
+    "promptCheckPassed": "Promptcontrole geslaagd",
+    "promptPreview": "Promptvoorbeeld",
+    "promptReadOnly": "Aangepaste automatiseringsprompts zijn alleen-lezen en mogen geen wijzigingen voorstellen",
+    "promptAiRequired": "Kashif-toegang is vereist om een aangepaste prompt te controleren of uit te voeren",
+    "promptEmptyAnswer": "De promptcontrole gaf een leeg antwoord terug",
+    "runSuccess": "{{delivered}} bezorgd, {{skipped}} overgeslagen",
+    "actions": {
+      "send_sales_snapshot": "Verkoopoverzicht verzenden",
+      "send_message": "Bericht verzenden",
+      "run_prompt": "Aangepaste prompt",
+      "propose_write": "Schrijven voorstellen"
+    },
+    "channelOptions": {
+      "in_app": "In-app",
+      "email": "E-mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Maandag",
+      "tue": "Dinsdag",
+      "wed": "Woensdag",
+      "thu": "Donderdag",
+      "fri": "Vrijdag",
+      "sat": "Zaterdag",
+      "sun": "Zondag"
+    },
+    "promptWritePreview": "{{tool}} voorgesteld met {{count}} record(s). Er wordt niets opgeslagen tot een ontvanger bevestigt.",
+    "smtpRequired": "E-mail is niet geconfigureerd",
+    "smsRequired": "SMS is niet geconfigureerd",
+    "whatsappRequired": "WhatsApp is niet geconfigureerd",
+    "triggerLive": "Live",
+    "liveKind": "Bewaken",
+    "liveKindRequired": "Kies wat deze live-regel moet bewaken",
+    "liveThreshold": "Actiedrempel",
+    "liveWindowMinutes": "Terugkijkperiode (minuten)",
+    "liveAutoMessage": "Live-regels controleren continu zolang ze aan staan. Bevindingen worden automatisch verzonden. Inkoop- en beschikbaarheids­wijzigingen blijven in de inbox tot een ontvanger bevestigt.",
+    "liveKinds": {
+      "sync_conflicts": "Synchronisatieconflicten",
+      "purchase_reorder": "Artikelen om in te kopen",
+      "stock_availability": "Beschikbaarheid van gerechten op voorraad",
+      "excessive_staff_actions": "Buitensporige annuleringen, kortingen of terugbetalingen",
+      "anomaly_detection": "Beveiligingsanomalieën"
+    }
+  },
+  "menuDesigner": {
+    "title": "Menu-ontwerper",
+    "dragHint": "Sleep categorieën en gerechten om de volgorde te wijzigen.",
+    "loading": "Menu laden…",
+    "empty": "Geen gerechten in deze categorie.",
+    "uncategorized": "Zonder categorie",
+    "selectHint": "Selecteer een categorie of gerecht om het uiterlijk te wijzigen.",
+    "categoryStyle": "Categorie",
+    "dishStyle": "Gerecht",
+    "clearColors": "Themakleuren gebruiken",
+    "photoLocked": "De foto kan alleen worden gewijzigd in de gedeelde catalogus of bij een filiaal-eigen gerecht.",
+    "saved": "Menu-indeling opgeslagen",
+    "unsavedTitle": "Menuwijzigingen negeren?",
+    "unsavedMessage": "Er zijn niet-opgeslagen wijzigingen in indeling of stijl."
   }
 }

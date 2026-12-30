@@ -3,8 +3,6 @@ import { Menu } from "@/api/model/menu.ts";
 import { Tables } from "@/api/db/tables.ts";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus, faList, faCheck, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { createColumnHelper } from "@tanstack/react-table";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { TableComponent } from "@/components/common/table/table.tsx";
@@ -19,6 +17,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { Check, ListBullets, PencilSimple, Plus, X } from "@phosphor-icons/react";
 
 export const AdminMenus = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -67,7 +66,7 @@ export const AdminMenus = () => {
     columnHelper.accessor("active", {
       header: t('columns.active'),
       enableColumnFilter: false,
-      cell: info => info.getValue() !== false ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />
+      cell: info => info.getValue() !== false ? <Check className="text-success-500" /> : <X className="text-danger-500" />
     }),
     columnHelper.accessor("items", {
       header: t('columns.itemsCount'),
@@ -102,7 +101,7 @@ export const AdminMenus = () => {
                   description: getAccessRuleChildLabel('admin.menus.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <IconTooltipButton label={t('forms.manageMenuItems')}
               variant="primary"
@@ -115,7 +114,7 @@ export const AdminMenus = () => {
                   description: getAccessRuleChildLabel('admin.menus.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faList}/></IconTooltipButton>
+            ><ListBullets /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.menu', { name: info.row.original.name })}
@@ -135,6 +134,7 @@ export const AdminMenus = () => {
       db,
       id,
       entityLabel: t('entities.menu'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.settings} WHERE key = 'delivery_menu' AND value = $idRecord GROUP ALL`
@@ -166,7 +166,7 @@ export const AdminMenus = () => {
               module: 'admin.menus.create',
               description: getAccessRuleChildLabel('admin.menus.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-menus">{t('buttons.menu')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={Plus} data-testid="admin-add-menus">{t('buttons.menu')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

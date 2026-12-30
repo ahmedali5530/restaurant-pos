@@ -25,7 +25,9 @@
     "ariaLabel": "Abas de administração",
     "securityAlerts": "Alertas de Segurança",
     "catalogPublish": "Publicar catálogo",
-    "availability": "Disponibilidade"
+    "availability": "Disponibilidade",
+    "automationRules": "Regras de automação",
+    "customers": "Clientes"
   },
   "columns": {
     "photo": "Foto",
@@ -108,7 +110,11 @@
     "available": "Disponível",
     "availableQty": "Limite de venda",
     "extraBarcodes": "Códigos extras",
-    "askQuantity": "Pedir quantidade"
+    "askQuantity": "Pedir quantidade",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "whatsapp": "WhatsApp",
+    "address": "Endereço"
   },
   "entities": {
     "dish": "Prato",
@@ -169,7 +175,10 @@
     "smartImportModifierGroups": "Importação IA de grupos de modificadores",
     "smartImportMenuStructure": "Importar estrutura do cardápio com IA",
     "syncDishCosts": "Atualizar custos a partir dos itens",
-    "menuTree": "Árvore do cardápio"
+    "menuTree": "Árvore do cardápio",
+    "automationRule": "Regra de automação",
+    "customer": "Cliente",
+    "menuDesigner": "Designer de cardápio"
   },
   "delete": {
     "dish": "Excluir item {{name}}",
@@ -189,7 +198,8 @@
     "tax": "Excluir imposto {{name}}",
     "user": "Excluir usuário {{name}}",
     "role": "Excluir função {{name}}",
-    "shift": "Excluir turno {{name}}"
+    "shift": "Excluir turno {{name}}",
+    "automationRule": "Excluir regra {{name}}"
   },
   "forms": {
     "createDish": "Criar novo prato",
@@ -487,7 +497,15 @@
     "roundnessHexagon": "Hexágono",
     "smartImportFloorLayoutTitle": "Importação IA do layout (CSV, Excel, PDF, imagem)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Selecione um gateway habilitado",
+    "noEnabledPaymentGateways": "Habilite e configure primeiro um gateway de pagamento em Integrações.",
+    "configureGatewayInIntegrations": "O modo e as credenciais do gateway são configurados em Integrações.",
+    "createCustomer": "Criar novo cliente",
+    "updateCustomer": "Atualizar {{name}}",
+    "pointsPerCurrency": "Pontos por unidade monetária",
+    "minRedeemPoints": "Pontos mínimos para resgate",
+    "maxRedeemPoints": "Pontos máximos para resgate"
   },
   "dishView": {
     "detailsTitle": "Detalhes do prato",
@@ -563,6 +581,9 @@
       },
       "integrations": {
         "label": "Integrações"
+      },
+      "loyalty": {
+        "label": "Fidelidade"
       }
     },
     "permissions": {
@@ -858,7 +879,33 @@
       "settings.backup": "Backup de configurações",
       "settings.restore": "Restaurar configurações",
       "settings.database": "Backup do banco",
-      "settings.customer_display": "Tela do cliente"
+      "settings.customer_display": "Tela do cliente",
+      "admin.automation_rules": "Regras de automação",
+      "admin.automation_rules.create": "Criar regras de automação",
+      "admin.automation_rules.update": "Atualizar regras de automação",
+      "admin.automation_rules.delete": "Excluir regras de automação",
+      "admin.automation_rules.run": "Executar regras de automação",
+      "loyalty": "Fidelidade",
+      "loyalty.customers": "Clientes",
+      "loyalty.customers.create": "Criar clientes",
+      "loyalty.customers.update": "Atualizar clientes",
+      "loyalty.customers.import": "Importar clientes",
+      "loyalty.whatsapp": "Conversas do WhatsApp",
+      "loyalty.program": "Programa de fidelidade",
+      "loyalty.program.update": "Atualizar programa de fidelidade",
+      "loyalty.groups": "Grupos de clientes",
+      "loyalty.groups.create": "Criar grupos de clientes",
+      "loyalty.groups.update": "Atualizar grupos de clientes",
+      "loyalty.campaigns": "Campanhas de fidelidade",
+      "loyalty.campaigns.create": "Criar campanhas de fidelidade",
+      "loyalty.campaigns.update": "Enviar campanhas de fidelidade",
+      "loyalty.feedback": "Feedback dos clientes",
+      "loyalty.feedback.create": "Criar formulários de feedback",
+      "loyalty.feedback.update": "Atualizar formulários de feedback",
+      "loyalty.reservations": "Reservas",
+      "loyalty.reservations.create": "Criar reservas",
+      "loyalty.reservations.update": "Atualizar reservas",
+      "reports.customer_analytics": "Análise de clientes"
     }
   },
   "discountEngine": {
@@ -1039,7 +1086,8 @@
     "hideDetails": "▼ Ocultar detalhes",
     "showDetails": "▶ Mostrar detalhes",
     "badgeTooltip": "{{count}} alerta(s) crítico(s) aberto(s)",
-    "badgeTooltipPlural": "{{count}} alertas críticos abertos"
+    "badgeTooltipPlural": "{{count}} alertas críticos abertos",
+    "acknowledged": "Alerta reconhecido"
   },
   "catalogPublish": {
     "noAccess": "Você precisa da permissão Publicar catálogo para usar esta tela.",
@@ -1236,5 +1284,132 @@
       "address": "Endereço",
       "ok": "Se você consegue ler isto, a impressora está conectada."
     }
+  },
+  "automationRules": {
+    "entity": "Regra de automação",
+    "trigger": "Gatilho",
+    "triggerSchedule": "Agendamento",
+    "triggerEvent": "Evento",
+    "scheduleTime": "Horário",
+    "scheduleDays": "Dias",
+    "scheduleTimeRequired": "O horário é obrigatório",
+    "eventName": "Evento",
+    "eventRequired": "Selecione um evento",
+    "largeDiscountOnly": "Somente descontos grandes",
+    "when": "Quando",
+    "events": {
+      "order_void": "Cancelamento de pedido",
+      "order_refund": "Reembolso de pedido",
+      "order_discount": "Desconto de pedido",
+      "OrderCancelled": "Pedido cancelado",
+      "OrderCreated": "Pedido criado",
+      "SaleCompleted": "Venda concluída",
+      "InvoiceCreated": "Fatura criada",
+      "PaymentCompleted": "Pagamento concluído",
+      "CustomerCreated": "Cliente criado",
+      "DayClosed": "Dia fechado",
+      "PurchaseReceived": "Compra recebida",
+      "PurchaseReturned": "Compra devolvida",
+      "WasteRecorded": "Desperdício registrado",
+      "InventoryAdjusted": "Estoque ajustado",
+      "InventoryDocumentAdjusted": "Documento de estoque ajustado",
+      "InventoryIssued": "Estoque emitido",
+      "IssueReturned": "Emissão devolvida",
+      "InventoryTransferred": "Estoque transferido",
+      "ProductionCompleted": "Produção concluída",
+      "InventoryPosted": "Estoque lançado",
+      "InventoryReversed": "Estoque estornado",
+      "StockCountCompleted": "Contagem de estoque concluída",
+      "PayrollPosted": "Folha lançada",
+      "JournalPosted": "Lançamento contabilizado",
+      "JournalReversed": "Lançamento estornado",
+      "clock_in": "Entrada",
+      "clock_out": "Saída",
+      "new_employee": "Novo funcionário",
+      "WhatsAppConversationStarted": "Conversa do WhatsApp iniciada",
+      "WhatsAppMessageReceived": "Mensagem do WhatsApp recebida",
+      "WhatsAppOrderPlaced": "Pedido do WhatsApp criado",
+      "WhatsAppOrderAccepted": "Pedido do WhatsApp aceito",
+      "WhatsAppOrderReady": "Pedido do WhatsApp pronto",
+      "WhatsAppOrderOutForDelivery": "Pedido do WhatsApp saiu para entrega",
+      "WhatsAppOrderCancelled": "Pedido do WhatsApp cancelado"
+    },
+    "action": "Ação",
+    "channels": "Canais",
+    "recipientUsers": "Usuários destinatários",
+    "recipientRoles": "Funções destinatárias",
+    "message": "Mensagem",
+    "prompt": "Prompt",
+    "runNow": "Executar agora",
+    "running": "Executando regra…",
+    "notFound": "Regra não encontrada",
+    "create": "Criar regra de automação",
+    "update": "Atualizar {{name}}",
+    "recipientsRequired": "Selecione pelo menos um usuário ou função",
+    "messageRequired": "A mensagem é obrigatória para enviar mensagem",
+    "eventAutoMessage": "Regras por evento enviam os detalhes do evento automaticamente. Não é necessária uma mensagem personalizada.",
+    "promptRequired": "O prompt é obrigatório para uma ação de prompt personalizado",
+    "promptCheckRequired": "Verifique o prompt e revise a prévia antes de salvar",
+    "checkPrompt": "Verificar prompt",
+    "checkingPrompt": "Verificando prompt…",
+    "promptCheckPassed": "Verificação do prompt concluída",
+    "promptPreview": "Prévia do prompt",
+    "promptReadOnly": "Prompts de automação personalizados são somente leitura e não podem propor alterações",
+    "promptAiRequired": "É necessário acesso ao Kashif para verificar ou executar um prompt personalizado",
+    "promptEmptyAnswer": "A verificação do prompt retornou uma resposta vazia",
+    "runSuccess": "{{delivered}} entregues, {{skipped}} ignorados",
+    "actions": {
+      "send_sales_snapshot": "Enviar resumo de vendas",
+      "send_message": "Enviar mensagem",
+      "run_prompt": "Prompt personalizado",
+      "propose_write": "Propor gravação"
+    },
+    "channelOptions": {
+      "in_app": "No app",
+      "email": "E-mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Segunda",
+      "tue": "Terça",
+      "wed": "Quarta",
+      "thu": "Quinta",
+      "fri": "Sexta",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    },
+    "promptWritePreview": "{{tool}} proposto com {{count}} registro(s). Nada é salvo até um destinatário confirmar.",
+    "smtpRequired": "O e-mail não está configurado",
+    "smsRequired": "SMS não está configurado",
+    "whatsappRequired": "WhatsApp não está configurado",
+    "triggerLive": "Ao vivo",
+    "liveKind": "Monitorar",
+    "liveKindRequired": "Selecione o que esta regra ao vivo deve monitorar",
+    "liveThreshold": "Limite de ações",
+    "liveWindowMinutes": "Janela (minutos)",
+    "liveAutoMessage": "Regras ao vivo verificam continuamente enquanto estão ativas. Os achados são enviados automaticamente. Compras e mudanças de disponibilidade ficam na caixa de entrada até um destinatário confirmar.",
+    "liveKinds": {
+      "sync_conflicts": "Conflitos de sincronização",
+      "purchase_reorder": "Itens para comprar",
+      "stock_availability": "Disponibilidade de pratos pelo estoque",
+      "excessive_staff_actions": "Cancelamentos, descontos ou reembolsos excessivos",
+      "anomaly_detection": "Anomalias de segurança"
+    }
+  },
+  "menuDesigner": {
+    "title": "Designer de cardápio",
+    "dragHint": "Arraste categorias e pratos para alterar a ordem.",
+    "loading": "Carregando cardápio…",
+    "empty": "Nenhum prato nesta categoria.",
+    "uncategorized": "Sem categoria",
+    "selectHint": "Selecione uma categoria ou prato para alterar a aparência.",
+    "categoryStyle": "Categoria",
+    "dishStyle": "Prato",
+    "clearColors": "Usar cores do tema",
+    "photoLocked": "A foto só pode ser alterada no catálogo compartilhado ou em um prato da filial.",
+    "saved": "Layout do cardápio salvo",
+    "unsavedTitle": "Descartar alterações do cardápio?",
+    "unsavedMessage": "Há alterações de layout ou estilo não salvas."
   }
 }

@@ -111,5 +111,215 @@
   "kraItemOverridesDirty": "не сохранено",
   "kraItemClsCd": "Код классификации",
   "kraTaxTyCd": "Тип налога (A–E)",
-  "kraItemClsCdPlaceholder": "По умолчанию провайдера"
+  "kraItemClsCdPlaceholder": "По умолчанию провайдера",
+  "smtp": {
+    "title": "Почта уведомлений (SMTP)",
+    "help": "Используется для писем правил автоматизации. Пароль хранится только на API-сервере. Порт 587 использует STARTTLS, порт 465 — SSL.",
+    "host": "SMTP-хост",
+    "port": "Порт",
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "passwordKeep": "Пароль (оставьте пустым, чтобы сохранить)",
+    "from": "Адрес отправителя",
+    "secure": "Использовать TLS",
+    "save": "Сохранить SMTP",
+    "saved": "Настройки SMTP сохранены",
+    "testTo": "Отправить тест на",
+    "test": "Отправить тест",
+    "testSent": "Тестовое письмо отправлено"
+  },
+  "twilio": {
+    "accountSid": "SID аккаунта",
+    "authToken": "Токен авторизации",
+    "authTokenKeep": "Токен (оставьте пустым, чтобы сохранить)"
+  },
+  "twilioSms": {
+    "title": "SMS уведомлений (Twilio)",
+    "help": "Используется для SMS правил. Токен хранится только на API-сервере.",
+    "from": "Номер отправителя SMS",
+    "save": "Сохранить Twilio SMS",
+    "saved": "Настройки Twilio SMS сохранены",
+    "testTo": "Отправить тестовое SMS на",
+    "test": "Отправить тестовое SMS",
+    "testSent": "Тестовое SMS отправлено"
+  },
+  "twilioWhatsapp": {
+    "title": "WhatsApp уведомлений (Twilio)",
+    "help": "Используется для WhatsApp правил. Токен хранится только на API-сервере.",
+    "from": "Номер отправителя WhatsApp",
+    "save": "Сохранить Twilio WhatsApp",
+    "saved": "Настройки Twilio WhatsApp сохранены",
+    "testTo": "Отправить тестовый WhatsApp на",
+    "test": "Отправить тестовый WhatsApp",
+    "testSent": "Тестовый WhatsApp отправлен"
+  },
+  "channel": {
+    "provider": "Провайдер",
+    "from": "Номер отправителя",
+    "apiKey": "API-ключ",
+    "apiSecret": "Секрет API",
+    "apiSecretKeep": "Секрет API (оставьте пустым, чтобы сохранить)",
+    "accessKey": "Ключ доступа",
+    "accessKeyKeep": "Ключ доступа (оставьте пустым, чтобы сохранить)",
+    "phoneNumberId": "ID номера телефона",
+    "wabaId": "ID аккаунта WhatsApp Business",
+    "accessToken": "Токен доступа",
+    "accessTokenKeep": "Токен доступа (оставьте пустым, чтобы сохранить)",
+    "url": "HTTPS URL",
+    "method": "Метод",
+    "authHeader": "Заголовок авторизации",
+    "authToken": "Токен авторизации",
+    "extraHeaders": "Дополнительные заголовки (JSON)",
+    "bodyTemplate": "Шаблон тела",
+    "gatewayUrl": "URL в локальной сети",
+    "androidApiKey": "API-ключ",
+    "androidApiKeyKeep": "API-ключ (оставьте пустым, чтобы сохранить)",
+    "androidHelp": "Отправляет SMS через Android-приложение POSR с SIM-карты телефона. Скопируйте URL локальной сети и API-ключ с телефона. Ожидается HTTP в локальной сети.",
+    "webHelp": "Привязывает аккаунт WhatsApp к сервису POSR WhatsApp Web. В Docker Compose используйте http://whatsapp:3144. Укажите тот же API-ключ, что и WHATSAPP_API_KEY у сервиса. Ожидается HTTP в локальной сети.",
+    "webApiKey": "API-ключ",
+    "webApiKeyKeep": "API-ключ (оставьте пустым, чтобы сохранить)",
+    "webPair": "Привязать WhatsApp",
+    "webPairStarted": "Привязка WhatsApp запущена",
+    "webRefreshQr": "Обновить QR",
+    "webLogout": "Выйти",
+    "webLoggedOut": "Сессия WhatsApp завершена",
+    "webQrHint": "На телефоне откройте WhatsApp → Связанные устройства → Привязать устройство и отсканируйте этот QR.",
+    "webStatus": "Сессия",
+    "webStatuses": {
+      "disconnected": "Отключено",
+      "qr": "Ожидание сканирования QR",
+      "connecting": "Подключение",
+      "ready": "Готово",
+      "auth_failure": "Ошибка аутентификации",
+      "reconnecting": "Переподключение"
+    },
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
+      "custom": "Свой"
+    },
+    "email": {
+      "title": "Почта уведомлений",
+      "help": "Используется для писем правил автоматизации. Секреты хранятся только на API-сервере.",
+      "save": "Сохранить почту",
+      "saved": "Настройки почты сохранены",
+      "testTo": "Отправить тест на",
+      "test": "Отправить тест",
+      "testSent": "Тестовое письмо отправлено"
+    },
+    "sms": {
+      "title": "SMS уведомлений",
+      "help": "Используется для SMS правил автоматизации. Секреты хранятся только на API-сервере.",
+      "save": "Сохранить SMS",
+      "saved": "Настройки SMS сохранены",
+      "testTo": "Отправить тестовое SMS на",
+      "test": "Отправить тестовое SMS",
+      "testSent": "Тестовое SMS отправлено"
+    },
+    "whatsapp": {
+      "title": "WhatsApp уведомлений",
+      "help": "Используется для WhatsApp правил автоматизации. Секреты хранятся только на API-сервере.",
+      "save": "Сохранить WhatsApp",
+      "saved": "Настройки WhatsApp сохранены",
+      "testTo": "Отправить тестовый WhatsApp на",
+      "test": "Отправить тестовый WhatsApp",
+      "testSent": "Тестовый WhatsApp отправлен"
+    }
+  },
+  "payment": {
+    "title": "Платежи {{name}}",
+    "helpDefault": "Настройте этот шлюз для удалённых типов оплаты. Секреты остаются на платёжном сервере.",
+    "credentialsHint": "Учётные данные хранятся в зашифрованном виде. Оставьте секретные поля пустыми, чтобы сохранить текущие значения.",
+    "mode": "Режим шлюза",
+    "sandbox": "Песочница",
+    "live": "Боевой",
+    "secretKeep": "Оставьте пустым, чтобы сохранить",
+    "save": "Сохранить шлюз",
+    "saving": "Сохранение…",
+    "saved": "Настройки {{name}} сохранены",
+    "loadFailed": "Не удалось загрузить настройки шлюза",
+    "saveFailed": "Не удалось сохранить настройки шлюза",
+    "unknown": "Неизвестный платёжный шлюз",
+    "help": {
+      "stripe": "Встроенная оплата Stripe Elements. Установите режим песочницы (тестовые ключи) или боевой.",
+      "paypal": "Встроенные кнопки PayPal. Установите песочницу или боевой режим. ID вебхука необязателен, но рекомендуется.",
+      "razorpay": "Встроенная оплата Razorpay. Установите песочницу (тестовые ключи) или боевой режим.",
+      "jazzcash": "Перенаправление на размещённую страницу JazzCash. Установите песочницу или боевой режим. Тип по умолчанию — CARD.",
+      "mpesa": "Используется платёжным сервером для Daraja STK Push. Установите песочницу или боевой режим.",
+      "telebirr": "Создаёт URL оплаты Telebirr, который POS показывает как QR. Установите песочницу или боевой режим.",
+      "nano": "Только приём: закрытый ключ не хранится. POS показывает QR nano: и подтверждает оплату через HTTPS-узел. Частные и локальные URL отклоняются."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Публичный ключ",
+        "secret_key": "Секретный ключ",
+        "webhook_secret": "Секрет подписи вебхука"
+      },
+      "paypal": {
+        "client_id": "ID клиента",
+        "client_secret": "Секрет клиента",
+        "webhook_secret": "ID вебхука"
+      },
+      "razorpay": {
+        "public_key": "ID ключа",
+        "secret_key": "Секрет ключа",
+        "webhook_secret": "Секрет вебхука"
+      },
+      "jazzcash": {
+        "merchant_id": "ID продавца",
+        "client_secret": "Пароль",
+        "integrity_salt": "Соль целостности",
+        "public_key": "Тип транзакции (необязательно)",
+        "webhook_secret": "Запасная соль IPN (необязательно)"
+      },
+      "mpesa": {
+        "client_id": "Ключ потребителя",
+        "client_secret": "Секрет потребителя",
+        "integrity_salt": "Passkey Lipa na M-Pesa",
+        "merchant_id": "Business ShortCode",
+        "public_key": "Тип транзакции (необязательно)"
+      },
+      "telebirr": {
+        "client_id": "ID приложения Fabric",
+        "client_secret": "Секрет приложения",
+        "public_key": "ID приложения продавца",
+        "merchant_id": "Код продавца",
+        "secret_key": "Закрытый ключ RSA (PEM)",
+        "integrity_salt": "Запасной базовый веб-URL (необязательно)",
+        "webhook_secret": "Ключ проверки уведомления (необязательно)"
+      },
+      "nano": {
+        "public_key": "Адрес получения",
+        "client_id": "RPC URL узла",
+        "merchant_id": "Цена 1 XNO в валюте POS"
+      }
+    }
+  },
+  "inbound": {
+    "title": "Входящий автоответ",
+    "help": "Если включено, сообщения клиентов в WhatsApp сохраняются, и POSR может ответить приветствием, меню, часами работы, заказом блюд или справкой.",
+    "enabled": "Включить входящий автоответ",
+    "greeting": "Текст приветствия",
+    "hours": "Текст часов работы",
+    "helpText": "Текст справки",
+    "customProvider": "Входящий WhatsApp требует провайдер Web, Meta или Twilio. Custom только отправляет.",
+    "webhookUrl": "URL вебхука",
+    "webhookHelp": "Вставьте этот URL в консоль {{provider}}, чтобы сообщения клиентов доходили до POSR.",
+    "conversations": "Диалоги",
+    "conversationsHelp": "Список сохранённых чатов WhatsApp и заказов блюд только для чтения.",
+    "empty": "Диалогов WhatsApp пока нет.",
+    "select": "Выберите диалог, чтобы прочитать переписку.",
+    "refresh": "Обновить",
+    "unknownCustomer": "Неизвестный клиент",
+    "inboundMessage": "Клиент",
+    "outboundMessage": "Ресторан",
+    "loadFailed": "Не удалось загрузить диалоги WhatsApp"
+  }
 }

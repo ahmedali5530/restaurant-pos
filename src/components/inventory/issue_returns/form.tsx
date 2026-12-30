@@ -18,8 +18,6 @@ import {InventoryIssue} from "@/api/model/inventory_issue.ts";
 import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {User} from "@/api/model/user.ts";
 import {RecordId, StringRecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -48,6 +46,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import { roundInventory, withInventoryCurrency } from "@/lib/inventory/rounding.ts";
+import { Invoice, Trash } from "@phosphor-icons/react";
 
 interface InventoryIssueReturnItemFormValue {
   item: { label: string; value: string } | null;
@@ -701,7 +700,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
         <div className="flex flex-col gap-3 mb-3">
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t('columns.returnNumber')}</label>
+              <label className="form-label">{t('columns.returnNumber')}</label>
               <Controller
                 name="invoice_number"
                 control={control}
@@ -717,7 +716,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issuance", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.issuance')}</label>
+              <label className="form-label">{t('columns.issuance')}</label>
               <Controller
                 name="issuance"
                 control={control}
@@ -748,7 +747,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issuance", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.issuedTo')}</label>
+              <label className="form-label">{t('columns.issuedTo')}</label>
               <Controller
                 name="issued_to"
                 control={control}
@@ -766,7 +765,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
               <InputError error={get(errors, ["issued_to", "message"])}/>
             </div>
             <div className="flex-1">
-              <label>{t('columns.location')}</label>
+              <label className="form-label">{t('columns.location')}</label>
               <Controller
                 name="location"
                 control={control}
@@ -802,7 +801,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
 
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>Documents</label>
+              <label className="form-label">Documents</label>
               <input
                 type="file"
                 multiple
@@ -852,7 +851,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
                 />
                 <div className="flex gap-3">
                   <div className="flex-1">
-                    <label>{t('buttons.item')}</label>
+                    <label className="form-label">{t('buttons.item')}</label>
                     <Controller
                       name={`items.${index}.item`}
                       control={control}
@@ -918,7 +917,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
                      
                       onClick={() => remove(index)}
                     >
-                      <FontAwesomeIcon icon={faTrash}/>
+                      <Trash />
                     </IconTooltipButton>
                   </div>
                 </div>

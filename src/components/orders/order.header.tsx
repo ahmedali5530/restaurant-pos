@@ -2,9 +2,7 @@ import { Order, OrderStatus } from "@/api/model/order.ts";
 import { cn } from "@/lib/utils.ts";
 import {getInvoiceNumber, translateOrderStatus} from "@/lib/order.ts";
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPrint} from "@fortawesome/free-solid-svg-icons";
-
+import { Printer } from "@phosphor-icons/react";
 interface Props {
   order: Order
   tempPrinted?: boolean
@@ -53,7 +51,7 @@ export const OrderHeader = ({
               className="text-warning-600 bg-warning-100 px-2 py-1 rounded"
               title={t('print.tempAlreadyPrinted')}
             >
-              <FontAwesomeIcon icon={faPrint} />
+              <Printer />
             </span>
           )}
           <span className="text-lg font-bold bg-surface dark:bg-neutral-700 px-2 rounded">{order?.user?.first_name}</span>

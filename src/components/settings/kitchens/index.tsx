@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Kitchen } from "@/api/model/kitchen.ts";
 import { KitchenForm } from "@/components/settings/kitchens/kitchen.form.tsx";
@@ -18,6 +16,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createKitchenImportConfig} from "@/components/settings/kitchens/kitchen.import.config.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminKitchens = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -71,7 +70,7 @@ export const AdminKitchens = () => {
                   description: getAccessRuleChildLabel('admin.kitchens.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.kitchen', { name: info.row.original.name })}
@@ -91,6 +90,7 @@ export const AdminKitchens = () => {
       db,
       id,
       entityLabel: t('entities.kitchen'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.order_items_kitchen} WHERE kitchen = $idRecord GROUP ALL`
@@ -126,7 +126,7 @@ export const AdminKitchens = () => {
               module: 'admin.kitchens.create',
               description: getAccessRuleChildLabel('admin.kitchens.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-kitchens">{t('buttons.kitchen')}</Button>
+          }} icon={Plus} data-testid="admin-add-kitchens">{t('buttons.kitchen')}</Button>
         ]}
       />
 

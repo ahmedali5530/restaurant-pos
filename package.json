@@ -28,6 +28,7 @@
     "desktop:build:windows": "cd desktop && bun run build:windows",
     "desktop:prepare": "bash desktop/scripts/prepare-sidecars.sh",
     "desktop:prepare:bin": "bash desktop/scripts/prepare-sidecars.sh --skip-npm",
+    "whatsapp-server": "cd whatsapp && npm start",
     "docs:guide:capture": "node docs-automation/capture.mjs",
     "docs:guide:capture:one": "playwright test --config docs-automation/playwright.config.ts",
     "docs:guide:assemble": "node docs-automation/assemble.mjs",
@@ -36,10 +37,6 @@
     "docs:wave11:locales": "node docs-automation/build-wave11-translations.mjs && node docs-automation/generate-wave11-locales.mjs"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.1.2",
-    "@fortawesome/free-regular-svg-icons": "^6.1.2",
-    "@fortawesome/free-solid-svg-icons": "^6.1.2",
-    "@fortawesome/react-fontawesome": "^0.2.0",
     "@googlemaps/markerclusterer": "^2.6.2",
     "@hookform/resolvers": "^3.3.4",
     "@nivo/bar": "^0.99.0",
@@ -47,6 +44,7 @@
     "@nivo/line": "^0.99.0",
     "@nivo/pie": "^0.99.0",
     "@paypal/react-paypal-js": "^10.0.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@stripe/react-stripe-js": "^6.6.0",
     "@stripe/stripe-js": "^9.8.0",
     "@tanstack/react-query": "^5.32.0",
@@ -73,7 +71,7 @@
     "patch-package": "^8.0.1",
     "path": "^0.12.7",
     "pdfjs-dist": "^4.10.38",
-    "qs": "^6.16.0",
+    "qs": "^6.16.1",
     "react": "^18.2.0",
     "react-aria-components": "^1.13.0",
     "react-dom": "^18.2.0",
@@ -87,8 +85,8 @@
     "react-qr-code": "^2.0.18",
     "react-query": "^3.39.3",
     "react-responsive": "^9.0.2",
-    "react-router": "^7.18.2",
-    "react-router-dom": "^7.18.2",
+    "react-router": "^7.18.5",
+    "react-router-dom": "^7.18.5",
     "react-select": "^5.8.0",
     "react-table": "^7.8.0",
     "remark-gfm": "^4.0.1",
@@ -121,7 +119,7 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
     "fake-indexeddb": "^6.2.5",
-    "happy-dom": "^20.14.0",
+    "happy-dom": "^21.0.4",
     "playwright": "^1.62.1",
     "postcss": "^8.4.35",
     "rollup-plugin-visualizer": "^7.1.1",
@@ -129,10 +127,19 @@
     "typescript": "^5.0.2",
     "vite": "^8.3.0",
     "vite-plugin-pwa": "^1.3.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "overrides": {
-    "minimatch": "^9.0.6",
-    "lodash": "^4.18.1"
+    "minimatch": "^11.0.19",
+    "lodash": "^4.18.1",
+    "dompurify": "^3.4.18",
+    "cross-spawn": "^7.1.1",
+    "source-map-js": "^1.2.2",
+    "postcss-selector-parser": "^6.1.5",
+    "qs": "^6.16.1",
+    "ws": "^8.23.0",
+    "immutable": "^5.2.1",
+    "brace-expansion": "^5.1.6",
+    "semver": "^7.8.6"
   }
 }

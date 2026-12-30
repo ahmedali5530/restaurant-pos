@@ -6,10 +6,9 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryItemGroup} from "@/api/model/inventory_item_group.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {InventoryItemGroupForm} from "@/components/inventory/item_groups/form.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryItemGroups = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -61,7 +60,7 @@ export const InventoryItemGroups = () => {
               setFormModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPencil}/>
+            <PencilSimple />
           </IconTooltipButton>
         );
       },
@@ -81,7 +80,7 @@ export const InventoryItemGroups = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Item group
           </Button>

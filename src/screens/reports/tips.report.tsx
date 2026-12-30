@@ -57,11 +57,11 @@ const TipsSection = ({ distributions }: { distributions: TipDistributionRow[] })
   return (
     <>
       <div className="grid grid-cols-2 gap-4 mb-5">
-        <div className="border rounded-lg p-4 bg-surface">
+        <div className="card-dense">
           <div className="text-sm text-muted">Total tips</div>
           <div className="text-2xl font-semibold">{withCurrency(totalTips)}</div>
         </div>
-        <div className="border rounded-lg p-4 bg-surface">
+        <div className="card-dense">
           <div className="text-sm text-muted">Saved distributions</div>
           <div className="text-2xl font-semibold">{totalDistributions}</div>
         </div>

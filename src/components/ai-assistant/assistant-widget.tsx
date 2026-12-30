@@ -3,17 +3,6 @@ import {createPortal} from "react-dom";
 import {useTranslation} from "react-i18next";
 import {useLocation} from "react-router";
 import {useAtom} from "jotai";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {
-  faComments,
-  faTimes,
-  faSpinner,
-  faExpand,
-  faCompress,
-  faCircleQuestion,
-  faDownload,
-  faGear,
-} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {appPage} from "@/store/jotai.ts";
 import {useAllowedModules} from "@/hooks/useAllowedModules.ts";
@@ -64,6 +53,16 @@ import {
   formatAssistantUserContext,
   resolveAssistantUserContext,
 } from "@/lib/ai/assistant-user-context.ts";
+import {
+  collectProposalPromptChecks,
+  runAutomationPrompt,
+} from "@/lib/notifications/run-prompt.ts";
+import type {ImportDbLike} from "@/lib/data-import/types.ts";
+import {useSecurity} from "@/hooks/useSecurity.ts";
+import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import {WRITE_TOOL_PERMISSION_MODULES} from "@/lib/ai/tools/write-permissions.ts";
+import { ArrowsIn, ArrowsOut, DownloadSimple, File, Gear, Question, Robot, SpinnerGap, X } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const EXPANDED_STORAGE_KEY = "ai-assistant-expanded";
 const AUTO_EXPAND_MIN_LENGTH = 800;
@@ -97,6 +96,7 @@ export function AiAssistantWidget() {
   const location = useLocation();
   const [{user}] = useAtom(appPage);
   const db = useDB() as unknown as AssistantDbClient;
+  const {protectAction} = useSecurity();
 
   const visible = useMemo(() => {
     if (!user?.id) return false;
@@ -120,6 +120,11 @@ export function AiAssistantWidget() {
   const [analyzePreview, setAnalyzePreview] = useState<AssistantFilePreview | null>(null);
   const [personaId, setPersonaId] = useState<AssistantPersonaId>("analyst");
   const [deepResearch, setDeepResearch] = useState(false);
+  const [promptCheckNeeded, setPromptCheckNeeded] = useState(false);
+  const [promptCheckRunning, setPromptCheckRunning] = useState(false);
+  const [promptCheckPassed, setPromptCheckPassed] = useState(false);
+  const [promptCheckPreview, setPromptCheckPreview] = useState("");
+  const [promptCheckError, setPromptCheckError] = useState<string | null>(null);
 
   const assistantName = AI_ASSISTANT_NAME;
 
@@ -131,6 +136,10 @@ export function AiAssistantWidget() {
   const userId = user?.id ? String(user.id) : null;
   const writeContext = user ? {userId: String(user.id), user: {id: String(user.id)}} : undefined;
   const allowedModules = useAllowedModules(user);
+  const dbRef = useRef(db);
+  dbRef.current = db;
+  const modulesRef = useRef(allowedModules);
+  modulesRef.current = allowedModules;
 
   useEffect(() => {
     if (!userId) {
@@ -372,8 +381,72 @@ export function AiAssistantWidget() {
     ]);
   }, []);
 
-  const handleConfirm = async () => {
+  const pendingProposalId = pending?.proposal.proposalId ?? null;
+
+  useEffect(() => {
+    if (!pendingProposalId || !pending) {
+      setPromptCheckNeeded(false);
+      setPromptCheckRunning(false);
+      setPromptCheckPassed(false);
+      setPromptCheckPreview("");
+      setPromptCheckError(null);
+      return;
+    }
+
+    let cancelled = false;
+    setPromptCheckRunning(true);
+    setPromptCheckPassed(false);
+    setPromptCheckPreview("");
+    setPromptCheckError(null);
+
+    void (async () => {
+      try {
+        const targets = await collectProposalPromptChecks(
+          dbRef.current as unknown as ImportDbLike,
+          pending.proposal,
+        );
+        if (cancelled) return;
+        if (!targets.length) {
+          setPromptCheckNeeded(false);
+          setPromptCheckPassed(true);
+          return;
+        }
+        setPromptCheckNeeded(true);
+        const previews: string[] = [];
+        for (const target of targets) {
+          const preview = await runAutomationPrompt(
+            dbRef.current,
+            target.prompt,
+            {
+              allowedModules: modulesRef.current,
+              language: i18n.language,
+              t,
+              includeWrite: target.action === "propose_write",
+            },
+          );
+          previews.push(targets.length > 1 ? `${target.label}\n${preview}` : preview);
+        }
+        if (cancelled) return;
+        setPromptCheckPreview(previews.join("\n\n"));
+        setPromptCheckPassed(true);
+      } catch (err) {
+        if (cancelled) return;
+        setPromptCheckNeeded(true);
+        setPromptCheckPassed(false);
+        setPromptCheckError(err instanceof Error ? err.message : String(err));
+      } finally {
+        if (!cancelled) setPromptCheckRunning(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingProposalId]);
+
+  const applyConfirmedProposal = async () => {
     if (!pending || loading) return;
+    if (promptCheckNeeded && (!promptCheckPassed || promptCheckRunning)) return;
 
     const {proposal, toolCallId} = pending;
     setPending(null);
@@ -430,6 +503,26 @@ export function AiAssistantWidget() {
     }
   };
 
+  const handleConfirm = async () => {
+    if (!pending || loading) return;
+    if (promptCheckNeeded && (!promptCheckPassed || promptCheckRunning)) return;
+
+    const gated = pending.proposal.configId === "printers"
+      || pending.proposal.configId === "automation_rules";
+    const module = WRITE_TOOL_PERMISSION_MODULES[pending.proposal.toolName];
+    if (gated && module) {
+      await protectAction(() => {
+        void applyConfirmedProposal();
+      }, {
+        module,
+        description: getAccessRuleChildLabel(module),
+      });
+      return;
+    }
+
+    await applyConfirmedProposal();
+  };
+
   const handleCancel = async () => {
     if (!pending || loading) return;
 
@@ -461,6 +554,8 @@ export function AiAssistantWidget() {
 
   const confirmDisabled =
     loading
+    || promptCheckRunning
+    || (promptCheckNeeded && !promptCheckPassed)
     || (pending?.proposal.hasBlockingErrors
       && pending.proposal.records.every(r => r.issues.some(i => i.severity === "error")));
 
@@ -487,16 +582,12 @@ export function AiAssistantWidget() {
         inToolbar && loading && "animate-pulse",
       )}
     >
-      <FontAwesomeIcon
-        icon={loading ? faSpinner : faComments}
-        spin={loading}
-        className={inToolbar ? "text-sm text-muted" : undefined}
-      />
-      {inToolbar && (
-        <span className="hidden sm:inline">
-          {t("common:aiAssistant.title", {name: assistantName})}
-        </span>
-      )}
+      <AppIcon icon={loading ? SpinnerGap : Robot} className={cn(inToolbar ? "text-sm text-muted" : undefined, (loading ? "animate-spin" : undefined))} />
+      {/*{inToolbar && (*/}
+      {/*  <span className="hidden sm:inline">*/}
+          {/*{t("common:aiAssistant.title", {name: assistantName})}*/}
+        {/*</span>*/}
+      {/*)}*/}
     </button>
   );
 
@@ -528,7 +619,7 @@ export function AiAssistantWidget() {
               (deepResearch || personaId !== "analyst") && "text-warning-600",
             )}
           >
-            <FontAwesomeIcon icon={faGear} />
+            <Gear />
           </button>
           <button
             type="button"
@@ -540,7 +631,7 @@ export function AiAssistantWidget() {
               showExamples && "text-warning-600",
             )}
           >
-            <FontAwesomeIcon icon={faCircleQuestion} />
+            <Question />
           </button>
           <DeleteConfirm
             title={t("common:aiAssistant.clear")}
@@ -563,12 +654,10 @@ export function AiAssistantWidget() {
             aria-label={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
             title={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
           >
-            <FontAwesomeIcon
-              icon={expanded ? faCompress : faExpand}
-            />
+            <AppIcon icon={expanded ? ArrowsIn : ArrowsOut} />
           </button>
           <button type="button" onClick={() => setOpen(false)} aria-label={t("common:close")}>
-            <FontAwesomeIcon icon={faTimes} />
+            <X />
           </button>
         </div>
       </div>
@@ -616,7 +705,7 @@ export function AiAssistantWidget() {
                         type="button"
                         size="sm"
                         flat
-                        icon={faDownload}
+                        icon={DownloadSimple}
                         onClick={() =>
                           downloadCleanseCsv(
                             entry.cleanseDownload!.csv,
@@ -643,7 +732,7 @@ export function AiAssistantWidget() {
             aria-live="polite"
             aria-busy="true"
           >
-            <FontAwesomeIcon icon={faSpinner} spin className="text-warning" />
+            <SpinnerGap className={cn("text-warning", "animate-spin")} />
             <span>{t("common:aiAssistant.working", {name: assistantName})}</span>
           </div>
         )}
@@ -654,6 +743,20 @@ export function AiAssistantWidget() {
               {t("common:aiAssistant.reviewTitle")}
             </div>
             <WriteProposalPreview proposal={pending.proposal} />
+            {promptCheckNeeded && (
+              <div className="rounded-md border border-border bg-surface p-2 text-xs">
+                <div className="mb-1 font-semibold text-foreground">
+                  {t("admin:automationRules.promptPreview")}
+                </div>
+                {promptCheckRunning ? (
+                  <div className="text-muted">{t("admin:automationRules.checkingPrompt")}</div>
+                ) : promptCheckError ? (
+                  <div className="text-danger-600">{promptCheckError}</div>
+                ) : (
+                  <AiMarkdown compact>{promptCheckPreview}</AiMarkdown>
+                )}
+              </div>
+            )}
             <div className="flex justify-end gap-2 pt-1">
               <Button variant="secondary" size="sm" onClick={handleCancel} disabled={loading}>
                 {t("common:cancel")}
@@ -711,7 +814,7 @@ export function AiAssistantWidget() {
           onClick={handleSubmit}
           disabled={loading || !!pending || !prompt.trim()}
         >
-          {loading ? <FontAwesomeIcon icon={faSpinner} spin /> : t("common:send")}
+          {loading ? <SpinnerGap className="animate-spin" /> : t("common:send")}
         </Button>
       </div>
 

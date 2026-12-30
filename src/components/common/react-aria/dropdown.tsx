@@ -33,7 +33,7 @@ export function Dropdown<T extends object>(
         iconButton={btnIconButton}
         data-testid={testId}
       >{label}</Button>
-      <Popover className="bg-surface-elevated text-foreground p-1 shadow-xl rounded-lg border border-border">
+      <Popover className="overlay-popover bg-surface-elevated text-foreground p-1 shadow-xl rounded-lg border border-border">
         <Menu {...menuProps}>
           {children}
         </Menu>

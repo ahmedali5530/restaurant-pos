@@ -1,8 +1,6 @@
 import {useEffect, useRef, useState, type ChangeEvent} from "react";
 import {useTranslation} from "react-i18next";
 import {toast} from "sonner";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import {Input} from "@/components/common/input/input.tsx";
@@ -15,6 +13,7 @@ import {
   type CustomerDisplayMediaItem,
   type CustomerDisplayMediaSettings,
 } from "@/api/model/customer-display-media.ts";
+import { Trash } from "@phosphor-icons/react";
 import {
   createCustomerDisplayMediaDocument,
   deleteCustomerDisplayMediaDocument,
@@ -224,7 +223,7 @@ export const CustomerDisplaySettingsCard = () => {
   };
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-customer-display">
+    <div className="card" data-testid="settings-card-customer-display">
       <h2 className="text-xl font-semibold mb-1">{t("settings:customerDisplay.title")}</h2>
       <p className="text-sm text-muted mb-5">{t("settings:customerDisplay.description")}</p>
 
@@ -252,7 +251,7 @@ export const CustomerDisplaySettingsCard = () => {
               </Switch>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="form-label">
                 {t("settings:customerDisplay.rotationInterval")}
               </label>
               <div>
@@ -274,7 +273,7 @@ export const CustomerDisplaySettingsCard = () => {
               </p>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">
+              <label className="form-label">
                 {t("settings:customerDisplay.pickMedia")}
               </label>
               <input
@@ -330,7 +329,7 @@ export const CustomerDisplaySettingsCard = () => {
                     onClick={() => removeExisting(item)}
                     aria-label={t("settings:customerDisplay.remove")}
                   >
-                    <FontAwesomeIcon icon={faTrash} size="sm" />
+                    <Trash size={14} />
                   </Button>
                 </div>
               ))}
@@ -361,7 +360,7 @@ export const CustomerDisplaySettingsCard = () => {
                     onClick={() => removePending(item)}
                     aria-label={t("settings:customerDisplay.remove")}
                   >
-                    <FontAwesomeIcon icon={faTrash} size="sm" />
+                    <Trash size={14} />
                   </Button>
                 </div>
               ))}

@@ -71,6 +71,16 @@ function profileEnvPrefix(profileName) {
   return `AI_${String(profileName).trim().toUpperCase().replace(/-/g, '_')}`;
 }
 
+function isAzureOpenAiUrl(url) {
+  if (!url) return false;
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return host === 'openai.azure.com' || host.endsWith('.openai.azure.com');
+  } catch {
+    return false;
+  }
+}
+
 function normalizeAuth(raw, url) {
   const value = (raw || 'bearer').toLowerCase();
   if (value === 'api-key' || value === 'apikey' || value === 'api_key') {
@@ -80,7 +90,7 @@ function normalizeAuth(raw, url) {
     return 'none';
   }
   // Legacy Azure detection when AUTH is unset/default and URL looks like Azure.
-  if ((!raw || value === 'bearer') && url && url.includes('openai.azure.com')) {
+  if ((!raw || value === 'bearer') && isAzureOpenAiUrl(url)) {
     return 'api-key';
   }
   return 'bearer';

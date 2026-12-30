@@ -58,7 +58,7 @@ export function QuantityUomFields<T extends FieldValues>({
         />
       </div>
       <div className="w-28">
-        <label className="text-sm">{t("columns.uom")}</label>
+        <label className="form-label">{t("columns.uom")}</label>
         <Controller
           name={uomName}
           control={control}

@@ -23,7 +23,7 @@ export const AiReportCharts = ({charts}: AiReportChartsProps) => {
   return (
     <div className="flex flex-col gap-6">
       {uniqueCharts.map(chart => (
-        <div key={chart.id} className="rounded-lg border border-border bg-surface-elevated p-4">
+        <div key={chart.id} className="card">
           <h3 className="mb-3 text-base font-semibold text-foreground">{chart.title}</h3>
           <div style={{height: CHART_HEIGHT}}>
             {chart.type === "pie" && isPieData(chart.data) && (

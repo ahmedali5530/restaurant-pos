@@ -7,6 +7,7 @@ import {
 import {Tables} from "@/api/db/tables.ts";
 import {qualifyRecordId, toQueryRecordId} from "@/api/reports/shared/records.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
+import {mergeOrderCardSnapshot, orderItemsNeedRemoteDishes} from "@/lib/pos-order-merge.ts";
 
 type DbQuery = {
   query: (sql: string, vars?: Record<string, unknown>) => Promise<unknown>;
@@ -74,8 +75,8 @@ export async function fetchOrderById(
 /**
  * PosStore first: Dexie already holds items, payments, taxes, discounts, extras,
  * coupon and customer for every recent order, so the hydrated local copy is the
- * critical-path read. Surreal FETCH is only the fallback for orders the terminal
- * has never seen (older history) and is never awaited when the local copy exists.
+ * critical-path read. Surreal FETCH fills orders the terminal has never seen
+ * and local lines whose dish name did not join.
  */
 async function fetchOrderLocalFirst(
   db: DbQuery,
@@ -89,14 +90,18 @@ async function fetchOrderLocalFirst(
   }
 
   const local = await posStore.getOrderHydrated(key).catch(() => null);
-  if (local) {
+  if (local && !orderItemsNeedRemoteDishes(local)) {
     return local as unknown as Order;
   }
   try {
-    return await fetchOrderById(db, key, fetches, options);
+    const remote = await fetchOrderById(db, key, fetches, options);
+    if (remote && local) {
+      return mergeOrderCardSnapshot(local, remote) as Order;
+    }
+    return remote ?? (local as unknown as Order | undefined);
   } catch (error) {
     console.warn('Remote order fetch failed (offline?)', error);
-    return undefined;
+    return (local as unknown as Order | undefined);
   }
 }
 

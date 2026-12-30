@@ -4,8 +4,6 @@ import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {createColumnHelper} from "@tanstack/react-table";
 import {Button} from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Discount, DiscountType} from "@/api/model/discount.ts";
 import {DiscountForm} from "@/components/settings/discounts/discount.form.tsx";
@@ -21,6 +19,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminDiscounts = () => {
   const {t} = useTranslation(['admin', 'common', 'toast', 'payment']);
@@ -92,7 +91,7 @@ export const AdminDiscounts = () => {
               module: 'admin.discounts.update',
               description: getAccessRuleChildLabel('admin.discounts.update'),
             });
-          }}><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+          }}><PencilSimple /></IconTooltipButton>
           <DeleteConfirm
             message={t('delete.discount', {name: info.row.original.name})}
             onConfirm={() => protectAction(() => deleteItem(info.row.original.id), {
@@ -110,6 +109,7 @@ export const AdminDiscounts = () => {
       db,
       id,
       entityLabel: t('entities.discount'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count
@@ -145,7 +145,7 @@ export const AdminDiscounts = () => {
               }, {
                 module: 'admin.discounts.create',
                 description: getAccessRuleChildLabel('admin.discounts.create'),
-              })} icon={faPlus}>
+              })} icon={Plus}>
                 {t('buttons.discount')}
               </Button></HqCatalogBaseOnlyAction>
             ]}

@@ -5,8 +5,6 @@ import { createColumnHelper, RowSelectionState } from "@tanstack/react-table";
 import { Table } from "@/api/model/table.ts";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faCheck, faLock, faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { TableForm } from "@/components/settings/tables/table.form.tsx";
 import { TableBulkForm } from "@/components/settings/tables/table.bulk.form.tsx";
@@ -20,6 +18,7 @@ import {useTranslation} from 'react-i18next';
 import {executeSettingsDelete} from "@/lib/settings-delete.service.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { Check, Lock, PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminTables = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -70,7 +69,7 @@ export const AdminTables = () => {
     }),
     columnHelper.accessor("ask_for_covers", {
       header: t('columns.askForCovers'),
-      cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : null,
+      cell: info => info.getValue() ? <Check className="text-success-500" /> : null,
       enableColumnFilter: false
     }),
     columnHelper.accessor("floor", {
@@ -104,7 +103,15 @@ export const AdminTables = () => {
     }),
     columnHelper.accessor("is_locked", {
       header: t('columns.locked'),
-      cell: info => info.getValue() ? <FontAwesomeIcon icon={faLock} title={t('columns.clickToUnlock')} className="text-danger-500 cursor-pointer" onClick={() => releaseTable(info.row.original.id)} /> : null,
+      cell: info => info.getValue() ? (
+        <span
+          className="inline-flex text-danger-500 cursor-pointer"
+          title={t('columns.clickToUnlock')}
+          onClick={() => releaseTable(info.row.original.id)}
+        >
+          <Lock />
+        </span>
+      ) : null,
       enableColumnFilter: false,
       enableSorting: false
     }),
@@ -127,7 +134,7 @@ export const AdminTables = () => {
                   description: getAccessRuleChildLabel('admin.tables.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.table', { name: `${info.row.original.name}${info.row.original.number}` })}
@@ -155,6 +162,7 @@ export const AdminTables = () => {
       db,
       id,
       entityLabel: t('entities.table'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.orders} WHERE table = $idRecord GROUP ALL`
@@ -187,7 +195,7 @@ export const AdminTables = () => {
               module: 'admin.tables.create',
               description: getAccessRuleChildLabel('admin.tables.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-tables">{t('buttons.table')}</Button>
+          }} icon={Plus} data-testid="admin-add-tables">{t('buttons.table')}</Button>
         ]}
         enableSelection
         rowSelection={rowSelection}
@@ -209,7 +217,7 @@ export const AdminTables = () => {
               module: 'admin.tables.update',
               description: getAccessRuleChildLabel('admin.tables.update'),
             });
-          }} icon={faPencil}>{t('buttons.bulkEdit')}</Button>
+          }} icon={PencilSimple}>{t('buttons.bulkEdit')}</Button>
         ]}
       />
 

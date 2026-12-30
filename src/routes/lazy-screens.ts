@@ -55,6 +55,10 @@ export const IntegrationsScreen = maybeLazy(
   __BUILD_MODULE_integrations__,
   () => import('@/screens/integrations/index.tsx').then((m) => ({ default: m.IntegrationsScreen })),
 );
+export const LoyaltyScreen = maybeLazy(
+  __BUILD_MODULE_loyalty__,
+  () => import('@/screens/loyalty/index.tsx').then((m) => ({ default: m.LoyaltyScreen })),
+);
 export const Inventory = maybeLazy(
   __BUILD_MODULE_inventory__,
   () => import('@/screens/inventory/').then((m) => ({ default: m.Inventory })),
@@ -123,6 +127,10 @@ export const SalesServerReport = maybeLazy(
 export const SalesSummaryReport = maybeLazy(
   __BUILD_MODULE_reports__,
   () => import('@/screens/reports/sales.summary.report.tsx').then((m) => ({ default: m.SalesSummaryReport })),
+);
+export const CustomerAnalyticsReport = maybeLazy(
+  __BUILD_MODULE_reports__,
+  () => import('@/screens/reports/customer.analytics.report.tsx').then((m) => ({ default: m.CustomerAnalyticsReport })),
 );
 export const SalesSummary2Report = maybeLazy(
   __BUILD_MODULE_reports__,

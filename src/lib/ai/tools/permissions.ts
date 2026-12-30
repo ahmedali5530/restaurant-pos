@@ -7,6 +7,8 @@ import {HR_TOOL_PERMISSION_MODULES} from "@/lib/ai/tools/hr-permissions.ts";
 export const TOOL_PERMISSION_MODULES: Record<string, string | string[]> = {
   get_top_selling_dishes: "reports.product_mix_summary",
   get_sales_summary: "reports.sales_summary",
+  get_customer_analytics: "reports.customer_analytics",
+  get_customer_sales: "reports.customer_analytics",
   get_product_mix: "reports.product_mix_summary",
   get_unsold_products: "reports.product_mix_summary",
   get_voids: "reports.voids",

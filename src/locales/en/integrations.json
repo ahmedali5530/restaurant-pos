@@ -114,5 +114,215 @@
   "kraItemOverridesDirty": "unsaved",
   "kraItemClsCd": "Item class code",
   "kraTaxTyCd": "Tax type (A–E)",
-  "kraItemClsCdPlaceholder": "Provider default"
+  "kraItemClsCdPlaceholder": "Provider default",
+  "smtp": {
+    "title": "Notification email (SMTP)",
+    "help": "Used to send automation-rule email. The password is stored only on the API server. Port 587 uses STARTTLS; port 465 uses SSL.",
+    "host": "SMTP host",
+    "port": "Port",
+    "username": "Username",
+    "password": "Password",
+    "passwordKeep": "Password (leave blank to keep)",
+    "from": "From address",
+    "secure": "Use TLS",
+    "save": "Save SMTP",
+    "saved": "SMTP settings saved",
+    "testTo": "Send test to",
+    "test": "Send test",
+    "testSent": "Test email sent"
+  },
+  "twilio": {
+    "accountSid": "Account SID",
+    "authToken": "Auth token",
+    "authTokenKeep": "Auth token (leave blank to keep)"
+  },
+  "twilioSms": {
+    "title": "Notification SMS (Twilio)",
+    "help": "Used to send automation-rule SMS. The auth token is stored only on the API server.",
+    "from": "SMS from number",
+    "save": "Save Twilio SMS",
+    "saved": "Twilio SMS settings saved",
+    "testTo": "Send test SMS to",
+    "test": "Send test SMS",
+    "testSent": "Test SMS sent"
+  },
+  "twilioWhatsapp": {
+    "title": "Notification WhatsApp (Twilio)",
+    "help": "Used to send automation-rule WhatsApp messages. The auth token is stored only on the API server.",
+    "from": "WhatsApp from number",
+    "save": "Save Twilio WhatsApp",
+    "saved": "Twilio WhatsApp settings saved",
+    "testTo": "Send test WhatsApp to",
+    "test": "Send test WhatsApp",
+    "testSent": "Test WhatsApp sent"
+  },
+  "channel": {
+    "provider": "Provider",
+    "from": "From number",
+    "apiKey": "API key",
+    "apiSecret": "API secret",
+    "apiSecretKeep": "API secret (leave blank to keep)",
+    "accessKey": "Access key",
+    "accessKeyKeep": "Access key (leave blank to keep)",
+    "phoneNumberId": "Phone number ID",
+    "wabaId": "WhatsApp Business Account ID",
+    "accessToken": "Access token",
+    "accessTokenKeep": "Access token (leave blank to keep)",
+    "url": "HTTPS URL",
+    "method": "Method",
+    "authHeader": "Auth header",
+    "authToken": "Auth token",
+    "extraHeaders": "Extra headers (JSON)",
+    "bodyTemplate": "Body template",
+    "gatewayUrl": "LAN URL",
+    "androidApiKey": "API key",
+    "androidApiKeyKeep": "API key (leave blank to keep)",
+    "androidHelp": "Sends SMS through the POSR Android app using the phone SIM. Copy the LAN URL and API key from the phone. HTTP on the local network is expected.",
+    "webHelp": "Pairs a WhatsApp account with the POSR WhatsApp Web sidecar. From Docker Compose use http://whatsapp:3144. Use the same API key as WHATSAPP_API_KEY on the sidecar. HTTP on the local network is expected.",
+    "webApiKey": "API key",
+    "webApiKeyKeep": "API key (leave blank to keep)",
+    "webPair": "Pair WhatsApp",
+    "webPairStarted": "WhatsApp pairing started",
+    "webRefreshQr": "Refresh QR",
+    "webLogout": "Log out",
+    "webLoggedOut": "WhatsApp session logged out",
+    "webQrHint": "On the phone, open WhatsApp → Linked devices → Link a device, then scan this QR.",
+    "webStatus": "Session",
+    "webStatuses": {
+      "disconnected": "Disconnected",
+      "qr": "Waiting for QR scan",
+      "connecting": "Connecting",
+      "ready": "Ready",
+      "auth_failure": "Authentication failed",
+      "reconnecting": "Reconnecting"
+    },
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
+      "custom": "Custom"
+    },
+    "email": {
+      "title": "Notification email",
+      "help": "Used to send automation-rule email. Secrets stay on the API server.",
+      "save": "Save email",
+      "saved": "Email settings saved",
+      "testTo": "Send test to",
+      "test": "Send test",
+      "testSent": "Test email sent"
+    },
+    "sms": {
+      "title": "Notification SMS",
+      "help": "Used to send automation-rule SMS. Secrets stay on the API server.",
+      "save": "Save SMS",
+      "saved": "SMS settings saved",
+      "testTo": "Send test SMS to",
+      "test": "Send test SMS",
+      "testSent": "Test SMS sent"
+    },
+    "whatsapp": {
+      "title": "Notification WhatsApp",
+      "help": "Used to send automation-rule WhatsApp messages. Secrets stay on the API server.",
+      "save": "Save WhatsApp",
+      "saved": "WhatsApp settings saved",
+      "testTo": "Send test WhatsApp to",
+      "test": "Send test WhatsApp",
+      "testSent": "Test WhatsApp sent"
+    }
+  },
+  "inbound": {
+    "title": "Inbound auto-reply",
+    "help": "When enabled, customer WhatsApp messages are stored and POSR can reply with greeting, menu, hours, dish orders, or help.",
+    "enabled": "Enable inbound auto-reply",
+    "greeting": "Greeting text",
+    "hours": "Hours text",
+    "helpText": "Help text",
+    "customProvider": "Inbound WhatsApp needs the Web, Meta, or Twilio provider. Custom is send-only.",
+    "webhookUrl": "Webhook URL",
+    "webhookHelp": "Paste this URL into the {{provider}} console so customer messages reach POSR.",
+    "conversations": "Conversations",
+    "conversationsHelp": "Read-only list of stored WhatsApp chats and dish orders.",
+    "empty": "No WhatsApp conversations yet.",
+    "select": "Select a conversation to read the thread.",
+    "refresh": "Refresh",
+    "unknownCustomer": "Unknown customer",
+    "inboundMessage": "Customer",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "Unable to load WhatsApp conversations"
+  },
+  "payment": {
+    "title": "{{name}} payments",
+    "helpDefault": "Configure this gateway for Remote payment types. Secrets stay on the payment server.",
+    "credentialsHint": "Credentials are stored encrypted. Leave secret fields blank to keep the current values.",
+    "mode": "Gateway mode",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Leave blank to keep",
+    "save": "Save gateway",
+    "saving": "Saving…",
+    "saved": "{{name}} settings saved",
+    "loadFailed": "Unable to load gateway settings",
+    "saveFailed": "Unable to save gateway settings",
+    "unknown": "Unknown payment gateway",
+    "help": {
+      "stripe": "Embedded Stripe Elements checkout. Set gateway mode to sandbox (test keys) or live.",
+      "paypal": "Embedded PayPal buttons. Set gateway mode to sandbox or live. Webhook ID is optional but recommended.",
+      "razorpay": "Embedded Razorpay Checkout. Set gateway mode to sandbox (test keys) or live.",
+      "jazzcash": "Hosted JazzCash page redirection. Set gateway mode to sandbox or live. Default transaction type is CARD.",
+      "mpesa": "Used by the payment server for Daraja STK Push. Set gateway mode to sandbox or live.",
+      "telebirr": "Creates a Telebirr checkout URL shown as QR on POS. Set gateway mode to sandbox or live.",
+      "nano": "Receive-only: no private key is stored. The POS shows a nano: QR and confirms by querying the HTTPS node you configure. Private or local URLs are rejected."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Publishable Key",
+        "secret_key": "Secret Key",
+        "webhook_secret": "Webhook Signing Secret"
+      },
+      "paypal": {
+        "client_id": "Client ID",
+        "client_secret": "Client Secret",
+        "webhook_secret": "Webhook ID"
+      },
+      "razorpay": {
+        "public_key": "Key ID",
+        "secret_key": "Key Secret",
+        "webhook_secret": "Webhook Secret"
+      },
+      "jazzcash": {
+        "merchant_id": "Merchant ID",
+        "client_secret": "Password",
+        "integrity_salt": "Integrity Salt",
+        "public_key": "Transaction Type (optional)",
+        "webhook_secret": "IPN salt override (optional)"
+      },
+      "mpesa": {
+        "client_id": "Consumer Key",
+        "client_secret": "Consumer Secret",
+        "integrity_salt": "Lipa na M-Pesa Passkey",
+        "merchant_id": "Business ShortCode",
+        "public_key": "Transaction Type (optional)"
+      },
+      "telebirr": {
+        "client_id": "Fabric App ID",
+        "client_secret": "App Secret",
+        "public_key": "Merchant App ID",
+        "merchant_id": "Merchant Code",
+        "secret_key": "RSA Private Key (PEM)",
+        "integrity_salt": "Web Base URL override (optional)",
+        "webhook_secret": "Notify verification key (optional)"
+      },
+      "nano": {
+        "public_key": "Receive address",
+        "client_id": "Node RPC URL",
+        "merchant_id": "Price of 1 XNO in POS currency"
+      }
+    }
+  }
 }

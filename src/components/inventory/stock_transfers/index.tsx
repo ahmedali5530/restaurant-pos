@@ -4,8 +4,6 @@ import {createColumnHelper} from "@tanstack/react-table";
 import {StockTransfer} from "@/api/model/stock_transfer.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faFile, faPencil, faPlus, faPrint} from "@fortawesome/free-solid-svg-icons";
 import {StockTransferForm} from "@/components/inventory/stock_transfers/form.tsx";
 import {StockTransferViewModal} from "@/components/inventory/stock_transfers/view.modal.tsx";
 import {inventoryPrintUrl} from "@/routes/posr.ts";
@@ -16,6 +14,7 @@ import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {useInventoryLocations} from "@/hooks/useInventoryLocations.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { formatInventoryNumber } from "@/lib/inventory/rounding.ts";
+import { File as FileIcon, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
 
 export const InventoryStockTransfers = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -98,7 +97,7 @@ export const InventoryStockTransfers = () => {
               setViewModalOpen(true);
             }}
           >
-            <FontAwesomeIcon icon={faFile} />
+            <FileIcon />
           </IconTooltipButton>
           <IconTooltipButton label={t("print.printReceipt")}
             variant="secondary"
@@ -106,7 +105,7 @@ export const InventoryStockTransfers = () => {
            
             onClick={() => window.open(inventoryPrintUrl("stock-transfer", String(info.row.original.id)), "_blank")}
           >
-            <FontAwesomeIcon icon={faPrint} />
+            <Printer />
           </IconTooltipButton>
           <IconTooltipButton label={t('common:actions.edit')}
             variant="primary"
@@ -120,7 +119,7 @@ export const InventoryStockTransfers = () => {
               });
             }}
           >
-            <FontAwesomeIcon icon={faPencil} />
+            <PencilSimple />
           </IconTooltipButton>
         </div>
       ),
@@ -131,7 +130,7 @@ export const InventoryStockTransfers = () => {
     <>
       <div className="flex flex-wrap gap-3 items-end px-4 py-3 border-b border-border">
         <div className="w-56">
-          <label className="text-sm text-muted">{t("stockTransfer.filterLocation")}</label>
+          <label className="form-label">{t("stockTransfer.filterLocation")}</label>
           <ReactSelect
             value={filterLocation}
             onChange={setFilterLocation}
@@ -160,7 +159,7 @@ export const InventoryStockTransfers = () => {
               setData(undefined);
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             {t("stockTransfer.create")}
           </Button>,

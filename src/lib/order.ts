@@ -35,9 +35,13 @@ export const hasAbsoluteInvoiceNumber = (order?: OrderModel | null): boolean => 
 };
 
 export const getOrderFilteredItems = (order: OrderModel) => {
-  return (order?.items ?? [])
+  const raw = order?.items as unknown;
+  const items = Array.isArray(raw) ? raw : raw != null ? [raw] : [];
+  return items
+    // Bare record-id strings / FETCH holes are not renderable lines.
+    .filter((item) => item != null && typeof item === "object")
     // Surreal may use `null` for "not deleted"; any truthy value means voided/cancelled.
-    .filter((item) => item != null && !item.deleted_at)
+    .filter((item) => !item.deleted_at)
     .filter((item) => item?.is_refunded !== true)
     .filter((item) => item?.is_suspended !== true);
 };
@@ -274,6 +278,12 @@ export const isCashPaymentType = (paymentType?: {type?: string; name?: string} |
 export const isCardPaymentType = (paymentType?: {type?: string; name?: string} | null) => {
   const normalizedType = paymentType?.type?.toLowerCase()?.trim() ?? '';
   return normalizedType === 'card';
+};
+
+/** Loyalty points tender — converts wallet points to currency at checkout. */
+export const isPointsPaymentType = (paymentType?: {type?: string; name?: string} | null) => {
+  const normalizedType = paymentType?.type?.toLowerCase()?.trim() ?? '';
+  return normalizedType === 'points';
 };
 
 /**

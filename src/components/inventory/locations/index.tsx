@@ -7,8 +7,6 @@ import { InventoryLocation } from "@/api/model/inventory_location.ts";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus, faSync } from "@fortawesome/free-solid-svg-icons";
 import { useDB } from "@/api/db/db.ts";
 import { syncAllInventoryLocations } from "@/lib/inventory/location.service.ts";
 import { toast } from "sonner";
@@ -17,6 +15,7 @@ import { InventoryLocationForm } from "@/components/inventory/locations/form.tsx
 import { DataImportModal } from "@/components/common/data-import/data-import-modal.tsx";
 import { AiSparklesIcon } from "@/components/common/icons/ai-sparkles.tsx";
 import { createLocationImportConfig } from "@/components/inventory/locations/location.import.config.ts";
+import { ArrowsClockwise, PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryLocations = () => {
   const { t } = useTranslation(["inventory", 'common']);
@@ -83,7 +82,7 @@ export const InventoryLocations = () => {
             setFormModal(true);
           }}
         >
-          <FontAwesomeIcon icon={faPencil} />
+          <PencilSimple />
         </IconTooltipButton>
       ),
     }),
@@ -117,7 +116,7 @@ export const InventoryLocations = () => {
           <Button
             key="location-create"
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() => {
               setData(undefined);
               setFormModal(true);
@@ -136,7 +135,7 @@ export const InventoryLocations = () => {
           <Button
             key="location-sync"
             variant="secondary"
-            icon={faSync}
+            icon={ArrowsClockwise}
             disabled={syncing}
             onClick={() => void handleSync()}
           >

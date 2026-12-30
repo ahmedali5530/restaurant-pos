@@ -10,21 +10,20 @@ import { toast } from 'sonner';
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useEffect, useState } from "react";
-import { PaymentType, PaymentTypeGatewayConfig } from "@/api/model/payment_type.ts";
+import { PaymentType } from "@/api/model/payment_type.ts";
 import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Tax } from "@/api/model/tax.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import {useTranslation} from 'react-i18next';
 import i18n from '@/lib/i18n.ts';
-import {GATEWAY_CATALOG, getGatewayDescriptor} from "@/lib/payment/gateway-catalog.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { getGatewayDescriptor } from "@/lib/payment/gateway-catalog.ts";
 import { TaxForm } from "@/components/settings/taxes/tax.form.tsx";
-import { saveGatewayCredentials } from "@/lib/payment.service.ts";
+import { fetchPaymentGateways, type PaymentGatewayPublicConfig } from "@/lib/payment.service.ts";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
+import { Plus } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -42,28 +41,11 @@ const validationSchema = yup.object({
   priority: yup.string().required(i18n.t('validation:required')),
   type: selectOptionSchema.required(i18n.t('validation:required')),
   gateway: selectOptionSchema.nullable().optional(),
-  gateway_mode: selectOptionSchema.nullable().optional(),
-  gateway_config: yup.object({
-    public_key: yup.string().optional().nullable(),
-    secret_key: yup.string().optional().nullable(),
-    webhook_secret: yup.string().optional().nullable(),
-    client_id: yup.string().optional().nullable(),
-    client_secret: yup.string().optional().nullable(),
-    merchant_id: yup.string().optional().nullable(),
-    integrity_salt: yup.string().optional().nullable(),
-  }).optional(),
   tax: selectOptionSchema.optional().nullable(),
+  points_per_currency_unit: yup.mixed().optional().nullable(),
+  min_redeem_points: yup.mixed().optional().nullable(),
+  max_redeem_points: yup.mixed().optional().nullable(),
 });
-
-const EMPTY_GATEWAY_CONFIG = {
-  public_key: "",
-  secret_key: "",
-  webhook_secret: "",
-  client_id: "",
-  client_secret: "",
-  merchant_id: "",
-  integrity_salt: "",
-};
 
 function resolveSelectRecordId(option: { value?: unknown } | null | undefined) {
   const raw = option?.value;
@@ -71,65 +53,6 @@ function resolveSelectRecordId(option: { value?: unknown } | null | undefined) {
     return null;
   }
   return toRecordId(raw);
-}
-
-function paymentTypeIdToString(id: unknown): string | null {
-  if (id == null) return null;
-  if (typeof id === 'string') return id;
-  if (typeof id === 'object' && typeof (id as { toString?: () => string }).toString === 'function') {
-    const text = String(id);
-    return text.includes(':') ? text : null;
-  }
-  return null;
-}
-function getGatewayConfigValues(config: PaymentType["gateway_config"]) {
-  if (!config || typeof config === "string") {
-    return { ...EMPTY_GATEWAY_CONFIG };
-  }
-
-  const cfg = config as PaymentTypeGatewayConfig;
-  return {
-    public_key: cfg.public_key || "",
-    secret_key: cfg.secret_key || "",
-    webhook_secret: cfg.webhook_secret || "",
-    client_id: cfg.client_id || "",
-    client_secret: cfg.client_secret || "",
-    merchant_id: cfg.merchant_id || "",
-    integrity_salt: cfg.integrity_salt || "",
-  };
-}
-
-/**
- * SECURITY: gateway credentials are stored encrypted at rest and are never sent
- * to the browser. When editing an existing Remote payment type, credential fields
- * stay empty on purpose — enter new values only to replace stored secrets.
- */
-function shouldShowEncryptedCredentialsHint(
-  data: PaymentType | undefined,
-  isRemoteType: boolean,
-  gatewayValue: string | undefined,
-): boolean {
-  if (!data?.id || !isRemoteType || !gatewayValue) {
-    return false;
-  }
-
-  const encrypted = (data as { gateway_config_encrypted?: unknown }).gateway_config_encrypted;
-  if (typeof encrypted === 'string' && encrypted.length > 0) {
-    return true;
-  }
-
-  const legacy = data.gateway_config;
-  if (legacy) {
-    if (typeof legacy === 'string') {
-      return true;
-    }
-    if (typeof legacy === 'object') {
-      return Object.values(legacy).some((v) => v != null && String(v).trim() !== '');
-    }
-  }
-
-  // Existing Remote type with a gateway — credentials live server-side (encrypted).
-  return true;
 }
 
 export const PaymentTypeForm = ({
@@ -145,8 +68,6 @@ export const PaymentTypeForm = ({
       name: null,
       type: null,
       gateway: null,
-      gateway_mode: null,
-      gateway_config: { ...EMPTY_GATEWAY_CONFIG },
       priority: null,
       tax: null,
     });
@@ -159,6 +80,8 @@ export const PaymentTypeForm = ({
       const merged = isBranchEditMode ? await loadMerged(data.id) : null;
       if (cancelled) return;
       const src: any = merged || data;
+      const gatewayId = data.gateway ? String(data.gateway) : "";
+      const descriptor = getGatewayDescriptor(gatewayId);
       reset({
         name: src.name ?? data.name,
         priority: String(src.priority ?? data.priority),
@@ -166,19 +89,17 @@ export const PaymentTypeForm = ({
           label: data.type,
           value: data.type
         },
-        gateway: (data.gateway ? {
-          label: data.gateway,
-          value: data.gateway
+        gateway: (gatewayId ? {
+          label: descriptor?.label || gatewayId,
+          value: gatewayId
         } : null),
-        gateway_mode: (data.gateway_mode ? {
-          label: data.gateway_mode,
-          value: data.gateway_mode
-        } : null),
-        gateway_config: getGatewayConfigValues(data.gateway_config),
-        tax: (data.tax ? {
+          tax: (data.tax ? {
           label: `${data?.tax?.name} ${data?.tax?.rate}%`,
           value: data?.tax?.id != null ? String(data.tax.id) : undefined
         } : null),
+        points_per_currency_unit: src.points_per_currency_unit ?? data.points_per_currency_unit ?? 100,
+        min_redeem_points: src.min_redeem_points ?? data.min_redeem_points ?? "",
+        max_redeem_points: src.max_redeem_points ?? data.max_redeem_points ?? "",
       });
     })();
     return () => { cancelled = true; };
@@ -201,47 +122,41 @@ export const PaymentTypeForm = ({
   const types = [
     'Cash', 'Card', 'Points', 'Remote'
   ];
-  const gatewayModes = ['sandbox', 'live'];
   const selectedType = watch('type');
-  const selectedGateway = watch('gateway');
   const isRemoteType = selectedType?.value === 'Remote';
-  const selectedGatewayDescriptor = getGatewayDescriptor(selectedGateway?.value);
-  const showEncryptedCredentialsHint = shouldShowEncryptedCredentialsHint(
-    data,
-    isRemoteType,
-    selectedGateway?.value || data?.gateway,
-  );
+  const isPointsType = selectedType?.value === 'Points';
+  const [enabledGateways, setEnabledGateways] = useState<PaymentGatewayPublicConfig[]>([]);
+  const [gatewaysLoaded, setGatewaysLoaded] = useState(false);
 
   const onSubmit = async (values: any) => {
     const isRemote = values.type?.value === 'Remote';
-
-    // Extract non-empty gateway credential values. Declared here (outside the
-    // Remote branch) so we can reference it later when deciding whether to
-    // call the encrypted-save endpoint.
-    const cleanedGatewayConfig: Record<string, string> = Object.fromEntries(
-      Object.entries(values.gateway_config || {})
-        .filter(([, value]) => {
-          return value !== undefined && value !== null && String(value).trim() !== '';
-        })
-        .map(([key, value]) => [key, String(value)])
-    );
+    const selectedGateway = isRemote ? String(values.gateway?.value || "") : "";
+    if (isRemote && !selectedGateway) {
+      toast.error(t('admin:forms.selectEnabledGateway'));
+      return;
+    }
+    const gatewayRow = enabledGateways.find((item) => item.id === selectedGateway);
 
     const payload: Record<string, unknown> = {
       name: values.name,
       priority: Number(values.priority),
       type: values.type.value,
-      gateway: isRemote ? (values.gateway?.value || null) : null,
-      gateway_mode: isRemote ? (values.gateway_mode?.value || null) : null,
-      // Credentials are saved via the encrypted endpoint — never write plaintext here.
+      gateway: isRemote ? selectedGateway : null,
+      gateway_mode: isRemote ? (gatewayRow?.mode || data?.gateway_mode || null) : null,
       gateway_config: null,
       tax: resolveSelectRecordId(values.tax),
       discounts: null,
       has_discount: false,
+      points_per_currency_unit: values.type?.value === 'Points'
+        ? (Number.isFinite(Number(values.points_per_currency_unit)) ? Number(values.points_per_currency_unit) : 100)
+        : null,
+      min_redeem_points: values.type?.value === 'Points' && values.min_redeem_points !== '' && values.min_redeem_points != null
+        ? (Number.isFinite(Number(values.min_redeem_points)) ? Number(values.min_redeem_points) : null)
+        : null,
+      max_redeem_points: values.type?.value === 'Points' && values.max_redeem_points !== '' && values.max_redeem_points != null
+        ? (Number.isFinite(Number(values.max_redeem_points)) ? Number(values.max_redeem_points) : null)
+        : null,
     };
-
-    const credentialsToSave = (isRemote && values.gateway && Object.keys(cleanedGatewayConfig).length > 0)
-      ? cleanedGatewayConfig
-      : null;
 
     try {
       if (!canCreateEntities && !data?.id) {
@@ -267,32 +182,10 @@ export const PaymentTypeForm = ({
               ? { branch_id: soleBranchId }
               : {}),
           };
-          let savedPaymentTypeId: string | null = null;
           if(data?.id){
             await db.update(toRecordId(data.id), stamped);
-            savedPaymentTypeId = paymentTypeIdToString(data.id);
           }else{
-            const [created] = await db.create(Tables.payment_types, stamped);
-            savedPaymentTypeId = paymentTypeIdToString(created?.id);
-          }
-
-          // Now save the gateway credentials via the encrypted endpoint (if any).
-          // This happens AFTER the payment_type record exists — the server needs
-          // the id to know which record to update.
-          if (credentialsToSave && savedPaymentTypeId) {
-            try {
-              await saveGatewayCredentials(savedPaymentTypeId, credentialsToSave);
-            } catch (err: any) {
-              // The payment_type was saved, but the credentials failed to encrypt.
-              // Surface the error — the operator should retry. The payment_type
-              // itself is functional (e.g. for Cash/Card) but the remote gateway
-              // won't work until credentials are saved.
-              toast.error(t('toast:admin.gatewayCredentialsSaveFailed', {
-                error: err?.message || String(err),
-              }));
-              // Don't close the modal — let the operator retry.
-              throw err;
-            }
+            await db.create(Tables.payment_types, stamped);
           }
 
           await emitEntityCrudSave({
@@ -312,11 +205,7 @@ export const PaymentTypeForm = ({
           : t('toast:admin.paymentTypeSaved', { name: values.name })
       );
     }catch(e){
-      if (e && typeof e === 'object' && 'message' in e) {
-        // credential save already toasted
-      } else {
-        toast.error(e);
-      }
+      toast.error(e instanceof Error ? e.message : String(e));
       console.log(e)
     }
   }
@@ -327,7 +216,38 @@ export const PaymentTypeForm = ({
     }
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const rows = await fetchPaymentGateways();
+        if (cancelled) return;
+        setEnabledGateways(rows.filter((row) => row.enabled && (row.configured || row.hasCredentials)));
+      } catch (error) {
+        if (!cancelled) {
+          setEnabledGateways([]);
+          toast.error(error instanceof Error ? error.message : String(error));
+        }
+      } finally {
+        if (!cancelled) setGatewaysLoaded(true);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [open]);
+
   const [taxModal, setTaxModal] = useState(false);
+  const gatewayOptions = enabledGateways.map((item) => ({
+    label: item.label || item.id,
+    value: item.id,
+  }));
+  if (data?.gateway && !gatewayOptions.some((item) => item.value === data.gateway)) {
+    const descriptor = getGatewayDescriptor(String(data.gateway));
+    gatewayOptions.push({
+      label: descriptor?.label || String(data.gateway),
+      value: String(data.gateway),
+    });
+  }
 
   return (
     <>
@@ -364,7 +284,7 @@ export const PaymentTypeForm = ({
 
           <div className="flex gap-3 mb-3">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.type')}</label>
+              <label className="form-label" htmlFor="">{t('columns.type')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -383,82 +303,80 @@ export const PaymentTypeForm = ({
             </div>
           </div>
 
-          {isRemoteType && (
-            <div className="flex gap-3 mb-3">
-              <div className="flex-1">
-                <label htmlFor="">{t('forms.gatewayProvider')}</label>
+          {isPointsType && (
+            <div className="grid grid-cols-3 gap-3 mb-3">
+              <div>
                 <Controller
+                  name="points_per_currency_unit"
+                  control={control}
                   render={({ field }) => (
-                    <ReactSelect
-                      value={field.value}
+                    <Input
+                      type="number"
+                      label={t('forms.pointsPerCurrency')}
+                      value={String(field.value ?? 100)}
                       onChange={field.onChange}
-                      options={GATEWAY_CATALOG.map(item => ({
-                        label: item.label,
-                        value: item.id
-                      }))}
-                      isClearable
-                      placeholder={t('forms.selectProvider')}
                     />
                   )}
-                  name="gateway"
-                  control={control}
                 />
               </div>
-              <div className="flex-1">
-                <label htmlFor="">{t('forms.gatewayMode')}</label>
+              <div>
                 <Controller
+                  name="min_redeem_points"
+                  control={control}
                   render={({ field }) => (
-                    <ReactSelect
-                      value={field.value}
+                    <Input
+                      type="number"
+                      label={t('forms.minRedeemPoints')}
+                      value={String(field.value ?? "")}
                       onChange={field.onChange}
-                      options={gatewayModes.map(item => ({
-                        label: item,
-                        value: item
-                      }))}
-                      isClearable
-                      isDisabled={!selectedGateway}
-                      placeholder={t('forms.sandboxLive')}
                     />
                   )}
-                  name="gateway_mode"
+                />
+              </div>
+              <div>
+                <Controller
+                  name="max_redeem_points"
                   control={control}
+                  render={({ field }) => (
+                    <Input
+                      type="number"
+                      label={t('forms.maxRedeemPoints')}
+                      value={String(field.value ?? "")}
+                      onChange={field.onChange}
+                    />
+                  )}
                 />
               </div>
             </div>
           )}
 
-          {isRemoteType && selectedGatewayDescriptor && (
-            <div className="mb-3 border rounded p-3">
-              <h4 className="font-medium mb-3">{t('forms.gatewayKeys')}</h4>
-              {showEncryptedCredentialsHint && (
-                <div className="mb-3 p-2 bg-warning/10 border border-warning/40 rounded text-sm text-warning-800 dark:bg-warning-950/30 dark:border-warning-800 dark:text-warning-200">
-                  <strong>{t('admin:forms.encryptedCredentialsHint')}</strong>{' '}
-                  {t('admin:forms.encryptedCredentialsExplanation')}
-                </div>
-              )}
-              <div className="grid grid-cols-2 gap-3 mb-3">
-                {selectedGatewayDescriptor.fields.map((field) => (
-                  <InputField
-                    key={field.configKey}
-                    name={`gateway_config.${field.configKey}`}
-                    control={control}
-                    label={field.label}
-                    type={field.type === "password" ? "password" : "text"}
-                    placeholder={field.placeholder}
+          {isRemoteType && (
+            <div className="mb-3">
+              <label className="form-label" htmlFor="">{t('forms.gatewayProvider')}</label>
+              <Controller
+                render={({ field }) => (
+                  <ReactSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    options={gatewayOptions}
+                    isClearable
+                    isDisabled={structuralLocked}
+                    placeholder={t('forms.selectEnabledGateway')}
                   />
-                ))}
-              </div>
-              {selectedGatewayDescriptor.helpText && (
-                <span className="text-sm text-muted">
-                  {selectedGatewayDescriptor.helpText}
-                </span>
+                )}
+                name="gateway"
+                control={control}
+              />
+              {gatewaysLoaded && enabledGateways.length === 0 && (
+                <p className="text-sm text-muted mt-2">{t('forms.noEnabledPaymentGateways')}</p>
               )}
+              <p className="text-sm text-muted mt-2">{t('forms.configureGatewayInIntegrations')}</p>
             </div>
           )}
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label htmlFor="">{t('columns.tax')}</label>
+              <label className="form-label" htmlFor="">{t('columns.tax')}</label>
               <Controller
                 render={({ field }) => (
                   <ReactSelect
@@ -475,7 +393,7 @@ export const PaymentTypeForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTaxModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTaxModal(true)}><Plus /></IconTooltipButton>
           </div>
 
           <div>

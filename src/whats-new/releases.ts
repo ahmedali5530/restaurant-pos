@@ -7,10 +7,292 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
-    date: '2026-12-17',
-    title: 'Offline product license',
+    date: '2026-12-30',
+    title: 'Desktop WhatsApp sidebar',
     items: [
-      'Product license verification no longer locks after an offline restart: the CRM Ed25519 public key is cached next to license.json, and CRM status checks time out instead of hanging when the network is down.',
+      'POSR Desktop starts the WhatsApp Web sidecar on port 3144, so Loyalty → WhatsApp and Integrations pairing work on a single-PC install. Use http://127.0.0.1:3144 and the API key from the app-data whatsapp/api-key.txt file.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Manrope and Inter',
+    items: [
+      'Page titles, card titles, and table headers now use Manrope. Body text, labels, and controls use Inter.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Outline icons',
+    items: [
+      'App icons now use the outline Phosphor set at a slightly larger size, so buttons, the sidebar, and POS actions stay easy to read.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Customer analytics',
+    items: [
+      'Reports → Sales → Customer Analytics ranks guests by paid visits, spend, last order, frequency, and top dish.',
+      'Loyalty → Customers has an Analytics action that opens that guest’s order types, top dishes, and recent orders.',
+      'AI Report and Kashif answer customer frequency, sales by order type, and top dishes from live paid orders.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Customer import, reservations, and WhatsApp bookings',
+    items: [
+      'Loyalty → Customers can import and export guests. Points stay on the ledger and are not overwritten by a file.',
+      'Loyalty → Reservations lists table bookings. Staff can confirm, cancel, seat, or mark a no-show, and assign a table later.',
+      'WhatsApp POINTS replies with the loyalty balance. RESERVE asks for party size and time, then leaves a pending booking for staff.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Loyalty groups, campaigns, and feedback detail',
+    items: [
+      'Loyalty group forms can add and remove members, not just name the group.',
+      'Campaigns can be edited or deleted, and one send can use SMS, email, and WhatsApp together.',
+      'A feedback response opens the full answers, table, rating, and time instead of only the inbox summary.',
+      'Printing feedback QR codes or a customer loyalty card now opens the printable page instead of a blank tab.',
+    ],
+  },
+  {
+    date: '2026-12-29',
+    title: 'Loyalty points, groups, campaigns, and QR feedback',
+    items: [
+      'Loyalty now has a program page for earn rate, minimum redeem, card prefix, and Google review URL, plus a manual points adjustment.',
+      'Customers get a loyalty card number and printable QR. Attach a guest at the till by phone, name, or card, including a scanned LOYALTY: code.',
+      'Named customer groups can be assigned on the customer. The group tag still drives existing discounts.',
+      'The Points tender converts wallet points to money, requires an attached customer, and caps the line at the remaining due and the wallet. After payment, points are earned only on cash, card, and remote amounts. Refunds reverse earn and restore redeemed points.',
+      'Loyalty → Campaigns sends opt-in SMS, email, or WhatsApp messages to a group. WhatsApp can use an approved template name.',
+      'Loyalty → Feedback builds guest forms by hand or with Kashif, prints a QR, and lists responses. Guests open the form on their phone from the printed code.',
+    ],
+  },
+  {
+    date: '2026-12-29',
+    title: 'Live automation rules stay always-on',
+    items: [
+      'Live automation rules no longer show Run now. They keep watching while enabled and deliver when a finding appears.',
+      'Confirming a live purchase proposal now saves the draft purchases as the signed-in user.',
+    ],
+  },
+  {
+    date: '2026-12-27',
+    title: 'Database export without the Surreal CLI',
+    items: [
+      'Settings → Database backup can export and restore the full database even when the gateway image does not include the Surreal CLI binary.',
+    ],
+  },
+  {
+    date: '2026-12-26',
+    title: 'Delivery and takeaway tickets on Orders',
+    items: [
+      'Open delivery, WhatsApp, and takeaway tickets show on the Orders screen even when staff can only see their own checks.',
+      'WhatsApp orders take the same daily invoice number as the till, instead of the old sequential order id.',
+      'Takeaway tickets in the delivery popup can be paid after they are accepted.',
+      'Automation rules can subscribe to WhatsApp events: a new conversation, an inbound message, a WhatsApp order, and accepted, ready, out-for-delivery, or cancelled progress.',
+      'Dishes that still stored old KRA fiscal fields can be saved again after those leftover values are cleared.',
+      'Opening a protected Manage page asks for manager approval again when you move to another page or come back, instead of staying unlocked after the first PIN.',
+      'Automation rules can stay live: if a live rule is enabled, the system keeps watching sync conflicts, reorder levels, recipe stock, excessive voids/discounts/refunds, and security anomalies, then notifies the chosen channels. Purchase and dish-availability changes still wait in the inbox until someone confirms.',
+    ],
+  },
+  {
+    date: '2026-12-25',
+    title: 'Visual menu designer',
+    items: [
+      'Manage → Dishes includes a Menu designer button that opens a full-screen POS-style layout: drag categories and dishes to set order, and set colors, backgrounds, and photos.',
+      'Menu and Quick Order show the category and dish colors saved in the designer.',
+      'New dishes get the next priority in their category automatically, including AI import when priority is left blank.',
+    ],
+  },
+  {
+    date: '2026-12-25',
+    title: 'Page titles inside cards',
+    items: [
+      'Manage, Inventory, HR, Accounts, and Integrations now show the current page title inside the page card.',
+      'Reports cards use the same title style as Settings.',
+      'Mini sidebar icons show their names on hover. Flyout items keep their labels without extra tooltips.',
+      'Saving WhatsApp settings no longer fails with an authentication error.',
+      'WhatsApp pair and log out now use the signed-in POS session when the sidecar API key is missing or rejected.',
+      'WhatsApp reconnects after a sidecar restart instead of staying stuck on a leftover browser profile lock.',
+      'WhatsApp auto-reply now answers customer chats that arrive with a privacy ID instead of a phone number.',
+      'Customers can order dishes on WhatsApp after MENU, including size, cart, confirm, and cancel.',
+      'WhatsApp conversation list and thread colors now follow the POS theme.',
+      'Printer and automation rule changes now require the matching Manage permission, including saves from the form and Kashif.',
+      'Registered customers are listed under Loyalty, and their name, number, email, and address can be updated later. The order customer screen also shows saved customers and lets staff edit those details.',
+      'Loyalty holds the customer directory and WhatsApp conversation threads. Pairing and auto-reply stay in Integrations.',
+      'The WhatsApp inbox fills the Loyalty screen. Staff can take a chat and reply, block a contact, view or add the customer, and see unread counts and message times.',
+      'Gateway clock-rollback lock keeps a 30-minute skew window when Docker leaves the skew setting empty, so a correct system clock stays unlocked through normal jitter.',
+      'The on-screen keyboard now opens only on Menu, Quick order, Orders, and Kitchen. Back-office screens use the regular keyboard.',
+      'WhatsApp ordering now remembers the customer, can repeat the last order, change or remove cart lines, offer extras, and place a kitchen ticket after Delivery or Takeaway.',
+      'WhatsApp takeaway and delivery tickets appear on Kitchen and in the incoming order popup. First-time customers wait for staff to accept; returning customers are accepted automatically.',
+      'A WhatsApp conversation lists the customer’s recent orders.',
+      'Customers who order on WhatsApp are messaged when the ticket is accepted, ready, out for delivery, or cancelled. The same progress notices can later go out on Telegram or other chat channels.',
+    ],
+  },
+  {
+    date: '2026-12-25',
+    title: 'Shared cards on section screens',
+    items: [
+      'Manage, Inventory, HR, Accounts, Integrations, Reports, and Tips now use the same rounded, padded cards as Settings.',
+      'List tables stay inside one page card, and compact tiles keep a denser padding so KPIs remain easy to scan.',
+    ],
+  },
+  {
+    date: '2026-12-24',
+    title: 'Faster overlays and consistent labels and cards',
+    items: [
+      'Dialogs, menus, the section flyout, and the inbox open and close with the same short motion.',
+      'Form labels share one size and spacing, and settings and order cards use the same rounded corners.',
+    ],
+  },
+  {
+    date: '2026-12-24',
+    title: 'Consistent screen padding',
+    items: [
+      'Every screen except Menu uses the same outer padding, including Orders, Closing, Summary, Kitchen, Quick order, and Order display.',
+      'Quick order, Orders, Summary, Kitchen, Delivery, Order display, Closing, Reports, Tips, Settings, and Clock stay untitled. Inventory, Manage, Accounts, HR, and Integrations still show a small page title.',
+    ],
+  },
+  {
+    date: '2026-12-24',
+    title: 'Stable navigation shell and page titles',
+    items: [
+      'Section screens share the same outer padding and show a small title for the current page.',
+      'The mini rail and section flyout stay in place when you move between screens. The flyout fills the window height, and Lock and Logout sit in the center of the rail.',
+    ],
+  },
+  {
+    date: '2026-12-24',
+    title: 'Mini rail navigation and route access',
+    items: [
+      'The sidebar is a compact icon rail. Delivery, Inventory, Manage, Accounts, HR, and Integrations open a flyout of child pages. Inventory, Manage, and HR include search.',
+      'Those child pages have their own URLs, so refresh, Back, and shared links reopen the same screen.',
+      'Opening a protected URL, including a pasted address, asks for the same manager PIN as in-app navigation when the current user lacks access. A locked session returns to login.',
+    ],
+  },
+  {
+    date: '2026-12-24',
+    title: 'Payment gateways in Integrations',
+    items: [
+      'Remote payment gateways such as M-Pesa, Telebirr, Stripe, and Nano are configured under Integrations. Existing gateway mode and credentials are kept.',
+      'Payment types still list Cash, Card, Points, and Remote tenders. A Remote type now picks an enabled gateway instead of storing keys on the payment type.',
+    ],
+  },
+  {
+    date: '2026-12-24',
+    title: 'Formatted WhatsApp alerts',
+    items: [
+      'Automation-rule WhatsApp messages keep the same headings, lists, tables, and emphasis as email, using WhatsApp formatting.',
+      'Event automation rules send the event summary automatically, so Action and Message stay hidden and a custom message is not required.',
+      'Event automation rules no longer show Run now. They deliver when the matching event happens.',
+      'Order void and refund alerts include the dish name from the voided order items.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'POSR WhatsApp Web',
+    items: [
+      'WhatsApp settings include POSR WhatsApp Web. Pair a restaurant WhatsApp account from Integrations with a QR code, then send automation-rule messages through the local sidecar.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'POSR SMS Gateway',
+    items: [
+      'SMS settings include POSR SMS Gateway. Enter the phone LAN URL and API key from the Android app. HTTP on the local network is supported.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Automation rules for every business event',
+    items: [
+      'Automation rules can trigger on sales, payments, customers, day close, inventory, payroll, journals, clock in and out, and new employees, as well as voids, refunds, and discounts.',
+      'Event messages include the related order, items, amounts, actor, and reason instead of only a record id.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Email, SMS, and WhatsApp channel plugins',
+    items: [
+      'Integrations lists Email, SMS, and WhatsApp. Each channel picks a provider: SMTP, Gmail, or Outlook for email; Twilio, Vonage, MessageBird, or Custom for SMS; Twilio, Meta WhatsApp Cloud API, or Custom for WhatsApp.',
+      'Existing SMTP and Twilio settings migrate into the matching channel. Custom SMS and WhatsApp providers use an HTTPS URL. Private and local targets are rejected.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Notification timestamps',
+    items: [
+      'Inbox notifications show when they were created. Master event banners show the same timestamp.',
+      'Inbox mark-read and archive actions use icons. Hover shows the action name.',
+    ],
+  },
+  {
+    date: '2026-12-23',
+    title: 'Kashif tool runs, write confirm, and SMS',
+    items: [
+      'The inbox unread badge uses a count query. The list loads when the inbox is open. Unused Security Alerts polling screens were removed; Acknowledge stays in the inbox.',
+      'Scheduled and Run now custom prompts use a Kashif tool loop on the API, gated by the rule author’s permissions. Check prompt still runs in the browser before save.',
+      'Propose write rules store a Kashif proposal in the inbox. Confirm applies the same commit path as chat writes. Cancel discards the proposal. Nothing is written until Confirm.',
+      'Integrations includes Twilio SMS and Twilio WhatsApp plugins. Automation rules can send SMS or WhatsApp. Missing numbers are skipped and logged. Save is blocked until the matching provider is configured.',
+    ],
+  },
+  {
+    date: '2026-12-22',
+    title: 'Archive inbox notifications',
+    items: [
+      'Inbox notifications can be archived one at a time, or all read items at once. Archived rows leave the inbox and unread badge. Security alerts can be archived for the current user; Acknowledge still closes the alert for everyone.',
+    ],
+  },
+  {
+    date: '2026-12-20',
+    title: 'Inbox, email, and Kashif automation rules',
+    items: [
+      'Users can store email, phone, and WhatsApp. The toolbar bell opens a right-side inbox for in-app notifications, including security alerts that previously lived on Admin. Inbox group buttons filter All, Security, Rules, and other notification types.',
+      'Integrations includes an SMTP Email plugin to save mail settings and send a test message. Admin → Automation rules can save scheduled snapshots, messages, or a custom Kashif prompt. Rules can also fire on order void, refund, or discount. Rule recipients are stored as user and role ids. Deleting a rule removes it permanently.',
+      'A custom prompt is checked with a read-only Kashif dry-run and preview before the rule can be saved. Confirm from Kashif uses the same check. Editing other fields on an unchanged saved prompt skips another check. An always-on worker delivers enabled rules to the inbox and email. Run now remains a manual override. Unattended prompts use prefetched sales and event facts.',
+      'Inbox notifications render markdown, including lists and tables. Automation emails send the same report as HTML so Gmail can show headings, lists, and tables, with the original text kept as a fallback.',
+    ],
+  },
+  {
+    date: '2026-12-19',
+    title: 'Security hardening for payments and APIs',
+    items: [
+      'Payment checkout pages escape gateway and token values before rendering HTML.',
+      'Gateway, API, payments, printing, and tracking services now apply HTTP rate limits, refuse fiscal upstream redirects, and treat duplicated OAuth query parameters as invalid.',
+    ],
+  },
+  {
+    date: '2026-12-19',
+    title: 'New orders keep dish names without Reload cache',
+    items: [
+      'Creating an order no longer strips catalog links in the local store, so dishes stay visible on Orders without pressing Reload cache.',
+    ],
+  },
+  {
+    date: '2026-12-18',
+    title: 'Refresh catalog on all terminals',
+    items: [
+      'Settings → Cache has Refresh catalog on all terminals: other connected tills are told a catalog update is available and can Update now or Later.',
+      'Tills that choose Later keep a catalog-update indicator in the status bar until they refresh. Open checks stay on the terminal.',
+    ],
+  },
+  {
+    date: '2026-12-18',
+    title: 'Deleted catalog items still appear in reports',
+    items: [
+      'Deleting users, dishes, categories, menus, modifiers, order/payment types, taxes, floors, tables, discounts, coupons, kitchens, or shifts always deactivates them (soft delete) so historical reports can still resolve names.',
+      'Report filters and report APIs include soft-deleted dishes, categories, inventory items, staff, and related catalog rows — settings and POS pickers still hide them.',
+    ],
+  },
+  {
+    date: '2026-12-18',
+    title: 'Delivery orders appear immediately again',
+    items: [
+      'Orders created from the delivery app show on the web POS delivery board and auto-popup right away again — Surreal LIVE projects the ticket into the local PosStore instead of waiting on deferred sync or Reload cache.',
+      'Accepting a delivery order no longer crashes with RangeError: invalid date when the ticket still carries Surreal DateTime values from the live ingest.',
+      'Select rider lists staff with the riders permission again (was still filtering the legacy "Riders" label without FETCH user_role).',
+      'Delivery tickets are exempt from “show only own open orders” — any user can accept, attach a rider, dispatch, or take payment.',
+      'Delivery board no longer loops/flickers: live subscription no longer re-binds every render, list refresh is fingerprinted, and remote ingest is debounced.',
     ],
   },
   {
@@ -29,6 +311,13 @@ export const RELEASES: ReleaseNotes[] = [
       'AI Import / chat can create and update table layout fields (x, y, width, height, shape) plus capacity and allow_multiple_orders — use list_tables / get_table_detail then propose_create/update_tables, or AI Import from the floor layout editor.',
       'Table shapes expand beyond square / rounded / circle: pill, oval, diamond, and hexagon (legacy rounded-none / rounded-xl / rounded-full still work).',
       'Tables can use a cover-fit background image (PNG/JPEG/GIF/WebP) in addition to a solid color.',
+    ],
+  },
+  {
+    date: '2026-12-17',
+    title: 'Offline product license',
+    items: [
+      'Product license verification no longer locks after an offline restart: the CRM Ed25519 public key is cached next to license.json, and CRM status checks time out instead of hanging when the network is down.',
     ],
   },
   {
@@ -153,14 +442,6 @@ export const RELEASES: ReleaseNotes[] = [
   },
   {
     date: '2026-11-15',
-    title: 'Desktop database backups at midnight and noon',
-    items: [
-      'POSR Desktop writes a Surreal export at 00:00 and 12:00 local time while the app is running, into the backups folder beside the app data. The live database folder is never copied.',
-      'Change installer-settings.json backup.enabled, backup.times (HH:mm), backup.keep, or backup.directory. The schedule is read again on the next check, so a restart is not required.',
-    ],
-  },
-  {
-    date: '2026-11-15',
     title: 'KRA item overrides stay in Integrations',
     items: [
       'Kenya eTIMS per-dish class code and tax type are edited under Integrations → Configuration (Item fiscal overrides), not on the dish form.',
@@ -249,13 +530,6 @@ export const RELEASES: ReleaseNotes[] = [
       'Fiscal settle, offline queue retry, and manual retry skip re-POST when integration_order_fiscal already has a completed invoice/QR for that order and provider.',
       'Daily Summary voids now come from order_void for the business day (same source as the Voids report), so fully cancelled checks appear there too.',
       'Order Fiscal report can filter by tax percent and payment type, with tax-wise and payment-type overviews plus matching columns in the detail table.',
-    ],
-  },
-  {
-    date: '2026-11-10',
-    title: 'Split orders: drag items on desktop',
-    items: [
-      'Dragging dishes between split checks works in POSR Desktop. The window no longer captures those drags as file drops.',
     ],
   },
   {
@@ -467,15 +741,6 @@ export const RELEASES: ReleaseNotes[] = [
     ],
   },
   {
-    date: '2026-11-03',
-    title: 'Desktop backup save window',
-    items: [
-      'Settings backup and database export on POSR Desktop open the system save window. Restore opens the system file window.',
-      'Receipts use the store currency, timezone, locale, and date format from the desktop installer settings.',
-      'Database export on POSR Desktop uses the bundled Surreal program instead of failing with a server error.',
-    ],
-  },
-  {
     date: '2026-11-02',
     title: 'Tip and service charge draft display',
     items: [
@@ -591,16 +856,10 @@ export const RELEASES: ReleaseNotes[] = [
   },
   {
     date: '2026-10-31',
-    title: 'Desktop screens in the browser',
+    title: 'HQ user catalog download',
     items: [
-      'The Windows installer now includes the screen files. While POSR is running, this PC can open http://127.0.0.1:5173 or http://localhost:5173, and other computers on the network can open http://<this-register-ip>:5173.',
-    ],
-  },
-  {
-    date: '2026-10-31',
-    title: 'Windows USB printing',
-    items: [
-      'A USB receipt printer that Windows already installed prints through that Windows printer queue. Printing no longer stops with LIBUSB_ERROR_NOT_SUPPORTED.',
+      'Sync now reliably downloads HQ-published users (and keeps branch_ids scoping in JS). Fragile Surreal WHERE filters on branch_id/branch_ids no longer drop the whole user table.',
+      'Creating a user with Branches left on “All branches (shared)” no longer fails — empty selection omits branch_ids (Surreal NONE) instead of writing null.',
     ],
   },
   {
@@ -609,14 +868,6 @@ export const RELEASES: ReleaseNotes[] = [
     items: [
       'Quick Order is no longer tied to the floor Menu build flag. Use VITE_APP_MODULES_EXCLUDE=quick to omit the /quick screen, sidebar entry, POS mode card, and scale barcode settings while keeping the restaurant menu.',
       'HQ exclude lists that previously dropped menu must also list quick, because excluding menu alone no longer removes Quick Order.',
-    ],
-  },
-  {
-    date: '2026-10-31',
-    title: 'HQ user catalog download',
-    items: [
-      'Sync now reliably downloads HQ-published users (and keeps branch_ids scoping in JS). Fragile Surreal WHERE filters on branch_id/branch_ids no longer drop the whole user table.',
-      'Creating a user with Branches left on “All branches (shared)” no longer fails — empty selection omits branch_ids (Surreal NONE) instead of writing null.',
     ],
   },
   {
@@ -645,23 +896,6 @@ export const RELEASES: ReleaseNotes[] = [
   },
   {
     date: '2026-10-29',
-    title: 'Desktop display size',
-    items: [
-      'POSR Desktop can shrink or enlarge the whole window. Change it on the login screen or in Settings, or use Ctrl and minus, Ctrl and plus, and Ctrl and 0. This PC remembers the size.',
-    ],
-  },
-  {
-    date: '2026-10-29',
-    title: 'Desktop updates without clearing app data',
-    items: [
-      'Reinstalling POSR Desktop drops the window cache automatically. The database and store settings stay, and you do not need to delete a WebView folder by hand.',
-      'Installing or updating POSR Desktop skips the setup questions when this PC already has store settings.',
-      'A new database still opens the screen where you import a demo .surql file. Schema updates no longer skip that step.',
-      'The timezone from the desktop setup (for example Asia/Karachi) is used for times on screen. A second settings file no longer leaves the app on UTC.',
-    ],
-  },
-  {
-    date: '2026-10-29',
     title: 'Sale vs Consumption by item',
     items: [
       'Sale vs Consumption now lists each inventory item’s purchased, issued, and recipe-implied consumed qty/cost for the selected dates, with qty and cost variance (issued − consumed).',
@@ -672,21 +906,6 @@ export const RELEASES: ReleaseNotes[] = [
     title: 'Inventory item soft delete',
     items: [
       'Inventory → Items can delete an item: unused items are removed; items only on dish recipes remove those recipe lines then delete; items with stock/documents/production history are deactivated (hidden from pickers) instead.',
-    ],
-  },
-  {
-    date: '2026-10-28',
-    title: 'Desktop screens on the local network',
-    items: [
-      'POSR Desktop serves the app on port 5173. Another computer on the same network opens http://<this-pc-ip>:5173 in a browser — Kitchen is /kitchen, the order display is /order-display, and the customer display is /customer-display.',
-      'Allow inbound TCP 5173 and 3142 on the PC that runs POSR. The database stays on that PC.',
-    ],
-  },
-  {
-    date: '2026-10-28',
-    title: 'Desktop stays up without internet',
-    items: [
-      'POSR Desktop no longer switches to offline mode or closes the local database when Windows or Linux reports no network. The register keeps using the database on this PC.',
     ],
   },
   {
@@ -812,21 +1031,6 @@ export const RELEASES: ReleaseNotes[] = [
   },
   {
     date: '2026-10-22',
-    title: 'Desktop terminal can follow a central POS',
-    items: [
-      'The setup window can name another POSR Desktop as the central terminal. That install does not start its own database. Kitchen and register screens sign in to the central gateway.',
-      'Leave the address blank on the PC that should keep the database. That PC accepts other terminals on the local network.',
-    ],
-  },
-  {
-    date: '2026-10-22',
-    title: 'Desktop catalog sync',
-    items: [
-      'Settings on POSR Desktop shows Catalog sync. Sync now downloads the HQ catalog when the sync service is in full mode.',
-    ],
-  },
-  {
-    date: '2026-10-22',
     title: 'Inventory UX polish',
     items: [
       'Document and dish views show entered qty/price together and keep line amounts in stock units, so on-screen totals match.',
@@ -849,14 +1053,6 @@ export const RELEASES: ReleaseNotes[] = [
     ],
   },
   {
-    date: '2026-10-21',
-    title: 'Desktop reports and setup',
-    items: [
-      'On POSR Desktop, reports open in the same window. Back returns to the report list. A browser still opens each report in a new tab.',
-      'The Windows installer shows the store setup window after it creates the app data folder, instead of stopping there.',
-    ],
-  },
-  {
     date: '2026-10-20',
     title: 'Inventory unit converter',
     items: [
@@ -864,17 +1060,6 @@ export const RELEASES: ReleaseNotes[] = [
       'Inventory → Units manages conversion factors in the database (view GAL↔L, edit factors, or add custom global units). Defaults use US customary; changing a factor does not rewrite past stock.',
       'Standard families: weight (MG, G, KG, LB, OZ), volume (ML, L, GAL, QT, PT, FLOZ), and count (PC, DZN). Pack units are not converted.',
       'The item stock unit cannot be changed after ledger movements or recipe lines exist, so existing balances are not relabeled.',
-    ],
-  },
-  {
-    date: '2026-10-17',
-    title: 'Desktop gateway on the LAN',
-    items: [
-      'POSR Desktop listens for the auth gateway on every network interface (port 3142) so phones and other apps on the same LAN can connect. Surreal and the other sidecars stay on this computer only.',
-      'The Windows installer finds the packaged gateway and other sidecars under resources, instead of looking next to the exe and reporting gateway/ not found.',
-      'POSR Desktop applies database schema the same way Docker does: a new database gets the baseline, and later launches only run migrations that are not already recorded.',
-      'Importing demo data skips migration rows that are already recorded, and Settings has a button that opens desktop logs.',
-      'The Windows setup wizard script no longer fails to parse after the installer finishes.',
     ],
   },
   {

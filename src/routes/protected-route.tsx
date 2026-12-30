@@ -10,7 +10,7 @@ import {useLicense} from "@/providers/license.provider.tsx";
 import {LicenseLockOverlay} from "@/screens/license.tsx";
 
 export const ProtectedRoute = () => {
-  const {user} = useAtomValue(appPage);
+  const {user, locked} = useAtomValue(appPage);
   const setPage = useSetAtom(appPage);
   const location = useLocation();
   const [sessionTick, setSessionTick] = useState(0);
@@ -36,7 +36,7 @@ export const ProtectedRoute = () => {
     }));
   }, [sessionTick, user, setPage]);
 
-  if (!user) {
+  if (!user || locked) {
     return <Navigate to={LOGIN} replace state={{from: location}}/>;
   }
 

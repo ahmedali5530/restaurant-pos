@@ -3,8 +3,8 @@ import {Input} from "@/components/common/input/input.tsx";
 import type {PaymentType} from "@/api/model/payment_type.ts";
 import {cn, withCurrency} from "@/lib/utils.ts";
 import {useTranslation} from "react-i18next";
-import {faCancel, faCheck, faCreditCard} from "@fortawesome/free-solid-svg-icons";
 import ScrollContainer from "react-indiana-drag-scroll";
+import { Check, CreditCard, Prohibit } from "@phosphor-icons/react";
 
 interface Props {
   paymentTypes: PaymentType[];
@@ -103,7 +103,7 @@ export const QuickCheckout = ({
           filled
           className="flex-1"
           size="lg"
-          icon={faCheck}
+          icon={Check}
           onClick={onComplete}
           disabled={!canComplete}
           isLoading={isLoading}
@@ -116,7 +116,7 @@ export const QuickCheckout = ({
           filled
           className="flex-1"
           size="lg"
-          icon={faCreditCard}
+          icon={CreditCard}
           onClick={onFullPayment}
           disabled={disabled || isLoading}
           isLoading={isLoading}
@@ -128,7 +128,7 @@ export const QuickCheckout = ({
           variant="danger"
           className="flex-1"
           size="lg"
-          icon={faCancel}
+          icon={Prohibit}
           onClick={onCancel}
           disabled={isLoading}
           data-testid="cart-cancel"

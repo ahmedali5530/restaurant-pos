@@ -101,3 +101,13 @@ test('default skew tolerance is 30 minutes when env unset', () => {
   const { skewToleranceMs } = require('./clock');
   assert.equal(skewToleranceMs(), 30 * 60 * 1000);
 });
+
+test('empty or zero env skew does not collapse tolerance to 0ms', () => {
+  process.env.LICENSE_CLOCK_SKEW_TOLERANCE_MS = '';
+  delete require.cache[require.resolve('./clock')];
+  assert.equal(require('./clock').skewToleranceMs(), 30 * 60 * 1000);
+
+  process.env.LICENSE_CLOCK_SKEW_TOLERANCE_MS = '0';
+  delete require.cache[require.resolve('./clock')];
+  assert.equal(require('./clock').skewToleranceMs(), 30 * 60 * 1000);
+});

@@ -10,8 +10,6 @@ import {useDB} from "@/api/db/db.ts";
 import React, { useMemo, useCallback, useEffect, useState} from "react";
 import {Tables} from "@/api/db/tables.ts";
 import {Category} from "@/api/model/category.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {CategoryForm} from "@/components/settings/categories/category.form.tsx";
 import * as yup from 'yup';
 import {yupResolver} from "@hookform/resolvers/yup";
@@ -32,7 +30,7 @@ import {Kitchen} from "@/api/model/kitchen.ts";
 import {WorkflowForm} from "@/components/settings/workflows/workflow.form.tsx";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 
-import { withCurrency } from "@/lib/utils.ts";
+import { withCurrency, toRecordId } from "@/lib/utils.ts";
 import {
   applyAvailabilityLocally,
   applyModifierAvailabilityLocally,
@@ -58,6 +56,10 @@ import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
 import {toStockLine} from "@/lib/inventory/unit.convert.ts";
 import {QuantityUomFields} from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
+import {fetchNextDishPriority, isBlankPriority} from "@/lib/menu-priority.ts";
+import {normalizeHexColor} from "@/lib/menu-tile-style.ts";
+import {toUint8Array} from "@/utils/files.ts";
+import { Plus, Trash, User } from "@phosphor-icons/react";
 
 const inventoryItemOptionLabel = (item: InventoryItem) =>
   item.uom ? `${item.name} (${item.uom})` : item.name;
@@ -89,7 +91,15 @@ const validationSchema = yup.object({
     )
     .min(0, i18n.t('forms.greaterThanOrEqualZero'))
     .optional(),
-  priority: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
+  priority: yup
+    .number()
+    .nullable()
+    .transform((value, originalValue) =>
+      originalValue === "" || originalValue === null || originalValue === undefined ? null : value,
+    )
+    .typeError(i18n.t('validation:mustBeNumber')),
+  color: yup.string().nullable().optional(),
+  background: yup.string().nullable().optional(),
   // position: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
   price: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
   cost: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
@@ -142,6 +152,7 @@ export const DishForm = ({
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const [photoData, setPhotoData] = useState<ArrayBuffer | null>(null);
+  const priorityTouched = React.useRef(false);
 
   const [workflowOption, setWorkflowOption] = useState<{ label: string; value: string } | null>(null);
   const [workflowStages, setWorkflowStages] = useState<any[]>([]);
@@ -170,6 +181,13 @@ export const DishForm = ({
       setWorkflowOption(null);
       setWorkflowStages([]);
       setStageOverrides({});
+      priorityTouched.current = false;
+      reset({
+        priority: null,
+        color: "",
+        background: "",
+        categories: [],
+      });
       return;
     }
     let cancelled = false;
@@ -184,6 +202,8 @@ export const DishForm = ({
         available_qty: src.available_qty ?? null,
         barcodes: Array.isArray(src.barcodes) ? src.barcodes.map(String) : [],
         barcode: src.barcode ?? '',
+        color: src.color ?? '',
+        background: src.background ?? '',
         categories: (src.categories || data.categories || []).map((item: any) => ({
           label: item.name,
           value: item.id
@@ -194,7 +214,24 @@ export const DishForm = ({
 
       setPhotoFile(null);
       setPhotoData(null);
-      if (src.photo || data.photo) {
+      const dishPhotoId = src.dish_photo || data.dish_photo;
+      if (dishPhotoId) {
+        try {
+          const [photo] = await db.query(`SELECT * FROM ONLY $id`, {
+            id: toRecordId(
+              String(dishPhotoId).includes(":") ? String(dishPhotoId) : `document:${dishPhotoId}`,
+            ),
+          });
+          const row = Array.isArray(photo) ? photo[0] : photo;
+          if (row?.content != null) {
+            const bytes = toUint8Array(row.content);
+            const mimeType = detectMimeType(bytes, row.type ? String(row.type) : "image/png");
+            setPhotoPreview(URL.createObjectURL(new Blob([bytes as BlobPart], {type: mimeType})));
+          }
+        } catch {
+          // fall through to legacy bytes
+        }
+      } else if (src.photo || data.photo) {
         const buffer = src.photo || data.photo;
         const mimeType = detectMimeType(buffer, "image/png");
         const blob = new Blob([buffer], {type: mimeType});
@@ -407,6 +444,25 @@ export const DishForm = ({
     resolver: yupResolver(validationSchema)
   });
 
+  const watchedCategories = useWatch({control, name: "categories"});
+  const watchedCategoryKey = Array.isArray(watchedCategories)
+    ? watchedCategories.map((item: any) => String(item?.value ?? item ?? "")).join("|")
+    : "";
+
+  useEffect(() => {
+    if (!open || data?.id || priorityTouched.current) return;
+    if (!watchedCategoryKey) return;
+    let cancelled = false;
+    void fetchNextDishPriority(db, watchedCategories).then((next) => {
+      if (cancelled || priorityTouched.current) return;
+      setValue("priority", next, {shouldDirty: false, shouldValidate: true});
+    }).catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- never put db in hook deps
+  }, [open, data?.id, watchedCategoryKey, setValue]);
+
   const {
     fields: modifierGroupFields,
     append, remove, replace
@@ -436,12 +492,21 @@ export const DishForm = ({
         return;
       }
 
+      let nextPriority = isBlankPriority(values.priority)
+        ? await fetchNextDishPriority(db, values.categories)
+        : parseInt(values.priority);
+      if (!Number.isFinite(nextPriority)) {
+        nextPriority = await fetchNextDishPriority(db, values.categories);
+      }
+
       const formData = {
         ...values,
         // position: parseInt(values.position),
-        priority: parseInt(values.priority),
+        priority: nextPriority,
         price: parseFloat(values.price),
         cost: roundInventory(parseFloat(values.cost)),
+        color: normalizeHexColor(values.color),
+        background: normalizeHexColor(values.background),
         categories: values?.categories?.map(item => new StringRecordId(item.value.toString()))
       };
 
@@ -495,6 +560,8 @@ export const DishForm = ({
         priority: formData.priority,
         price: formData.price,
         cost: formData.cost,
+        color: formData.color,
+        background: formData.background,
         categories: formData.categories,
         workflow: workflowOption?.value ? new StringRecordId(workflowOption.value) : null,
         stage_overrides: workflowOption?.value ? overridesPayload : null,
@@ -511,6 +578,8 @@ export const DishForm = ({
           cost: formData.cost,
           number: formData.number,
           priority: formData.priority,
+          color: formData.color,
+          background: formData.background,
           workflow: dishData.workflow,
           stage_overrides: dishData.stage_overrides,
         },
@@ -800,17 +869,51 @@ export const DishForm = ({
                 render={({field}) => (
                   <Input
                     value={field.value}
-                    onChange={field.onChange}
                     type="number"
                     label={t('columns.priority')}
                     error={errors?.priority?.message}
+                    onChange={(event) => {
+                      priorityTouched.current = true;
+                      field.onChange(event);
+                    }}
                   />
                 )}
               />
             </div>
           </div>
 
-          <div className="mb-3 rounded-xl border border-border p-3 bg-surface-elevated" data-testid="dish-form-extra-barcodes">
+          <div className="flex gap-3 mb-3">
+            <div className="flex-1">
+              <Controller
+                name="background"
+                control={control}
+                render={({field}) => (
+                  <Input
+                    type="color"
+                    label={t('forms.backgroundColor')}
+                    value={normalizeHexColor(field.value) ?? '#ffffff'}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
+            </div>
+            <div className="flex-1">
+              <Controller
+                name="color"
+                control={control}
+                render={({field}) => (
+                  <Input
+                    type="color"
+                    label={t('forms.fontColor')}
+                    value={normalizeHexColor(field.value) ?? '#404040'}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
+            </div>
+          </div>
+
+          <div className="mb-3 card-nested" data-testid="dish-form-extra-barcodes">
             <div className="flex items-center justify-between gap-2 mb-2">
               <div>
                 <div className="font-medium text-foreground">{t('forms.extraBarcodes')}</div>
@@ -820,7 +923,7 @@ export const DishForm = ({
                 type="button"
                 variant="secondary"
                 size="sm"
-                icon={faPlus}
+                icon={Plus}
                 onClick={() => {
                   const current = (getValues('barcodes') as string[] | undefined) ?? [];
                   setValue('barcodes', [...current, ''], {shouldDirty: true});
@@ -857,7 +960,7 @@ export const DishForm = ({
                         </div>
                         <IconTooltipButton
                           type="button"
-                          icon={faTrash}
+                          icon={Trash}
                           variant="danger"
                           label={t('common:remove', {defaultValue: 'Remove'})}
                           onClick={() => {
@@ -983,7 +1086,7 @@ export const DishForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label>{t('columns.categories')}</label>
+              <label className="form-label">{t('columns.categories')}</label>
               <Controller
                 name="categories"
                 render={({field}) => (
@@ -1004,7 +1107,7 @@ export const DishForm = ({
               {errors?.categories?.message && <InputError error={errors?.categories?.message}/>}
             </div>
             <div className="flex-0">
-              <IconTooltipButton label={t('common:actions.add')} onClick={() => setCategoriesModal(true)} type="button" variant="primary" disabled={structuralLocked}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} onClick={() => setCategoriesModal(true)} type="button" variant="primary" disabled={structuralLocked}><Plus /></IconTooltipButton>
             </div>
           </div>
 
@@ -1013,7 +1116,7 @@ export const DishForm = ({
               <legend>{t('forms.productionWorkflow')}</legend>
               <div className="flex gap-2 items-end mb-3">
                 <div className="flex-1">
-                  <label>{t('forms.workflowLegacyHint')}</label>
+                  <label className="form-label">{t('forms.workflowLegacyHint')}</label>
                   <ReactSelect
                     isClearable
                     value={workflowOption}
@@ -1024,7 +1127,7 @@ export const DishForm = ({
                     }))}
                   />
                 </div>
-                <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setWorkflowModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+                <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setWorkflowModal(true)}><Plus /></IconTooltipButton>
               </div>
 
               {workflowOption && workflowStages.length > 0 && (
@@ -1046,7 +1149,7 @@ export const DishForm = ({
                           <Input label={t('forms.stage')} value={stage.name} disabled readOnly/>
                         </div>
                         <div className="flex-1">
-                          <label>{t('forms.kitchenStation')}</label>
+                          <label className="form-label">{t('forms.kitchenStation')}</label>
                           <ReactSelect
                             value={selectedKitchen ? {
                               label: selectedKitchen.name,
@@ -1074,7 +1177,7 @@ export const DishForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label className="block mb-1">{t('forms.photo')}</label>
+              <label className="form-label">{t('forms.photo')}</label>
               <input
                 type="file"
                 accept="image/*"
@@ -1104,7 +1207,7 @@ export const DishForm = ({
             <fieldset className="border-2 border-border rounded-lg p-3 flex-1" disabled={structuralLocked}>
               <legend>{t('columns.modifierGroups')}</legend>
               <div className="mb-3 flex gap-3">
-                <Button type="button" icon={faPlus} variant="primary" disabled={structuralLocked} onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" disabled={structuralLocked} onClick={() => {
                   append({
                     modifier_group: null,
                     has_required_modifiers: false,
@@ -1114,7 +1217,7 @@ export const DishForm = ({
                   {t('entities.modifierGroup')}
                 </Button>
 
-                <Button type="button" icon={faPlus} variant="primary" flat disabled={structuralLocked} onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" flat disabled={structuralLocked} onClick={() => {
                   setModifierGroupsModal(true)
                 }}>
                   {t('forms.createModifierGroup')}
@@ -1131,7 +1234,7 @@ export const DishForm = ({
                   <div className="mb-3" key={item.id}>
                     <div className="flex gap-3">
                       <div className="flex-1">
-                        <label htmlFor="group">{t('entities.modifierGroup')}</label>
+                        <label className="form-label" htmlFor="group">{t('entities.modifierGroup')}</label>
                         <Controller
                           name={`modifier_groups.${index}.modifier_group`}
                           control={control}
@@ -1211,7 +1314,7 @@ export const DishForm = ({
                         />
                       </div>
                       <div className="flex-0 self-end">
-                        <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => remove(index)}><FontAwesomeIcon icon={faTrash}/></IconTooltipButton>
+                        <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => remove(index)}><Trash /></IconTooltipButton>
                       </div>
                     </div>
                     {options.length > 0 && (
@@ -1276,7 +1379,7 @@ export const DishForm = ({
             <fieldset className="border-2 border-border rounded-lg p-3 flex-1" disabled={structuralLocked}>
               <legend>{t('forms.recipe')}</legend>
               <div className="mb-3">
-                <Button type="button" icon={faPlus} variant="primary" disabled={structuralLocked} onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" disabled={structuralLocked} onClick={() => {
                   appendRecipe({
                     item: null,
                     quantity: 1,
@@ -1329,7 +1432,7 @@ export const DishForm = ({
                 return (
                   <div className="flex gap-3 mb-3" key={item.id}>
                     <div className="flex-[2]">
-                      <label htmlFor="recipe-item">{t('forms.inventoryItem')}</label>
+                      <label className="form-label" htmlFor="recipe-item">{t('forms.inventoryItem')}</label>
                       <Controller
                         name={`recipes.${index}.item`}
                         control={control}
@@ -1401,7 +1504,7 @@ export const DishForm = ({
                       />
                     </div>
                     <div className="flex-0 self-end">
-                      <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeRecipe(index)} disabled={structuralLocked}><FontAwesomeIcon icon={faTrash}/></IconTooltipButton>
+                      <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeRecipe(index)} disabled={structuralLocked}><Trash /></IconTooltipButton>
                     </div>
                   </div>
                 );

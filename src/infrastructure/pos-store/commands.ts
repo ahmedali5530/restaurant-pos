@@ -8,6 +8,7 @@ import { assertCashierOwner, canStealOrder } from './ownership.ts';
 import { assertOwnOpenOrderAccess } from './own-open-orders-access.ts';
 import { isPosStoreEffectivelyConnected } from './connectivity.ts';
 import { getGlobalSetting, reconcileOrderItemLinks } from './catalog.ts';
+import { toStoreId } from './record-id.ts';
 import { shouldMaterializeNewOrder } from './order-validity.ts';
 import {
   POS_SCHEMA_VERSION,
@@ -26,7 +27,7 @@ import {
   type OrderRecord,
   type SyncOutboxRow,
 } from './types.ts';
-import { getBusinessDayUnixRange } from '@/lib/datetime.ts';
+import { getBusinessDayUnixRange, toJsDate } from '@/lib/datetime.ts';
 import {
   DEFAULT_NUMBER_POLICY,
   NUMBER_POLICY_KEY,
@@ -77,19 +78,26 @@ export async function invoiceAllocateScope(): Promise<{
   };
 }
 
-export function nowIso(value?: string | Date): string {
-  if (!value) return new Date().toISOString();
-  if (value instanceof Date) return value.toISOString();
-  return new Date(value).toISOString();
+/**
+ * Normalize Surreal DateTime / Luxon / Date / ISO strings to ISO-8601.
+ * Never throws — invalid or exotic values fall back to now (accepting a
+ * delivery seed with a Surreal DateTime used to RangeError here).
+ */
+export function nowIso(value?: string | Date | unknown): string {
+  if (value == null || value === '') return new Date().toISOString();
+  try {
+    const date = value instanceof Date ? value : toJsDate(value as any);
+    if (date instanceof Date && Number.isFinite(date.getTime())) {
+      return date.toISOString();
+    }
+  } catch {
+    // fall through
+  }
+  return new Date().toISOString();
 }
 
 export function refId(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === 'object' && value !== null && 'id' in value) {
-    return String((value as { id: unknown }).id ?? '') || null;
-  }
-  const raw = String(value);
-  return raw && raw !== 'undefined' ? raw : null;
+  return toStoreId(value);
 }
 
 function toLocalOrderItem(orderId: string, row: any, index: number): OrderItemRecord | null {
@@ -219,9 +227,10 @@ export async function ensureLocalOrder(source: {
     tip_type: source.order?.tip_type,
     notes: source.order?.notes,
     split: source.order?.split,
+    delivery: source.order?.delivery,
     created_at: createdAt,
-    updated_at: source.order?.updated_at ? nowIso(source.order.updated_at) : createdAt,
-    deleted_at: source.order?.deleted_at ? nowIso(source.order.deleted_at) : null,
+    updated_at: source.order?.updated_at != null ? nowIso(source.order.updated_at) : createdAt,
+    deleted_at: source.order?.deleted_at != null ? nowIso(source.order.deleted_at) : null,
     owner_terminal_id: String(source.order?.owner_terminal_id || identity.terminalId),
     owner_heartbeat_at: nowIso(),
     server_version: Number(source.order?.server_version ?? 1),
@@ -449,17 +458,44 @@ export async function getOrderPrints(orderIds: string[]): Promise<OrderPrintReco
 // Customers
 // ---------------------------------------------------------------------------
 
+/** Keep customer writes schema-safe: drop blank or object timestamps Surreal cannot coerce. */
+function customerWritePayload(record: CustomerRecord): CustomerRecord {
+  const next: CustomerRecord = { ...record, id: String(record.id) };
+  const created = next.created_at;
+  if (created instanceof Date && !Number.isNaN(created.getTime())) {
+    next.created_at = created.toISOString();
+  } else if (typeof created === 'string' && created.trim() !== '') {
+    next.created_at = created;
+  } else {
+    delete next.created_at;
+  }
+  return next;
+}
+
 export async function createCustomer(input: Record<string, any>): Promise<CustomerRecord> {
   const db = getPosStoreDatabase();
   const createdAt = nowIso();
   const id = recordId('customer', input.id ? String(input.id) : undefined);
   const { id: _ignored, ...rest } = input;
-  const customer: CustomerRecord = {
+  let cardNumber = input.card_number ? String(input.card_number).trim() : '';
+  if (!cardNumber) {
+    const { getCatalogTable } = await import('./catalog.ts');
+    const { nextCardNumber } = await import('@/lib/loyalty/points.ts');
+    const programs = await getCatalogTable<any>('loyalty_program');
+    const existing = (await db.customers.toArray()).map((row) => String(row.card_number ?? '')).filter(Boolean);
+    cardNumber = nextCardNumber(programs[0]?.card_prefix || 'LC', existing);
+  }
+  const customer = customerWritePayload({
     ...rest,
     id,
     name: String(input.name ?? ''),
     tags: Array.isArray(input.tags) ? input.tags : [],
-  };
+    card_number: cardNumber,
+    points: input.points ?? 0,
+    marketing_opt_in: Boolean(input.marketing_opt_in),
+    groups: Array.isArray(input.groups) ? input.groups : [],
+    created_at: input.created_at ?? createdAt,
+  });
   await db.transaction('rw', [db.customers, db.domainOperations, db.syncOutbox, db.identity], async () => {
     await db.customers.put(customer);
     await enqueue({
@@ -484,7 +520,7 @@ export async function updateCustomer(input: Record<string, any>): Promise<Custom
   const id = recordId('customer', String(input.id));
   const existing = await db.customers.get(id);
   const { id: _ignored, ...rest } = input;
-  const customer: CustomerRecord = {
+  const customer = customerWritePayload({
     ...(existing ?? {}),
     ...rest,
     id,
@@ -494,7 +530,7 @@ export async function updateCustomer(input: Record<string, any>): Promise<Custom
       : Array.isArray(existing?.tags)
         ? existing.tags
         : [],
-  };
+  });
   await db.transaction('rw', [db.customers, db.domainOperations, db.syncOutbox, db.identity], async () => {
     await db.customers.put(customer);
     await enqueue({
@@ -770,9 +806,21 @@ export async function mergeOrder(
   const db = getPosStoreDatabase();
   const identity = await ensureTerminalIdentity();
   const createdAt = nowIso();
-  const key = orderId.includes(':') ? orderId : `order:${orderId}`;
+  const key = orderKey(String(refId(orderId) ?? orderId));
 
-  if (!(await db.orders.get(key))) {
+  let existing = await db.orders.get(key);
+  // Ingest/snapshot bugs sometimes stored a bare uuid; prefer the canonical key.
+  if (!existing && key.includes(':')) {
+    const bare = key.slice(key.indexOf(':') + 1);
+    const orphan = await db.orders.get(bare);
+    if (orphan) {
+      existing = { ...orphan, id: key };
+      await db.orders.put(existing);
+      await db.orders.delete(bare);
+    }
+  }
+
+  if (!existing) {
     if (!options?.seed?.order) {
       throw new PosStoreError('NOT_FOUND', `Order ${key} not found`);
     }

@@ -26,6 +26,22 @@ const modules = [
     router: require('./integrations/integrations.routes'),
     webhookRouter: require('./integrations/integrations.webhook.routes').webhookRouter,
   },
+  {
+    name: 'notifications',
+    basePath: '/notifications',
+    router: require('./notifications/notifications.routes'),
+    webhookRouter: require('./notifications/whatsapp.webhook.routes').webhookRouter,
+  },
+  {
+    name: 'automation',
+    basePath: '/automation',
+    router: require('./automation/automation.routes'),
+  },
+  {
+    name: 'loyalty',
+    basePath: '/loyalty',
+    router: require('./loyalty/loyalty.routes'),
+  },
 ];
 
 module.exports = { modules };

@@ -48,10 +48,36 @@ function parseScheduleDate(value) {
   return new Date(value);
 }
 
-function isScheduleActive(schedule, now) {
-  const day = now.getDay();
-  const month = now.getMonth() + 1;
-  const minutes = now.getHours() * 60 + now.getMinutes();
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/**
+ * Weekday, month and minute of the day of `now` on the restaurant clock
+ * (`settings.timezone`). The gateway container runs in UTC by default, so the
+ * local getters would read the wrong hour, and near midnight the wrong day.
+ */
+function clockAt(now, timezone) {
+  if (!timezone) {
+    return { day: now.getDay(), month: now.getMonth() + 1, minutes: now.getHours() * 60 + now.getMinutes() };
+  }
+  const parts = {};
+  const format = new Intl.DateTimeFormat('en-US', {
+    timeZone: timezone,
+    weekday: 'short',
+    month: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  });
+  for (const part of format.formatToParts(now)) parts[part.type] = part.value;
+  return {
+    day: WEEKDAYS.indexOf(parts.weekday),
+    month: Number(parts.month),
+    minutes: Number(parts.hour) * 60 + Number(parts.minute),
+  };
+}
+
+function isScheduleActive(schedule, now, timezone) {
+  const { day, month, minutes } = clockAt(now, timezone);
 
   if (schedule.days_of_week?.length && !schedule.days_of_week.includes(day)) return false;
   if (schedule.months?.length && !schedule.months.includes(month)) return false;
@@ -81,10 +107,10 @@ function isScheduleActive(schedule, now) {
   return true;
 }
 
-function isDiscountScheduleActive(discount, now) {
+function isDiscountScheduleActive(discount, now, timezone) {
   const schedules = discount.schedules || [];
   if (!schedules.length) return true;
-  return schedules.some((s) => isScheduleActive(s, now));
+  return schedules.some((s) => isScheduleActive(s, now, timezone));
 }
 
 function matchesPaymentType(discount, paymentTypeId) {
@@ -122,7 +148,7 @@ function isEligibleForAuto(discount, ctx) {
   if (discount.is_active === false) return false;
   const mode = discount.application_mode || 'manual';
   if (mode !== 'automatic' && mode !== 'both') return false;
-  if (!isDiscountScheduleActive(discount, ctx.now)) return false;
+  if (!isDiscountScheduleActive(discount, ctx.now, ctx.timezone)) return false;
   if (!matchesPaymentType(discount, ctx.paymentTypeId)) return false;
   if (!matchesOrderType(discount, ctx.orderTypeId)) return false;
   if (!matchesFloor(discount, ctx.floorId)) return false;
@@ -284,16 +310,17 @@ function validateCoupon(coupon, ctx) {
     return { ok: false, error: 'Order total is below the coupon minimum.', code: 'COUPON_MIN' };
   }
 
+  const clock = clockAt(ctx.now, ctx.timezone);
   const dayMap = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
   if (Array.isArray(coupon.valid_days) && coupon.valid_days.length > 0) {
-    const today = dayMap[ctx.now.getDay()];
+    const today = dayMap[clock.day];
     if (!coupon.valid_days.map(String).map((d) => d.toLowerCase()).includes(today)) {
       return { ok: false, error: 'This coupon is not valid today.', code: 'COUPON_DAY' };
     }
   }
 
   if (coupon.start_time || coupon.end_time) {
-    const minutes = ctx.now.getHours() * 60 + ctx.now.getMinutes();
+    const minutes = clock.minutes;
     const startMinutes = parseTimeToMinutes(coupon.start_time);
     const endMinutes = parseTimeToMinutes(coupon.end_time);
     // An end earlier than the start (22:00 → 02:00) runs past midnight.

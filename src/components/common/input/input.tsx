@@ -14,8 +14,7 @@ import {cn} from "@/lib/utils.ts";
 import {nanoid} from "nanoid";
 import {VirtualKeyboard} from "@/components/common/input/virtual.keyboard.tsx";
 import {useFormContext} from "react-hook-form";
-import {useAtom} from "jotai";
-import {appPage} from "@/store/jotai.ts";
+import {useOnScreenKeyboard} from "@/hooks/useOnScreenKeyboard.ts";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   inputSize?: "lg"
@@ -69,7 +68,7 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
     }
   }, [selectable]);
 
-  const [page] = useAtom(appPage);
+  const keyboardEnabled = useOnScreenKeyboard(enableKeyboard);
 
   // Keyboard functionality
   const [showKeyboard, setShowKeyboard] = useState(false);
@@ -88,7 +87,7 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
   }, [ref]);
 
   const handleInputFocus = useCallback(() => {
-    if (!enableKeyboard) return;
+    if (!keyboardEnabled) return;
     if (suppressFocusRef.current) {
       // Single-cycle suppression: consume once, then allow subsequent focuses immediately
       suppressFocusRef.current = false;
@@ -96,7 +95,7 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
     }
     setKeyboardValue(resolvedValue?.toString() || '');
     setShowKeyboard(true);
-  }, [enableKeyboard, resolvedValue]);
+  }, [keyboardEnabled, resolvedValue]);
 
   const handleKeyboardClose = useCallback(() => {
     suppressFocusRef.current = true;
@@ -110,24 +109,24 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
   }, []);
 
   const handleMouseDownOpen = useCallback((e: any) => {
-    if (!enableKeyboard) return;
+    if (!keyboardEnabled) return;
     // prevent the input from gaining focus; we'll manage keyboard explicitly
     e.preventDefault();
     e.stopPropagation();
     setKeyboardValue(resolvedValue?.toString() || '');
     setShowKeyboard(true);
-  }, [enableKeyboard, resolvedValue]);
+  }, [keyboardEnabled, resolvedValue]);
 
   // Keep internal keyboardValue in sync with external value when keyboard is not open
   useEffect(() => {
-    if (!enableKeyboard) return;
+    if (!keyboardEnabled) return;
     if (!showKeyboard) {
       const next = resolvedValue?.toString() || '';
       if (next !== keyboardValue) {
         setKeyboardValue(next);
       }
     }
-  }, [resolvedValue, enableKeyboard, showKeyboard, keyboardValue]);
+  }, [resolvedValue, keyboardEnabled, showKeyboard, keyboardValue]);
 
   const id = useMemo(() => providedId ?? nanoid(), [providedId]);
 
@@ -143,12 +142,12 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
           {...inputProps}
           name={name}
           defaultValue={defaultValue as any}
-          {...(enableKeyboard && page.touch
+          {...(keyboardEnabled
             ? { value: keyboardValue }
             : resolvedValue !== undefined
               ? { value: resolvedValue as any }
               : {})}
-          onChange={enableKeyboard && page.touch ? undefined : onChange}
+          onChange={keyboardEnabled ? undefined : onChange}
           autoComplete="off"
           className={
             cn(
@@ -160,19 +159,19 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
           }
           getInputRef={assignInputRef}
           onClick={onClick}
-          readOnly={enableKeyboard && page.touch ? true : readOnly}
+          readOnly={keyboardEnabled ? true : readOnly}
           disabled={disabled}
           placeholder={placeholder}
           autoFocus={autoFocus}
           onFocus={onFocus}
-          onMouseDown={enableKeyboard && page.touch ? handleMouseDownOpen : undefined}
+          onMouseDown={keyboardEnabled ? handleMouseDownOpen : undefined}
           onBlur={onBlur}
           id={id}
           decimalScale={decimalScale}
           allowNegative={allowNegative}
         />
         {formattedHelp}
-        {enableKeyboard && showKeyboard && page.touch && (
+        {keyboardEnabled && showKeyboard && (
           <VirtualKeyboard
             open={showKeyboard}
             onClose={handleKeyboardClose}
@@ -200,11 +199,11 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
           name={name}
           defaultValue={defaultValue}
           {...inputProps}
-          value={enableKeyboard && page.touch ? keyboardValue : resolvedValue}
-          onChange={enableKeyboard && page.touch ? undefined : onChange}
+          value={keyboardEnabled ? keyboardValue : resolvedValue}
+          onChange={keyboardEnabled ? undefined : onChange}
           onFocus={onFocus}
-          onMouseDown={enableKeyboard && page.touch ? handleMouseDownOpen : undefined}
-          readOnly={enableKeyboard && page.touch ? true : readOnly}
+          onMouseDown={keyboardEnabled ? handleMouseDownOpen : undefined}
+          readOnly={keyboardEnabled ? true : readOnly}
           className={
             cn(
               'input',
@@ -221,7 +220,7 @@ export const Input = forwardRef((props: InputProps, ref: Ref<any>) => {
           id={id}
         />
         {formattedHelp}
-        {enableKeyboard && showKeyboard && page.touch && (
+        {keyboardEnabled && showKeyboard && (
           <VirtualKeyboard
             open={showKeyboard}
             onClose={handleKeyboardClose}

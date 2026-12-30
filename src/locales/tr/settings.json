@@ -80,7 +80,10 @@
     "confirm": "Yerel POS önbelleğini temizleyip sunucudan yeni bir kopya indirilsin mi?",
     "confirmWithPending": "Atılacak {{count}} senkronize edilmemiş değişikliğiniz var. Yerel POS önbelleğini temizleyip sunucudan yeni bir kopya indirilsin mi?",
     "offline": "Çevrimdışıyken önbellek yenilenemez",
-    "offlineHint": "Sunucuya bağlıyken kullanılabilir"
+    "offlineHint": "Sunucuya bağlıyken kullanılabilir",
+    "refreshCatalogAll": "Kataloğu tüm terminallerde yenile",
+    "confirmCatalogAll": "Bağlı her terminale katalog güncellemesi olduğunu bildirilsin mi? Bu terminal şimdi yenilenir. Diğerleri şimdi veya sonra güncelleyebilir. Açık adisyonlar her terminalde kalır.",
+    "catalogAllNotified": "Diğer bağlı terminaller katalog güncellemesi hakkında bilgilendirildi"
   },
   "serviceCharges": {
     "title": "Servis ücretleri",

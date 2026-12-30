@@ -27,6 +27,9 @@ export interface AiExamplePrompt {
 export const AI_EXAMPLE_PROMPTS: AiExamplePrompt[] = [
   // Sales
   {category: "sales", prompt: "Top 10 dishes by revenue this week"},
+  {category: "sales", prompt: "Sales by order type this week"},
+  {category: "sales", prompt: "Which customers order most often this month?"},
+  {category: "sales", prompt: "How often does this customer order, and what dishes do they buy?"},
   {category: "sales", prompt: "Sales summary for yesterday with day-part breakdown"},
   {category: "sales", prompt: "Product mix by category this month — lowest profit items"},
   {category: "sales", prompt: "Who were the top 5 servers by net sales last month?"},

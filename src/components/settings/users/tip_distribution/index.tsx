@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "sonner";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Tables } from "@/api/db/tables.ts";
@@ -15,6 +13,7 @@ import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button
 import {useTranslation} from 'react-i18next';
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface RoleDistributionRow {
   role_id: string
@@ -125,13 +124,13 @@ export const AdminTipDistribution = () => {
   };
 
   return (
-    <div className="p-3 grid grid-cols-2 gap-5">
-      <div className="shadow p-4 rounded bg-surface-elevated">
+    <div className="grid grid-cols-2 gap-5">
+      <div className="card">
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold">{t('forms.byRoles')}</h3>
           <Button
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() => {
               protectAction(() => {
                 setRoleRows((prev) => [
@@ -155,7 +154,7 @@ export const AdminTipDistribution = () => {
           {roleRows.map((row, index) => (
             <div key={`role-${index}`} className="grid grid-cols-3 gap-3 items-end">
               <div>
-                <label>{t('columns.role')}</label>
+                <label className="form-label">{t('columns.role')}</label>
                 <ReactSelect
                   value={row.role_id ? {
                     value: normalizeId(row.role_id),
@@ -193,18 +192,18 @@ export const AdminTipDistribution = () => {
                   module: 'admin.tips_definition.delete',
                   description: getAccessRuleChildLabel('admin.tips_definition.delete'),
                 })}
-              ><FontAwesomeIcon icon={faTrash} /></IconTooltipButton>
+              ><Trash /></IconTooltipButton>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="shadow p-4 rounded bg-surface-elevated">
+      <div className="card">
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-lg font-semibold">{t('forms.specificUsers')}</h3>
           <Button
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() => {
               protectAction(() => {
                 setUserRows((prev) => [
@@ -228,7 +227,7 @@ export const AdminTipDistribution = () => {
           {userRows.map((row, index) => (
             <div key={`user-${index}`} className="grid grid-cols-3 gap-3 items-end">
               <div>
-                <label>{t('tabs.users')}</label>
+                <label className="form-label">{t('tabs.users')}</label>
                 <ReactSelect
                   value={row.user_id ? {
                     value: normalizeId(row.user_id),
@@ -272,7 +271,7 @@ export const AdminTipDistribution = () => {
                   module: 'admin.tips_definition.delete',
                   description: getAccessRuleChildLabel('admin.tips_definition.delete'),
                 })}
-              ><FontAwesomeIcon icon={faTrash} /></IconTooltipButton>
+              ><Trash /></IconTooltipButton>
             </div>
           ))}
         </div>

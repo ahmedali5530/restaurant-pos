@@ -111,5 +111,215 @@
   "kraItemOverridesDirty": "não salvo",
   "kraItemClsCd": "Código de classificação",
   "kraTaxTyCd": "Tipo de imposto (A–E)",
-  "kraItemClsCdPlaceholder": "Padrão do provedor"
+  "kraItemClsCdPlaceholder": "Padrão do provedor",
+  "smtp": {
+    "title": "E-mail de notificação (SMTP)",
+    "help": "Usado para e-mails das regras. A senha fica apenas no servidor da API. A porta 587 usa STARTTLS; a 465 usa SSL.",
+    "host": "Host SMTP",
+    "port": "Porta",
+    "username": "Usuário",
+    "password": "Senha",
+    "passwordKeep": "Senha (deixe em branco para manter)",
+    "from": "Endereço de envio",
+    "secure": "Usar TLS",
+    "save": "Salvar SMTP",
+    "saved": "Configurações SMTP salvas",
+    "testTo": "Enviar teste para",
+    "test": "Enviar teste",
+    "testSent": "E-mail de teste enviado"
+  },
+  "twilio": {
+    "accountSid": "SID da conta",
+    "authToken": "Token de autenticação",
+    "authTokenKeep": "Token (deixe em branco para manter)"
+  },
+  "twilioSms": {
+    "title": "SMS de notificação (Twilio)",
+    "help": "Usado para SMS das regras. O token fica apenas no servidor da API.",
+    "from": "Número de origem SMS",
+    "save": "Salvar Twilio SMS",
+    "saved": "Configurações do Twilio SMS salvas",
+    "testTo": "Enviar SMS de teste para",
+    "test": "Enviar SMS de teste",
+    "testSent": "SMS de teste enviado"
+  },
+  "twilioWhatsapp": {
+    "title": "WhatsApp de notificação (Twilio)",
+    "help": "Usado para WhatsApp das regras. O token fica apenas no servidor da API.",
+    "from": "Número de origem WhatsApp",
+    "save": "Salvar Twilio WhatsApp",
+    "saved": "Configurações do Twilio WhatsApp salvas",
+    "testTo": "Enviar WhatsApp de teste para",
+    "test": "Enviar WhatsApp de teste",
+    "testSent": "WhatsApp de teste enviado"
+  },
+  "channel": {
+    "provider": "Provedor",
+    "from": "Número de origem",
+    "apiKey": "Chave da API",
+    "apiSecret": "Segredo da API",
+    "apiSecretKeep": "Segredo da API (deixe em branco para manter)",
+    "accessKey": "Chave de acesso",
+    "accessKeyKeep": "Chave de acesso (deixe em branco para manter)",
+    "phoneNumberId": "ID do número de telefone",
+    "wabaId": "ID da conta WhatsApp Business",
+    "accessToken": "Token de acesso",
+    "accessTokenKeep": "Token de acesso (deixe em branco para manter)",
+    "url": "URL HTTPS",
+    "method": "Método",
+    "authHeader": "Cabeçalho de autenticação",
+    "authToken": "Token de autenticação",
+    "extraHeaders": "Cabeçalhos extras (JSON)",
+    "bodyTemplate": "Modelo do corpo",
+    "gatewayUrl": "URL da rede local",
+    "androidApiKey": "Chave da API",
+    "androidApiKeyKeep": "Chave da API (deixe em branco para manter)",
+    "androidHelp": "Envia SMS pelo app Android do POSR usando o chip do telefone. Copie a URL da rede local e a chave da API no telefone. HTTP na rede local é o esperado.",
+    "webHelp": "Pareia uma conta do WhatsApp com o serviço POSR WhatsApp Web. No Docker Compose use http://whatsapp:3144. Use a mesma chave de API de WHATSAPP_API_KEY no serviço. HTTP na rede local é o esperado.",
+    "webApiKey": "Chave da API",
+    "webApiKeyKeep": "Chave da API (deixe em branco para manter)",
+    "webPair": "Parear WhatsApp",
+    "webPairStarted": "Pareamento do WhatsApp iniciado",
+    "webRefreshQr": "Atualizar QR",
+    "webLogout": "Sair",
+    "webLoggedOut": "Sessão do WhatsApp encerrada",
+    "webQrHint": "No telefone, abra WhatsApp → Aparelhos conectados → Conectar um aparelho e escaneie este QR.",
+    "webStatus": "Sessão",
+    "webStatuses": {
+      "disconnected": "Desconectado",
+      "qr": "Aguardando leitura do QR",
+      "connecting": "Conectando",
+      "ready": "Pronto",
+      "auth_failure": "Falha na autenticação",
+      "reconnecting": "Reconectando"
+    },
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
+      "custom": "Personalizado"
+    },
+    "email": {
+      "title": "E-mail de notificação",
+      "help": "Usado para enviar e-mails de regras de automação. Os segredos ficam no servidor da API.",
+      "save": "Salvar e-mail",
+      "saved": "Configurações de e-mail salvas",
+      "testTo": "Enviar teste para",
+      "test": "Enviar teste",
+      "testSent": "E-mail de teste enviado"
+    },
+    "sms": {
+      "title": "SMS de notificação",
+      "help": "Usado para enviar SMS de regras de automação. Os segredos ficam no servidor da API.",
+      "save": "Salvar SMS",
+      "saved": "Configurações de SMS salvas",
+      "testTo": "Enviar SMS de teste para",
+      "test": "Enviar SMS de teste",
+      "testSent": "SMS de teste enviado"
+    },
+    "whatsapp": {
+      "title": "WhatsApp de notificação",
+      "help": "Usado para enviar WhatsApp de regras de automação. Os segredos ficam no servidor da API.",
+      "save": "Salvar WhatsApp",
+      "saved": "Configurações de WhatsApp salvas",
+      "testTo": "Enviar WhatsApp de teste para",
+      "test": "Enviar WhatsApp de teste",
+      "testSent": "WhatsApp de teste enviado"
+    }
+  },
+  "payment": {
+    "title": "Pagamentos {{name}}",
+    "helpDefault": "Configure este gateway para tipos de pagamento Remote. Os segredos permanecem no servidor de pagamentos.",
+    "credentialsHint": "As credenciais são armazenadas criptografadas. Deixe os campos secretos em branco para manter os valores atuais.",
+    "mode": "Modo do gateway",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Deixe em branco para manter",
+    "save": "Salvar gateway",
+    "saving": "Salvando…",
+    "saved": "Configurações de {{name}} salvas",
+    "loadFailed": "Não foi possível carregar as configurações do gateway",
+    "saveFailed": "Não foi possível salvar as configurações do gateway",
+    "unknown": "Gateway de pagamento desconhecido",
+    "help": {
+      "stripe": "Checkout incorporado do Stripe Elements. Defina o modo sandbox (chaves de teste) ou live.",
+      "paypal": "Botões incorporados do PayPal. Defina sandbox ou live. O ID do webhook é opcional, mas recomendado.",
+      "razorpay": "Checkout incorporado do Razorpay. Defina sandbox (chaves de teste) ou live.",
+      "jazzcash": "Redirecionamento para a página hospedada do JazzCash. Defina sandbox ou live. O tipo padrão é CARD.",
+      "mpesa": "Usado pelo servidor de pagamentos para Daraja STK Push. Defina sandbox ou live.",
+      "telebirr": "Cria uma URL de checkout Telebirr exibida como QR no PDV. Defina sandbox ou live.",
+      "nano": "Somente recebimento: nenhuma chave privada é armazenada. O PDV mostra um QR nano: e confirma consultando o nó HTTPS. URLs privadas ou locais são recusadas."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Chave publicável",
+        "secret_key": "Chave secreta",
+        "webhook_secret": "Segredo de assinatura do webhook"
+      },
+      "paypal": {
+        "client_id": "ID do cliente",
+        "client_secret": "Segredo do cliente",
+        "webhook_secret": "ID do webhook"
+      },
+      "razorpay": {
+        "public_key": "ID da chave",
+        "secret_key": "Segredo da chave",
+        "webhook_secret": "Segredo do webhook"
+      },
+      "jazzcash": {
+        "merchant_id": "ID do comerciante",
+        "client_secret": "Senha",
+        "integrity_salt": "Sal de integridade",
+        "public_key": "Tipo de transação (opcional)",
+        "webhook_secret": "Sal IPN substituto (opcional)"
+      },
+      "mpesa": {
+        "client_id": "Chave do consumidor",
+        "client_secret": "Segredo do consumidor",
+        "integrity_salt": "Passkey Lipa na M-Pesa",
+        "merchant_id": "ShortCode comercial",
+        "public_key": "Tipo de transação (opcional)"
+      },
+      "telebirr": {
+        "client_id": "ID do app Fabric",
+        "client_secret": "Segredo do app",
+        "public_key": "ID do app do comerciante",
+        "merchant_id": "Código do comerciante",
+        "secret_key": "Chave privada RSA (PEM)",
+        "integrity_salt": "URL base web substituta (opcional)",
+        "webhook_secret": "Chave de verificação de aviso (opcional)"
+      },
+      "nano": {
+        "public_key": "Endereço de recebimento",
+        "client_id": "URL RPC do nó",
+        "merchant_id": "Preço de 1 XNO na moeda do PDV"
+      }
+    }
+  },
+  "inbound": {
+    "title": "Resposta automática recebida",
+    "help": "Quando ativado, as mensagens de WhatsApp dos clientes são salvas e o POSR pode responder com saudação, cardápio, horário, pedidos de pratos ou ajuda.",
+    "enabled": "Ativar resposta automática recebida",
+    "greeting": "Texto de saudação",
+    "hours": "Texto de horário",
+    "helpText": "Texto de ajuda",
+    "customProvider": "WhatsApp recebido precisa do provedor Web, Meta ou Twilio. Custom só envia.",
+    "webhookUrl": "URL do webhook",
+    "webhookHelp": "Cole esta URL no console {{provider}} para as mensagens dos clientes chegarem ao POSR.",
+    "conversations": "Conversas",
+    "conversationsHelp": "Lista somente leitura de chats do WhatsApp e pedidos de pratos.",
+    "empty": "Ainda não há conversas do WhatsApp.",
+    "select": "Selecione uma conversa para ler o fio.",
+    "refresh": "Atualizar",
+    "unknownCustomer": "Cliente desconhecido",
+    "inboundMessage": "Cliente",
+    "outboundMessage": "Restaurante",
+    "loadFailed": "Não foi possível carregar as conversas do WhatsApp"
+  }
 }

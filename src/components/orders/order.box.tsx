@@ -8,18 +8,8 @@ import {OrderPayment} from "@/components/orders/order.payment.tsx";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {OrderHeader} from "@/components/orders/order.header.tsx";
 import {OrderTimes} from "@/components/orders/order.times.tsx";
-import {
-  faChair,
-  faCodeBranch,
-  faCreditCard,
-  faEllipsisV,
-  faMoneyBillTransfer,
-  faObjectGroup,
-  faPrint
-} from "@fortawesome/free-solid-svg-icons";
 import {OrderItemName} from "@/components/common/order/order.item.tsx";
 import {Dropdown, DropdownItem, DropdownSeparator} from "@/components/common/react-aria/dropdown.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {dispatchPrint} from "@/lib/print.service";
 import {PRINT_TYPE} from "@/lib/print.registry.tsx";
 import {OrderTotals} from "@/components/orders/order.totals.tsx";
@@ -44,6 +34,7 @@ import {
   canAccessOpenOrder,
   getOwnOpenOrderBlockedMessage,
 } from "@/lib/own-open-orders.guard.ts";
+import { Chair, CreditCard, DotsThreeVertical, GitBranch, Money, Printer, Selection } from "@phosphor-icons/react";
 
 interface Props {
   order: OrderModel
@@ -232,7 +223,7 @@ export const OrderBox = ({
 
   return (
     <>
-      <div ref={rootRef} className="rounded-xl p-3 bg-surface-elevated gap-5 flex flex-col shadow select-none" data-testid="order-card">
+      <div ref={rootRef} className="card-dense gap-5 flex flex-col select-none" data-testid="order-card">
         <OrderHeader order={order} tempPrinted={tempPrinted}/>
         <OrderTimes order={order}/>
         <div className="separator h-[2px]" style={{'--size': '10px', '--space': '5px'} as CSSProperties}></div>
@@ -290,7 +281,7 @@ export const OrderBox = ({
           ) : (
             <>
               <Dropdown
-                label={<><FontAwesomeIcon icon={faEllipsisV} className="mr-3"/> </>}
+                label={<><DotsThreeVertical className="mr-3" /> </>}
                 btnSize="lg"
                 btnFlat={true}
                 className="flex-1"
@@ -397,28 +388,28 @@ export const OrderBox = ({
                     <DropdownItem isDisabled={mutationsBlocked || isLoadingFull} id="cancel" key="cancel"
                                   data-testid="order-menu-cancel"
                                   className="min-w-[50px] bg-danger-100 text-danger-500">
-                      <FontAwesomeIcon icon={faMoneyBillTransfer}/> {t('actions.cancelOrder')}
+                      <Money /> {t('actions.cancelOrder')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={mutationsBlocked || hasSeats !== true || isLoadingFull} id="split_by_seats"
                                   key="split_by_seats" data-testid="order-menu-split_by_seats" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faChair}/> {t('actions.splitBySeats')}
+                      <Chair /> {t('actions.splitBySeats')}
                     </DropdownItem>
                     <DropdownItem isDisabled={mutationsBlocked || isLoadingFull} id="split_by_items" key="split_by_items"
                                   data-testid="order-menu-split_by_items" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faCodeBranch}/> {t('actions.splitByItems')}
+                      <GitBranch /> {t('actions.splitByItems')}
                     </DropdownItem>
                     <DropdownItem isDisabled={mutationsBlocked || isLoadingFull} id="split_by_amount" key="split_by_amount"
                                   data-testid="order-menu-split_by_amount" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faCodeBranch}/> {t('actions.splitByAmount')}
+                      <GitBranch /> {t('actions.splitByAmount')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={mutationsBlocked || !cardReady} id="merge" key="merge" data-testid="order-menu-merge" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faObjectGroup}/> {t('actions.mergeOrders')}
+                      <Selection /> {t('actions.mergeOrders')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={isLoadingFull} id="kot_copy" key="kot_copy" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faPrint}/> {t('actions.printKotCopy')}
+                      <Printer /> {t('actions.printKotCopy')}
                     </DropdownItem>
                   </>
                 )}
@@ -426,14 +417,14 @@ export const OrderBox = ({
                 {order.status === OrderStatus["Paid"] && (
                   <>
                     <DropdownItem isDisabled={isLoadingFull} id="refund" key="refund" data-testid="order-menu-refund" className="min-w-[50px] bg-danger-100 text-danger-500">
-                      <FontAwesomeIcon icon={faMoneyBillTransfer}/> {t('actions.refund')}
+                      <Money /> {t('actions.refund')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={isLoadingFull} id="final_bill" key="final_bill" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faPrint}/> {t('actions.printFinalBillCopy')}
+                      <Printer /> {t('actions.printFinalBillCopy')}
                     </DropdownItem>
                     <DropdownItem isDisabled={isLoadingFull} id="kot_copy" key="kot_copy" className="min-w-[50px]">
-                      <FontAwesomeIcon icon={faPrint}/> {t('actions.printKotCopy')}
+                      <Printer /> {t('actions.printKotCopy')}
                     </DropdownItem>
                   </>
                 )}
@@ -447,7 +438,7 @@ export const OrderBox = ({
                       flat
                       size="lg"
                       className="flex-1"
-                      icon={faPrint}
+                      icon={Printer}
                       disabled={isLoadingFull}
                       data-testid="order-card-temp-bill"
                     ></Button>
@@ -459,7 +450,7 @@ export const OrderBox = ({
                     className="flex-1"
                     disabled={isLoadingFull}
                     onClick={openPayment}
-                    icon={faCreditCard}
+                    icon={CreditCard}
                     data-testid="order-card-pay"
                   >
                   </Button>

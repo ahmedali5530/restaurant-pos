@@ -3,8 +3,9 @@
 const path = require('path');
 const dotenv = require('dotenv');
 
-// Layered env loading: committed `.env` holds non-secret defaults; local
-// `.env.local` (gitignored) holds real credentials and overrides `.env`.
+// Layered env: `.env` defaults, `.env.local` fills gaps only.
+// In Docker, compose `environment:` / `env_file` must win so SURREAL_USER /
+// SURREAL_PASS stay aligned with the database container.
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 // Process env (Tauri supervisor) must win over any packaged .env.local.
 dotenv.config({ path: path.resolve(__dirname, '.env.local'), override: false });
@@ -47,8 +48,11 @@ const cors = require('cors');
 const { handleError } = require('./src/lib/response');
 const { requestLogMiddleware } = require('./src/lib/request-log.middleware');
 const { createSessionAuthMiddleware } = require('./src/lib/session-auth.middleware');
+const { createHttpRateLimit } = require('./src/lib/http-rate-limit');
 const { modules } = require('./src/modules');
 const logger = require('./src/lib/logger');
+const { startAutomationWorker } = require('./src/modules/automation/worker');
+const { startOrderProgressWorker } = require('./src/modules/notifications/order.progress.worker');
 
 const app = express();
 const PORT = Number(process.env.API_PORT || 3140);
@@ -94,8 +98,14 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({
+  limit: '2mb',
+  verify(req, _res, buf) {
+    req.rawBody = buf;
+  },
+}));
 app.use(requestLogMiddleware);
+app.use(createHttpRateLimit({ limit: 600 }));
 
 app.get('/health', (req, res) => {
   res.json({
@@ -130,6 +140,8 @@ function start() {
     for (const module of modules) {
       logger.info('server', `Mounted module '${module.name}' at ${module.basePath}`);
     }
+    startAutomationWorker();
+    startOrderProgressWorker();
   });
 }
 

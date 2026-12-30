@@ -4,6 +4,13 @@
 @import "mixins";
 @import "react-aria";
 
+/* Tailwind preflight sets svg { display: block }, which drops inline icons
+   onto the next line. Keep Phosphor glyphs beside labels, as Font Awesome did. */
+svg[viewBox="0 0 256 256"] {
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+
 
 body {
   font-feature-settings: "rlig" 1, "calt" 1;
@@ -29,6 +36,12 @@ body {
   --danger: 244 58 48;
   --success: 61 229 103;
   --info: 48 198 232;
+
+  --motion-fast: 120ms;
+  --motion-base: 160ms;
+  --motion-panel: 180ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
 .dark {
@@ -69,18 +82,19 @@ html[data-app-toolbar='1'] {
 }
 
 @font-face {
-  font-family: "Poppins";
-  src: url("../fonts/Poppins-Regular.ttf");
+  font-family: "Manrope";
+  src: url("../fonts/Manrope-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: "Quicksand";
-  src: url("../fonts/Quicksand-Bold.ttf");
-}
-
-@font-face {
-  font-family: "Urbanist";
-  src: url("../fonts/Urbanist-SemiBold.ttf");
+  font-family: "Inter";
+  src: url("../fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -100,16 +114,31 @@ input,
 optgroup,
 select,
 textarea {
-  font-family: "Urbanist", sans-serif;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
 }
 
 .form-label {
   @apply block text-sm font-medium text-foreground mb-1;
 }
 
+@layer components {
+  .card {
+    @apply bg-surface-elevated rounded-lg p-5 shadow;
+  }
+
+  .card-dense {
+    @apply bg-surface-elevated rounded-lg p-3 shadow;
+  }
+
+  .card-nested {
+    @apply bg-surface-elevated rounded-lg p-3 border border-border;
+  }
+}
+
 
 .digital {
-  font-family: "Orbitron", "Poppins", "sans-serif";
+  font-family: "Orbitron", "sans-serif";
 }
 
 a {
@@ -120,7 +149,8 @@ a {
   text-decoration: underline;
 }
 h1, h2, h3, h4, h5, h6, .title, .card-title, th{
-  font-family: "Quicksand", sans-serif;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
   @apply text-foreground;
 }
 
@@ -169,7 +199,7 @@ h1, h2, h3, h4, h5, h6, .title, .card-title, th{
     vertical-align: middle;
   }
   th{
-    font-weight: 500;
+    font-weight: 600;
   }
   th, td{
     border-collapse: collapse;
@@ -233,6 +263,8 @@ h1, h2, h3, h4, h5, h6, .title, .card-title, th{
   --padding: 0.5rem 0.75rem;
   --height: 40px;
 
+  font-family: "Manrope", sans-serif;
+
   @apply inline-flex justify-center items-center px-3 py-2 align-middle h-[40px]
   active:shadow-none bg-surface-elevated uppercase font-bold border-2;
   font-size: var(--font-size);
@@ -240,8 +272,15 @@ h1, h2, h3, h4, h5, h6, .title, .card-title, th{
   transition: all linear 100ms;
   border-radius: var(--radius);
   white-space: nowrap;
+  svg {
+    flex-shrink: 0;
+  }
   &:active{
     transform: scale(var(--scale));
+  }
+  &.btn-square {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
   }
   &.lg {
     @apply min-h-[48px];
@@ -455,7 +494,7 @@ select.input{
 
 .app-ant-picker .ant-picker-input > input {
   @apply text-muted;
-  font-family: "Urbanist", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 .app-ant-picker .ant-picker-separator,
@@ -529,7 +568,7 @@ table th {
 
 .keyboard-input,
 .keyboard-input-button {
-  background-image: url('data:image/svg+xml,<svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="keyboard" class="svg-inline--fa fa-keyboard fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M528 64H48C21.49 64 0 85.49 0 112v288c0 26.51 21.49 48 48 48h480c26.51 0 48-21.49 48-48V112c0-26.51-21.49-48-48-48zm8 336c0 4.411-3.589 8-8 8H48c-4.411 0-8-3.589-8-8V112c0-4.411 3.589-8 8-8h480c4.411 0 8 3.589 8 8v288zM170 270v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm-336 82v-28c0-6.627-5.373-12-12-12H82c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm384 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zM122 188v-28c0-6.627-5.373-12-12-12H82c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm96 0v-28c0-6.627-5.373-12-12-12h-28c-6.627 0-12 5.373-12 12v28c0 6.627 5.373 12 12 12h28c6.627 0 12-5.373 12-12zm-98 158v-16c0-6.627-5.373-12-12-12H180c-6.627 0-12 5.373-12 12v16c0 6.627 5.373 12 12 12h216c6.627 0 12-5.373 12-12z"></path></svg>');
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="%23000" d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-16-64a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,128Zm0-32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,96ZM72,160a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h8A8,8,0,0,1,72,160Zm96,0a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,160Zm40,0a8,8,0,0,1-8,8h-8a8,8,0,0,1,0-16h8A8,8,0,0,1,208,160Z"/></svg>');
   background-repeat: no-repeat;
   background-position: right calc(0.375em + 0.1875rem) center;
   background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
@@ -653,6 +692,163 @@ table th {
 }
 .react-select .rs-__menu{
   z-index: 12;
+}
+
+.rs-__menu {
+  transform-origin: top center;
+  animation: overlay-pop-in var(--motion-fast) var(--ease-out);
+}
+
+@keyframes overlay-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlay-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes overlay-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes overlay-modal-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes overlay-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlay-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes overlay-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-flyout-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes overlay-flyout-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes overlay-flyout-out-rtl {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+@keyframes overlay-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes overlay-drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.nav-flyout[data-state="open"] {
+  animation: overlay-flyout-in var(--motion-panel) var(--ease-out);
+}
+
+.nav-flyout[data-state="exiting"] {
+  animation: overlay-flyout-out var(--motion-panel) var(--ease-in);
+  pointer-events: none;
+}
+
+[dir="rtl"] .nav-flyout[data-state="open"] {
+  animation-name: overlay-flyout-in-rtl;
+}
+
+[dir="rtl"] .nav-flyout[data-state="exiting"] {
+  animation-name: overlay-flyout-out-rtl;
+}
+
+.inbox-backdrop[data-state="open"] {
+  animation: overlay-fade-in var(--motion-panel) var(--ease-out);
+}
+
+.inbox-backdrop[data-state="exiting"] {
+  animation: overlay-fade-out var(--motion-panel) var(--ease-in);
+}
+
+.inbox-drawer[data-state="open"] {
+  animation: overlay-drawer-in var(--motion-panel) var(--ease-out);
+}
+
+.inbox-drawer[data-state="exiting"] {
+  animation: overlay-drawer-out var(--motion-panel) var(--ease-in);
 }
 .table-sticky {
   position: relative;

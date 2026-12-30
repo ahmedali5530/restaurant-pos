@@ -13,11 +13,10 @@ import {Button} from "@/components/common/input/button.tsx";
 import {InventoryItemGroup} from "@/api/model/inventory_item_group.ts";
 import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {StringRecordId} from "surrealdb";
 import get from "lodash/get";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface InventoryItemGroupFormValues {
   main_item: { label: string; value: string } | null;
@@ -206,7 +205,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
         <div className="flex flex-col gap-3 mb-3">
           <div className="flex gap-3">
             <div className="flex-1">
-              <label>{t('columns.mainItem')}</label>
+              <label className="form-label">{t('columns.mainItem')}</label>
               <Controller
                 name="main_item"
                 control={control}
@@ -243,7 +242,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
             <div className="mb-3">
               <Button
                 type="button"
-                icon={faPlus}
+                icon={Plus}
                 variant="primary"
                 onClick={() => append({item: null, quantity: 1})}
               >
@@ -254,7 +253,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
             {fields.map((field, index) => (
               <div className="flex gap-3 mb-3" key={field.id}>
                 <div className="flex-1">
-                  <label>{t('buttons.item')}</label>
+                  <label className="form-label">{t('buttons.item')}</label>
                   <Controller
                     name={`sub_items.${index}.item`}
                     control={control}
@@ -291,7 +290,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
                    
                     onClick={() => remove(index)}
                   >
-                    <FontAwesomeIcon icon={faTrash}/>
+                    <Trash />
                   </IconTooltipButton>
                 </div>
               </div>

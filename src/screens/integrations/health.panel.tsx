@@ -9,9 +9,9 @@ export const HealthPanel = ({ rows }: HealthPanelProps) => {
   const { t } = useTranslation('integrations');
 
   return (
-    <div className="p-5 space-y-3">
+    <div className="space-y-3">
       {rows.map((row) => (
-        <div key={row.providerId} className="border border-border rounded-md p-4 text-sm">
+        <div key={row.providerId} className="card-nested text-sm">
           <p className="font-medium">{row.providerId}</p>
           <p>{t('fields.status')}: {row.status}</p>
           <p>{t('fields.auth')}: {row.authenticationStatus}</p>

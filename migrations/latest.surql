@@ -419,11 +419,17 @@ DEFINE FIELD lng ON customer TYPE none | float | null PERMISSIONS FULL;
 DEFINE FIELD name ON customer TYPE string PERMISSIONS FULL;
 DEFINE FIELD number ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD OVERWRITE phone ON customer TYPE none | string | null | int PERMISSIONS FULL;
+DEFINE FIELD created_at ON customer TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD points ON customer TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD card_number ON customer TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD groups ON customer TYPE array<record<customer_group>> DEFAULT [] PERMISSIONS FULL;
+DEFINE FIELD groups.* ON customer TYPE record<customer_group> PERMISSIONS FULL;
+DEFINE FIELD marketing_opt_in ON customer TYPE none | bool | null PERMISSIONS FULL;
 DEFINE FIELD postal_code ON customer TYPE none | int | null PERMISSIONS FULL;
 DEFINE FIELD secondary_address ON customer TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD tags ON customer TYPE array<string> DEFAULT [] PERMISSIONS FULL;
 DEFINE FIELD tags.* ON customer TYPE string PERMISSIONS FULL;
+DEFINE INDEX customer_card_number ON customer FIELDS card_number UNIQUE;
 
 
 
@@ -573,6 +579,7 @@ DEFINE FIELD type ON document TYPE none | string | null PERMISSIONS FULL;
 DEFINE TABLE employee TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
 
 DEFINE FIELD cost_center ON employee TYPE none | record<cost_center> | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON employee TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
 DEFINE FIELD deleted_at ON employee TYPE none | datetime | null PERMISSIONS FULL;
 DEFINE FIELD department ON employee TYPE none | record<department> | null PERMISSIONS FULL;
 DEFINE FIELD emergency_contact ON employee TYPE any PERMISSIONS FULL;
@@ -1984,6 +1991,8 @@ DEFINE FIELD available_qty ON menu_item TYPE none | float | null PERMISSIONS FUL
 DEFINE FIELD available_qty_set_at ON menu_item TYPE none | datetime | null PERMISSIONS FULL;
 DEFINE FIELD barcode ON menu_item TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD barcodes ON menu_item TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD background ON menu_item TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD color ON menu_item TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD name ON menu_item TYPE string PERMISSIONS FULL;
 DEFINE FIELD number ON menu_item TYPE string PERMISSIONS FULL;
 DEFINE FIELD photo ON menu_item TYPE none | bytes | null PERMISSIONS FULL;
@@ -2338,6 +2347,7 @@ DEFINE FIELD amount ON order_payment TYPE float PERMISSIONS FULL;
 DEFINE FIELD comments ON order_payment TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD payable ON order_payment TYPE float PERMISSIONS FULL;
 DEFINE FIELD payment_type ON order_payment TYPE record<payment_type> PERMISSIONS FULL;
+DEFINE FIELD points_spent ON order_payment TYPE none | int | null PERMISSIONS FULL;
 
 
 
@@ -2458,6 +2468,9 @@ DEFINE FIELD name ON payment_type TYPE string PERMISSIONS FULL;
 DEFINE FIELD priority ON payment_type TYPE int PERMISSIONS FULL;
 DEFINE FIELD tax ON payment_type TYPE none | record<tax> | null PERMISSIONS FULL;
 DEFINE FIELD type ON payment_type TYPE string PERMISSIONS FULL;
+DEFINE FIELD points_per_currency_unit ON payment_type TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD min_redeem_points ON payment_type TYPE none | int | null PERMISSIONS FULL;
+DEFINE FIELD max_redeem_points ON payment_type TYPE none | int | null PERMISSIONS FULL;
 
 
 DEFINE EVENT audit_payment_type_update ON payment_type WHEN $event == 'UPDATE' OR $event == 'CREATE' THEN { CREATE audit_log CONTENT { actor_id: (IF $auth = NONE OR $auth.sub = NONE { NONE } ELSE { type::string($auth.sub) }), actor_login: (IF $auth = NONE { NONE } ELSE { $auth.login }), actor_roles: (IF $auth = NONE OR $auth.roles = NONE { [] } ELSE { $auth.roles }), action: type::string($event), table_name: 'payment_type', record_id: type::string($after.id), changed_fields: object::keys($after) ?? [], source: 'surreal-event' } };
@@ -3203,9 +3216,12 @@ DEFINE TABLE user TYPE ANY SCHEMAFULL PERMISSIONS NONE;
 DEFINE FIELD branch_ids ON user TYPE none | array<string> | null PERMISSIONS FULL;
 DEFINE FIELD branch_ids.* ON user TYPE string PERMISSIONS FULL;
 DEFINE FIELD deleted_at ON user TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD email ON user TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD first_name ON user TYPE string PERMISSIONS FULL;
 DEFINE FIELD last_name ON user TYPE string PERMISSIONS FULL;
 DEFINE FIELD login ON user TYPE string PERMISSIONS FULL;
+DEFINE FIELD phone ON user TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD whatsapp ON user TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD login_method ON user TYPE none | string | null DEFAULT pin PERMISSIONS FULL;
 DEFINE FIELD password ON user TYPE none | string | null PERMISSIONS FULL;
 DEFINE FIELD roles ON user TYPE array<string> PERMISSIONS FULL;
@@ -3276,4 +3292,296 @@ DEFINE FIELD workflow ON workflow_stage TYPE record<workflow> PERMISSIONS FULL;
 
 DEFINE INDEX workflow_stage_seq ON workflow_stage FIELDS workflow, `sequence`;
 
+-- ------------------------------
+-- TABLE: automation_rule
+-- ------------------------------
 
+DEFINE TABLE automation_rule TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON automation_rule TYPE string PERMISSIONS FULL;
+DEFINE FIELD enabled ON automation_rule TYPE bool DEFAULT true PERMISSIONS FULL;
+DEFINE FIELD trigger_type ON automation_rule TYPE string DEFAULT 'schedule' PERMISSIONS FULL;
+DEFINE FIELD schedule_time ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD schedule_days ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD event_name ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD event_large_discount_only ON automation_rule TYPE none | bool | null PERMISSIONS FULL;
+DEFINE FIELD live_kind ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD live_threshold ON automation_rule TYPE none | number | null PERMISSIONS FULL;
+DEFINE FIELD live_window_minutes ON automation_rule TYPE none | number | null PERMISSIONS FULL;
+DEFINE FIELD last_run_key ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD action ON automation_rule TYPE string PERMISSIONS FULL;
+DEFINE FIELD channels ON automation_rule TYPE array<string> PERMISSIONS FULL;
+DEFINE FIELD recipient_users ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD recipient_roles ON automation_rule TYPE none | array<string> | null PERMISSIONS FULL;
+DEFINE FIELD message ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD prompt ON automation_rule TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_by ON automation_rule TYPE none | record<user> | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON automation_rule TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON automation_rule TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD deleted_at ON automation_rule TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE INDEX automation_rule_name ON automation_rule FIELDS name;
+
+-- ------------------------------
+-- TABLE: user_notification
+-- ------------------------------
+
+DEFINE TABLE user_notification TYPE NORMAL SCHEMAFULL CHANGEFEED 2w PERMISSIONS NONE;
+
+DEFINE FIELD recipient ON user_notification TYPE record<user> PERMISSIONS FULL;
+DEFINE FIELD title ON user_notification TYPE string PERMISSIONS FULL;
+DEFINE FIELD body ON user_notification TYPE string PERMISSIONS FULL;
+DEFINE FIELD severity ON user_notification TYPE string DEFAULT 'info' PERMISSIONS FULL;
+DEFINE FIELD source ON user_notification TYPE string DEFAULT 'system' PERMISSIONS FULL;
+DEFINE FIELD rule ON user_notification TYPE none | record<automation_rule> | null PERMISSIONS FULL;
+DEFINE FIELD security_alert ON user_notification TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD payload ON user_notification TYPE none | object | null FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD read_at ON user_notification TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD archived_at ON user_notification TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON user_notification TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX user_notification_recipient_unread ON user_notification FIELDS recipient, read_at, created_at;
+DEFINE INDEX user_notification_recipient_archived ON user_notification FIELDS recipient, archived_at, created_at;
+DEFINE INDEX user_notification_security_alert ON user_notification FIELDS recipient, security_alert;
+
+-- ------------------------------
+-- TABLE: notification_delivery
+-- ------------------------------
+
+DEFINE TABLE notification_delivery TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD rule ON notification_delivery TYPE none | record<automation_rule> | null PERMISSIONS FULL;
+DEFINE FIELD recipient ON notification_delivery TYPE none | record<user> | null PERMISSIONS FULL;
+DEFINE FIELD channel ON notification_delivery TYPE string PERMISSIONS FULL;
+DEFINE FIELD status ON notification_delivery TYPE string PERMISSIONS FULL;
+DEFINE FIELD error ON notification_delivery TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON notification_delivery TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX notification_delivery_created ON notification_delivery FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: automation_event_run
+-- ------------------------------
+
+DEFINE TABLE automation_event_run TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD rule ON automation_event_run TYPE record<automation_rule> PERMISSIONS FULL;
+DEFINE FIELD event_table ON automation_event_run TYPE string PERMISSIONS FULL;
+DEFINE FIELD event_id ON automation_event_run TYPE string PERMISSIONS FULL;
+DEFINE FIELD created_at ON automation_event_run TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX automation_event_run_unique ON automation_event_run FIELDS rule, event_id UNIQUE;
+
+-- ------------------------------
+-- TABLE: automation_worker_cursor
+-- ------------------------------
+
+DEFINE TABLE automation_worker_cursor TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD table_name ON automation_worker_cursor TYPE string PERMISSIONS FULL;
+DEFINE FIELD last_created_at ON automation_worker_cursor TYPE datetime PERMISSIONS FULL;
+DEFINE FIELD last_id ON automation_worker_cursor TYPE none | string | null PERMISSIONS FULL;
+DEFINE INDEX automation_worker_cursor_table ON automation_worker_cursor FIELDS table_name UNIQUE;
+
+-- ------------------------------
+-- TABLE: whatsapp_conversation
+-- ------------------------------
+
+DEFINE TABLE whatsapp_conversation TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD phone ON whatsapp_conversation TYPE string PERMISSIONS FULL;
+DEFINE FIELD customer ON whatsapp_conversation TYPE none | record<customer> | null PERMISSIONS FULL;
+DEFINE FIELD customer_name ON whatsapp_conversation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD last_message_at ON whatsapp_conversation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD last_preview ON whatsapp_conversation TYPE string DEFAULT '' PERMISSIONS FULL;
+DEFINE FIELD created_at ON whatsapp_conversation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD unread_count ON whatsapp_conversation TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD last_read_at ON whatsapp_conversation TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD blocked ON whatsapp_conversation TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD agent_taken ON whatsapp_conversation TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD taken_by ON whatsapp_conversation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD taken_at ON whatsapp_conversation TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE FIELD cart ON whatsapp_conversation TYPE any PERMISSIONS FULL;
+DEFINE FIELD pending ON whatsapp_conversation TYPE option<object|null> FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD last_order ON whatsapp_conversation TYPE option<record<order>|null> PERMISSIONS FULL;
+DEFINE INDEX whatsapp_conversation_phone ON whatsapp_conversation FIELDS phone UNIQUE;
+DEFINE INDEX whatsapp_conversation_last_message ON whatsapp_conversation FIELDS last_message_at;
+
+-- ------------------------------
+-- TABLE: whatsapp_message
+-- ------------------------------
+
+DEFINE TABLE whatsapp_message TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD conversation ON whatsapp_message TYPE record<whatsapp_conversation> PERMISSIONS FULL;
+DEFINE FIELD direction ON whatsapp_message TYPE string ASSERT $value INSIDE ['in', 'out'] PERMISSIONS FULL;
+DEFINE FIELD body ON whatsapp_message TYPE string PERMISSIONS FULL;
+DEFINE FIELD provider_message_id ON whatsapp_message TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON whatsapp_message TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX whatsapp_message_conversation ON whatsapp_message FIELDS conversation, created_at;
+DEFINE INDEX whatsapp_message_provider_id ON whatsapp_message FIELDS provider_message_id UNIQUE;
+
+-- ------------------------------
+-- TABLE: order_progress_target
+-- ------------------------------
+
+DEFINE TABLE order_progress_target TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD order ON order_progress_target TYPE record<order> PERMISSIONS FULL;
+DEFINE FIELD channel ON order_progress_target TYPE string PERMISSIONS FULL;
+DEFINE FIELD conversation_key ON order_progress_target TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD recipient ON order_progress_target TYPE string PERMISSIONS FULL;
+DEFINE FIELD created_at ON order_progress_target TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX order_progress_target_order_channel ON order_progress_target FIELDS order, channel UNIQUE;
+DEFINE INDEX order_progress_target_created ON order_progress_target FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: order_progress_notice
+-- ------------------------------
+
+DEFINE TABLE order_progress_notice TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD order ON order_progress_notice TYPE record<order> PERMISSIONS FULL;
+DEFINE FIELD milestone ON order_progress_notice TYPE string PERMISSIONS FULL;
+DEFINE FIELD channel ON order_progress_notice TYPE string PERMISSIONS FULL;
+DEFINE FIELD recipient ON order_progress_notice TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD body ON order_progress_notice TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD status ON order_progress_notice TYPE string PERMISSIONS FULL;
+DEFINE FIELD error ON order_progress_notice TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON order_progress_notice TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON order_progress_notice TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX order_progress_notice_unique ON order_progress_notice FIELDS order, milestone, channel UNIQUE;
+DEFINE INDEX order_progress_notice_order ON order_progress_notice FIELDS order;
+
+-- ------------------------------
+-- TABLE: loyalty_program
+-- ------------------------------
+
+DEFINE TABLE loyalty_program TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON loyalty_program TYPE string PERMISSIONS FULL;
+DEFINE FIELD earn_points_per_currency ON loyalty_program TYPE float DEFAULT 1 PERMISSIONS FULL;
+DEFINE FIELD min_redeem_points ON loyalty_program TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD card_prefix ON loyalty_program TYPE string DEFAULT 'LC' PERMISSIONS FULL;
+DEFINE FIELD google_review_url ON loyalty_program TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD is_active ON loyalty_program TYPE bool DEFAULT true PERMISSIONS FULL;
+DEFINE FIELD updated_at ON loyalty_program TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+
+-- ------------------------------
+-- TABLE: customer_group
+-- ------------------------------
+
+DEFINE TABLE customer_group TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON customer_group TYPE string PERMISSIONS FULL;
+DEFINE FIELD slug ON customer_group TYPE string PERMISSIONS FULL;
+DEFINE FIELD created_at ON customer_group TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX customer_group_slug ON customer_group FIELDS slug UNIQUE;
+
+-- ------------------------------
+-- TABLE: loyalty_transaction
+-- ------------------------------
+
+DEFINE TABLE loyalty_transaction TYPE NORMAL SCHEMAFULL CHANGEFEED 2w PERMISSIONS NONE;
+
+DEFINE FIELD customer ON loyalty_transaction TYPE record<customer> PERMISSIONS FULL;
+DEFINE FIELD type ON loyalty_transaction TYPE string PERMISSIONS FULL;
+DEFINE FIELD points ON loyalty_transaction TYPE int PERMISSIONS FULL;
+DEFINE FIELD balance_after ON loyalty_transaction TYPE int PERMISSIONS FULL;
+DEFINE FIELD order ON loyalty_transaction TYPE none | record<order> | null PERMISSIONS FULL;
+DEFINE FIELD payment ON loyalty_transaction TYPE none | record<order_payment> | null PERMISSIONS FULL;
+DEFINE FIELD amount ON loyalty_transaction TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD description ON loyalty_transaction TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON loyalty_transaction TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD created_by ON loyalty_transaction TYPE none | record<user> | null PERMISSIONS FULL;
+DEFINE INDEX loyalty_txn_customer ON loyalty_transaction FIELDS customer;
+DEFINE INDEX loyalty_txn_order ON loyalty_transaction FIELDS order;
+DEFINE INDEX loyalty_txn_created ON loyalty_transaction FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: feedback_form
+-- ------------------------------
+
+DEFINE TABLE feedback_form TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON feedback_form TYPE string PERMISSIONS FULL;
+DEFINE FIELD token ON feedback_form TYPE string PERMISSIONS FULL;
+DEFINE FIELD enabled ON feedback_form TYPE bool DEFAULT true PERMISSIONS FULL;
+DEFINE FIELD fields ON feedback_form TYPE array DEFAULT [] PERMISSIONS FULL;
+DEFINE FIELD fields.* ON feedback_form TYPE object FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD thank_you ON feedback_form TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD google_review_url ON feedback_form TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD ask_table ON feedback_form TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD print_on_receipt ON feedback_form TYPE bool DEFAULT false PERMISSIONS FULL;
+DEFINE FIELD created_at ON feedback_form TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON feedback_form TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX feedback_form_token ON feedback_form FIELDS token UNIQUE;
+
+-- ------------------------------
+-- TABLE: feedback_response
+-- ------------------------------
+
+DEFINE TABLE feedback_response TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD form ON feedback_response TYPE record<feedback_form> PERMISSIONS FULL;
+DEFINE FIELD answers ON feedback_response TYPE object FLEXIBLE PERMISSIONS FULL;
+DEFINE FIELD rating ON feedback_response TYPE none | float | null PERMISSIONS FULL;
+DEFINE FIELD table_number ON feedback_response TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON feedback_response TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX feedback_response_form ON feedback_response FIELDS form;
+DEFINE INDEX feedback_response_created ON feedback_response FIELDS created_at;
+
+-- ------------------------------
+-- TABLE: loyalty_campaign
+-- ------------------------------
+
+DEFINE TABLE loyalty_campaign TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD name ON loyalty_campaign TYPE string PERMISSIONS FULL;
+DEFINE FIELD group ON loyalty_campaign TYPE none | record<customer_group> | null PERMISSIONS FULL;
+DEFINE FIELD channel ON loyalty_campaign TYPE string PERMISSIONS FULL;
+DEFINE FIELD channels ON loyalty_campaign TYPE none | array<string> | null DEFAULT [] PERMISSIONS FULL;
+DEFINE FIELD body ON loyalty_campaign TYPE string PERMISSIONS FULL;
+DEFINE FIELD subject ON loyalty_campaign TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD whatsapp_template ON loyalty_campaign TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD status ON loyalty_campaign TYPE string DEFAULT 'draft' PERMISSIONS FULL;
+DEFINE FIELD sent_count ON loyalty_campaign TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD failed_count ON loyalty_campaign TYPE int DEFAULT 0 PERMISSIONS FULL;
+DEFINE FIELD created_at ON loyalty_campaign TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD sent_at ON loyalty_campaign TYPE none | datetime | null PERMISSIONS FULL;
+
+-- ------------------------------
+-- TABLE: loyalty_campaign_recipient
+-- ------------------------------
+
+DEFINE TABLE loyalty_campaign_recipient TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+
+DEFINE FIELD campaign ON loyalty_campaign_recipient TYPE record<loyalty_campaign> PERMISSIONS FULL;
+DEFINE FIELD customer ON loyalty_campaign_recipient TYPE none | record<customer> | null PERMISSIONS FULL;
+DEFINE FIELD destination ON loyalty_campaign_recipient TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD channel ON loyalty_campaign_recipient TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD status ON loyalty_campaign_recipient TYPE string PERMISSIONS FULL;
+DEFINE FIELD error ON loyalty_campaign_recipient TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD sent_at ON loyalty_campaign_recipient TYPE none | datetime | null PERMISSIONS FULL;
+DEFINE INDEX loyalty_campaign_recipient_campaign ON loyalty_campaign_recipient FIELDS campaign;
+
+UPSERT loyalty_program:default SET
+  name = 'Loyalty',
+  earn_points_per_currency = 1,
+  min_redeem_points = 0,
+  card_prefix = 'LC',
+  is_active = true,
+  updated_at = time::now();
+
+-- Table reservations for dine-in bookings.
+DEFINE TABLE reservation TYPE NORMAL SCHEMAFULL PERMISSIONS NONE;
+DEFINE FIELD customer ON reservation TYPE none | record<customer> | null PERMISSIONS FULL;
+DEFINE FIELD name ON reservation TYPE string PERMISSIONS FULL;
+DEFINE FIELD phone ON reservation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD party_size ON reservation TYPE int PERMISSIONS FULL;
+DEFINE FIELD starts_at ON reservation TYPE datetime PERMISSIONS FULL;
+DEFINE FIELD duration_minutes ON reservation TYPE int DEFAULT 90 PERMISSIONS FULL;
+DEFINE FIELD table ON reservation TYPE none | record<floor_table> | null PERMISSIONS FULL;
+DEFINE FIELD status ON reservation TYPE string DEFAULT 'pending' PERMISSIONS FULL;
+DEFINE FIELD source ON reservation TYPE string DEFAULT 'staff' PERMISSIONS FULL;
+DEFINE FIELD notes ON reservation TYPE none | string | null PERMISSIONS FULL;
+DEFINE FIELD created_at ON reservation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE FIELD updated_at ON reservation TYPE datetime DEFAULT time::now() PERMISSIONS FULL;
+DEFINE INDEX reservation_starts_at ON reservation FIELDS starts_at;
+DEFINE INDEX reservation_status ON reservation FIELDS status;

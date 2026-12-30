@@ -1,10 +1,6 @@
-import {TabList, Tabs} from "react-aria-components";
-import {Layout} from "@/screens/partials/layout.tsx";
-import {Tab, TabPanel} from "@/components/common/react-aria/tabs";
-import {useMemo, useState} from "react";
+import {useMemo} from "react";
+import {useParams} from "react-router";
 import {useTranslation} from "react-i18next";
-import ScrollContainer from "react-indiana-drag-scroll";
-import {useSecurity} from "@/hooks/useSecurity.ts";
 import {ChartOfAccounts} from "@/components/accounts/chart.of.accounts.tsx";
 import {AccountGroups} from "@/components/accounts/account.groups.tsx";
 import {JournalEntries} from "@/components/accounts/journal.entries.tsx";
@@ -16,6 +12,7 @@ import {CashFlow} from "@/components/accounts/cash.flow.tsx";
 import {CustomerStatement} from "@/components/accounts/customer.statement.tsx";
 import {SupplierStatement} from "@/components/accounts/supplier.statement.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
 
 /** Stable permission codes stored in user roles — not translated labels. */
@@ -35,8 +32,7 @@ const ACCOUNTS_TAB_MODULES: Record<string, string> = {
 export const AccountsScreen = () => {
   const {t} = useTranslation('accounts');
   const {t: tNav} = useTranslation('navigation');
-  const [selected, setSelected] = useState('chart-of-accounts');
-  const {protectAction} = useSecurity();
+  const {page} = useParams<{page: string}>();
 
   const pages = useMemo(() => filterPagesByBuildModule({
     'chart-of-accounts': {component: <ChartOfAccounts/>, title: t('tabs.chartOfAccounts')},
@@ -51,44 +47,20 @@ export const AccountsScreen = () => {
     'supplier-statement': {component: <SupplierStatement/>, title: t('tabs.supplierStatement')},
   }, ACCOUNTS_TAB_MODULES), [t]);
 
-  const selectedKey = firstPageKey(pages, selected);
+  const selectedKey = firstPageKey(pages, page);
+  const active = pages[selectedKey];
 
   return (
-    <Layout containerClassName="">
-      <DocumentTitle parts={[pages[selectedKey]?.title, tNav('sidebar.accounts')]} />
+    <>
+      <DocumentTitle parts={[active?.title, tNav('sidebar.accounts')]} />
       <div data-testid="accounts-page">
-        <Tabs
-          className="w-full flex flex-col rounded-xl"
-          selectedKey={selectedKey}
-          onSelectionChange={(key: string) => {
-            protectAction(() => {
-              setSelected(key);
-            }, {
-              module: ACCOUNTS_TAB_MODULES[key],
-              description: t('security.accessTab', {module: pages[key].title}),
-            });
-          }}
-        >
-          <ScrollContainer mouseScroll hideScrollbars={false} className="flex-grow-0 flex-shrink">
-            <TabList
-              aria-label="Tabs"
-              className="flex flex-row gap-3 px-1 py-3 flex-nowrap"
-              data-testid="accounts-tabs"
-            >
-              {Object.keys(pages).map(key => (
-                <Tab id={key} key={key} data-testid={`accounts-tab-${key}`}>{pages[key].title}</Tab>
-              ))}
-            </TabList>
-          </ScrollContainer>
-          {Object.keys(pages).map((key) => (
-            <TabPanel id={key} key={key} className="bg-surface-elevated shadow flex-grow flex-shrink-0">
-              <div data-testid={`accounts-panel-${key}`}>
-                {pages[key].component}
-              </div>
-            </TabPanel>
-          ))}
-        </Tabs>
+        <div className="card">
+          <CardPageTitle>{active?.title}</CardPageTitle>
+          <div data-testid={`accounts-panel-${selectedKey}`}>
+            {active?.component}
+          </div>
+        </div>
       </div>
-    </Layout>
+    </>
   );
 };

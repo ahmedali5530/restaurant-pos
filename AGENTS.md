@@ -8,10 +8,15 @@ Project conventions for humans and coding agents. Prefer these over generic Reac
 - **Database**: SurrealDB **3.x** via `surrealdb.js`
 - **Package manager**: **bun** only (never npm or yarn for install/run scripts)
 - **UI**: built-in design-system components; Ant Design only for calendar / date / time / datetime / range pickers
+- **Icons**: `@phosphor-icons/react` at regular weight. Do not add Font Awesome or another icon set.
 
 ## Tailwind
 
 Use the project palette variants: `neutral`, `gray`, `success`, `danger`, `info`, `warning`, `primary`. Check the news / themes section for the canonical class names before inventing new ones.
+
+## Design and skills
+
+Follow **DESIGN.md** for labels, cards, overlays, and motion. Project skills live in `.agents/skills/` (`impeccable`, Emil motion skills, `break-ui`). If a skill suggests a new palette, font, or component library, keep the incumbent system in `AGENTS.md` and `DESIGN.md`.
 
 ## React
 

@@ -9,6 +9,13 @@ import { useTranslation } from 'react-i18next';
 import { useSecurity } from '@/hooks/useSecurity.ts';
 import { KraItemOverridesPanel } from '@/integrations/providers/fiscal/kra/item-overrides.panel.tsx';
 import { KRA_PROVIDER_ID } from '@/integrations/providers/fiscal/kra/submit.ts';
+import { EMAIL_PROVIDER_ID } from '@/integrations/providers/communication/email/provider.ts';
+import { SMS_PROVIDER_ID } from '@/integrations/providers/communication/sms/provider.ts';
+import { WHATSAPP_PROVIDER_ID } from '@/integrations/providers/communication/whatsapp/provider.ts';
+import { ChannelSettingsPanel } from '@/screens/integrations/channel.panel.tsx';
+import { PaymentGatewaySettingsPanel } from '@/screens/integrations/payment.panel.tsx';
+import { gatewayIdFromProvider } from '@/integrations/providers/payment/provider.ts';
+import type { GatewayId } from '@/lib/payment/gateway-catalog.ts';
 
 type SelectOption = { label: string; value: string };
 
@@ -181,13 +188,61 @@ export const ConfigurationPanel = ({
   };
 
   if (!selectedProvider) {
-    return <div className="p-5 text-sm text-muted">{t('description')}</div>;
+    return <div className="text-sm text-muted">{t('description')}</div>;
+  }
+
+  const providerPicker = (
+    <div className="mb-5 max-w-xl">
+      <label className="form-label">{t('provider')}</label>
+      <ReactSelect<SelectOption, false>
+        options={providerOptions}
+        value={selectedProviderOption}
+        onChange={(option) => onProviderChange(option?.value ?? '')}
+      />
+    </div>
+  );
+
+  if (selectedProviderId === EMAIL_PROVIDER_ID) {
+    return (
+      <div>
+        {providerPicker}
+        <ChannelSettingsPanel channel="email" />
+      </div>
+    );
+  }
+
+  if (selectedProviderId === SMS_PROVIDER_ID) {
+    return (
+      <div>
+        {providerPicker}
+        <ChannelSettingsPanel channel="sms" />
+      </div>
+    );
+  }
+
+  if (selectedProviderId === WHATSAPP_PROVIDER_ID) {
+    return (
+      <div>
+        {providerPicker}
+        <ChannelSettingsPanel channel="whatsapp" />
+      </div>
+    );
+  }
+
+  const paymentGatewayId = gatewayIdFromProvider(selectedProviderId);
+  if (paymentGatewayId) {
+    return (
+      <div>
+        {providerPicker}
+        <PaymentGatewaySettingsPanel gatewayId={paymentGatewayId as GatewayId} />
+      </div>
+    );
   }
 
   return (
-    <div className="p-5">
+    <div>
       {isOAuth && (
-        <div className="mb-6 p-4 border border-border rounded-lg bg-surface">
+        <div className="card-nested mb-6 bg-surface">
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm">
@@ -224,7 +279,7 @@ export const ConfigurationPanel = ({
       )}
 
       {showDeviceActions && (
-        <div className="mb-6 p-4 border border-border rounded-lg bg-surface">
+        <div className="card-nested mb-6 bg-surface">
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex-1 min-w-0">
               <p className="font-medium text-sm">
@@ -280,14 +335,7 @@ export const ConfigurationPanel = ({
           description: t('security.saveConfiguration'),
         })}
       >
-        <div className="mb-5 max-w-xl">
-          <label className="block text-sm font-medium mb-1">{t('provider')}</label>
-          <ReactSelect<SelectOption, false>
-            options={providerOptions}
-            value={selectedProviderOption}
-            onChange={(option) => onProviderChange(option?.value ?? '')}
-          />
-        </div>
+        {providerPicker}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
           {fields
@@ -299,7 +347,7 @@ export const ConfigurationPanel = ({
             .map((field) => (
               <div key={field.key}>
                 {field.type !== 'switch' && field.type !== 'checkbox' && (
-                  <label className="block text-sm font-medium mb-1">{field.label}</label>
+                  <label className="form-label">{field.label}</label>
                 )}
                 <DynamicField
                   field={field}

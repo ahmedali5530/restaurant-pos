@@ -4,21 +4,17 @@
 
 /* Match the POS typography (see src/assets/css/app.scss). */
 @font-face {
-  font-family: "Urbanist";
-  src: url("../assets/fonts/Urbanist-Regular.ttf");
-  font-weight: 400;
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Urbanist";
-  src: url("../assets/fonts/Urbanist-SemiBold.ttf");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Quicksand";
-  src: url("../assets/fonts/Quicksand-Bold.ttf");
-  font-weight: 700;
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -40,8 +36,8 @@
   --so-ink-rgb: 255 165 20;
   --so-on-ink-rgb: 45 28 5;
   --so-gold-rgb: 255 165 20;
-  --so-sans: "Urbanist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --so-serif: "Quicksand", "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --so-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --so-serif: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
@@ -50,6 +46,7 @@ body {
   background: var(--so-paper);
   color: var(--so-fg);
   font-family: var(--so-sans);
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

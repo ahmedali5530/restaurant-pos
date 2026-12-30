@@ -18,7 +18,7 @@ import {
 } from "@/lib/ai/tools/categories.ts";
 import {filterToolsByPermissions} from "@/lib/ai/tools/permissions.ts";
 
-const SALES_KEYWORDS = /\b(sales|revenue|dishes?|dish|product|menu|items|server|servers|tips?|tip|voids?|discount|coupon|tax|day[\s-]?part|product mix|top selling|unsold|haven't sold|hasn't sold|dashboard|health overview|kpi|ticket\s*time|fastest|slowest|plowhorses?|puzzles?|menu\s+engineering|accountability|turn[\s-]?around|yemek|yemeği|menü)\b/i;
+const SALES_KEYWORDS = /\b(sales|revenue|dishes?|dish|product|menu|items|server|servers|tips?|tip|voids?|discount|coupon|tax|day[\s-]?part|product mix|top selling|unsold|haven't sold|hasn't sold|dashboard|health overview|kpi|ticket\s*time|fastest|slowest|plowhorses?|puzzles?|menu\s+engineering|accountability|turn[\s-]?around|yemek|yemeği|menü|customers?|loyalty|how often|visit frequency|order types?)\b/i;
 const INVENTORY_KEYWORDS = /\b(inventory|stock|reorder|consumption|issuance|issued|waste|purchase\s+orders?|pending\s+approval|awaiting\s+approval|purchase|issue|adjustment|ledger|location|transfer|kitchen reconciliation|sale vs consumption|stock flow|opening stock|closing stock|period cost|below reorder)\b/i;
 const OPERATIONS_KEYWORDS = /\b(orders?|order\s*id|order:|order\s+detail|dossier|everything\s+for\s+order|delivery|expense|activity log|audit|cash closing|closing|clocked in|clock[\s-]?in|active session|prep|preparation|delay|kitchen|station|cancel|comp|modified|settled|fraud|fraudulent|suspicious|anomal\w*|tamper(?:ing)?|unauthorized|theft)\b/i;
 const LABOR_KEYWORDS = /\b(labor|labour|payroll|overtime|attendance|scheduled|shift|employee|staff cost|labor cost|labor percent|labor %|workforce|hr|over[\s-]?staff|hourly)\b/i;
@@ -27,7 +27,7 @@ const ANALYSIS_KEYWORDS = /\b(forecast|predict|compare|comparison|vs\.?|versus|t
 const CHART_KEYWORDS = /\b(chart|graph|plot|visuali[sz]e|line chart|bar chart|pie chart)\b/i;
 const LOOKUP_KEYWORDS = /\b(staff|server named|cashier|category|categories|menu item|inventory item|find item|lookup)\b/i;
 const MANAGE_ENTITY_KEYWORDS =
-  /\b(floors?|tables?|modifier groups?|modifiers?|kitchens?|coupons?|menus?|workflows?|printers?|print settings?|tip distribution|users?|roles?|shifts?|discount rules?|extras?|payment types?|order types?|which tables?|dish modifiers?|role modules?)\b/i;
+  /\b(floors?|tables?|modifier groups?|modifiers?|kitchens?|coupons?|menus?|workflows?|printers?|print settings?|tip distribution|users?|roles?|shifts?|discount rules?|extras?|payment types?|order types?|which tables?|dish modifiers?|role modules?|automation rules?|notification rules?|scheduled (alerts?|reports?|messages?))\b/i;
 const MANAGE_READ_KEYWORDS =
   /\b(show|list|display|which|what are|get all|configured|active automatic|detail|targets?|modules?)\b/i;
 const MANAGE_DISCOUNT_CONFIG =
@@ -105,7 +105,7 @@ const detectDomainsFromPrompt = (prompt: string, format: AiReportFormat): Set<Ai
     MANAGE_ENTITY_KEYWORDS.test(prompt)
     || isManageDiscount
     || isManageTax
-    || (MANAGE_READ_KEYWORDS.test(prompt) && /\b(floor|table|user|role|shift|coupon|menu|workflow|printer|print settings?|tip distribution|kitchen|modifier|extra|payment type|order type|dish)\b/i.test(prompt));
+    || (MANAGE_READ_KEYWORDS.test(prompt) && /\b(floor|table|user|role|shift|coupon|menu|workflow|printer|print settings?|tip distribution|kitchen|modifier|extra|payment type|order type|dish|automation rule|notification rule)\b/i.test(prompt));
 
   if (isManageEntity) {
     domains.add("manage");
@@ -192,6 +192,39 @@ const prioritizeInventoryDocumentTool = (toolNames: string[], prompt: string): s
   return ["get_inventory_documents", ...rest];
 };
 
+const CUSTOMER_SALES_PROMPT =
+  /\b(how often|visit frequency|this customer|that customer|customer named|loyalty card|card number)\b/i;
+const CUSTOMER_RANK_PROMPT =
+  /\b(top customers?|frequent customers?|customer analytics|which customers?|loyal customers?)\b/i;
+const ORDER_TYPE_SALES_PROMPT =
+  /\b(order types?|dine[- ]?in|takeaway|take[- ]?away|delivery sales)\b/i;
+const TOP_DISH_PROMPT =
+  /\b(top dishes?|top selling|best[- ]selling|best selling)\b/i;
+
+const prioritizeNamedTool = (toolNames: string[], name: string): string[] => {
+  if (!toolNames.includes(name)) {
+    return toolNames;
+  }
+  return [name, ...toolNames.filter(tool => tool !== name)];
+};
+
+const prioritizeCustomerAndSalesTools = (toolNames: string[], prompt: string): string[] => {
+  let names = toolNames;
+  if (CUSTOMER_SALES_PROMPT.test(prompt)) {
+    names = prioritizeNamedTool(names, "get_customer_analytics");
+    names = prioritizeNamedTool(names, "get_customer_sales");
+  } else if (CUSTOMER_RANK_PROMPT.test(prompt)) {
+    names = prioritizeNamedTool(names, "get_customer_analytics");
+  }
+  if (ORDER_TYPE_SALES_PROMPT.test(prompt) && !CUSTOMER_SALES_PROMPT.test(prompt)) {
+    names = prioritizeNamedTool(names, "get_sales_summary");
+  }
+  if (TOP_DISH_PROMPT.test(prompt) && !CUSTOMER_SALES_PROMPT.test(prompt)) {
+    names = prioritizeNamedTool(names, "get_top_selling_dishes");
+  }
+  return names;
+};
+
 const prioritizeDishRecipeTool = (toolNames: string[], prompt: string): string[] => {
   if (!isDishRecipePrompt(prompt)) {
     return toolNames;
@@ -215,6 +248,7 @@ export const applyPromptToolFilters = (toolNames: string[], prompt: string): str
   names = prioritizeInventoryDocumentTool(names, prompt);
   names = prioritizeEmployeeDetailTool(names, prompt);
   names = prioritizeDishRecipeTool(names, prompt);
+  names = prioritizeCustomerAndSalesTools(names, prompt);
   names = applyChangefeedToolFilter(names, prompt);
   return names;
 };

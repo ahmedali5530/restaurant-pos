@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+  - package-ecosystem: npm
+    directory: /api
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /gateway
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /payments
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /printing
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /tracking-api
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /sync-service
+    schedule:
+      interval: weekly

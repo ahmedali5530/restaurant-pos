@@ -23,6 +23,7 @@ const DEFAULT_UPLOAD_TABLES = [
   'tip_distribution',
   'tip_distribution_user_share',
   'customer',
+  'loyalty_transaction',
   'integration_order_fiscal',
 ];
 
@@ -42,6 +43,8 @@ const DEFAULT_DOWNLOAD_TABLES = [
   'workflow',
   'workflow_stage',
   'payment_type',
+  'loyalty_program',
+  'customer_group',
   'tax',
   'menu',
   'menu_menu_item',

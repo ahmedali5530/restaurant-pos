@@ -28,9 +28,7 @@ import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
 import {nowSurrealDateTime} from "@/lib/datetime.ts";
 import {assertFileWithinLimit, viewArrayBufferInNewTab} from "@/utils/files.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye, faFile} from "@fortawesome/free-solid-svg-icons";
-
+import { Eye, File as FileIcon } from "@phosphor-icons/react";
 const DOCUMENT_CATEGORIES: DocumentCategory[] = [
   "contract", "certificate", "license", "id_document", "medical", "warning", "other",
 ];
@@ -202,7 +200,7 @@ export const DocumentForm = ({open, onClose, data}: Props) => {
             <HrFormField label={t("forms.document.currentFile", {defaultValue: "Current file"})}>
               <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <FontAwesomeIcon icon={faFile} className="text-muted shrink-0" />
+                  <FileIcon className="text-muted shrink-0" />
                   <span className="truncate text-sm text-foreground">
                     {data.document?.name ?? t("forms.document.attachFile")}
                   </span>
@@ -211,7 +209,7 @@ export const DocumentForm = ({open, onClose, data}: Props) => {
                   type="button"
                   size="sm"
                   variant="neutral"
-                  icon={faEye}
+                  icon={Eye}
                   disabled={!data.document?.content}
                   onClick={() => {
                     if (!data.document?.content) return;

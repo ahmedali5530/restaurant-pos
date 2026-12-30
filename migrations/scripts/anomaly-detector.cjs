@@ -33,8 +33,6 @@
  * See: RBAC-DESIGN.md → "Structured alerting" section
  */
 
-const { Surreal } = require('surrealdb');
-
 const DB_NS = process.env.SURREAL_NS || 'posr';
 const DB_NAME = process.env.SURREAL_DB || 'posr';
 const DB_URL = process.env.SURREAL_URL || 'ws://surrealdb:8000/rpc';
@@ -67,12 +65,11 @@ async function detectPermissionDenialBurst(db, rule) {
     FROM audit_log
     WHERE action = 'permission_denied'
       AND occurred_at > time::now() - ${windowMin}m
-    GROUP BY actor_id, actor_login, actor_roles
-    HAVING cnt >= $threshold;
+    GROUP BY actor_id, actor_login, actor_roles;
   `;
   const result = await db.query(query, { threshold });
   const rows = Array.isArray(result) ? result[0] || result : result;
-  const list = Array.isArray(rows) ? rows : [];
+  const list = (Array.isArray(rows) ? rows : []).filter((row) => Number(row.cnt) >= threshold);
   return list.map((row) => ({
     rule_id: rule.id,
     rule_name: rule.name,
@@ -104,12 +101,11 @@ async function detectLoginFailureBurst(db, rule) {
     WHERE action = 'login_failure'
       AND occurred_at > time::now() - ${windowMin}m
       AND details.ip != NONE
-    GROUP BY actor_login, ip
-    HAVING cnt >= $threshold;
+    GROUP BY actor_login, ip;
   `;
   const result = await db.query(query, { threshold });
   const rows = Array.isArray(result) ? result[0] || result : result;
-  const list = Array.isArray(rows) ? rows : [];
+  const list = (Array.isArray(rows) ? rows : []).filter((row) => Number(row.cnt) >= threshold);
   return list.map((row) => ({
     rule_id: rule.id,
     rule_name: rule.name,
@@ -289,6 +285,68 @@ function buildDedupeKey(alert) {
   return `${alert.rule_type}|${actor}|${ip}|${table}`;
 }
 
+const rowsOfQuery = (result) => {
+  const first = Array.isArray(result) ? result[0] : result;
+  if (Array.isArray(first)) return first;
+  if (first && Array.isArray(first.result)) return first.result;
+  if (first && typeof first === 'object' && first.id) return [first];
+  return [];
+};
+
+const alertRecordKey = (id) => {
+  const raw = String(id ?? '');
+  const colon = raw.lastIndexOf(':');
+  return colon >= 0 ? raw.slice(colon + 1) : raw;
+};
+
+async function fanOutSecurityInbox(db, alert, alertId) {
+  const key = alertRecordKey(alertId);
+  const users = rowsOfQuery(await db.query(
+    `SELECT id, user_role.roles AS modules FROM user WHERE deleted_at = none FETCH user_role`,
+  ));
+  const recipients = users.filter((user) => Array.isArray(user.modules) && (
+    user.modules.includes('admin.security_alerts') || user.modules.includes('admin')
+  ));
+  const title = String(alert.rule_name || 'Security alert');
+  const body = [
+    alert.actor_login ? `Actor: ${alert.actor_login}` : null,
+    alert.source_ip ? `IP: ${alert.source_ip}` : null,
+    alert.count != null ? `Count: ${alert.count}` : null,
+  ].filter(Boolean).join(' · ') || title;
+
+  for (const user of recipients) {
+    const existing = rowsOfQuery(await db.query(
+      `SELECT id FROM user_notification WHERE recipient = $recipient AND security_alert = $alert LIMIT 1`,
+      { recipient: user.id, alert: key },
+    ));
+    if (existing.length) continue;
+    await db.query(
+      `CREATE user_notification CONTENT {
+        recipient: $recipient,
+        title: $title,
+        body: $body,
+        severity: $severity,
+        source: 'security',
+        security_alert: $alert,
+        payload: $payload,
+        created_at: time::now()
+      }`,
+      {
+        recipient: user.id,
+        title,
+        body,
+        severity: alert.severity || 'warning',
+        alert: key,
+        payload: {
+          actor_login: alert.actor_login || null,
+          source_ip: alert.source_ip || null,
+          count: alert.count ?? null,
+        },
+      },
+    );
+  }
+}
+
 async function emitAlert(db, alert) {
   const dedupeKey = buildDedupeKey(alert);
   const payload = {
@@ -296,7 +354,15 @@ async function emitAlert(db, alert) {
     details: { ...alert.details, dedupe_key: dedupeKey },
     status: 'open',
   };
-  await db.query('CREATE security_alerts CONTENT $data;', { data: payload });
+  const created = rowsOfQuery(await db.query('CREATE security_alerts CONTENT $data RETURN AFTER;', { data: payload }));
+  const row = created[0];
+  if (row?.id) {
+    try {
+      await fanOutSecurityInbox(db, payload, row.id);
+    } catch (err) {
+      console.error(`  FAIL  inbox fan-out: ${err.message}`);
+    }
+  }
 }
 
 async function checkExistingAlert(db, alert) {
@@ -363,6 +429,7 @@ async function runOnce(db) {
 }
 
 async function main() {
+  const { Surreal } = require('surrealdb');
   console.log('Connecting to', DB_URL, 'ns=' + DB_NS, 'db=' + DB_NAME);
   const db = new Surreal();
   await db.connect(DB_URL, {

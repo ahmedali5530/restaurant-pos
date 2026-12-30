@@ -5,7 +5,7 @@ import {
   resolveNaturalDateRange,
 } from "@/api/reports/shared/filters.ts";
 import type {DateRangeFilter, DbClient} from "@/api/reports/shared/types.ts";
-import {getDishRecipe, getProductMix, getSalesSummary, getTopSellingDishes, getUnsoldProducts, listMenuItems} from "@/api/reports/sales";
+import {getCustomerAnalytics, getCustomerSales, getDishRecipe, getProductMix, getSalesSummary, getTopSellingDishes, getUnsoldProducts, listMenuItems} from "@/api/reports/sales";
 import {getDiscountSummary} from "@/api/reports/sales/discounts.ts";
 import {
   getHourlyProductSales,
@@ -36,6 +36,8 @@ import {
   listTaxes,
   listUsers,
   listWorkflows,
+  listAutomationRules,
+  getAutomationRule,
 } from "@/api/reports/manage/lists.ts";
 import {
   getCouponDetail,
@@ -196,6 +198,22 @@ export const executeAiReportTool = async (
         orderTypeBreakdown: summary.orderTypeBreakdown,
         discountRows: summary.discountRows,
       };
+    }
+
+    case "get_customer_analytics": {
+      return getCustomerAnalytics(db, {
+        ...parseDateRangeWithPhrase(args),
+        query: args.query ? String(args.query) : undefined,
+        limit: args.limit ? Number(args.limit) : 20,
+      });
+    }
+
+    case "get_customer_sales": {
+      return getCustomerSales(db, {
+        ...parseDateRangeWithPhrase(args),
+        query: args.query ? String(args.query) : (args.name ? String(args.name) : undefined),
+        customerId: args.customerId ? String(args.customerId) : undefined,
+      });
     }
 
     case "get_unsold_products":
@@ -700,6 +718,20 @@ export const executeAiReportTool = async (
       return listShifts(db, {
         search: args.search ? String(args.search) : undefined,
         limit: args.limit ? Number(args.limit) : 50,
+      });
+
+    case "list_automation_rules":
+      return listAutomationRules(db, {
+        search: args.search ? String(args.search) : undefined,
+        limit: args.limit ? Number(args.limit) : 50,
+      });
+
+    case "get_automation_rule":
+      return getAutomationRule(db, {
+        id: args.id ? String(args.id) : undefined,
+        name: args.name ? String(args.name) : undefined,
+        search: args.search ? String(args.search) : undefined,
+        limit: args.limit ? Number(args.limit) : 5,
       });
 
     case "list_employees":

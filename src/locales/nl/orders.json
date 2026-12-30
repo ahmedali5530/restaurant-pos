@@ -19,7 +19,9 @@
     "saved": "Klant opgeslagen",
     "saveFailed": "Klant kon niet worden opgeslagen",
     "attachFailed": "Klant kon niet aan deze bestelling worden gekoppeld",
-    "removeFailed": "Klant kon niet van deze bestelling worden verwijderd"
+    "removeFailed": "Klant kon niet van deze bestelling worden verwijderd",
+    "email": "E-mail",
+    "empty": "Nog geen geregistreerde klanten"
   },
   "filters": {
     "status": "Selecteer bestelstatus",

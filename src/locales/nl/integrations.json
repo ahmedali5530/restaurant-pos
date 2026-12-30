@@ -111,5 +111,215 @@
   "kraItemOverridesDirty": "niet opgeslagen",
   "kraItemClsCd": "Artikelklassecode",
   "kraTaxTyCd": "Belastingtype (A–E)",
-  "kraItemClsCdPlaceholder": "Providerstandaard"
+  "kraItemClsCdPlaceholder": "Providerstandaard",
+  "smtp": {
+    "title": "Meldingsmail (SMTP)",
+    "help": "Gebruikt voor e-mail van automatiseringsregels. Het wachtwoord blijft alleen op de API-server. Poort 587 gebruikt STARTTLS; poort 465 gebruikt SSL.",
+    "host": "SMTP-host",
+    "port": "Poort",
+    "username": "Gebruikersnaam",
+    "password": "Wachtwoord",
+    "passwordKeep": "Wachtwoord (leeg laten om te behouden)",
+    "from": "Afzenderadres",
+    "secure": "TLS gebruiken",
+    "save": "SMTP opslaan",
+    "saved": "SMTP-instellingen opgeslagen",
+    "testTo": "Test sturen naar",
+    "test": "Test sturen",
+    "testSent": "Testmail verzonden"
+  },
+  "twilio": {
+    "accountSid": "Account-SID",
+    "authToken": "Auth-token",
+    "authTokenKeep": "Auth-token (leeg laten om te behouden)"
+  },
+  "twilioSms": {
+    "title": "Meldings-SMS (Twilio)",
+    "help": "Gebruikt voor SMS van automatiseringsregels. Het token blijft alleen op de API-server.",
+    "from": "SMS-afzendernummer",
+    "save": "Twilio SMS opslaan",
+    "saved": "Twilio SMS-instellingen opgeslagen",
+    "testTo": "Test-SMS sturen naar",
+    "test": "Test-SMS sturen",
+    "testSent": "Test-SMS verzonden"
+  },
+  "twilioWhatsapp": {
+    "title": "Meldings-WhatsApp (Twilio)",
+    "help": "Gebruikt voor WhatsApp-berichten van regels. Het token blijft alleen op de API-server.",
+    "from": "WhatsApp-afzendernummer",
+    "save": "Twilio WhatsApp opslaan",
+    "saved": "Twilio WhatsApp-instellingen opgeslagen",
+    "testTo": "Test-WhatsApp sturen naar",
+    "test": "Test-WhatsApp sturen",
+    "testSent": "Test-WhatsApp verzonden"
+  },
+  "channel": {
+    "provider": "Provider",
+    "from": "Afzendernummer",
+    "apiKey": "API-sleutel",
+    "apiSecret": "API-geheim",
+    "apiSecretKeep": "API-geheim (leeg laten om te behouden)",
+    "accessKey": "Toegangssleutel",
+    "accessKeyKeep": "Toegangssleutel (leeg laten om te behouden)",
+    "phoneNumberId": "Telefoonnummer-ID",
+    "wabaId": "WhatsApp Business-account-ID",
+    "accessToken": "Toegangstoken",
+    "accessTokenKeep": "Toegangstoken (leeg laten om te behouden)",
+    "url": "HTTPS-URL",
+    "method": "Methode",
+    "authHeader": "Auth-header",
+    "authToken": "Auth-token",
+    "extraHeaders": "Extra headers (JSON)",
+    "bodyTemplate": "Body-sjabloon",
+    "gatewayUrl": "LAN-URL",
+    "androidApiKey": "API-sleutel",
+    "androidApiKeyKeep": "API-sleutel (leeg laten om te behouden)",
+    "androidHelp": "Verstuurt sms via de POSR Android-app met de simkaart van de telefoon. Kopieer de LAN-URL en API-sleutel van de telefoon. HTTP op het lokale netwerk is bedoeld.",
+    "webHelp": "Koppelt een WhatsApp-account aan de POSR WhatsApp Web-service. Gebruik bij Docker Compose http://whatsapp:3144. Gebruik dezelfde API-sleutel als WHATSAPP_API_KEY op de service. HTTP op het lokale netwerk is bedoeld.",
+    "webApiKey": "API-sleutel",
+    "webApiKeyKeep": "API-sleutel (leeg laten om te behouden)",
+    "webPair": "WhatsApp koppelen",
+    "webPairStarted": "WhatsApp-koppeling gestart",
+    "webRefreshQr": "QR vernieuwen",
+    "webLogout": "Uitloggen",
+    "webLoggedOut": "WhatsApp-sessie uitgelogd",
+    "webQrHint": "Open op de telefoon WhatsApp → Gekoppelde apparaten → Apparaat koppelen en scan deze QR.",
+    "webStatus": "Sessie",
+    "webStatuses": {
+      "disconnected": "Verbroken",
+      "qr": "Wachten op QR-scan",
+      "connecting": "Verbinden",
+      "ready": "Gereed",
+      "auth_failure": "Authenticatie mislukt",
+      "reconnecting": "Opnieuw verbinden"
+    },
+    "providers": {
+      "smtp": "SMTP",
+      "gmail": "Gmail",
+      "outlook": "Outlook",
+      "twilio": "Twilio",
+      "vonage": "Vonage",
+      "messagebird": "MessageBird",
+      "android": "POSR SMS Gateway",
+      "meta": "Meta WhatsApp Cloud API",
+      "web": "POSR WhatsApp Web",
+      "custom": "Aangepast"
+    },
+    "email": {
+      "title": "Meldingsmail",
+      "help": "Gebruikt voor e-mail van automatiseringsregels. Geheimen blijven op de API-server.",
+      "save": "E-mail opslaan",
+      "saved": "E-mailinstellingen opgeslagen",
+      "testTo": "Test versturen naar",
+      "test": "Test versturen",
+      "testSent": "Testmail verzonden"
+    },
+    "sms": {
+      "title": "Meldings-SMS",
+      "help": "Gebruikt voor SMS van automatiseringsregels. Geheimen blijven op de API-server.",
+      "save": "SMS opslaan",
+      "saved": "SMS-instellingen opgeslagen",
+      "testTo": "Test-SMS versturen naar",
+      "test": "Test-SMS versturen",
+      "testSent": "Test-SMS verzonden"
+    },
+    "whatsapp": {
+      "title": "Meldings-WhatsApp",
+      "help": "Gebruikt voor WhatsApp van automatiseringsregels. Geheimen blijven op de API-server.",
+      "save": "WhatsApp opslaan",
+      "saved": "WhatsApp-instellingen opgeslagen",
+      "testTo": "Test-WhatsApp versturen naar",
+      "test": "Test-WhatsApp versturen",
+      "testSent": "Test-WhatsApp verzonden"
+    }
+  },
+  "payment": {
+    "title": "{{name}}-betalingen",
+    "helpDefault": "Configureer deze gateway voor Remote-betaaltypen. Geheimen blijven op de betaalserver.",
+    "credentialsHint": "Inloggegevens worden versleuteld opgeslagen. Laat geheime velden leeg om de huidige waarden te behouden.",
+    "mode": "Gatewaymodus",
+    "sandbox": "Sandbox",
+    "live": "Live",
+    "secretKeep": "Leeg laten om te behouden",
+    "save": "Gateway opslaan",
+    "saving": "Opslaan…",
+    "saved": "{{name}}-instellingen opgeslagen",
+    "loadFailed": "Gateway-instellingen laden is mislukt",
+    "saveFailed": "Gateway-instellingen opslaan is mislukt",
+    "unknown": "Onbekende betaalgateway",
+    "help": {
+      "stripe": "Ingesloten Stripe Elements-checkout. Zet de modus op sandbox (testsleutels) of live.",
+      "paypal": "Ingesloten PayPal-knoppen. Zet sandbox of live. Webhook-ID is optioneel maar aanbevolen.",
+      "razorpay": "Ingesloten Razorpay Checkout. Zet sandbox (testsleutels) of live.",
+      "jazzcash": "Doorverwijzing naar de gehoste JazzCash-pagina. Zet sandbox of live. Standaardtype is CARD.",
+      "mpesa": "Gebruikt door de betaalserver voor Daraja STK Push. Zet sandbox of live.",
+      "telebirr": "Maakt een Telebirr-checkout-URL die als QR op de POS verschijnt. Zet sandbox of live.",
+      "nano": "Alleen ontvangen: er wordt geen privésleutel opgeslagen. De POS toont een nano:-QR en bevestigt via de HTTPS-node. Privé- of lokale URL’s worden geweigerd."
+    },
+    "fields": {
+      "stripe": {
+        "public_key": "Publiceerbare sleutel",
+        "secret_key": "Geheime sleutel",
+        "webhook_secret": "Webhook-ondertekeningsgeheim"
+      },
+      "paypal": {
+        "client_id": "Client-ID",
+        "client_secret": "Clientgeheim",
+        "webhook_secret": "Webhook-ID"
+      },
+      "razorpay": {
+        "public_key": "Sleutel-ID",
+        "secret_key": "Sleutelgeheim",
+        "webhook_secret": "Webhookgeheim"
+      },
+      "jazzcash": {
+        "merchant_id": "Handelaar-ID",
+        "client_secret": "Wachtwoord",
+        "integrity_salt": "Integriteitszout",
+        "public_key": "Transactietype (optioneel)",
+        "webhook_secret": "IPN-zout override (optioneel)"
+      },
+      "mpesa": {
+        "client_id": "Consumer Key",
+        "client_secret": "Consumer Secret",
+        "integrity_salt": "Lipa na M-Pesa-passkey",
+        "merchant_id": "Business ShortCode",
+        "public_key": "Transactietype (optioneel)"
+      },
+      "telebirr": {
+        "client_id": "Fabric-app-ID",
+        "client_secret": "App-geheim",
+        "public_key": "Handelaar-app-ID",
+        "merchant_id": "Handelaarscode",
+        "secret_key": "RSA-privésleutel (PEM)",
+        "integrity_salt": "Webbasis-URL override (optioneel)",
+        "webhook_secret": "Notify-verificatiesleutel (optioneel)"
+      },
+      "nano": {
+        "public_key": "Ontvangstadres",
+        "client_id": "Node-RPC-URL",
+        "merchant_id": "Prijs van 1 XNO in POS-valuta"
+      }
+    }
+  },
+  "inbound": {
+    "title": "Inkomend automatisch antwoord",
+    "help": "Indien ingeschakeld worden WhatsApp-berichten van klanten bewaard en kan POSR antwoorden met begroeting, menu, openingstijden, gerechtbestellingen of hulp.",
+    "enabled": "Inkomend automatisch antwoord inschakelen",
+    "greeting": "Begroetingstekst",
+    "hours": "Openingstijden-tekst",
+    "helpText": "Helptekst",
+    "customProvider": "Inkomend WhatsApp vereist de provider Web, Meta of Twilio. Custom is alleen verzenden.",
+    "webhookUrl": "Webhook-URL",
+    "webhookHelp": "Plak deze URL in de {{provider}}-console zodat klantberichten POSR bereiken.",
+    "conversations": "Gesprekken",
+    "conversationsHelp": "Alleen-lezen lijst van opgeslagen WhatsApp-chats en gerechtbestellingen.",
+    "empty": "Nog geen WhatsApp-gesprekken.",
+    "select": "Selecteer een gesprek om de thread te lezen.",
+    "refresh": "Vernieuwen",
+    "unknownCustomer": "Onbekende klant",
+    "inboundMessage": "Klant",
+    "outboundMessage": "Restaurant",
+    "loadFailed": "WhatsApp-gesprekken konden niet worden geladen"
+  }
 }

@@ -8,21 +8,19 @@ import {ResponsiveLine} from "@nivo/line";
 import {useNivoTheme, useNivoColors} from "@/lib/nivo-theme.ts";
 import {cssVarRgb} from "@/lib/theme.ts";
 import {DateTime} from "luxon";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import type {IconDefinition} from "@fortawesome/fontawesome-svg-core";
 import {
-  faArrowRightArrowLeft,
-  faArrowTrendUp,
-  faBox,
-  faCartShopping,
-  faClock,
-  faIndustry,
-  faRotateLeft,
-  faSliders,
-  faTrash,
-  faTriangleExclamation,
-  faUtensils,
-} from "@fortawesome/free-solid-svg-icons";
+  ArrowCounterClockwise,
+  ArrowsLeftRight,
+  Clock,
+  Factory,
+  ForkKnife,
+  Package,
+  ShoppingCart,
+  Sliders,
+  Trash,
+  TrendUp,
+  Warning,
+} from "@phosphor-icons/react";
 import {TabList, Tabs} from "react-aria-components";
 import {Tab, TabPanel} from "@/components/common/react-aria/tabs.tsx";
 import {KitchenReconciliation} from "@/api/model/kitchen_reconciliation.ts";
@@ -37,20 +35,13 @@ import {
 import {parseDateRangeFromParams} from "@/api/reports/shared/filters.ts";
 import { runtimeDateFormat, runtimeDateHumanFormat } from "@/lib/runtime-config.ts";
 
-const faIcon = (icon: IconDefinition) =>
-  ({className}: {className?: string}) => <FontAwesomeIcon icon={icon} className={className} />;
-
-const ShoppingCart = faIcon(faCartShopping);
-const RotateCcw = faIcon(faRotateLeft);
-const Package = faIcon(faBox);
-const ArrowLeftRight = faIcon(faArrowRightArrowLeft);
-const Trash2 = faIcon(faTrash);
-const TrendingUp = faIcon(faArrowTrendUp);
-const Factory = faIcon(faIndustry);
-const Utensils = faIcon(faUtensils);
-const SlidersHorizontal = faIcon(faSliders);
-const AlertTriangle = faIcon(faTriangleExclamation);
-const Clock = faIcon(faClock);
+const RotateCcw = ArrowCounterClockwise;
+const ArrowLeftRight = ArrowsLeftRight;
+const Trash2 = Trash;
+const TrendingUp = TrendUp;
+const Utensils = ForkKnife;
+const SlidersHorizontal = Sliders;
+const AlertTriangle = Warning;
 
 type ChartDataPoint = {x: string; y: number};
 
@@ -121,7 +112,7 @@ const SectionCard = ({
   subtitle?: string;
   children: ReactNode;
 }) => (
-  <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+  <div className="card">
     <div className="mb-4">
       <h2 className="text-2xl font-bold text-foreground">{title}</h2>
       {subtitle ? <p className="text-sm text-muted mt-1">{subtitle}</p> : null}
@@ -238,7 +229,7 @@ const DataTable = ({
 }) => {
   const {t} = useTranslation("reports");
   const colorMap: Record<string, {bg: string; icon: string; badge: string; badgeText: string}> = {
-    primary: {bg: "bg-primary-100", icon: "text-primary-600", badge: "bg-primary-100", badgeText: "text-primary"},
+    primary: {bg: "bg-primary-100", icon: "text-primary", badge: "bg-primary-100", badgeText: "text-primary"},
     success: {bg: "bg-success-100", icon: "text-success-600", badge: "bg-success-100", badgeText: "text-success-500"},
     warning: {bg: "bg-warning-100", icon: "text-warning-600", badge: "bg-warning-100", badgeText: "text-warning"},
     danger: {bg: "bg-danger-100", icon: "text-danger-600", badge: "bg-danger-100", badgeText: "text-danger-500"},
@@ -247,7 +238,7 @@ const DataTable = ({
   const colors = colorMap[color] || colorMap.primary;
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className={`p-3 rounded-full ${colors.bg}`}>
@@ -685,8 +676,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(totals?.purchaseValue ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.purchaseReturns")}
@@ -733,8 +724,8 @@ export const InventoryDashboardReport = () => {
               value={formatInventoryNumber(totals?.productionOutputQty ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.buffetConsumption")}
@@ -778,8 +769,8 @@ export const InventoryDashboardReport = () => {
               value={formatInventoryNumber(reconciliationKpis.reconciliationCount)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.kitchenReconciliationVerified")}
@@ -826,8 +817,8 @@ export const InventoryDashboardReport = () => {
               value={formatInventoryNumber(compare?.totals.consumedQty ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.netVarianceIssuedConsumed")}
@@ -897,8 +888,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(today?.netSales ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.todayOrders")}
@@ -929,8 +920,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(today?.purchaseValue ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.todayWaste")}
@@ -999,8 +990,8 @@ export const InventoryDashboardReport = () => {
               value={withInventoryCurrency(needed?.totalProjectedNeedCost ?? 0)}
               gradientClass="from-primary-100 to-primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t("labels.shortfallCost")}
@@ -1078,7 +1069,7 @@ export const InventoryDashboardReport = () => {
             </div>
             <div className="flex flex-col gap-2 justify-center text-sm text-muted">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-primary-600" />
+                <Clock className="w-4 h-4 text-primary" />
                 <span>{t("labels.forecastBasedOnSales")}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -1145,10 +1136,10 @@ export const InventoryDashboardReport = () => {
 
         <OperationsLineChart data={chartData} isLoading={loading} />
 
-        <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+        <div className="card">
           <div className="flex items-center gap-2 mb-4">
             <div className="p-3 rounded-full bg-primary-100">
-              <Package className="w-5 h-5 text-primary-600" />
+              <Package className="w-5 h-5 text-primary" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-foreground">{t("inventory:tabs.locations")}</h2>

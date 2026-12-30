@@ -10,11 +10,11 @@ import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
-import {faEye, faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {DocumentForm} from "@/components/hr/documents/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {viewArrayBufferInNewTab} from "@/utils/files.ts";
 import {toRecordId} from "@/lib/utils.ts";
+import { Eye, PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const HrDocuments = () => {
   const {t} = useTranslation("hr");
@@ -85,7 +85,7 @@ export const HrDocuments = () => {
             <IconTooltipButton
               label={t("buttons.view", {defaultValue: "View"})}
               variant="neutral"
-              icon={faEye}
+              icon={Eye}
               disabled={!doc?.content}
               onClick={() => {
                 if (!doc?.content) return;
@@ -95,7 +95,7 @@ export const HrDocuments = () => {
             <IconTooltipButton
               label={t("buttons.edit")}
               variant="primary"
-              icon={faPencil}
+              icon={PencilSimple}
               onClick={() => { setData(row); setFormModal(true); }}
             />
             <DeleteConfirm
@@ -117,7 +117,7 @@ export const HrDocuments = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="document-create" variant="primary" data-testid="hr-add-documents" onClick={() => { setData(undefined); setFormModal(true); }} icon={faPlus}>
+          <Button key="document-create" variant="primary" data-testid="hr-add-documents" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
             {t("buttons.document")}
           </Button>,
         ]}

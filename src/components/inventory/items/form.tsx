@@ -13,8 +13,6 @@ import {Input, InputError} from "@/components/common/input/input.tsx";
 import {InputField} from "@/components/common/form/rhf-fields.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {SupplierForm} from "@/components/inventory/suppliers/form.tsx";
 import {InventoryCategory} from "@/api/model/inventory_category.ts";
@@ -35,6 +33,7 @@ import {useInventoryLocations} from "@/hooks/useInventoryLocations.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {assertItemUomChangeAllowed} from "@/lib/inventory/item.uom.lock.ts";
+import { Plus } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -291,7 +290,7 @@ export const InventoryItemForm = ({
               <InputField name="code" control={control} label={t('columns.code')} error={errors?.code?.message}/>
             </div>
             <div className="flex-1">
-              <label>{t('itemType.label')}</label>
+              <label className="form-label">{t('itemType.label')}</label>
               <Controller
                 name="item_types"
                 control={control}
@@ -309,7 +308,7 @@ export const InventoryItemForm = ({
             </div>
             <div className="flex-1 flex gap-2 self-start items-end">
               <div className="flex-1">
-                <label>{t('columns.category')}</label>
+                <label className="form-label">{t('columns.category')}</label>
                 <Controller
                   name="category"
                   render={({ field }) => (
@@ -329,13 +328,13 @@ export const InventoryItemForm = ({
                 {errors?.category && <InputError error={errors?.category?.message}/>}
               </div>
               <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}>
-                <FontAwesomeIcon icon={faPlus}/>
+                <Plus />
               </IconTooltipButton>
             </div>
           </div>
           <div className="flex gap-3 mb-3">
             <div className="flex-1">
-              <label>{t('columns.uom')}</label>
+              <label className="form-label">{t('columns.uom')}</label>
               <Controller
                 name="uom"
                 render={({ field }) => (
@@ -396,7 +395,7 @@ export const InventoryItemForm = ({
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1 flex gap-2 items-end">
               <div className="flex-1">
-                <label>{t('tabs.locations')}</label>
+                <label className="form-label">{t('tabs.locations')}</label>
                 <Controller
                   name="locations"
                   render={({ field }) => (
@@ -413,14 +412,14 @@ export const InventoryItemForm = ({
                 {errors?.locations?.message && <InputError error={errors?.locations?.message}/>}
               </div>
               <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setLocationsModal(true)}>
-                <FontAwesomeIcon icon={faPlus}/>
+                <Plus />
               </IconTooltipButton>
             </div>
           </div>
 
           {selectedLocations && selectedLocations.length > 0 && (
             <div className="mb-3">
-              <label className="block mb-1">{t('columns.reorderLevels')}</label>
+              <label className="form-label">{t('columns.reorderLevels')}</label>
               <p className="text-sm text-muted mb-2">{t('forms.reorderLevelHint')}</p>
               <div className="grid grid-cols-2 gap-3">
                 {selectedLocations.map(loc => (
@@ -449,7 +448,7 @@ export const InventoryItemForm = ({
 
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
-              <label>{t('tabs.suppliers')}</label>
+              <label className="form-label">{t('tabs.suppliers')}</label>
               <Controller
                 name="suppliers"
                 render={({ field }) => (
@@ -470,7 +469,7 @@ export const InventoryItemForm = ({
             </div>
             <div className="flex-0">
               <IconTooltipButton label={t('common:actions.add')} onClick={() => setSuppliersModal(true)} type="button" variant="primary">
-                <FontAwesomeIcon icon={faPlus}/>
+                <Plus />
               </IconTooltipButton>
             </div>
           </div>

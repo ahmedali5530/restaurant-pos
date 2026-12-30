@@ -14,22 +14,20 @@ import {ResponsivePie} from "@nivo/pie";
 import {useNivoTheme, useNivoColors} from "@/lib/nivo-theme.ts";
 import {cssVarRgb} from "@/lib/theme.ts";
 import {DateTime} from "luxon";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import type {IconDefinition} from "@fortawesome/fontawesome-svg-core";
 import {
-  faArrowRightArrowLeft,
-  faArrowTrendUp,
-  faBox,
-  faCartShopping,
-  faClock,
-  faDollarSign,
-  faHashtag,
-  faTag,
-  faTable,
-  faTrash,
-  faTruck,
-  faUserCheck,
-} from "@fortawesome/free-solid-svg-icons";
+  ArrowsLeftRight,
+  Clock,
+  CurrencyDollar,
+  Hash,
+  Package,
+  ShoppingCart,
+  Table,
+  Tag,
+  Trash,
+  TrendUp,
+  Truck,
+  UserCheck,
+} from "@phosphor-icons/react";
 import {TabList, Tabs} from "react-aria-components";
 import {Tab, TabPanel} from "@/components/common/react-aria/tabs.tsx";
 import { toJsDate, toLuxonDateTime } from "@/lib/datetime.ts";
@@ -44,21 +42,11 @@ import {BranchBreakdown} from "@/components/reports/branch.breakdown.tsx";
 import {getRowBranchId} from "@/api/reports/shared/branch-scope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
 
-const faIcon = (icon: IconDefinition) =>
-  ({className}: {className?: string}) => <FontAwesomeIcon icon={icon} className={className} />;
-
-const Package = faIcon(faBox);
-const Tag = faIcon(faTag);
-const TableIcon = faIcon(faTable);
-const UserCheck = faIcon(faUserCheck);
-const Truck = faIcon(faTruck);
-const Clock = faIcon(faClock);
-const DollarSign = faIcon(faDollarSign);
-const TrendingUp = faIcon(faArrowTrendUp);
-const ArrowLeftRight = faIcon(faArrowRightArrowLeft);
-const Trash2 = faIcon(faTrash);
-const Hash = faIcon(faHashtag);
-const ShoppingCart = faIcon(faCartShopping);
+const TableIcon = Table;
+const DollarSign = CurrencyDollar;
+const TrendingUp = TrendUp;
+const ArrowLeftRight = ArrowsLeftRight;
+const Trash2 = Trash;
 
 
 // ==================== Types ====================
@@ -187,7 +175,7 @@ const SalesLineChart = ({
   ], [data]);
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Sales Trend</h2>
@@ -283,7 +271,7 @@ const OrdersPerHourChart = ({
   ], [data]);
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Orders Per Hour</h2>
@@ -382,7 +370,7 @@ const DayPartsWidget = ({dayParts}: {dayParts: {label: string; orders: number; r
   );
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-warning-100">
           <Clock className="w-5 h-5 text-warning-600" />
@@ -459,7 +447,7 @@ const DayPartsWidget = ({dayParts}: {dayParts: {label: string; orders: number; r
 const CategoryPieWidget = ({categories}: {categories: CategorySales[]}) => {
   const { t } = useTranslation('reports');
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-success-100">
           <Tag className="w-5 h-5 text-success-600" />
@@ -549,7 +537,7 @@ const BreakdownTabsWidget = ({
   }));
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className={`p-3 rounded-full ${colorClass.bg}`}>
@@ -646,7 +634,7 @@ const BreakdownTabsWidget = ({
 const PeriodComparisonSection = ({periodSales}: {periodSales: PeriodSalesItem[]}) => {
   const { t } = useTranslation('reports');
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-info-100">
           <TrendingUp className="w-5 h-5 text-info-600" />
@@ -701,7 +689,7 @@ const ActivitySection = () => {
   }, []);
 
   return (
-    <div className="bg-surface-elevated p-5 shadow-xl xl:col-span-1 rounded-lg border border-border">
+    <div className="card xl:col-span-1">
       <h3 className="text-lg font-semibold text-foreground">{t('labels.latestActivity')}</h3>
       <p className="text-xs text-muted mb-3">Top 100 records from tracking</p>
       <div className="max-h-[420px] overflow-y-auto rounded-md border border-border bg-surface-elevated">
@@ -925,11 +913,11 @@ const DeliverySection = ({orders}: {orders: Order[]}) => {
   };
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border col-span-2">
+    <div className="card col-span-2">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-3 rounded-full bg-primary-100">
-            <Truck className="w-5 h-5 text-primary-600" />
+            <Truck className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-foreground">Delivery Orders</h2>
@@ -1048,7 +1036,7 @@ const UserSessionsWidget = () => {
   }, []);
 
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-3 rounded-full bg-info-100">
@@ -1102,7 +1090,7 @@ const UserSessionsWidget = () => {
                   </span>
                 </td>
                 <td className="py-3 px-3 text-sm text-muted">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-700">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary">
                     {session.shift}
                   </span>
                 </td>
@@ -1147,7 +1135,7 @@ const UserSessionsWidget = () => {
 const LatestOrdersTable = ({orders}: {orders: Order[]}) => {
   const { t } = useTranslation('reports');
   return (
-    <div className="bg-surface-elevated p-5 rounded-lg shadow-xl border">
+    <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-surface">
           <Clock className="w-5 h-5 text-muted" />
@@ -1694,8 +1682,8 @@ const SalesDashboardBody = ({
   return (
       <div className="space-y-5">
         {/* KPI Metrics Grid - Matching clock.tsx style */}
-        <div className="rounded-lg shadow-xl border">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 p-5">
+        <div className="card">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
             <KPIMetricWidget
               title={t('labels.grossSale')}
               value={withCurrency(kpis.grossSale)}
@@ -1713,8 +1701,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title="Total Revenue"
@@ -1733,8 +1721,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t('reports.tax')}
@@ -1773,8 +1761,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title="Total Order"
@@ -1843,8 +1831,8 @@ const SalesDashboardBody = ({
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
-              textColor="text-primary-900"
-              labelColor="text-primary-700"
+              textColor="text-primary"
+              labelColor="text-primary"
             />
             <KPIMetricWidget
               title={t('reports.coupon')}
@@ -1895,7 +1883,7 @@ const SalesDashboardBody = ({
             subtitle="Exclude deleted/refunded/suspended items"
             rows={topItemsBreakdown}
             icon={Package}
-            colorClass={{bg: 'bg-primary-100', text: 'text-primary-600'}}
+            colorClass={{bg: 'bg-primary-100', text: 'text-primary'}}
             countLabel="Quantity"
           />
           <DayPartsWidget dayParts={dayParts} />
@@ -1928,7 +1916,7 @@ const SalesDashboardBody = ({
             subtitle="By total revenue"
             rows={orderTypesBreakdown}
             icon={Package}
-            colorClass={{bg: 'bg-primary-100', text: 'text-primary-600'}}
+            colorClass={{bg: 'bg-primary-100', text: 'text-primary'}}
             countLabel="Orders"
           />
           <BreakdownTabsWidget

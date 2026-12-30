@@ -95,7 +95,10 @@
     "exactCardAmount": "Added exact amount for card based payment",
     "alreadyClosed": "This order is already closed.",
     "notOwner": "This order is being handled by another terminal.",
-    "notOrderUser": "This open order belongs to another user"
+    "notOrderUser": "This open order belongs to another user",
+    "pointsNeedCustomer": "Attach a customer before redeeming points",
+    "pointsInsufficient": "This customer does not have enough points",
+    "pointsMin": "Redeem at least {{count}} points"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remote)",

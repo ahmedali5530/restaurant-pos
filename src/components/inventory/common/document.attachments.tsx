@@ -1,8 +1,7 @@
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faDownload, faFile} from "@fortawesome/free-solid-svg-icons";
 import {Button} from "@/components/common/input/button.tsx";
 import {downloadArrayBuffer} from "@/utils/files.ts";
+import { DownloadSimple, File as FileIcon } from "@phosphor-icons/react";
 
 type DocFile = {
   id?: string;
@@ -24,10 +23,10 @@ export const InventoryDocumentAttachments = ({
   const list = documents ?? [];
 
   return (
-    <div className="bg-surface-elevated rounded-xl shadow border border-border p-4">
+    <div className="card">
       <div className="flex items-center justify-between mb-3">
         <div className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <FontAwesomeIcon icon={faFile} />
+          <FileIcon />
           <span>{t("upload.attachDocuments")}</span>
         </div>
       </div>
@@ -39,8 +38,8 @@ export const InventoryDocumentAttachments = ({
               className="flex items-center justify-between px-3 py-2 rounded-lg border border-border bg-surface"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <div className="h-8 w-8 rounded-md bg-primary/10 text-primary-600 flex items-center justify-center">
-                  <FontAwesomeIcon icon={faFile} />
+                <div className="h-8 w-8 rounded-md bg-primary/10 text-primary flex items-center justify-center">
+                  <FileIcon />
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="text-sm font-medium text-foreground truncate">
@@ -61,7 +60,7 @@ export const InventoryDocumentAttachments = ({
                     )
                   }
                 >
-                  <FontAwesomeIcon icon={faDownload} className="mr-1" />
+                  <DownloadSimple className="mr-1" />
                   Download
                 </Button>
               )}

@@ -232,7 +232,7 @@ const resolveDishCandidates = async (
       const rows = unwrapQueryResult<Dish>(
         await db.query(
           `SELECT id, name, number, price, cost FROM ${Tables.dishes}
-           WHERE id = $id AND deleted_at = NONE
+           WHERE id = $id
            LIMIT 1`,
           {id: toQueryRecordId(id, Tables.dishes)},
         ),
@@ -250,7 +250,7 @@ const resolveDishCandidates = async (
     const rows = unwrapQueryResult<Dish>(
       await db.query(
         `SELECT id, name, number, price, cost FROM ${Tables.dishes}
-         WHERE deleted_at = NONE AND number = $number
+         WHERE number = $number
          ORDER BY name ASC
          LIMIT $limit`,
         {number, limit},
@@ -269,7 +269,6 @@ const resolveDishCandidates = async (
   const rows = unwrapQueryResult<Dish>(
     await db.query(
       `SELECT id, name, number, price, cost FROM ${Tables.dishes}
-       WHERE deleted_at = NONE
        ORDER BY name ASC
        LIMIT 500`,
     ),
@@ -325,8 +324,7 @@ const DISH_SCAN_LIMIT = 2000;
 const loadCategoryNameById = async (db: DbClient): Promise<CategoryNameById> => {
   const rows = unwrapQueryResult<{id?: unknown; name?: string}>(
     await db.query(
-      `SELECT id, name FROM ${Tables.categories}
-       WHERE deleted_at = NONE`,
+      `SELECT id, name FROM ${Tables.categories}`,
     ),
   );
   const map: CategoryNameById = new Map();
@@ -348,7 +346,6 @@ const loadActiveDishesWithCategories = async (db: DbClient): Promise<Dish[]> =>
       // Include `categories` in SELECT so FETCH can hydrate links (Surreal often
       // leaves bare record ids when the field is omitted from the projection).
       `SELECT id, name, number, price, cost, categories FROM ${Tables.dishes}
-       WHERE deleted_at = NONE
        ORDER BY name ASC
        LIMIT ${DISH_SCAN_LIMIT}
        FETCH categories`,
@@ -414,9 +411,6 @@ export const listDishRecipes = async (
       return null;
     }
     if (typeof menuItem === "object") {
-      if (menuItem.deleted_at) {
-        return null;
-      }
       const dishId = recordToString(menuItem.id);
       if (!dishId) {
         return null;

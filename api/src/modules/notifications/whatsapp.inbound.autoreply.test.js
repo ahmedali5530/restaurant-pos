@@ -1,0 +1,344 @@
+'use strict';
+
+/**
+ * Unit tests for WhatsApp inbound auto-reply rules and send/store hook.
+ *
+ *   bun test src/modules/notifications/whatsapp.inbound.autoreply.test.js
+ */
+
+process.env.SURREAL_USER = process.env.SURREAL_USER || 'test-user';
+process.env.SURREAL_PASS = process.env.SURREAL_PASS || 'test-pass';
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const {
+  WHATSAPP_TEXT_LIMIT,
+  GREETING_PROMPT,
+  capWhatsappText,
+  commandOf,
+  formatMenuCatalog,
+  chooseAutoReply,
+  createReplyRateLimiter,
+  isFirstCustomerMessage,
+  maybeAutoReply,
+  maybeAutoReplySafe,
+} = require('./whatsapp.inbound.autoreply');
+const { receiveInboundText } = require('./whatsapp.inbound.receive');
+
+function enabledConfig(extra = {}) {
+  return {
+    configured: true,
+    provider: 'web',
+    from: '15550000',
+    inboundEnabled: true,
+    greetingText: 'Welcome to the cafe.',
+    hoursText: 'Open 9am to 9pm.',
+    helpText: 'Ask a member of staff if you need more.',
+    ...extra,
+  };
+}
+
+test('first MENU message can return the catalog instead of only a greeting', () => {
+  const chosen = chooseAutoReply({
+    body: 'MENU',
+    firstMessage: true,
+    config: enabledConfig(),
+    catalogText: 'Menu\nSoup — 5',
+  });
+  assert.equal(chosen.kind, 'menu');
+  assert.match(chosen.text, /Soup/);
+});
+
+test('first hello still greets the customer', () => {
+  const chosen = chooseAutoReply({
+    body: 'hello',
+    firstMessage: true,
+    config: enabledConfig(),
+  });
+  assert.equal(chosen.kind, 'greeting');
+  assert.match(chosen.text, /Welcome to the cafe/);
+  assert.match(chosen.text, new RegExp(GREETING_PROMPT));
+});
+
+test('later MENU HOURS HELP and unknown text follow first-match rules', () => {
+  const config = enabledConfig();
+  assert.equal(chooseAutoReply({ body: 'menu', firstMessage: false, config, catalogText: 'Menu\nTea — 2' }).kind, 'menu');
+  assert.equal(chooseAutoReply({ body: 'HOURS', firstMessage: false, config }).text, 'Open 9am to 9pm.');
+  assert.equal(chooseAutoReply({ body: 'help', firstMessage: false, config }).text, 'Ask a member of staff if you need more.');
+  assert.equal(chooseAutoReply({ body: 'table for two', firstMessage: false, config }).kind, 'help');
+});
+
+test('command matching ignores case, slash, and trailing punctuation', () => {
+  assert.equal(commandOf(' MENU! '), 'menu');
+  assert.equal(commandOf('/hours'), 'hours');
+  assert.equal(commandOf('Help?'), 'help');
+  assert.equal(commandOf('menu please'), '');
+  assert.equal(commandOf('POINTS'), 'points');
+  assert.equal(commandOf('reservation'), 'reserve');
+});
+
+test('POINTS and RESERVE skip the greeting so the command can run', () => {
+  const config = enabledConfig();
+  assert.equal(chooseAutoReply({ body: 'POINTS', firstMessage: true, config }).kind, 'points');
+  assert.equal(chooseAutoReply({ body: 'RESERVE', firstMessage: false, config }).kind, 'reserve');
+});
+
+test('catalog text uses active items and visible categories and stays compact', () => {
+  const text = formatMenuCatalog(
+    [
+      { name: 'Soup', price: 5, available: true, categories: [{ id: 'category:starters', name: 'Starters' }] },
+      { name: 'Sold out pie', price: 8, available: false, categories: [{ id: 'category:starters', name: 'Starters' }] },
+      { name: 'Hidden special', price: 9, available: true, categories: [{ id: 'category:secret', name: 'Secret', show_in_menu: false }] },
+      { name: 'Tea', price: 2.5, available: true, categories: [] },
+    ],
+    [
+      { id: 'category:starters', name: 'Starters', priority: 1 },
+      { id: 'category:secret', name: 'Secret', show_in_menu: false },
+    ],
+  );
+  assert.match(text, /^Menu\nStarters\nSoup — 5/);
+  assert.match(text, /small Chicken Fajita/);
+  assert.match(text, /Tea — 2.50/);
+  assert.equal(text.includes('Sold out pie'), false);
+  assert.equal(text.includes('Hidden special'), false);
+});
+
+test('caps replies to the WhatsApp text limit', () => {
+  const long = `Menu\n${'Item — 1\n'.repeat(400)}`;
+  const capped = capWhatsappText(long);
+  assert.ok(capped.length <= WHATSAPP_TEXT_LIMIT);
+  assert.ok(capped.endsWith('…'));
+});
+
+test('first customer message is the only inbound row', () => {
+  assert.equal(isFirstCustomerMessage([{ direction: 'in' }]), true);
+  assert.equal(isFirstCustomerMessage([{ direction: 'in' }, { direction: 'out' }]), true);
+  assert.equal(isFirstCustomerMessage([{ direction: 'in' }, { direction: 'out' }, { direction: 'in' }]), false);
+});
+
+test('rate limiter blocks a flood from the same phone', () => {
+  const limiter = createReplyRateLimiter({ windowMs: 60_000, maxPerWindow: 3, minIntervalMs: 0 });
+  assert.equal(limiter.allow('15551212', 1_000), true);
+  assert.equal(limiter.allow('15551212', 1_100), true);
+  assert.equal(limiter.allow('15551212', 1_200), true);
+  assert.equal(limiter.allow('15551212', 1_300), false);
+  assert.equal(limiter.allow('15559999', 1_300), true);
+});
+
+test('does not reply when inbound auto-reply is disabled', async () => {
+  let sent = false;
+  const reply = await maybeAutoReply(
+    { stored: true, phone: '15551212', body: 'MENU', conversation: { id: 'whatsapp_conversation:c1' } },
+    {
+      config: enabledConfig({ inboundEnabled: false }),
+      sendWhatsapp: async () => {
+        sent = true;
+        return { sid: 'out.1' };
+      },
+      recordOutboundMessage: async () => {
+        throw new Error('should not record');
+      },
+    },
+  );
+  assert.equal(reply.replied, false);
+  assert.equal(reply.reason, 'disabled');
+  assert.equal(sent, false);
+});
+
+test('does not reply to duplicates or outbound echoes', async () => {
+  const duplicate = await maybeAutoReply(
+    { stored: false, duplicate: true, phone: '15551212', body: 'MENU' },
+    { config: enabledConfig() },
+  );
+  assert.equal(duplicate.reason, 'duplicate');
+
+  let sent = false;
+  const echo = await maybeAutoReply(
+    { stored: true, phone: '15550000', body: 'thanks', conversation: { id: 'whatsapp_conversation:c1' } },
+    {
+      config: enabledConfig(),
+      sendWhatsapp: async () => {
+        sent = true;
+        return { sid: 'out.echo' };
+      },
+    },
+  );
+  assert.equal(echo.reason, 'echo');
+  assert.equal(sent, false);
+});
+
+test('does not reply when the chat is blocked or taken by staff', async () => {
+  let sent = false;
+  const blocked = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'MENU',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212', blocked: true },
+    },
+    {
+      config: enabledConfig(),
+      sendWhatsapp: async () => {
+        sent = true;
+        return { sid: 'out.blocked' };
+      },
+    },
+  );
+  assert.equal(blocked.replied, false);
+  assert.equal(blocked.reason, 'blocked');
+
+  const taken = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'MENU',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212', agent_taken: true },
+    },
+    {
+      config: enabledConfig(),
+      sendWhatsapp: async () => {
+        sent = true;
+        return { sid: 'out.taken' };
+      },
+    },
+  );
+  assert.equal(taken.replied, false);
+  assert.equal(taken.reason, 'agent_taken');
+  assert.equal(sent, false);
+});
+
+test('sends through sendWhatsapp and records the outbound reply', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  const recorded = [];
+  const reply = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'HOURS',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'HOURS' },
+    },
+    {
+      config: enabledConfig(),
+      rateLimiter: limiter,
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: 'HOURS' },
+      ],
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.out.hours' };
+      },
+      recordOutboundMessage: async (input) => {
+        recorded.push(input);
+        return { duplicate: false };
+      },
+    },
+  );
+  assert.equal(reply.replied, true);
+  assert.equal(reply.kind, 'hours');
+  assert.deepEqual(sends, [{ to: '15551212', body: 'Open 9am to 9pm.' }]);
+  assert.equal(recorded[0].providerMessageId, 'wamid.out.hours');
+  assert.equal(recorded[0].body, 'Open 9am to 9pm.');
+});
+
+test('sends a retry reply when confirm handling throws', async () => {
+  const sends = [];
+  const reply = await maybeAutoReplySafe(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'confirm',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+    },
+    {
+      config: enabledConfig(),
+      rateLimiter: createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 }),
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: 'confirm' },
+      ],
+      handleOrderMessage: async () => {
+        throw new Error('order_item coerce');
+      },
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.retry' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+    },
+  );
+  assert.equal(reply.replied, true);
+  assert.equal(reply.kind, 'error');
+  assert.match(reply.body, /CONFIRM to try again/);
+  assert.deepEqual(sends, [{ to: '15551212', body: reply.body }]);
+});
+
+test('receiveInboundText replies only after a newly stored message', async () => {
+  const replies = [];
+  const stored = await receiveInboundText(
+    { provider: 'web', from: '15551212', body: 'hello', id: 'wamid.hello' },
+    {
+      getChannelTransportConfig: async () => enabledConfig(),
+      findMessageByProviderId: async () => null,
+      recordInboundMessage: async () => ({
+        duplicate: false,
+        conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+        message: { id: 'whatsapp_message:m1', body: 'hello', direction: 'in' },
+      }),
+      maybeAutoReply: async (result) => {
+        replies.push(result);
+        return { replied: true, kind: 'greeting' };
+      },
+    },
+  );
+  assert.equal(stored.stored, true);
+  assert.equal(stored.config, undefined);
+  assert.equal(replies.length, 1);
+  assert.equal(replies[0].stored, true);
+
+  const skipped = await receiveInboundText(
+    { provider: 'web', from: '15551212', body: 'hello', id: 'wamid.hello' },
+    {
+      getChannelTransportConfig: async () => enabledConfig(),
+      findMessageByProviderId: async () => ({ id: 'whatsapp_message:m1' }),
+      recordInboundMessage: async () => {
+        throw new Error('should not store');
+      },
+      maybeAutoReply: async () => {
+        throw new Error('should not reply to a duplicate');
+      },
+    },
+  );
+  assert.equal(skipped.stored, false);
+  assert.equal(skipped.reason, 'duplicate');
+});
+
+test('stores the inbound message and skips the reply when auto-reply is off', async () => {
+  let stored = false;
+  const result = await receiveInboundText(
+    { provider: 'web', from: '15551212', body: 'MENU', id: 'wamid.off' },
+    {
+      getChannelTransportConfig: async () => enabledConfig({ inboundEnabled: false }),
+      findMessageByProviderId: async () => null,
+      recordInboundMessage: async () => {
+        stored = true;
+        return {
+          duplicate: false,
+          conversation: { id: 'whatsapp_conversation:c2', phone: '15551212' },
+          message: { direction: 'in', body: 'MENU' },
+        };
+      },
+      sendWhatsapp: async () => {
+        throw new Error('should not send');
+      },
+    },
+  );
+  assert.equal(stored, true);
+  assert.equal(result.stored, true);
+  assert.equal(result.reply.replied, false);
+  assert.equal(result.reply.reason, 'disabled');
+});

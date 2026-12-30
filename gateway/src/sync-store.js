@@ -105,6 +105,13 @@ const RECORD_LINK_FIELDS = {
   },
   customer: {
     addresses: ['customer_address'],
+    groups: ['customer_group'],
+  },
+  loyalty_transaction: {
+    customer: 'customer',
+    order: 'order',
+    payment: 'order_payment',
+    created_by: 'user',
   },
   floor_table: {
     floor: 'floor',

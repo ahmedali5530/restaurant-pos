@@ -387,5 +387,36 @@
     "larger": "Larger",
     "reset": "100%",
     "current": "{{percent}}%"
+  },
+  "catalogRefresh": {
+    "title": "Catalog update available",
+    "message": "A catalog update is available for this terminal. Update now, or later. Open checks stay on this terminal.",
+    "now": "Update now",
+    "later": "Later",
+    "available": "Catalog update available"
+  },
+  "inbox": {
+    "open": "Notifications",
+    "title": "Inbox",
+    "markRead": "Mark read",
+    "markAllRead": "Mark all read",
+    "archive": "Archive",
+    "archiveRead": "Archive read",
+    "empty": "No notifications",
+    "emptyGroup": "No notifications in this group",
+    "groups": {
+      "all": "All",
+      "security": "Security",
+      "rule": "Rules",
+      "system": "System",
+      "manual": "Manual"
+    },
+    "writeDenied": "You do not have permission to confirm this change",
+    "writeBlocked": "This proposal has errors and cannot be applied",
+    "writeCancelled": "Proposal discarded",
+    "writeLoading": "Loading proposal…",
+    "writeCancel": "Cancel",
+    "userRequired": "Sign in to confirm this change",
+    "writeFailed": "This proposal could not be applied"
   }
 }

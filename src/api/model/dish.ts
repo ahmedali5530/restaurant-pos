@@ -32,6 +32,8 @@ export interface Dish extends ID, Name, Priority {
   price: number
   photo?: ArrayBuffer
   dish_photo?: Document
+  color?: string | null
+  background?: string | null
   modifier_groups?: DishModifierGroup[]
   items?: MenuItemRecipe[]
   allow_service_charges?: boolean

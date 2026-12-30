@@ -15,8 +15,6 @@ import {Checkbox} from "@/components/common/input/checkbox.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {Recipe} from "@/api/model/recipe.ts";
 import {InventoryItem} from "@/api/model/inventory_item.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -34,6 +32,7 @@ import {
   QuantityUomFields,
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 type SelectOption = {label: string; value: string} | null;
 
@@ -326,7 +325,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
             />
           </div>
           <div>
-            <label className="text-sm">{t("production.costAllocation")}</label>
+            <label className="form-label">{t("production.costAllocation")}</label>
             <Controller
               control={control}
               name="costAllocation"
@@ -408,7 +407,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
                   onClick={() => removeItem(index)}
                   disabled={itemFields.length <= 1}
                 >
-                  <FontAwesomeIcon icon={faTrash} />
+                  <Trash />
                 </IconTooltipButton>
               </div>
             </div>
@@ -416,7 +415,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() => appendItem({item: null, quantity: 1, entered_uom: ""})}
           >
             {t("production.addInput")}
@@ -462,7 +461,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
                 />
               </div>
               <div className="col-span-2">
-                <label className="text-sm">{t("production.disposition")}</label>
+                <label className="form-label">{t("production.disposition")}</label>
                 <Controller
                   control={control}
                   name={`outputs.${index}.disposition`}
@@ -504,7 +503,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
                   onClick={() => removeOutput(index)}
                   disabled={outputFields.length <= 1}
                 >
-                  <FontAwesomeIcon icon={faTrash} />
+                  <Trash />
                 </IconTooltipButton>
               </div>
             </div>
@@ -512,7 +511,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() =>
               appendOutput({
                 item: null,

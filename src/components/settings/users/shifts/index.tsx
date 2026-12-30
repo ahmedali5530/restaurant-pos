@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Tables } from "@/api/db/tables.ts";
 import { Shift } from "@/api/model/shift.ts";
@@ -16,6 +14,7 @@ import {useTranslation} from 'react-i18next';
 import {executeSettingsDelete} from "@/lib/settings-delete.service.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminShifts = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -54,7 +53,7 @@ export const AdminShifts = () => {
                 description: getAccessRuleChildLabel('admin.shifts.update'),
               });
             }}
-          ><FontAwesomeIcon icon={faPencil} /></IconTooltipButton>
+          ><PencilSimple /></IconTooltipButton>
           <div className="separator"></div>
           <DeleteConfirm
             message={t('delete.shift', { name: info.row.original.name })}
@@ -73,6 +72,7 @@ export const AdminShifts = () => {
       db,
       id,
       entityLabel: t('entities.shift'),
+      forceDeactivate: true,
       usageChecks: [
         {
           query: `SELECT count() AS count FROM ${Tables.users} WHERE user_shift = $idRecord GROUP ALL`
@@ -102,7 +102,7 @@ export const AdminShifts = () => {
                 description: getAccessRuleChildLabel('admin.shifts.create'),
               });
             }}
-            icon={faPlus}
+            icon={Plus}
             data-testid="admin-add-shifts"
           >
             Shift

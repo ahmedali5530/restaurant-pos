@@ -122,11 +122,28 @@ async function logPermissionDenied(req, status, error) {
   });
 }
 
+function parseBearerHeader(header) {
+  const value = String(header || '');
+  if (value.length < 8) return null;
+  if (value.slice(0, 6).toLowerCase() !== 'bearer') return null;
+  let i = 6;
+  const first = value.charCodeAt(i);
+  if (first !== 32 && first !== 9) return null;
+  while (i < value.length) {
+    const code = value.charCodeAt(i);
+    if (code !== 32 && code !== 9) break;
+    i += 1;
+  }
+  const token = value.slice(i).trim();
+  return token || null;
+}
+
 function extractBearer(req) {
   const header = req.get?.('authorization') || req.headers?.authorization || '';
-  const match = String(header).match(/^Bearer\s+(.+)$/i);
-  if (match) return match[1].trim();
-  if (req.query?.token) return String(req.query.token);
+  const bearer = parseBearerHeader(header);
+  if (bearer) return bearer;
+  const queryToken = req.query?.token;
+  if (typeof queryToken === 'string' && queryToken) return queryToken;
   return null;
 }
 

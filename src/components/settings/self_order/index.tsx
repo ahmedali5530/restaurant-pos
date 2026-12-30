@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "react-qr-code";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowsRotate, faCopy, faPrint, faUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { Button } from "@/components/common/input/button.tsx";
 import { Input } from "@/components/common/input/input.tsx";
 import { Switch } from "@/components/common/input/switch.tsx";
@@ -24,6 +22,7 @@ import {
   selfOrderLink,
 } from "@/lib/self-order.service.ts";
 import { formatFloorTableLabel } from "@/api/reports/shared/records.ts";
+import { ArrowSquareOut, ArrowsClockwise, Copy, Printer, Table } from "@phosphor-icons/react";
 
 type Option = { label: string; value: string };
 
@@ -104,7 +103,7 @@ export const AdminSelfOrder = () => {
 
   if (loadError) {
     return (
-      <div className="p-5">
+      <div>
         <p className="text-danger">
           {t("qrOrdering.loadError", { defaultValue: "Could not load QR ordering: {{error}}", error: loadError })}
         </p>
@@ -114,7 +113,7 @@ export const AdminSelfOrder = () => {
       </div>
     );
   }
-  if (!config || !draft) return <div className="p-5">{t("qrOrdering.loading", { defaultValue: "Loading…" })}</div>;
+  if (!config || !draft) return <div>{t("qrOrdering.loading", { defaultValue: "Loading…" })}</div>;
 
   const set = <K extends keyof SelfOrderSettings>(key: K, value: SelfOrderSettings[K]) =>
     setDraft((prev) => (prev ? { ...prev, [key]: value } : prev));
@@ -212,8 +211,8 @@ export const AdminSelfOrder = () => {
   const selectedTables = (config.tables ?? []).filter((t) => selected.has(t.id));
 
   return (
-    <div className="flex flex-col gap-6 p-5" data-testid="admin-qr-ordering">
-      <section className="flex flex-col gap-4 rounded-2xl border border-border p-5">
+    <div className="flex flex-col gap-6" data-testid="admin-qr-ordering">
+      <section className="card flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold">{t("qrOrdering.title", { defaultValue: "QR table ordering" })}</h2>
@@ -235,7 +234,7 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.orderType", { defaultValue: "Order type for QR orders" })}</label>
+            <label className="form-label">{t("qrOrdering.orderType", { defaultValue: "Order type for QR orders" })}</label>
             <ReactSelect
               value={config.orderTypes.map(toOption).find((o) => o.value === draft.orderTypeId) ?? null}
               options={config.orderTypes.map(toOption)}
@@ -243,7 +242,7 @@ export const AdminSelfOrder = () => {
             />
           </div>
           <div>
-            <label className="mb-1 block">{t("qrOrdering.orderTax", { defaultValue: "Tax added to items without their own tax (optional)" })}</label>
+            <label className="form-label">{t("qrOrdering.orderTax", { defaultValue: "Tax added to items without their own tax (optional)" })}</label>
             <ReactSelect
               isClearable
               value={config.taxes.map((tax) => ({ label: `${tax.name} ${tax.rate}%`, value: tax.id })).find((o) => o.value === draft.orderTaxId) ?? null}
@@ -253,7 +252,7 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.paymentMethods", { defaultValue: "Payment methods" })}</label>
+            <label className="form-label">{t("qrOrdering.paymentMethods", { defaultValue: "Payment methods" })}</label>
             <ReactSelect
               isMulti
               value={paymentTypeOptions.filter((o) => selectedPaymentKeys.has(paymentTypeKey(o.value)))}
@@ -275,7 +274,7 @@ export const AdminSelfOrder = () => {
           </div>
 
           <div>
-            <label className="mb-1 block">{t("qrOrdering.hiddenCategories", { defaultValue: "Categories hidden from customers" })}</label>
+            <label className="form-label">{t("qrOrdering.hiddenCategories", { defaultValue: "Categories hidden from customers" })}</label>
             <ReactSelect
               isMulti
               value={config.categories.map(toOption).filter((o) => hiddenIds.includes(o.value))}
@@ -284,7 +283,7 @@ export const AdminSelfOrder = () => {
             />
           </div>
 
-          <div className="lg:col-span-2 rounded-xl border border-warning p-4">
+          <div className="card-nested lg:col-span-2 border-warning">
             <div>
               <Switch checked={draft.testMode} onChange={(e) => set("testMode", e.target.checked)}>
                 {t("qrOrdering.testMode", { defaultValue: "Test payments — lets you try the whole flow without charging a card. Turn this off before real customers use it." })}
@@ -292,7 +291,7 @@ export const AdminSelfOrder = () => {
             </div>
             {draft.testMode && (
               <div className="mt-3 max-w-md">
-                <label className="mb-1 block text-sm">{t("qrOrdering.testPaymentType", { defaultValue: "Record test payments as" })}</label>
+                <label className="form-label">{t("qrOrdering.testPaymentType", { defaultValue: "Record test payments as" })}</label>
                 <ReactSelect
                   value={config.paymentTypes.map(toOption).find((o) => o.value === draft.testPaymentTypeId) ?? null}
                   options={config.paymentTypes.map(toOption)}
@@ -315,7 +314,7 @@ export const AdminSelfOrder = () => {
             )}
           </div>
 
-          <div className="lg:col-span-2 rounded-xl border border-border p-4">
+          <div className="card-nested lg:col-span-2">
             <label className="mb-1 block font-semibold">{t("qrOrdering.themeTitle", { defaultValue: "Customer page theme" })}</label>
             <p className="mb-3 text-sm text-muted">
               {t("qrOrdering.themeDescription", { defaultValue: "Colors for the QR ordering page. Light/dark can follow each customer’s phone." })}
@@ -347,7 +346,7 @@ export const AdminSelfOrder = () => {
               })}
             </div>
             <div className="mt-4">
-              <label className="mb-1 block text-sm">{t("qrOrdering.themeMode", { defaultValue: "Appearance" })}</label>
+              <label className="form-label">{t("qrOrdering.themeMode", { defaultValue: "Appearance" })}</label>
               <div className="inline-flex overflow-hidden rounded-full border border-border">
                 {(["light", "dark", "system"] as const).map((mode) => {
                   const active = (draft.themeMode ?? "system") === mode;
@@ -369,7 +368,7 @@ export const AdminSelfOrder = () => {
             </div>
 
             {draft.themeBrand === "custom" && (
-              <div className="mt-4 rounded-xl border border-border bg-surface p-4">
+              <div className="card-nested mt-4 bg-surface">
                 <p className="mb-3 text-sm text-muted">{t("settings:theme.customDescription")}</p>
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
@@ -424,7 +423,7 @@ export const AdminSelfOrder = () => {
       </section>
 
       {config.paidAwaitingPos.length > 0 && (
-        <section className="rounded-2xl border border-danger p-5">
+        <section className="card border border-danger">
           <h3 className="font-bold text-danger">{t("qrOrdering.paidAwaitingPos", { defaultValue: "Paid QR orders that did not reach the POS" })}</h3>
           <ul className="mt-2 flex flex-col gap-2">
             {config.paidAwaitingPos.map((row) => (
@@ -452,7 +451,7 @@ export const AdminSelfOrder = () => {
         </section>
       )}
 
-      <section className="flex flex-col gap-4">
+      <section className="card flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-bold">{t("qrOrdering.tableCodes", { defaultValue: "Table QR codes ({{count}})", count: config.tables.length })}</h3>
           <div className="flex flex-wrap gap-2">
@@ -466,7 +465,7 @@ export const AdminSelfOrder = () => {
             </Button>
             <Button
               variant="primary"
-              icon={faPrint}
+              icon={Printer}
               disabled={selectedTables.length === 0}
               onClick={() => printCodes(selectedTables)}
             >
@@ -511,10 +510,10 @@ export const AdminSelfOrder = () => {
                       <QRCode value={link} size={148} />
                     </div>
                     <div className="flex gap-2">
-                      <Button size="sm" variant="secondary" icon={faCopy} onClick={() => void navigator.clipboard?.writeText(link).then(() => toast.success(t("qrOrdering.linkCopied", { defaultValue: "Link copied" })), () => toast.error(t("qrOrdering.copyFailed", { defaultValue: "Could not copy the link" })))}>
+                      <Button size="sm" variant="secondary" icon={Copy} onClick={() => void navigator.clipboard?.writeText(link).then(() => toast.success(t("qrOrdering.linkCopied", { defaultValue: "Link copied" })), () => toast.error(t("qrOrdering.copyFailed", { defaultValue: "Could not copy the link" })))}>
                         {t("qrOrdering.copyLink", { defaultValue: "Copy link" })}
                       </Button>
-                      <Button size="sm" variant="secondary" icon={faUpRightFromSquare} onClick={() => window.open(link, "_blank", "noopener,noreferrer")}>
+                      <Button size="sm" variant="secondary" icon={ArrowSquareOut} onClick={() => window.open(link, "_blank", "noopener,noreferrer")}>
                         {t("qrOrdering.open", { defaultValue: "Open" })}
                       </Button>
                       <DeleteConfirm
@@ -523,7 +522,7 @@ export const AdminSelfOrder = () => {
                         onConfirm={() => updateTable(table, { regenerate: true })}
                       >
                         <Button size="sm" variant="secondary" iconButton aria-label={t("qrOrdering.newQr", { defaultValue: "New QR code" })}>
-                          <FontAwesomeIcon icon={faArrowsRotate} />
+                          <ArrowsClockwise />
                         </Button>
                       </DeleteConfirm>
                     </div>

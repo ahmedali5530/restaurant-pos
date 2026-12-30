@@ -2,8 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { useAtom } from 'jotai';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faPencil } from '@fortawesome/free-solid-svg-icons';
 import { useDB } from '@/api/db/db.ts';
 import { Button } from '@/components/common/input/button.tsx';
 import { Input } from '@/components/common/input/input.tsx';
@@ -25,6 +23,8 @@ import {
 import { formatDateTime } from '@/lib/datetime.ts';
 import { getUserModules, moduleMatchCandidates } from '@/lib/access.rules.ts';
 import { appPage } from '@/store/jotai.ts';
+import { PencilSimple, Plus } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const MODULE = 'admin.catalog_publish';
 
@@ -186,7 +186,7 @@ export function CatalogPublishPanel() {
 
   if (!hasAccess) {
     return (
-      <div className="p-6 text-center text-muted" data-testid="catalog-publish-no-access">
+      <div className="text-center text-muted" data-testid="catalog-publish-no-access">
         {t('admin:catalogPublish.noAccess')}
       </div>
     );
@@ -194,15 +194,15 @@ export function CatalogPublishPanel() {
 
   if (loading) {
     return (
-      <div className="p-6 text-center text-muted" data-testid="catalog-publish-loading">
+      <div className="text-center text-muted" data-testid="catalog-publish-loading">
         {t('admin:catalogPublish.loading')}
       </div>
     );
   }
 
   return (
-    <div className="p-4 space-y-8" data-testid="catalog-publish-panel">
-      <section className="space-y-3" data-testid="catalog-publish-branches">
+    <div className="space-y-5" data-testid="catalog-publish-panel">
+      <section className="card space-y-3" data-testid="catalog-publish-branches">
         <h2 className="text-lg font-semibold text-foreground">{t('admin:catalogPublish.branchesTitle')}</h2>
         <p className="text-sm text-muted">{t('admin:catalogPublish.branchesHelp')}</p>
 
@@ -240,7 +240,7 @@ export function CatalogPublishPanel() {
               disabled={savingBranch || !branchClientId.trim()}
               isLoading={savingBranch}
             >
-              <FontAwesomeIcon icon={editingClientId ? faPencil : faPlus} className="mr-2" />
+              <AppIcon icon={editingClientId ? PencilSimple : Plus} className="mr-2" />
               {editingClientId
                 ? t('admin:catalogPublish.updateBranch')
                 : t('admin:catalogPublish.addBranch')}
@@ -282,7 +282,7 @@ export function CatalogPublishPanel() {
                   </td>
                   <td className="px-3 py-2">
                     <Button flat size="sm" onClick={() => startEditBranch(branch)}>
-                      <FontAwesomeIcon icon={faPencil} />
+                      <PencilSimple />
                     </Button>
                   </td>
                 </tr>
@@ -292,7 +292,7 @@ export function CatalogPublishPanel() {
         </div>
       </section>
 
-      <section className="space-y-3" data-testid="catalog-publish-form">
+      <section className="card space-y-3" data-testid="catalog-publish-form">
         <h2 className="text-lg font-semibold text-foreground">{t('admin:catalogPublish.publishTitle')}</h2>
         <p className="text-sm text-muted">{t('admin:catalogPublish.publishHelp')}</p>
 
@@ -396,7 +396,7 @@ export function CatalogPublishPanel() {
         />
       </section>
 
-      <section className="space-y-3" data-testid="catalog-publish-history">
+      <section className="card space-y-3" data-testid="catalog-publish-history">
         <h2 className="text-lg font-semibold text-foreground">{t('admin:catalogPublish.historyTitle')}</h2>
         <div className="overflow-x-auto border border-border rounded">
           <table className="min-w-full text-sm">

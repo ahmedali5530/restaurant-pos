@@ -81,6 +81,8 @@
     "items": "articles",
     "customerInformation": "Informations client",
     "deliveryAddress": "Adresse de livraison",
+    "deliveryOrder": "Commande en livraison",
+    "takeawayOrder": "Commande à emporter",
     "deliveryTiming": "Horaires de livraison",
     "assignedRider": "Livreur affecté",
     "selectRider": "Sélectionner un livreur",

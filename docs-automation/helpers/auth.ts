@@ -377,6 +377,64 @@ export async function clickSidebarNav(page: Page, testId: string): Promise<void>
   await page.getByTestId(testId).click();
 }
 
+/**
+ * Open a section flyout without toggling it closed when it is already showing
+ * the needed child. Child rows keep the old `*-tab-*` test ids.
+ */
+export async function openNavFlyout(
+  page: Page,
+  navTestId: string,
+  childTestId?: string,
+): Promise<void> {
+  await dismissWhatsNewIfPresent(page);
+  const flyout = page.getByTestId('nav-flyout');
+  if (childTestId && await page.getByTestId(childTestId).isVisible().catch(() => false)) {
+    return;
+  }
+  if (await flyout.isVisible().catch(() => false)) {
+    await page.keyboard.press('Escape');
+    await flyout.waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => undefined);
+  }
+  await clickSidebarNav(page, navTestId);
+  await expect(flyout).toBeVisible({ timeout: 15_000 });
+}
+
+async function openSectionPage(
+  page: Page,
+  navTestId: string,
+  pageTestId: string,
+): Promise<void> {
+  const target = page.getByTestId(pageTestId);
+  if (!(await target.isVisible().catch(() => false))) {
+    await clickSidebarNav(page, navTestId);
+  }
+  await expect(target).toBeVisible({ timeout: 45_000 });
+}
+
+async function openSectionChild(
+  page: Page,
+  navTestId: string,
+  basePath: string,
+  tabPrefix: string,
+  tabKey: string,
+  panelTestId: string,
+): Promise<void> {
+  await closeAllModals(page);
+  const tab = page.getByTestId(`${tabPrefix}-${tabKey}`);
+  if (!(await tab.isVisible().catch(() => false))) {
+    await openNavFlyout(page, navTestId, `${tabPrefix}-${tabKey}`);
+  }
+  if (await tab.isVisible().catch(() => false)) {
+    await tab.scrollIntoViewIfNeeded().catch(() => undefined);
+    await tab.click();
+  } else {
+    await page.goto(`${basePath}/${tabKey}`);
+    await applyDocsAppLanguage(page);
+  }
+  await expect(page.getByTestId(panelTestId)).toBeVisible({ timeout: 45_000 });
+  await page.waitForTimeout(800);
+}
+
 export async function openSummaryPage(page: Page): Promise<void> {
   await clickSidebarNav(page, 'nav-summary');
   await expect(page.getByTestId('summary-page')).toBeVisible({ timeout: 45_000 });
@@ -393,8 +451,18 @@ export async function openOrderDisplayPage(page: Page): Promise<void> {
 }
 
 export async function openDeliveryPage(page: Page): Promise<void> {
-  await clickSidebarNav(page, 'nav-delivery');
-  await expect(page.getByTestId('delivery-page')).toBeVisible({ timeout: 45_000 });
+  await openSectionPage(page, 'nav-delivery', 'delivery-page');
+}
+
+export async function openDeliveryTab(page: Page, tabKey: string): Promise<void> {
+  await openSectionChild(
+    page,
+    'nav-delivery',
+    '/delivery',
+    'delivery-tab',
+    tabKey,
+    'delivery-page',
+  );
 }
 
 export async function openClosingPage(page: Page): Promise<void> {
@@ -413,8 +481,7 @@ export async function openTipDistributionPage(page: Page): Promise<void> {
 }
 
 export async function openAdminPage(page: Page): Promise<void> {
-  await clickSidebarNav(page, 'nav-admin');
-  await expect(page.getByTestId('admin-page')).toBeVisible({ timeout: 45_000 });
+  await openSectionPage(page, 'nav-admin', 'admin-page');
 }
 
 /** Open Quick Order (/quick) via sidebar or direct navigation. */
@@ -454,10 +521,14 @@ export async function openAiAssistant(page: Page): Promise<void> {
 }
 
 export async function openAdminTab(page: Page, tabKey: string): Promise<void> {
-  await closeAllModals(page);
-  await page.getByTestId(`admin-tab-${tabKey}`).click();
-  await expect(page.getByTestId(`admin-panel-${tabKey}`)).toBeVisible({ timeout: 45_000 });
-  await page.waitForTimeout(800);
+  await openSectionChild(
+    page,
+    'nav-admin',
+    '/admin',
+    'admin-tab',
+    tabKey,
+    `admin-panel-${tabKey}`,
+  );
 }
 
 const ADMIN_USERS_SUB_TAB_IDS: Record<string, string> = {
@@ -490,49 +561,63 @@ export async function openAdminDiscountsSubTab(page: Page, subTabKey: string): P
 }
 
 export async function openInventoryPage(page: Page): Promise<void> {
-  await clickSidebarNav(page, 'nav-inventory');
-  await expect(page.getByTestId('inventory-page')).toBeVisible({ timeout: 45_000 });
+  await openSectionPage(page, 'nav-inventory', 'inventory-page');
 }
 
 export async function openInventoryTab(page: Page, tabKey: string): Promise<void> {
-  await closeAllModals(page);
-  await page.getByTestId(`inventory-tab-${tabKey}`).click();
-  await expect(page.getByTestId(`inventory-panel-${tabKey}`)).toBeVisible({ timeout: 45_000 });
-  await page.waitForTimeout(800);
+  await openSectionChild(
+    page,
+    'nav-inventory',
+    '/inventory',
+    'inventory-tab',
+    tabKey,
+    `inventory-panel-${tabKey}`,
+  );
 }
 
 export async function openAccountsPage(page: Page): Promise<void> {
-  await clickSidebarNav(page, 'nav-accounts');
-  await expect(page.getByTestId('accounts-page')).toBeVisible({ timeout: 45_000 });
+  await openSectionPage(page, 'nav-accounts', 'accounts-page');
 }
 
 export async function openAccountsTab(page: Page, tabKey: string): Promise<void> {
-  await page.getByTestId(`accounts-tab-${tabKey}`).click();
-  await expect(page.getByTestId(`accounts-panel-${tabKey}`)).toBeVisible({ timeout: 45_000 });
-  await page.waitForTimeout(800);
+  await openSectionChild(
+    page,
+    'nav-accounts',
+    '/accounts',
+    'accounts-tab',
+    tabKey,
+    `accounts-panel-${tabKey}`,
+  );
 }
 
 export async function openHrPage(page: Page): Promise<void> {
-  await clickSidebarNav(page, 'nav-hr');
-  await expect(page.getByTestId('hr-page')).toBeVisible({ timeout: 45_000 });
+  await openSectionPage(page, 'nav-hr', 'hr-page');
 }
 
 export async function openHrTab(page: Page, tabKey: string): Promise<void> {
-  await closeAllModals(page);
-  await page.getByTestId(`hr-tab-${tabKey}`).click();
-  await expect(page.getByTestId(`hr-panel-${tabKey}`)).toBeVisible({ timeout: 45_000 });
-  await page.waitForTimeout(800);
+  await openSectionChild(
+    page,
+    'nav-hr',
+    '/hr',
+    'hr-tab',
+    tabKey,
+    `hr-panel-${tabKey}`,
+  );
 }
 
 export async function openIntegrationsPage(page: Page): Promise<void> {
-  await clickSidebarNav(page, 'nav-integrations');
-  await expect(page.getByTestId('integrations-page')).toBeVisible({ timeout: 45_000 });
+  await openSectionPage(page, 'nav-integrations', 'integrations-page');
 }
 
 export async function openIntegrationsTab(page: Page, tabKey: string): Promise<void> {
-  await page.getByTestId(`integrations-tab-${tabKey}`).click();
-  await expect(page.getByTestId(`integrations-panel-${tabKey}`)).toBeVisible({ timeout: 45_000 });
-  await page.waitForTimeout(800);
+  await openSectionChild(
+    page,
+    'nav-integrations',
+    '/integrations',
+    'integrations-tab',
+    tabKey,
+    `integrations-panel-${tabKey}`,
+  );
 }
 
 /**

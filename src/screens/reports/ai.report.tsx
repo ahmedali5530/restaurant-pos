@@ -237,7 +237,7 @@ export const AiReport = () => {
     >
       <div className="flex flex-col gap-6">
         <div className="print:hidden">
-          <label className="text-sm text-muted w-full block">
+          <label className="form-label">
             {t("filters.prompt")}
             <Textarea
               className="mt-1 min-h-32 w-full"
@@ -319,7 +319,7 @@ export const AiReport = () => {
               </div>
             )}
             {response && (
-              <div className="rounded-lg border border-border bg-surface p-4 text-foreground">
+              <div className="card text-foreground">
                 <AiMarkdown orderRefs={orderRefs}>{response}</AiMarkdown>
               </div>
             )}

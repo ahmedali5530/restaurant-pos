@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { faCircleCheck, faExclamationTriangle, faRotate } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Button } from '@/components/common/input/button.tsx';
 import { useLicense } from '@/providers/license.provider.tsx';
 import { LICENSE } from '@/routes/posr.ts';
 import { isLicenseBlocking, type LicenseStatus } from '@/lib/license.ts';
 import { cn } from '@/lib/utils.ts';
+import { ArrowClockwise, CheckCircle, Warning } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 function formatDate(value?: string | null) {
   if (!value) return '—';
@@ -58,14 +58,14 @@ function AlertBanner({
       : tone === 'warning'
         ? 'border-warning-500 bg-warning-50 text-warning-900 dark:bg-warning-950 dark:text-warning-100'
         : 'border-success-500 bg-success-50 text-success-900 dark:bg-success-950 dark:text-success-100';
-  const icon = tone === 'success' ? faCircleCheck : faExclamationTriangle;
+  const icon = tone === 'success' ? CheckCircle : Warning;
 
   return (
     <div
       role="alert"
       className={cn('mb-4 flex items-start gap-3 rounded-lg border-l-4 px-3 py-3 text-sm', toneClass)}
     >
-      <FontAwesomeIcon icon={icon} className="mt-0.5 shrink-0 text-base" />
+      <AppIcon icon={icon} className="mt-0.5 shrink-0 text-base" />
       <div className="min-w-0">
         <p className="font-semibold">{title}</p>
         {body && <p className="mt-0.5 opacity-90">{body}</p>}
@@ -167,7 +167,7 @@ export function LicenseSettingsCard() {
   return (
     <div
       className={cn(
-        'shadow p-5 rounded-xl bg-surface-elevated',
+        'card',
         (liveAlert?.tone === 'danger' || flash?.tone === 'danger') && 'ring-2 ring-danger-500/70',
         liveAlert?.tone === 'warning' && !flash && 'ring-2 ring-warning-500/60'
       )}
@@ -247,7 +247,7 @@ export function LicenseSettingsCard() {
         <Button
           type="button"
           variant="primary"
-          icon={faRotate}
+          icon={ArrowClockwise}
           isLoading={busy || loading}
           onClick={() => void onRefresh()}
         >

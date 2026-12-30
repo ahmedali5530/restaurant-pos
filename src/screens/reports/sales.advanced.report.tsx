@@ -726,7 +726,7 @@ const SalesAdvancedBody = ({
           <span className={`px-2 py-1 rounded text-xs ${
             order.status === OrderStatus.Paid ? 'bg-success-100 text-success-800' :
               order.status === OrderStatus.Cancelled ? 'bg-danger-100 text-danger-800' :
-                order.status === OrderStatus.Merged ? 'bg-primary-100 text-primary-800' :
+                order.status === OrderStatus.Merged ? 'bg-primary-100 text-primary' :
                   order.status === OrderStatus.Refunded ? 'bg-warning-100 text-warning-800' :
                     order.status === OrderStatus.Spilt ? 'bg-info-100 text-info-800' :
                       'bg-surface text-foreground'

@@ -70,7 +70,7 @@ export const AiExamplePrompts = ({onSelect, disabled}: AiExamplePromptsProps) =>
   };
 
   return (
-    <div className="rounded-lg border border-border bg-surface w-full">
+    <div className="card p-0 overflow-hidden w-full">
       <button
         type="button"
         onClick={handleToggle}

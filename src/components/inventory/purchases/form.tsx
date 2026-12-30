@@ -19,8 +19,6 @@ import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {InventoryLocation} from "@/api/model/inventory_location.ts";
 import {InventoryPurchaseOrder, PurchaseOrderStatus} from "@/api/model/inventory_purchase_order.ts";
 import {RecordId, StringRecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {InventoryPurchaseOrderForm} from "@/components/inventory/purchase_orders/form.tsx";
 import {useAtom} from "jotai";
@@ -69,6 +67,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import {getLastPurchasePrice} from "@/lib/inventory/last.purchase.price.ts";
+import { Invoice, Plus, Trash } from "@phosphor-icons/react";
 
 type PurchaseMethod = "manual" | "csv" | "purchase_order";
 
@@ -826,7 +825,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 />
               </div>
               <div className="flex-1">
-                <label>Method</label>
+                <label className="form-label">Method</label>
                 <Controller
                   name="method"
                   control={control}
@@ -863,7 +862,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
             {isPurchaseOrderMethod && (
               <div className="flex gap-2 items-end">
                 <div className="flex-1">
-                  <label>Purchase order</label>
+                  <label className="form-label">Purchase order</label>
                   <Controller
                     name="purchase_order"
                     control={control}
@@ -883,7 +882,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 <IconTooltipButton label={t('common:actions.add')}
                   disabled={data?.purchase_order !== undefined}
                   type="button" variant="primary" onClick={() => setPurchaseOrderModal(true)}>
-                  <FontAwesomeIcon icon={faPlus}/>
+                  <Plus />
                 </IconTooltipButton>
               </div>
             )}
@@ -917,7 +916,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 />
               </div>
               <div className="flex-1">
-                <label>Documents</label>
+                <label className="form-label">Documents</label>
                 <input
                   type="file"
                   multiple
@@ -954,7 +953,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
               <div className="mb-3">
                 <Button
                   type="button"
-                  icon={faPlus}
+                  icon={Plus}
                   variant="primary"
                   disabled={!isManualMethod}
                   onClick={() => append({
@@ -1007,7 +1006,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                   <div className="flex flex-col gap-3 mb-4 border border-border rounded-lg p-3" key={field.id}>
                     <div className="flex gap-3 flex-wrap">
                       <div className="flex-1 min-w-[180px]">
-                        <label>{t('buttons.item')}</label>
+                        <label className="form-label">{t('buttons.item')}</label>
                         <Controller
                           name={`items.${index}.item`}
                           control={control}
@@ -1205,7 +1204,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         />
                       </div>
                       <div className="flex-1">
-                        <label>Supplier</label>
+                        <label className="form-label">Supplier</label>
                         <Controller
                           name={`items.${index}.supplier`}
                           control={control}
@@ -1223,7 +1222,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         <InputError error={get(errors, ["items", index, "supplier", "message"])}/>
                       </div>
                       <div className="flex-1">
-                        <label>{t('columns.location')}</label>
+                        <label className="form-label">{t('columns.location')}</label>
                         <Controller
                           name={`items.${index}.location`}
                           control={control}
@@ -1254,7 +1253,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                           disabled={isPurchaseOrderMethod}
                           onClick={() => remove(index)}
                         >
-                          <FontAwesomeIcon icon={faTrash}/>
+                          <Trash />
                         </IconTooltipButton>
                       </div>
                     </div>
@@ -1371,7 +1370,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 <div className="mb-3">
                   <Button
                     type="button"
-                    icon={faPlus}
+                    icon={Plus}
                     variant="primary"
                     onClick={() =>
                       appendExtra({
@@ -1402,7 +1401,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         control={control}
                         render={({field: catField}) => (
                           <div>
-                            <label className="block text-sm mb-1">{t('totals.extraCategory')}</label>
+                            <label className="form-label">{t('totals.extraCategory')}</label>
                             <ReactSelect
                               options={categoryOptions}
                               value={catField.value}
@@ -1434,7 +1433,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         control={control}
                         render={({field: methodField}) => (
                           <div>
-                            <label className="block text-sm mb-1">{t('totals.allocationMethod')}</label>
+                            <label className="form-label">{t('totals.allocationMethod')}</label>
                             <ReactSelect
                               options={allocationOptions}
                               value={methodField.value}
@@ -1451,7 +1450,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                         control={control}
                         render={({field: treatField}) => (
                           <div>
-                            <label className="block text-sm mb-1">{t('totals.inventoryTreatment')}</label>
+                            <label className="form-label">{t('totals.inventoryTreatment')}</label>
                             <ReactSelect
                               options={treatmentOptions}
                               value={treatField.value}
@@ -1469,7 +1468,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                        
                         onClick={() => removeExtra(index)}
                       >
-                        <FontAwesomeIcon icon={faTrash}/>
+                        <Trash />
                       </IconTooltipButton>
                     </div>
                   </div>

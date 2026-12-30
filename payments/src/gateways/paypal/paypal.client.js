@@ -14,7 +14,7 @@ function mapPaypalCredentials(config, mode) {
 
   if (!clientId || !clientSecret) {
     throw new Error(
-      'PayPal gateway config is incomplete. Set Client ID and Client Secret on the payment type.'
+      'PayPal gateway config is incomplete. Set Client ID and Client Secret in Integrations.'
     );
   }
 

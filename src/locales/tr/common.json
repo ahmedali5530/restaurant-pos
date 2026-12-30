@@ -333,6 +333,37 @@
   },
   "toolbar": {
     "skipFinalPrint": "Son fişi yazdırma"
+  },
+  "catalogRefresh": {
+    "title": "Katalog güncellemesi var",
+    "message": "Bu terminal için bir katalog güncellemesi var. Şimdi veya sonra güncelleyin. Açık adisyonlar bu terminalde kalır.",
+    "now": "Şimdi güncelle",
+    "later": "Sonra",
+    "available": "Katalog güncellemesi var"
+  },
+  "inbox": {
+    "open": "Bildirimler",
+    "title": "Gelen kutusu",
+    "markRead": "Okundu işaretle",
+    "markAllRead": "Tümünü okundu işaretle",
+    "archive": "Arşivle",
+    "archiveRead": "Okunanları arşivle",
+    "empty": "Bildirim yok",
+    "emptyGroup": "Bu grupta bildirim yok",
+    "groups": {
+      "all": "Tümü",
+      "security": "Güvenlik",
+      "rule": "Kurallar",
+      "system": "Sistem",
+      "manual": "Manuel"
+    },
+    "writeDenied": "Bu değişikliği onaylama izniniz yok",
+    "writeBlocked": "Bu öneride hatalar var ve uygulanamaz",
+    "writeCancelled": "Öneri iptal edildi",
+    "writeLoading": "Öneri yükleniyor…",
+    "writeCancel": "İptal",
+    "userRequired": "Bu değişikliği onaylamak için oturum açın",
+    "writeFailed": "Bu öneri uygulanamadı"
   }
 ,
   "desktopSetup": {

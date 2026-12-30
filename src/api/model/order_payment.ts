@@ -6,4 +6,5 @@ export interface OrderPayment extends ID {
   comments?: string
   payable?: number
   payment_type?: PaymentType
+  points_spent?: number | null
 }

@@ -266,9 +266,9 @@ export const getHourlyProductSales = async (
 
 export const listStaff = async (db: DbClient, options: {search?: string; limit?: number} = {}) => {
   const limit = options.limit ?? 50;
+  // Include soft-deleted users so historical sales reports still resolve staff names.
   const query = `
     SELECT id, first_name, last_name FROM ${Tables.users}
-    WHERE deleted_at = NONE
     ORDER BY first_name ASC
     LIMIT ${limit}
   `;
@@ -287,7 +287,6 @@ export const listCategories = async (db: DbClient, options: {limit?: number} = {
   const limit = options.limit ?? 50;
   const query = `
     SELECT id, name, priority, show_in_menu FROM ${Tables.categories}
-    WHERE deleted_at = NONE
     ORDER BY priority ASC, name ASC
     LIMIT ${limit}
   `;

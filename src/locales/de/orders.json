@@ -19,7 +19,9 @@
     "saved": "Kunde gespeichert",
     "saveFailed": "Kunde konnte nicht gespeichert werden",
     "attachFailed": "Kunde konnte dem Auftrag nicht zugewiesen werden",
-    "removeFailed": "Kunde konnte nicht vom Auftrag entfernt werden"
+    "removeFailed": "Kunde konnte nicht vom Auftrag entfernt werden",
+    "email": "E-Mail",
+    "empty": "Noch keine registrierten Kunden"
   },
   "filters": {
     "status": "Bestellstatus auswählen",

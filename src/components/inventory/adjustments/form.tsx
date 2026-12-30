@@ -19,8 +19,6 @@ import {
   INVENTORY_ADJUSTMENT_REASON_VALUES,
   InventoryAdjustment,
 } from "@/api/model/inventory_adjustment.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { fetchNextSequentialNumber } from "@/utils/recordNumbers.ts";
 import { toRecordId } from "@/lib/utils.ts";
 import { nowSurrealDateTime } from "@/lib/datetime.ts";
@@ -46,6 +44,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import { normalizeUom } from "@/utils/inventoryUom.ts";
 import { safeNumber } from "@/lib/utils.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 type Option = { label: string; value: string };
 
 interface FormValues {
@@ -368,7 +367,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
             control={control}
             render={({ field }) => (
               <div>
-                <label className="block text-sm mb-1">{t("forms.reason")}</label>
+                <label className="form-label">{t("forms.reason")}</label>
                 <ReactSelect
                   options={reasonOptions}
                   value={field.value}
@@ -384,7 +383,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
             control={control}
             render={({ field }) => (
               <div>
-                <label className="block text-sm mb-1">{t("columns.location")}</label>
+                <label className="form-label">{t("columns.location")}</label>
                 <ReactSelect
                   options={locationOptions}
                   value={field.value}
@@ -416,7 +415,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
                 <Button
                   type="button"
                   variant="secondary"
-                  icon={faPlus}
+                  icon={Plus}
                   onClick={() =>
                     append({ item: null, quantity_change: 0, entered_uom: "", unit_cost: "", comments: "" })
                   }
@@ -518,7 +517,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
               <div className="col-span-1">
                 {!locked && fields.length > 1 && (
                   <IconTooltipButton label={t('common:actions.remove')} type="button" variant="danger" onClick={() => remove(index)}>
-                    <FontAwesomeIcon icon={faTrash} />
+                    <Trash />
                   </IconTooltipButton>
                 )}
               </div>

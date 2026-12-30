@@ -88,7 +88,8 @@
     "laborTrend": "Trend manodopera",
     "laborForecast": "Previsione manodopera",
     "laborDashboard": "Dashboard manodopera",
-    "purchaseOrder": "Ordine di acquisto"
+    "purchaseOrder": "Ordine di acquisto",
+    "customerAnalytics": "Analisi clienti"
   },
   "titles": {
     "aiReport": "Report AI",
@@ -160,7 +161,8 @@
     "laborTrend": "Trend manodopera",
     "laborForecast": "Previsione manodopera",
     "laborDashboard": "Dashboard manodopera",
-    "purchaseOrder": "Report ordini di acquisto"
+    "purchaseOrder": "Report ordini di acquisto",
+    "customerAnalytics": "Analisi clienti"
   },
   "weekdays": {
     "1": "Lun",
@@ -252,7 +254,9 @@
     "branchViewByBranch": "Per sede",
     "taxPercent": "Percentuale tassa",
     "paymentTypes": "Tipi di pagamento",
-    "allLocations": "Tutte le sedi"
+    "allLocations": "Tutte le sedi",
+    "customerSearch": "Cliente",
+    "customerSearchPlaceholder": "Nome, telefono o carta"
   },
   "datePresets": {
     "today": "Oggi",
@@ -301,7 +305,8 @@
     "sessions": "Caricamento sessioni...",
     "kitchenReconciliation": "Loading kitchen reconciliation report…",
     "discounts": "Caricamento report sconti…",
-    "purchaseOrder": "Caricamento report ordini di acquisto…"
+    "purchaseOrder": "Caricamento report ordini di acquisto…",
+    "customerAnalytics": "Caricamento analisi clienti…"
   },
   "errors": {
     "unableToLoad": "Impossibile caricare il report",
@@ -432,7 +437,9 @@
     "availableQty": "Available Qty",
     "remainingStockValue": "Remaining Value",
     "hasMissingCost": "Missing Cost",
-    "unitCost": "Unit Cost"
+    "unitCost": "Unit Cost",
+    "customer": "Cliente",
+    "phone": "Telefono"
   },
   "labels": {
     "modifiers": "Modificatori",
@@ -863,5 +870,19 @@
     "downloadCsv": "Scarica CSV",
     "collapse": "Comprimi",
     "expand": "Espandi"
+  },
+  "customerAnalytics": {
+    "linkedCustomers": "Clienti collegati",
+    "linkedOrders": "Ordini collegati",
+    "linkedSales": "Vendite collegate",
+    "unattached": "Ordini senza cliente",
+    "relatedReports": "Le vendite per tipo ordine restano nel riepilogo vendite. I piatti più venduti del ristorante restano nel riepilogo mix prodotti.",
+    "orders": "Ordini",
+    "frequency": "Frequenza",
+    "sales": "Vendite",
+    "averageTicket": "Scontrino medio",
+    "lastOrder": "Ultimo ordine",
+    "topDish": "Piatto principale",
+    "per30Days": "{{count}} / 30 giorni"
   }
 }

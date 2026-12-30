@@ -1,5 +1,7 @@
 import { getPosStoreDatabase } from './db.ts';
 import { applyRemoteOrderProjection } from './catalog.ts';
+import { isRecordLink, toStoreId } from './record-id.ts';
+import { toJsDate } from '@/lib/datetime.ts';
 import {
   CHILD_TABLE_STORES,
   type ChildRecord,
@@ -8,6 +10,19 @@ import {
   type OrderRecord,
   type TableLockRecord,
 } from './types.ts';
+
+/** Coerce Surreal DateTime / exotic values to ISO strings for Dexie. */
+function toIsoOrNow(value: unknown): string {
+  try {
+    const date = toJsDate(value as any);
+    if (date instanceof Date && Number.isFinite(date.getTime())) {
+      return date.toISOString();
+    }
+  } catch {
+    // fall through
+  }
+  return new Date().toISOString();
+}
 
 /** Relations embedded in the gateway `order` snapshot page via FETCH. */
 const EMBEDDED_ORDER_RELATIONS: Array<{
@@ -20,36 +35,49 @@ const EMBEDDED_ORDER_RELATIONS: Array<{
   { field: 'extras', table: 'order_extras' },
 ];
 
-function idOf(value: unknown): string | null {
-  if (value == null) return null;
-  if (typeof value === 'object' && 'id' in (value as object)) {
-    return idOf((value as { id: unknown }).id);
-  }
-  const raw = String(value);
-  return raw && raw !== 'undefined' && raw !== '[object Object]' ? raw : null;
+function idOf(value: unknown, table?: string): string | null {
+  return toStoreId(value, table);
 }
 
 function keyed(table: string, id: string): string {
   return id.includes(':') ? id : `${table}:${id}`;
 }
 
+const ORDER_LINK_TABLE: Record<string, string> = {
+  floor: 'floor',
+  table: 'floor_table',
+  order_type: 'order_type',
+  customer: 'customer',
+  user: 'user',
+  cashier: 'user',
+  tax: 'tax',
+  discount: 'discount',
+  discount_manager: 'user',
+};
+
 /** Surreal link values → plain "table:id" strings; nested rows stay objects. */
 function normalizeChildRow(table: string, row: any, orderId?: string | null): ChildRecord | null {
   if (!row || typeof row !== 'object') return null;
-  const id = idOf(row.id);
+  const id = idOf(row.id, table);
   if (!id) return null;
   const out: ChildRecord = { ...row, id: keyed(table, id) };
   for (const [key, value] of Object.entries(out)) {
     if (key === 'id') continue;
-    if (value && typeof value === 'object' && !Array.isArray(value) && 'id' in value
-      && Object.keys(value).length === 1) {
-      out[key] = String((value as { id: unknown }).id);
+    if (isRecordLink(value)) {
+      const linkTable = key === 'item' ? 'menu_item'
+        : key === 'order' ? 'order'
+        : key === 'category_id' ? 'category'
+        : key === 'created_by' ? 'user'
+        : key === 'kitchen' ? 'kitchen'
+        : key === 'order_item' ? 'order_item'
+        : undefined;
+      out[key] = idOf(value, linkTable) ?? value;
     }
   }
   if (orderId && (out.order == null || typeof out.order === 'object')) {
     out.order = orderId;
   } else if (out.order != null) {
-    out.order = idOf(out.order);
+    out.order = idOf(out.order, 'order');
   }
   return out;
 }
@@ -68,8 +96,9 @@ async function putChildRows(table: string, rows: ChildRecord[]): Promise<void> {
  * the order so hydration joins them back the same way for every code path.
  */
 export async function projectSnapshotOrder(record: any): Promise<void> {
-  const orderId = idOf(record?.id);
-  if (!orderId) return;
+  const rawId = idOf(record?.id, 'order');
+  if (!rawId) return;
+  const orderId = keyed('order', rawId);
   const db = getPosStoreDatabase();
   const orderPatch: Record<string, any> = { ...record, id: orderId };
 
@@ -84,7 +113,7 @@ export async function projectSnapshotOrder(record: any): Promise<void> {
           rows.push(normalized);
           ids.push(normalized.id);
         } else {
-          const bare = idOf(entry);
+          const bare = idOf(entry, table);
           if (bare) ids.push(keyed(table, bare));
         }
       }
@@ -100,20 +129,29 @@ export async function projectSnapshotOrder(record: any): Promise<void> {
         orderPatch.coupon = normalized.id;
       }
     } else {
-      orderPatch.coupon = idOf(coupon);
+      orderPatch.coupon = idOf(coupon, 'order_coupon');
     }
 
     for (const key of ['floor', 'table', 'order_type', 'customer', 'user', 'cashier', 'tax', 'discount', 'discount_manager']) {
-      if (key in orderPatch) orderPatch[key] = idOf(orderPatch[key]);
+      if (key in orderPatch) orderPatch[key] = idOf(orderPatch[key], ORDER_LINK_TABLE[key]);
+    }
+
+    // Strip exotic Surreal DateTime objects — IndexedDB + nowIso need ISO strings.
+    for (const key of ['created_at', 'updated_at', 'deleted_at', 'completed_at', 'owner_heartbeat_at']) {
+      if (orderPatch[key] != null) orderPatch[key] = toIsoOrNow(orderPatch[key]);
+      else delete orderPatch[key];
     }
 
     await applyRemoteOrderProjection({
       order: {
         ...orderPatch,
-        items: Array.isArray(record.items) ? record.items.map((entry: unknown) => idOf(entry)).filter(Boolean) : [],
-        created_at: String(record.created_at ?? new Date().toISOString()),
+        id: orderId,
+        items: Array.isArray(record.items)
+          ? record.items.map((entry: unknown) => idOf(entry, 'order_item')).filter(Boolean)
+          : [],
+        created_at: toIsoOrNow(record.created_at ?? orderPatch.created_at),
         owner_terminal_id: String(record.owner_terminal_id ?? ''),
-        owner_heartbeat_at: String(record.owner_heartbeat_at ?? new Date().toISOString()),
+        owner_heartbeat_at: toIsoOrNow(record.owner_heartbeat_at ?? orderPatch.owner_heartbeat_at),
         server_version: Number(record.server_version ?? 1),
         status: String(record.status ?? 'In Progress'),
       } as any,
@@ -125,13 +163,22 @@ export async function projectSnapshotOrder(record: any): Promise<void> {
 export async function projectSnapshotRecords(table: string, records: any[]): Promise<void> {
   if (table === 'order_item') {
     await applyRemoteOrderProjection({
-      items: records.map((record: any) => ({
-        ...record,
-        id: String(record.id),
-        order: idOf(record.order),
-        item: String(record.item),
-        created_at: String(record.created_at ?? new Date().toISOString()),
-      })) as OrderItemRecord[],
+      items: records.map((record: any) => {
+        const normalized = normalizeChildRow('order_item', record) ?? record;
+        return {
+          ...normalized,
+          id: keyed('order_item', String(idOf(record.id, 'order_item') ?? record.id)),
+          order: (() => {
+            const oid = idOf(record.order, 'order');
+            return oid ? keyed('order', oid) : oid;
+          })(),
+          item: String(idOf(record.item, 'menu_item') ?? record.item),
+          category_id: idOf(record.category_id, 'category') ?? record.category_id ?? null,
+          created_by: idOf(record.created_by, 'user') ?? record.created_by ?? null,
+          created_at: toIsoOrNow(record.created_at),
+          deleted_at: record.deleted_at != null ? toIsoOrNow(record.deleted_at) : record.deleted_at,
+        };
+      }) as OrderItemRecord[],
     });
     return;
   }
@@ -140,11 +187,14 @@ export async function projectSnapshotRecords(table: string, records: any[]): Pro
     await db.orderItemKitchens.bulkPut(
       records.map((record: any) => ({
         ...record,
-        id: String(record.id),
-        kitchen: idOf(record.kitchen),
-        order_item: idOf(record.order_item),
-        stage: idOf(record.stage),
-        workflow: idOf(record.workflow),
+        id: String(idOf(record.id, 'order_item_kitchen') ?? record.id),
+        kitchen: idOf(record.kitchen, 'kitchen'),
+        order_item: idOf(record.order_item, 'order_item'),
+        stage: idOf(record.stage, 'workflow_stage'),
+        workflow: idOf(record.workflow, 'workflow'),
+        created_at: toIsoOrNow(record.created_at),
+        activated_at: record.activated_at != null ? toIsoOrNow(record.activated_at) : null,
+        completed_at: record.completed_at != null ? toIsoOrNow(record.completed_at) : record.completed_at,
       })) as OrderItemKitchenRecord[],
     );
     return;
@@ -155,7 +205,7 @@ export async function projectSnapshotRecords(table: string, records: any[]): Pro
     await db.tableLocks.bulkPut(
       records
         .map((record: any) => ({
-          id: String(record.id),
+          id: String(idOf(record.id, 'floor_table') ?? record.id),
           is_locked: !!record.is_locked,
           locked_by: record.locked_by ?? null,
           locked_at: record.locked_at ? String(record.locked_at) : null,
@@ -248,11 +298,13 @@ export async function applyRemoteEvent(event: any): Promise<void> {
   if (!payload) return;
   const type = String(event?.operation_type ?? event?.operationType ?? payload.operationType ?? '');
   const table = String(payload.table ?? event?.aggregate_type ?? event?.aggregateType ?? '');
-  const recordId = idOf(payload.recordId) ?? idOf(event?.aggregate_id) ?? idOf(event?.aggregateId);
+  const recordId = idOf(payload.recordId, table || undefined)
+    ?? idOf(event?.aggregate_id, table || undefined)
+    ?? idOf(event?.aggregateId, table || undefined);
   const version = event?.version != null ? Number(event.version) : null;
-  const orderId = idOf(payload.orderId)
+  const orderId = idOf(payload.orderId, 'order')
     ?? (table === 'order' ? recordId : null)
-    ?? (String(event?.aggregate_type ?? '') === 'order' ? idOf(event?.aggregate_id) : null);
+    ?? (String(event?.aggregate_type ?? '') === 'order' ? idOf(event?.aggregate_id, 'order') : null);
   const db = getPosStoreDatabase();
 
   if (type === 'COMPLETE_KITCHEN_STAGE') {

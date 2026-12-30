@@ -273,6 +273,7 @@ async function proxyInvoice(req, res, next) {
         method: 'POST',
         headers: upstreamHeaders,
         body: JSON.stringify(payload),
+        redirect: 'manual',
       });
     } catch (err) {
       logger.error('fiscal', 'upstream fetch failed', {
@@ -280,6 +281,20 @@ async function proxyInvoice(req, res, next) {
         url,
       });
       return sendError(res, 502, err && err.message ? err.message : 'Fiscal authority unreachable');
+    }
+
+    if (upstream.status >= 300 && upstream.status < 400) {
+      logger.warn('fiscal', 'upstream redirect refused', {
+        status: upstream.status,
+        host: (() => {
+          try {
+            return new URL(url).hostname;
+          } catch {
+            return null;
+          }
+        })(),
+      });
+      return sendError(res, 502, 'Fiscal authority returned a redirect, which is not allowed');
     }
 
     const contentType = upstream.headers.get('content-type') || '';

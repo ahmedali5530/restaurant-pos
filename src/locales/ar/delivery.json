@@ -81,6 +81,8 @@
     "items": "أصناف",
     "customerInformation": "معلومات العميل",
     "deliveryAddress": "عنوان التوصيل",
+    "deliveryOrder": "طلب توصيل",
+    "takeawayOrder": "طلب سفري",
     "deliveryTiming": "موعد التوصيل",
     "assignedRider": "السائق المعيّن",
     "selectRider": "اختر سائقاً",

@@ -17,6 +17,11 @@ interface ExecuteDeleteOptions {
   usageChecks?: DeleteQuery[];
   cleanupQueries?: DeleteQuery[];
   onAfter?: () => void | Promise<void>;
+  /**
+   * Always soft-delete (set deleted_at) instead of hard-deleting when unused.
+   * Use for entities that must remain resolvable in historical reports (e.g. users).
+   */
+  forceDeactivate?: boolean;
   /** When set, emits EntityChanged for integration logger. */
   table?: string;
   domain?: EntityChangeDomain;
@@ -64,6 +69,7 @@ export const executeSettingsDelete = async ({
   usageChecks = [],
   cleanupQueries = [],
   onAfter,
+  forceDeactivate = false,
   table,
   domain = 'manage',
   manager,
@@ -88,15 +94,17 @@ export const executeSettingsDelete = async ({
   };
 
   try {
-    let inUse = false;
-    for (const check of usageChecks) {
-      const result = await db.query(check.query, {
-        ...baseParams,
-        ...(check.params ?? {})
-      });
-      if (hasResults(result)) {
-        inUse = true;
-        break;
+    let inUse = forceDeactivate;
+    if (!inUse) {
+      for (const check of usageChecks) {
+        const result = await db.query(check.query, {
+          ...baseParams,
+          ...(check.params ?? {})
+        });
+        if (hasResults(result)) {
+          inUse = true;
+          break;
+        }
       }
     }
 

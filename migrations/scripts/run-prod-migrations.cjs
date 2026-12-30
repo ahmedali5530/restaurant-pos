@@ -149,6 +149,83 @@ const MIGRATION_PLAN = [
   { id: '2026_11_15_kra_remove_dish_fields', file: '2026_11_15_kra_remove_dish_fields.surql' },
   { id: '2026_11_30_floor_background_image', file: '2026_11_30_floor_background_image.surql' },
   { id: '2026_12_16_floor_table_background_image', file: '2026_12_16_floor_table_background_image.surql' },
+  { id: '2026_12_20_kashif_channels_rules', file: '2026_12_20_kashif_channels_rules.surql' },
+  {
+    id: '2026_12_20_security_alert_inbox_backfill',
+    backfill: 'backfill-security-alert-inbox.cjs',
+  },
+  {
+    id: '2026_12_20_automation_rules_access_backfill',
+    backfill: 'backfill-automation-rules-access.cjs',
+  },
+  { id: '2026_12_20_automation_rule_prompt', file: '2026_12_20_automation_rule_prompt.surql' },
+  {
+    id: '2026_12_20_automation_rule_recipient_ids',
+    backfill: 'backfill-automation-rule-recipient-ids.cjs',
+  },
+  {
+    id: '2026_12_20_purge_deleted_automation_rules',
+    backfill: 'backfill-purge-deleted-automation-rules.cjs',
+  },
+  { id: '2026_12_20_automation_worker_events', file: '2026_12_20_automation_worker_events.surql' },
+  { id: '2026_12_22_user_notification_archive', file: '2026_12_22_user_notification_archive.surql' },
+  { id: '2026_12_23_automation_rule_created_by', file: '2026_12_23_automation_rule_created_by.surql' },
+  {
+    id: '2026_12_23_automation_rule_created_by_backfill',
+    backfill: 'backfill-automation-rule-created-by.cjs',
+  },
+  {
+    id: '2026_12_23_notification_channel_settings_backfill',
+    backfill: 'backfill-notification-channel-settings.cjs',
+  },
+  { id: '2026_12_23_customer_employee_created_at', file: '2026_12_23_customer_employee_created_at.surql' },
+  {
+    id: '2026_12_24_payment_gateway_integrations_backfill',
+    backfill: 'backfill-payment-gateway-integrations.cjs',
+  },
+  { id: '2026_12_24_whatsapp_inbound_store', file: '2026_12_24_whatsapp_inbound_store.surql' },
+  { id: '2026_12_25_whatsapp_cart', file: '2026_12_25_whatsapp_cart.surql' },
+  { id: '2026_12_25_whatsapp_inbox', file: '2026_12_25_whatsapp_inbox.surql' },
+  { id: '2026_12_25_menu_item_colors', file: '2026_12_25_menu_item_colors.surql' },
+  { id: '2026_12_25_whatsapp_order_flow', file: '2026_12_25_whatsapp_order_flow.surql' },
+  {
+    id: '2026_12_25_automation_rules_access_revoke',
+    backfill: 'backfill-automation-rules-access-revoke.cjs',
+  },
+  {
+    id: '2026_12_25_customers_access_backfill',
+    backfill: 'backfill-customers-access.cjs',
+  },
+  {
+    id: '2026_12_25_loyalty_access_backfill',
+    backfill: 'backfill-loyalty-access.cjs',
+  },
+  { id: '2026_12_25_order_progress_notify', file: '2026_12_25_order_progress_notify.surql' },
+  {
+    id: '2026_12_26_kra_unset_legacy_dish_fields',
+    backfill: 'backfill-kra-unset-legacy-dish-fields.cjs',
+  },
+  { id: '2026_12_26_automation_live_rules', file: '2026_12_26_automation_live_rules.surql' },
+  { id: '2026_12_29_loyalty_program', file: '2026_12_29_loyalty_program.surql' },
+  {
+    id: '2026_12_29_loyalty_program_access_backfill',
+    backfill: 'backfill-loyalty-program-access.cjs',
+  },
+  { id: '2026_12_29_feedback_fields_flexible', file: '2026_12_29_feedback_fields_flexible.surql' },
+  { id: '2026_12_30_loyalty_campaign_channels', file: '2026_12_30_loyalty_campaign_channels.surql' },
+  { id: '2026_12_30_reservations', file: '2026_12_30_reservations.surql' },
+  {
+    id: '2026_12_30_reservations_access_backfill',
+    backfill: 'backfill-reservations-access.cjs',
+  },
+  {
+    id: '2026_12_30_reservations_loyalty_access_backfill',
+    backfill: 'backfill-reservations-access.cjs',
+  },
+  {
+    id: '2026_12_30_customer_analytics_access_backfill',
+    backfill: 'backfill-customer-analytics-access.cjs',
+  },
 ];
 
 const rows = (result) => {

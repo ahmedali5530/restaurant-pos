@@ -968,12 +968,20 @@ function setByPath(obj, path, value) {
   const parts = path.split(".");
   let cur = obj;
   for (let i = 0; i < parts.length - 1; i++) {
-    if (!(parts[i] in cur) || typeof cur[parts[i]] !== "object" || Array.isArray(cur[parts[i]])) {
-      cur[parts[i]] = {};
+    const key = parts[i];
+    if (key === "__proto__" || key === "prototype" || key === "constructor") {
+      return;
     }
-    cur = cur[parts[i]];
+    if (!(key in cur) || typeof cur[key] !== "object" || Array.isArray(cur[key])) {
+      cur[key] = {};
+    }
+    cur = cur[key];
   }
-  cur[parts[parts.length - 1]] = value;
+  const leaf = parts[parts.length - 1];
+  if (leaf === "__proto__" || leaf === "prototype" || leaf === "constructor") {
+    return;
+  }
+  cur[leaf] = value;
 }
 
 function setAdminValue(obj, path, value) {

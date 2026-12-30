@@ -29,6 +29,7 @@ import {createDepartmentImportConfig} from "@/components/hr/departments/departme
 import {createScheduledShiftImportConfig} from "@/components/hr/scheduling/scheduled-shift.import.config.ts";
 import {createAttendanceImportConfig} from "@/components/hr/attendance/attendance.import.config.ts";
 import {createAccountImportConfig} from "@/components/accounts/account.import.config.ts";
+import {createCustomerImportConfig} from "@/components/settings/customers/customer.import.config.ts";
 import {ADMIN, HR, INVENTORY, ACCOUNTS} from "@/routes/posr.ts";
 
 type TFunc = (key: string, options?: any) => string;
@@ -259,6 +260,13 @@ export const IMPORT_CLEANSE_DOMAINS: ImportCleanseDomain[] = [
     permissionModules: ["accounts", "accounts.accounts", "accounts.accounts.create"],
     pathHints: ["accounts", "/accounts"],
     createConfig: ({db, t}) => createAccountImportConfig({db, t}),
+  }),
+  domain({
+    id: "customers",
+    labelDefault: "Customers",
+    permissionModules: ["loyalty.customers", "loyalty.customers.create", "loyalty.customers.update", "loyalty.customers.import"],
+    pathHints: ["customers", "/loyalty/customers"],
+    createConfig: ({db, t}) => createCustomerImportConfig({db, t}),
   }),
 ];
 

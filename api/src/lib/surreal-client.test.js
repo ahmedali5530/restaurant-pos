@@ -39,3 +39,27 @@ test('loads successfully once both are configured with real values', () => {
   const out = runInChildProcess({ SURREAL_USER: 'realuser', SURREAL_PASS: 'realpass' });
   assert.match(out, /loaded-ok/);
 });
+
+test('detects Surreal InvalidAuth errors used by WhatsApp settings saves', () => {
+  const out = execFileSync(
+    process.execPath,
+    [
+      '-e',
+      `
+        process.env.SURREAL_USER = 'realuser';
+        process.env.SURREAL_PASS = 'realpass';
+        const { isSurrealAuthError } = require(${JSON.stringify(MODULE_PATH)});
+        const invalid = {
+          message: 'There was a problem with authentication',
+          details: { details: { kind: 'InvalidAuth' }, kind: 'Auth' },
+        };
+        console.log(JSON.stringify({
+          invalid: isSurrealAuthError(invalid),
+          other: isSurrealAuthError({ message: 'table not found' }),
+        }));
+      `,
+    ],
+    { encoding: 'utf8' }
+  );
+  assert.deepEqual(JSON.parse(out), { invalid: true, other: false });
+});

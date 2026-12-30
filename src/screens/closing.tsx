@@ -1,9 +1,6 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import React, {useCallback, useEffect, useMemo, useState} from "react";
 import {Button} from "@/components/common/input/button.tsx";
 import {DENOMINATION_COINS, DENOMINATION_NOTES, toRecordId, withCurrency, safeNumber} from "@/lib/utils.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faPrint, faSave, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {
@@ -52,6 +49,7 @@ import {
 } from "@/lib/self-order-closing.ts";
 import {buildClosingPrintRows as buildClosingPrintTableRows} from "@/lib/closing-print.ts";
 import { runtimeDateFormat } from "@/lib/runtime-config.ts";
+import { FloppyDisk, Plus, Printer, Trash } from "@phosphor-icons/react";
 
 const DEFAULT_TERMINALS: TerminalCash[] = [
   {terminal_id: "terminal_1", terminal_name: "Terminal 1", cash_amount: 0},
@@ -702,20 +700,20 @@ export const Closing = () => {
 
   if (loading) {
     return (
-      <Layout overflowHidden>
+      <>
         <DocumentTitle parts={[tNav('sidebar.closing')]} />
-        <div data-testid="closing-page" className="h-[calc(100vh_-_30px_-_var(--app-toolbar-h))] flex justify-center items-center text-xl font-semibold">
+        <div data-testid="closing-page" className="h-full flex justify-center items-center text-xl font-semibold">
           {t("closing:loading")}
         </div>
-      </Layout>
+      </>
     );
   }
 
   return (
-    <Layout overflowHidden>
+    <>
       <DocumentTitle parts={[tNav('sidebar.closing')]} />
-      <ScrollContainer className="overflow-y-auto h-[calc(100vh_-_30px_-_var(--app-toolbar-h))] select-none">
-        <div className="p-6" data-testid="closing-page">
+      <ScrollContainer className="overflow-y-auto h-full select-none">
+        <div data-testid="closing-page">
           <h1 className="text-3xl font-bold mb-3 text-center">{t("closing:title", {date: today})}</h1>
           <div className="text-center mb-6 text-sm text-muted">{closingWindowLabel}</div>
 
@@ -790,7 +788,7 @@ export const Closing = () => {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold mb-4">{t("closing:sections.terminalCash")}</h2>
               <Button onClick={addTerminal} variant="primary" size="lg" type="button" disabled={isReadOnly}>
-                <FontAwesomeIcon icon={faPlus} className="mr-2"/>
+                <Plus className="mr-2" />
                 {t("closing:terminal.add")}
               </Button>
             </div>
@@ -801,7 +799,7 @@ export const Closing = () => {
                     <label className="text-lg font-semibold">{terminal.terminal_name}</label>
                     <IconTooltipButton
                       label={t('common:actions.remove')}
-                      icon={faTrash}
+                      icon={Trash}
                       size="lg"
                       variant="danger"
                       disabled={isReadOnly}
@@ -918,7 +916,7 @@ export const Closing = () => {
             </div>
             {Math.abs(overShort) > 0.009 && (
               <div className="mt-4">
-                <label className="block text-sm font-medium mb-2">{t("closing:fields.varianceReason")}</label>
+                <label className="form-label">{t("closing:fields.varianceReason")}</label>
                 <div>
                   <Textarea
                     value={varianceReason}
@@ -979,7 +977,7 @@ export const Closing = () => {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold">{t("closing:sections.expenses")}</h2>
               <Button onClick={addExpense} variant="primary" size="lg" type="button" disabled={isReadOnly}>
-                <FontAwesomeIcon icon={faPlus} className="mr-2"/>
+                <Plus className="mr-2" />
                 {t("closing:actions.addExpense")}
               </Button>
             </div>
@@ -1021,7 +1019,7 @@ export const Closing = () => {
                   type="button"
                   disabled={isReadOnly}
                 >
-                  <FontAwesomeIcon icon={faTrash}/>
+                  <Trash />
                 </Button>
               </div>
             ))}
@@ -1188,7 +1186,7 @@ export const Closing = () => {
                   size="lg"
                   type="button"
                 >
-                  <FontAwesomeIcon icon={faSave} className="mr-2"/>
+                  <FloppyDisk className="mr-2" />
                   {saving ? t("closing:actions.saving") : t("closing:actions.saveClosing")}
                 </Button>
                 <Button
@@ -1198,7 +1196,7 @@ export const Closing = () => {
                   size="lg"
                   type="button"
                 >
-                  <FontAwesomeIcon icon={faSave} className="mr-2"/>
+                  <FloppyDisk className="mr-2" />
                   {saving ? t("closing:actions.saving") : t("closing:actions.closeClosing")}
                 </Button>
               </>
@@ -1218,7 +1216,7 @@ export const Closing = () => {
                 type="button"
                 disabled={saving}
               >
-                <FontAwesomeIcon icon={faSave} className="mr-2"/>
+                <FloppyDisk className="mr-2" />
                 {saving ? t("closing:actions.reopening") : t("closing:actions.reopen")}
               </Button>
             )}
@@ -1230,12 +1228,12 @@ export const Closing = () => {
               size="lg"
               type="button"
             >
-              <FontAwesomeIcon icon={faPrint} className="mr-2"/>
+              <Printer className="mr-2" />
               {t("closing:actions.printClosing")}
             </Button>
           </div>
         </div>
       </ScrollContainer>
-    </Layout>
+    </>
   );
 };

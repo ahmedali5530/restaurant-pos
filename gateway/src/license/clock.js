@@ -19,11 +19,19 @@ const { resolveDataDir } = require('./store');
 
 const WATERMARK_FILE = 'clock-watermark.json';
 
-/** Default 30 minutes — absorbs NTP step / VM suspend / CMOS drift without allowing day-scale rollback. */
+const DEFAULT_SKEW_TOLERANCE_MS = 30 * 60 * 1000;
+
+/**
+ * Default 30 minutes — absorbs NTP step / VM suspend / CMOS drift without allowing day-scale rollback.
+ * Empty env must not become 0: Docker Compose `${VAR:-}` injects "" and Number("") === 0,
+ * which would lock on millisecond jitter and overlapping status polls.
+ */
 function skewToleranceMs() {
-  const raw = Number(process.env.LICENSE_CLOCK_SKEW_TOLERANCE_MS);
-  if (Number.isFinite(raw) && raw >= 0) return raw;
-  return 30 * 60 * 1000;
+  const text = String(process.env.LICENSE_CLOCK_SKEW_TOLERANCE_MS ?? '').trim();
+  if (!text) return DEFAULT_SKEW_TOLERANCE_MS;
+  const raw = Number(text);
+  if (Number.isFinite(raw) && raw > 0) return raw;
+  return DEFAULT_SKEW_TOLERANCE_MS;
 }
 
 let processAnchorWallMs = Date.now();

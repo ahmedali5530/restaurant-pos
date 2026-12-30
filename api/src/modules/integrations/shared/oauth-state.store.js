@@ -75,7 +75,11 @@ class OAuthStateStore {
    * Marks it as used on success. Returns the saved data or null if invalid.
    */
   async consume(state) {
-    const statePrefix = state?.slice(0, 8) ?? '(none)';
+    if (typeof state !== 'string' || !state) {
+      logger.warn('integrations.oauth', 'OAuth state missing or not a string');
+      return null;
+    }
+    const statePrefix = state.slice(0, 8);
     try {
       const [rows] = await this.db.query(
         `SELECT * FROM integration_oauth_state

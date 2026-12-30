@@ -18,13 +18,12 @@ import {
   loadActiveOrderDiscounts,
   persistOrderDiscounts,
 } from "@/lib/discount-engine/service.ts";
+import { PencilSimple, Percent } from "@phosphor-icons/react";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {orderDiscountToAppliedLine} from "@/lib/discount-engine/context.ts";
 import {toTargetId} from "@/lib/discount-engine/target-ids.ts";
 import {OrderPaymentServiceCharges} from "@/components/orders/payment/order.payment.service_charges.tsx";
 import {OrderPaymentTip} from "@/components/orders/payment/order.payment.tip.tsx";
-import {faPencil} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {OrderPayment as OrderPaymentModal} from "@/api/model/order_payment.ts";
 import {useDB} from "@/api/db/db.ts";
 import {OrderPaymentNotes} from "@/components/orders/payment/order.payment.notes.tsx";
@@ -908,7 +907,7 @@ export const OrderPayment = ({
                 {tax
                   ? t('tabs.taxWithRate', {name: tax.name, rate: tax.rate})
                   : t('tabs.tax')}{' '}
-                <FontAwesomeIcon icon={faPencil}/>
+                <PencilSimple />
               </div>
               <div className="text-right">{withCurrency(taxAmount)}</div>
             </div>
@@ -924,7 +923,7 @@ export const OrderPayment = ({
               <div>
                 {t('tabs.discount')}{' '}
                 {cartTotals.discountLines.length > 0 && `(${cartTotals.discountLines.length})`}{' '}
-                <FontAwesomeIcon icon={faPencil}/>
+                <PencilSimple />
               </div>
               <div className="text-right">{withCurrency(cartTotals.discountTotal)}</div>
             </div>
@@ -945,7 +944,7 @@ export const OrderPayment = ({
                 }
               });
             }}>
-              <div>{t('tabs.coupon')} <FontAwesomeIcon icon={faPencil}/></div>
+              <div>{t('tabs.coupon')} <PencilSimple /></div>
               <div className="text-right">{withCurrency(couponAmount)}</div>
             </div>
 
@@ -961,7 +960,7 @@ export const OrderPayment = ({
                 value: serviceCharge,
                 unit: serviceChargeType === DiscountType.Percent ? '%' : ''
               })}{' '}
-                <FontAwesomeIcon icon={faPencil}/></div>
+                <PencilSimple /></div>
               <div className="text-right">{withCurrency(serviceChargeAmount)}</div>
             </div>
 
@@ -973,8 +972,7 @@ export const OrderPayment = ({
                 mode === PaymentOptions.Tip && 'bg-neutral-900 text-warning'
               )
             } onClick={() => setMode(PaymentOptions.Tip)}>
-              <div>{t('tabs.tip', {value: tip, unit: tipType === DiscountType.Percent ? '%' : ''})} <FontAwesomeIcon
-                icon={faPencil}/></div>
+              <div>{t('tabs.tip', {value: tip, unit: tipType === DiscountType.Percent ? '%' : ''})} <PencilSimple /></div>
               <div className="text-right">{withCurrency(tipAmount)}</div>
             </div>
 
@@ -1013,7 +1011,7 @@ export const OrderPayment = ({
                 mode === PaymentOptions.Notes && 'bg-neutral-900 text-warning'
               )
             } onClick={() => setMode(PaymentOptions.Notes)}>
-              <div>{t('tabs.notes')} <FontAwesomeIcon icon={faPencil}/></div>
+              <div>{t('tabs.notes')} <PencilSimple /></div>
               <div className="text-right">{notes}</div>
             </div>
 

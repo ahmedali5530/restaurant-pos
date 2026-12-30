@@ -71,6 +71,8 @@ ${KPI_WIDGET_INSTRUCTIONS}`,
 
 export const DOMAIN_PROMPT_SNIPPETS: Record<AiReportToolDomain, string> = {
   sales: `- Paid orders have status = 'Paid'. Use get_sales_summary for KPIs.
+- Order-type sales for the restaurant: use get_sales_summary (orderTypeBreakdown). Overall top dishes: get_top_selling_dishes.
+- Customer frequency, spend, last visit, and ranking: get_customer_analytics. One customer by name, phone, or card: get_customer_sales.
 - Unsold products: use get_unsold_products (not get_top_selling_dishes alone).
 - Tips: use get_tips with phrase. Current session sales: get_current_session_sales (not get_server_sales).
 - Server speed: get_server_ticket_times (ticket time = created to completed). Accountability: get_staff_accountability_metrics.
@@ -128,6 +130,7 @@ export const DOMAIN_PROMPT_SNIPPETS: Record<AiReportToolDomain, string> = {
 - Printers/print settings/tips: get_printer_detail; get_print_settings before propose_update_print_settings; get_tip_distribution before propose_update_tip_distribution (not get_tips sales totals).
 - Modifier group option prices: propose_update_modifier_groups with group + modifier + price — never propose_update_dishes for option prices.
 - Kitchen dish routing: get_kitchen_detail then propose_update_kitchens with items_add / items_remove (or items to replace all).
+- Automation rules: list_automation_rules / get_automation_rule. Create/update/delete with propose_*_automation_rules. Delete permanently removes the rule. Confirm only saves the rule; it does not send. Confirm only saves; the always-on worker delivers schedule, event, and live rules. Run now is a manual override for schedule rules. Event and live rules deliver automatically. Triggers are schedule (schedule_time HH:mm, optional schedule_days), live (live_kind sync_conflicts, purchase_reorder, stock_availability, excessive_staff_actions, or anomaly_detection; optional live_threshold and live_window_minutes; always-on while enabled; writes stay gated in the inbox until a recipient confirms), or event (event_name order_void, order_refund, order_discount, OrderCancelled, OrderCreated, SaleCompleted, InvoiceCreated, PaymentCompleted, CustomerCreated, DayClosed, PurchaseReceived, PurchaseReturned, WasteRecorded, InventoryAdjusted, InventoryDocumentAdjusted, InventoryIssued, IssueReturned, InventoryTransferred, ProductionCompleted, InventoryPosted, InventoryReversed, StockCountCompleted, PayrollPosted, JournalPosted, JournalReversed, clock_in, clock_out, new_employee, WhatsAppConversationStarted, WhatsAppMessageReceived, WhatsAppOrderPlaced, WhatsAppOrderAccepted, WhatsAppOrderReady, WhatsAppOrderOutForDelivery, or WhatsAppOrderCancelled; event_large_discount_only for discounts). Resolve recipients with list_users / list_roles. Saved recipient_users and recipient_roles are user and role ids, not login PINs. Email channel requires SMTP; missing recipient emails are warnings. Schedule actions are send_sales_snapshot, send_message, run_prompt, or propose_write. Event and live rules send the finding automatically, so omit action and message. run_prompt stores a read-only Kashif prompt; Confirm stays blocked until a new or changed prompt is dry-run checked. Updating other fields on an unchanged saved prompt skips the check. Custom prompts cannot propose writes. Unattended worker prompts use prefetched read-only facts; Check prompt and Run now keep the full Kashif tools.
 - For changes: use propose_* tools — never claim tools are missing when list_* or propose_* appear in your tool list.`,
 };
 
@@ -149,7 +152,8 @@ const FULL_DATABASE_CONTEXT = `Database context:
 - Tip amounts on paid orders: order.tip_amount (use get_tips — matches Advanced Sales tips column)
 - Saved tip distribution records: ${Tables.tip_distributions} (finalized after Tip Distribution screen — may be empty until saved)
 - Staff clock-in sessions: ${Tables.time_entries} (active session = clock_out is NONE). Use list_active_sessions for who is clocked in. Use get_current_session_sales for per-order-taker sales during their current session.
-- Paid orders have status = 'Paid'`;
+- Paid orders have status = 'Paid'
+- Automation rules: ${Tables.automation_rules}. Inbox rows: ${Tables.user_notifications}. SMTP send is API-only.`;
 
 const FULL_WORKFLOW = `Workflow:
 1. Call the appropriate data tool for the question domain (sales, inventory, operations).
@@ -168,6 +172,7 @@ const FULL_WORKFLOW = `Workflow:
 7e. For HR employees / employee# / employee number: use get_employee_detail or list_employees — never list_users (POS login accounts). get_employee_detail includes all linked HR data automatically.
 7f. For HR departments/positions/cost centers: list_departments, list_positions, list_cost_centers. For leave requests: list_hr_leave_requests.
 8. For unsold / no-sales products: use get_unsold_products with phrase like "last 60 days" — never infer unsold items from get_top_selling_dishes or get_product_mix alone.
+8a. For sales by order type: use get_sales_summary and report orderTypeBreakdown. For restaurant-wide top dishes: get_top_selling_dishes. For how often a customer orders: get_customer_sales. For top or searched customers: get_customer_analytics.
 8a. For dish ingredients / recipe / BOM: use get_dish_recipe (never list_menu_items alone, never propose_create_dish_ingredients for read-only). One dish: dishName/dishNumber/dishId. Catalog: omit dish filters. Dish→recipe counts only: countsOnly=true. Dishes with no ingredients: onlyMissingIngredients=true. Cross-compare: onlyWithIngredients=false. Omit modifier category: omitModifierCategories=true. When listing dishes, use name, number, and category (or Dish | Recipes for counts). Never print tool-call markup or DSML — use function calling only.
 9. For current clock-in session sales per order taker: use get_current_session_sales — not get_server_sales (which uses date ranges, not time_entry sessions).
 10. For tips collected / tip distribution shares: use get_tips with phrase (e.g. today). tipsCollected sums order tip_amount on paid orders. projectedShares shows each staff member's weighted share from tip_distribution settings.
@@ -283,6 +288,7 @@ export const AI_ASSISTANT_WRITE_RULES = [
   "For bulk changes, call propose_* with every affected row — the user reviews each row before confirming.",
   "Do not summarize or skip rows in a write proposal.",
   "For list/show/configure questions about Manage data, use list_* read tools. For create/update, use propose_* tools.",
+  "Automation rules are confirm-to-save. Confirm never sends messages. The always-on worker delivers enabled schedule, event, and live rules. Manage Run now is a manual override for schedule rules.",
   "Never say you only have reporting tools when list_* or propose_* tools are available.",
   "Users may ask to create or update data in any language (e.g. Turkish, German); use propose_* tools when the intent is clear even if they do not use English words.",
 ].join(" ");

@@ -24,6 +24,14 @@ async function resolveLocationId(db: ImportDbLike, name: string) {
   return rows?.[0]?.id;
 }
 
+function requireCreatedBy(context: WriteToolContext, t: TFunc) {
+  const userId = String(context.userId || context.user?.id || "").trim();
+  if (!userId) {
+    throw new Error(t("common:inbox.userRequired", {defaultValue: "Sign in to confirm this change"}));
+  }
+  return toRecordId(userId);
+}
+
 export function createAiPurchaseImportConfig({
   db,
   t,
@@ -87,7 +95,7 @@ export function createAiPurchaseImportConfig({
         extras: null,
         status: "draft",
         created_at: documentCreatedAtFromDateValue(null),
-        created_by: context.userId ? toRecordId(context.userId) : undefined,
+        created_by: requireCreatedBy(context, t),
       });
       const purchaseId = purchase?.id;
       if (!purchaseId) throw new Error("Failed to create purchase");
@@ -166,7 +174,7 @@ export function createAiWasteImportConfig({
         items: [],
         status: "draft",
         created_at: documentCreatedAtFromDateValue(null),
-        created_by: context.userId ? toRecordId(context.userId) : undefined,
+        created_by: requireCreatedBy(context, t),
       });
       const wasteId = waste?.id;
       if (!wasteId) throw new Error("Failed to create waste");
@@ -243,7 +251,7 @@ export function createAiIssueImportConfig({
         items: [],
         status: "draft",
         created_at: documentCreatedAtFromDateValue(null),
-        created_by: context.userId ? toRecordId(context.userId) : undefined,
+        created_by: requireCreatedBy(context, t),
       });
       const issueId = issue?.id;
       if (!issueId) throw new Error("Failed to create issue");
@@ -319,7 +327,7 @@ export function createAiAdjustmentImportConfig({
         items: [],
         status: "draft",
         created_at: documentCreatedAtFromDateValue(null),
-        created_by: context.userId ? toRecordId(context.userId) : undefined,
+        created_by: requireCreatedBy(context, t),
       });
       const adjustmentId = adjustment?.id;
       if (!adjustmentId) throw new Error("Failed to create adjustment");

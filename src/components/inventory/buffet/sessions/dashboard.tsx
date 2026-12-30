@@ -62,11 +62,11 @@ export const BuffetSessionDashboard = ({sessionId, onBack}: Props) => {
   };
 
   if (loading && !session) {
-    return <div className="p-6">{t("common:loading")}</div>;
+    return <div>{t("common:loading")}</div>;
   }
 
   if (!session) {
-    return <div className="p-6">{t("buffet.sessionNotFound")}</div>;
+    return <div>{t("buffet.sessionNotFound")}</div>;
   }
 
   if (showClosing || session.status === "closing") {
@@ -89,7 +89,7 @@ export const BuffetSessionDashboard = ({sessionId, onBack}: Props) => {
   const inProgress = session.status === "in_progress";
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex justify-between items-start">
         <div>
           <Button variant="neutral" onClick={onBack}>
@@ -112,19 +112,19 @@ export const BuffetSessionDashboard = ({sessionId, onBack}: Props) => {
       </div>
 
       <div className="grid grid-cols-4 gap-4">
-        <div className="bg-surface rounded-lg p-4">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.expectedGuests")}</div>
           <div className="text-2xl font-semibold">{session.expected_guests}</div>
         </div>
-        <div className="bg-surface rounded-lg p-4">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.actualGuests")}</div>
           <div className="text-2xl font-semibold">{session.actual_guests}</div>
         </div>
-        <div className="bg-surface rounded-lg p-4">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.buffetPrice")}</div>
           <div className="text-2xl font-semibold">{formatInventoryNumber(session.buffet_price)}</div>
         </div>
-        <div className="bg-surface rounded-lg p-4">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.projectedSales")}</div>
           <div className="text-2xl font-semibold">
             {formatInventoryNumber((session.actual_guests || session.expected_guests) * session.buffet_price)}

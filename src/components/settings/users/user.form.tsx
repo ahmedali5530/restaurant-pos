@@ -24,12 +24,11 @@ import {
   generateEmployeeNumber,
 } from "@/lib/labor-engine/employee.resolver.ts";
 import {recordIdToString} from "@/api/reports/shared/records.ts";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { UserRoleForm } from "@/components/settings/users/roles/role.form.tsx";
 import { ShiftForm } from "@/components/settings/users/shifts/shift.form.tsx";
 import { PROTECTED_LAST_ADMIN_ROLE_NAME } from "@/lib/access.rules.ts";
 import { listSyncBranches } from '@/lib/catalog-publish.ts';
+import { Plus } from "@phosphor-icons/react";
 
 const CATALOG_PUBLISH_ENABLED =
   String(import.meta.env.VITE_CATALOG_PUBLISH_ENABLED || '').toLowerCase() === 'true';
@@ -47,6 +46,13 @@ const validationSchema = yup.object({
   }).required(i18n.t('validation:required')),
   first_name: yup.string().required(i18n.t('validation:required')),
   last_name: yup.string().required(i18n.t('validation:required')),
+  email: yup
+    .string()
+    .nullable()
+    .transform((value) => (typeof value === 'string' && value.trim() === '' ? null : value))
+    .email(i18n.t('validation:email', { defaultValue: 'Enter a valid email' })),
+  phone: yup.string().nullable(),
+  whatsapp: yup.string().nullable(),
   login: yup
     .string()
     .required(i18n.t('validation:required'))
@@ -96,6 +102,9 @@ export const UserForm = ({
       },
       create_employee: true,
       employee_number: '',
+      email: '',
+      phone: '',
+      whatsapp: '',
       branch_ids: [],
     },
   });
@@ -120,6 +129,9 @@ export const UserForm = ({
       user_shift: null,
       create_employee: true,
       employee_number: '',
+      email: '',
+      phone: '',
+      whatsapp: '',
       branch_ids: [],
     });
     lastAutoEmployeeNumber.current = '';
@@ -136,6 +148,9 @@ export const UserForm = ({
         first_name: data.first_name,
         last_name: data.last_name,
         login: data.login,
+        email: data.email ?? '',
+        phone: data.phone ?? '',
+        whatsapp: data.whatsapp ?? '',
         user_role: data?.user_role ? {
           label: data.user_role.name,
           value: data.user_role.id,
@@ -202,6 +217,13 @@ export const UserForm = ({
     vals.roles = selectedRoleModules;
     vals.user_shift = values.user_shift?.value ? new StringRecordId(values.user_shift.value) : null;
     vals.login_method = values.login_method.value;
+    const trimContact = (value: unknown) => {
+      const text = String(value ?? '').trim();
+      return text || null;
+    };
+    vals.email = trimContact(values.email);
+    vals.phone = trimContact(values.phone);
+    vals.whatsapp = trimContact(values.whatsapp);
     // Empty selection = shared employee (all stores). Never send JS null — Surreal
     // option types want NONE / omit, and null was failing create when the
     // Branches dropdown was left on "All branches".
@@ -309,17 +331,17 @@ export const UserForm = ({
 
       if( data?.id ) {
         if (vals.login_method === "pin") {
-          await db.query(`UPDATE ${data.id} set first_name = $first_name, last_name = $last_name, login = $login, login_method = $login_method, password = crypto::bcrypt::generate($password), roles = $roles, user_role = $user_role, user_shift = $user_shift${branchClause}`, {
+          await db.query(`UPDATE ${data.id} set first_name = $first_name, last_name = $last_name, login = $login, login_method = $login_method, password = crypto::bcrypt::generate($password), roles = $roles, user_role = $user_role, user_shift = $user_shift, email = $email, phone = $phone, whatsapp = $whatsapp${branchClause}`, {
             ...vals,
             ...branchParams,
           });
         } else if (vals.password) {
-          await db.query(`UPDATE ${data.id} set first_name = $first_name, last_name = $last_name, login = $login, login_method = $login_method, password = crypto::bcrypt::generate($password), roles = $roles, user_role = $user_role, user_shift = $user_shift${branchClause}`, {
+          await db.query(`UPDATE ${data.id} set first_name = $first_name, last_name = $last_name, login = $login, login_method = $login_method, password = crypto::bcrypt::generate($password), roles = $roles, user_role = $user_role, user_shift = $user_shift, email = $email, phone = $phone, whatsapp = $whatsapp${branchClause}`, {
             ...vals,
             ...branchParams,
           });
         } else {
-          await db.query(`UPDATE ${data.id} set first_name = $first_name, last_name = $last_name, login = $login, login_method = $login_method, roles = $roles, user_role = $user_role, user_shift = $user_shift${branchClause}`, {
+          await db.query(`UPDATE ${data.id} set first_name = $first_name, last_name = $last_name, login = $login, login_method = $login_method, roles = $roles, user_role = $user_role, user_shift = $user_shift, email = $email, phone = $phone, whatsapp = $whatsapp${branchClause}`, {
             ...vals,
             ...branchParams,
           });
@@ -337,13 +359,16 @@ export const UserForm = ({
           roles: vals.roles,
           user_role: vals.user_role,
           user_shift: vals.user_shift,
+          email: vals.email,
+          phone: vals.phone,
+          whatsapp: vals.whatsapp,
           ...branchParams,
         };
 
         const result = await db.query(
           selectedBranchIds != null && selectedBranchIds.length
-            ? `INSERT INTO user (first_name, last_name, login, login_method, password, roles, user_role, user_shift, branch_ids) VALUES ($first_name, $last_name, $login, $login_method, crypto::bcrypt::generate($password), $roles, $user_role, $user_shift, $branch_ids) RETURN AFTER`
-            : `INSERT INTO user (first_name, last_name, login, login_method, password, roles, user_role, user_shift) VALUES ($first_name, $last_name, $login, $login_method, crypto::bcrypt::generate($password), $roles, $user_role, $user_shift) RETURN AFTER`,
+            ? `INSERT INTO user (first_name, last_name, login, login_method, password, roles, user_role, user_shift, email, phone, whatsapp, branch_ids) VALUES ($first_name, $last_name, $login, $login_method, crypto::bcrypt::generate($password), $roles, $user_role, $user_shift, $email, $phone, $whatsapp, $branch_ids) RETURN AFTER`
+            : `INSERT INTO user (first_name, last_name, login, login_method, password, roles, user_role, user_shift, email, phone, whatsapp) VALUES ($first_name, $last_name, $login, $login_method, crypto::bcrypt::generate($password), $roles, $user_role, $user_shift, $email, $phone, $whatsapp) RETURN AFTER`,
           userParams,
         );
         const createdUser = extractFirstRecord<User>(result);
@@ -433,7 +458,7 @@ export const UserForm = ({
               <InputField name="last_name" control={control} label={t('columns.lastName')} error={errors?.last_name?.message}/>
             </div>
             <div className="flex-1">
-              <label htmlFor="login_method">{t('forms.loginMethod')}</label>
+              <label className="form-label" htmlFor="login_method">{t('forms.loginMethod')}</label>
               <Controller
                 name="login_method"
                 control={control}
@@ -457,9 +482,18 @@ export const UserForm = ({
                 <InputField type="password" name="password" control={control} label={t('forms.password')} error={errors?.password?.message}/>
               </div>
             )}
+            <div className="flex-1">
+              <InputField name="email" control={control} label={t('columns.email')} error={errors?.email?.message}/>
+            </div>
+            <div className="flex-1">
+              <InputField name="phone" control={control} label={t('columns.phone')} error={errors?.phone?.message}/>
+            </div>
+            <div className="flex-1">
+              <InputField name="whatsapp" control={control} label={t('columns.whatsapp')} error={errors?.whatsapp?.message}/>
+            </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label htmlFor="user_role">{t('columns.role')}</label>
+                <label className="form-label" htmlFor="user_role">{t('columns.role')}</label>
                 <Controller
                   name="user_role"
                   control={control}
@@ -476,11 +510,11 @@ export const UserForm = ({
                 />
                 <span className="text-danger-600 text-sm">{errors?.user_role?.message as string}</span>
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setRoleModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setRoleModal(true)}><Plus /></IconTooltipButton>
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
-                <label htmlFor="user_shift">{t('columns.shift')}</label>
+                <label className="form-label" htmlFor="user_shift">{t('columns.shift')}</label>
                 <Controller
                   name="user_shift"
                   control={control}
@@ -497,12 +531,12 @@ export const UserForm = ({
                   )}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setShiftModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setShiftModal(true)}><Plus /></IconTooltipButton>
             </div>
 
             {CATALOG_PUBLISH_ENABLED && (
               <div className="flex-1">
-                <label htmlFor="branch_ids">{t('forms.userBranches')}</label>
+                <label className="form-label" htmlFor="branch_ids">{t('forms.userBranches')}</label>
                 <Controller
                   name="branch_ids"
                   control={control}

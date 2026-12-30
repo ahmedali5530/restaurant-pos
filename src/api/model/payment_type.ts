@@ -26,6 +26,9 @@ export interface PaymentType extends ID, Name, Priority{
   /** @deprecated unused after discount engine payment targets */
   has_discount: boolean
   type: string
+  points_per_currency_unit?: number | null
+  min_redeem_points?: number | null
+  max_redeem_points?: number | null
   tax?: Tax
   gateway?: PaymentGatewayProvider
   gateway_mode?: PaymentGatewayMode

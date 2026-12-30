@@ -1,7 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from "react";
 import { useTranslation } from 'react-i18next';
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faChevronDown, faChevronRight} from "@fortawesome/free-solid-svg-icons";
 import {ReportsLayout} from "@/screens/partials/reports.layout.tsx";
 import {useDB} from "@/api/db/db.ts";
 import {Tables} from "@/api/db/tables.ts";
@@ -21,6 +19,8 @@ import {useReportBranchScope} from "@/hooks/useReportBranchScope.ts";
 import {BranchBreakdown} from "@/components/reports/branch.breakdown.tsx";
 import {getRowBranchId} from "@/api/reports/shared/branch-scope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
+import { CaretDown, CaretRight, Check, Percent } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const safeNumber = (value: unknown) => {
   const parsed = Number(value);
@@ -1435,10 +1435,7 @@ const SalesSummary2Body = ({
                         >
                           <span className="flex w-1/2 items-center gap-1.5 pr-1">
                             {hasDetails ? (
-                              <FontAwesomeIcon
-                                icon={isExpanded ? faChevronDown : faChevronRight}
-                                className="w-3 shrink-0 text-muted"
-                              />
+                              <AppIcon icon={isExpanded ? CaretDown : CaretRight} className="w-3 shrink-0 text-muted" />
                             ) : (
                               <span className="inline-block w-3 shrink-0" />
                             )}

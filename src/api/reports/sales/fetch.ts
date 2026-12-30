@@ -22,6 +22,8 @@ export const SALES_SUMMARY_FETCHES = [
   "order_taxes",
   "order_taxes.tax",
   "order_type",
+  "user",
+  "cashier",
   "items",
   "items.item",
   "items.taxes",
@@ -48,8 +50,6 @@ export const PRODUCT_MIX_FETCHES = [
 /** Slimmer fetches for dashboard KPI cards (no deep modifiers). */
 export const DASHBOARD_KPI_FETCHES = [
   ...SALES_SUMMARY_FETCHES,
-  "user",
-  "cashier",
   "table",
   "customer",
   "floor",
@@ -81,6 +81,8 @@ export interface FetchOrdersOptions extends DateRangeFilter {
   tableRequired?: boolean;
   /** Orders with a delivery payload. */
   deliveryOnly?: boolean;
+  /** Limit to orders attached to these customers. */
+  customerIds?: string[];
 }
 
 const DISCOUNT_EXISTENCE_CONDITION =
@@ -113,6 +115,7 @@ export const fetchOrders = async (
     shiftId,
     tableRequired = false,
     deliveryOnly = false,
+    customerIds = [],
   } = options;
 
   const conditions: string[] = [];
@@ -148,6 +151,12 @@ export const fetchOrders = async (
   if (orderTypeFilter.condition) {
     conditions.push(orderTypeFilter.condition);
     Object.assign(params, orderTypeFilter.params);
+  }
+
+  const customerFilter = buildRecordInsideCondition("customer", customerIds, "customerIds");
+  if (customerFilter.condition) {
+    conditions.push(customerFilter.condition);
+    Object.assign(params, customerFilter.params);
   }
 
   const menuItemFilter = buildNestedRecordAnyCondition("items.item", menuItemIds, "menuItem");

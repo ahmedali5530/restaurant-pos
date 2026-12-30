@@ -60,21 +60,19 @@ export const getDishDetail = async (db: DbClient, options: DishOptions = {}) => 
 
   let query = `
     SELECT id, name, number, priority, price, cost, categories, tax, workflow, stage_overrides
-    FROM ${Tables.dishes}
-    WHERE deleted_at = NONE
-  `;
+    FROM ${Tables.dishes}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (number) {
-    query += ` AND number = $number`;
+    query += ` WHERE number = $number`;
     params.number = number;
   } else if (name) {
-    query += ` AND string::lowercase(name) CONTAINS $name`;
+    query += ` WHERE string::lowercase(name) CONTAINS $name`;
     params.name = name.toLowerCase();
   } else if (search) {
-    query += ` AND (string::lowercase(name) CONTAINS $search OR string::lowercase(string::concat('', number)) CONTAINS $search)`;
+    query += ` WHERE (string::lowercase(name) CONTAINS $search OR string::lowercase(string::concat('', number)) CONTAINS $search)`;
     params.search = search;
   }
   query += ` ORDER BY name ASC LIMIT ${limit} FETCH categories, tax, workflow`;
@@ -244,21 +242,19 @@ export const getTableDetail = async (db: DbClient, options: NameOrIdOptions & {n
     SELECT id, name, number, ask_for_covers, allow_multiple_orders, capacity,
       background, color, priority, x, y, width, height, rounded,
       floor, categories, order_types, payment_types
-    FROM ${Tables.tables}
-    WHERE deleted_at = NONE
-  `;
+    FROM ${Tables.tables}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (number) {
-    query += ` AND number = $number`;
+    query += ` WHERE number = $number`;
     params.number = number;
   } else if (name) {
-    query += ` AND (string::lowercase(name) CONTAINS $name OR string::lowercase(string::concat('', number)) CONTAINS $name)`;
+    query += ` WHERE (string::lowercase(name) CONTAINS $name OR string::lowercase(string::concat('', number)) CONTAINS $name)`;
     params.name = name.toLowerCase();
   } else if (search) {
-    query += ` AND (string::lowercase(name) CONTAINS $search OR string::lowercase(string::concat('', number)) CONTAINS $search)`;
+    query += ` WHERE (string::lowercase(name) CONTAINS $search OR string::lowercase(string::concat('', number)) CONTAINS $search)`;
     params.search = search;
   }
   query += ` ORDER BY number ASC LIMIT ${limit} FETCH floor, categories, order_types, payment_types`;
@@ -318,13 +314,13 @@ export const getDiscountDetail = async (db: DbClient, options: NameOrIdOptions =
   const search = normalizeSearch(options.search ?? name);
   const limit = Math.min(options.limit ?? 5, 20);
 
-  let query = `SELECT * FROM ${Tables.discounts} WHERE deleted_at = NONE`;
+  let query = `SELECT * FROM ${Tables.discounts}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (search) {
-    query += ` AND string::lowercase(name) CONTAINS $search`;
+    query += ` WHERE string::lowercase(name) CONTAINS $search`;
     params.search = search;
   }
   query += ` ORDER BY priority ASC, name ASC LIMIT ${limit}`;
@@ -396,13 +392,13 @@ export const getCouponDetail = async (db: DbClient, options: CouponOptions = {})
   const search = normalizeSearch(options.search ?? code);
   const limit = Math.min(options.limit ?? 5, 20);
 
-  let query = `SELECT * FROM ${Tables.coupons} WHERE deleted_at = NONE`;
+  let query = `SELECT * FROM ${Tables.coupons}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (search) {
-    query += ` AND (string::lowercase(code) CONTAINS $search OR string::lowercase(description) CONTAINS $search)`;
+    query += ` WHERE (string::lowercase(code) CONTAINS $search OR string::lowercase(description) CONTAINS $search)`;
     params.search = search;
   }
   query += ` ORDER BY priority ASC, code ASC LIMIT ${limit} FETCH categories, items`;
@@ -439,15 +435,13 @@ export const getExtraDetail = async (db: DbClient, options: NameOrIdOptions = {}
 
   let query = `
     SELECT id, name, value, apply_to_all, delivery, priority, tables, payment_types, order_types
-    FROM ${Tables.extras}
-    WHERE deleted_at = NONE
-  `;
+    FROM ${Tables.extras}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (search) {
-    query += ` AND string::lowercase(name) CONTAINS $search`;
+    query += ` WHERE string::lowercase(name) CONTAINS $search`;
     params.search = search;
   }
   query += ` ORDER BY priority ASC, name ASC LIMIT ${limit} FETCH tables, payment_types, order_types`;
@@ -498,13 +492,13 @@ export const getRoleDetail = async (db: DbClient, options: NameOrIdOptions = {})
   const search = normalizeSearch(options.search ?? name);
   const limit = Math.min(options.limit ?? 5, 20);
 
-  let query = `SELECT id, name, roles FROM ${Tables.user_roles} WHERE deleted_at = NONE`;
+  let query = `SELECT id, name, roles FROM ${Tables.user_roles}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (search) {
-    query += ` AND string::lowercase(name) CONTAINS $search`;
+    query += ` WHERE string::lowercase(name) CONTAINS $search`;
     params.search = search;
   }
   query += ` ORDER BY name ASC LIMIT ${limit}`;
@@ -528,15 +522,13 @@ export const getPrinterDetail = async (db: DbClient, options: PrinterOptions = {
 
   let query = `
     SELECT id, name, type, priority, ip_address, port, vid, pid, path, print_mode, paper_width_mm, command_set
-    FROM ${Tables.printers}
-    WHERE deleted_at = NONE
-  `;
+    FROM ${Tables.printers}`;
   const params: Record<string, unknown> = {};
   if (id) {
-    query += ` AND id = $id`;
+    query += ` WHERE id = $id`;
     params.id = toRecordId(id);
   } else if (search) {
-    query += ` AND string::lowercase(name) CONTAINS $search`;
+    query += ` WHERE string::lowercase(name) CONTAINS $search`;
     params.search = search;
   }
   query += ` ORDER BY priority ASC, name ASC LIMIT ${limit}`;

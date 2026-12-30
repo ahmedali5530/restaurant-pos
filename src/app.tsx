@@ -26,6 +26,7 @@ import {IntegrationProvider} from "@/providers/integration.provider.tsx";
 import {AiAssistantWidget} from "@/components/ai-assistant/assistant-widget.tsx";
 import {MasterNotificationCenter} from "@/components/notifications/master-notification-banner.tsx";
 import {AppToolbar} from "./components/common/app-toolbar.tsx";
+import {CatalogRefreshPrompt} from "./components/common/catalog-refresh.prompt.tsx";
 import {PosStoreProvider} from "@/providers/pos-store.provider.tsx";
 import {OwnOpenOrdersAccessBridge} from "@/providers/own-open-orders-access.bridge.tsx";
 import {TerminalSyncProvider} from "@/providers/terminal-sync.provider.tsx";
@@ -36,6 +37,7 @@ import {DesktopZoomController} from "@/components/desktop/desktop-zoom.tsx";
 import {SessionRefreshProvider} from "@/providers/session-refresh.provider.tsx";
 import {LicenseProvider} from "@/providers/license.provider.tsx";
 import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
+import {IconContext} from "@phosphor-icons/react";
 
 const queryClient = new QueryClient();
 
@@ -113,6 +115,7 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <IconContext.Provider value={{weight: "regular", size: "1.25em"}}>
       <ThemeProvider>
         <AntdThemeBridge>
           <DatabaseProvider>
@@ -132,6 +135,7 @@ function App() {
                                   <SessionExpiryBridge />
                                   <SessionRefreshProvider>
                                     <AppToolbar />
+                                    <CatalogRefreshPrompt />
                                     <I18nProvider>
                                       <OwnOpenOrdersAccessBridge />
                                       <LicenseGraceBanner />
@@ -163,6 +167,7 @@ function App() {
           </DatabaseProvider>
         </AntdThemeBridge>
       </ThemeProvider>
+      </IconContext.Provider>
     </QueryClientProvider>
   );
 }

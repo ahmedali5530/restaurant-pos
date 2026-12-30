@@ -43,7 +43,6 @@ export const listInventoryLocations = async (db: DbClient, options: ListOptions 
   const search = normalizeSearch(options.search);
   const query = `
     SELECT id, name, type, is_active FROM ${Tables.inventory_locations}
-    WHERE deleted_at = NONE
     ORDER BY name ASC
     LIMIT ${limit}
   `;

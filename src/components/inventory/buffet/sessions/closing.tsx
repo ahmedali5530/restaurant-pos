@@ -126,11 +126,11 @@ export const BuffetSessionClosing = ({sessionId, onBack, onClosed}: Props) => {
   const summary = useMemo(() => analytics, [analytics]);
 
   if (loading && !session) {
-    return <div className="p-6">{t("common:loading")}</div>;
+    return <div>{t("common:loading")}</div>;
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
           <Button variant="neutral" onClick={onBack}>
@@ -157,19 +157,19 @@ export const BuffetSessionClosing = ({sessionId, onBack, onClosed}: Props) => {
 
       {summary && (
         <div className="grid grid-cols-4 gap-4">
-          <div className="bg-surface rounded-lg p-4">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("buffet.totalFoodCost")}</div>
             <div className="text-xl font-semibold">{formatInventoryNumber(summary.totalFoodCost)}</div>
           </div>
-          <div className="bg-surface rounded-lg p-4">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("buffet.costPerGuest")}</div>
             <div className="text-xl font-semibold">{formatInventoryNumber(summary.costPerGuest)}</div>
           </div>
-          <div className="bg-surface rounded-lg p-4">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("buffet.wastePercent")}</div>
             <div className="text-xl font-semibold">{summary.wastePercent}%</div>
           </div>
-          <div className="bg-surface rounded-lg p-4">
+          <div className="card-dense">
             <div className="text-sm text-muted">{t("buffet.profit")}</div>
             <div className={classNames("text-xl font-semibold", summary.profit >= 0 ? "text-success-700" : "text-danger-700")}>
               {formatInventoryNumber(summary.profit)}

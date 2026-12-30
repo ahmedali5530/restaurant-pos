@@ -333,6 +333,37 @@
   },
   "toolbar": {
     "skipFinalPrint": "Omitir recibo final"
+  },
+  "catalogRefresh": {
+    "title": "Actualización de catálogo disponible",
+    "message": "Hay una actualización de catálogo para este terminal. Actualice ahora o más tarde. Las cuentas abiertas permanecen en este terminal.",
+    "now": "Actualizar ahora",
+    "later": "Más tarde",
+    "available": "Actualización de catálogo disponible"
+  },
+  "inbox": {
+    "open": "Notificaciones",
+    "title": "Bandeja",
+    "markRead": "Marcar leído",
+    "markAllRead": "Marcar todo leído",
+    "archive": "Archivar",
+    "archiveRead": "Archivar leídos",
+    "empty": "No hay notificaciones",
+    "emptyGroup": "No hay notificaciones en este grupo",
+    "groups": {
+      "all": "Todas",
+      "security": "Seguridad",
+      "rule": "Reglas",
+      "system": "Sistema",
+      "manual": "Manual"
+    },
+    "writeDenied": "No tiene permiso para confirmar este cambio",
+    "writeBlocked": "Esta propuesta tiene errores y no se puede aplicar",
+    "writeCancelled": "Propuesta descartada",
+    "writeLoading": "Cargando propuesta…",
+    "writeCancel": "Cancelar",
+    "userRequired": "Inicie sesión para confirmar este cambio",
+    "writeFailed": "No se pudo aplicar esta propuesta"
   }
 ,
   "desktopSetup": {

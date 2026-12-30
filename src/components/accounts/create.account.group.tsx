@@ -140,7 +140,7 @@ export const CreateAccountGroup: FC<CreateAccountGroupProps> = ({
             <InputField name="name" control={control} id="group_name" className="w-full" label={t('columns.name')} error={errors.name?.message}/>
           </div>
           <div>
-            <label htmlFor="head_type">{t('columns.mainHead')}</label>
+            <label className="form-label" htmlFor="head_type">{t('columns.mainHead')}</label>
             <Controller
               name="head_type"
               control={control}
@@ -157,7 +157,7 @@ export const CreateAccountGroup: FC<CreateAccountGroupProps> = ({
             )}
           </div>
           <div>
-            <label htmlFor="group_normal_balance">{t('forms.normalBalance')}</label>
+            <label className="form-label" htmlFor="group_normal_balance">{t('forms.normalBalance')}</label>
             <Controller
               name="normal_balance"
               control={control}

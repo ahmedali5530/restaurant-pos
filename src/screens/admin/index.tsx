@@ -1,7 +1,5 @@
-import { TabList, Tabs } from "react-aria-components";
-import { Layout } from "@/screens/partials/layout.tsx";
-import { Tab, TabPanel } from "@/components/common/react-aria/tabs";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useParams } from "react-router";
 import { AdminFloors } from "@/components/settings/floors";
 import { AdminTables } from "@/components/settings/tables";
 import { AdminSelfOrder } from "@/components/settings/self_order";
@@ -17,85 +15,26 @@ import { AdminOrderTypes } from "@/components/settings/order_types";
 import { AdminPaymentTypes } from "@/components/settings/payment_types";
 import { AdminTaxes } from "@/components/settings/taxes";
 import { AdminUsers } from "@/components/settings/users";
-import { SecurityAlertsPanel } from "@/components/admin/security-alerts";
+import { AdminAutomationRules } from "@/components/settings/automation_rules";
 import { CatalogPublishPanel } from "@/components/settings/catalog_publish";
-import ScrollContainer from "react-indiana-drag-scroll";
 import {AdminMenus} from "@/components/settings/menu";
 import {AdminPrints} from "@/components/settings/prints";
 import { AdminExtras } from "@/components/settings/extras";
 import { AdminCoupons } from "@/components/settings/coupons";
-import {useSecurity} from "@/hooks/useSecurity.ts";
 import {useTranslation} from 'react-i18next';
 import {DocumentTitle} from "@/components/common/document-title.tsx";
+import {CardPageTitle} from "@/components/common/card.page.title.tsx";
 import {filterPagesByBuildModule, firstPageKey} from "@/lib/build-modules.ts";
 
-const CATALOG_PUBLISH_ENABLED =
-  String(import.meta.env.VITE_CATALOG_PUBLISH_ENABLED || '').toLowerCase() === 'true';
-
-const BASE_ADMIN_TAB_KEYS = [
-  'dishes',
-  'availability',
-  'menus',
-  'categories',
-  'modifier_groups',
-  'tables',
-  'qr_ordering',
-  'floors',
-  'discounts',
-  'coupons',
-  'kitchens',
-  'workflows',
-  'printers',
-  'print_settings',
-  'order_types',
-  'payment_types',
-  'extras',
-  'taxes',
-  'users',
-  'security_alerts',
-] as const;
-
-type BaseAdminTabKey = (typeof BASE_ADMIN_TAB_KEYS)[number];
-type AdminTabKey = BaseAdminTabKey | 'catalog_publish';
-
-const ADMIN_TAB_KEYS: AdminTabKey[] = CATALOG_PUBLISH_ENABLED
-  ? [...BASE_ADMIN_TAB_KEYS, 'catalog_publish']
-  : [...BASE_ADMIN_TAB_KEYS];
-
-const TAB_I18N_KEYS: Record<AdminTabKey, string> = {
-  dishes: 'tabs.dishes',
-  availability: 'tabs.availability',
-  menus: 'tabs.menus',
-  categories: 'tabs.categories',
-  modifier_groups: 'tabs.modifierGroups',
-  tables: 'tabs.tables',
-  qr_ordering: 'tabs.qrOrdering',
-  floors: 'tabs.floors',
-  discounts: 'tabs.discounts',
-  coupons: 'tabs.coupons',
-  kitchens: 'tabs.kitchens',
-  workflows: 'tabs.workflows',
-  printers: 'tabs.printers',
-  print_settings: 'tabs.printSettings',
-  order_types: 'tabs.orderTypes',
-  payment_types: 'tabs.paymentTypes',
-  extras: 'tabs.extras',
-  taxes: 'tabs.taxes',
-  users: 'tabs.users',
-  security_alerts: 'tabs.securityAlerts',
-  catalog_publish: 'tabs.catalogPublish',
-};
-
-/** Stable permission codes stored in user roles — not translated labels. */
-const ADMIN_TAB_MODULES: Record<AdminTabKey, string> = {
+/** Build-time module ids (VITE_APP_MODULES / _EXCLUDE). qr_ordering is independent of tables. */
+const ADMIN_TAB_BUILD_MODULES = {
   dishes: 'admin.dishes',
   availability: 'admin.dishes',
   menus: 'admin.menus',
   categories: 'admin.categories',
   modifier_groups: 'admin.modifier_groups',
   tables: 'admin.tables',
-  /** Role access still shares tables; build filter uses ADMIN_TAB_BUILD_MODULES. */
-  qr_ordering: 'admin.tables',
+  qr_ordering: 'admin.qr_ordering',
   floors: 'admin.floors',
   discounts: 'admin.discounts',
   coupons: 'admin.coupons',
@@ -108,23 +47,18 @@ const ADMIN_TAB_MODULES: Record<AdminTabKey, string> = {
   extras: 'admin.extras',
   taxes: 'admin.taxes',
   users: 'admin.users',
-  security_alerts: 'admin.security_alerts',
+  automation_rules: 'admin.automation_rules',
   catalog_publish: 'admin.catalog_publish',
-};
-
-/** Build-time module ids (VITE_APP_MODULES / _EXCLUDE). qr_ordering is independent of tables. */
-const ADMIN_TAB_BUILD_MODULES: Record<AdminTabKey, string> = {
-  ...ADMIN_TAB_MODULES,
-  qr_ordering: 'admin.qr_ordering',
-};
+} as const;
 
 export const Admin = () => {
-  const [selected, setSelected] = useState<AdminTabKey>('dishes');
-  const {protectAction} = useSecurity();
+  const {page} = useParams<{page: string}>();
   const { t } = useTranslation('admin');
   const { t: tNav } = useTranslation('navigation');
 
   const pages = useMemo(() => {
+    const catalogPublishEnabled =
+      String(import.meta.env.VITE_CATALOG_PUBLISH_ENABLED || '').toLowerCase() === 'true';
     const all = {
       dishes: { component: <AdminDishes/>, title: t('tabs.dishes') },
       availability: { component: <AdminAvailability/>, title: t('tabs.availability') },
@@ -145,55 +79,28 @@ export const Admin = () => {
       extras: { component: <AdminExtras/>, title: t('tabs.extras') },
       taxes: { component: <AdminTaxes/>, title: t('tabs.taxes') },
       users: { component: <AdminUsers/>, title: t('tabs.users') },
-      security_alerts: { component: <SecurityAlertsPanel/>, title: t('tabs.securityAlerts') },
-      catalog_publish: { component: <CatalogPublishPanel/>, title: t('tabs.catalogPublish') },
+      automation_rules: { component: <AdminAutomationRules/>, title: t('tabs.automationRules') },
+      ...(catalogPublishEnabled
+        ? { catalog_publish: { component: <CatalogPublishPanel/>, title: t('tabs.catalogPublish') } }
+        : {}),
     };
     return filterPagesByBuildModule(all, ADMIN_TAB_BUILD_MODULES);
   }, [t]);
 
-  const tabKeys = useMemo(
-    () => (Object.keys(pages) as AdminTabKey[]).filter((key) => ADMIN_TAB_KEYS.includes(key)),
-    [pages],
-  );
-
-  const selectedKey = (firstPageKey(pages, selected) || 'dishes') as AdminTabKey;
+  const selectedKey = firstPageKey(pages, page);
+  const active = pages[selectedKey as keyof typeof pages];
 
   return (
-    <Layout>
-      <DocumentTitle parts={[pages[selectedKey]?.title, tNav('sidebar.manage')]} />
+    <>
+      <DocumentTitle parts={[active?.title, tNav('sidebar.manage')]} />
       <div data-testid="admin-page">
-        <Tabs
-          className="w-full flex flex-col"
-          selectedKey={selectedKey}
-          onSelectionChange={(key: string) => protectAction(() => setSelected(key as AdminTabKey), {
-            module: ADMIN_TAB_MODULES[key as AdminTabKey],
-            description: t('tabs.accessTab', { title: pages[key as AdminTabKey].title }),
-          })}
-        >
-          <ScrollContainer mouseScroll hideScrollbars={false} className="flex-grow-0 flex-shrink">
-            <TabList
-              aria-label={t('tabs.ariaLabel')}
-              className="flex flex-row gap-3 px-1 py-3 flex-nowrap"
-              data-testid="admin-tabs"
-            >
-              {tabKeys.map(key => (
-                <Tab
-                  id={key}
-                  key={key}
-                  data-testid={`admin-tab-${key}`}
-                >{t(TAB_I18N_KEYS[key])}</Tab>
-              ))}
-            </TabList>
-          </ScrollContainer>
-          {tabKeys.map((key) => (
-            <TabPanel id={key} key={key} className="bg-surface-elevated shadow flex-grow flex-shrink-0">
-              <div data-testid={`admin-panel-${key}`}>
-                {pages[key].component}
-              </div>
-            </TabPanel>
-          ))}
-        </Tabs>
+        <div className="card">
+          <CardPageTitle>{active?.title}</CardPageTitle>
+          <div data-testid={`admin-panel-${selectedKey}`}>
+            {active?.component}
+          </div>
+        </div>
       </div>
-    </Layout>
+    </>
   )
 }

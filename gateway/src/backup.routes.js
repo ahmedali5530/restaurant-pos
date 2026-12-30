@@ -13,6 +13,7 @@ const {
   resolveSurrealBin,
   maxUploadBytes,
 } = require('./backup.helpers');
+const { exportDatabaseHttp, importDatabaseHttp } = require('./backup.http');
 
 const router = express.Router();
 
@@ -89,7 +90,22 @@ function formatSurrealCliError(command, code, stderr) {
   return `surreal ${command} exited with code ${code}`;
 }
 
-function runSurrealToFile(command, filePath) {
+/** @param {'export'|'import'} command @param {string} filePath */
+async function runBackupCommand(command, filePath) {
+  try {
+    if (command === 'export') {
+      await exportDatabaseHttp(filePath);
+      return;
+    }
+    await importDatabaseHttp(filePath);
+    return;
+  } catch (httpError) {
+    console.error(`database ${command} HTTP failed, trying Surreal CLI:`, httpError.message);
+  }
+  await runSurrealCliToFile(command, filePath);
+}
+
+function runSurrealCliToFile(command, filePath) {
   return new Promise((resolve, reject) => {
     const cfg = surrealCliConfig();
     const child = spawn(
@@ -121,7 +137,9 @@ function runSurrealToFile(command, filePath) {
     child.stderr.on('data', capture);
     child.on('error', (err) => {
       if (err && err.code === 'ENOENT') {
-        const missing = new Error(`Surreal CLI not found at ${cfg.bin}`);
+        const missing = new Error(
+          `Surreal CLI was not found (${cfg.bin}). Database backup uses HTTP export when the CLI is missing; rebuild the gateway image if you need the CLI fallback.`,
+        );
         missing.status = 500;
         reject(missing);
         return;
@@ -154,7 +172,7 @@ router.get('/database', requireDatabaseBackupAccess, async (req, res) => {
   );
 
   try {
-    await runSurrealToFile('export', tmp);
+    await runBackupCommand('export', tmp);
 
     const stat = await fs.promises.stat(tmp);
     if (!stat.size) {
@@ -230,7 +248,7 @@ router.post('/database', requireDatabaseBackupAccess, async (req, res) => {
       throw err;
     }
 
-    await runSurrealToFile('import', tmp);
+    await runBackupCommand('import', tmp);
     return res.json({ ok: true, bytes: size });
   } catch (err) {
     console.error('database restore failed:', err.message);

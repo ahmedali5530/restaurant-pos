@@ -4,8 +4,6 @@ import {useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {createColumnHelper} from "@tanstack/react-table";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {InventoryItemForm} from "@/components/inventory/items/form.tsx";
@@ -17,6 +15,7 @@ import {getReorderLevelForStore} from "@/utils/inventory.ts";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {deleteInventoryItem} from "@/lib/inventory/item.delete.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryItems = () => {
   const {t} = useTranslation(["inventory", "common", "toast"]);
@@ -148,7 +147,7 @@ export const InventoryItems = () => {
                 setFormModal(true);
               }}
             >
-              <FontAwesomeIcon icon={faPencil} />
+              <PencilSimple />
             </IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
@@ -189,7 +188,7 @@ export const InventoryItems = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             {" "}
             Item

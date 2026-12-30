@@ -20,6 +20,14 @@
 
   overflow: auto;
 
+  &[data-entering] {
+    animation: overlay-fade-in var(--motion-base) var(--ease-out);
+  }
+
+  &[data-exiting] {
+    animation: overlay-fade-out var(--motion-base) var(--ease-in);
+  }
+
   /* Full-screen modals must not page-scroll — scrollbars break touch drag. */
   &:has(.modal-full) {
     overflow: hidden;
@@ -38,51 +46,63 @@
 }
 
 .react-aria-Modal {
-  transform-origin: bottom center;
-  will-change: transform, clip-path, opacity;
+  transform-origin: center center;
+  will-change: transform, opacity;
 
   &[data-entering] {
-    //animation: genieIn 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: overlay-modal-in var(--motion-base) var(--ease-out);
   }
 
   &[data-exiting] {
-    //animation: genieOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: overlay-modal-out var(--motion-base) var(--ease-in);
   }
 }
 
-@keyframes genieIn {
-  0% {
-    transform: translateY(120%) scaleY(0.01) scaleX(0.1);
-    opacity: 0;
+.react-aria-ModalOverlay.bottom-sheet .react-aria-Modal {
+  transform-origin: bottom center;
+
+  &[data-entering] {
+    animation: overlay-sheet-in var(--motion-panel) var(--ease-out);
   }
-  20% {
-    transform: translateY(80%) scaleY(0.15) scaleX(0.4);
-    opacity: 0.6;
-  }
-  40% {
-    transform: translateY(50%) scaleY(0.4) scaleX(0.6);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(0) scale(1);
+
+  &[data-exiting] {
+    animation: overlay-sheet-out var(--motion-panel) var(--ease-in);
   }
 }
 
-@keyframes genieOut {
-  0% {
-    transform: translateY(0) scale(1);
+.overlay-popover {
+  transform-origin: top center;
+
+  &[data-entering] {
+    animation: overlay-pop-in var(--motion-fast) var(--ease-out);
+  }
+
+  &[data-exiting] {
+    animation: overlay-pop-out 100ms var(--ease-in);
+  }
+
+  &[data-placement="top"] {
+    transform-origin: bottom center;
+  }
+}
+
+@keyframes overlay-pop-out {
+  from {
     opacity: 1;
+    transform: translateY(0);
   }
-  30% {
-    transform: translateY(-8%) scaleY(1.1) scaleX(1.05);
-  }
-  60% {
-    transform: translateY(50%) scaleY(0.4) scaleX(0.6);
-  }
-  100% {
-    transform: translateY(120%) scaleY(0.05) scaleX(0.3);
+  to {
     opacity: 0;
+    transform: translateY(-4px);
   }
+}
+
+.overlay-confirm[data-entering] {
+  animation: overlay-modal-in var(--motion-base) var(--ease-out);
+}
+
+.overlay-confirm[data-exiting] {
+  animation: overlay-modal-out var(--motion-base) var(--ease-in);
 }
 
 .react-aria-Dialog {
@@ -179,6 +199,14 @@
 }
 
 .react-aria-Tooltip {
+  &[data-entering] {
+    animation: overlay-fade-in var(--motion-fast) var(--ease-out);
+  }
+
+  &[data-exiting] {
+    animation: overlay-fade-out 100ms var(--ease-in);
+  }
+
   .react-aria-OverlayArrow svg {
     display: block;
   }

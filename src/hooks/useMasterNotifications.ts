@@ -11,9 +11,8 @@
  *  - order_void / order_refund (CREATE)
  *  - order_discount (CREATE, filtered to "large" discounts — see LARGE_DISCOUNT_*)
  *  - employee (CREATE = new hire)
- *  - security_alerts — not a SurrealDB table (served over the gateway HTTP
- *    API by a separate anomaly-detector service), so this is polled rather
- *    than live-subscribed, same as the existing sidebar badge.
+ *
+ * Security alerts go to the in-app inbox, not this Master banner.
  *
  * The Master user's own actions never generate a notification for themselves.
  */
@@ -24,7 +23,6 @@ import { useDB } from "@/api/db/db.ts";
 import { Tables } from "@/api/db/tables.ts";
 import { toRecordId } from "@/lib/utils.ts";
 import { PROTECTED_LAST_ADMIN_ROLE_NAME } from "@/lib/access.rules.ts";
-import { fetchSecurityAlerts, type SecurityAlert } from "@/lib/alerts.service.ts";
 import { toLuxonDateTime } from "@/lib/datetime.ts";
 import i18n from "@/lib/i18n.ts";
 
@@ -36,16 +34,13 @@ import i18n from "@/lib/i18n.ts";
 const LARGE_DISCOUNT_RATE_THRESHOLD = 20; // percent
 const LARGE_DISCOUNT_AMOUNT_THRESHOLD = 50000;
 
-const SECURITY_ALERT_POLL_MS = 20 * 1000;
-
 export type MasterNotificationType =
   | "clock_in"
   | "clock_out"
   | "void"
   | "refund"
   | "discount"
-  | "new_employee"
-  | "security_alert";
+  | "new_employee";
 
 export interface MasterNotification {
   id: string;
@@ -85,8 +80,6 @@ export function useMasterNotifications() {
   // don't each trigger their own lookup round-trip.
   const nameCacheRef = useRef<Map<string, string>>(new Map());
   const notifiedClockOutRef = useRef<Set<string>>(new Set());
-  const seenAlertIdsRef = useRef<Set<string> | null>(null);
-
   const push = (notification: Omit<MasterNotification, "id" | "at">) => {
     setNotifications((current) => [
       {...notification, id: `${notification.type}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, at: new Date().toISOString()},
@@ -243,52 +236,6 @@ export function useMasterNotifications() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMaster, currentUserKey]);
-
-  // security_alerts isn't a SurrealDB table (served over the gateway HTTP API
-  // by a separate anomaly-detector service) — poll it instead of a live query.
-  useEffect(() => {
-    if (!isMaster) {
-      seenAlertIdsRef.current = null;
-      return;
-    }
-
-    let cancelled = false;
-
-    const poll = async () => {
-      let alerts: SecurityAlert[];
-      try {
-        alerts = await fetchSecurityAlerts({status: "open", limit: 50});
-      } catch {
-        return;
-      }
-      if (cancelled) return;
-
-      if (seenAlertIdsRef.current === null) {
-        // First poll after mount just baselines — don't replay pre-existing
-        // open alerts as if they just happened.
-        seenAlertIdsRef.current = new Set(alerts.map((alert) => alert.id));
-        return;
-      }
-
-      for (const alert of alerts) {
-        if (seenAlertIdsRef.current.has(alert.id)) continue;
-        seenAlertIdsRef.current.add(alert.id);
-        push({
-          type: "security_alert",
-          severity: alert.severity === "critical" ? "critical" : alert.severity === "warning" ? "warning" : "info",
-          title: nt("securityAlertTitle"),
-          message: `${alert.rule_name}${alert.actor_login ? ` — ${alert.actor_login}` : ""}`,
-        });
-      }
-    };
-
-    void poll();
-    const interval = setInterval(poll, SECURITY_ALERT_POLL_MS);
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
-  }, [isMaster]);
 
   return {notifications, dismiss};
 }

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   hasHydratedOrderItems,
   mergeOrderCardSnapshot,
+  mergeOrderItems,
   mergeRemoteRelations,
+  orderItemsNeedRemoteDishes,
 } from '@/lib/pos-order-merge.ts';
 
 describe('pos-order-merge', () => {
@@ -92,5 +94,22 @@ describe('pos-order-merge', () => {
     const merged = mergeRemoteRelations(local, remote);
     expect(merged.payments).toHaveLength(2);
     expect(merged.payments[0].amount).toBe(5);
+  });
+
+  it('asks for a remote FETCH when a local line has no dish name', () => {
+    expect(orderItemsNeedRemoteDishes({
+      items: [{ id: 'order_item:a', price: 10, quantity: 1 }],
+    })).toBe(true);
+    expect(orderItemsNeedRemoteDishes({
+      items: [{ id: 'order_item:a', price: 10, quantity: 1, item: { id: 'menu_item:1', name: 'Soup' } }],
+    })).toBe(false);
+  });
+
+  it('fills a missing local dish from the remote FETCH line', () => {
+    const merged = mergeOrderItems(
+      [{ id: 'order_item:a', price: 10, quantity: 1 }],
+      [{ id: 'order_item:a', price: 10, quantity: 1, item: { id: 'menu_item:1', name: 'Soup' } }],
+    );
+    expect(merged[0].item.name).toBe('Soup');
   });
 });

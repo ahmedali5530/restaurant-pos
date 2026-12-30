@@ -153,7 +153,8 @@ export const fetchEmployees = async (
   db: DbClient,
   options: FetchEmployeesOptions = {},
 ): Promise<Employee[]> => {
-  const {employeeIds = [], activeOnly = true} = options;
+  // Default includes soft-deleted employees so historical labor reports still resolve names.
+  const {employeeIds = [], activeOnly = false} = options;
   const conditions: string[] = [];
   const params: Record<string, string> = {};
 

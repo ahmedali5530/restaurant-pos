@@ -141,7 +141,9 @@
     "loginTaken": "Een andere gebruiker heeft al deze login/PIN — kies een andere.",
     "passwordTaken": "Een andere gebruiker heeft al dit wachtwoord — kies een ander.",
     "dishCostsSynced": "Kosten bijgewerkt voor {{dishes}} gerecht(en) vanuit {{items}} voorraadartikel(en)",
-    "barcodeInUse": "Barcode {{code}} wordt al gebruikt door {{name}}"
+    "barcodeInUse": "Barcode {{code}} wordt al gebruikt door {{name}}",
+    "customerSaved": "Klant {{name}} opgeslagen",
+    "customerSaveFailed": "Klant kon niet worden opgeslagen"
   },
   "settingsDelete": {
     "deactivated": "{{entity}} is in gebruik en is gedeactiveerd.",

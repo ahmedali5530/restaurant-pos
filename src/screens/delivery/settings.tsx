@@ -9,8 +9,6 @@ import {Button} from "@/components/common/input/button.tsx";
 import {useForm, Controller, useFieldArray, useWatch} from "react-hook-form";
 import * as yup from "yup";
 import {yupResolver} from "@hookform/resolvers/yup";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {Menu} from "@/api/model/menu.ts";
@@ -18,6 +16,7 @@ import {StringRecordId} from "surrealdb";
 import {TimePicker} from "@/components/common/antd/time.picker.tsx";
 import {DeliveryBannersSection} from "@/components/delivery/delivery-banners-section.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface DeliveryTimingEntry {
   id: string;
@@ -342,7 +341,7 @@ export const DeliverySettings = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="delivery_menu">{t('settings.deliveryMenu')}</label>
+                  <label className="form-label" htmlFor="delivery_menu">{t('settings.deliveryMenu')}</label>
                   <Controller
                     name="delivery_menu"
                     control={control}
@@ -412,7 +411,7 @@ export const DeliverySettings = () => {
                       onClick={addCustomDate}
                       className="flex items-center gap-2"
                     >
-                      <FontAwesomeIcon icon={faPlus} size="sm" />
+                      <Plus size={14} />
                       Add Custom Date
                     </Button>
                   </div>
@@ -501,7 +500,7 @@ export const DeliverySettings = () => {
                                   onClick={() => remove(index)}
                                   className="text-red-600 hover:text-red-700"
                                 >
-                                  <FontAwesomeIcon icon={faTrash} size="sm" />
+                                  <Trash size={14} />
                                 </IconTooltipButton>
                               </div>
                             )}

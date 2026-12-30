@@ -17,11 +17,10 @@ import {LabelValue} from "@/api/model/common.ts";
 import {AccountGroup} from "@/api/model/account.group.ts";
 import {getNormalBalanceOptions} from "@/components/accounts/account.constants.ts";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {CreateAccountGroup} from "@/components/accounts/create.account.group.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
+import { Plus } from "@phosphor-icons/react";
 
 interface CreateAccountProps {
   addModal: boolean;
@@ -206,7 +205,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
             <div>
               <div className="flex gap-2 items-end">
                 <div className="flex-1">
-                  <label htmlFor="account_group">{t('columns.group')}</label>
+                  <label className="form-label" htmlFor="account_group">{t('columns.group')}</label>
                   <Controller
                     name="group"
                     control={control}
@@ -221,7 +220,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
                   />
                 </div>
                 <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setGroupModal(true)}>
-                  <FontAwesomeIcon icon={faPlus}/>
+                  <Plus />
                 </IconTooltipButton>
               </div>
               {errors.group && (
@@ -232,7 +231,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
               )}
             </div>
             <div>
-              <label htmlFor="normal_balance">{t('forms.normalBalance')}</label>
+              <label className="form-label" htmlFor="normal_balance">{t('forms.normalBalance')}</label>
               <Controller
                 name="normal_balance"
                 control={control}
@@ -249,7 +248,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
               )}
             </div>
             <div>
-              <label htmlFor="parent_account">{t('forms.parentAccount')}</label>
+              <label className="form-label" htmlFor="parent_account">{t('forms.parentAccount')}</label>
               <Controller
                 name="parent"
                 control={control}

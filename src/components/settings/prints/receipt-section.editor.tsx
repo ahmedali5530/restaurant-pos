@@ -1,8 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import {Controller, Control, useFieldArray, useWatch, UseFormSetValue, UseFormGetValues} from "react-hook-form";
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTimes} from "@fortawesome/free-solid-svg-icons";
 import {Switch} from "@/components/common/input/switch.tsx";
 import {Input} from "@/components/common/input/input.tsx";
 import {Textarea} from "@/components/common/input/textarea.tsx";
@@ -10,6 +8,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {DEFAULT_SECTION_IMAGE_PX, emptyReceiptSection} from "@/api/model/receipt-section.ts";
 import {detectMimeType, toArrayBuffer} from "@/utils/files.ts";
+import { Plus, X } from "@phosphor-icons/react";
 
 interface Props {
   control: Control<any>
@@ -94,7 +93,7 @@ const SectionRow = ({
           control={control}
           render={({field: f}) => (
             <div className="min-w-[120px]">
-              <label className="">{t('forms.sectionType')}</label>
+              <label className="form-label">{t('forms.sectionType')}</label>
               <select
                 className="input w-full"
                 value={f.value || 'text'}
@@ -115,7 +114,7 @@ const SectionRow = ({
           control={control}
           render={({field: f}) => (
             <div className="min-w-[120px]">
-              <label className="">{t('forms.sectionAlign')}</label>
+              <label className="form-label">{t('forms.sectionAlign')}</label>
               <select className="input w-full" value={f.value || 'center'} onChange={f.onChange}>
                 <option value="left">{t('forms.sectionAlignLeft')}</option>
                 <option value="center">{t('forms.sectionAlignCenter')}</option>
@@ -131,7 +130,7 @@ const SectionRow = ({
             control={control}
             render={({field: f}) => (
               <div className="min-w-[120px]">
-                <label className="">{t('forms.sectionSize')}</label>
+                <label className="form-label">{t('forms.sectionSize')}</label>
                 <select className="input w-full" value={f.value || 'normal'} onChange={f.onChange}>
                   <option value="normal">{t('forms.sectionSizeNormal')}</option>
                   <option value="medium">{t('forms.sectionSizeMedium')}</option>
@@ -210,7 +209,7 @@ const SectionRow = ({
                       className="absolute -top-2 -right-2 bg-danger-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-danger-600 transition-colors"
                       aria-label={t('forms.removeSectionImage')}
                     >
-                      <FontAwesomeIcon icon={faTimes} size="xs" />
+                      <X size={12} />
                     </button>
                   </div>
                 ) : (
@@ -225,7 +224,7 @@ const SectionRow = ({
 
               return (
                 <div>
-                  <label className="">{t('forms.sectionContent')}</label>
+                  <label className="form-label">{t('forms.sectionContent')}</label>
                   <Textarea
                     className="w-full min-h-[72px]"
                     value={typeof contentField.value === 'string' ? contentField.value : ''}
@@ -331,7 +330,7 @@ export const ReceiptSectionEditor = ({control, name, label, setValue, getValues}
         <Button
           type="button"
           variant="secondary"
-          icon={faPlus}
+          icon={Plus}
           onClick={() => append(emptyReceiptSection())}
         >
           {t('forms.addSection')}

@@ -7,6 +7,7 @@ import {appPage} from "@/store/jotai.ts";
 import {useDB} from "@/api/db/db.ts";
 import {getTrackingUserFields, postTracking, withOrderTrackingPayload} from "@/lib/tracking.service.ts";
 import {moduleMatchCandidates, normalizeModules, getUserModules, getProtectModulesSource} from "@/lib/access.rules.ts";
+import {storeModuleGrant} from "@/lib/module-grant.ts";
 
 export interface ProtectedActionOptions {
   description: string;
@@ -79,6 +80,7 @@ export const useSecurity = () => {
       }
       const candidates = moduleMatchCandidates(module);
       if (candidates.some((candidate) => userModules.includes(candidate))) {
+        storeModuleGrant(module);
         action();
         onSuccess?.();
         void trackProtectActionSuccess(options, 'auto');
@@ -95,6 +97,7 @@ export const useSecurity = () => {
       alternateModule,
       excludeUserId,
       onConfirm: (manager?: SecurityManager, usedAuthType?: AuthType) => {
+        storeModuleGrant(module);
         action();
         onSuccess?.(manager);
         void trackProtectActionSuccess(options, usedAuthType ?? authType, manager);

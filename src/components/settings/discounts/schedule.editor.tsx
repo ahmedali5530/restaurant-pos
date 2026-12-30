@@ -49,7 +49,7 @@ export const DiscountScheduleEditor = ({ value, onChange }: Props) => {
       {schedules.map((schedule, idx) => (
         <div key={idx} className="border rounded-lg p-3 flex flex-col gap-3">
           <div>
-            <label className="block text-sm font-medium mb-2">
+            <label className="form-label">
               {t('discountEngine.fields.daysOfWeek')}
             </label>
             <div className="input-group flex-wrap w-full">

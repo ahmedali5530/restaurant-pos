@@ -4,8 +4,6 @@ import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { User } from "@/api/model/user.ts";
 import { UserForm } from "@/components/settings/users/user.form.tsx";
@@ -24,6 +22,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {PROTECTED_LAST_ADMIN_ROLE_NAME} from "@/lib/access.rules.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import {toast} from "sonner";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 const AdminUsersList = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -44,7 +43,20 @@ const AdminUsersList = () => {
       header: t('columns.lastName')
     }),
     columnHelper.accessor("login", {
-      header: t('columns.login')
+      header: t('columns.login'),
+      cell: info => info.row.original.login_method === 'pin' ? '****' : info.getValue()
+    }),
+    columnHelper.accessor("email", {
+      header: t('columns.email'),
+      cell: info => info.getValue() || '-',
+    }),
+    columnHelper.accessor("phone", {
+      header: t('columns.phone'),
+      cell: info => info.getValue() || '-',
+    }),
+    columnHelper.accessor("whatsapp", {
+      header: t('columns.whatsapp'),
+      cell: info => info.getValue() || '-',
     }),
     columnHelper.accessor("user_role", {
       header: t('columns.role'),
@@ -81,7 +93,7 @@ const AdminUsersList = () => {
                   description: getAccessRuleChildLabel('admin.users.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.user', { name: `${info.row.original.first_name} ${info.row.original.last_name}` })}
@@ -118,14 +130,8 @@ const AdminUsersList = () => {
       db,
       id,
       entityLabel: t('entities.user'),
-      usageChecks: [
-        {
-          query: `SELECT count() AS count FROM ${Tables.orders} WHERE user = $idRecord OR cashier = $idRecord GROUP ALL`
-        },
-        {
-          query: `SELECT count() AS count FROM ${Tables.time_entries} WHERE user = $idRecord GROUP ALL`
-        }
-      ],
+      // Always soft-delete so sales summary / reports can still FETCH the name.
+      forceDeactivate: true,
       onAfter: async () => {
         loadHook.fetchData();
       }
@@ -147,7 +153,7 @@ const AdminUsersList = () => {
               module: 'admin.users.create',
               description: getAccessRuleChildLabel('admin.users.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-users">{t('buttons.user')}</Button>
+          }} icon={Plus} data-testid="admin-add-users">{t('buttons.user')}</Button>
         ]}
       />
 

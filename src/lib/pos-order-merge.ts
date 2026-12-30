@@ -42,17 +42,36 @@ const isStubOrEmpty = (value: unknown) => {
   return typeof value === 'string';
 };
 
+const orderItemLines = (order: { items?: unknown } | null | undefined): unknown[] => {
+  const raw = order?.items;
+  if (Array.isArray(raw)) return raw;
+  if (raw != null && typeof raw === 'object') return [raw];
+  return [];
+};
+
+const isHydratedOrderItemLine = (line: unknown): boolean =>
+  line != null
+  && typeof line === 'object'
+  && ('price' in (line as object) || 'item' in (line as object) || 'quantity' in (line as object));
+
 /** True when `items` are hydrated line objects (not bare record-id strings). */
 export function hasHydratedOrderItems(order: { items?: unknown } | null | undefined): boolean {
-  return (
-    Array.isArray(order?.items)
-    && order!.items!.some(
-      (line) =>
-        line != null
-        && typeof line === 'object'
-        && ('price' in (line as object) || 'item' in (line as object) || 'quantity' in (line as object)),
-    )
-  );
+  return orderItemLines(order).some(isHydratedOrderItemLine);
+}
+
+/**
+ * Local PosStore lines can exist without a resolved dish name (missing catalog
+ * join or a sparse Dexie row). Those cards still need a Surreal FETCH.
+ */
+export function orderItemsNeedRemoteDishes(order: { items?: unknown } | null | undefined): boolean {
+  const items = orderItemLines(order);
+  if (items.length === 0) return true;
+  return items.some((line) => {
+    if (!isHydratedOrderItemLine(line)) return true;
+    const dish = (line as { item?: unknown }).item;
+    if (dish == null || typeof dish !== 'object') return true;
+    return (dish as { name?: unknown }).name == null;
+  });
 }
 
 /**

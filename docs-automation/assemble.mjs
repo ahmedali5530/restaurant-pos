@@ -533,10 +533,7 @@ function writeBrowseCopies() {
       ch.intro || '',
       '',
       ...(ch.sections || []).map((s) =>
-        sectionToMarkdown(s, 'en', (rel) => `images/${rel}`).replaceAll(
-          'images/en/',
-          'images/en/'
-        )
+        sectionToMarkdown(s, 'en', (rel) => `images/${rel}`)
       ),
     ].join('\n');
     fs.writeFileSync(path.join(GUIDE_ROOT, `${key.toUpperCase()}.md`), browse, 'utf8');

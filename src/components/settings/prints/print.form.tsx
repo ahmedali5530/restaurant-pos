@@ -15,11 +15,10 @@ import {Button} from "@/components/common/input/button.tsx";
 import {Switch} from "@/components/common/input/switch.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {useEffect, useState, useMemo} from "react";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTimes} from "@fortawesome/free-solid-svg-icons";
 import {detectMimeType, toArrayBuffer} from "@/utils/files.ts";
 import {ReceiptSectionEditor} from "@/components/settings/prints/receipt-section.editor.tsx";
 import {DEFAULT_SECTION_IMAGE_PX, ReceiptSection} from "@/api/model/receipt-section.ts";
+import { X } from "@phosphor-icons/react";
 
 type SelectOption = { label: string; value: string };
 
@@ -414,7 +413,7 @@ export const PrintForm = ({
           <div className="flex gap-5 flex-col mb-3">
             <div className="grid md:grid-cols-2 gap-3">
               <div>
-                <label className="block mb-1">{t('forms.printMode')}</label>
+                <label className="form-label">{t('forms.printMode')}</label>
                 <Controller
                   name="printMode"
                   control={control}
@@ -431,7 +430,7 @@ export const PrintForm = ({
                 />
               </div>
               <div>
-                <label className="block mb-1">{t('forms.paperWidthMm')}</label>
+                <label className="form-label">{t('forms.paperWidthMm')}</label>
                 <Controller
                   name="paperWidthMm"
                   control={control}
@@ -523,7 +522,7 @@ export const PrintForm = ({
                       className="absolute -top-2 -right-2 bg-danger-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-danger-600 transition-colors"
                       aria-label={t('forms.removeLogo')}
                     >
-                      <FontAwesomeIcon icon={faTimes} size="xs" />
+                      <X size={12} />
                     </button>
                   </div>
                 ) : (
@@ -568,7 +567,7 @@ export const PrintForm = ({
 
             <div className="grid md:grid-cols-4 gap-3">
               <div>
-                <label className="block mb-1">{t('forms.logoPreset')}</label>
+                <label className="form-label">{t('forms.logoPreset')}</label>
                 <div>
                   <ReactSelect
                     value={selectedLogoPreset}

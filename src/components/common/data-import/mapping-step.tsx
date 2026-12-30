@@ -48,7 +48,7 @@ export const DataImportMappingStep = ({
 
       {structured.sheets.length > 1 && (
         <div>
-          <label className="text-sm font-medium mb-1 block">
+          <label className="form-label">
             {t("dataImport.sheet")}
           </label>
           <div>

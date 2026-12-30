@@ -129,7 +129,7 @@ export const CashFlow = () => {
 
       {!isLoading && (
         <div className="grid grid-cols-2 gap-4">
-          <div className="border rounded-lg bg-surface-elevated">
+          <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold">{t('reports.cashFlowBySource')}</div>
             <div className="overflow-x-auto">
               <table className="table w-full">
@@ -163,7 +163,7 @@ export const CashFlow = () => {
             </div>
           </div>
 
-          <div className="border rounded-lg bg-surface-elevated">
+          <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold">{t('reports.cashFlowSummary')}</div>
             <div className="p-3 space-y-3">
               <div className="flex justify-between">

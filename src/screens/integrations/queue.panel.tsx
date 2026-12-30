@@ -4,10 +4,10 @@ import { toLuxonDateTime } from '@/lib/datetime.ts';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Button } from '@/components/common/input/button.tsx';
-import { faRotateRight } from '@fortawesome/free-solid-svg-icons';
 import { useIntegrationManager } from '@/providers/integration.provider.tsx';
 import { useDB } from '@/api/db/db.ts';
 import { runtimeDateFormat, runtimeTimeFormat } from '@/lib/runtime-config.ts';
+import { ArrowClockwise } from "@phosphor-icons/react";
 
 interface QueuePanelProps {
   rows: IntegrationQueueJob[];
@@ -105,7 +105,7 @@ export const QueuePanel = ({ rows, onRefresh }: QueuePanelProps) => {
   };
 
   return (
-    <div className="p-5 space-y-3">
+    <div className="space-y-3">
       {rows.length === 0 && (
         <div className="rounded-lg border border-dashed border-border bg-surface px-4 py-8 text-center">
           <p className="text-sm text-muted">{t('noPendingJobs')}</p>
@@ -121,7 +121,7 @@ export const QueuePanel = ({ rows, onRefresh }: QueuePanelProps) => {
         return (
           <div
             key={row.id}
-            className="rounded-lg border border-border bg-surface-elevated p-4 shadow-sm"
+            className="card-nested"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 space-y-1">
@@ -148,7 +148,7 @@ export const QueuePanel = ({ rows, onRefresh }: QueuePanelProps) => {
                   <Button
                     size="sm"
                     variant="secondary"
-                    icon={faRotateRight}
+                    icon={ArrowClockwise}
                     isLoading={retryingId === row.id}
                     disabled={retryingId != null}
                     onClick={() => void onRetry(row)}

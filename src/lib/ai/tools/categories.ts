@@ -15,6 +15,8 @@ export const AI_REPORT_TOOL_CATEGORIES: Record<AiReportToolDomain | "core", read
   sales: [
     "get_top_selling_dishes",
     "get_sales_summary",
+    "get_customer_analytics",
+    "get_customer_sales",
     "get_product_mix",
     "get_unsold_products",
     "get_voids",
@@ -133,6 +135,8 @@ export const AI_REPORT_TOOL_CATEGORIES: Record<AiReportToolDomain | "core", read
     "list_roles",
     "get_role_detail",
     "list_shifts",
+    "list_automation_rules",
+    "get_automation_rule",
   ],
 };
 

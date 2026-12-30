@@ -39,64 +39,64 @@ export const SaleVsConsumptionStorekeeperTable = ({
               <tr>
                 <th
                   colSpan={2}
-                  className="border-b border-border py-2 pl-4 pr-2 text-left text-[11px] font-semibold uppercase tracking-wide text-muted"
+                  className="border-b border-x border-border py-2 pl-4 pr-2 text-left text-[11px] font-semibold uppercase tracking-wide text-muted"
                 >
                   {t("labels.groupIdentity")}
                 </th>
                 <th
                   colSpan={3}
-                  className="border-b border-border py-2 px-2 text-center text-[11px] font-semibold uppercase tracking-wide text-muted"
+                  className="border-b border-x border-border py-2 px-2 text-center text-[11px] font-semibold uppercase tracking-wide text-muted"
                 >
                   {t("labels.groupIn")}
                 </th>
                 <th
                   colSpan={3}
-                  className="border-b border-border py-2 px-2 text-center text-[11px] font-semibold uppercase tracking-wide text-muted"
+                  className="border-b border-x border-border py-2 px-2 text-center text-[11px] font-semibold uppercase tracking-wide text-muted"
                 >
                   {t("labels.groupOut")}
                 </th>
                 <th
                   colSpan={4}
-                  className="border-b border-border py-2 pl-2 pr-4 text-center text-[11px] font-semibold uppercase tracking-wide text-muted"
+                  className="border-b border-x border-border py-2 pl-2 pr-4 text-center text-[11px] font-semibold uppercase tracking-wide text-muted"
                 >
                   {t("labels.groupClose")}
                 </th>
               </tr>
               <tr>
-                <th className="py-2 pl-4 pr-2 text-left text-xs font-semibold text-foreground">
+                <th className="py-2 pl-4 pr-2 text-left text-xs font-semibold text-foreground border-x">
                   {t("columns.itemName")}
                 </th>
-                <th className="hidden py-2 px-2 text-left text-xs font-semibold text-foreground md:table-cell">
+                <th className="hidden py-2 px-2 text-left text-xs font-semibold text-foreground md:table-cell border-x">
                   {t("columns.uom")}
                 </th>
-                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.openingQty")}
                 </th>
-                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.purchasedQty")}
                 </th>
-                <th className="hidden py-2 px-2 text-right text-xs font-semibold text-foreground lg:table-cell">
+                <th className="hidden py-2 px-2 text-right text-xs font-semibold text-foreground lg:table-cell border-x">
                   {t("columns.availableQty")}
                 </th>
-                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.issuedQty")}
                 </th>
-                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.consumedQty")}
                 </th>
-                <th className="hidden py-2 px-2 text-right text-xs font-semibold text-foreground md:table-cell">
+                <th className="hidden py-2 px-2 text-right text-xs font-semibold text-foreground md:table-cell border-x">
                   {t("columns.wasteQty")}
                 </th>
-                <th className="hidden py-2 px-2 text-right text-xs font-semibold text-foreground xl:table-cell">
+                <th className="hidden py-2 px-2 text-right text-xs font-semibold text-foreground xl:table-cell border-x">
                   {t("columns.expectedClosingQty")}
                 </th>
-                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.actualClosingQty")}
                 </th>
-                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 px-2 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.stockQtyVariance")}
                 </th>
-                <th className="py-2 pl-2 pr-4 text-right text-xs font-semibold text-foreground">
+                <th className="py-2 pl-2 pr-4 text-right text-xs font-semibold text-foreground border-x">
                   {t("columns.remainingStockValue")}
                 </th>
               </tr>

@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye, faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Tables } from "@/api/db/tables.ts";
 import { UserRole } from "@/api/model/user_role.ts";
@@ -19,6 +17,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {isFullAccessRoleModules} from "@/lib/access.rules.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import {toast} from "sonner";
+import { Eye, PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminUserRoles = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -46,7 +45,7 @@ export const AdminUserRoles = () => {
             variant="primary"
             size="sm"
             flat
-            icon={faEye}
+            icon={Eye}
             disabled={count === 0}
             onClick={() => setModulesRole(info.row.original)}
           >
@@ -73,7 +72,7 @@ export const AdminUserRoles = () => {
                 description: getAccessRuleChildLabel('admin.roles.update'),
               });
             }}
-          ><FontAwesomeIcon icon={faPencil} /></IconTooltipButton>
+          ><PencilSimple /></IconTooltipButton>
           <div className="separator"></div>
           <DeleteConfirm
             message={t('delete.role', { name: info.row.original.name })}
@@ -141,7 +140,7 @@ export const AdminUserRoles = () => {
                 description: getAccessRuleChildLabel('admin.roles.create'),
               });
             }}
-            icon={faPlus}
+            icon={Plus}
             data-testid="admin-add-roles"
           >
             Role

@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "list": "Rezervasyonlar"
+  },
+  "columns": {
+    "when": "Zaman",
+    "name": "Ad",
+    "phone": "Telefon",
+    "party": "Kişi",
+    "table": "Masa",
+    "status": "Durum",
+    "source": "Kaynak",
+    "actions": "İşlemler"
+  },
+  "buttons": {
+    "reservation": "Rezervasyon"
+  },
+  "status": {
+    "pending": "Beklemede",
+    "confirmed": "Onaylandı",
+    "seated": "Oturdu",
+    "cancelled": "İptal",
+    "no_show": "Gelmedi"
+  },
+  "source": {
+    "staff": "Personel",
+    "whatsapp": "WhatsApp"
+  },
+  "actions": {
+    "confirm": "Onayla",
+    "cancel": "İptal et",
+    "seat": "Oturdu olarak işaretle",
+    "noShow": "Gelmedi olarak işaretle"
+  },
+  "form": {
+    "create": "Rezervasyon oluştur",
+    "update": "{{name}} güncelle",
+    "duration": "Süre (dakika)",
+    "customer": "Müşteri",
+    "customerPlaceholder": "İsteğe bağlı müşteri",
+    "tablePlaceholder": "Masa sonra atanabilir",
+    "notes": "Notlar",
+    "whenRequired": "Tarih ve saat seçin",
+    "overlap": "Bu masada bu saatte zaten bir rezervasyon var",
+    "saveFailed": "Rezervasyon kaydedilemedi"
+  }
+}

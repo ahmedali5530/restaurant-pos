@@ -6,14 +6,13 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventorySupplier} from "@/api/model/inventory_supplier.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {SupplierForm} from "@/components/inventory/suppliers/form.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createSupplierImportConfig} from "@/components/inventory/suppliers/supplier.import.config.ts";
 import {useDB} from "@/api/db/db.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventorySuppliers = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -58,7 +57,7 @@ export const InventorySuppliers = () => {
               setFormModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPencil}/>
+            <PencilSimple />
           </IconTooltipButton>
         );
       },
@@ -79,7 +78,7 @@ export const InventorySuppliers = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Supplier
           </Button>,

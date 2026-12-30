@@ -2,14 +2,6 @@ import {aggregateOrderDiscountBreakdown, getActiveOrderDiscounts, getOrderDiscou
 import {fetchPaidOrders, SALES_SUMMARY_FETCHES} from "@/api/reports/sales/fetch.ts";
 import type {DateRangeFilter, DbClient} from "@/api/reports/shared/types.ts";
 
-const DISCOUNT_FETCHES = [
-  ...SALES_SUMMARY_FETCHES,
-  "order_discounts",
-  "order_discounts.discount",
-  "cashier",
-  "user",
-];
-
 export {getOrderDiscountTotal, orderHasDiscount};
 
 export const getDiscountSummary = async (
@@ -19,7 +11,7 @@ export const getDiscountSummary = async (
   const billPercentThreshold = options.billPercentThreshold ?? 20;
   const discountedOrders = await fetchPaidOrders(db, {
     ...options,
-    fetches: DISCOUNT_FETCHES,
+    fetches: SALES_SUMMARY_FETCHES,
     hasDiscount: true,
   });
 

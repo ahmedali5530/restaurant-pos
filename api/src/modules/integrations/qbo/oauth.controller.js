@@ -41,9 +41,15 @@ async function startOAuth(req, res) {
  * Query: { code, realmId, state }
  * Redirects back to the app on success.
  */
+function singleQueryParam(value) {
+  return typeof value === 'string' ? value : '';
+}
+
 async function handleCallback(req, res) {
   try {
-    const { code, realmId, state } = req.query;
+    const code = singleQueryParam(req.query.code);
+    const realmId = singleQueryParam(req.query.realmId);
+    const state = singleQueryParam(req.query.state);
 
     if (!code || !realmId || !state) {
       const missing = [];
@@ -134,4 +140,5 @@ module.exports = {
   handleCallback,
   disconnect,
   refreshAccessToken,
+  singleQueryParam,
 };

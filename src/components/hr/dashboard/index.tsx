@@ -7,7 +7,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {formatNumber} from "@/lib/utils.ts";
 
 const StatCard = ({label, value}: { label: string; value: string | number }) => (
-  <div className="rounded-xl border-2 border-border p-4 bg-surface-elevated">
+  <div className="card-dense">
     <div className="text-sm text-muted">{label}</div>
     <div className="text-2xl font-semibold mt-1">{value}</div>
   </div>
@@ -36,7 +36,7 @@ export const HrDashboard = () => {
   }, [loadSnapshot]);
 
   if (loading && !snapshot) {
-    return <div className="p-6">{t("buttons.loading")}</div>;
+    return <div>{t("buttons.loading")}</div>;
   }
 
   const data = snapshot ?? {
@@ -59,7 +59,7 @@ export const HrDashboard = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-semibold">{t("dashboard.title")}</h2>
         <Button variant="primary" onClick={() => void loadSnapshot()} disabled={loading}>

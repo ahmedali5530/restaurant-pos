@@ -25,7 +25,9 @@
     "ariaLabel": "Verwaltungsregisterkarten",
     "securityAlerts": "Sicherheitswarnungen",
     "catalogPublish": "Katalog veröffentlichen",
-    "availability": "Verfügbarkeit"
+    "availability": "Verfügbarkeit",
+    "automationRules": "Automatisierungsregeln",
+    "customers": "Kunden"
   },
   "columns": {
     "photo": "Foto",
@@ -108,7 +110,11 @@
     "available": "Verfügbar",
     "availableQty": "Verkaufslimit",
     "extraBarcodes": "Weitere Barcodes",
-    "askQuantity": "Menge abfragen"
+    "askQuantity": "Menge abfragen",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "address": "Adresse"
   },
   "entities": {
     "dish": "Gericht",
@@ -169,7 +175,10 @@
     "smartImportModifierGroups": "Modifiergruppen KI-Import",
     "smartImportMenuStructure": "KI-Import Menüstruktur",
     "syncDishCosts": "Kosten aus Artikeln aktualisieren",
-    "menuTree": "Menübaum"
+    "menuTree": "Menübaum",
+    "automationRule": "Automatisierungsregel",
+    "customer": "Kunde",
+    "menuDesigner": "Menüdesigner"
   },
   "delete": {
     "dish": "Artikel {{name}} löschen",
@@ -189,7 +198,8 @@
     "tax": "Steuer {{name}} löschen",
     "user": "Benutzer {{name}} löschen",
     "role": "Rolle {{name}} löschen",
-    "shift": "Schicht {{name}} löschen"
+    "shift": "Schicht {{name}} löschen",
+    "automationRule": "Automatisierungsregel {{name}} löschen"
   },
   "forms": {
     "createDish": "Neues Gericht erstellen",
@@ -487,7 +497,15 @@
     "roundnessHexagon": "Sechseck",
     "smartImportFloorLayoutTitle": "KI-Import Grundriss (CSV, Excel, PDF, Bild)",
     "layoutX": "Layout X",
-    "layoutY": "Layout Y"
+    "layoutY": "Layout Y",
+    "selectEnabledGateway": "Aktiviertes Gateway auswählen",
+    "noEnabledPaymentGateways": "Aktivieren und konfigurieren Sie zuerst ein Zahlungsgateway unter Integrationen.",
+    "configureGatewayInIntegrations": "Gateway-Modus und Zugangsdaten werden unter Integrationen konfiguriert.",
+    "createCustomer": "Neuen Kunden erstellen",
+    "updateCustomer": "{{name}} aktualisieren",
+    "pointsPerCurrency": "Punkte pro Währungseinheit",
+    "minRedeemPoints": "Mindestpunkte zum Einlösen",
+    "maxRedeemPoints": "Höchstpunkte zum Einlösen"
   },
   "dishView": {
     "detailsTitle": "Gerichtdetails",
@@ -563,6 +581,9 @@
       },
       "integrations": {
         "label": "Integrationen"
+      },
+      "loyalty": {
+        "label": "Treue"
       }
     },
     "permissions": {
@@ -858,7 +879,33 @@
       "settings.backup": "Einstellungssicherung",
       "settings.restore": "Einstellungen wiederherstellen",
       "settings.database": "Datenbanksicherung",
-      "settings.customer_display": "Kundendisplay"
+      "settings.customer_display": "Kundendisplay",
+      "admin.automation_rules": "Automatisierungsregeln",
+      "admin.automation_rules.create": "Automatisierungsregeln erstellen",
+      "admin.automation_rules.update": "Automatisierungsregeln aktualisieren",
+      "admin.automation_rules.delete": "Automatisierungsregeln löschen",
+      "admin.automation_rules.run": "Automatisierungsregeln ausführen",
+      "loyalty": "Treue",
+      "loyalty.customers": "Kunden",
+      "loyalty.customers.create": "Kunden erstellen",
+      "loyalty.customers.update": "Kunden aktualisieren",
+      "loyalty.customers.import": "Kunden importieren",
+      "loyalty.whatsapp": "WhatsApp-Unterhaltungen",
+      "loyalty.program": "Treueprogramm",
+      "loyalty.program.update": "Treueprogramm aktualisieren",
+      "loyalty.groups": "Kundengruppen",
+      "loyalty.groups.create": "Kundengruppen anlegen",
+      "loyalty.groups.update": "Kundengruppen aktualisieren",
+      "loyalty.campaigns": "Treuekampagnen",
+      "loyalty.campaigns.create": "Treuekampagnen anlegen",
+      "loyalty.campaigns.update": "Treuekampagnen senden",
+      "loyalty.feedback": "Gästefeedback",
+      "loyalty.feedback.create": "Feedback-Formulare anlegen",
+      "loyalty.feedback.update": "Feedback-Formulare aktualisieren",
+      "loyalty.reservations": "Reservierungen",
+      "loyalty.reservations.create": "Reservierungen erstellen",
+      "loyalty.reservations.update": "Reservierungen aktualisieren",
+      "reports.customer_analytics": "Kundenanalyse"
     }
   },
   "discountEngine": {
@@ -1039,7 +1086,8 @@
     "hideDetails": "▼ Details ausblenden",
     "showDetails": "▶ Details anzeigen",
     "badgeTooltip": "{{count}} offene kritische Warnung(en)",
-    "badgeTooltipPlural": "{{count}} offene kritische Warnungen"
+    "badgeTooltipPlural": "{{count}} offene kritische Warnungen",
+    "acknowledged": "Warnung bestätigt"
   },
   "catalogPublish": {
     "noAccess": "Sie benötigen die Berechtigung „Katalog veröffentlichen“ für diesen Bildschirm.",
@@ -1236,5 +1284,132 @@
       "address": "Adresse",
       "ok": "Wenn Sie das lesen können, ist der Drucker verbunden."
     }
+  },
+  "automationRules": {
+    "entity": "Automatisierungsregel",
+    "trigger": "Auslöser",
+    "triggerSchedule": "Zeitplan",
+    "triggerEvent": "Ereignis",
+    "scheduleTime": "Uhrzeit",
+    "scheduleDays": "Tage",
+    "scheduleTimeRequired": "Uhrzeit ist erforderlich",
+    "eventName": "Ereignis",
+    "eventRequired": "Ereignis auswählen",
+    "largeDiscountOnly": "Nur große Rabatte",
+    "when": "Wann",
+    "events": {
+      "order_void": "Bestellung storniert",
+      "order_refund": "Bestellung erstattet",
+      "order_discount": "Bestellrabatt",
+      "OrderCancelled": "Bestellung storniert",
+      "OrderCreated": "Bestellung erstellt",
+      "SaleCompleted": "Verkauf abgeschlossen",
+      "InvoiceCreated": "Rechnung erstellt",
+      "PaymentCompleted": "Zahlung abgeschlossen",
+      "CustomerCreated": "Kunde angelegt",
+      "DayClosed": "Tag abgeschlossen",
+      "PurchaseReceived": "Einkauf eingegangen",
+      "PurchaseReturned": "Einkauf retourniert",
+      "WasteRecorded": "Schwund erfasst",
+      "InventoryAdjusted": "Bestand angepasst",
+      "InventoryDocumentAdjusted": "Bestandsbeleg angepasst",
+      "InventoryIssued": "Bestand ausgegeben",
+      "IssueReturned": "Ausgabe zurückgegeben",
+      "InventoryTransferred": "Bestand umgelagert",
+      "ProductionCompleted": "Produktion abgeschlossen",
+      "InventoryPosted": "Bestand gebucht",
+      "InventoryReversed": "Bestandsbuchung storniert",
+      "StockCountCompleted": "Inventur abgeschlossen",
+      "PayrollPosted": "Lohnbuchhaltung gebucht",
+      "JournalPosted": "Journal gebucht",
+      "JournalReversed": "Journal storniert",
+      "clock_in": "Kommen",
+      "clock_out": "Gehen",
+      "new_employee": "Neuer Mitarbeiter",
+      "WhatsAppConversationStarted": "WhatsApp-Unterhaltung gestartet",
+      "WhatsAppMessageReceived": "WhatsApp-Nachricht empfangen",
+      "WhatsAppOrderPlaced": "WhatsApp-Bestellung aufgegeben",
+      "WhatsAppOrderAccepted": "WhatsApp-Bestellung angenommen",
+      "WhatsAppOrderReady": "WhatsApp-Bestellung fertig",
+      "WhatsAppOrderOutForDelivery": "WhatsApp-Bestellung unterwegs",
+      "WhatsAppOrderCancelled": "WhatsApp-Bestellung storniert"
+    },
+    "action": "Aktion",
+    "channels": "Kanäle",
+    "recipientUsers": "Empfänger",
+    "recipientRoles": "Empfängerrollen",
+    "message": "Nachricht",
+    "prompt": "Prompt",
+    "runNow": "Jetzt ausführen",
+    "running": "Regel wird ausgeführt…",
+    "notFound": "Regel nicht gefunden",
+    "create": "Automatisierungsregel erstellen",
+    "update": "{{name}} aktualisieren",
+    "recipientsRequired": "Mindestens einen Benutzer oder eine Rolle wählen",
+    "messageRequired": "Nachricht ist für Send message erforderlich",
+    "eventAutoMessage": "Ereignisregeln senden die Ereignisdetails automatisch. Eine eigene Nachricht ist nicht erforderlich.",
+    "promptRequired": "Für eine eigene Prompt-Aktion ist ein Prompt erforderlich",
+    "promptCheckRequired": "Prüfen Sie den Prompt und die Vorschau, bevor Sie speichern",
+    "checkPrompt": "Prompt prüfen",
+    "checkingPrompt": "Prompt wird geprüft…",
+    "promptCheckPassed": "Prompt-Prüfung bestanden",
+    "promptPreview": "Prompt-Vorschau",
+    "promptReadOnly": "Eigene Automatisierungs-Prompts sind schreibgeschützt und dürfen keine Änderungen vorschlagen",
+    "promptAiRequired": "Kashif-Zugriff ist erforderlich, um einen eigenen Prompt zu prüfen oder auszuführen",
+    "promptEmptyAnswer": "Die Prompt-Prüfung hat eine leere Antwort geliefert",
+    "runSuccess": "{{delivered}} zugestellt, {{skipped}} übersprungen",
+    "actions": {
+      "send_sales_snapshot": "Verkaufsübersicht senden",
+      "send_message": "Nachricht senden",
+      "run_prompt": "Eigener Prompt",
+      "propose_write": "Schreiben vorschlagen"
+    },
+    "channelOptions": {
+      "in_app": "In-App",
+      "email": "E-Mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "days": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "promptWritePreview": "{{tool}} mit {{count}} Datensatz/Datensätzen vorgeschlagen. Nichts wird gespeichert, bis ein Empfänger bestätigt.",
+    "smtpRequired": "E-Mail ist nicht konfiguriert",
+    "smsRequired": "SMS ist nicht konfiguriert",
+    "whatsappRequired": "WhatsApp ist nicht konfiguriert",
+    "triggerLive": "Live",
+    "liveKind": "Überwachen",
+    "liveKindRequired": "Wählen Sie, was diese Live-Regel überwachen soll",
+    "liveThreshold": "Aktionsschwelle",
+    "liveWindowMinutes": "Zeitraum (Minuten)",
+    "liveAutoMessage": "Live-Regeln prüfen fortlaufend, solange sie aktiv sind. Befunde werden automatisch gesendet. Einkaufs- und Verfügbarkeitsänderungen bleiben im Posteingang, bis ein Empfänger bestätigt.",
+    "liveKinds": {
+      "sync_conflicts": "Sync-Konflikte",
+      "purchase_reorder": "Artikel zum Einkauf",
+      "stock_availability": "Gerichtverfügbarkeit nach Bestand",
+      "excessive_staff_actions": "Übermäßige Stornos, Rabatte oder Erstattungen",
+      "anomaly_detection": "Sicherheitsanomalien"
+    }
+  },
+  "menuDesigner": {
+    "title": "Menüdesigner",
+    "dragHint": "Kategorien und Gerichte ziehen, um die Reihenfolge zu ändern.",
+    "loading": "Menü wird geladen…",
+    "empty": "Keine Gerichte in dieser Kategorie.",
+    "uncategorized": "Ohne Kategorie",
+    "selectHint": "Wählen Sie eine Kategorie oder ein Gericht, um das Aussehen zu ändern.",
+    "categoryStyle": "Kategorie",
+    "dishStyle": "Gericht",
+    "clearColors": "Themenfarben verwenden",
+    "photoLocked": "Das Foto kann nur im gemeinsamen Katalog oder bei einem filial eigenen Gericht geändert werden.",
+    "saved": "Menülayout gespeichert",
+    "unsavedTitle": "Menüänderungen verwerfen?",
+    "unsavedMessage": "Es gibt ungespeicherte Änderungen an Layout oder Stil."
   }
 }

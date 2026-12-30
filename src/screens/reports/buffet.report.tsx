@@ -73,19 +73,19 @@ export const BuffetReport = () => {
       {!loading && !error && (
         <>
       <div className="grid grid-cols-4 gap-4 mb-6">
-        <div className="bg-surface-elevated rounded-lg p-4 shadow">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.totalSales")}</div>
           <div className="text-xl font-semibold">{formatInventoryNumber(totals.sales)}</div>
         </div>
-        <div className="bg-surface-elevated rounded-lg p-4 shadow">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.totalFoodCost")}</div>
           <div className="text-xl font-semibold">{formatInventoryNumber(totals.foodCost)}</div>
         </div>
-        <div className="bg-surface-elevated rounded-lg p-4 shadow">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.profit")}</div>
           <div className="text-xl font-semibold">{formatInventoryNumber(totals.profit)}</div>
         </div>
-        <div className="bg-surface-elevated rounded-lg p-4 shadow">
+        <div className="card-dense">
           <div className="text-sm text-muted">{t("buffet.totalGuests")}</div>
           <div className="text-xl font-semibold">{totals.guests}</div>
         </div>

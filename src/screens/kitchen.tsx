@@ -1,7 +1,4 @@
-import {Layout} from "@/screens/partials/layout.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faClose} from "@fortawesome/free-solid-svg-icons";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {
   Kitchen,
@@ -27,12 +24,14 @@ import {appPage, closingEnforcementAtom} from "@/store/jotai.ts";
 import {completeStages, recallStage} from "@/lib/kitchen/workflow.service.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {terminalSyncService} from "@/infrastructure/sync/sync-service.ts";
+import {ingestOpenRemoteOrders, ingestRemoteOrderFromSurreal} from "@/infrastructure/sync/ingest-remote-order.ts";
 import {useDatabase} from "@/hooks/useDatabase.ts";
 import {useTranslation} from "react-i18next";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {useKitchenOrderAnnouncements} from "@/hooks/useKitchenOrderAnnouncements.ts";
 import {unlockSpeech} from "@/lib/order-ready-announcement.ts";
+import { X } from "@phosphor-icons/react";
 
 /** Approximate vertical budget (px) for chrome around item rows on a ticket. */
 const CARD_CHROME_PX = 168;
@@ -168,6 +167,8 @@ export const KitchenScreen = () => {
   const {t} = useTranslation(["kitchen", "toast"]);
   const {t: tNav} = useTranslation('navigation');
   const db = useDB();
+  const dbRef = useRef(db);
+  dbRef.current = db;
   const {isEffectivelyConnected} = useDatabase();
   const [enforcement] = useAtom(closingEnforcementAtom);
   const [page] = useAtom(appPage);
@@ -334,6 +335,7 @@ export const KitchenScreen = () => {
   // KDS reads Dexie (`orderItemKitchens` joined with items / orders); Surreal
   // live subscriptions below only wake the sync so other terminals' rows land.
   const loadKitchenRows = useCallback(async (kitchenId: string) => {
+    await ingestOpenRemoteOrders(dbRef.current);
     const rows = await posStore.getKitchenRowsHydrated(kitchenId, {
       sinceIso: getAppStartOfDay().toISO() ?? undefined,
     });
@@ -451,9 +453,20 @@ export const KitchenScreen = () => {
     const refresh = () => scheduleLoadOrders(kitchenId);
 
     // Surreal live = sync wake-up only; the refresh itself reads Dexie after pull.
-    const wake = (action: string) => {
+    const wake = (action: string, row?: any) => {
       if (action === 'CREATE' || action === 'UPDATE') {
-        void terminalSyncService.scheduleSynchronize().finally(refresh);
+        void (async () => {
+          const orderId = row?.id != null && String(row.id).startsWith('order:')
+            ? String(row.id)
+            : '';
+          if (orderId) {
+            await ingestRemoteOrderFromSurreal(dbRef.current, orderId);
+          } else {
+            await ingestOpenRemoteOrders(dbRef.current);
+          }
+          await terminalSyncService.scheduleSynchronize();
+          refresh();
+        })();
       }
     };
     try {
@@ -579,15 +592,15 @@ export const KitchenScreen = () => {
   }, []);
 
   return (
-    <Layout containerClassName="overflow-hidden">
+    <>
       <DocumentTitle parts={[tNav('sidebar.kitchen')]} />
       <div
-        className="flex gap-3 p-3 flex-col"
+        className="flex h-full min-h-0 gap-3 flex-col"
         data-testid="kitchen-page"
         onPointerDown={unlockKitchenSpeech}
         onClick={unlockKitchenSpeech}
       >
-        <div className="h-[60px] flex-0 flex items-center gap-3 justify-between" data-testid="kitchen-toolbar">
+        <div className="min-h-[60px] shrink-0 flex flex-wrap items-center gap-3 justify-between" data-testid="kitchen-toolbar">
           <div className="input-group flex-1">
             {kitchens.map(item => (
               <Button
@@ -619,10 +632,10 @@ export const KitchenScreen = () => {
           </div>
           <div className="input-group flex-1 justify-end flex gap-3 items-center h-full">
             <span
-              className="rounded-xl bg-neutral-900 text-warning text-2xl h-full flex items-center px-3">{t("kitchen:labels.avgTime", {time: avgTime})}</span>
+              className="rounded-xl bg-neutral-900 text-warning text-lg lg:text-2xl h-[60px] flex items-center px-3 whitespace-nowrap shrink-0">{t("kitchen:labels.avgTime", {time: avgTime})}</span>
           </div>
         </div>
-        <div className="grid grid-cols-5 gap-5 h-[calc(100vh_-_100px_-_var(--app-toolbar-h))]">
+        <div className="grid grid-cols-5 gap-5 flex-1 min-h-0">
           <ScrollContainer
             className={cn(
               'flex-1 min-h-0 select-none overflow-y-hidden',
@@ -654,7 +667,7 @@ export const KitchenScreen = () => {
               <button
                 onClick={() => setDishesModal(false)}
                 className="bg-black text-white self-end mb-5 inline-flex h-12 w-12 justify-center items-center">
-                <FontAwesomeIcon icon={faClose}/>
+                <X />
               </button>
               <ScrollContainer className={cn(
                 'flex-1 min-h-0 select-none',
@@ -719,6 +732,6 @@ export const KitchenScreen = () => {
           })}
         </div>
       </Modal>
-    </Layout>
+    </>
   )
 }

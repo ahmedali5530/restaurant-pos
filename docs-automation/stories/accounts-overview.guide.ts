@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { clearHighlights, highlightAndReady } from '../helpers/highlight.ts';
-import { loginWithPin, openAccountsPage, resetSession } from '../helpers/auth.ts';
+import { loginWithPin, openAccountsPage, openNavFlyout, resetSession } from '../helpers/auth.ts';
 import { captureLocator, capturePage } from '../helpers/screenshot.ts';
 
 test.describe.configure({ mode: 'serial' });
@@ -16,8 +16,9 @@ test('capture accounts overview', async ({ page }) => {
   await capturePage(page, 'accounts-overview', { fullPage: false });
   await clearHighlights(page);
 
-  await highlightAndReady(page, page.getByTestId('accounts-tabs'));
-  await captureLocator(page.getByTestId('accounts-tabs'), 'accounts-tabs');
+  await openNavFlyout(page, 'nav-accounts', 'accounts-tab-chart-of-accounts');
+  await highlightAndReady(page, page.getByTestId('nav-flyout'));
+  await captureLocator(page.getByTestId('nav-flyout'), 'accounts-tabs');
   await clearHighlights(page);
 
   await highlightAndReady(page, page.getByTestId('accounts-panel-chart-of-accounts'));

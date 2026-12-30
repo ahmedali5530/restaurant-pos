@@ -333,6 +333,37 @@
   },
   "toolbar": {
     "skipFinalPrint": "Ignorer le reçu final"
+  },
+  "catalogRefresh": {
+    "title": "Mise à jour du catalogue disponible",
+    "message": "Une mise à jour du catalogue est disponible pour ce terminal. Mettez à jour maintenant ou plus tard. Les additions ouvertes restent sur ce terminal.",
+    "now": "Mettre à jour maintenant",
+    "later": "Plus tard",
+    "available": "Mise à jour du catalogue disponible"
+  },
+  "inbox": {
+    "open": "Notifications",
+    "title": "Boîte de réception",
+    "markRead": "Marquer comme lu",
+    "markAllRead": "Tout marquer comme lu",
+    "archive": "Archiver",
+    "archiveRead": "Archiver les lus",
+    "empty": "Aucune notification",
+    "emptyGroup": "Aucune notification dans ce groupe",
+    "groups": {
+      "all": "Toutes",
+      "security": "Sécurité",
+      "rule": "Règles",
+      "system": "Système",
+      "manual": "Manuel"
+    },
+    "writeDenied": "Vous n’avez pas l’autorisation de confirmer ce changement",
+    "writeBlocked": "Cette proposition contient des erreurs et ne peut pas être appliquée",
+    "writeCancelled": "Proposition abandonnée",
+    "writeLoading": "Chargement de la proposition…",
+    "writeCancel": "Annuler",
+    "userRequired": "Connectez-vous pour confirmer ce changement",
+    "writeFailed": "Cette proposition n’a pas pu être appliquée"
   }
 ,
   "desktopSetup": {

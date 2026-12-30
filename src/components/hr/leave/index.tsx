@@ -8,7 +8,6 @@ import {LeaveRequest} from "@/api/model/leave_request.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faCheck, faPencil, faPlus, faXmark} from "@fortawesome/free-solid-svg-icons";
 import {LeaveTypeForm, LeaveRequestForm} from "@/components/hr/leave/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {useDB} from "@/api/db/db.ts";
@@ -17,6 +16,7 @@ import {appPage} from "@/store/jotai.ts";
 import {toast} from "sonner";
 import {approveRequest, rejectRequest} from "@/lib/labor-engine/leave/leave.service.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
+import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
 
 export const HrLeave = () => {
   const {t} = useTranslation("hr");
@@ -92,7 +92,7 @@ export const HrLeave = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setLeaveType(info.row.original); setTypeModal(true); }}
         />
       ),
@@ -143,7 +143,7 @@ export const HrLeave = () => {
             <IconTooltipButton
               label={t("buttons.edit")}
               variant="primary"
-              icon={faPencil}
+              icon={PencilSimple}
               onClick={() => { setLeaveRequest(row); setRequestModal(true); }}
             />
           );
@@ -153,7 +153,7 @@ export const HrLeave = () => {
             <IconTooltipButton
               label={t("buttons.approve")}
               variant="success"
-              icon={faCheck}
+              icon={Check}
               disabled={actionId === row.id}
               onClick={() => void handleApprove(row)}
             />
@@ -165,7 +165,7 @@ export const HrLeave = () => {
               <IconTooltipButton
                 label={t("buttons.reject")}
                 variant="danger"
-                icon={faXmark}
+                icon={X}
                 disabled={actionId === row.id}
               />
             </DeleteConfirm>
@@ -176,7 +176,7 @@ export const HrLeave = () => {
   ];
 
   return (
-    <div className="p-2 space-y-4">
+    <div className="space-y-4">
       <div className="flex gap-2 px-2">
         <Button variant="primary" active={subTab === "requests"} onClick={() => setSubTab("requests")}>
           {t("buttons.leaveRequest")}
@@ -192,7 +192,7 @@ export const HrLeave = () => {
           loaderHook={typesHook}
           loaderLineItems={typeColumns.length}
           buttons={[
-            <Button key="leave-type-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveType(undefined); setTypeModal(true); }} icon={faPlus}>
+            <Button key="leave-type-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveType(undefined); setTypeModal(true); }} icon={Plus}>
               {t("buttons.leaveType")}
             </Button>,
           ]}
@@ -203,7 +203,7 @@ export const HrLeave = () => {
           loaderHook={requestsHook}
           loaderLineItems={requestColumns.length}
           buttons={[
-            <Button key="leave-request-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveRequest(undefined); setRequestModal(true); }} icon={faPlus}>
+            <Button key="leave-request-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveRequest(undefined); setRequestModal(true); }} icon={Plus}>
               {t("buttons.leaveRequest")}
             </Button>,
           ]}

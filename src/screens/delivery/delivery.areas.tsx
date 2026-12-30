@@ -1049,7 +1049,7 @@ export const DeliveryAreas = () => {
 
   return (
     <>
-      <div className="p-2 h-full min-h-0 flex flex-col gap-3">
+      <div className="h-full min-h-0 flex flex-col gap-3">
         <p className="text-xl text-muted shrink-0">
           Draw delivery zones on the map. Choose a tool on the left, then click and drag to draw. Click a shape to select it, drag to move it, or use the handles to resize.
         </p>

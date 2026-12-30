@@ -5,8 +5,6 @@ import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {createColumnHelper, RowSelectionState} from "@tanstack/react-table";
 import {Button} from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCheck, faPencil, faPlus, faTimes} from "@fortawesome/free-solid-svg-icons";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {CategoryForm} from "@/components/settings/categories/category.form.tsx";
 import {CategoryBulkForm} from "@/components/settings/categories/category.bulk.form.tsx";
@@ -22,6 +20,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
 
 export const AdminCategories = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -73,8 +72,8 @@ export const AdminCategories = () => {
     columnHelper.accessor("show_in_menu", {
       header: t('columns.showInMenu'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500"/> :
-        <FontAwesomeIcon icon={faTimes} className="text-danger-500"/>
+      cell: info => info.getValue() ? <Check className="text-success-500" /> :
+        <X className="text-danger-500" />
     }),
     columnHelper.accessor("priority", {
       header: t('columns.priority'),
@@ -99,13 +98,14 @@ export const AdminCategories = () => {
                   description: getAccessRuleChildLabel('admin.categories.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm message={t('delete.category', { name: info.row.original.name })} onConfirm={() => protectAction(async () => {
               await executeSettingsDelete({
                 db,
                 id: info.row.original.id,
                 entityLabel: t('entities.category'),
+                forceDeactivate: true,
                 usageChecks: [
                   {
                     query: `SELECT count() AS count FROM ${Tables.dishes} WHERE categories ?= $idRecord AND deleted_at = none GROUP ALL`
@@ -146,7 +146,7 @@ export const AdminCategories = () => {
               module: 'admin.categories.create',
               description: getAccessRuleChildLabel('admin.categories.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-categories">{t('buttons.category')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={Plus} data-testid="admin-add-categories">{t('buttons.category')}</Button></HqCatalogBaseOnlyAction>
         ]}
         enableSelection
         rowSelection={rowSelection}
@@ -168,7 +168,7 @@ export const AdminCategories = () => {
               module: 'admin.categories.update',
               description: getAccessRuleChildLabel('admin.categories.update'),
             });
-          }} icon={faPencil}>{t('buttons.bulkEdit')}</Button>
+          }} icon={PencilSimple}>{t('buttons.bulkEdit')}</Button>
         ]}
       />
 

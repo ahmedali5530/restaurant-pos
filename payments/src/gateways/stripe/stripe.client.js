@@ -29,7 +29,7 @@ function mapStripeCredentials(config, mode) {
 
   if (!secretKey) {
     throw new Error(
-      'Stripe gateway config is incomplete. Set Publishable Key and Secret Key on the payment type.'
+      'Stripe gateway config is incomplete. Set Publishable Key and Secret Key in Integrations.'
     );
   }
 
@@ -115,7 +115,7 @@ async function retrievePaymentIntent(credentials, intentId) {
 
 function constructWebhookEvent(credentials, rawBody, signature) {
   if (!credentials.webhookSecret) {
-    throw new Error('Stripe webhook secret is not configured on the payment type');
+    throw new Error('Stripe webhook secret is not configured in Integrations');
   }
   if (!signature) {
     throw new Error('Missing stripe-signature header');

@@ -1,6 +1,7 @@
 import { NavigateFunction } from 'react-router';
 import { AppPageInterface } from '@/store/jotai.ts';
 import { LOGIN } from '@/routes/posr.ts';
+import {clearModuleGrants} from '@/lib/module-grant.ts';
 import {
   clearSessionTokens,
   gatewayLogout,
@@ -24,6 +25,7 @@ async function clearGatewaySession(): Promise<void> {
 }
 
 const clearLocalAuthState = (setPage: SetAppPage) => {
+  clearModuleGrants();
   setPage((prev) => ({
     ...prev,
     page: 'Login',
@@ -57,6 +59,7 @@ export const logoutSession = async (
 };
 
 export const lockSession = (setPage: SetAppPage, navigate: NavigateFunction) => {
+  clearModuleGrants();
   setPage((prev) => {
     const lockedBy = prev.user ?? prev.lockedBy;
     return {

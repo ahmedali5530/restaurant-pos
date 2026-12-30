@@ -25,6 +25,11 @@ import {createWorkflowImportConfig} from "@/components/settings/workflows/workfl
 import {createPrinterImportConfig} from "@/components/settings/printers/printer.import.config.ts";
 import {createPrintSettingsImportConfig} from "@/components/settings/prints/print-settings.import.config.ts";
 import {createUserImportConfig} from "@/components/settings/users/user.import.config.ts";
+import {AUTOMATION_EVENT_LIST} from "@/lib/notifications/automation-events.ts";
+import {
+  createAutomationRuleDeleteConfig,
+  createAutomationRuleImportConfig,
+} from "@/components/settings/automation_rules/automation-rule.import.config.ts";
 import {createRoleImportConfig} from "@/components/settings/users/roles/role.import.config.ts";
 import {createShiftImportConfig} from "@/components/settings/users/shifts/shift.import.config.ts";
 import {createTipDistributionImportConfig} from "@/components/settings/prints/print-settings.import.config.ts";
@@ -124,6 +129,9 @@ const mergeInventoryItemUpdatePatches = createMergeUpdatePatchesByFetcher(
 const mergeScheduledShiftUpdatePatches = createMergeUpdatePatchesByFetcher(fetchExistingScheduledShiftRaw);
 const mergeEmployeeUpdatePatches = createMergeUpdatePatchesByMatchFields(Tables.employees, ["employee_number"], {
   softDelete: false,
+});
+const mergeAutomationRuleUpdatePatches = createMergeUpdatePatchesByMatchFields(Tables.automation_rules, ["name"], {
+  softDelete: true,
 });
 const mergeDepartmentUpdatePatches = createMergeUpdatePatchesByMatchFields(Tables.departments, ["name"], {
   softDelete: false,
@@ -258,6 +266,7 @@ const DISH_UPDATE_TOOL: OpenAIToolDefinition = {
               tax: {type: "string"},
               workflow: {type: "string", description: "Workflow name for multi-stage kitchen routing"},
               stage_overrides: {type: "string", description: "JSON map of stage name to kitchen name"},
+              available: {type: "boolean", description: "Whether the dish can be sold. False marks it sold out."},
             },
             required: [],
           },
@@ -402,6 +411,7 @@ const paymentTypeFields: WriteFieldSpec[] = [
   {name: "type", type: "string", requiredOnCreate: true, description: "Cash, Card, Points, or Remote"},
   {name: "priority", type: "number"},
   {name: "tax", type: "string", description: "Tax name"},
+  {name: "gateway", type: "string", description: "Remote gateway id: stripe, paypal, razorpay, jazzcash, mpesa, telebirr, or nano"},
 ];
 
 const discountFields: WriteFieldSpec[] = [
@@ -552,6 +562,9 @@ const userFields: WriteFieldSpec[] = [
   {name: "set_password", type: "string", description: "Password/PIN — hashed on commit, never echoed back"},
   {name: "role_name", type: "string", requiredOnCreate: true},
   {name: "shift_name", type: "string"},
+  {name: "email", type: "string", description: "Contact email for notifications"},
+  {name: "phone", type: "string", description: "Contact phone number"},
+  {name: "whatsapp", type: "string", description: "WhatsApp number for future channels"},
 ];
 
 const roleFields: WriteFieldSpec[] = [
@@ -1487,6 +1500,60 @@ export const WRITE_TOOL_REGISTRY: WriteToolRegistryEntry[] = [
         {name: "line_description", type: "string"},
       ],
     }),
+  },
+  {
+    configId: "automation_rules",
+    recordsArgKey: "automation_rules",
+    createToolName: "propose_create_automation_rules",
+    updateToolName: "propose_update_automation_rules",
+    deleteToolName: "propose_delete_automation_rules",
+    permissionModules: {
+      create: "admin.automation_rules.create",
+      update: "admin.automation_rules.update",
+      delete: "admin.automation_rules.delete",
+    },
+    keywords: /\b(automation rules?|notification rules?|scheduled (alerts?|reports?|messages?)|notify|notificar|regel|kural|правило|قاعدة)\b/i,
+    domains: ["manage"],
+    actionKeywords: /\b(add|create|update|change|set|new|remove|delete|schedule|notify)\b/i,
+    createConfig: createAutomationRuleImportConfig,
+    deleteConfig: createAutomationRuleDeleteConfig,
+    mergeUpdatePatches: mergeAutomationRuleUpdatePatches,
+    buildToolDefinitions: () => [
+      ...buildWriteToolDefinitionsFromFields({
+        entityLabel: "Automation rule",
+        recordsArgKey: "automation_rules",
+        createToolName: "propose_create_automation_rules",
+        updateToolName: "propose_update_automation_rules",
+        matchFields: ["name"],
+        fields: [
+          {name: "name", type: "string", requiredOnCreate: true},
+          {name: "enabled", type: "boolean"},
+          {name: "trigger_type", type: "string", description: "schedule, event, or live"},
+          {name: "schedule_time", type: "string", description: "HH:mm; required for schedule"},
+          {name: "schedule_days", type: "string[]"},
+          {name: "event_name", type: "string", description: AUTOMATION_EVENT_LIST},
+          {name: "event_large_discount_only", type: "boolean", description: "Only for order_discount events"},
+          {name: "live_kind", type: "string", description: "sync_conflicts, purchase_reorder, stock_availability, excessive_staff_actions, or anomaly_detection; required for live"},
+          {name: "live_threshold", type: "number", description: "Staff-action count for excessive_staff_actions; default 5"},
+          {name: "live_window_minutes", type: "number", description: "Lookback minutes for live kinds that use a window; default 60"},
+          {name: "action", type: "string", description: "send_sales_snapshot, send_message, run_prompt, or propose_write; required for schedule rules. Event and live rules omit action and message and send the finding automatically. Live writes stay in the inbox until a recipient confirms."},
+          {name: "channels", type: "string[]", requiredOnCreate: true, description: "in_app, email, sms, and/or whatsapp"},
+          {name: "recipient_users", type: "string[]", description: "User ids or names; saved as user ids"},
+          {name: "recipient_roles", type: "string[]", description: "Role ids or names; saved as role ids"},
+          {name: "message", type: "string"},
+          {name: "prompt", type: "string", description: "Read-only Kashif prompt for run_prompt"},
+        ],
+        createDescription:
+          "Propose creating automation rules. Confirm only saves the rule; it does not send. The always-on worker delivers schedule, event, and live rules; Run now is a manual override for schedule rules. Event and live rules deliver automatically. Use trigger_type schedule, event, or live. Event rules send the event details automatically, so omit action and message. Live rules need live_kind and stay always-on while enabled; they notify on findings and keep any purchase or availability write gated in the inbox until a recipient confirms. Schedule rules need an action. run_prompt is read-only. propose_write stores a proposal in the inbox until a recipient confirms. A new or changed prompt must be checked before save. Call list_users / list_roles first to resolve recipients.",
+      }),
+      buildDeleteToolDefinitionFromFields({
+        entityLabel: "Automation rule",
+        recordsArgKey: "automation_rules",
+        deleteToolName: "propose_delete_automation_rules",
+        matchFields: ["name"],
+        fields: [{name: "name", type: "string", requiredOnCreate: true}],
+      }),
+    ],
   },
 ];
 

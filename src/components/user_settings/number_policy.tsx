@@ -221,7 +221,7 @@ export const NumberPolicySettingsCard = () => {
   }, []);
 
   return (
-    <div className="shadow p-5 rounded-xl bg-surface-elevated" data-testid="settings-card-number-policy">
+    <div className="card" data-testid="settings-card-number-policy">
       <h2 className="text-xl font-semibold mb-1">{t('settings:numberPolicy.title')}</h2>
       <p className="settings-card-desc mb-3">
         {t('settings:numberPolicy.description')}
@@ -240,7 +240,7 @@ export const NumberPolicySettingsCard = () => {
       >
         <div className="grid grid-cols-1 gap-4 mb-4">
           <div>
-            <label className="block text-sm mb-1">{t('settings:numberPolicy.preset')}</label>
+            <label className="form-label">{t('settings:numberPolicy.preset')}</label>
             <Controller
               name="preset"
               control={control}
@@ -256,7 +256,7 @@ export const NumberPolicySettingsCard = () => {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm mb-1">{t('settings:numberPolicy.mintLabel')}</label>
+              <label className="form-label">{t('settings:numberPolicy.mintLabel')}</label>
               <Controller
                 name="mint"
                 control={control}
@@ -271,7 +271,7 @@ export const NumberPolicySettingsCard = () => {
               />
             </div>
             <div>
-              <label className="block text-sm mb-1">{t('settings:numberPolicy.resetLabel')}</label>
+              <label className="form-label">{t('settings:numberPolicy.resetLabel')}</label>
               <Controller
                 name="reset"
                 control={control}
@@ -286,7 +286,7 @@ export const NumberPolicySettingsCard = () => {
               />
             </div>
             <div>
-              <label className="block text-sm mb-1">{t('settings:numberPolicy.scopeLabel')}</label>
+              <label className="form-label">{t('settings:numberPolicy.scopeLabel')}</label>
               <Controller
                 name="scope"
                 control={control}
@@ -301,7 +301,7 @@ export const NumberPolicySettingsCard = () => {
               />
             </div>
             <div>
-              <label className="block text-sm mb-1">{t('settings:numberPolicy.pendingModeLabel')}</label>
+              <label className="form-label">{t('settings:numberPolicy.pendingModeLabel')}</label>
               <Controller
                 name="pendingMode"
                 control={control}

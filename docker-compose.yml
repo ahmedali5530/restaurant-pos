@@ -30,6 +30,7 @@ services:
       - sync
       - tracking
       - api
+      - whatsapp
       - gateway
 
   surrealdb:
@@ -181,6 +182,7 @@ services:
     working_dir: /app
     volumes:
       - ./api:/app
+      - ./migrations:/repo-migrations:ro
       - api-node_modules:/app/node_modules
     env_file:
       - path: ./api/.env
@@ -203,6 +205,39 @@ services:
       - "3140:3140"
     depends_on:
       - gateway
+      - whatsapp
+    restart: unless-stopped
+
+  whatsapp:
+    build:
+      context: ./whatsapp
+      dockerfile: Dockerfile
+    image: posr-react-whatsapp:latest
+    working_dir: /app
+    volumes:
+      - ./whatsapp:/app
+      - whatsapp-node_modules:/app/node_modules
+      - whatsapp-auth:/data
+    env_file:
+      - path: ./whatsapp/.env
+        required: false
+      - path: ./whatsapp/.env.local
+        required: false
+      - path: ./.env.local
+        required: false
+    environment:
+      - WHATSAPP_PORT=3144
+      - WHATSAPP_HOST=0.0.0.0
+      - WHATSAPP_AUTH_PATH=/data/.wwebjs_auth
+      - POSR_API_URL=http://api:3140
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+      - PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+      - GATEWAY_ALLOWED_ORIGINS=${GATEWAY_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      - WHATSAPP_ALLOWED_ORIGINS=${WHATSAPP_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    command: sh -c "npm install && node --watch server.js"
+    ports:
+      - "3144:3144"
+    shm_size: "2gb"
     restart: unless-stopped
 
   gateway:
@@ -238,7 +273,8 @@ services:
       - LICENSE_PUBLIC_KEY=${LICENSE_PUBLIC_KEY:-}
       - LICENSE_DATA_DIR=${LICENSE_DATA_DIR:-}
       - LICENSE_PRODUCT_CODE=${LICENSE_PRODUCT_CODE:-}
-      - LICENSE_CLOCK_SKEW_TOLERANCE_MS=${LICENSE_CLOCK_SKEW_TOLERANCE_MS:-}
+      # Empty Compose substitution would become 0ms and false-lock the POS.
+      - LICENSE_CLOCK_SKEW_TOLERANCE_MS=${LICENSE_CLOCK_SKEW_TOLERANCE_MS:-1800000}
     command: sh -c "npm install && node server.js"
     ports:
       # Bind to loopback only: nginx (and the Vite dev proxy) reach the
@@ -316,4 +352,6 @@ volumes:
   sync-node_modules:
   tracking-api-node_modules:
   api-node_modules:
+  whatsapp-node_modules:
+  whatsapp-auth:
   gateway-node_modules:

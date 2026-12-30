@@ -10,7 +10,6 @@ import {useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useAtom} from "jotai";
 import {toast} from "sonner";
-import {faCheck, faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {InventoryLocation} from "@/api/model/inventory_location.ts";
 import {appPage} from "@/store/jotai.ts";
@@ -34,6 +33,7 @@ import {
   createKitchenReconImportConfig,
   type KitchenReconLine,
 } from "@/components/inventory/kitchen_reconciliation/kitchen-recon.import.config.ts";
+import { Check, Plus, Trash } from "@phosphor-icons/react";
 
 type LocationOption = {
   label: string;
@@ -203,10 +203,10 @@ export const KitchenReconciliationScreen = () => {
   }[status ?? "draft"] ?? "bg-surface";
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end gap-4">
         <div className="min-w-[200px] flex-1 max-w-sm">
-          <label className="block text-sm mb-1">{t("columns.location")}</label>
+          <label className="form-label">{t("columns.location")}</label>
           <ReactSelect<LocationOption>
             value={selectedLocation}
             onChange={(option) => setSelectedLocation(option)}
@@ -235,7 +235,7 @@ export const KitchenReconciliationScreen = () => {
         <div className="flex gap-2 ml-auto">
           <Button
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             data-testid="inventory-add-reconciliation"
             onClick={handleGenerate}
             isLoading={loading}
@@ -247,7 +247,7 @@ export const KitchenReconciliationScreen = () => {
           {reconciliation && isDraft && (
             <Button
               variant="danger"
-              icon={faTrash}
+              icon={Trash}
               onClick={handleDiscard}
               isLoading={loading}
             >
@@ -269,7 +269,7 @@ export const KitchenReconciliationScreen = () => {
           {reconciliation && isDraft && (
             <Button
               variant="success"
-              icon={faCheck}
+              icon={Check}
               onClick={handleVerify}
               isLoading={loading}
               disabled={!hasItems}

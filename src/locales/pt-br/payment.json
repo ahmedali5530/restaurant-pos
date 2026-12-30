@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Conta provisória já impressa",
     "alreadyClosed": "Este pedido já está fechado.",
     "notOwner": "Este pedido está sendo tratado por outro terminal.",
-    "notOrderUser": "Este pedido aberto pertence a outro usuário"
+    "notOrderUser": "Este pedido aberto pertence a outro usuário",
+    "pointsNeedCustomer": "Vincule um cliente antes de resgatar pontos",
+    "pointsInsufficient": "Este cliente não tem pontos suficientes",
+    "pointsMin": "Resgate pelo menos {{count}} pontos"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remoto)",

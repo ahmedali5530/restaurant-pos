@@ -170,7 +170,7 @@ export const ProductionForm = ({open, onClose}: Props) => {
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-sm">{t("production.recipe")}</label>
+            <label className="form-label">{t("production.recipe")}</label>
             <Controller
               control={control}
               name="recipe"
@@ -181,7 +181,7 @@ export const ProductionForm = ({open, onClose}: Props) => {
             <InputError error={errors.recipe?.message} />
           </div>
           <div>
-            <label className="text-sm">{t("columns.location")}</label>
+            <label className="form-label">{t("columns.location")}</label>
             <Controller
               control={control}
               name="location"

@@ -44,7 +44,7 @@ export const VariancePanel = ({items, status}: Props) => {
   const topVariance = useMemo(() => getTopVarianceLines(computedLines, 10), [computedLines]);
 
   return (
-    <div className="rounded-xl border border-border bg-surface-elevated p-4 sticky top-4">
+    <div className="card sticky top-4">
       <h3 className="text-lg font-semibold mb-3">{t("kitchenReconciliation.variancePanel")}</h3>
 
       {status === "missed" && (

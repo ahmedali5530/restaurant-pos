@@ -15,6 +15,7 @@ import {
 } from "@/utils/csv-import.ts";
 import {fetchNextSequentialNumber} from "@/utils/recordNumbers.ts";
 import {nowSurrealDateTime} from "@/lib/datetime.ts";
+import {fetchNextDishPriority, isBlankPriority} from "@/lib/menu-priority.ts";
 import {
   normalizeExtraBarcodes,
   queryBarcodeCollisions,
@@ -119,9 +120,9 @@ export function createDishImportConfig({
       name: "priority",
       label: t("admin:columns.priority"),
       type: "number",
-      defaultValue: 0,
+      optional: true,
       aliases: ["Priority", "Sort", "Order"],
-      description: "Display sort priority",
+      description: "Display sort priority; blank uses the next priority in the category",
     },
     {
       name: "price",
@@ -217,7 +218,8 @@ export function createDishImportConfig({
           : [],
         barcodeRaw,
       );
-      const priority = Number(values.priority ?? 0);
+      const priorityMissing = isBlankPriority(values.priority);
+      const priority = priorityMissing ? Number.NaN : Number(values.priority);
       const price = Number(values.price);
       const cost = Number(values.cost ?? 0);
 
@@ -244,7 +246,7 @@ export function createDishImportConfig({
       const rowData: Record<string, string> = {
         name,
         number,
-        priority: String(priority),
+        priority: priorityMissing ? "" : String(priority),
         price: String(price),
         cost: String(cost),
       };
@@ -289,12 +291,18 @@ export function createDishImportConfig({
           ? null
           : Number(qtyRaw);
 
+      let resolvedPriority = Number.isFinite(priority) ? priority : 0;
+      if (ctx.mode === "create" && priorityMissing) {
+        resolvedPriority = await fetchNextDishPriority(db, categoryIds);
+      } else if (ctx.mode !== "create" && priorityMissing) {
+        resolvedPriority = Number.NaN;
+      }
+
       const dishData: any = {
         name,
         number,
         barcode: barcodeRaw || null,
         barcodes: extraBarcodes.length ? extraBarcodes : null,
-        priority: Number.isFinite(priority) ? priority : 0,
         price,
         cost: Number.isFinite(cost) ? cost : 0,
         categories: categoryIds,
@@ -306,6 +314,10 @@ export function createDishImportConfig({
             ? nowSurrealDateTime()
             : null,
       };
+
+      if (Number.isFinite(resolvedPriority) || ctx.mode === "create") {
+        dishData.priority = Number.isFinite(resolvedPriority) ? resolvedPriority : 0;
+      }
 
       const workflowRef = values.workflow as ResolvedReference | undefined;
       if (workflowRef?.id) {

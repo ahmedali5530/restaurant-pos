@@ -114,13 +114,18 @@ Extras add automatic surcharges (service charge, coperto) by payment or order co
 ### Points payment type
 
 1. Open Manage → Payment types → Add.
-2. Set kind to Points and configure conversion / naming.
-3. Save — Points appears on Payment and Quick Order.
+2. Set kind to Points.
+3. Set **Points per currency unit** (how many points equal 1 currency unit).
+4. Optionally set minimum and maximum redeem points.
+5. Save — Points appears on Payment and Quick Order. Redeeming still requires an attached customer.
 
 **Fields**
 
 - **Kind: Points** — Enables loyalty points tender behavior.
 - **Name** — Label on the tender panel.
+- **Points per currency unit** — Conversion used when redeeming (default 100).
+- **Minimum redeem points** — Smallest points quantity allowed on one tender.
+- **Maximum redeem points** — Optional cap for one tender.
 
 ![Payment type form with Points kind.](images/en/admin-payments-points-form.png)
 

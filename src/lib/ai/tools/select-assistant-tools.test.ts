@@ -38,6 +38,15 @@ describe("selectAssistantToolsForPrompt", () => {
     expect(names).not.toContain("propose_update_dishes");
   });
 
+  it("includeWrite false omits propose tools even with write permission", () => {
+    const names = selectAssistantToolsForPrompt(
+      "add a dish called Margherita at $9",
+      ["admin.dishes.create"],
+      {compact: true, includeWrite: false},
+    ).tools.map((tool) => tool.function.name);
+    expect(names).not.toContain("propose_create_dishes");
+  });
+
   it("create permission does not grant update tool", () => {
     const names = writeToolNames("update dish #5 price to 12", ["admin.dishes.create"]);
     expect(names).not.toContain("propose_update_dishes");
@@ -74,6 +83,18 @@ describe("selectAssistantToolsForPrompt", () => {
   it("list modifier groups routes to manage read tools", () => {
     const names = toolNames("list modifier groups", ["admin.modifier_groups"]);
     expect(names).toContain("list_modifier_groups");
+  });
+
+  it("routes customer frequency, order-type sales, and top dishes to the right tools", () => {
+    const customer = toolNames("how often does this customer order");
+    expect(customer).toContain("get_customer_sales");
+    expect(customer[0] === "lookup_user_guide" ? customer[1] : customer[0]).toBe("get_customer_sales");
+
+    const orderTypes = toolNames("sales by order type this week");
+    expect(orderTypes).toContain("get_sales_summary");
+
+    const dishes = toolNames("top dishes this month");
+    expect(dishes).toContain("get_top_selling_dishes");
   });
 
   it("always includes lookup_user_guide", () => {

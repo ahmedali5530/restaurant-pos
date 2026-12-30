@@ -18,10 +18,10 @@ import {toast} from "sonner";
 import i18n from "@/lib/i18n.ts";
 import {useTranslation} from "react-i18next";
 import {Button} from "@/components/common/input/button.tsx";
-import {faSearch} from "@fortawesome/free-solid-svg-icons";
 import {MenuCategories} from "@/components/menu/categories.tsx";
 import {DishSearchKeyboard} from "@/components/menu/dish.search.keyboard.tsx";
 import {useDishAvailabilitySoldMap} from "@/hooks/useDishAvailabilitySoldMap.ts";
+import { MagnifyingGlass } from "@phosphor-icons/react";
 
 export const MenuDishes = () => {
   const {t} = useTranslation('menu');
@@ -212,7 +212,7 @@ export const MenuDishes = () => {
           <Button
             size="lg"
             variant="primary"
-            icon={faSearch}
+            icon={MagnifyingGlass}
             active={searchOpen}
             onClick={toggleSearch}
             className="flex-shrink-0 h-[56px]"

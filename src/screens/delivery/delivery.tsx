@@ -6,9 +6,8 @@ import {useDeliveryOrders} from "@/hooks/useDeliveryOrders.ts";
 import {DeliveryOrderItem} from "@/components/delivery/delivery-order-item.tsx";
 import {OrderStatus} from "@/api/model/order.ts";
 import ScrollContainer from "react-indiana-drag-scroll";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faExclamationCircle} from "@fortawesome/free-solid-svg-icons";
 import {APIProvider, Map, useMap} from "@vis.gl/react-google-maps";
+import { WarningCircle } from "@phosphor-icons/react";
 
 interface MapArea {
   type: string;
@@ -248,7 +247,7 @@ export const Delivery = () => {
   }
 
   return (
-    <div className="grid grid-cols-5 gap-5 h-full min-h-0 p-2" data-testid="delivery-map-panel">
+    <div className="grid grid-cols-5 gap-5 h-full min-h-0" data-testid="delivery-map-panel">
       <div className="col-span-4 min-h-0 h-full">
         <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}>
           <Map
@@ -280,7 +279,7 @@ export const Delivery = () => {
               ))
             ) : (
               <div className="text-center text-3xl flex flex-col justify-center items-center h-full min-h-[12rem] gap-5">
-                <FontAwesomeIcon icon={faExclamationCircle} size="2x" />
+                <WarningCircle size={32} />
                 No delivery orders...
               </div>
             )}

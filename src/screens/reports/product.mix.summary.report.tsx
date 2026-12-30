@@ -154,7 +154,7 @@ const ProductMixSummaryBody = ({
   );
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-surface-elevated p-4">
+    <div className="card">
       <div className="border-b border-border py-2 text-xs font-semibold uppercase tracking-wide text-muted">
         <div className="flex">
           <span className="w-1/2">{t("filters.item")}</span>

@@ -243,7 +243,7 @@ export const OrderCancelModal = ({
     >
       <div className="flex flex-col gap-4">
         <div>
-          <label className="block text-sm font-semibold mb-2">{t('cancel.reason')}</label>
+          <label className="form-label">{t('cancel.reason')}</label>
           <div className="grid grid-cols-4 gap-3">
             {reasonOptions.map((option) => (
               <button
@@ -264,7 +264,7 @@ export const OrderCancelModal = ({
 
         <div>
           <div className="flex items-center mb-2 gap-5">
-            <label className="block text-sm font-semibold">{t('cancel.items')}</label>
+            <label className="form-label">{t('cancel.items')}</label>
             <button
               type="button"
               className="text-sm font-medium text-primary hover:text-primary"
@@ -333,7 +333,7 @@ export const OrderCancelModal = ({
         </div>
 
         <div>
-          <label className="block text-sm font-semibold mb-2">{t('cancel.comments')}</label>
+          <label className="form-label">{t('cancel.comments')}</label>
           <Textarea
             value={comments}
             onChange={(event) => setComments(event.currentTarget.value)}

@@ -28,6 +28,8 @@ export const MANAGE_TOOL_PERMISSION_MODULES: Record<string, string> = {
   list_roles: "admin.roles",
   get_role_detail: "admin.roles",
   list_shifts: "admin.shifts",
+  list_automation_rules: "admin.automation_rules",
+  get_automation_rule: "admin.automation_rules",
 };
 
 export const ALL_MANAGE_READ_TOOL_NAMES = Object.keys(MANAGE_TOOL_PERMISSION_MODULES);

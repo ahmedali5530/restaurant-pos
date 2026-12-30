@@ -1,8 +1,6 @@
 import {FC, useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {Controller, useFieldArray, useForm} from "react-hook-form";
 import dayjs, {type Dayjs} from "dayjs";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {StringRecordId, RecordId} from "surrealdb";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -21,6 +19,7 @@ import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button
 import {toQueryDateTime} from "@/components/accounts/reports.utils.ts";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {createJournalEntryImportConfig} from "@/components/accounts/journal-entry.import.config.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface CreateJournalEntryProps {
   addModal: boolean;
@@ -308,7 +307,7 @@ export const CreateJournalEntry: FC<CreateJournalEntryProps> = ({addModal, accou
 
         <div className="grid grid-cols-5 gap-4 mt-4">
           <div className="col-span-2">
-            <label className="block mb-2 text-sm font-medium text-foreground">{t('upload.attachDocuments')}</label>
+            <label className="form-label">{t('upload.attachDocuments')}</label>
             <input
               type="file"
               multiple
@@ -402,7 +401,7 @@ export const CreateJournalEntry: FC<CreateJournalEntryProps> = ({addModal, accou
                     onClick={() => remove(index)}
                     disabled={fields.length <= 2}
                   >
-                    <FontAwesomeIcon icon={faTrash}/>
+                    <Trash />
                   </IconTooltipButton>
                 </div>
               </div>
@@ -415,14 +414,14 @@ export const CreateJournalEntry: FC<CreateJournalEntryProps> = ({addModal, accou
               variant="secondary"
               onClick={() => append({...EMPTY_LINE})}
             >
-              <FontAwesomeIcon icon={faPlus} className="mr-2"/> Add line
+              <Plus className="mr-2" /> Add line
             </Button>
             <Button
               type="button"
               variant="secondary"
               onClick={() => appendEmptyLines(10)}
             >
-              <FontAwesomeIcon icon={faPlus} className="mr-2"/> Add 10 lines
+              <Plus className="mr-2" /> Add 10 lines
             </Button>
             <Button
               type="button"

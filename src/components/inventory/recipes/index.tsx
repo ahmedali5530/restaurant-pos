@@ -4,8 +4,6 @@ import {createColumnHelper} from "@tanstack/react-table";
 import {Recipe} from "@/api/model/recipe.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {RecipeForm} from "@/components/inventory/recipes/form.tsx";
 import {useRecipeList} from "@/hooks/useRecipeList.ts";
 import {useDB} from "@/api/db/db.ts";
@@ -15,6 +13,7 @@ import {toast} from "sonner";
 import classNames from "classnames";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const InventoryRecipes = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -65,7 +64,7 @@ export const InventoryRecipes = () => {
               setFormModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPencil} />
+            <PencilSimple />
           </IconTooltipButton>
           <DeleteConfirm
             message={t("production.confirmDeleteRecipe")}
@@ -99,7 +98,7 @@ export const InventoryRecipes = () => {
               setData(undefined);
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
             data-testid="inventory-add-recipes"
           >
             {t("production.createRecipe")}

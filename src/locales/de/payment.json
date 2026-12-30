@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Zwischenrechnung bereits gedruckt",
     "alreadyClosed": "Diese Bestellung ist bereits abgeschlossen.",
     "notOwner": "Diese Bestellung wird von einem anderen Terminal bearbeitet.",
-    "notOrderUser": "Dieser offene Auftrag gehört einem anderen Benutzer"
+    "notOrderUser": "Dieser offene Auftrag gehört einem anderen Benutzer",
+    "pointsNeedCustomer": "Vor dem Einlösen einen Kunden zuordnen",
+    "pointsInsufficient": "Dieser Kunde hat nicht genug Punkte",
+    "pointsMin": "Mindestens {{count}} Punkte einlösen"
   },
   "remote": {
     "remoteLabel": "{{name}} (Remote)",

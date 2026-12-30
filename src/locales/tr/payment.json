@@ -95,7 +95,10 @@
     "tempAlreadyPrinted": "Geçici fatura zaten yazdırıldı",
     "alreadyClosed": "Bu sipariş zaten kapatıldı.",
     "notOwner": "Bu sipariş başka bir terminal tarafından işleniyor.",
-    "notOrderUser": "Bu açık sipariş başka bir kullanıcıya ait"
+    "notOrderUser": "Bu açık sipariş başka bir kullanıcıya ait",
+    "pointsNeedCustomer": "Puan kullanmadan önce bir müşteri bağlayın",
+    "pointsInsufficient": "Bu müşterinin yeterli puanı yok",
+    "pointsMin": "En az {{count}} puan kullanın"
   },
   "remote": {
     "remoteLabel": "{{name}} (Uzaktan)",

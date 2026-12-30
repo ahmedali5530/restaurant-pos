@@ -7,5 +7,6 @@
   "quantityMin": "Aantal moet groter zijn dan 0",
   "costMin": "Kosten moeten groter zijn dan of gelijk aan 0",
   "uniqueItems": "Elk artikel kan slechts één keer worden toegevoegd",
-  "invalidPort": "Ongeldig poortnummer"
+  "invalidPort": "Ongeldig poortnummer",
+  "email": "Voer een geldig e-mailadres in"
 }

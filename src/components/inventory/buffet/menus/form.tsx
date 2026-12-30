@@ -14,8 +14,6 @@ import {Checkbox} from "@/components/common/input/checkbox.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {BuffetMenu, BuffetSessionType} from "@/api/model/buffet_menu.ts";
 import {Recipe} from "@/api/model/recipe.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
 import {
@@ -25,6 +23,7 @@ import {
 } from "@/lib/inventory/buffet.service.ts";
 import {recordToString} from "@/api/reports/shared/records.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 type SelectOption = {label: string; value: string} | null;
 
@@ -191,7 +190,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
         </div>
 
         <div>
-          <label>{t("buffet.sessionType")}</label>
+          <label className="form-label">{t("buffet.sessionType")}</label>
           <Controller
             control={control}
             name="sessionType"
@@ -228,7 +227,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
               type="button"
               variant="primary"
               size="sm"
-              icon={faPlus}
+              icon={Plus}
               onClick={() => append({recipe: null, perGuestQty: 1})}
             >
               {t("buffet.addMenuItem")}
@@ -238,7 +237,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
           {fields.map((field, index) => (
             <div key={field.id} className="grid grid-cols-12 gap-2 mb-2 items-end">
               <div className="col-span-7">
-                <label>{t("production.recipe")}</label>
+                <label className="form-label">{t("production.recipe")}</label>
                 <Controller
                   control={control}
                   name={`items.${index}.recipe`}
@@ -269,7 +268,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
                   onClick={() => remove(index)}
                   disabled={fields.length <= 1}
                 >
-                  <FontAwesomeIcon icon={faTrash} />
+                  <Trash />
                 </IconTooltipButton>
               </div>
             </div>

@@ -290,7 +290,7 @@ export const CouponForm = ({ open, onClose, data }: Props) => {
               )}
             />
             <div>
-              <label>{t('columns.couponType')}</label>
+              <label className="form-label">{t('columns.couponType')}</label>
               <Controller
                 name="coupon_type"
                 control={control}
@@ -311,7 +311,7 @@ export const CouponForm = ({ open, onClose, data }: Props) => {
               <InputError error={errors?.coupon_type?.message as string}/>
             </div>
             <div>
-              <label>{t('columns.discountType')}</label>
+              <label className="form-label">{t('columns.discountType')}</label>
               <Controller
                 name="discount_type"
                 control={control}
@@ -422,7 +422,7 @@ export const CouponForm = ({ open, onClose, data }: Props) => {
               )}
             />
             <div>
-              <label>{t('columns.validDays')}</label>
+              <label className="form-label">{t('columns.validDays')}</label>
               <Controller
                 name="valid_days"
                 control={control}

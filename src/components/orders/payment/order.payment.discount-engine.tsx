@@ -224,7 +224,7 @@ export const OrderPaymentDiscountEngine = ({
 
         {draftDiscount?.requires_reason && (
           <div className="flex flex-col gap-2">
-            <label>{t('discount.reason')}</label>
+            <label className="form-label">{t('discount.reason')}</label>
             <ReactSelect
               options={reasonOptions}
               value={reasonOptions.find(o => o.value === reasonId)}

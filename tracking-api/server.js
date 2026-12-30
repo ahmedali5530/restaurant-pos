@@ -9,6 +9,7 @@ const {
   createSessionAuthMiddleware,
   createCorsOriginDelegate,
 } = require('./src/session-auth.middleware');
+const { createHttpRateLimit } = require('./src/http-rate-limit');
 
 const app = express();
 const PORT = Number(process.env.TRACKING_PORT || 3138);
@@ -17,6 +18,7 @@ const requireSession = createSessionAuthMiddleware();
 
 app.use(cors({ origin: createCorsOriginDelegate() }));
 app.use(express.json({ limit: '2mb' }));
+app.use(createHttpRateLimit({ limit: 600 }));
 
 app.get('/health', (req, res) => {
   res.json({ ok: true, service: 'posr-tracking-api' });

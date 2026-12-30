@@ -31,7 +31,10 @@ export function brandingLogoToDataUri(
 ): string | null {
   if (logo == null) return null;
   if (typeof logo === 'string') {
-    if (logo.startsWith('data:image/')) return logo;
+    if (logo.startsWith('data:')) {
+      const match = /^data:(image\/(?:png|jpeg|gif|webp))[;,]/i.exec(logo);
+      return match ? logo : null;
+    }
     // Treat bare base64 as PNG unless mime is known.
     const type = mime && ALLOWED_LOGO_MIME.has(mime) ? mime : 'image/png';
     return `data:${type};base64,${logo}`;

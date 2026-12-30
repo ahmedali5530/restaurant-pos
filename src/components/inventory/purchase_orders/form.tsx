@@ -16,8 +16,6 @@ import {InventoryPurchaseOrder, PurchaseOrderStatus} from "@/api/model/inventory
 import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {InventorySupplier} from "@/api/model/inventory_supplier.ts";
 import {RecordId, StringRecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {SupplierForm} from "@/components/inventory/suppliers/form.tsx";
 import {useAtom} from "jotai";
@@ -43,6 +41,7 @@ import {
   QuantityUomFields,
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface PurchaseOrderItemFormValue {
   item: { label: string; value: string } | null;
@@ -462,7 +461,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
               <div className="flex-1 flex gap-3 items-end">
                 <div className="flex-1 flex gap-2 items-end">
                   <div className="flex-1">
-                    <label>Supplier</label>
+                    <label className="form-label">Supplier</label>
                     <Controller
                       name="supplier"
                       control={control}
@@ -479,7 +478,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                     <InputError error={get(errors, ["supplier", "message"])}/>
                   </div>
                   <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setSupplierModal(true)}>
-                    <FontAwesomeIcon icon={faPlus}/>
+                    <Plus />
                   </IconTooltipButton>
                 </div>
               </div>
@@ -503,7 +502,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
 
             <div className="flex gap-3">
               <div className="flex-1">
-                <label>Documents</label>
+                <label className="form-label">Documents</label>
                 <input
                   type="file"
                   multiple
@@ -519,7 +518,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
               <div className="mb-3 flex gap-2">
                 <Button
                   type="button"
-                  icon={faPlus}
+                  icon={Plus}
                   variant="primary"
                   onClick={() => append({item: null, quantity: 1, price: 0, entered_uom: "", supplier: null})}
                 >
@@ -567,7 +566,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                   <div className="flex flex-col gap-3 mb-3" key={rowField.id}>
                     <div className="flex gap-3">
                       <div className="flex-1">
-                        <label>{t('buttons.item')}</label>
+                        <label className="form-label">{t('buttons.item')}</label>
                         <Controller
                           name={`items.${index}.item`}
                           control={control}
@@ -608,7 +607,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                       />
                       <div className="flex-1 self-start">
                         <div>
-                          <label className="block text-sm text-muted mb-1">
+                          <label className="form-label">
                             {t('forms.previousPrice')}
                           </label>
                           <div className="input">
@@ -636,7 +635,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                         </div>
                       </div>
                       <div className="flex-1">
-                        <label>Supplier override</label>
+                        <label className="form-label">Supplier override</label>
                         <Controller
                           name={`items.${index}.supplier`}
                           control={control}
@@ -667,7 +666,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                          
                           onClick={() => remove(index)}
                         >
-                          <FontAwesomeIcon icon={faTrash}/>
+                          <Trash />
                         </IconTooltipButton>
                       </div>
                     </div>

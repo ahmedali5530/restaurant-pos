@@ -21,7 +21,7 @@ function mapJazzcashCredentials(config, mode) {
 
   if (!merchantId || !password || !integritySalt) {
     throw new Error(
-      'JazzCash gateway config is incomplete. Set Merchant ID, Password, and Integrity Salt on the payment type.'
+      'JazzCash gateway config is incomplete. Set Merchant ID, Password, and Integrity Salt in Integrations.'
     );
   }
 

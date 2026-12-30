@@ -14,7 +14,7 @@ function mapRazorpayCredentials(config, mode) {
 
   if (!keyId || !keySecret) {
     throw new Error(
-      'Razorpay gateway config is incomplete. Set Key ID and Key Secret on the payment type.'
+      'Razorpay gateway config is incomplete. Set Key ID and Key Secret in Integrations.'
     );
   }
 
@@ -112,7 +112,7 @@ function verifyPaymentSignature(credentials, { orderId, paymentId, signature }) 
 
 function verifyWebhookSignature(credentials, rawBody, signature) {
   if (!credentials.webhookSecret) {
-    throw new Error('Razorpay webhook secret is not configured on the payment type');
+    throw new Error('Razorpay webhook secret is not configured in Integrations');
   }
   if (!signature) {
     throw new Error('Missing X-Razorpay-Signature header');

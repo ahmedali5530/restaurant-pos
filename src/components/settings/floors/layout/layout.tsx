@@ -10,7 +10,6 @@ import { Tables } from "@/api/db/tables.ts";
 import { FloorTable } from "@/components/settings/floors/layout/table.tsx";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/common/input/button.tsx";
-import { faEquals, faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { Input } from "@/components/common/input/input.tsx";
 import { useDB } from "@/api/db/db.ts";
 import { toast } from "sonner";
@@ -26,6 +25,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {normalizeTableShape} from "@/components/settings/floors/layout/table-shape.ts";
 import {TableShapePicker} from "@/components/settings/floors/layout/table-shape-picker.tsx";
+import { Equals, Minus, Plus } from "@phosphor-icons/react";
 
 interface Props {
   floor: Floor;
@@ -397,7 +397,7 @@ export const AdminFloorLayout = ({
         )}
         <div className="relative z-[1] bg-surface-elevated/90 rounded-lg p-3 flex items-end gap-3">
           <div className="w-[100px]">
-            <label className="text-sm block mb-1">{t('forms.gap')}</label>
+            <label className="form-label">{t('forms.gap')}</label>
             <Input
               type="number"
               value={layoutGap}
@@ -405,7 +405,7 @@ export const AdminFloorLayout = ({
             />
           </div>
           <div className="w-[130px]">
-            <label className="text-sm block mb-1">{t('forms.gridWidth')}</label>
+            <label className="form-label">{t('forms.gridWidth')}</label>
             <Input
               type="number"
               value={layoutGridWidth ?? calculatedGrid.width}
@@ -413,7 +413,7 @@ export const AdminFloorLayout = ({
             />
           </div>
           <div className="w-[130px]">
-            <label className="text-sm block mb-1">{t('forms.gridHeight')}</label>
+            <label className="form-label">{t('forms.gridHeight')}</label>
             <Input
               type="number"
               value={layoutGridHeight ?? calculatedGrid.height}
@@ -424,13 +424,13 @@ export const AdminFloorLayout = ({
           <div className="bg-neutral-500 w-[2px] h-[36px] mx-1"></div>
           <Button onClick={() => {
             setZoom(prev => prev + 0.1);
-          }} aria-label={t('buttons.zoomIn')} variant="primary" disabled={!canZoomIn()} icon={faPlus}>{t('buttons.zoomIn')}</Button>
+          }} aria-label={t('buttons.zoomIn')} variant="primary" disabled={!canZoomIn()} icon={Plus}>{t('buttons.zoomIn')}</Button>
           <Button onClick={() => {
             setZoom(prev => prev - 0.1);
-          }}  aria-label={t('buttons.zoomOut')} variant="primary" disabled={!canZoomOut()} icon={faMinus}>{t('buttons.zoomOut')}</Button>
+          }}  aria-label={t('buttons.zoomOut')} variant="primary" disabled={!canZoomOut()} icon={Minus}>{t('buttons.zoomOut')}</Button>
           <Button onClick={() => {
             setZoom(1);
-          }}  aria-label={t('buttons.resetZoom')} variant="primary" disabled={zoom === 1} icon={faEquals}>{t('buttons.resetZoom')}</Button>
+          }}  aria-label={t('buttons.resetZoom')} variant="primary" disabled={zoom === 1} icon={Equals}>{t('buttons.resetZoom')}</Button>
           <div className="bg-neutral-500 w-[2px] h-[36px] mx-1"></div>
           <Button
             variant="primary"
@@ -450,7 +450,7 @@ export const AdminFloorLayout = ({
               <div className="w-[280px] p-3 flex flex-col gap-3">
                 <div className="text-sm font-medium">{t('forms.updateSelectedTables')}</div>
                 <div>
-                  <label className="text-sm block mb-1">{t('forms.width')}</label>
+                  <label className="form-label">{t('forms.width')}</label>
                   <Input
                     type="number"
                     value={bulkSettings.width}
@@ -461,7 +461,7 @@ export const AdminFloorLayout = ({
                   />
                 </div>
                 <div>
-                  <label className="text-sm block mb-1">{t('forms.height')}</label>
+                  <label className="form-label">{t('forms.height')}</label>
                   <Input
                     type="number"
                     value={bulkSettings.height}
@@ -473,7 +473,7 @@ export const AdminFloorLayout = ({
                 </div>
                 <div className="flex gap-3">
                   <div className="flex-1">
-                    <label className="text-sm block mb-1">{t('forms.color')}</label>
+                    <label className="form-label">{t('forms.color')}</label>
                     <Input
                       type="color"
                       value={bulkSettings.color}
@@ -484,7 +484,7 @@ export const AdminFloorLayout = ({
                     />
                   </div>
                   <div className="flex-1">
-                    <label className="text-sm block mb-1">{t('forms.background')}</label>
+                    <label className="form-label">{t('forms.background')}</label>
                     <Input
                       type="color"
                       value={bulkSettings.background}
@@ -496,7 +496,7 @@ export const AdminFloorLayout = ({
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm block mb-2">{t('forms.roundness')}</label>
+                  <label className="form-label">{t('forms.roundness')}</label>
                   <TableShapePicker
                     value={bulkSettings.rounded}
                     onChange={(shape) => setBulkSettings((prev) => ({...prev, rounded: shape}))}

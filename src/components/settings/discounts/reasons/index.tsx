@@ -10,9 +10,9 @@ import { Modal } from '@/components/common/react-aria/modal.tsx'
 import { Input } from '@/components/common/input/input.tsx'
 import { useDB } from '@/api/db/db.ts'
 import { toast } from 'sonner'
-import { faPlus } from '@fortawesome/free-solid-svg-icons'
 import { useSecurity } from '@/hooks/useSecurity.ts'
 import { getAccessRuleChildLabel } from '@/lib/access.rules.i18n.ts'
+import { Plus } from "@phosphor-icons/react";
 
 export const DiscountReasonsAdmin = () => {
   const { t } = useTranslation(['admin', 'common'])
@@ -69,7 +69,7 @@ export const DiscountReasonsAdmin = () => {
         columns={columns}
         loaderLineItems={4}
         buttons={[
-          <Button key="add" variant="primary" icon={faPlus} onClick={() => protectAction(() => setOpen(true), {
+          <Button key="add" variant="primary" icon={Plus} onClick={() => protectAction(() => setOpen(true), {
             module: 'admin.discounts.create',
             description: getAccessRuleChildLabel('admin.discounts.create'),
           })}>

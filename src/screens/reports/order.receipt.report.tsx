@@ -1,7 +1,7 @@
 import {useEffect, useMemo, useRef, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useNavigate} from "react-router";
-import {faChevronLeft, faFile, faImage, faPrint} from "@fortawesome/free-solid-svg-icons";
+import {CaretLeft, File as FileIcon, Image as ImageIcon, Printer} from "@phosphor-icons/react";
 import {inlineReportBackTarget, isInlineReport} from "@/lib/inline-report.ts";
 import {useDB} from "@/api/db/db.ts";
 import type {Order} from "@/api/model/order.ts";
@@ -213,7 +213,7 @@ export const OrderReceiptReport = () => {
             <Button
               variant="secondary"
               size="sm"
-              icon={faChevronLeft}
+              icon={CaretLeft}
               onClick={() => {
                 const target = inlineReportBackTarget();
                 if (target === -1) navigate(-1);
@@ -226,7 +226,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faPrint}
+            icon={Printer}
             onClick={() => printDocument()}
             disabled={exporting || !order}
           >
@@ -235,7 +235,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faFile}
+            icon={FileIcon}
             onClick={() => void handleExportPdf()}
             disabled={exporting || !order}
           >
@@ -244,7 +244,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faImage}
+            icon={ImageIcon}
             onClick={() => void handleExportImage()}
             disabled={exporting || !order}
           >
