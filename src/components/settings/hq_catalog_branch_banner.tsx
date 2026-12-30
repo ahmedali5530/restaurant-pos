@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import { useDB } from '@/api/db/db.ts';
 import { ReactSelect } from '@/components/common/input/custom.react.select.tsx';
 import { listSyncBranches } from '@/lib/catalog-publish.ts';
 import { hqCatalogEditBranchIdsAtom } from '@/store/jotai.ts';
+import { Info } from "@phosphor-icons/react";
 
 type Option = { label: string; value: string };
 
@@ -93,7 +92,7 @@ export function HqCatalogBranchToolbarSlot() {
         data-testid="hq-catalog-branch-help"
         onClick={() => setHintOpen((v) => !v)}
       >
-        <FontAwesomeIcon icon={faCircleInfo} className="text-sm" />
+        <Info className="text-sm" />
       </button>
       {hintOpen && (
         <div

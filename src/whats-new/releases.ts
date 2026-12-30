@@ -8,6 +8,20 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-30',
+    title: 'Manrope and Inter',
+    items: [
+      'Page titles, card titles, and table headers now use Manrope. Body text, labels, and controls use Inter.',
+    ],
+  },
+  {
+    date: '2026-12-30',
+    title: 'Outline icons',
+    items: [
+      'App icons now use the outline Phosphor set at a slightly larger size, so buttons, the sidebar, and POS actions stay easy to read.',
+    ],
+  },
+  {
+    date: '2026-12-30',
     title: 'Customer analytics',
     items: [
       'Reports → Sales → Customer Analytics ranks guests by paid visits, spend, last order, frequency, and top dish.',

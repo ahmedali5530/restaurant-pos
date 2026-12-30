@@ -1,7 +1,4 @@
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCopy, faSquareCheck} from "@fortawesome/free-regular-svg-icons";
-import {faPause, faPlay, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {Dropdown, DropdownItem} from "@/components/common/react-aria/dropdown.tsx";
 import React, {useMemo, useState} from "react";
 import {useAtom} from "jotai";
@@ -16,6 +13,7 @@ import {kitchenStagesFromDish} from "@/infrastructure/pos-store/kitchen-from-dis
 import {toast} from "sonner";
 import {dispatchPrint} from "@/lib/print.service.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { CheckSquare, Copy, Pause, Play, Trash } from "@phosphor-icons/react";
 
 export const CartActions = () => {
   const db = useDB();
@@ -242,16 +240,16 @@ export const CartActions = () => {
   return (
     <div className="flex gap-3">
       <IconTooltipButton label={t('common:actions.selectAll')} size="lg" variant="primary" onClick={toggleCartItems}>
-        <FontAwesomeIcon icon={faSquareCheck} size="lg"/>
+        <CheckSquare size={24} />
       </IconTooltipButton>
       {hasNewItems && (
         <>
           <span className="bg-neutral-400 h-[48px] w-[2px]"></span>
           <IconTooltipButton label={t('common:actions.copy')} size="lg" variant="primary" onClick={copySelectedCartItems} data-testid="cart-copy">
-            <FontAwesomeIcon icon={faCopy} size="lg"/>
+            <Copy size={24} />
           </IconTooltipButton>
           <IconTooltipButton label={t('common:actions.remove')} size="lg" variant="danger" onClick={deleteSelectedCartItems} data-testid="cart-remove">
-            <FontAwesomeIcon icon={faTrash} size="lg"/>
+            <Trash size={24} />
           </IconTooltipButton>
         </>
       )}
@@ -259,11 +257,11 @@ export const CartActions = () => {
 
       {hasHoldItems ? (
         <IconTooltipButton label={t('common:actions.fire')} size="lg" variant="success" onClick={fireSelectedCartItems} data-testid="cart-fire">
-          <FontAwesomeIcon icon={faPlay} size="lg"/>
+          <Play size={24} />
         </IconTooltipButton>
       ) : (
         <IconTooltipButton label={t('common:actions.hold')} size="lg" variant="warning" onClick={toggleHoldSelectedCartItems} data-testid="cart-hold">
-          <FontAwesomeIcon icon={faPause} size="lg"/>
+          <Pause size={24} />
         </IconTooltipButton>
       )}
 

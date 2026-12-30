@@ -1,8 +1,6 @@
 import {useEffect, useRef, useState, type ChangeEvent} from "react";
 import {useTranslation} from "react-i18next";
 import {toast} from "sonner";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import {Input} from "@/components/common/input/input.tsx";
@@ -15,6 +13,7 @@ import {
   type CustomerDisplayMediaItem,
   type CustomerDisplayMediaSettings,
 } from "@/api/model/customer-display-media.ts";
+import { Trash } from "@phosphor-icons/react";
 import {
   createCustomerDisplayMediaDocument,
   deleteCustomerDisplayMediaDocument,
@@ -330,7 +329,7 @@ export const CustomerDisplaySettingsCard = () => {
                     onClick={() => removeExisting(item)}
                     aria-label={t("settings:customerDisplay.remove")}
                   >
-                    <FontAwesomeIcon icon={faTrash} size="sm" />
+                    <Trash size={14} />
                   </Button>
                 </div>
               ))}
@@ -361,7 +360,7 @@ export const CustomerDisplaySettingsCard = () => {
                     onClick={() => removePending(item)}
                     aria-label={t("settings:customerDisplay.remove")}
                   >
-                    <FontAwesomeIcon icon={faTrash} size="sm" />
+                    <Trash size={14} />
                   </Button>
                 </div>
               ))}

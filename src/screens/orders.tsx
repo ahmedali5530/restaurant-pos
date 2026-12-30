@@ -13,9 +13,7 @@ import {DatePicker} from "@/components/common/antd/datepicker.tsx";
 import {getLocalTimeZone, today} from '@internationalized/date';
 import {DateValue} from "react-aria-components";
 import {Button} from "@/components/common/input/button.tsx";
-import {faBars, faChair, faMoneyBillWave, faTableColumns} from "@fortawesome/free-solid-svg-icons";
 import {OrderRow} from "@/components/orders/order.row.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {Dropdown, DropdownItem} from "@/components/common/react-aria/dropdown.tsx";
 import {LiveSubscription} from "surrealdb";
 import {toast} from "sonner";
@@ -44,6 +42,7 @@ import {useCustomerDisplayPublisher} from "@/hooks/useCustomerDisplayPublisher.t
 import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
 import {canAccessOpenOrder} from "@/lib/own-open-orders.guard.ts";
 import {toRecordId} from "@/lib/utils.ts";
+import { Chair, Columns, List, Money } from "@phosphor-icons/react";
 
 const ORDERS_LIST_LIMIT = 500;
 const ORDERS_LIVE_DEBOUNCE_MS = 1000;
@@ -517,7 +516,7 @@ export const Orders = () => {
           </div>
           <div className="input-group flex-1 justify-end" data-testid="orders-toolbar">
             <Button
-              icon={faMoneyBillWave}
+              icon={Money}
               variant="primary"
               data-testid="orders-open-cash-drawer"
               onClick={() => {
@@ -532,7 +531,7 @@ export const Orders = () => {
               {t('actions.openCashDrawer')}
             </Button>
             <Button
-              icon={faTableColumns}
+              icon={Columns}
               variant="primary"
               data-testid="orders-view-blocks"
               onClick={() => setView('column')}
@@ -541,7 +540,7 @@ export const Orders = () => {
               {t('view.blocks')}
             </Button>
             <Button
-              icon={faBars}
+              icon={List}
               variant="primary"
               data-testid="orders-view-table"
               onClick={() => setView('row')}
@@ -600,7 +599,7 @@ export const Orders = () => {
           {merging && (
             <div className="flex gap-5">
               <Dropdown
-                label={<><FontAwesomeIcon icon={faChair} className="mr-3"/> {t('merge.chooseTable')}{selectedTable ? ` (${selectedTable.name}${selectedTable.number})` : ''}</>}
+                label={<><Chair className="mr-3" /> {t('merge.chooseTable')}{selectedTable ? ` (${selectedTable.name}${selectedTable.number})` : ''}</>}
                 btnSize="lg"
                 className="flex-1 h-[300px] overflow-auto"
                 onAction={(key) => {

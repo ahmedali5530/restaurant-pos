@@ -4,13 +4,11 @@ import {Tables} from "@/api/db/tables.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {DishForm} from "@/components/settings/dishes/dish.form.tsx";
-import {faArrowsRotate, faPencil, faPhotoFilm, faPlus, faEye, faSitemap, faPalette} from "@fortawesome/free-solid-svg-icons";
 import {MenuTreeModal} from "@/components/settings/menu_tree/menu-tree.modal.tsx";
 import {MenuDesignerModal} from "@/components/settings/menu_designer/menu-designer.modal.tsx";
 import {toast} from "sonner";
 import {syncAllDishRecipeCosts} from "@/lib/inventory/dish.recipe.cost.ts";
 import {createColumnHelper, RowSelectionState} from "@tanstack/react-table";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
@@ -31,6 +29,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { ArrowsClockwise, Eye, FilmStrip, Palette, PencilSimple, Plus, TreeStructure } from "@phosphor-icons/react";
 
 export const AdminDishes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -109,7 +108,7 @@ export const AdminDishes = () => {
       header: t('columns.photo'),
       cell: info => {
         if (info.getValue()) {
-          return <FontAwesomeIcon icon={faPhotoFilm}/>
+          return <FilmStrip />
         }
       },
       enableColumnFilter: false,
@@ -224,7 +223,7 @@ export const AdminDishes = () => {
                 setData(info.row.original);
                 setViewModal(true);
               }}
-            ><FontAwesomeIcon icon={faEye}/></IconTooltipButton>
+            ><Eye /></IconTooltipButton>
             <div className="separator"></div>
             <IconTooltipButton label={t('common:actions.edit')}
               variant="primary"
@@ -237,7 +236,7 @@ export const AdminDishes = () => {
                   description: getAccessRuleChildLabel('admin.dishes.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.dish', { name: info.row.original.name })}
@@ -327,7 +326,7 @@ export const AdminDishes = () => {
           <Button
             key="menu-tree"
             variant="secondary"
-            icon={faSitemap}
+            icon={TreeStructure}
             onClick={() => setMenuTreeModal(true)}
             data-testid="admin-menu-tree"
           >
@@ -336,7 +335,7 @@ export const AdminDishes = () => {
           <Button
             key="menu-designer"
             variant="secondary"
-            icon={faPalette}
+            icon={Palette}
             onClick={() => setMenuDesignerModal(true)}
             data-testid="admin-menu-designer"
           >
@@ -376,7 +375,7 @@ export const AdminDishes = () => {
           >
             <Button
               variant="secondary"
-              icon={faArrowsRotate}
+              icon={ArrowsClockwise}
               isLoading={syncingCosts}
               data-testid="admin-sync-dish-costs"
             >
@@ -391,7 +390,7 @@ export const AdminDishes = () => {
               module: 'admin.dishes.create',
               description: getAccessRuleChildLabel('admin.dishes.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-dishes">{t('buttons.dish')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={Plus} data-testid="admin-add-dishes">{t('buttons.dish')}</Button></HqCatalogBaseOnlyAction>
         ]}
         enableSelection
         rowSelection={rowSelection}
@@ -413,7 +412,7 @@ export const AdminDishes = () => {
               module: 'admin.dishes.update',
               description: getAccessRuleChildLabel('admin.dishes.update'),
             });
-          }} icon={faPencil}>{t('buttons.bulkEdit')}</Button>
+          }} icon={PencilSimple}>{t('buttons.bulkEdit')}</Button>
         ]}
       />
 

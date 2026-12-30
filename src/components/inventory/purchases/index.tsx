@@ -6,8 +6,6 @@ import {Tables} from "@/api/db/tables.ts";
 import {InventoryPurchase} from "@/api/model/inventory_purchase.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBan, faCheck, faCodeBranch, faFile, faPencil, faPlus, faPrint, faUpload} from "@fortawesome/free-solid-svg-icons";
 import {InventoryPurchaseForm} from "@/components/inventory/purchases/form.tsx";
 import {InventoryPurchaseViewModal} from "@/components/inventory/purchases/view.modal.tsx";
 import {InventoryDocumentStatusBadge} from "@/components/inventory/common/document.status.badge.tsx";
@@ -31,6 +29,7 @@ import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { purchaseListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
+import { Check, File as FileIcon, GitBranch, PencilSimple, Plus, Printer, Prohibit, UploadSimple } from "@phosphor-icons/react";
 
 export const InventoryPurchases = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -172,7 +171,7 @@ export const InventoryPurchases = () => {
                 setViewModalOpen(true);
               }}
             >
-              <FontAwesomeIcon icon={faFile}/>
+              <FileIcon />
             </IconTooltipButton>
             <IconTooltipButton label={t('print.printReceipt')}
               variant="secondary"
@@ -180,7 +179,7 @@ export const InventoryPurchases = () => {
              
               onClick={() => window.open(inventoryPrintUrl("purchase", String(row.id)), "_blank")}
             >
-              <FontAwesomeIcon icon={faPrint}/>
+              <Printer />
             </IconTooltipButton>
             {postable && (
               <IconTooltipButton label={t('common:actions.approve')}
@@ -189,7 +188,7 @@ export const InventoryPurchases = () => {
                 disabled={busy}
                 onClick={() => handlePost(row)}
               >
-                <FontAwesomeIcon icon={faUpload}/>
+                <UploadSimple />
               </IconTooltipButton>
             )}
             {editable && row.status === "draft" && (
@@ -199,7 +198,7 @@ export const InventoryPurchases = () => {
                 disabled={busy}
                 onClick={() => handleApprove(row)}
               >
-                <FontAwesomeIcon icon={faCheck}/>
+                <Check />
               </IconTooltipButton>
             )}
             {revisable && (
@@ -227,7 +226,7 @@ export const InventoryPurchases = () => {
                   })
                 }
               >
-                <FontAwesomeIcon icon={faCodeBranch}/>
+                <GitBranch />
               </IconTooltipButton>
             )}
             {voidable && (
@@ -263,7 +262,7 @@ export const InventoryPurchases = () => {
                   })
                 }
               >
-                <FontAwesomeIcon icon={faBan}/>
+                <Prohibit />
               </IconTooltipButton>
             )}
             {editable && (
@@ -279,7 +278,7 @@ export const InventoryPurchases = () => {
                   });
                 }}
               >
-                <FontAwesomeIcon icon={faPencil}/>
+                <PencilSimple />
               </IconTooltipButton>
             )}
             {deletable && (
@@ -324,7 +323,7 @@ export const InventoryPurchases = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             Purchase
           </Button>

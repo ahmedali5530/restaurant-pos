@@ -1,12 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  faCompress,
-  faExpand,
-  faMagnifyingGlassMinus,
-  faMagnifyingGlassPlus,
-  faMaximize,
-} from "@fortawesome/free-solid-svg-icons";
 import { Modal } from "@/components/common/react-aria/modal.tsx";
 import { Input } from "@/components/common/input/input.tsx";
 import { Button } from "@/components/common/input/button.tsx";
@@ -26,6 +19,7 @@ import {
   MenuTreeSelectPayload,
 } from "@/components/settings/menu_tree/build-menu-tree.ts";
 import { MenuTreeCanvas } from "@/components/settings/menu_tree/menu-tree-canvas.tsx";
+import { ArrowsIn, ArrowsOut, MagnifyingGlassMinus, MagnifyingGlassPlus } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean;
@@ -200,7 +194,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faExpand}
+            icon={ArrowsOut}
             onClick={expandAll}
             data-testid="menu-tree-expand-all"
           >
@@ -209,7 +203,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faCompress}
+            icon={ArrowsIn}
             onClick={collapseAll}
             data-testid="menu-tree-collapse-all"
           >
@@ -218,7 +212,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faMagnifyingGlassPlus}
+            icon={MagnifyingGlassPlus}
             onClick={() => setZoomInToken((n) => n + 1)}
             data-testid="menu-tree-zoom-in"
           >
@@ -227,7 +221,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faMagnifyingGlassMinus}
+            icon={MagnifyingGlassMinus}
             onClick={() => setZoomOutToken((n) => n + 1)}
             data-testid="menu-tree-zoom-out"
           >
@@ -236,7 +230,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={faMaximize}
+            icon={ArrowsOut}
             onClick={() => setFitToken((n) => n + 1)}
             data-testid="menu-tree-fit"
           >

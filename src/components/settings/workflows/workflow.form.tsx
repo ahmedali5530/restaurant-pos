@@ -17,11 +17,10 @@ import * as yup from "yup";
 import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { StringRecordId } from "surrealdb";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowDown, faArrowUp, faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
+import { ArrowDown, ArrowUp, Plus, Trash } from "@phosphor-icons/react";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -169,7 +168,7 @@ export const WorkflowForm = ({
             <fieldset className="border-2 border-border rounded-lg p-3">
               <legend>Production stages (in order)</legend>
               <div className="mb-3">
-                <Button type="button" icon={faPlus} variant="primary" onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" onClick={() => {
                   append({ name: '', kitchen: null });
                 }}>
                   Add stage
@@ -212,10 +211,10 @@ export const WorkflowForm = ({
                   </div>
                   <div className="flex-0 flex gap-1">
                     <IconTooltipButton label={t('common:actions.moveUp')} variant="secondary" type="button" isDisabled={index === 0}
-                            onClick={() => move(index, index - 1)}><FontAwesomeIcon icon={faArrowUp}/></IconTooltipButton>
+                            onClick={() => move(index, index - 1)}><ArrowUp /></IconTooltipButton>
                     <IconTooltipButton label={t('common:actions.moveDown')} variant="secondary" type="button" isDisabled={index === fields.length - 1}
-                            onClick={() => move(index, index + 1)}><FontAwesomeIcon icon={faArrowDown}/></IconTooltipButton>
-                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)}><FontAwesomeIcon icon={faTrash}/></IconTooltipButton>
+                            onClick={() => move(index, index + 1)}><ArrowDown /></IconTooltipButton>
+                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)}><Trash /></IconTooltipButton>
                   </div>
                 </div>
               ))}

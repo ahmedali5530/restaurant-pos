@@ -5,8 +5,6 @@ import classNames from "classnames";
 import {BuffetSession} from "@/api/model/buffet_session.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEye, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {useBuffetSessionList} from "@/hooks/useBuffetSessionList.ts";
 import {BuffetSessionForm} from "@/components/inventory/buffet/sessions/form.tsx";
 import {BuffetSessionDashboard} from "@/components/inventory/buffet/sessions/dashboard.tsx";
@@ -14,6 +12,7 @@ import {BuffetSessionViewModal} from "@/components/inventory/buffet/sessions/vie
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
 import {recordToString} from "@/api/reports/shared/records.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { Eye, Plus } from "@phosphor-icons/react";
 
 export const BuffetSessions = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -84,7 +83,7 @@ export const BuffetSessions = () => {
                
                 onClick={() => setViewSession(session)}
               >
-                <FontAwesomeIcon icon={faEye} />
+                <Eye />
               </IconTooltipButton>
             ) : (
               <Button
@@ -124,7 +123,7 @@ export const BuffetSessions = () => {
             key="buffet-session-create"
             variant="primary"
             onClick={() => setFormOpen(true)}
-            icon={faPlus}
+            icon={Plus}
             data-testid="inventory-add-buffet-sessions"
           >
             {t("buffet.createSession")}

@@ -2,8 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { Tables } from "@/api/db/tables.ts";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { useDB } from "@/api/db/db.ts";
@@ -21,6 +19,7 @@ import { toRecordId } from "@/lib/utils.ts";
 import { posStore } from "@/infrastructure/pos-store/pos-store.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 type MemberOption = { label: string; value: string };
 
@@ -106,7 +105,7 @@ export const LoyaltyGroupsPanel = () => {
             }, { module: "loyalty.groups.update", description: getAccessRuleChildLabel("loyalty.groups.update") });
           }}
         >
-          <FontAwesomeIcon icon={faPencil} />
+          <PencilSimple />
         </IconTooltipButton>
       ),
     }),
@@ -163,7 +162,7 @@ export const LoyaltyGroupsPanel = () => {
           <Button
             key="new-group"
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             data-testid="loyalty-add-group"
             onClick={() => {
               protectAction(() => {

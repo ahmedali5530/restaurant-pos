@@ -4,8 +4,6 @@ import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Coupon } from "@/api/model/coupon.ts";
 import { CouponForm } from "@/components/settings/coupons/coupon.form.tsx";
@@ -17,6 +15,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminCoupons = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -104,7 +103,7 @@ export const AdminCoupons = () => {
                   description: getAccessRuleChildLabel('admin.coupons.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil} /></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.coupon', { code: info.row.original.code })}
@@ -158,7 +157,7 @@ export const AdminCoupons = () => {
                 description: getAccessRuleChildLabel('admin.coupons.create'),
               });
             }}
-            icon={faPlus}
+            icon={Plus}
             key="new-coupon"
           >
             Coupon

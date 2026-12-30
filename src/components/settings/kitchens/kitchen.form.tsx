@@ -20,8 +20,6 @@ import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Dish } from "@/api/model/dish.ts";
 import { StringRecordId } from "surrealdb";
 import { Checkbox } from "@/components/common/input/checkbox.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { PrinterForm } from "@/components/settings/printers/printer.form.tsx";
 import { ensureLocationForKitchen } from "@/lib/inventory/location.service.ts";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
@@ -29,6 +27,7 @@ import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { Plus } from "@phosphor-icons/react";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -353,7 +352,7 @@ export const KitchenForm = ({
                   module: 'admin.printers.create',
                   description: getAccessRuleChildLabel('admin.printers.create'),
                 });
-              }}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              }}><Plus /></IconTooltipButton>
             </div>
             <div className="flex-1">
               <Controller

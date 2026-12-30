@@ -1,7 +1,5 @@
 import {useMemo, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faArrowRightArrowLeft, faRulerCombined, faRightLeft} from "@fortawesome/free-solid-svg-icons";
 import {Input} from "@/components/common/input/input.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {Button} from "@/components/common/input/button.tsx";
@@ -9,6 +7,7 @@ import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {useInventoryUomCatalog} from "@/hooks/useInventoryUomCatalog.ts";
 import {convertQuantity, normalizeUom} from "@/utils/inventoryUom.ts";
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
+import { ArrowsLeftRight, Check } from "@phosphor-icons/react";
 
 type UomOption = {label: string; value: string};
 
@@ -65,7 +64,7 @@ export const UomConverterToolbar = () => {
         onClick={() => setOpen(true)}
         className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-foreground hover:bg-surface"
       >
-        <FontAwesomeIcon icon={faRightLeft} className="text-sm text-muted" />
+        <ArrowsLeftRight className="text-sm text-muted" />
         <span className="sr-only">{buttonLabel}</span>
       </button>
 
@@ -133,7 +132,7 @@ export const UomConverterToolbar = () => {
                 aria-label={t("uom.preview.swap", {defaultValue: "Swap units"})}
                 title={t("uom.preview.swap", {defaultValue: "Swap units"})}
               >
-                <FontAwesomeIcon icon={faArrowRightArrowLeft} />
+                <ArrowsLeftRight />
               </Button>
 
               <div>

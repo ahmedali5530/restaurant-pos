@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faCheck, faPencil, faPlus, faTimes} from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { OrderType } from "@/api/model/order_type.ts";
 import { OrderTypeForm } from "@/components/settings/order_types/order_type.form.tsx";
@@ -20,6 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createOrderTypeImportConfig} from "@/components/settings/order_types/order-type.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
 
 export const AdminOrderTypes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -47,7 +46,7 @@ export const AdminOrderTypes = () => {
     columnHelper.accessor("allow_service_charges", {
       header: t('columns.serviceCharges'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />
+      cell: info => info.getValue() ? <Check className="text-success-500" /> : <X className="text-danger-500" />
     }),
     columnHelper.accessor("priority", {
       header: t('columns.priority'),
@@ -72,7 +71,7 @@ export const AdminOrderTypes = () => {
                   description: getAccessRuleChildLabel('admin.order_types.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.orderType', { name: info.row.original.name })}
@@ -128,7 +127,7 @@ export const AdminOrderTypes = () => {
               module: 'admin.order_types.create',
               description: getAccessRuleChildLabel('admin.order_types.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-order_types">{t('buttons.orderType')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={Plus} data-testid="admin-add-order_types">{t('buttons.orderType')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

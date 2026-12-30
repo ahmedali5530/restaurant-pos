@@ -18,8 +18,6 @@ import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {User} from "@/api/model/user.ts";
 import {InventoryLocation} from "@/api/model/inventory_location.ts";
 import {RecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {appPage} from "@/store/jotai.ts";
 import {useAtom} from "jotai";
@@ -56,6 +54,7 @@ import {DataImportModal} from "@/components/common/data-import/data-import-modal
 import {createIssueImportConfig} from "@/components/inventory/issues/issue.import.config.ts";
 import {getLastPurchaseUnitCostOrNull} from "@/lib/inventory/last.purchase.price.ts";
 import {lineAmount} from "@/lib/inventory/line.cost.ts";
+import { Invoice, Plus, Trash } from "@phosphor-icons/react";
 
 /** Convert entered qty × stock-unit price into a money amount for display. */
 function issueLineMoney(opts: {
@@ -866,7 +865,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
             <div className="mb-3 flex gap-2">
               <Button
                 type="button"
-                icon={faPlus}
+                icon={Plus}
                 variant="primary"
                 onClick={() => append(createEmptyItem())}
               >
@@ -1090,7 +1089,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
                      
                       onClick={() => remove(index)}
                     >
-                      <FontAwesomeIcon icon={faTrash}/>
+                      <Trash />
                     </IconTooltipButton>
                   </div>
                 </div>

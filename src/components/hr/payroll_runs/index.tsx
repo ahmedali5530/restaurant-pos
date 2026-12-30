@@ -7,7 +7,6 @@ import {Tables} from "@/api/db/tables.ts";
 import {PayrollRun} from "@/api/model/payroll_run.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import {formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {useDB} from "@/api/db/db.ts";
 import {useAtom} from "jotai";
@@ -24,6 +23,7 @@ import {PayrollRunForm} from "@/components/hr/payroll_runs/run.form.tsx";
 import {PayrollRunSnapshots} from "@/components/hr/payroll_runs/snapshots.modal.tsx";
 import {useIntegrationManager} from "@/providers/integration.provider.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
+import { Plus } from "@phosphor-icons/react";
 
 export const HrPayrollRuns = () => {
   const {t} = useTranslation("hr");
@@ -210,7 +210,7 @@ export const HrPayrollRuns = () => {
             variant="primary"
             data-testid="hr-add-payroll-runs"
             onClick={() => setRunFormOpen(true)}
-            icon={faPlus}
+            icon={Plus}
           >
             {t("buttons.runPayroll")}
           </Button>,

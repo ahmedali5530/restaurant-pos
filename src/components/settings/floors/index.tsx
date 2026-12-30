@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Floor } from "@/api/model/floor.ts";
 import { FloorForm } from "@/components/settings/floors/floor.form.tsx";
@@ -20,6 +18,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createFloorImportConfig} from "@/components/settings/floors/floor.import.config.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminFloors = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -66,7 +65,7 @@ export const AdminFloors = () => {
                   description: getAccessRuleChildLabel('admin.floors.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <Button
               variant="warning"
               type="button"
@@ -137,7 +136,7 @@ export const AdminFloors = () => {
               module: 'admin.floors.create',
               description: getAccessRuleChildLabel('admin.floors.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-floors">{t('buttons.floor')}</Button>
+          }} icon={Plus} data-testid="admin-add-floors">{t('buttons.floor')}</Button>
         ]}
       />
 

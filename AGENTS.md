@@ -8,6 +8,7 @@ Project conventions for humans and coding agents. Prefer these over generic Reac
 - **Database**: SurrealDB **3.x** via `surrealdb.js`
 - **Package manager**: **bun** only (never npm or yarn for install/run scripts)
 - **UI**: built-in design-system components; Ant Design only for calendar / date / time / datetime / range pickers
+- **Icons**: `@phosphor-icons/react` at regular weight. Do not add Font Awesome or another icon set.
 
 ## Tailwind
 

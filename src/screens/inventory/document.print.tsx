@@ -1,7 +1,6 @@
 import {useEffect, useRef, useState} from "react";
 import {useParams} from "react-router";
 import {useTranslation} from "react-i18next";
-import {faFile, faImage, faPrint} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {Button} from "@/components/common/input/button.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
@@ -13,6 +12,7 @@ import {
   exportElementAsPdf,
   printDocument,
 } from "@/lib/export.document.ts";
+import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
 
 export const InventoryDocumentPrintPage = () => {
   const {t} = useTranslation("inventory");
@@ -104,7 +104,7 @@ export const InventoryDocumentPrintPage = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faPrint}
+            icon={Printer}
             onClick={() => printDocument()}
             disabled={exporting || !doc}
           >
@@ -113,7 +113,7 @@ export const InventoryDocumentPrintPage = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faFile}
+            icon={FileIcon}
             onClick={handleExportPdf}
             disabled={exporting || !doc}
           >
@@ -122,7 +122,7 @@ export const InventoryDocumentPrintPage = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={faImage}
+            icon={ImageIcon}
             onClick={handleExportImage}
             disabled={exporting || !doc}
           >

@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faPencil, faPlus, faTimes } from "@fortawesome/free-solid-svg-icons";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Tables } from "@/api/db/tables.ts";
 import { Extra } from "@/api/model/extra.ts";
@@ -20,6 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createExtraImportConfig} from "@/components/settings/extras/extra.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
 
 export const AdminExtras = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -71,12 +70,12 @@ export const AdminExtras = () => {
     columnHelper.accessor("delivery", {
       header: t('columns.delivery'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />,
+      cell: info => info.getValue() ? <Check className="text-success-500" /> : <X className="text-danger-500" />,
     }),
     columnHelper.accessor("apply_to_all", {
       header: t('columns.applyToAll'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <FontAwesomeIcon icon={faCheck} className="text-success-500" /> : <FontAwesomeIcon icon={faTimes} className="text-danger-500" />,
+      cell: info => info.getValue() ? <Check className="text-success-500" /> : <X className="text-danger-500" />,
     }),
     columnHelper.accessor("id", {
       id: "actions",
@@ -97,7 +96,7 @@ export const AdminExtras = () => {
                   description: getAccessRuleChildLabel('admin.extras.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil} /></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.extra', { name: info.row.original.name })}
@@ -145,7 +144,7 @@ export const AdminExtras = () => {
                 description: getAccessRuleChildLabel('admin.extras.create'),
               });
             }}
-            icon={faPlus}
+            icon={Plus}
           >
             {" "}
             Extra

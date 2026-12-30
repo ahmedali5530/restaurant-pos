@@ -7,10 +7,10 @@ import {LaborAdjustment} from "@/api/model/labor_adjustment.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {AdjustmentForm} from "@/components/hr/adjustments/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {formatNumber} from "@/lib/utils.ts";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const HrAdjustments = () => {
   const {t} = useTranslation("hr");
@@ -64,7 +64,7 @@ export const HrAdjustments = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -78,7 +78,7 @@ export const HrAdjustments = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="adjustment-create" variant="primary" data-testid="hr-add-adjustments" onClick={() => { setData(undefined); setFormModal(true); }} icon={faPlus}>
+          <Button key="adjustment-create" variant="primary" data-testid="hr-add-adjustments" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
             {t("buttons.adjustment")}
           </Button>,
         ]}

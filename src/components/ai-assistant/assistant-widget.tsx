@@ -3,17 +3,6 @@ import {createPortal} from "react-dom";
 import {useTranslation} from "react-i18next";
 import {useLocation} from "react-router";
 import {useAtom} from "jotai";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {
-  faRobot,
-  faTimes,
-  faSpinner,
-  faExpand,
-  faCompress,
-  faCircleQuestion,
-  faDownload,
-  faGear,
-} from "@fortawesome/free-solid-svg-icons";
 import {useDB} from "@/api/db/db.ts";
 import {appPage} from "@/store/jotai.ts";
 import {useAllowedModules} from "@/hooks/useAllowedModules.ts";
@@ -72,6 +61,8 @@ import type {ImportDbLike} from "@/lib/data-import/types.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {WRITE_TOOL_PERMISSION_MODULES} from "@/lib/ai/tools/write-permissions.ts";
+import { ArrowsIn, ArrowsOut, DownloadSimple, File, Gear, Question, Robot, SpinnerGap, X } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const EXPANDED_STORAGE_KEY = "ai-assistant-expanded";
 const AUTO_EXPAND_MIN_LENGTH = 800;
@@ -591,11 +582,7 @@ export function AiAssistantWidget() {
         inToolbar && loading && "animate-pulse",
       )}
     >
-      <FontAwesomeIcon
-        icon={loading ? faSpinner : faRobot}
-        spin={loading}
-        className={inToolbar ? "text-sm text-muted" : undefined}
-      />
+      <AppIcon icon={loading ? SpinnerGap : Robot} className={cn(inToolbar ? "text-sm text-muted" : undefined, (loading ? "animate-spin" : undefined))} />
       {/*{inToolbar && (*/}
       {/*  <span className="hidden sm:inline">*/}
           {/*{t("common:aiAssistant.title", {name: assistantName})}*/}
@@ -632,7 +619,7 @@ export function AiAssistantWidget() {
               (deepResearch || personaId !== "analyst") && "text-warning-600",
             )}
           >
-            <FontAwesomeIcon icon={faGear} />
+            <Gear />
           </button>
           <button
             type="button"
@@ -644,7 +631,7 @@ export function AiAssistantWidget() {
               showExamples && "text-warning-600",
             )}
           >
-            <FontAwesomeIcon icon={faCircleQuestion} />
+            <Question />
           </button>
           <DeleteConfirm
             title={t("common:aiAssistant.clear")}
@@ -667,12 +654,10 @@ export function AiAssistantWidget() {
             aria-label={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
             title={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
           >
-            <FontAwesomeIcon
-              icon={expanded ? faCompress : faExpand}
-            />
+            <AppIcon icon={expanded ? ArrowsIn : ArrowsOut} />
           </button>
           <button type="button" onClick={() => setOpen(false)} aria-label={t("common:close")}>
-            <FontAwesomeIcon icon={faTimes} />
+            <X />
           </button>
         </div>
       </div>
@@ -720,7 +705,7 @@ export function AiAssistantWidget() {
                         type="button"
                         size="sm"
                         flat
-                        icon={faDownload}
+                        icon={DownloadSimple}
                         onClick={() =>
                           downloadCleanseCsv(
                             entry.cleanseDownload!.csv,
@@ -747,7 +732,7 @@ export function AiAssistantWidget() {
             aria-live="polite"
             aria-busy="true"
           >
-            <FontAwesomeIcon icon={faSpinner} spin className="text-warning" />
+            <SpinnerGap className={cn("text-warning", "animate-spin")} />
             <span>{t("common:aiAssistant.working", {name: assistantName})}</span>
           </div>
         )}
@@ -829,7 +814,7 @@ export function AiAssistantWidget() {
           onClick={handleSubmit}
           disabled={loading || !!pending || !prompt.trim()}
         >
-          {loading ? <FontAwesomeIcon icon={faSpinner} spin /> : t("common:send")}
+          {loading ? <SpinnerGap className="animate-spin" /> : t("common:send")}
         </Button>
       </div>
 

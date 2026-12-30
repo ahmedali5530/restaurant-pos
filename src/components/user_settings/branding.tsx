@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTimes } from "@fortawesome/free-solid-svg-icons";
 import { useDB } from "@/api/db/db.ts";
 import { Tables } from "@/api/db/tables.ts";
 import { Setting } from "@/api/model/setting.ts";
@@ -20,6 +18,7 @@ import {
   MAX_UPLOAD_BYTES,
 } from "@/utils/files.ts";
 import { Button } from "@/components/common/input/button.tsx";
+import { File, X } from "@phosphor-icons/react";
 
 export const BrandingSettingsCard = () => {
   const db = useDB();
@@ -178,7 +177,7 @@ export const BrandingSettingsCard = () => {
                 className="absolute -top-2 -right-2 bg-danger-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-danger-600 transition-colors"
                 aria-label={t("settings:branding.remove")}
               >
-                <FontAwesomeIcon icon={faTimes} size="xs" />
+                <X size={12} />
               </button>
             </div>
           ) : (

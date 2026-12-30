@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faEye, faPlus, faUndo } from "@fortawesome/free-solid-svg-icons";
 import { DateTime } from "luxon";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/common/input/button.tsx";
@@ -25,6 +23,7 @@ import {
   emitJournalReversed,
   publishJournalEntry,
 } from "@/integrations/storage/account-journal-repository.ts";
+import { ArrowCounterClockwise, Check, Eye, Plus } from "@phosphor-icons/react";
 
 export const JournalEntries = () => {
   const { t } = useTranslation(['accounts', 'common']);
@@ -198,7 +197,7 @@ export const JournalEntries = () => {
               setViewModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faEye} />
+            <Eye />
           </IconTooltipButton>
           {info.row.original.status === 'draft' && (
             <DeleteConfirm
@@ -207,7 +206,7 @@ export const JournalEntries = () => {
               onConfirm={() => handlePublish(info.row.original)}
             >
               <IconTooltipButton label={t('common:actions.approve')} variant="success">
-                <FontAwesomeIcon icon={faCheck} />
+                <Check />
               </IconTooltipButton>
             </DeleteConfirm>
           )}
@@ -218,7 +217,7 @@ export const JournalEntries = () => {
               onConfirm={() => handleReverse(info.row.original)}
             >
               <IconTooltipButton label={t('common:actions.edit')} variant="warning">
-                <FontAwesomeIcon icon={faUndo} />
+                <ArrowCounterClockwise />
               </IconTooltipButton>
             </DeleteConfirm>
           )}
@@ -240,7 +239,7 @@ export const JournalEntries = () => {
             onClick={() => setModal(true)}
             disabled={(accountHook?.data?.data || []).length < 2}
           >
-            <FontAwesomeIcon icon={faPlus} className="mr-2" /> {t('actions.journalEntry')}
+            <Plus className="mr-2" /> {t('actions.journalEntry')}
           </Button>
         ]}
       />

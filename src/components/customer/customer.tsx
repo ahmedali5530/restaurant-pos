@@ -5,7 +5,6 @@ import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button
 import { useAtom } from "jotai";
 import { appState } from "@/store/jotai.ts";
 import {Customer} from "@/api/model/customer.ts";
-import {faCheck, faPen, faUserSlash} from "@fortawesome/free-solid-svg-icons";
 import {useTranslation} from "react-i18next";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import { terminalSyncService } from "@/infrastructure/sync/sync-service.ts";
@@ -13,6 +12,7 @@ import { toast } from "sonner";
 import {useDB} from "@/api/db/db.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {cardLookupValue} from "@/lib/loyalty/points.ts";
+import { Check, Pen, UserMinus } from "@phosphor-icons/react";
 
 export interface Props {
   onAttach?: () => void;
@@ -286,7 +286,7 @@ export const Customers = ({
             variant="danger"
             disabled={busy}
             onClick={() => void removeCustomer()}
-            icon={faUserSlash}
+            icon={UserMinus}
             data-testid="customer-remove"
           >
             {t("customer.remove")}
@@ -323,7 +323,7 @@ export const Customers = ({
                 <div className="flex gap-1">
                   <IconTooltipButton
                     label={t('common:actions.select')}
-                    icon={faCheck}
+                    icon={Check}
                     disabled={busy}
                     onClick={() => {
                       void attachCustomer(item);
@@ -332,7 +332,7 @@ export const Customers = ({
                   />
                   <IconTooltipButton
                     label={t('common:actions.edit')}
-                    icon={faPen}
+                    icon={Pen}
                     disabled={busy}
                     onClick={() => {
                       setDraft(item);

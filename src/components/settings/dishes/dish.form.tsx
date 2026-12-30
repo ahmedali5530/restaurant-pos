@@ -10,8 +10,6 @@ import {useDB} from "@/api/db/db.ts";
 import React, { useMemo, useCallback, useEffect, useState} from "react";
 import {Tables} from "@/api/db/tables.ts";
 import {Category} from "@/api/model/category.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {CategoryForm} from "@/components/settings/categories/category.form.tsx";
 import * as yup from 'yup';
 import {yupResolver} from "@hookform/resolvers/yup";
@@ -61,6 +59,7 @@ import {normalizeUom} from "@/utils/inventoryUom.ts";
 import {fetchNextDishPriority, isBlankPriority} from "@/lib/menu-priority.ts";
 import {normalizeHexColor} from "@/lib/menu-tile-style.ts";
 import {toUint8Array} from "@/utils/files.ts";
+import { Plus, Trash, User } from "@phosphor-icons/react";
 
 const inventoryItemOptionLabel = (item: InventoryItem) =>
   item.uom ? `${item.name} (${item.uom})` : item.name;
@@ -924,7 +923,7 @@ export const DishForm = ({
                 type="button"
                 variant="secondary"
                 size="sm"
-                icon={faPlus}
+                icon={Plus}
                 onClick={() => {
                   const current = (getValues('barcodes') as string[] | undefined) ?? [];
                   setValue('barcodes', [...current, ''], {shouldDirty: true});
@@ -961,7 +960,7 @@ export const DishForm = ({
                         </div>
                         <IconTooltipButton
                           type="button"
-                          icon={faTrash}
+                          icon={Trash}
                           variant="danger"
                           label={t('common:remove', {defaultValue: 'Remove'})}
                           onClick={() => {
@@ -1108,7 +1107,7 @@ export const DishForm = ({
               {errors?.categories?.message && <InputError error={errors?.categories?.message}/>}
             </div>
             <div className="flex-0">
-              <IconTooltipButton label={t('common:actions.add')} onClick={() => setCategoriesModal(true)} type="button" variant="primary" disabled={structuralLocked}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} onClick={() => setCategoriesModal(true)} type="button" variant="primary" disabled={structuralLocked}><Plus /></IconTooltipButton>
             </div>
           </div>
 
@@ -1128,7 +1127,7 @@ export const DishForm = ({
                     }))}
                   />
                 </div>
-                <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setWorkflowModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+                <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setWorkflowModal(true)}><Plus /></IconTooltipButton>
               </div>
 
               {workflowOption && workflowStages.length > 0 && (
@@ -1208,7 +1207,7 @@ export const DishForm = ({
             <fieldset className="border-2 border-border rounded-lg p-3 flex-1" disabled={structuralLocked}>
               <legend>{t('columns.modifierGroups')}</legend>
               <div className="mb-3 flex gap-3">
-                <Button type="button" icon={faPlus} variant="primary" disabled={structuralLocked} onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" disabled={structuralLocked} onClick={() => {
                   append({
                     modifier_group: null,
                     has_required_modifiers: false,
@@ -1218,7 +1217,7 @@ export const DishForm = ({
                   {t('entities.modifierGroup')}
                 </Button>
 
-                <Button type="button" icon={faPlus} variant="primary" flat disabled={structuralLocked} onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" flat disabled={structuralLocked} onClick={() => {
                   setModifierGroupsModal(true)
                 }}>
                   {t('forms.createModifierGroup')}
@@ -1315,7 +1314,7 @@ export const DishForm = ({
                         />
                       </div>
                       <div className="flex-0 self-end">
-                        <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => remove(index)}><FontAwesomeIcon icon={faTrash}/></IconTooltipButton>
+                        <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => remove(index)}><Trash /></IconTooltipButton>
                       </div>
                     </div>
                     {options.length > 0 && (
@@ -1380,7 +1379,7 @@ export const DishForm = ({
             <fieldset className="border-2 border-border rounded-lg p-3 flex-1" disabled={structuralLocked}>
               <legend>{t('forms.recipe')}</legend>
               <div className="mb-3">
-                <Button type="button" icon={faPlus} variant="primary" disabled={structuralLocked} onClick={() => {
+                <Button type="button" icon={Plus} variant="primary" disabled={structuralLocked} onClick={() => {
                   appendRecipe({
                     item: null,
                     quantity: 1,
@@ -1505,7 +1504,7 @@ export const DishForm = ({
                       />
                     </div>
                     <div className="flex-0 self-end">
-                      <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeRecipe(index)} disabled={structuralLocked}><FontAwesomeIcon icon={faTrash}/></IconTooltipButton>
+                      <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeRecipe(index)} disabled={structuralLocked}><Trash /></IconTooltipButton>
                     </div>
                   </div>
                 );

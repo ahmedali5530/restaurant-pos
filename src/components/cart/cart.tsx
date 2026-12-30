@@ -1,6 +1,5 @@
 import React, {useMemo} from "react";
 import {Button} from "@/components/common/input/button.tsx";
-import {faTrash} from "@fortawesome/free-solid-svg-icons";
 import {useAtom} from "jotai";
 import {appState} from "@/store/jotai.ts";
 import ScrollContainer from "react-indiana-drag-scroll";
@@ -10,6 +9,7 @@ import {Seats} from "@/components/cart/seats.tsx";
 import {CartActions} from "@/components/cart/cart.actions.tsx";
 import {MenuItemType} from "@/api/model/cart_item.ts";
 import {useTranslation} from "react-i18next";
+import { Trash } from "@phosphor-icons/react";
 
 export const MenuCart = () => {
   const [state, setState] = useAtom(appState);
@@ -43,7 +43,7 @@ export const MenuCart = () => {
       <div className="flex-1 min-h-0 overflow-hidden" data-testid="cart-items">
         {state.seat && cartItems.length === 0 && state.seats.length > 0 && (
           <div className="items-center flex justify-center h-[100px]">
-            <Button variant="danger" size="lg" icon={faTrash} onClick={() => {
+            <Button variant="danger" size="lg" icon={Trash} onClick={() => {
               setState(prev => ({
                 ...prev,
                 seats: prev.seats.filter(s => s !== state.seat),

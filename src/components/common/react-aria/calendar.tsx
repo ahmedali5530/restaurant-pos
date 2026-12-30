@@ -6,9 +6,7 @@ import {
   CalendarHeaderCell,
   Heading, Calendar as BaseCalendar, type ButtonProps, Button, DateValue, CalendarProps
 } from "react-aria-components";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
-
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 interface MyCalendarProps<T extends DateValue> extends CalendarProps<T> {
   errorMessage?: string;
 }
@@ -21,10 +19,10 @@ export function Calendar<T extends DateValue> (
       <header className="flex items-center gap-1 pb-4 px-1 font-serif w-full">
         <Heading className="flex-1 font-semibold text-2xl ml-2"/>
         <RoundButton slot="previous">
-          <FontAwesomeIcon icon={faChevronLeft}/>
+          <CaretLeft />
         </RoundButton>
         <RoundButton slot="next">
-          <FontAwesomeIcon icon={faChevronRight}/>
+          <CaretRight />
         </RoundButton>
       </header>
       <CalendarGrid className="border-spacing-1 border-separate">

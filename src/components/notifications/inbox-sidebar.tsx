@@ -1,8 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import {useOverlayPresence} from "@/hooks/useOverlayPresence.ts";
 import {useTranslation} from "react-i18next";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBell, faBoxArchive, faCheck, faCheckDouble, faTimes} from "@fortawesome/free-solid-svg-icons";
 import ScrollContainer from "react-indiana-drag-scroll";
 import {Button} from "@/components/common/input/button.tsx";
 import {Input} from "@/components/common/input/input.tsx";
@@ -29,6 +27,8 @@ import {
 import type {WriteProposal} from "@/lib/ai/tools/write-tools.ts";
 import type {AssistantDbClient} from "@/lib/ai/assistant-agent.ts";
 import {formatDateTime} from "@/lib/datetime.ts";
+import { Archive, Bell, Check, Checks, X } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 type InboxGroup = "all" | NotificationSource;
 
@@ -49,7 +49,7 @@ function InboxIconButton({
   className,
 }: {
   label: string;
-  icon: typeof faCheck;
+  icon: typeof Check;
   onClick: () => void;
   disabled?: boolean;
   testId?: string;
@@ -68,7 +68,7 @@ function InboxIconButton({
         className,
       )}
     >
-      <FontAwesomeIcon icon={icon} className="text-sm"/>
+      <AppIcon icon={icon} className="text-sm" />
     </button>
   );
 }
@@ -95,7 +95,7 @@ export function InboxToolbarButton() {
         onClick={() => setOpen(true)}
         className="relative flex h-8 w-8 items-center justify-center rounded-full hover:bg-surface"
       >
-        <FontAwesomeIcon icon={faBell} className="text-sm text-muted"/>
+        <Bell className="text-sm text-muted" />
         {inbox.unreadCount > 0 && (
           <span
             data-testid="inbox-unread-badge"
@@ -198,19 +198,19 @@ function InboxSidebar({
           <div className="flex flex-wrap items-center justify-end gap-1">
             <InboxIconButton
               label={t("common:inbox.markAllRead")}
-              icon={faCheckDouble}
+              icon={Checks}
               onClick={() => void onMarkAllRead()}
             />
             <InboxIconButton
               label={t("common:inbox.archiveRead")}
-              icon={faBoxArchive}
+              icon={Archive}
               testId="inbox-archive-read"
               disabled={!items.some((item) => item.read_at)}
               onClick={() => void onArchiveRead()}
             />
             <InboxIconButton
               label={t("common:actions.close")}
-              icon={faTimes}
+              icon={X}
               onClick={onClose}
             />
           </div>
@@ -379,7 +379,7 @@ function InboxRow({
           {unread && (
             <InboxIconButton
               label={t("common:inbox.markRead")}
-              icon={faCheck}
+              icon={Check}
               className="text-primary"
               testId="inbox-mark-read"
               onClick={() => void onMarkRead(recordIdToString(item.id))}
@@ -387,7 +387,7 @@ function InboxRow({
           )}
           <InboxIconButton
             label={t("common:inbox.archive")}
-            icon={faBoxArchive}
+            icon={Archive}
             className="text-muted"
             testId="inbox-archive"
             onClick={() => void onArchive(recordIdToString(item.id))}

@@ -3,8 +3,6 @@ import {MenuItem, MenuItemType} from "@/api/model/cart_item.ts";
 import {useAtom} from "jotai";
 import {appSettings, appState} from "@/store/jotai.ts";
 import {cn} from "@/lib/utils.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faComment, faMinus, faPencil, faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import {MenuDishModifiers} from "@/components/menu/modifiers.tsx";
 import {Input} from "@/components/common/input/input.tsx";
 import {VirtualKeyboard} from "@/components/common/input/virtual.keyboard.tsx";
@@ -15,6 +13,7 @@ import {canAddDishQty, dishSoldMapAtom, soldFromMap, withLiveAvailability,} from
 import {toast} from "sonner";
 import {useDB} from "@/api/db/db.ts";
 import {loadDishCommentTags} from "@/api/model/dish_comment_tags.ts";
+import { Chat, Minus, PencilSimple, Plus, Trash } from "@phosphor-icons/react";
 
 interface Props {
   item: MenuItem
@@ -138,7 +137,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                   variant="primary"
                   onClick={() => trySetQuantity(item.quantity + 1)}
                   className="!rounded-none"
-                ><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+                ><Plus /></IconTooltipButton>
                 <Input
                   type="number"
                   enableKeyboard
@@ -186,7 +185,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                     }))
                   }}
                   className="!rounded-none"
-                ><FontAwesomeIcon icon={faMinus}/></IconTooltipButton>
+                ><Minus /></IconTooltipButton>
                 <IconTooltipButton
                   label={t('common:actions.remove')}
                   flat
@@ -202,7 +201,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                     }))
                   }}
                   className="!rounded-none"
-                ><FontAwesomeIcon icon={faTrash}/></IconTooltipButton>
+                ><Trash /></IconTooltipButton>
               </>
             )}
 
@@ -222,7 +221,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                   }}
                   className="!rounded-none"
                 >
-                  <FontAwesomeIcon icon={faComment}/>
+                  <Chat />
                 </IconTooltipButton>
               </>
             )}
@@ -240,7 +239,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                         setModifiersOpen(true)
                       }}
                       className="mr-2 !rounded-none"
-                    ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+                    ><PencilSimple /></IconTooltipButton>
                   </>
                 )}
               </div>

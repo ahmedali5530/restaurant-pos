@@ -11,7 +11,6 @@ import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faCheck, faPencil, faPlus, faPrint, faTrash, faXmark} from "@fortawesome/free-solid-svg-icons";
 import {formatDisplayDate, entityLabel} from "@/components/hr/shared/form.utils.ts";
 import {useDB} from "@/api/db/db.ts";
 import {useAtom} from "jotai";
@@ -32,6 +31,7 @@ import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {createScheduledShiftImportConfig} from "@/components/hr/scheduling/scheduled-shift.import.config.ts";
 import {openScheduleRoster, PrintRosterModal} from "@/components/hr/scheduling/print.roster.modal.tsx";
+import { Check, PencilSimple, Plus, Printer, Trash, X } from "@phosphor-icons/react";
 
 type SubTab = "schedules" | "shifts" | "templates" | "swaps";
 
@@ -205,7 +205,7 @@ export const HrScheduling = () => {
             <IconTooltipButton
               label={t("buttons.printRoster")}
               variant="secondary"
-              icon={faPrint}
+              icon={Printer}
               onClick={() => openScheduleRoster(row)}
             />
             {isDraft && (
@@ -213,7 +213,7 @@ export const HrScheduling = () => {
                 <IconTooltipButton
                   label={t("buttons.edit")}
                   variant="primary"
-                  icon={faPencil}
+                  icon={PencilSimple}
                   onClick={() => { setSchedule(row); setScheduleModal(true); }}
                 />
                 <Button
@@ -230,7 +230,7 @@ export const HrScheduling = () => {
                   <IconTooltipButton
                     label={t("buttons.delete")}
                     variant="danger"
-                    icon={faTrash}
+                    icon={Trash}
                     disabled={actionId === row.id}
                   />
                 </DeleteConfirm>
@@ -297,7 +297,7 @@ export const HrScheduling = () => {
               <IconTooltipButton
                 label={t("buttons.edit")}
                 variant="primary"
-                icon={faPencil}
+                icon={PencilSimple}
                 onClick={() => { setShift(row); setShiftModal(true); }}
               />
             )}
@@ -308,7 +308,7 @@ export const HrScheduling = () => {
               <IconTooltipButton
                 label={t("buttons.delete")}
                 variant="danger"
-                icon={faTrash}
+                icon={Trash}
                 disabled={actionId === row.id}
               />
             </DeleteConfirm>
@@ -341,7 +341,7 @@ export const HrScheduling = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setTemplate(info.row.original); setTemplateModal(true); }}
         />
       ),
@@ -384,7 +384,7 @@ export const HrScheduling = () => {
             <IconTooltipButton
               label={t("buttons.approve")}
               variant="success"
-              icon={faCheck}
+              icon={Check}
               disabled={actionId === row.id}
               onClick={() => void handleApproveSwap(row)}
             />
@@ -396,7 +396,7 @@ export const HrScheduling = () => {
               <IconTooltipButton
                 label={t("buttons.reject")}
                 variant="danger"
-                icon={faXmark}
+                icon={X}
                 disabled={actionId === row.id}
               />
             </DeleteConfirm>
@@ -436,7 +436,7 @@ export const HrScheduling = () => {
           loaderHook={schedulesHook}
           loaderLineItems={scheduleColumns.length}
           buttons={[
-            <Button key="schedule-create" variant="primary" data-testid="hr-add-schedule" onClick={() => { setSchedule(undefined); setScheduleModal(true); }} icon={faPlus}>
+            <Button key="schedule-create" variant="primary" data-testid="hr-add-schedule" onClick={() => { setSchedule(undefined); setScheduleModal(true); }} icon={Plus}>
               {t("buttons.schedule")}
             </Button>,
             <Button key="generate-shifts" variant="warning" data-testid="hr-add-schedule-generate" onClick={() => setGenerateModal(true)}>
@@ -456,10 +456,10 @@ export const HrScheduling = () => {
               <span className="mr-2"><AiSparklesIcon /></span>
               {t("common:actions.smartImport", {defaultValue: "AI Import"})}
             </Button>,
-            <Button key="shift-print" variant="secondary" icon={faPrint} onClick={() => setPrintRosterModal(true)}>
+            <Button key="shift-print" variant="secondary" icon={Printer} onClick={() => setPrintRosterModal(true)}>
               {t("common:actions.print")}
             </Button>,
-            <Button key="shift-create" variant="primary" data-testid="hr-add-schedule-shift" onClick={() => { setShift(undefined); setSchedule(undefined); setShiftModal(true); }} icon={faPlus}>
+            <Button key="shift-create" variant="primary" data-testid="hr-add-schedule-shift" onClick={() => { setShift(undefined); setSchedule(undefined); setShiftModal(true); }} icon={Plus}>
               {t("buttons.scheduledShift")}
             </Button>,
           ]}
@@ -472,7 +472,7 @@ export const HrScheduling = () => {
           loaderHook={templatesHook}
           loaderLineItems={templateColumns.length}
           buttons={[
-            <Button key="template-create" variant="primary" data-testid="hr-add-schedule-template" onClick={() => { setTemplate(undefined); setTemplateModal(true); }} icon={faPlus}>
+            <Button key="template-create" variant="primary" data-testid="hr-add-schedule-template" onClick={() => { setTemplate(undefined); setTemplateModal(true); }} icon={Plus}>
               {t("buttons.scheduleTemplate")}
             </Button>,
           ]}
@@ -485,7 +485,7 @@ export const HrScheduling = () => {
           loaderHook={swapsHook}
           loaderLineItems={swapColumns.length}
           buttons={[
-            <Button key="swap-create" variant="primary" data-testid="hr-add-schedule-swap" onClick={() => setSwapModal(true)} icon={faPlus}>
+            <Button key="swap-create" variant="primary" data-testid="hr-add-schedule-swap" onClick={() => setSwapModal(true)} icon={Plus}>
               {t("buttons.requestSwap")}
             </Button>,
           ]}

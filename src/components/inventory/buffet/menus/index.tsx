@@ -4,8 +4,6 @@ import {createColumnHelper} from "@tanstack/react-table";
 import {BuffetMenu} from "@/api/model/buffet_menu.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {BuffetMenuForm} from "@/components/inventory/buffet/menus/form.tsx";
 import {useBuffetMenuList} from "@/hooks/useBuffetMenuList.ts";
 import {useDB} from "@/api/db/db.ts";
@@ -15,6 +13,7 @@ import {toast} from "sonner";
 import classNames from "classnames";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const BuffetMenus = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -63,7 +62,7 @@ export const BuffetMenus = () => {
               setFormModal(true);
             }}
           >
-            <FontAwesomeIcon icon={faPencil} />
+            <PencilSimple />
           </IconTooltipButton>
           <DeleteConfirm
             message={t("buffet.confirmDeleteMenu")}
@@ -94,7 +93,7 @@ export const BuffetMenus = () => {
             key="buffet-menu-create"
             variant="primary"
             onClick={() => setFormModal(true)}
-            icon={faPlus}
+            icon={Plus}
             data-testid="inventory-add-buffet-menus"
           >
             {t("buffet.createMenu")}

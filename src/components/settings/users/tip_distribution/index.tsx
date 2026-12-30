@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "sonner";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { Tables } from "@/api/db/tables.ts";
@@ -15,6 +13,7 @@ import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button
 import {useTranslation} from 'react-i18next';
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { Plus, Trash } from "@phosphor-icons/react";
 
 interface RoleDistributionRow {
   role_id: string
@@ -131,7 +130,7 @@ export const AdminTipDistribution = () => {
           <h3 className="text-lg font-semibold">{t('forms.byRoles')}</h3>
           <Button
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() => {
               protectAction(() => {
                 setRoleRows((prev) => [
@@ -193,7 +192,7 @@ export const AdminTipDistribution = () => {
                   module: 'admin.tips_definition.delete',
                   description: getAccessRuleChildLabel('admin.tips_definition.delete'),
                 })}
-              ><FontAwesomeIcon icon={faTrash} /></IconTooltipButton>
+              ><Trash /></IconTooltipButton>
             </div>
           ))}
         </div>
@@ -204,7 +203,7 @@ export const AdminTipDistribution = () => {
           <h3 className="text-lg font-semibold">{t('forms.specificUsers')}</h3>
           <Button
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             onClick={() => {
               protectAction(() => {
                 setUserRows((prev) => [
@@ -272,7 +271,7 @@ export const AdminTipDistribution = () => {
                   module: 'admin.tips_definition.delete',
                   description: getAccessRuleChildLabel('admin.tips_definition.delete'),
                 })}
-              ><FontAwesomeIcon icon={faTrash} /></IconTooltipButton>
+              ><Trash /></IconTooltipButton>
             </div>
           ))}
         </div>

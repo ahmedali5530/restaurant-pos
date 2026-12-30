@@ -4,8 +4,6 @@ import { useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus, faPrint } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Printer } from "@/api/model/printer.ts";
 import { PrinterForm } from "@/components/settings/printers/printer.form.tsx";
@@ -17,6 +15,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {dispatchPrintDetailed} from "@/lib/print.service.ts";
 import {toast} from "sonner";
+import { PencilSimple, Plus, Printer as PrinterIcon } from "@phosphor-icons/react";
 
 type TestPrintOutcome = {
   ok: boolean
@@ -140,7 +139,7 @@ export const AdminPrinters = () => {
                   description: t('printers.testPrintAccess', {name: info.row.original.name}),
                 });
               }}
-            >{testing ? null : <FontAwesomeIcon icon={faPrint}/>}</IconTooltipButton>
+            >{testing ? null : <PrinterIcon />}</IconTooltipButton>
             <div className="separator"></div>
             <IconTooltipButton label={t('common:actions.edit')}
               variant="primary"
@@ -153,7 +152,7 @@ export const AdminPrinters = () => {
                   description: getAccessRuleChildLabel('admin.printers.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.printer', { name: info.row.original.name })}
@@ -206,7 +205,7 @@ export const AdminPrinters = () => {
               module: 'admin.printers.create',
               description: getAccessRuleChildLabel('admin.printers.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-printers">{t('buttons.printer')}</Button>
+          }} icon={Plus} data-testid="admin-add-printers">{t('buttons.printer')}</Button>
         ]}
       />
 

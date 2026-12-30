@@ -7,8 +7,8 @@ import {Department} from "@/api/model/department.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
-import {faPencil, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {DepartmentForm} from "@/components/hr/departments/form.tsx";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const HrDepartments = () => {
   const {t} = useTranslation("hr");
@@ -37,7 +37,7 @@ export const HrDepartments = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={faPencil}
+          icon={PencilSimple}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -51,7 +51,7 @@ export const HrDepartments = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="department-create" variant="primary" data-testid="hr-add-departments" onClick={() => { setData(undefined); setFormModal(true); }} icon={faPlus}>
+          <Button key="department-create" variant="primary" data-testid="hr-add-departments" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
             {t("buttons.department")}
           </Button>,
         ]}

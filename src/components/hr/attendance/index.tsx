@@ -9,7 +9,6 @@ import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {DatePicker} from "@/components/common/antd/datepicker.tsx";
-import {faCheck, faPlus} from "@fortawesome/free-solid-svg-icons";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {AttendanceManualForm} from "@/components/hr/attendance/form.tsx";
 import {useDB} from "@/api/db/db.ts";
@@ -22,6 +21,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createAttendanceImportConfig} from "@/components/hr/attendance/attendance.import.config.ts";
 import {calendarDateToAppDateTime} from "@/lib/datetime.ts";
 import {getToday} from "@/utils/date.ts";
+import { Check, Plus } from "@phosphor-icons/react";
 
 export const HrAttendance = () => {
   const {t} = useTranslation("hr");
@@ -131,7 +131,7 @@ export const HrAttendance = () => {
           <IconTooltipButton
             label={t("buttons.approve")}
             variant="success"
-            icon={faCheck}
+            icon={Check}
             disabled={approvingId === row.id}
             onClick={() => void handleApprove(row)}
           />
@@ -155,7 +155,7 @@ export const HrAttendance = () => {
             isClearable
             maxValue={getToday()}
           />,
-          <Button key="manual-entry" variant="primary" data-testid="hr-add-attendance" onClick={() => setFormModal(true)} icon={faPlus}>
+          <Button key="manual-entry" variant="primary" data-testid="hr-add-attendance" onClick={() => setFormModal(true)} icon={Plus}>
             {t("buttons.manualEntry")}
           </Button>,
           <Button key="attendance-import" variant="primary" onClick={() => setImportModal(true)}>

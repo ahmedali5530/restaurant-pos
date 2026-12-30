@@ -4,14 +4,13 @@ import {useState} from "react";
 import {createColumnHelper} from "@tanstack/react-table";
 import {Button} from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPencil} from "@fortawesome/free-solid-svg-icons";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Setting} from "@/api/model/setting.ts";
 import {useTranslation} from 'react-i18next';
 import {PrintForm} from "@/components/settings/prints/print.form.tsx";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
+import { PencilSimple } from "@phosphor-icons/react";
 
 export const AdminPrints = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -49,7 +48,7 @@ export const AdminPrints = () => {
                   description: getAccessRuleChildLabel('admin.print_settings.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
           </>
         );
       },

@@ -31,10 +31,6 @@
     "docs:wave11:locales": "node docs-automation/build-wave11-translations.mjs && node docs-automation/generate-wave11-locales.mjs"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.1.2",
-    "@fortawesome/free-regular-svg-icons": "^6.1.2",
-    "@fortawesome/free-solid-svg-icons": "^6.1.2",
-    "@fortawesome/react-fontawesome": "^0.2.0",
     "@googlemaps/markerclusterer": "^2.6.2",
     "@hookform/resolvers": "^3.3.4",
     "@nivo/bar": "^0.99.0",
@@ -42,6 +38,7 @@
     "@nivo/line": "^0.99.0",
     "@nivo/pie": "^0.99.0",
     "@paypal/react-paypal-js": "^10.0.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@stripe/react-stripe-js": "^6.6.0",
     "@stripe/stripe-js": "^9.8.0",
     "@tanstack/react-query": "^5.32.0",

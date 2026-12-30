@@ -10,7 +10,6 @@ import { Tables } from "@/api/db/tables.ts";
 import { FloorTable } from "@/components/settings/floors/layout/table.tsx";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/common/input/button.tsx";
-import { faEquals, faMinus, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { Input } from "@/components/common/input/input.tsx";
 import { useDB } from "@/api/db/db.ts";
 import { toast } from "sonner";
@@ -26,6 +25,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {normalizeTableShape} from "@/components/settings/floors/layout/table-shape.ts";
 import {TableShapePicker} from "@/components/settings/floors/layout/table-shape-picker.tsx";
+import { Equals, Minus, Plus } from "@phosphor-icons/react";
 
 interface Props {
   floor: Floor;
@@ -424,13 +424,13 @@ export const AdminFloorLayout = ({
           <div className="bg-neutral-500 w-[2px] h-[36px] mx-1"></div>
           <Button onClick={() => {
             setZoom(prev => prev + 0.1);
-          }} aria-label={t('buttons.zoomIn')} variant="primary" disabled={!canZoomIn()} icon={faPlus}>{t('buttons.zoomIn')}</Button>
+          }} aria-label={t('buttons.zoomIn')} variant="primary" disabled={!canZoomIn()} icon={Plus}>{t('buttons.zoomIn')}</Button>
           <Button onClick={() => {
             setZoom(prev => prev - 0.1);
-          }}  aria-label={t('buttons.zoomOut')} variant="primary" disabled={!canZoomOut()} icon={faMinus}>{t('buttons.zoomOut')}</Button>
+          }}  aria-label={t('buttons.zoomOut')} variant="primary" disabled={!canZoomOut()} icon={Minus}>{t('buttons.zoomOut')}</Button>
           <Button onClick={() => {
             setZoom(1);
-          }}  aria-label={t('buttons.resetZoom')} variant="primary" disabled={zoom === 1} icon={faEquals}>{t('buttons.resetZoom')}</Button>
+          }}  aria-label={t('buttons.resetZoom')} variant="primary" disabled={zoom === 1} icon={Equals}>{t('buttons.resetZoom')}</Button>
           <div className="bg-neutral-500 w-[2px] h-[36px] mx-1"></div>
           <Button
             variant="primary"

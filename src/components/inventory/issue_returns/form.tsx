@@ -18,8 +18,6 @@ import {InventoryIssue} from "@/api/model/inventory_issue.ts";
 import {InventoryItem} from "@/api/model/inventory_item.ts";
 import {User} from "@/api/model/user.ts";
 import {RecordId, StringRecordId} from "surrealdb";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faPlus, faTrash} from "@fortawesome/free-solid-svg-icons";
 import get from "lodash/get";
 import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
@@ -48,6 +46,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import { roundInventory, withInventoryCurrency } from "@/lib/inventory/rounding.ts";
+import { Invoice, Trash } from "@phosphor-icons/react";
 
 interface InventoryIssueReturnItemFormValue {
   item: { label: string; value: string } | null;
@@ -918,7 +917,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
                      
                       onClick={() => remove(index)}
                     >
-                      <FontAwesomeIcon icon={faTrash}/>
+                      <Trash />
                     </IconTooltipButton>
                   </div>
                 </div>

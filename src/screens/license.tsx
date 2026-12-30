@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faKey, faRotate } from '@fortawesome/free-solid-svg-icons';
 import { Input } from '@/components/common/input/input.tsx';
 import { Button } from '@/components/common/input/button.tsx';
 import { useLicense } from '@/providers/license.provider.tsx';
 import { LOGIN } from '@/routes/posr.ts';
 import { isLicenseBlocking } from '@/lib/license.ts';
+import { ArrowClockwise, Check, Key } from "@phosphor-icons/react";
 
 function reasonMessage(
   t: (key: string, opts?: any) => string,
@@ -124,7 +123,7 @@ export function LicenseScreen() {
       <div className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white/90 p-6 shadow-xl backdrop-blur dark:border-neutral-700 dark:bg-neutral-900/90">
         <div className="mb-6 flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-100 text-primary dark:bg-primary-900 dark:text-primary-200">
-            <FontAwesomeIcon icon={faKey} />
+            <Key />
           </span>
           <div>
             <h1 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
@@ -204,7 +203,7 @@ export function LicenseScreen() {
               <Button
                 type="button"
                 variant="secondary"
-                icon={faRotate}
+                icon={ArrowClockwise}
                 isLoading={submitting}
                 disabled={loading}
                 onClick={() => void onRenew()}

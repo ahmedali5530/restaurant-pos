@@ -1,12 +1,11 @@
 import {Button} from "@/components/common/input/button.tsx";
-import {faTrash, faTriangleExclamation} from "@fortawesome/free-solid-svg-icons";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {Dialog, Heading, Modal, ModalOverlay, TooltipTrigger} from 'react-aria-components';
 import {cloneElement, isValidElement, ReactElement, ReactNode, useState} from "react";
 import {createPortal} from "react-dom";
 import {cn} from "@/lib/utils.ts";
 import {useTranslation} from "react-i18next";
 import {Tooltip} from "@/components/common/react-aria/tooltip.tsx";
+import { Trash, Warning } from "@phosphor-icons/react";
 
 
 interface Props {
@@ -75,7 +74,7 @@ export const DeleteConfirm = ({
       <TooltipTrigger delay={0} closeDelay={0}>
         <Button
           onClick={openDialog}
-          icon={faTrash}
+          icon={Trash}
           variant="danger"
           aria-label={t('actions.delete')}
         />
@@ -126,7 +125,7 @@ export const DeleteConfirm = ({
                 {resolvedTitle}
               </Heading>
               <div className="w-6 h-6 text-danger-500 absolute right-6 top-6 stroke-2">
-                <FontAwesomeIcon icon={faTriangleExclamation} className="w-6 h-6"/>
+                <Warning className="w-6 h-6" />
               </div>
               <p className="mt-3 text-muted">
                 {message ? message : 'Are you sure you want to delete this? All contents will be permanently destroyed.'}

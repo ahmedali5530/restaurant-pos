@@ -7,8 +7,6 @@ import { InventoryAdjustment } from "@/api/model/inventory_adjustment.ts";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faPencil, faPlus, faUpload, faBan } from "@fortawesome/free-solid-svg-icons";
 import { InventoryAdjustmentForm } from "@/components/inventory/adjustments/form.tsx";
 import { InventoryDocumentStatusBadge } from "@/components/inventory/common/document.status.badge.tsx";
 import { DeleteConfirm } from "@/components/common/table/delete.confirm.tsx";
@@ -28,6 +26,7 @@ import { toast } from "sonner";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { adjustmentListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
+import { Check, PencilSimple, Plus, Prohibit, UploadSimple } from "@phosphor-icons/react";
 
 export const InventoryAdjustments = () => {
   const { t } = useTranslation(["inventory", 'common']);
@@ -151,7 +150,7 @@ export const InventoryAdjustments = () => {
                   )
                 }
               >
-                <FontAwesomeIcon icon={faUpload} />
+                <UploadSimple />
               </IconTooltipButton>
             )}
             {editable && row.status === "draft" && (
@@ -187,7 +186,7 @@ export const InventoryAdjustments = () => {
                   )
                 }
               >
-                <FontAwesomeIcon icon={faCheck} />
+                <Check />
               </IconTooltipButton>
             )}
             {voidable && (
@@ -230,7 +229,7 @@ export const InventoryAdjustments = () => {
                   )
                 }
               >
-                <FontAwesomeIcon icon={faBan} />
+                <Prohibit />
               </IconTooltipButton>
             )}
             {editable && (
@@ -249,7 +248,7 @@ export const InventoryAdjustments = () => {
                   );
                 }}
               >
-                <FontAwesomeIcon icon={faPencil} />
+                <PencilSimple />
               </Button>
             )}
             {deletable && (
@@ -292,7 +291,7 @@ export const InventoryAdjustments = () => {
             key="adjustment-create"
             variant="primary"
             onClick={() => setFormModal(true)}
-            icon={faPlus}
+            icon={Plus}
           >
             {t("buttons.adjustment")}
           </Button>,

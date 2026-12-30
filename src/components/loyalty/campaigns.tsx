@@ -2,8 +2,6 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { createColumnHelper } from "@tanstack/react-table";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPaperPlane, faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { Tables } from "@/api/db/tables.ts";
 import useApi, { SettingsData } from "@/api/db/use.api.ts";
 import { useDB } from "@/api/db/db.ts";
@@ -22,6 +20,7 @@ import { CAMPAIGN_CHANNELS, campaignChannels } from "@/lib/loyalty/campaign.chan
 import { toRecordId } from "@/lib/utils.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
+import { PaperPlaneTilt, PencilSimple, Plus } from "@phosphor-icons/react";
 
 const groupValue = (group: LoyaltyCampaign["group"]) => {
   if (!group) return null;
@@ -91,7 +90,7 @@ export const LoyaltyCampaignsPanel = () => {
                 }, { module: "loyalty.campaigns.update", description: getAccessRuleChildLabel("loyalty.campaigns.update") });
               }}
             >
-              <FontAwesomeIcon icon={faPencil} />
+              <PencilSimple />
             </IconTooltipButton>
             <IconTooltipButton
               label={t("campaigns.send")}
@@ -109,7 +108,7 @@ export const LoyaltyCampaignsPanel = () => {
                 }, { module: "loyalty.campaigns.update", description: getAccessRuleChildLabel("loyalty.campaigns.update") });
               }}
             >
-              <FontAwesomeIcon icon={faPaperPlane} />
+              <PaperPlaneTilt />
             </IconTooltipButton>
             {!sending && (
               <DeleteConfirm
@@ -184,7 +183,7 @@ export const LoyaltyCampaignsPanel = () => {
           <Button
             key="new-campaign"
             variant="primary"
-            icon={faPlus}
+            icon={Plus}
             data-testid="loyalty-add-campaign"
             onClick={() => {
               protectAction(() => {

@@ -16,9 +16,7 @@ import {Category} from "@/api/model/category.ts";
 import {StringRecordId} from "surrealdb";
 import get from "lodash/get";
 import {Switch} from "@/components/common/input/switch.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {useTranslation} from 'react-i18next';
-import {faArrowLeft, faPencil} from "@fortawesome/free-solid-svg-icons";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {calculateInclusiveBasePrice} from "@/lib/tax-calculator.ts";
 import {Radio} from "@/components/common/input/radio.tsx";
@@ -27,6 +25,7 @@ import {
   isMenuModifierOverridesEmpty,
   normalizeMenuModifierOverrides,
 } from "@/lib/modifier-groups.ts";
+import { ArrowLeft, Check, PencilSimple } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -694,7 +693,7 @@ export const MenuItems = ({
                                           setValue(`items.${index}.price`, item.org_price)
                                         }}
                                       >
-                                        <FontAwesomeIcon icon={faArrowLeft}/>
+                                        <ArrowLeft />
                                       </button>
                                       <input
                                         value={item.org_price}
@@ -766,7 +765,7 @@ export const MenuItems = ({
                                   }
                                   flat
                                   filled
-                                  icon={faPencil}
+                                  icon={PencilSimple}
                                   onClick={() => setModifierEditorIndex(index)}
                                 >
                                   {t("forms.modifierPrices")}

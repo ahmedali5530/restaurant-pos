@@ -9,8 +9,6 @@ import {FloorTable} from "@/components/settings/floors/layout/table.tsx";
 import {useDB} from "@/api/db/db.ts";
 import {useDatabase} from "@/hooks/useDatabase.ts";
 import {Order, OrderStatus} from "@/api/model/order.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faChair} from "@fortawesome/free-solid-svg-icons";
 import {LiveSubscription} from "surrealdb";
 import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {terminalSyncService} from "@/infrastructure/sync/sync-service.ts";
@@ -29,6 +27,7 @@ import {
   FLOOR_BG_IMAGE_TILE_PX,
   isAllowedFloorBackgroundMime,
 } from "@/api/model/floor.ts";
+import { Chair, Lock, User } from "@phosphor-icons/react";
 import { useShowOnlyOwnOpenOrders } from "@/hooks/useShowOnlyOwnOpenOrders.ts";
 import {
   canAccessOpenOrder,
@@ -681,7 +680,7 @@ export const FloorLayout = () => {
           />
         )}
         <div className="relative h-[80px] bg-surface-elevated p-3 flex items-center">
-          {state.switchTable && <div className="text-xl"><FontAwesomeIcon icon={faChair}/> {t('floor.switchTable', {
+          {state.switchTable && <div className="text-xl"><Chair /> {t('floor.switchTable', {
             table: `${state?.table?.name ?? ''}${state?.table?.number ?? ''}`
           })}</div>}
           {ordersWarming && (

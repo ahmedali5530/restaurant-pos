@@ -4,7 +4,6 @@ import {ReportsLayout} from "@/screens/partials/reports.layout.tsx";
 import {useDB} from "@/api/db/db.ts";
 import {useShowInclusivePrices} from "@/hooks/useShowInclusivePrices.ts";
 import {Button} from "@/components/common/input/button.tsx";
-import {faDownload} from "@fortawesome/free-solid-svg-icons";
 import {getSaleVsConsumptionReport} from "@/api/reports/inventory/consumption.ts";
 import {SaleVsConsumptionAlerts} from "@/components/reports/sale-vs-consumption/alerts.tsx";
 import {SaleVsConsumptionCharts} from "@/components/reports/sale-vs-consumption/charts.tsx";
@@ -17,6 +16,7 @@ import type {
   SaleVsConsumptionReportData,
   SaleVsConsumptionTab,
 } from "@/components/reports/sale-vs-consumption/types.ts";
+import { DownloadSimple } from "@phosphor-icons/react";
 
 interface ReportFilters {
   startDate?: string | null;
@@ -232,7 +232,7 @@ export const SaleVsConsumptionReport = () => {
         <Button
           variant="primary"
           size="sm"
-          icon={faDownload}
+          icon={DownloadSimple}
           onClick={handleExportCsv}
         >
           {t("actions.downloadCsv")}

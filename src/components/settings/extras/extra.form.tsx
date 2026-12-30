@@ -6,8 +6,6 @@ import { StringRecordId } from "surrealdb";
 import { toast } from "sonner";
 import {useTranslation} from 'react-i18next';
 import i18n from '@/lib/i18n.ts';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { Modal } from "@/components/common/react-aria/modal.tsx";
 import { Input } from "@/components/common/input/input.tsx";
 import { InputField } from "@/components/common/form/rhf-fields.tsx";
@@ -28,6 +26,7 @@ import { TableForm } from "@/components/settings/tables/table.form.tsx";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
+import { Plus } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -261,7 +260,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><Plus /></IconTooltipButton>
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
@@ -283,7 +282,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><Plus /></IconTooltipButton>
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
@@ -305,7 +304,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTablesModal(true)}><FontAwesomeIcon icon={faPlus}/></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTablesModal(true)}><Plus /></IconTooltipButton>
             </div>
           </div>
 

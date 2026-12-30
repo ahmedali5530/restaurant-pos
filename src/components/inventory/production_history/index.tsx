@@ -8,14 +8,13 @@ import {InventoryLocation} from "@/api/model/inventory_location.ts";
 import {Recipe} from "@/api/model/recipe.ts";
 import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faFile} from "@fortawesome/free-solid-svg-icons";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {useProductionBatchList} from "@/hooks/useProductionBatchList.ts";
 import {ProductionBatchViewModal} from "@/components/inventory/production_history/view.modal.tsx";
 import {recordToString} from "@/api/reports/shared/records.ts";
 import {formatDateTime} from "@/lib/datetime.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
+import { File as FileIcon } from "@phosphor-icons/react";
 
 export const InventoryProductionHistory = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -120,7 +119,7 @@ export const InventoryProductionHistory = () => {
             setViewOpen(true);
           }}
         >
-          <FontAwesomeIcon icon={faFile} />
+          <FileIcon />
         </IconTooltipButton>
       ),
     }),

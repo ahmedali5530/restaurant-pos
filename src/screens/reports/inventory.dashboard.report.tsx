@@ -8,21 +8,19 @@ import {ResponsiveLine} from "@nivo/line";
 import {useNivoTheme, useNivoColors} from "@/lib/nivo-theme.ts";
 import {cssVarRgb} from "@/lib/theme.ts";
 import {DateTime} from "luxon";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import type {IconDefinition} from "@fortawesome/fontawesome-svg-core";
 import {
-  faArrowRightArrowLeft,
-  faArrowTrendUp,
-  faBox,
-  faCartShopping,
-  faClock,
-  faIndustry,
-  faRotateLeft,
-  faSliders,
-  faTrash,
-  faTriangleExclamation,
-  faUtensils,
-} from "@fortawesome/free-solid-svg-icons";
+  ArrowCounterClockwise,
+  ArrowsLeftRight,
+  Clock,
+  Factory,
+  ForkKnife,
+  Package,
+  ShoppingCart,
+  Sliders,
+  Trash,
+  TrendUp,
+  Warning,
+} from "@phosphor-icons/react";
 import {TabList, Tabs} from "react-aria-components";
 import {Tab, TabPanel} from "@/components/common/react-aria/tabs.tsx";
 import {KitchenReconciliation} from "@/api/model/kitchen_reconciliation.ts";
@@ -36,20 +34,13 @@ import {
 } from "@/api/reports/inventory/dashboard.ts";
 import {parseDateRangeFromParams} from "@/api/reports/shared/filters.ts";
 
-const faIcon = (icon: IconDefinition) =>
-  ({className}: {className?: string}) => <FontAwesomeIcon icon={icon} className={className} />;
-
-const ShoppingCart = faIcon(faCartShopping);
-const RotateCcw = faIcon(faRotateLeft);
-const Package = faIcon(faBox);
-const ArrowLeftRight = faIcon(faArrowRightArrowLeft);
-const Trash2 = faIcon(faTrash);
-const TrendingUp = faIcon(faArrowTrendUp);
-const Factory = faIcon(faIndustry);
-const Utensils = faIcon(faUtensils);
-const SlidersHorizontal = faIcon(faSliders);
-const AlertTriangle = faIcon(faTriangleExclamation);
-const Clock = faIcon(faClock);
+const RotateCcw = ArrowCounterClockwise;
+const ArrowLeftRight = ArrowsLeftRight;
+const Trash2 = Trash;
+const TrendingUp = TrendUp;
+const Utensils = ForkKnife;
+const SlidersHorizontal = Sliders;
+const AlertTriangle = Warning;
 
 type ChartDataPoint = {x: string; y: number};
 

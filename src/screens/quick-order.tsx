@@ -30,8 +30,6 @@ import {MenuDishModifiers} from "@/components/menu/modifiers.tsx";
 import {DishQtyPrompt, dishAsksQuantity} from "@/components/menu/qty-prompt.tsx";
 import {toast} from "sonner";
 import i18n from "@/lib/i18n.ts";
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faBarcode, faDisplay} from "@fortawesome/free-solid-svg-icons";
 import {Input} from "@/components/common/input/input.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {useDishAvailabilitySoldMap} from "@/hooks/useDishAvailabilitySoldMap.ts";
@@ -41,6 +39,7 @@ import {
   useCustomerDisplayPublisher,
 } from "@/hooks/useCustomerDisplayPublisher.ts";
 import {useDB} from "@/api/db/db.ts";
+import { ArrowDown, ArrowUp, Barcode } from "@phosphor-icons/react";
 
 type AddDishOpts = {
   fractionalQty?: boolean;
@@ -461,7 +460,7 @@ export const QuickOrder = () => {
             data-testid="quick-order-scan-status"
           >
             <div className="flex items-center gap-3">
-              <FontAwesomeIcon icon={faBarcode} className="text-primary text-2xl" />
+              <Barcode className="text-primary text-2xl" />
               <div className="min-w-0 flex-1">
                 <div className="font-semibold text-foreground">{t("quick-order:scan.title")}</div>
                 <div className="text-sm text-muted truncate">

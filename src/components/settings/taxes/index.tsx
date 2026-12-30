@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/common/input/button.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { TableComponent } from "@/components/common/table/table.tsx";
 import { Tax } from "@/api/model/tax.ts";
 import { TaxForm } from "@/components/settings/taxes/tax.form.tsx";
@@ -20,6 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createTaxImportConfig} from "@/components/settings/taxes/tax.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
+import { PencilSimple, Plus } from "@phosphor-icons/react";
 
 export const AdminTaxes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -71,7 +70,7 @@ export const AdminTaxes = () => {
                   description: getAccessRuleChildLabel('admin.taxes.update'),
                 });
               }}
-            ><FontAwesomeIcon icon={faPencil}/></IconTooltipButton>
+            ><PencilSimple /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.tax', { name: info.row.original.name })}
@@ -130,7 +129,7 @@ export const AdminTaxes = () => {
               module: 'admin.taxes.create',
               description: getAccessRuleChildLabel('admin.taxes.create'),
             });
-          }} icon={faPlus} data-testid="admin-add-taxes">{t('buttons.tax')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={Plus} data-testid="admin-add-taxes">{t('buttons.tax')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

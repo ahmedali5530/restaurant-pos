@@ -3,8 +3,6 @@ import { Resolver, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toast } from "sonner";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { Modal } from "@/components/common/react-aria/modal.tsx";
 import { Input } from "@/components/common/input/input.tsx";
 import { InputField } from "@/components/common/form/rhf-fields.tsx";
@@ -19,6 +17,8 @@ import { useTranslation } from "react-i18next";
 import { toRecordId } from "@/lib/utils.ts";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
+import { CaretDown, CaretRight } from "@phosphor-icons/react";
+import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 interface Props {
   open: boolean;
   onClose: () => void;
@@ -145,7 +145,7 @@ const ModuleCheckbox = memo(function ModuleCheckbox({
             onClick={() => onToggleExpand(module.key)}
             aria-expanded={expanded}
           >
-            <FontAwesomeIcon icon={expanded ? faChevronDown : faChevronRight} size="sm" />
+            <AppIcon icon={expanded ? CaretDown : CaretRight} size={14} />
           </button>
         )}
         {(term || !hasChildren) && <span className="w-5 shrink-0" />}
