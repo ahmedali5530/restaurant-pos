@@ -105,14 +105,14 @@ export const CashFlow = () => {
 
   return (
     <>
-      <form className="grid grid-cols-5 gap-4 mb-4" onSubmit={loadCashFlow}>
-        <div className="col-span-2">
+      <form className="grid grid-cols-1 sm:grid-cols-5 gap-4 mb-4" onSubmit={loadCashFlow}>
+        <div className="sm:col-span-2">
           <DateTimePicker
             value={filters.date_from}
             onChange={(value) => setFilters((prev) => ({...prev, date_from: value}))}
           />
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <DateTimePicker
             value={filters.date_to}
             onChange={(value) => setFilters((prev) => ({...prev, date_to: value}))}
@@ -128,7 +128,7 @@ export const CashFlow = () => {
       {isLoading && <Loader lines={8} lineItems={4}/>}
 
       {!isLoading && (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold">{t('reports.cashFlowBySource')}</div>
             <div className="overflow-x-auto">
@@ -166,21 +166,21 @@ export const CashFlow = () => {
           <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold">{t('reports.cashFlowSummary')}</div>
             <div className="p-3 space-y-3">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <span>{t('reports.operating')}</span>
-                <span>{formatMoney(buckets.operating)}</span>
+                <span className="shrink-0 tabular-nums">{formatMoney(buckets.operating)}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <span>{t('reports.investing')}</span>
-                <span>{formatMoney(buckets.investing)}</span>
+                <span className="shrink-0 tabular-nums">{formatMoney(buckets.investing)}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <span>{t('reports.financing')}</span>
-                <span>{formatMoney(buckets.financing)}</span>
+                <span className="shrink-0 tabular-nums">{formatMoney(buckets.financing)}</span>
               </div>
-              <div className="border-t pt-3 font-semibold flex justify-between">
+              <div className="border-t pt-3 font-semibold flex justify-between gap-3">
                 <span>{t('reports.netCashMovement')}</span>
-                <span>{formatMoney(netCashFlow)}</span>
+                <span className="shrink-0 tabular-nums">{formatMoney(netCashFlow)}</span>
               </div>
             </div>
           </div>

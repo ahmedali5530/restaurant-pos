@@ -109,8 +109,8 @@ export const BalanceSheet = () => {
 
   return (
     <>
-      <form className="grid grid-cols-4 gap-4 mb-4" onSubmit={loadBalanceSheet}>
-        <div className="col-span-3">
+      <form className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4" onSubmit={loadBalanceSheet}>
+        <div className="sm:col-span-3">
           <DateTimePicker value={asOf} onChange={setAsOf} />
         </div>
         <div>
@@ -123,7 +123,7 @@ export const BalanceSheet = () => {
       {isLoading && <Loader lines={8} lineItems={4}/>}
 
       {!isLoading && (
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {[
             {key: "asset", title: t('reports.assets'), rows: summary.sections.asset, total: summary.totalAssets},
             {key: "liability", title: t('reports.liabilities'), rows: summary.sections.liability, total: summary.totalLiabilities},
@@ -133,9 +133,9 @@ export const BalanceSheet = () => {
               <div className="border-b p-3 font-semibold">{section.title}</div>
               <div className="p-3 space-y-2">
                 {section.rows.map((row, index) => (
-                  <div key={`${row.account?.code || section.key}-${index}`} className="flex justify-between">
-                    <span>{row.account?.code} - {row.account?.name}</span>
-                    <span>{formatMoney(row.balance)}</span>
+                  <div key={`${row.account?.code || section.key}-${index}`} className="flex justify-between gap-3">
+                    <span className="min-w-0 break-words">{row.account?.code} - {row.account?.name}</span>
+                    <span className="shrink-0 tabular-nums">{formatMoney(row.balance)}</span>
                   </div>
                 ))}
                 {section.rows.length === 0 && <div className="text-muted">{t('reports.noData')}</div>}
@@ -147,8 +147,8 @@ export const BalanceSheet = () => {
             </div>
           ))}
 
-          <div className="card col-span-3 bg-primary/10 border border-primary/40 font-semibold">
-            <div className="flex justify-between">
+          <div className="card lg:col-span-3 bg-primary/10 border border-primary/40 font-semibold">
+            <div className="flex flex-wrap justify-between gap-2">
               <span>{t('reports.equationCheck')}</span>
               <span>{formatMoney(summary.totalAssets)} vs {formatMoney(summary.rhs)}</span>
             </div>

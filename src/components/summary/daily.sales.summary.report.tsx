@@ -303,11 +303,11 @@ export function DailySalesSummaryReport({orders, orderVoids, date, windowRange}:
 
   return (
     <div className="mb-6 select-none">
-      <div className="mb-3 text-center text-lg font-semibold text-foreground">
+      <div className="mb-3 text-center text-lg font-semibold text-foreground text-balance">
         {t('report.title', {date})}
       </div>
       {windowRange ? (
-        <p className="mb-3 text-center text-sm text-muted" data-testid="summary-window-range">
+        <p className="mb-3 text-center text-sm text-muted text-balance" data-testid="summary-window-range">
           {t('report.windowRange', {range: windowRange})}
         </p>
       ) : null}
