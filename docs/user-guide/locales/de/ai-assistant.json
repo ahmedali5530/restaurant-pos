@@ -8,7 +8,8 @@
       "steps": [
         "Melden Sie sich an on a screen where the assistant widget is allowed.",
         "Tippen Sie auf the assistant icon in the app toolbar.",
-        "The panel opens with chat history, examples, and settings."
+        "The panel opens with chat history, examples, and settings.",
+        "Nutzen Sie Anheften in der Kopfzeile, um den Assistenten an die Seite zu docken. Das Dock ist 480 px breit, 700 px im erweiterten Zustand und auf kleineren Bildschirmen vollflächig. Lösen stellt das schwebende Panel wieder her."
       ],
       "image": "ai-assistant-panel.png",
       "caption": "AI assistant panel open from the toolbar.",
@@ -22,7 +23,8 @@
         "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
         "Wait for the answer; expand the panel for long responses.",
         "If a write proposal appears, review the preview and confirm or reject.",
-        "Use Settings in the panel to adjust persona or preferences when available."
+        "Use Settings in the panel to adjust persona or preferences when available.",
+        "Kopieren Sie eine Antwort oder exportieren Sie sie als Bild oder PDF. Über das Exportmenü in der Kopfzeile speichern Sie die gesamte Unterhaltung als PDF oder Excel."
       ],
       "image": "ai-assistant-chat.png",
       "caption": "Assistant conversation with tool-backed answer.",

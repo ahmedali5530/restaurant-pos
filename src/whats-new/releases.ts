@@ -7,6 +7,21 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2026-12-31',
+    title: 'Compact mobile buttons',
+    items: [
+      'On mobile screens, buttons that include an icon hide the label and keep the icon so toolbars and action rows fit the smaller width.',
+    ],
+  },
+  {
+    date: '2026-12-31',
+    title: 'Assistant pin and export',
+    items: [
+      'The AI assistant can pin to the page as a 480px column, expand to 700px, and go fullscreen on smaller screens. Unpin returns the floating panel.',
+      'Each assistant answer can be copied, or saved as an image or PDF. The panel header can export the conversation as PDF or Excel.',
+    ],
+  },
+  {
     date: '2026-12-30',
     title: 'Manrope and Inter',
     items: [

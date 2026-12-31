@@ -329,7 +329,18 @@
       "guideHint": "Aiuto paziente per schermate e flussi"
     },
     "settingsTitle": "Impostazioni assistente",
-    "analyzeAttached": "{{file}} pronto — chiedi sotto"
+    "analyzeAttached": "{{file}} pronto — chiedi sotto",
+    "pin": "Fissa alla pagina",
+    "unpin": "Sblocca dalla pagina",
+    "copyAnswer": "Copia risposta",
+    "copied": "Risposta copiata",
+    "copyFailed": "Impossibile copiare la risposta",
+    "exportImage": "Esporta risposta come immagine",
+    "exportPdf": "Esporta risposta come PDF",
+    "exportFailed": "Esportazione non riuscita",
+    "exportConversation": "Esporta conversazione",
+    "exportConversationPdf": "Esporta conversazione come PDF",
+    "exportConversationExcel": "Esporta conversazione come Excel"
   },
   "toolbar": {
     "skipFinalPrint": "Salta scontrino finale"

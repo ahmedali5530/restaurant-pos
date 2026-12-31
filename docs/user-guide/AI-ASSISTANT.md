@@ -7,6 +7,7 @@ The toolbar AI assistant answers operational questions, runs read-only tools (re
 1. Sign in on a screen where the assistant widget is allowed.
 2. Tap the assistant icon in the app toolbar.
 3. The panel opens with chat history, examples, and settings.
+4. Use Pin in the panel header to dock the assistant on the page. The dock is 480px wide, 700px when expanded, and fullscreen on smaller screens. Unpin to return to the floating panel.
 
 ![AI assistant panel open from the toolbar.](images/en/ai-assistant-panel.png)
 
@@ -20,6 +21,7 @@ Type a question or pick an example prompt. The assistant may call tools; review 
 2. Wait for the answer; expand the panel for long responses.
 3. If a write proposal appears, review the preview and confirm or reject.
 4. Use Settings in the panel to adjust persona or preferences when available.
+5. Copy an answer, or export it as an image or PDF. Use the header export menu to save the whole conversation as PDF or Excel.
 
 **Fields**
 

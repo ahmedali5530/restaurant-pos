@@ -17,6 +17,7 @@ interface DropdownProps<T>
   btnSize?: "lg" | "xl" | "sm";
   btnFlat?: boolean
   btnIconButton?: boolean
+  isDisabled?: boolean
 }
 
 export function Dropdown<T extends object>(
@@ -32,6 +33,8 @@ export function Dropdown<T extends object>(
         flat={btnFlat}
         iconButton={btnIconButton}
         data-testid={testId}
+        aria-label={(props as { 'aria-label'?: string })['aria-label']}
+        isDisabled={(props as { isDisabled?: boolean }).isDisabled}
       >{label}</Button>
       <Popover className="overlay-popover bg-surface-elevated text-foreground p-1 shadow-xl rounded-lg border border-border">
         <Menu {...menuProps}>

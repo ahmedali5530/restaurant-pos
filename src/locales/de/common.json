@@ -329,7 +329,18 @@
       "guideHint": "Geduldige Hilfe zu Screens und Abläufen"
     },
     "settingsTitle": "Assistenteneinstellungen",
-    "analyzeAttached": "{{file}} bereit — unten fragen"
+    "analyzeAttached": "{{file}} bereit — unten fragen",
+    "pin": "An Seite anheften",
+    "unpin": "Von Seite lösen",
+    "copyAnswer": "Antwort kopieren",
+    "copied": "Antwort kopiert",
+    "copyFailed": "Antwort konnte nicht kopiert werden",
+    "exportImage": "Antwort als Bild exportieren",
+    "exportPdf": "Antwort als PDF exportieren",
+    "exportFailed": "Export fehlgeschlagen",
+    "exportConversation": "Unterhaltung exportieren",
+    "exportConversationPdf": "Unterhaltung als PDF exportieren",
+    "exportConversationExcel": "Unterhaltung als Excel exportieren"
   },
   "toolbar": {
     "skipFinalPrint": "Abschlussbeleg überspringen"

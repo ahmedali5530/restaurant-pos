@@ -8,7 +8,8 @@
       "steps": [
         "سجّل الدخول on a screen where the assistant widget is allowed.",
         "المس the assistant icon in the app toolbar.",
-        "The panel opens with chat history, examples, and settings."
+        "The panel opens with chat history, examples, and settings.",
+        "استخدم تثبيت في رأس اللوحة لتثبيت المساعد على الصفحة. العرض 480 بكسل، و700 بكسل عند التوسيع، وملء الشاشة على الشاشات الأصغر. إلغاء التثبيت يعيد اللوحة العائمة."
       ],
       "image": "ai-assistant-panel.png",
       "caption": "AI assistant panel open from the toolbar.",
@@ -22,7 +23,8 @@
         "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
         "Wait for the answer; expand the panel for long responses.",
         "If a write proposal appears, review the preview and confirm or reject.",
-        "Use Settings in the panel to adjust persona or preferences when available."
+        "Use Settings in the panel to adjust persona or preferences when available.",
+        "انسخ الإجابة أو صدّرها كصورة أو PDF. استخدم قائمة التصدير في الرأس لحفظ المحادثة كاملة كملف PDF أو Excel."
       ],
       "image": "ai-assistant-chat.png",
       "caption": "Assistant conversation with tool-backed answer.",

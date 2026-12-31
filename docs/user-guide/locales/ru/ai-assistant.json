@@ -8,7 +8,8 @@
       "steps": [
         "Войдите on a screen where the assistant widget is allowed.",
         "Нажмите the assistant icon in the app toolbar.",
-        "The panel opens with chat history, examples, and settings."
+        "The panel opens with chat history, examples, and settings.",
+        "Нажмите Закрепить в заголовке панели, чтобы прикрепить ассистента к странице. Ширина 480 px, в развёрнутом виде 700 px, на небольших экранах — на весь экран. Открепить возвращает плавающую панель."
       ],
       "image": "ai-assistant-panel.png",
       "caption": "AI assistant panel open from the toolbar.",
@@ -22,7 +23,8 @@
         "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
         "Wait for the answer; expand the panel for long responses.",
         "If a write proposal appears, review the preview and confirm or reject.",
-        "Use Settings in the panel to adjust persona or preferences when available."
+        "Use Settings in the panel to adjust persona or preferences when available.",
+        "Скопируйте ответ или экспортируйте его как изображение или PDF. Меню экспорта в заголовке сохраняет всю беседу в PDF или Excel."
       ],
       "image": "ai-assistant-chat.png",
       "caption": "Assistant conversation with tool-backed answer.",

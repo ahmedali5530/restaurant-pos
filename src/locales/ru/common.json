@@ -329,7 +329,18 @@
       "guideHint": "Терпеливая помощь по экранам и процессам"
     },
     "settingsTitle": "Настройки ассистента",
-    "analyzeAttached": "{{file}} готов — спросите ниже"
+    "analyzeAttached": "{{file}} готов — спросите ниже",
+    "pin": "Закрепить на странице",
+    "unpin": "Открепить от страницы",
+    "copyAnswer": "Копировать ответ",
+    "copied": "Ответ скопирован",
+    "copyFailed": "Не удалось скопировать ответ",
+    "exportImage": "Экспорт ответа как изображения",
+    "exportPdf": "Экспорт ответа в PDF",
+    "exportFailed": "Не удалось экспортировать",
+    "exportConversation": "Экспорт беседы",
+    "exportConversationPdf": "Экспорт беседы в PDF",
+    "exportConversationExcel": "Экспорт беседы в Excel"
   },
   "toolbar": {
     "skipFinalPrint": "Не печатать финальный чек"

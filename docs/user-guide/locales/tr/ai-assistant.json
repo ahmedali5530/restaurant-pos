@@ -8,7 +8,8 @@
       "steps": [
         "Oturum açın on a screen where the assistant widget is allowed.",
         "Dokunun: the assistant icon in the app toolbar.",
-        "The panel opens with chat history, examples, and settings."
+        "The panel opens with chat history, examples, and settings.",
+        "Asistanı sayfaya sabitlemek için panel başlığındaki Sabitle’yi kullanın. Sabit panel 480 px, genişletildiğinde 700 px olur ve küçük ekranlarda tam ekrana geçer. Ayır, yüzen panele döner."
       ],
       "image": "ai-assistant-panel.png",
       "caption": "AI assistant panel open from the toolbar.",
@@ -22,7 +23,8 @@
         "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
         "Wait for the answer; expand the panel for long responses.",
         "If a write proposal appears, review the preview and confirm or reject.",
-        "Use Settings in the panel to adjust persona or preferences when available."
+        "Use Settings in the panel to adjust persona or preferences when available.",
+        "Bir yanıtı kopyalayın veya görüntü ya da PDF olarak dışa aktarın. Tüm konuşmayı PDF veya Excel olarak kaydetmek için başlıktaki dışa aktarma menüsünü kullanın."
       ],
       "image": "ai-assistant-chat.png",
       "caption": "Assistant conversation with tool-backed answer.",

@@ -266,14 +266,14 @@ export const TableComponent: FC<TableComponentProps> = ({
   return (
     <>
       <div className="my-5 flex justify-between">
-        <div className="inline-flex justify-start">
+        <div className="inline-flex justify-start gap-3">
           {(customSearch || enableSearch !== false) && (
             <form
               className="flex gap-3"
               onSubmit={handleSubmit(customSearch ? handleCustomSearch : handleMultiFieldSearch)}>
               <Controller
                 render={({ field }) => (
-                  <div className="relative w-72">
+                  <div className="relative md:w-72">
                     <Input
                       value={field.value}
                       onChange={field.onChange}

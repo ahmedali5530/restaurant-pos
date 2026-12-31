@@ -41,12 +41,15 @@ export const Layout = ({
   showSidebar = true, padded = false, ...props
 }: Props) => {
   return (
-    <div className={
-      cn(
-        "max-h-[calc(100vh_-_var(--app-toolbar-h))] h-[calc(100vh_-_var(--app-toolbar-h))]",
-        props.overflowHidden ? 'overflow-hidden' : 'overflow-auto'
-      )
-    }>
+    <div
+      className={
+        cn(
+          "max-h-[calc(100vh_-_var(--app-toolbar-h))] h-[calc(100vh_-_var(--app-toolbar-h))]",
+          props.overflowHidden ? 'overflow-hidden' : 'overflow-auto'
+        )
+      }
+      style={{paddingInlineEnd: "var(--assistant-dock-w, 0px)"}}
+    >
       <div className="flex h-full min-h-0 overflow-visible">
         {showSidebar && (
           <div className="relative z-40 flex-grow-0 flex-shrink-0 w-16 h-full min-h-0 overflow-visible">

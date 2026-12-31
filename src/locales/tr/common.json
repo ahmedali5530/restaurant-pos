@@ -329,7 +329,18 @@
       "guideHint": "Ekranlar ve akışlar için sabırlı yardım"
     },
     "settingsTitle": "Asistan ayarları",
-    "analyzeAttached": "{{file}} hazır — aşağıya sorun"
+    "analyzeAttached": "{{file}} hazır — aşağıya sorun",
+    "pin": "Sayfaya sabitle",
+    "unpin": "Sayfadan ayır",
+    "copyAnswer": "Yanıtı kopyala",
+    "copied": "Yanıt kopyalandı",
+    "copyFailed": "Yanıt kopyalanamadı",
+    "exportImage": "Yanıtı görüntü olarak dışa aktar",
+    "exportPdf": "Yanıtı PDF olarak dışa aktar",
+    "exportFailed": "Dışa aktarılamadı",
+    "exportConversation": "Konuşmayı dışa aktar",
+    "exportConversationPdf": "Konuşmayı PDF olarak dışa aktar",
+    "exportConversationExcel": "Konuşmayı Excel olarak dışa aktar"
   },
   "toolbar": {
     "skipFinalPrint": "Son fişi yazdırma"
