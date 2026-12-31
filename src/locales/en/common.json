@@ -328,7 +328,18 @@
       "guideHint": "Patient how-to help for screens and workflows"
     },
     "settingsTitle": "Assistant settings",
-    "analyzeAttached": "{{file}} ready — ask below"
+    "analyzeAttached": "{{file}} ready — ask below",
+    "pin": "Pin to page",
+    "unpin": "Unpin from page",
+    "copyAnswer": "Copy answer",
+    "copied": "Answer copied",
+    "copyFailed": "Could not copy the answer",
+    "exportImage": "Export answer as image",
+    "exportPdf": "Export answer as PDF",
+    "exportFailed": "Could not export",
+    "exportConversation": "Export conversation",
+    "exportConversationPdf": "Export conversation as PDF",
+    "exportConversationExcel": "Export conversation as Excel"
   },
   "loading": "Loading...",
   "toolbar": {

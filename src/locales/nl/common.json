@@ -329,7 +329,18 @@
       "guideHint": "Geduldige hulp bij schermen en workflows"
     },
     "settingsTitle": "Assistentinstellingen",
-    "analyzeAttached": "{{file}} klaar — stel hieronder uw vraag"
+    "analyzeAttached": "{{file}} klaar — stel hieronder uw vraag",
+    "pin": "Vastzetten op pagina",
+    "unpin": "Losmaken van pagina",
+    "copyAnswer": "Antwoord kopiëren",
+    "copied": "Antwoord gekopieerd",
+    "copyFailed": "Kon het antwoord niet kopiëren",
+    "exportImage": "Antwoord als afbeelding exporteren",
+    "exportPdf": "Antwoord als PDF exporteren",
+    "exportFailed": "Exporteren mislukt",
+    "exportConversation": "Gesprek exporteren",
+    "exportConversationPdf": "Gesprek als PDF exporteren",
+    "exportConversationExcel": "Gesprek als Excel exporteren"
   },
   "toolbar": {
     "skipFinalPrint": "Eindbon overslaan"

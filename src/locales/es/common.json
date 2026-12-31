@@ -329,7 +329,18 @@
       "guideHint": "Ayuda paciente para pantallas y flujos"
     },
     "settingsTitle": "Ajustes del asistente",
-    "analyzeAttached": "{{file}} listo — pregunte abajo"
+    "analyzeAttached": "{{file}} listo — pregunte abajo",
+    "pin": "Fijar en la página",
+    "unpin": "Soltar de la página",
+    "copyAnswer": "Copiar respuesta",
+    "copied": "Respuesta copiada",
+    "copyFailed": "No se pudo copiar la respuesta",
+    "exportImage": "Exportar respuesta como imagen",
+    "exportPdf": "Exportar respuesta como PDF",
+    "exportFailed": "No se pudo exportar",
+    "exportConversation": "Exportar conversación",
+    "exportConversationPdf": "Exportar conversación como PDF",
+    "exportConversationExcel": "Exportar conversación como Excel"
   },
   "toolbar": {
     "skipFinalPrint": "Omitir recibo final"

@@ -4,11 +4,13 @@ import {DEFAULT_ASSISTANT_PERSONA, ASSISTANT_PERSONA_IDS} from "@/lib/ai/assista
 export type AssistantPreferences = {
   personaId: AssistantPersonaId;
   deepResearch: boolean;
+  pinned: boolean;
 };
 
 const DEFAULTS: AssistantPreferences = {
   personaId: DEFAULT_ASSISTANT_PERSONA,
   deepResearch: false,
+  pinned: false,
 };
 
 const storageKey = (userId: string) => `posr.aiAssistant.prefs.${userId}`;
@@ -26,6 +28,7 @@ export function loadAssistantPreferences(userId: string | null | undefined): Ass
     return {
       personaId,
       deepResearch: Boolean(parsed.deepResearch),
+      pinned: Boolean(parsed.pinned),
     };
   } catch {
     return {...DEFAULTS};

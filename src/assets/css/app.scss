@@ -22,6 +22,8 @@ body {
   scroll-behavior: smooth;
   /* Bottom app toolbar height; 0 until a session mounts AppToolbar. */
   --app-toolbar-h: 0px;
+  /* Right-hand AI assistant dock; 0 until the widget is pinned open. */
+  --assistant-dock-w: 0px;
 
   /* Semantic theme tokens (RGB channels for Tailwind alpha support) */
   --canvas: 212 212 212; /* neutral-300 */
@@ -61,6 +63,18 @@ body {
 
 html[data-app-toolbar='1'] {
   --app-toolbar-h: 3.5rem;
+}
+
+html[data-assistant-dock='docked'] {
+  --assistant-dock-w: 480px;
+}
+
+html[data-assistant-dock='expanded'] {
+  --assistant-dock-w: 700px;
+}
+
+html[data-assistant-dock='full'] {
+  --assistant-dock-w: 100%;
 }
 ::selection {
   background-color: rgb(var(--primary));

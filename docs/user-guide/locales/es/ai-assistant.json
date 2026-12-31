@@ -8,7 +8,8 @@
       "steps": [
         "Inicie sesión on a screen where the assistant widget is allowed.",
         "Toque the assistant icon in the app toolbar.",
-        "The panel opens with chat history, examples, and settings."
+        "The panel opens with chat history, examples, and settings.",
+        "Use Fijar in the panel header to dock the assistant on the page. The dock is 480px wide, 700px when expanded, and fullscreen on smaller screens. Unpin to return to the floating panel."
       ],
       "image": "ai-assistant-panel.png",
       "caption": "AI assistant panel open from the toolbar.",
@@ -22,7 +23,8 @@
         "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
         "Wait for the answer; expand the panel for long responses.",
         "If a write proposal appears, review the preview and confirm or reject.",
-        "Use Settings in the panel to adjust persona or preferences when available."
+        "Use Settings in the panel to adjust persona or preferences when available.",
+        "Copie una respuesta, o expórtela como imagen o PDF. Use el menú de exportación del encabezado para guardar toda la conversación como PDF o Excel."
       ],
       "image": "ai-assistant-chat.png",
       "caption": "Assistant conversation with tool-backed answer.",

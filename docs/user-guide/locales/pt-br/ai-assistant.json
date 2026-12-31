@@ -8,7 +8,8 @@
       "steps": [
         "Entre on a screen where the assistant widget is allowed.",
         "Toque em the assistant icon in the app toolbar.",
-        "The panel opens with chat history, examples, and settings."
+        "The panel opens with chat history, examples, and settings.",
+        "Use Fixar no cabeçalho do painel para encaixar o assistente na página. O encaixe tem 480 px, 700 px quando expandido e tela cheia em telas menores. Desafixar volta ao painel flutuante."
       ],
       "image": "ai-assistant-panel.png",
       "caption": "AI assistant panel open from the toolbar.",
@@ -22,7 +23,8 @@
         "Enter a prompt (e.g. today’s sales, stock on hand, customer statement).",
         "Wait for the answer; expand the panel for long responses.",
         "If a write proposal appears, review the preview and confirm or reject.",
-        "Use Settings in the panel to adjust persona or preferences when available."
+        "Use Settings in the panel to adjust persona or preferences when available.",
+        "Copie uma resposta ou exporte-a como imagem ou PDF. Use o menu de exportação do cabeçalho para salvar a conversa inteira como PDF ou Excel."
       ],
       "image": "ai-assistant-chat.png",
       "caption": "Assistant conversation with tool-backed answer.",

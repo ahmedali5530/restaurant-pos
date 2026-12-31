@@ -329,7 +329,18 @@
       "guideHint": "مساعدة صبورة للشاشات ومسارات العمل"
     },
     "settingsTitle": "إعدادات المساعد",
-    "analyzeAttached": "{{file}} جاهز — اسأل أدناه"
+    "analyzeAttached": "{{file}} جاهز — اسأل أدناه",
+    "pin": "تثبيت في الصفحة",
+    "unpin": "إلغاء التثبيت من الصفحة",
+    "copyAnswer": "نسخ الإجابة",
+    "copied": "تم نسخ الإجابة",
+    "copyFailed": "تعذر نسخ الإجابة",
+    "exportImage": "تصدير الإجابة كصورة",
+    "exportPdf": "تصدير الإجابة كملف PDF",
+    "exportFailed": "تعذر التصدير",
+    "exportConversation": "تصدير المحادثة",
+    "exportConversationPdf": "تصدير المحادثة كملف PDF",
+    "exportConversationExcel": "تصدير المحادثة كملف Excel"
   },
   "toolbar": {
     "skipFinalPrint": "تخطي الإيصال النهائي"

@@ -40,6 +40,20 @@ import {
   saveAssistantPreferences,
 } from "@/lib/ai/assistant-preferences.ts";
 import {isAssistantWidgetPath} from "@/lib/ai/assistant-widget-visibility.ts";
+import {
+  applyAssistantDock,
+  assistantDockMode,
+  ASSISTANT_DOCK_FULLSCREEN_MAX_WIDTH,
+} from "@/lib/ai/assistant-dock.ts";
+import {
+  downloadConversationExcel,
+  exportAssistantElementAsPdf,
+} from "@/lib/ai/assistant-export.ts";
+import {AssistantAnswerActions} from "@/components/ai-assistant/assistant-answer-actions.tsx";
+import {DropdownItem} from "@/components/common/react-aria/dropdown.tsx";
+import {Button as AriaButton, Menu, MenuTrigger, Popover} from "react-aria-components";
+import {useMediaQuery} from "react-responsive";
+import {toast} from "sonner";
 import {buildAssistantContextHistory} from "@/lib/ai/assistant-conversation-context.ts";
 import {LOGIN} from "@/routes/posr.ts";
 import {AiQuotaError} from "@/lib/openai.service.ts";
@@ -61,7 +75,19 @@ import type {ImportDbLike} from "@/lib/data-import/types.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {WRITE_TOOL_PERMISSION_MODULES} from "@/lib/ai/tools/write-permissions.ts";
-import { ArrowsIn, ArrowsOut, DownloadSimple, File, Gear, Question, Robot, SpinnerGap, X } from "@phosphor-icons/react";
+import {
+  ArrowsIn,
+  ArrowsOut,
+  DownloadSimple,
+  Gear,
+  PushPin,
+  PushPinSlash,
+  Question,
+  QuestionIcon,
+  Robot,
+  SpinnerGap,
+  X
+} from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const EXPANDED_STORAGE_KEY = "ai-assistant-expanded";
@@ -106,7 +132,11 @@ export function AiAssistantWidget() {
 
   const [toolbarSlot, setToolbarSlot] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [prefsReady, setPrefsReady] = useState(false);
   const [expanded, setExpanded] = useState(loadExpandedPreference);
+  const [exporting, setExporting] = useState(false);
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [entries, setEntries] = useState<AssistantDisplayEntry[]>([]);
   const [history, setHistory] = useState<OpenAIChatMessage[]>([]);
@@ -130,6 +160,10 @@ export function AiAssistantWidget() {
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const answerNodesRef = useRef<Record<number, HTMLDivElement | null>>({});
+  const exportTriggerRef = useRef<HTMLButtonElement>(null);
+  const exportPopoverRef = useRef<HTMLDivElement>(null);
+  const isSmallScreen = useMediaQuery({maxWidth: ASSISTANT_DOCK_FULLSCREEN_MAX_WIDTH});
   const wasLoadingRef = useRef(false);
   const completionPulseTimerRef = useRef<number | null>(null);
 
@@ -146,12 +180,18 @@ export function AiAssistantWidget() {
       setEntries([]);
       setHistory([]);
       setHydrated(false);
+      setPinned(false);
+      setPrefsReady(false);
       return;
     }
 
+    setPrefsReady(false);
     const prefs = loadAssistantPreferences(userId);
     setPersonaId(prefs.personaId);
     setDeepResearch(prefs.deepResearch);
+    setPinned(prefs.pinned);
+    if (prefs.pinned) setOpen(true);
+    setPrefsReady(true);
 
     let cancelled = false;
     setHydrated(false);
@@ -174,9 +214,9 @@ export function AiAssistantWidget() {
   }, [userId]);
 
   useEffect(() => {
-    if (!userId) return;
-    saveAssistantPreferences(userId, {personaId, deepResearch});
-  }, [userId, personaId, deepResearch]);
+    if (!userId || !prefsReady) return;
+    saveAssistantPreferences(userId, {personaId, deepResearch, pinned});
+  }, [userId, prefsReady, personaId, deepResearch, pinned]);
 
   useEffect(() => {
     if (!userId || !hydrated) return;
@@ -191,8 +231,16 @@ export function AiAssistantWidget() {
   useEffect(() => {
     if (!visible) {
       setOpen(false);
+      return;
     }
-  }, [visible]);
+    if (pinned) setOpen(true);
+  }, [visible, pinned]);
+
+  useEffect(() => {
+    const mode = assistantDockMode(pinned, open && visible, expanded, isSmallScreen);
+    applyAssistantDock(mode);
+    return () => applyAssistantDock(null);
+  }, [pinned, open, visible, expanded, isSmallScreen]);
 
   useLayoutEffect(() => {
     if (!visible) {
@@ -223,6 +271,36 @@ export function AiAssistantWidget() {
   const toggleExpanded = useCallback(() => {
     setExpanded(prev => !prev);
   }, []);
+
+  const closePanel = useCallback(() => {
+    setOpen(false);
+    setPinned(false);
+  }, []);
+
+  const togglePinned = useCallback(() => {
+    setPinned(prev => {
+      const next = !prev;
+      if (next) setOpen(true);
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!open) setExportMenuOpen(false);
+  }, [open]);
+
+  useEffect(() => {
+    if (!exportMenuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (exportTriggerRef.current?.contains(target)) return;
+      if (exportPopoverRef.current?.contains(target)) return;
+      setExportMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => document.removeEventListener("pointerdown", onPointerDown, true);
+  }, [exportMenuOpen]);
 
   const scrollToLatest = useCallback((behavior: ScrollBehavior = "smooth") => {
     window.requestAnimationFrame(() => {
@@ -319,10 +397,10 @@ export function AiAssistantWidget() {
     const userImageUrls = analyzePreview?.imageUrls ?? [];
     const displayContent = analyzePreview
       ? t("common:aiAssistant.analyzeUserLabel", {
-          file: analyzePreview.fileName,
-          question: trimmed,
-          defaultValue: "[File: {{file}}]\n{{question}}",
-        })
+        file: analyzePreview.fileName,
+        question: trimmed,
+        defaultValue: "[File: {{file}}]\n{{question}}",
+      })
       : trimmed;
 
     // History stores text only — never persist large vision data URLs.
@@ -559,17 +637,55 @@ export function AiAssistantWidget() {
     || (pending?.proposal.hasBlockingErrors
       && pending.proposal.records.every(r => r.issues.some(i => i.severity === "error")));
 
+  const canExportConversation = hydrated && !loading && entries.length > 0 && !exporting;
+  const exportSlug = assistantName.toLowerCase().replace(/\s+/g, "-");
+
+  const handleExportConversationPdf = useCallback(async () => {
+    if (!canExportConversation) return;
+    setExporting(true);
+    try {
+      await exportAssistantElementAsPdf(
+        scrollContainerRef.current,
+        `${exportSlug}-conversation.pdf`,
+      );
+    } catch {
+      toast.error(t("common:aiAssistant.exportFailed"));
+    } finally {
+      setExporting(false);
+    }
+  }, [canExportConversation, exportSlug, t]);
+
+  const handleExportConversationExcel = useCallback(async () => {
+    if (!canExportConversation) return;
+    setExporting(true);
+    try {
+      await downloadConversationExcel(entries, `${exportSlug}-conversation.xlsx`);
+    } catch {
+      toast.error(t("common:aiAssistant.exportFailed"));
+    } finally {
+      setExporting(false);
+    }
+  }, [canExportConversation, entries, exportSlug, t]);
+
   if (!visible) {
     return null;
   }
 
   const openLabel = t("common:aiAssistant.open", {name: assistantName});
   const inToolbar = !!toolbarSlot;
+  const docked = pinned && open;
+  const dockFullscreen = docked && isSmallScreen;
 
   const triggerButton = (
     <button
       type="button"
-      onClick={() => setOpen(prev => !prev)}
+      onClick={() => {
+        if (open) {
+          closePanel();
+          return;
+        }
+        setOpen(true);
+      }}
       title={openLabel}
       aria-label={openLabel}
       aria-expanded={open}
@@ -582,11 +698,12 @@ export function AiAssistantWidget() {
         inToolbar && loading && "animate-pulse",
       )}
     >
-      <AppIcon icon={loading ? SpinnerGap : Robot} className={cn(inToolbar ? "text-sm text-muted" : undefined, (loading ? "animate-spin" : undefined))} />
+      <AppIcon icon={loading ? SpinnerGap : Robot}
+               className={cn(inToolbar ? "text-sm text-muted" : undefined, (loading ? "animate-spin" : undefined))}/>
       {/*{inToolbar && (*/}
       {/*  <span className="hidden sm:inline">*/}
-          {/*{t("common:aiAssistant.title", {name: assistantName})}*/}
-        {/*</span>*/}
+      {/*{t("common:aiAssistant.title", {name: assistantName})}*/}
+      {/*</span>*/}
       {/*)}*/}
     </button>
   );
@@ -594,32 +711,42 @@ export function AiAssistantWidget() {
   const panel = open ? (
     <div
       className={cn(
-        "z-40 flex flex-col rounded-lg border border-border bg-surface-elevated shadow-2xl transition-all duration-200",
-        inToolbar
-          ? "absolute bottom-full right-0 mb-2"
-          : "fixed bottom-[calc(1.25rem_+_var(--app-toolbar-h))] right-5",
-        expanded
-          ? "h-[min(42rem,85vh)] w-[min(56rem,92vw)]"
-          : "h-[32rem] w-96",
+        "z-40 flex flex-col border border-border bg-surface-elevated transition-all duration-200",
+        docked
+          ? cn(
+            "fixed top-0 z-40 h-[calc(100vh_-_var(--app-toolbar-h))] rounded-none border-y-0 shadow-none",
+            dockFullscreen
+              ? "inset-x-0 w-full border-x-0"
+              : "end-0 w-[var(--assistant-dock-w)] border-s",
+          )
+          : cn(
+            "rounded-lg shadow-2xl",
+            inToolbar
+              ? "absolute bottom-full right-0 mb-2"
+              : "fixed bottom-[calc(1.25rem_+_var(--app-toolbar-h))] right-5",
+            expanded
+              ? "h-[min(42rem,85vh)] w-[min(56rem,92vw)]"
+              : "h-[32rem] w-96",
+          ),
       )}
       data-testid="ai-assistant-panel"
+      data-assistant-docked={docked ? "true" : "false"}
     >
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <span className="min-w-0 truncate text-sm font-semibold">
           {t("common:aiAssistant.title", {name: assistantName})}
         </span>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() => setShowSettings(true)}
             aria-label={t("common:aiAssistant.settingsTitle", {defaultValue: "Assistant settings"})}
             title={t("common:aiAssistant.settingsTitle", {defaultValue: "Assistant settings"})}
             className={cn(
-              "text-muted hover:text-foreground",
-              (deepResearch || personaId !== "analyst") && "text-warning-600",
+              "text-muted hover:text-foreground"
             )}
           >
-            <Gear />
+            <Gear/>
           </button>
           <button
             type="button"
@@ -631,8 +758,56 @@ export function AiAssistantWidget() {
               showExamples && "text-warning-600",
             )}
           >
-            <Question />
+            <QuestionIcon/>
           </button>
+          <button
+            type="button"
+            onClick={togglePinned}
+            aria-pressed={pinned}
+            aria-label={pinned ? t("common:aiAssistant.unpin") : t("common:aiAssistant.pin")}
+            title={pinned ? t("common:aiAssistant.unpin") : t("common:aiAssistant.pin")}
+            data-testid="ai-assistant-pin"
+            className={cn(
+              "text-muted hover:text-foreground",
+              pinned && "text-warning-600",
+            )}
+          >
+            <AppIcon icon={pinned ? PushPinSlash : PushPin}/>
+          </button>
+          <MenuTrigger isOpen={exportMenuOpen} onOpenChange={setExportMenuOpen}>
+            <AriaButton
+              ref={exportTriggerRef}
+              aria-label={t("common:aiAssistant.exportConversation")}
+              data-testid="ai-assistant-export-conversation"
+              isDisabled={!canExportConversation}
+              className={cn(
+                "text-muted hover:text-foreground outline-none",
+                !canExportConversation && "cursor-not-allowed opacity-50",
+              )}
+            >
+              <DownloadSimple/>
+            </AriaButton>
+            <Popover
+              ref={exportPopoverRef}
+              isNonModal
+              className="overlay-popover z-[10000] bg-surface-elevated text-foreground p-1 shadow-xl rounded-lg border border-border"
+            >
+              <Menu aria-label={t("common:aiAssistant.exportConversation")}>
+                <DropdownItem
+                  onAction={() => void handleExportConversationPdf()}
+                  isDisabled={!canExportConversation}
+                >
+                  {t("common:aiAssistant.exportConversationPdf")}
+                </DropdownItem>
+                <DropdownItem
+                  onAction={() => void handleExportConversationExcel()}
+                  isDisabled={!canExportConversation}
+                >
+                  {t("common:aiAssistant.exportConversationExcel")}
+                </DropdownItem>
+              </Menu>
+            </Popover>
+          </MenuTrigger>
           <DeleteConfirm
             title={t("common:aiAssistant.clear")}
             message={t("common:aiAssistant.clearConfirm")}
@@ -654,10 +829,10 @@ export function AiAssistantWidget() {
             aria-label={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
             title={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
           >
-            <AppIcon icon={expanded ? ArrowsIn : ArrowsOut} />
+            <AppIcon icon={expanded ? ArrowsIn : ArrowsOut}/>
           </button>
-          <button type="button" onClick={() => setOpen(false)} aria-label={t("common:close")}>
-            <X />
+          <button type="button" onClick={closePanel} aria-label={t("common:close")}>
+            <X/>
           </button>
         </div>
       </div>
@@ -677,52 +852,60 @@ export function AiAssistantWidget() {
             && entry.role !== "user";
 
           return (
-          <div
-            key={i}
-            className={cn("text-sm", entry.role === "user" ? "text-right" : "text-left")}
-          >
             <div
-              className={cn(
-                "rounded-md px-2 py-1 transition-shadow duration-700",
-                entry.role === "user"
-                  ? "inline-block bg-neutral-900 text-warning rounded-br-none"
-                  : entry.role === "system"
-                    ? "inline-block border border-warning/40 bg-warning/10 text-foreground italic"
-                    : "block w-full max-w-full border border-border bg-surface text-foreground",
-                isLatestCompletion && "ring-2 ring-warning-400/70 shadow-md",
-              )}
+              key={i}
+              className={cn("text-sm", entry.role === "user" ? "text-right" : "text-left")}
             >
-              {entry.role === "user" ? (
-                entry.content
-              ) : entry.role === "system" ? (
-                entry.content
-              ) : (
-                <div className="space-y-2">
-                  <AiMarkdown compact>{entry.content}</AiMarkdown>
-                  {entry.cleanseDownload?.csv && (
-                    <div className="flex justify-end">
-                      <Button
-                        type="button"
-                        size="sm"
-                        flat
-                        icon={DownloadSimple}
-                        onClick={() =>
-                          downloadCleanseCsv(
-                            entry.cleanseDownload!.csv,
-                            entry.cleanseDownload!.fileName,
-                          )
-                        }
-                      >
-                        {t("common:aiAssistant.cleanseDownload", {
-                          defaultValue: "Download corrected CSV",
-                        })}
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              )}
+              <div
+                ref={el => {
+                  if (entry.role === "assistant") answerNodesRef.current[i] = el;
+                }}
+                className={cn(
+                  "rounded-md px-2 py-1 transition-shadow duration-700",
+                  entry.role === "user"
+                    ? "inline-block bg-primary text-surface-elevated rounded-br-none"
+                    : entry.role === "system"
+                      ? "inline-block border border-warning/40 bg-warning/10 text-foreground italic"
+                      : "block w-full max-w-full border border-border bg-surface text-foreground",
+                  isLatestCompletion && "ring-2 ring-warning-400/70 shadow-md",
+                )}
+              >
+                {entry.role === "user" ? (
+                  entry.content
+                ) : entry.role === "system" ? (
+                  entry.content
+                ) : (
+                  <div className="space-y-2">
+                    <AiMarkdown compact>{entry.content}</AiMarkdown>
+                    {entry.cleanseDownload?.csv && (
+                      <div className="flex justify-end" data-export-hide="">
+                        <Button
+                          type="button"
+                          size="sm"
+                          flat
+                          icon={DownloadSimple}
+                          onClick={() =>
+                            downloadCleanseCsv(
+                              entry.cleanseDownload!.csv,
+                              entry.cleanseDownload!.fileName,
+                            )
+                          }
+                        >
+                          {t("common:aiAssistant.cleanseDownload", {
+                            defaultValue: "Download corrected CSV",
+                          })}
+                        </Button>
+                      </div>
+                    )}
+                    <AssistantAnswerActions
+                      content={entry.content}
+                      filenameBase={`${exportSlug}-answer-${i + 1}`}
+                      getElement={() => answerNodesRef.current[i] ?? null}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
           );
         })}
 
@@ -732,7 +915,7 @@ export function AiAssistantWidget() {
             aria-live="polite"
             aria-busy="true"
           >
-            <SpinnerGap className={cn("text-warning", "animate-spin")} />
+            <SpinnerGap className={cn("text-warning", "animate-spin")}/>
             <span>{t("common:aiAssistant.working", {name: assistantName})}</span>
           </div>
         )}
@@ -742,7 +925,7 @@ export function AiAssistantWidget() {
             <div className="text-xs font-semibold text-foreground">
               {t("common:aiAssistant.reviewTitle")}
             </div>
-            <WriteProposalPreview proposal={pending.proposal} />
+            <WriteProposalPreview proposal={pending.proposal}/>
             {promptCheckNeeded && (
               <div className="rounded-md border border-border bg-surface p-2 text-xs">
                 <div className="mb-1 font-semibold text-foreground">
@@ -775,7 +958,7 @@ export function AiAssistantWidget() {
         )}
 
         {error && <div className="text-xs text-danger-600">{error}</div>}
-        <div ref={messagesEndRef} className="h-1 shrink-0" aria-hidden="true" />
+        <div ref={messagesEndRef} className="h-1 shrink-0" aria-hidden="true"/>
       </div>
 
       <AssistantCleansePanel
@@ -814,7 +997,7 @@ export function AiAssistantWidget() {
           onClick={handleSubmit}
           disabled={loading || !!pending || !prompt.trim()}
         >
-          {loading ? <SpinnerGap className="animate-spin" /> : t("common:send")}
+          {loading ? <SpinnerGap className="animate-spin"/> : t("common:send")}
         </Button>
       </div>
 
@@ -830,20 +1013,17 @@ export function AiAssistantWidget() {
     </div>
   ) : null;
 
-  if (toolbarSlot) {
-    return createPortal(
-      <>
-        {triggerButton}
-        {panel}
-      </>,
-      toolbarSlot,
-    );
-  }
+  const trigger = toolbarSlot ? createPortal(triggerButton, toolbarSlot) : triggerButton;
+  const floatingPanel = !docked && panel
+    ? (toolbarSlot ? createPortal(panel, toolbarSlot) : panel)
+    : null;
+  const dockedPanel = docked && panel ? createPortal(panel, document.body) : null;
 
   return (
     <>
-      {triggerButton}
-      {panel}
+      {trigger}
+      {floatingPanel}
+      {dockedPanel}
     </>
   );
 }
