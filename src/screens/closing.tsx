@@ -784,18 +784,18 @@ export const Closing = () => {
           </div>
 
           <div className="bg-surface-elevated rounded-lg shadow-md p-6 mb-8" data-testid="closing-terminal-cash-section">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold mb-4">{t("closing:sections.terminalCash")}</h2>
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
+              <h2 className="text-xl font-semibold">{t("closing:sections.terminalCash")}</h2>
               <Button onClick={addTerminal} variant="primary" size="lg" type="button" disabled={isReadOnly}>
                 <Plus className="mr-2" />
                 {t("closing:terminal.add")}
               </Button>
             </div>
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {terminalCash.map((terminal) => (
-                <div key={terminal.terminal_id} className="border rounded-lg p-4">
-                  <div className="flex justify-between items-center mb-4">
-                    <label className="text-lg font-semibold">{terminal.terminal_name}</label>
+                <div key={terminal.terminal_id} className="border rounded-lg p-4 min-w-0">
+                  <div className="flex justify-between items-center gap-3 mb-4">
+                    <label className="text-lg font-semibold min-w-0 break-words">{terminal.terminal_name}</label>
                     <IconTooltipButton
                       label={t('common:actions.remove')}
                       icon={Trash}
@@ -806,7 +806,7 @@ export const Closing = () => {
                     />
                   </div>
 
-                  <div className="flex gap-2 mb-4">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     <Button
                       type="button"
                       size="sm"

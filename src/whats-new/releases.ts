@@ -8,6 +8,15 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2026-12-31',
+    title: 'Wrapping toolbars',
+    items: [
+      'List and report toolbars wrap onto extra lines on small screens so search and action buttons stay reachable.',
+      'On small screens, Summary stacks the calendar above the daily sales report so the report stays visible.',
+      'Closing terminals, the Reports picker, Balance Sheet, Profit & Loss, and Cash Flow stack their panels on small screens so the content stays readable.',
+    ],
+  },
+  {
+    date: '2026-12-31',
     title: 'Compact mobile buttons',
     items: [
       'On mobile screens, buttons that include an icon hide the label and keep the icon so toolbars and action rows fit the smaller width.',

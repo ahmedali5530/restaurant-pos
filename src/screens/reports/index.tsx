@@ -261,8 +261,8 @@ export const Reports = () => {
   return (
     <>
       <DocumentTitle parts={[tNav('sidebar.reports')]} />
-      <div className="grid grid-cols-9 gap-5" data-testid="reports-page">
-        <div className="col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-9 gap-5" data-testid="reports-page">
+        <div className="lg:col-span-2">
           <div className="card" data-testid="reports-categories">
             <h2 className="text-xl font-semibold mb-5">{t('page.title')}</h2>
             <div>
@@ -289,7 +289,7 @@ export const Reports = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-2">
+        <div className="lg:col-span-2">
           <div className="card" data-testid="reports-subreports">
             <h2 className="text-xl font-semibold mb-5">{t('page.subReports')}</h2>
             <div>
@@ -319,7 +319,7 @@ export const Reports = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-5">
+        <div className="lg:col-span-5">
           <div className="card" data-testid="reports-filters">
             <h2 className="text-xl font-semibold mb-5">
               {selectedCategoryId && selectedReportKey ? (

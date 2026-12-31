@@ -90,14 +90,14 @@ export const ProfitLoss = () => {
 
   return (
     <>
-      <form className="grid grid-cols-5 gap-4 mb-4" onSubmit={loadProfitLoss}>
-        <div className="col-span-2">
+      <form className="grid grid-cols-1 sm:grid-cols-5 gap-4 mb-4" onSubmit={loadProfitLoss}>
+        <div className="sm:col-span-2">
           <DateTimePicker
             value={filters.date_from}
             onChange={(value) => setFilters((prev) => ({...prev, date_from: value}))}
           />
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <DateTimePicker
             value={filters.date_to}
             onChange={(value) => setFilters((prev) => ({...prev, date_to: value}))}
@@ -113,14 +113,14 @@ export const ProfitLoss = () => {
       {isLoading && <Loader lines={8} lineItems={4}/>}
 
       {!isLoading && (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="card p-0 overflow-hidden">
             <div className="border-b p-3 font-semibold text-success-700">{t('reports.income')}</div>
             <div className="p-3 space-y-2">
               {incomeRows.map((item, index) => (
-                <div key={`${item.account?.code || "income"}-${index}`} className="flex justify-between">
-                  <span>{item.account?.code} - {item.account?.name}</span>
-                  <span>{formatMoney(Number(item.total_credit || 0) - Number(item.total_debit || 0))}</span>
+                <div key={`${item.account?.code || "income"}-${index}`} className="flex justify-between gap-3">
+                  <span className="min-w-0 break-words">{item.account?.code} - {item.account?.name}</span>
+                  <span className="shrink-0 tabular-nums">{formatMoney(Number(item.total_credit || 0) - Number(item.total_debit || 0))}</span>
                 </div>
               ))}
               {incomeRows.length === 0 && <div className="text-muted">{t('reports.noIncome')}</div>}
@@ -135,9 +135,9 @@ export const ProfitLoss = () => {
             <div className="border-b p-3 font-semibold text-danger-700">{t('reports.expense')}</div>
             <div className="p-3 space-y-2">
               {expenseRows.map((item, index) => (
-                <div key={`${item.account?.code || "expense"}-${index}`} className="flex justify-between">
-                  <span>{item.account?.code} - {item.account?.name}</span>
-                  <span>{formatMoney(Number(item.total_debit || 0) - Number(item.total_credit || 0))}</span>
+                <div key={`${item.account?.code || "expense"}-${index}`} className="flex justify-between gap-3">
+                  <span className="min-w-0 break-words">{item.account?.code} - {item.account?.name}</span>
+                  <span className="shrink-0 tabular-nums">{formatMoney(Number(item.total_debit || 0) - Number(item.total_credit || 0))}</span>
                 </div>
               ))}
               {expenseRows.length === 0 && <div className="text-muted">{t('reports.noExpense')}</div>}
@@ -148,7 +148,7 @@ export const ProfitLoss = () => {
             </div>
           </div>
 
-          <div className="card col-span-2 bg-primary/10 border border-primary/40 font-semibold flex justify-between">
+          <div className="card md:col-span-2 bg-primary/10 border border-primary/40 font-semibold flex flex-wrap justify-between gap-2">
             <span>{t('reports.netProfitLoss')}</span>
             <span className={netProfit >= 0 ? "text-success-700" : "text-danger-700"}>
               {formatMoney(netProfit)}

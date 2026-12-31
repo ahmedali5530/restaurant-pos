@@ -200,7 +200,7 @@ export const AdminUsers = () => {
         });
       }}
     >
-      <TabList aria-label={t('users.manageTabs')} className="flex gap-3 p-3 bg-surface-elevated border-b border-border" data-testid="admin-users-tabs">
+      <TabList aria-label={t('users.manageTabs')} className="flex flex-wrap gap-3 p-3 bg-surface-elevated border-b border-border" data-testid="admin-users-tabs">
         <Tab id="admin.users" data-testid="admin-users-tab-users">{t('tabs.users')}</Tab>
         <Tab id="admin.roles" data-testid="admin-users-tab-roles">{t('tabs.roles')}</Tab>
         <Tab id="admin.shifts" data-testid="admin-users-tab-shifts">{t('tabs.shifts')}</Tab>

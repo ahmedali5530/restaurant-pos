@@ -135,8 +135,8 @@ export const ReportsLayout = ({
     <div className={cn("flex flex-col h-full", className)}>
       <DocumentTitle parts={[title, tNav('sidebar.reports')]} />
       {/* Action Buttons */}
-      <div className="flex items-center justify-between gap-3 p-4 bg-surface-elevated shadow-sm border-b print:hidden">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-surface-elevated shadow-sm border-b print:hidden">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
           <Button
             variant="primary"
             onClick={handlePrint}

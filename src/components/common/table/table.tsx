@@ -265,15 +265,15 @@ export const TableComponent: FC<TableComponentProps> = ({
 
   return (
     <>
-      <div className="my-5 flex justify-between">
-        <div className="inline-flex justify-start gap-3">
+      <div className="my-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex min-w-0 max-w-full flex-wrap items-center justify-start gap-3">
           {(customSearch || enableSearch !== false) && (
             <form
-              className="flex gap-3"
+              className="flex min-w-0 max-w-full flex-wrap items-center gap-3"
               onSubmit={handleSubmit(customSearch ? handleCustomSearch : handleMultiFieldSearch)}>
               <Controller
                 render={({ field }) => (
-                  <div className="relative md:w-72">
+                  <div className="relative min-w-[10rem] w-40 sm:w-56 md:w-72">
                     <Input
                       value={field.value}
                       onChange={field.onChange}
@@ -295,7 +295,7 @@ export const TableComponent: FC<TableComponentProps> = ({
                     <ReactSelect
                       onChange={field.onChange}
                       options={item.options}
-                      className="w-72"
+                      className="min-w-[10rem] w-40 sm:w-56 md:w-72"
                       value={field.value}
                     />
                   )}
@@ -317,8 +317,8 @@ export const TableComponent: FC<TableComponentProps> = ({
             </form>
           )}
         </div>
-        <div className="inline-flex justify-end">
-          <div className="flex gap-3">
+        <div className="inline-flex min-w-0 max-w-full flex-wrap items-center justify-end">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-3">
             {enableRefresh && (
               <button className="btn btn-primary w-12" onClick={fetchData}>
                 <ArrowClockwise />
