@@ -13,6 +13,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
   matchItems,
+  matchCategoryItems,
   sizeTokenOf,
   handleOrderMessage,
   kitchenStagesForDish,
@@ -71,16 +72,63 @@ const cola = {
   groups: [],
 };
 
-const catalog = [fajitaClassic, fajitaPizza, fajitaSicilian, cola, { id: 'menu_item:soup', name: 'Soup', price: 400, available: true, groups: [] }];
+const wings4 = {
+  id: 'menu_item:wings-4',
+  name: 'Chicken Wings 4PC',
+  price: 399,
+  available: true,
+  categories: [{ id: 'category:starter', name: 'Starter' }],
+  groups: [],
+};
+
+const wings6 = {
+  id: 'menu_item:wings-6',
+  name: 'Chicken Wings 6PC',
+  price: 499,
+  available: true,
+  categories: [{ id: 'category:starter', name: 'Starter' }],
+  groups: [{
+    id: 'menu_item_modifier_group:crust',
+    name: 'Size – Crust Pizza',
+    required_modifiers: 1,
+    modifiers: [
+      { id: 'modifier:wing-medium', name: 'Medium', price: 0, dishId: 'menu_item:wing-medium' },
+      { id: 'modifier:wing-large', name: 'Large', price: 0, dishId: 'menu_item:wing-large' },
+    ],
+  }],
+};
+
+const catalog = [fajitaClassic, fajitaPizza, fajitaSicilian, cola, wings4, wings6, { id: 'menu_item:soup', name: 'Soup', price: 400, available: true, groups: [] }];
+
+const deliveryArea = [{
+  type: 'Feature',
+  geometry: {
+    type: 'Polygon',
+    coordinates: [[[74.3, 31.5], [74.4, 31.5], [74.4, 31.6], [74.3, 31.6], [74.3, 31.5]]],
+  },
+}];
 
 function deps(state, extra = {}) {
+  if (!extra.keepChannel && !state.fulfillment) {
+    state.fulfillment = { orderType: extra.orderType || 'takeaway', ...(extra.fulfillment || {}) };
+  }
   return {
     loadConversationState: async () => state,
     saveConversationState: async (_id, next) => { Object.assign(state, next); },
     loadOrderCatalog: async () => catalog,
-    loadGuestProfile: async () => extra.profile || { name: 'Ayesha', favorites: ['Cola'], lastOrder: extra.lastOrder || null, address: extra.address || '' },
+    loadGuestProfile: async () => extra.profile || {
+      name: 'Ayesha',
+      favorites: ['Cola'],
+      lastOrder: extra.lastOrder || null,
+      address: extra.address || '',
+      lat: extra.lat,
+      lng: extra.lng,
+    },
     placeWhatsappOrder: extra.placeWhatsappOrder || (async () => ({ invoiceNumber: 42, order: { id: 'order:42' } })),
-    ensureCustomer: async () => 'customer:1',
+    ensureCustomer: extra.ensureCustomer || (async () => 'customer:1'),
+    loadMapAreas: extra.loadMapAreas || (async () => extra.areas || []),
+    reverseGeocode: extra.reverseGeocode || (async (lat, lng) => ({ lat, lng, address: extra.geoAddress || `${lat}, ${lng}` })),
+    geocodeAddress: extra.geocodeAddress || (async (address) => ({ lat: 31.52, lng: 74.35, address: extra.geoAddress || address })),
     ...extra.deps,
   };
 }
@@ -100,6 +148,126 @@ test('matches Chicken Fajita from a please request', () => {
 test('does not treat leftover extra cheese as a second dish', () => {
   const matches = matchItems('chicken fajita small extra cheese', [...catalog, { id: 'menu_item:cheese', name: 'Cheese', price: 0, available: true, groups: [] }]);
   assert.deepEqual(matches.map((item) => item.name), ['Chicken Fajita', 'Chicken Fajita']);
+});
+
+test('matches a spoken six-piece wing order to the 6PC dish', async () => {
+  const matches = matchItems('chicken wings 6pc', catalog);
+  assert.deepEqual(matches.map((item) => item.name), ['Chicken Wings 6PC']);
+  const state = { cart: [], pending: null };
+  const reply = await handleOrderMessage(
+    { body: 'Thank you. Can I have chicken wings six piece, please?', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state),
+  );
+  assert.equal(state.cart[0].name, 'Chicken Wings 6PC');
+  assert.match(reply.text, /Chicken Wings 6PC/);
+});
+
+test('does not treat a greeting plus a pizza request as a hello only', async () => {
+  const state = { cart: [], pending: null };
+  const reply = await handleOrderMessage(
+    { body: 'Hello, can you have a large pizza, please?', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state),
+  );
+  assert.notEqual(reply.kind, 'greeting');
+  assert.equal(reply.handled, true);
+  assert.match(reply.text, /Chicken Fajita|Which dish/);
+});
+
+test('asks Delivery or Takeaway after the greeting and keeps that choice at confirm', async () => {
+  const state = { cart: [], pending: null };
+  const hello = await handleOrderMessage(
+    { body: 'hello', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(hello.kind, 'greeting');
+  assert.match(hello.text, /Delivery or Takeaway/);
+  assert.equal(state.pending.kind, 'choose_channel');
+
+  const channel = await handleOrderMessage(
+    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(channel.kind, 'channel');
+  assert.equal(state.fulfillment.orderType, 'takeaway');
+
+  await handleOrderMessage(
+    { body: 'Soup', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  let placed = null;
+  const done = await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, {
+      keepChannel: true,
+      placeWhatsappOrder: async (payload) => {
+        placed = payload;
+        return { invoiceNumber: 81, order: { id: 'order:81' } };
+      },
+    }),
+  );
+  assert.equal(done.kind, 'confirm');
+  assert.match(done.text, /Soup/);
+  assert.match(done.text, /Total/);
+  assert.doesNotMatch(done.text, /CONFIRM|CANCEL/);
+  assert.equal(placed.orderTypeName.includes('take'), true);
+});
+
+test('asks for the channel before a dish and continues after Takeaway', async () => {
+  const state = { cart: [], pending: null };
+  const ask = await handleOrderMessage(
+    { body: 'chicken wings six piece, please', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(ask.kind, 'channel');
+  assert.match(ask.text, /Delivery or Takeaway/);
+  const added = await handleOrderMessage(
+    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(state.cart[0].name, 'Chicken Wings 6PC');
+  assert.match(added.text, /Chicken Wings 6PC/);
+});
+
+test('lets a guest pick the second pending dish by voice', async () => {
+  const state = {
+    cart: [],
+    pending: {
+      kind: 'choose_item',
+      quantity: 1,
+      options: [
+        { itemId: 'menu_item:wings-4', name: 'Chicken Wings 4PC', categories: wings4.categories },
+        { itemId: 'menu_item:wings-6', name: 'Chicken Wings 6PC', categories: wings6.categories },
+      ],
+    },
+  };
+  const reply = await handleOrderMessage(
+    { body: 'Second one.', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state),
+  );
+  assert.equal(state.cart[0].name, 'Chicken Wings 6PC');
+  assert.match(reply.text, /Chicken Wings 6PC/);
+  const spoken = {
+    cart: [],
+    pending: {
+      kind: 'choose_item',
+      quantity: 1,
+      options: [
+        { itemId: 'menu_item:wings-4', name: 'Chicken Wings 4PC', categories: wings4.categories },
+        { itemId: 'menu_item:wings-6', name: 'Chicken Wings 6PC', categories: wings6.categories },
+      ],
+    },
+  };
+  await handleOrderMessage(
+    { body: 'The one with six pieces.', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(spoken),
+  );
+  assert.equal(spoken.cart[0].name, 'Chicken Wings 6PC');
+});
+
+test('asks which pizza when the guest only names the category', () => {
+  const matches = matchCategoryItems('large pizza please', catalog);
+  assert.ok(matches.some((item) => item.name === 'Chicken Fajita'));
+  assert.equal(matches.some((item) => item.name === 'Cola'), false);
 });
 
 test('asks which fajita when the short name matches more than one dish', () => {
@@ -144,6 +312,37 @@ test('adds the chosen sized dish and offers an upsell', async () => {
   assert.match(reply.text, /Medium Size|Large Size|Cola/);
   assert.equal(state.cart.length, 1);
   assert.equal(state.cart[0].unitPrice, 599);
+});
+
+test('accepts a natural yes on an upsell offer', async () => {
+  const offer = {
+    cart: [{
+      itemId: 'menu_item:soup',
+      name: 'Soup',
+      quantity: 1,
+      unitPrice: 400,
+      sizeName: '',
+      modifiers: [],
+    }],
+    pending: {
+      kind: 'upsell',
+      offer: { kind: 'item', itemId: 'menu_item:cola', text: 'Add Cola for 150? Reply YES or NO.' },
+    },
+  };
+  for (const body of ['yes please add it', 'alright', 'all right']) {
+    const state = {
+      cart: offer.cart.map((line) => ({ ...line })),
+      pending: { ...offer.pending, offer: { ...offer.pending.offer } },
+    };
+    const reply = await handleOrderMessage(
+      { body, conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+      deps(state),
+    );
+    assert.equal(reply.kind, 'added', body);
+    assert.equal(state.cart.length, 2, body);
+    assert.equal(state.cart[1].name, 'Cola', body);
+    assert.equal(state.pending, null, body);
+  }
 });
 
 test('can change quantity and remove a cart line', async () => {
@@ -197,7 +396,7 @@ test('repeat asks before filling the cart from the last order', async () => {
   assert.match(filled.text, /Cart/);
 });
 
-test('confirm asks delivery or takeaway before placing', async () => {
+test('confirm reuses the saved takeaway channel and places the order', async () => {
   const state = {
     cart: [{
       itemId: 'menu_item:soup',
@@ -210,14 +409,8 @@ test('confirm asks delivery or takeaway before placing', async () => {
     pending: null,
   };
   let placed = null;
-  const ask = await handleOrderMessage(
-    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
-    deps(state),
-  );
-  assert.equal(ask.kind, 'checkout');
-  assert.match(ask.text, /Delivery or Takeaway/);
   const done = await handleOrderMessage(
-    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
     deps(state, {
       placeWhatsappOrder: async (payload) => {
         placed = payload;
@@ -227,10 +420,35 @@ test('confirm asks delivery or takeaway before placing', async () => {
   );
   assert.equal(done.kind, 'confirm');
   assert.match(done.text, /Order 77/);
+  assert.match(done.text, /Soup/);
+  assert.match(done.text, /Total/);
+  assert.doesNotMatch(done.text, /Reply CONFIRM|or CANCEL/);
   assert.match(done.text, /waiting for the restaurant to accept/);
   assert.equal(placed.orderTypeName.includes('take'), true);
   assert.equal(placed.autoAccept, false);
   assert.equal(state.cart.length, 0);
+});
+
+test('confirm still asks delivery or takeaway when the session never chose one', async () => {
+  const state = {
+    cart: [{
+      itemId: 'menu_item:soup',
+      name: 'Soup',
+      quantity: 1,
+      unitPrice: 400,
+      sizeName: '',
+      modifiers: [],
+    }],
+    pending: null,
+  };
+  const ask = await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(ask.kind, 'checkout');
+  assert.match(ask.text, /Delivery or Takeaway/);
+  assert.match(ask.text, /Soup/);
+  assert.doesNotMatch(ask.text, /Reply CONFIRM|or CANCEL/);
 });
 
 test('returning customer checkout auto-accepts the order', async () => {
@@ -254,12 +472,8 @@ test('returning customer checkout auto-accepts the order', async () => {
     }],
   };
   let placed = null;
-  await handleOrderMessage(
-    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
-    deps(state, { lastOrder }),
-  );
   const done = await handleOrderMessage(
-    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
     deps(state, {
       lastOrder,
       placeWhatsappOrder: async (payload) => {
@@ -286,12 +500,8 @@ test('confirm keeps the cart and asks to retry when placing fails', async () => 
     }],
     pending: null,
   };
-  await handleOrderMessage(
-    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
-    deps(state),
-  );
   const failed = await handleOrderMessage(
-    { body: 'Takeaway', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
     deps(state, {
       placeWhatsappOrder: async () => {
         throw new Error('order_item coerce');
@@ -300,8 +510,68 @@ test('confirm keeps the cart and asks to retry when placing fails', async () => 
   );
   assert.equal(failed.kind, 'confirm');
   assert.match(failed.text, /could not place/);
+  assert.match(failed.text, /Soup/);
+  assert.doesNotMatch(failed.text, /Reply CONFIRM|or CANCEL/);
   assert.equal(state.cart.length, 1);
   assert.equal(state.pending.kind, 'checkout_ready');
+});
+
+test('refuses a delivery pin outside saved map areas and offers takeaway', async () => {
+  const state = { cart: [], pending: { kind: 'choose_address' }, fulfillment: { orderType: 'delivery' } };
+  const reply = await handleOrderMessage(
+    {
+      body: '[location] 24.86, 67.00',
+      conversation: { id: 'whatsapp_conversation:c1' },
+      phone: '15551212',
+      location: { lat: 24.86, lng: 67.00 },
+    },
+    deps(state, { keepChannel: true, areas: deliveryArea, geoAddress: 'Karachi' }),
+  );
+  assert.equal(reply.kind, 'address');
+  assert.match(reply.text, /outside our delivery area/);
+  assert.match(reply.text, /Takeaway/);
+  assert.equal(state.fulfillment.address, undefined);
+});
+
+test('accepts a maps link inside the delivery area and stores the drop', async () => {
+  const state = { cart: [], pending: { kind: 'choose_address' }, fulfillment: { orderType: 'delivery' } };
+  const reply = await handleOrderMessage(
+    {
+      body: 'https://maps.google.com/?q=31.52,74.35',
+      conversation: { id: 'whatsapp_conversation:c1' },
+      phone: '15551212',
+    },
+    deps(state, { keepChannel: true, areas: deliveryArea, geoAddress: 'Gulberg, Lahore' }),
+  );
+  assert.equal(reply.kind, 'address');
+  assert.match(reply.text, /Gulberg, Lahore/);
+  assert.equal(state.fulfillment.lat, 31.52);
+  assert.equal(state.fulfillment.lng, 74.35);
+  let placed = null;
+  let customer = null;
+  await handleOrderMessage(
+    { body: 'Soup', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true, areas: deliveryArea }),
+  );
+  await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, {
+      keepChannel: true,
+      ensureCustomer: async (payload) => {
+        customer = payload;
+        return 'customer:1';
+      },
+      placeWhatsappOrder: async (payload) => {
+        placed = payload;
+        return { invoiceNumber: 90, order: { id: 'order:90' } };
+      },
+    }),
+  );
+  assert.equal(placed.lat, 31.52);
+  assert.equal(placed.lng, 74.35);
+  assert.equal(placed.address, 'Gulberg, Lahore');
+  assert.equal(customer.lat, 31.52);
+  assert.equal(customer.lng, 74.35);
 });
 
 test('builds kitchen stages from a dish workflow', () => {

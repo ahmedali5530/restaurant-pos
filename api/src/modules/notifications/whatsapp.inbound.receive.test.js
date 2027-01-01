@@ -124,6 +124,35 @@ test('stores a new inbound text and marks it ready for auto-reply', async () => 
   assert.equal(result.phone, '15551212');
 });
 
+test('stores a WhatsApp location pin as a readable body and keeps the coords', async () => {
+  let recordedBody = '';
+  let replyLocation = null;
+  const result = await receiveInboundText(
+    { provider: 'web', from: '15551212', body: '', id: 'wamid.loc', latitude: 31.52, longitude: 74.35, locationAddress: 'Gulberg' },
+    {
+      getChannelTransportConfig: async () => configured('web'),
+      findMessageByProviderId: async () => null,
+      recordInboundMessage: async (input) => {
+        recordedBody = input.body;
+        return {
+          duplicate: false,
+          conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+          message: { id: 'whatsapp_message:m2', body: input.body, direction: 'in' },
+        };
+      },
+      maybeAutoReply: async (stored) => {
+        replyLocation = stored.location;
+        return { replied: false };
+      },
+    },
+  );
+  assert.equal(result.stored, true);
+  assert.equal(recordedBody, '[location] 31.52, 74.35 — Gulberg');
+  assert.equal(result.body, recordedBody);
+  assert.equal(replyLocation.lat, 31.52);
+  assert.equal(replyLocation.lng, 74.35);
+});
+
 test('ignores a webhook for a provider that is not currently active', async () => {
   const result = await receiveInboundText(
     { provider: 'meta', from: '15551212', body: 'MENU', id: 'wamid.1' },

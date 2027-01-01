@@ -26,12 +26,23 @@ const {
   recordOutboundMessage,
   getConversation,
 } = require('./whatsapp.inbound.store');
-const { ORDER_HINT, handleOrderMessage, greetingFor, loadGuestProfile, loadConversationState } = require('./whatsapp.inbound.order');
+const {
+  ORDER_HINT,
+  handleOrderMessage,
+  greetingFor,
+  loadGuestProfile,
+  loadConversationState,
+  loadOrderCatalog,
+  matchItems,
+  commandOfOrder,
+} = require('./whatsapp.inbound.order');
 const { handleLoyaltyMessage, loyaltyCommandOf, isReservePending } = require('./whatsapp.inbound.loyalty');
 const { loadWhatsappCatalog, formatMenuLine } = require('./whatsapp.catalog');
 const { recommendIntentOf, loadBestsellerReply } = require('./whatsapp.bestsellers');
 const { VOICE_FAIL_REPLY, synthesizeSpeech } = require('./whatsapp.voice');
 const { sendWhatsappVoice } = require('./channel.sender');
+const { rewriteSpokenOrder } = require('./whatsapp.speech');
+const { interpretVoiceOrder } = require('./whatsapp.voice.interpret');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
@@ -84,6 +95,78 @@ function capWhatsappText(value, limit = WHATSAPP_TEXT_LIMIT) {
 
 function stripVoicePrefix(body) {
   return String(body || '').replace(/^\[voice\]\s*/i, '').trim();
+}
+
+function catalogItemsOf(catalog) {
+  if (Array.isArray(catalog)) return catalog;
+  if (catalog && Array.isArray(catalog.items)) return catalog.items;
+  return [];
+}
+
+function sharesDishWord(body, item) {
+  const query = String(body || '')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((token) => token.length >= 4 && token !== 'piece' && token !== 'pieces');
+  const name = String(item && item.name || '')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((token) => token.length >= 4);
+  return query.some((token) => name.includes(token));
+}
+
+function needsKashifRewrite(body, { items = [], pending = null } = {}) {
+  const command = commandOf(body);
+  if (command) return false;
+  if (recommendIntentOf(body)) return false;
+  if (loyaltyCommandOf(body)) return false;
+  if (commandOfOrder(body)) return false;
+  const token = String(body || '').trim();
+  if (pending && pending.kind === 'choose_item' && /^\d+$/.test(token)) return false;
+  if (pending && pending.kind === 'choose_extra' && /^\d+$/.test(token)) return false;
+  if (pending && (pending.kind === 'upsell' || pending.kind === 'repeat') && /^(yes|no)$/i.test(token)) return false;
+  const matches = matchItems(body, items);
+  if (matches.length === 1 && sharesDishWord(body, matches[0])) return false;
+  if (pending && pending.kind === 'choose_size' && matches.length === 0) {
+    return !/size|small|medium|large|family|party/i.test(token);
+  }
+  return true;
+}
+
+async function prepareVoiceBody(result, { pending, deps, usingMocks }) {
+  let body = rewriteSpokenOrder(result.body, pending);
+  if (!result.fromVoice || result.voiceFailed) return body;
+  const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+  let items = [];
+  if (loadCatalog) {
+    try {
+      items = catalogItemsOf(await loadCatalog(deps.db));
+    } catch {
+      items = [];
+    }
+  }
+  if (!needsKashifRewrite(body, { items, pending })) return body;
+  const interpret = deps.interpretVoiceOrder || (usingMocks ? null : interpretVoiceOrder);
+  if (!interpret) return body;
+  try {
+    const rewritten = rewriteSpokenOrder(await interpret({ transcript: result.body, pending, items }, deps) || body, pending);
+    if (!rewritten) return body;
+    if (
+      commandOf(rewritten)
+      || recommendIntentOf(rewritten)
+      || loyaltyCommandOf(rewritten)
+      || commandOfOrder(rewritten)
+      || matchItems(rewritten, items).length
+      || /^\d+$/.test(rewritten)
+      || /^(yes|no|delivery|takeaway)$/i.test(rewritten)
+    ) {
+      return rewritten;
+    }
+    return body;
+  } catch (err) {
+    logger.warn('notifications.whatsapp.autoreply', 'Voice interpret failed', { error: err.message });
+    return body;
+  }
 }
 
 function commandOf(body) {
@@ -324,6 +407,19 @@ async function maybeAutoReply(result = {}, deps = {}) {
     profile = { name: conversation.customer_name || '' };
   }
 
+  const loadState = deps.loadConversationState || (usingMocks ? async () => ({ pending: null }) : loadConversationState);
+  const conversationState = conversationId
+    ? await loadState(conversationId, deps.db).catch(() => ({ pending: null }))
+    : { pending: null };
+  result = {
+    ...result,
+    body: await prepareVoiceBody(result, {
+      pending: conversationState && conversationState.pending,
+      deps,
+      usingMocks,
+    }),
+  };
+
   let catalogText = '';
   if (commandOf(result.body) === 'menu') {
     const loadCatalog = deps.loadLiveCatalog || loadLiveCatalog;
@@ -346,10 +442,6 @@ async function maybeAutoReply(result = {}, deps = {}) {
     const bestsellers = await loadBestsellers(deps.db, deps);
     chosen = { kind: 'bestsellers', text: capWhatsappText(bestsellers.text) };
   }
-  const loadState = deps.loadConversationState || (usingMocks ? async () => ({ pending: null }) : loadConversationState);
-  const conversationState = conversationId
-    ? await loadState(conversationId, deps.db).catch(() => ({ pending: null }))
-    : { pending: null };
   const reservePending = isReservePending(conversationState && conversationState.pending);
   const loyaltyCommand = loyaltyCommandOf(result.body);
   const shouldHandleLoyalty = loyaltyCommand === 'points'
@@ -367,8 +459,17 @@ async function maybeAutoReply(result = {}, deps = {}) {
       chosen = { kind: handled.kind, text: capWhatsappText(handled.text) };
     }
   }
+  const fulfillment = conversationState && conversationState.fulfillment;
+  const pendingKind = conversationState && conversationState.pending && conversationState.pending.kind;
+  const needsChannel = !(fulfillment && fulfillment.orderType);
+  const channelPending = pendingKind === 'choose_channel' || pendingKind === 'choose_address';
+  const locationInbound = Boolean(result.location) || /^\[location\]/i.test(String(result.body || ''));
   const shouldHandleOrder = !result.voiceFailed && !shouldHandleLoyalty && (
-    chosen.kind === 'help' || chosen.kind === 'greeting' || inboundCommand === 'repeat'
+    chosen.kind === 'help'
+    || chosen.kind === 'greeting'
+    || inboundCommand === 'repeat'
+    || locationInbound
+    || ((needsChannel || channelPending) && (chosen.kind === 'menu' || inboundCommand === 'menu'))
   );
   if (shouldHandleOrder) {
     const order = deps.handleOrderMessage || handleOrderMessage;
@@ -377,6 +478,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
       conversation: result.conversation,
       phone,
       config,
+      location: result.location || null,
     }, { ...deps, profile });
     if (handled && handled.handled) {
       const prefix = firstMessage && handled.kind !== 'greeting' ? `${greetingReply(config, profile)}\n\n` : '';

@@ -14,6 +14,9 @@ export const RELEASES: ReleaseNotes[] = [
       'WhatsApp MENU uses the delivery menu when one is set, including price overrides, short descriptions, and allergens.',
       'Guests can ask for best sellers or recommendations. WhatsApp replies from recent paid-order counts, or featured dishes when there is no sales history.',
       'WhatsApp voice notes are transcribed with TinyASR and then follow the same text ordering flow. Replies always go out as text, and as a voice note when a local TTS engine is available.',
+      'Spoken orders such as “chicken wings six piece” or “second one” now match the menu. When a voice note is still unclear, Kashif rewrites it onto a live dish name if AI is enabled.',
+      'WhatsApp asks Delivery or Takeaway right after the greeting. Delivery needs an address, a location pin, or a Maps link, and only starts when the drop is inside Delivery → Areas. After CONFIRM, later replies show the cart and total only.',
+      'WhatsApp upsell replies such as “yes please add it” or “alright” now count as YES.',
     ],
   },
   {

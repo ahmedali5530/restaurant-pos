@@ -16,6 +16,36 @@ const {
   extractTwilioInbound,
 } = require('./whatsapp.webhook.controller');
 
+test('extracts a Meta location pin with coordinates', () => {
+  const messages = extractMetaInboundMessages({
+    object: 'whatsapp_business_account',
+    entry: [{
+      changes: [{
+        value: {
+          metadata: { display_phone_number: '15550000' },
+          contacts: [{ wa_id: '15551212', profile: { name: 'Alex' } }],
+          messages: [{
+            from: '15551212',
+            id: 'wamid.loc',
+            type: 'location',
+            location: { latitude: 31.52, longitude: 74.35, name: 'Home', address: 'Gulberg' },
+          }],
+        },
+      }],
+    }],
+  });
+  assert.deepEqual(messages, [{
+    from: '15551212',
+    body: '',
+    id: 'wamid.loc',
+    latitude: 31.52,
+    longitude: 74.35,
+    locationName: 'Home',
+    locationAddress: 'Gulberg',
+    customerName: 'Alex',
+  }]);
+});
+
 test('extracts Meta text and audio messages and ignores statuses, echoes, and images', () => {
   const messages = extractMetaInboundMessages({
     object: 'whatsapp_business_account',
@@ -48,6 +78,33 @@ test('extracts Meta text and audio messages and ignores statuses, echoes, and im
     mimeType: 'audio/ogg; codecs=opus',
     customerName: 'Alex',
   }]);
+});
+
+test('extracts a Twilio location pin', () => {
+  assert.deepEqual(
+    extractTwilioInbound({
+      From: 'whatsapp:+15551212',
+      To: 'whatsapp:+15550000',
+      Body: '',
+      Latitude: '31.52',
+      Longitude: '74.35',
+      Address: 'Gulberg',
+      Label: 'Home',
+      MessageSid: 'SMLOC',
+      SmsStatus: 'received',
+      ProfileName: 'Alex',
+    }, 'whatsapp:+15550000'),
+    {
+      from: 'whatsapp:+15551212',
+      body: '',
+      id: 'SMLOC',
+      customerName: 'Alex',
+      latitude: 31.52,
+      longitude: 74.35,
+      locationName: 'Home',
+      locationAddress: 'Gulberg',
+    },
+  );
 });
 
 test('extracts a Twilio inbound text and ignores status callbacks and echoes', () => {

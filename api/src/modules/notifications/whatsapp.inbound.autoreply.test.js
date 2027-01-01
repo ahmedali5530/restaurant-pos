@@ -259,6 +259,53 @@ test('answers best-seller questions from paid-order ranking', async () => {
   assert.match(sends[0].body, /Best sellers/);
 });
 
+test('uses Kashif to rewrite a garbled voice dish onto the menu', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  let ordered = '';
+  const reply = await maybeAutoReply(
+    {
+      stored: true,
+      fromVoice: true,
+      phone: '15551212',
+      body: '[voice] She convinced six piece.',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: '[voice] She convinced six piece.' },
+    },
+    {
+      config: enabledConfig(),
+      rateLimiter: limiter,
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: '[voice] She convinced six piece.' },
+      ],
+      loadConversationState: async () => ({ pending: null, cart: [] }),
+      loadOrderCatalog: async () => ({
+        items: [
+          { id: 'menu_item:wings-4', name: 'Chicken Wings 4PC', available: true, groups: [] },
+          { id: 'menu_item:wings-6', name: 'Chicken Wings 6PC', available: true, groups: [] },
+          { id: 'menu_item:garlic-6', name: 'Garlic Bread -6PC', available: true, groups: [] },
+        ],
+      }),
+      interpretVoiceOrder: async () => 'Chicken Wings 6PC',
+      handleOrderMessage: async ({ body }) => {
+        ordered = body;
+        return { handled: true, kind: 'added', text: 'Added 1 x Chicken Wings 6PC' };
+      },
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.out.voice' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+      synthesizeSpeech: async () => null,
+    },
+  );
+  assert.equal(reply.replied, true);
+  assert.equal(ordered, 'Chicken Wings 6PC');
+  assert.match(sends[0].body, /Chicken Wings 6PC/);
+});
+
 test('sends through sendWhatsapp and records the outbound reply', async () => {
   const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
   const sends = [];

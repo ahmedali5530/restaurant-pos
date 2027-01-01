@@ -13,6 +13,8 @@ const { normalizeWhatsappPhone, recordRawId } = require('./whatsapp.inbound.stor
 const { registerOrderProgressTarget } = require('./order.progress.store');
 const { allocateOrderNumbers } = require('./order.numbers');
 const { loadWhatsappCatalog } = require('./whatsapp.catalog');
+const { rewriteSpokenOrder } = require('./whatsapp.speech');
+const { resolveDeliveryDrop, checkDeliveryDrop, extractUrls } = require('./whatsapp.delivery-geo');
 
 const ORDER_HINT = 'Reply with a dish and size, for example small Chicken Fajita. Reply CART to review, REMOVE 1 to drop a line, REPEAT for your last order, CONFIRM to place it, or CANCEL to clear it.';
 const SIZE_WORDS = [
@@ -30,9 +32,9 @@ const SIZE_WORDS = [
   'party',
   'xl',
 ];
-const FILLER = /\b(please|pls|plz|thanks|thank you|order|add|want|would like|can i have|get me|i want)\b/gi;
+const FILLER = /\b(please|pls|plz|thanks|thank you|order|add|want|would like|can i have|can you have|could i have|could you|get me|i want|i would like|give me)\b/gi;
 const STOP = new Set(['a', 'an', 'the', 'with', 'and', 'for', 'of', 'to', 'my', 'me']);
-const YES = new Set(['yes', 'y', 'yeah', 'yep', 'ok', 'okay', 'sure', 'add', '1']);
+const YES = new Set(['yes', 'y', 'yeah', 'yep', 'yup', 'ok', 'okay', 'sure', 'alright', 'allright', 'add', '1']);
 const NO = new Set(['no', 'n', 'nope', 'skip', 'nah', '0']);
 const HELLO = /^(hi|hello|hey|salam|aoa|assalam|good morning|good evening|good afternoon)\b/;
 
@@ -79,8 +81,24 @@ function normalizeText(value) {
     .trim();
 }
 
+function expandToken(token) {
+  const pieces = [token];
+  const packed = String(token || '').match(/^(\d+)(pc|pcs|piece|pieces)$/);
+  if (packed) pieces.push(packed[1], 'pc');
+  return pieces;
+}
+
 function tokensOf(text) {
-  return normalizeText(text).split(' ').filter((token) => token && !STOP.has(token) && token.length > 1);
+  const tokens = [];
+  for (const raw of normalizeText(text).split(' ')) {
+    const token = String(raw || '').replace(/^-+|-+$/g, '');
+    if (!token || STOP.has(token)) continue;
+    if (token.length <= 1 && !/^\d+$/.test(token)) continue;
+    for (const piece of expandToken(token === 'pieces' || token === 'piece' || token === 'pcs' ? 'pc' : token)) {
+      if (!tokens.includes(piece)) tokens.push(piece);
+    }
+  }
+  return tokens;
 }
 
 function formatMoney(value) {
@@ -143,12 +161,50 @@ function lineLabel(line) {
   return bits.length ? `${line.name} (${bits.join(', ')})` : line.name;
 }
 
-function formatCart(cart = []) {
+function formatCart(cart = [], { commands = true } = {}) {
   if (!cart.length) return 'Your cart is empty. Reply with a dish name to add an item.';
   const lines = cart.map((line, index) => (
     `${index + 1}. ${line.quantity} x ${lineLabel(line)} — ${formatMoney(lineTotal(line))}`
   ));
-  return `Cart\n${lines.join('\n')}\nTotal — ${formatMoney(cartTotal(cart))}\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.`;
+  const summary = `Cart\n${lines.join('\n')}\nTotal — ${formatMoney(cartTotal(cart))}`;
+  return commands
+    ? `${summary}\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.`
+    : summary;
+}
+
+const CHANNEL_PROMPT = 'Is this Delivery or Takeaway?';
+const ADDRESS_PROMPT = 'Send the delivery address, share your WhatsApp location, or paste a Google or Apple Maps link.';
+
+function channelOf(text) {
+  const token = normalizeText(text);
+  if (/\bdeliver/.test(token)) return 'delivery';
+  if (/\b(takeaway|take away|pickup|pick up)\b/.test(token)) return 'takeaway';
+  return '';
+}
+
+function fulfillmentOf(state = {}) {
+  return state.fulfillment && typeof state.fulfillment === 'object' ? { ...state.fulfillment } : {};
+}
+
+function isDropMessage(text, location) {
+  if (location && Number.isFinite(Number(location.lat ?? location.latitude)) && Number.isFinite(Number(location.lng ?? location.longitude))) {
+    return true;
+  }
+  const value = String(text || '');
+  if (/\[location\]/i.test(value)) return true;
+  return extractUrls(value).some((url) => /maps|goo\.gl|g\.co|apple\.com/i.test(url));
+}
+
+function looksLikeOrderIntent(body, items, command, location) {
+  if (isDropMessage(body, location)) return true;
+  if (['cart', 'confirm', 'repeat', 'modify', 'order'].includes(command)) return true;
+  if (normalizeText(body) === 'menu') return true;
+  return matchItems(body, items).length > 0 || matchCategoryItems(body, items).length > 0;
+}
+
+function canReplayDeferred(text) {
+  if (!text || isDropMessage(text)) return false;
+  return normalizeText(text) !== 'menu';
 }
 
 function isActiveItem(item) {
@@ -210,21 +266,58 @@ function matchItems(text, items = []) {
   return matches;
 }
 
-function groupsOf(item) {
-  return Array.isArray(item && item.groups) ? item.groups : [];
+function categoryHaystack(item) {
+  return (Array.isArray(item && item.categories) ? item.categories : [])
+    .map((category) => normalizeText(category && category.name).replace(/[^\p{L}\p{N}\s]+/gu, ' '))
+    .filter(Boolean)
+    .join(' ');
 }
 
-function isSizeLikeGroup(group) {
+function matchCategoryItems(text, items = []) {
+  const haystack = stripSizes(text);
+  if (!haystack || haystack.length < 3) return [];
+  const queryTokens = tokensOf(haystack).filter((token) => token.length >= 4 && !/^\d+$/.test(token) && token !== 'pc');
+  if (!queryTokens.length) return [];
+  const sizeToken = sizeTokenOf(text);
+  const matched = [];
+  for (const item of items) {
+    if (!isActiveItem(item)) continue;
+    const cats = categoryHaystack(item);
+    if (!cats) continue;
+    const hit = queryTokens.some((token) => cats.includes(token) || cats.split(' ').some((word) => word.startsWith(token) || token.startsWith(word)));
+    if (!hit) continue;
+    if (sizeToken && sizeOptions(item).length && !findSize(item, sizeToken)) continue;
+    matched.push(item);
+  }
+  return matched;
+}
+
+function misattachedPizzaSizeGroup(group, item) {
+  const name = String(group && group.name || '');
+  return /size/i.test(name) && /pizza/i.test(name) && item && !itemLooksLikePizza(item);
+}
+
+function groupsOf(item) {
+  return (Array.isArray(item && item.groups) ? item.groups : [])
+    .filter((group) => !misattachedPizzaSizeGroup(group, item));
+}
+
+function itemLooksLikePizza(item) {
+  return /pizza/i.test(`${item && item.name || ''} ${categoryName(item)}`);
+}
+
+function isSizeLikeGroup(group, item) {
+  if (misattachedPizzaSizeGroup(group, item)) return false;
   if (isSizeGroup(group && group.name)) return true;
   return (group.modifiers || []).some((mod) => sizeTokenOf(mod.name));
 }
 
 function sizeGroups(item) {
-  return groupsOf(item).filter(isSizeLikeGroup);
+  return groupsOf(item).filter((group) => isSizeLikeGroup(group, item));
 }
 
 function extraGroups(item) {
-  return groupsOf(item).filter((group) => !isSizeLikeGroup(group));
+  return groupsOf(item).filter((group) => !isSizeLikeGroup(group, item));
 }
 
 function sizeOptions(item) {
@@ -370,24 +463,26 @@ async function loadConversationState(conversationId, db) {
   if (!raw) return { cart: [], pending: null, last_order: null };
   const client = await resolveDb(db);
   const rows = rowsOf(await client.query(
-    `SELECT cart, pending, last_order, customer, customer_name FROM whatsapp_conversation WHERE id = type::record('whatsapp_conversation', $raw) LIMIT 1 FETCH customer, last_order`,
+    `SELECT cart, pending, fulfillment, last_order, customer, customer_name FROM whatsapp_conversation WHERE id = type::record('whatsapp_conversation', $raw) LIMIT 1 FETCH customer, last_order`,
     { raw },
   ));
   const row = rows[0] || {};
   return {
     cart: Array.isArray(row.cart) ? row.cart : [],
     pending: row.pending && typeof row.pending === 'object' ? row.pending : null,
+    fulfillment: row.fulfillment && typeof row.fulfillment === 'object' ? row.fulfillment : {},
     last_order: row.last_order || null,
     customer: row.customer || null,
     customer_name: row.customer_name || null,
   };
 }
 
-async function saveConversationState(conversationId, { cart, pending, last_order }, db) {
+async function saveConversationState(conversationId, { cart, pending, last_order, fulfillment }, db) {
   const raw = recordRawId(conversationId);
   if (!raw) return;
   const client = await resolveDb(db);
   const data = { cart: cart || [], pending: pending || null };
+  if (fulfillment !== undefined) data.fulfillment = fulfillment || {};
   if (last_order) data.last_order = last_order;
   await client.query(
     `UPDATE type::record('whatsapp_conversation', $raw) MERGE $data`,
@@ -599,13 +694,15 @@ async function loadGuestProfile({ conversation, phone }, db) {
     : null;
   if (customerId && (!customer || !customer.name)) {
     const rows = rowsOf(await client.query(
-      `SELECT id, name, phone, address, points FROM customer WHERE id = type::record('customer', $raw) LIMIT 1`,
+      `SELECT id, name, phone, address, lat, lng, points FROM customer WHERE id = type::record('customer', $raw) LIMIT 1`,
       { raw: recordRaw(customerId) },
     ));
     customer = rows[0] || customer;
   }
   const name = String((customer && customer.name) || (conversation && conversation.customer_name) || '').trim();
   const address = String((customer && customer.address) || '').trim();
+  const lat = Number(customer && customer.lat);
+  const lng = Number(customer && customer.lng);
   const points = Number(customer && customer.points);
   let lastOrder = null;
   const lastOrderId = conversation && conversation.last_order
@@ -644,6 +741,8 @@ async function loadGuestProfile({ conversation, phone }, db) {
   return {
     name,
     address,
+    lat: Number.isFinite(lat) ? lat : null,
+    lng: Number.isFinite(lng) ? lng : null,
     points: Number.isFinite(points) ? points : 0,
     customerId: customerId || (customer && recordKey(customer.id)) || '',
     lastOrder,
@@ -701,16 +800,21 @@ function greetingFor(profile = {}, config = {}) {
   const points = profile.points > 0 ? ` You have ${formatMoney(profile.points)} points.` : '';
   const last = formatLastOrder(profile.lastOrder);
   const repeat = last ? `\nLast time you ordered ${last}. Reply REPEAT to order the same again.` : '';
-  return `${hello}${points}${repeat}\n\nReply MENU, HOURS, HELP, or a dish name to start.`;
+  return `${hello}${points}${repeat}\n\n${CHANNEL_PROMPT}\nReply MENU, HOURS, HELP, or a dish name after you choose.`;
 }
 
-async function ensureCustomer({ profile, name, address, phone }, db) {
+async function ensureCustomer({ profile, name, address, lat, lng, phone }, db) {
   const client = await resolveDb(db);
+  const coords = {};
+  if (Number.isFinite(Number(lat))) coords.lat = Number(lat);
+  if (Number.isFinite(Number(lng))) coords.lng = Number(lng);
   if (profile.customerId) {
-    if (address && address !== profile.address) {
+    const patch = { ...coords };
+    if (address && address !== profile.address) patch.address = address;
+    if (Object.keys(patch).length) {
       await client.query(
-        `UPDATE type::record('customer', $raw) MERGE { address: $address }`,
-        { raw: recordRaw(profile.customerId), address },
+        `UPDATE type::record('customer', $raw) MERGE $patch`,
+        { raw: recordRaw(profile.customerId), patch },
       );
     }
     return profile.customerId;
@@ -722,6 +826,7 @@ async function ensureCustomer({ profile, name, address, phone }, db) {
         name: name || 'WhatsApp customer',
         phone: normalizeWhatsappPhone(phone),
         address: address || undefined,
+        ...coords,
         created_at: new Date(),
       },
     },
@@ -733,7 +838,7 @@ async function nextInvoiceNumber(client) {
   return allocateOrderNumbers(client);
 }
 
-async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, customerName, autoAccept, conversationId }, db) {
+async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, lat, lng, customerName, autoAccept, conversationId }, db) {
   const client = await resolveDb(db);
   const types = rowsOf(await client.query(`SELECT id, name FROM order_type`));
   const wanted = String(orderTypeName || '');
@@ -849,7 +954,13 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
     }
   }
   const delivery = /delivery/i.test(orderType.name)
-    ? { address: address || '', name: customerName || '', phone: normalizeWhatsappPhone(phone) }
+    ? {
+      address: address || '',
+      name: customerName || '',
+      phone: normalizeWhatsappPhone(phone),
+      ...(Number.isFinite(Number(lat)) ? { lat: Number(lat) } : {}),
+      ...(Number.isFinite(Number(lng)) ? { lng: Number(lng) } : {}),
+    }
     : undefined;
   const order = rowsOf(await client.query(
     `CREATE order SET
@@ -932,8 +1043,17 @@ function parseModify(body, cart) {
 
 function yesNo(body) {
   const token = normalizeText(body);
-  if (YES.has(token)) return 'yes';
+  if (YES.has(token) || token === 'all right' || token === 'of course' || token === 'go ahead') return 'yes';
   if (NO.has(token)) return 'no';
+  if (/^(yes|y|yeah|yep|yup|ok|okay|sure|alright|allright|all right|of course|go ahead)\b/.test(token)) return 'yes';
+  if (/^(no|n|nope|nah|skip)\b/.test(token)) return 'no';
+  const raw = String(body || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s']+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (/^(please |pls |plz )?(add|include)( it| that| this| one)?$/.test(raw)) return 'yes';
+  if (/^(please |pls |plz )?(don'?t|do not)( add)?( it| that| this)?$/.test(raw)) return 'no';
   return '';
 }
 
@@ -967,7 +1087,7 @@ async function finishAdd({ item, quantity, sizeMatch, extras, comments, cart, pe
   };
 }
 
-async function handleOrderMessage({ body, conversation, phone, config }, deps = {}) {
+async function handleOrderMessage({ body, conversation, phone, config, location }, deps = {}) {
   const conversationId = conversation && conversation.id;
   const loadState = deps.loadConversationState || loadConversationState;
   const saveState = deps.saveConversationState || saveConversationState;
@@ -977,24 +1097,187 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
   const state = conversationId ? await loadState(conversationId, deps.db) : { cart: [], pending: null };
   let cart = [...(state.cart || [])];
   let pending = state.pending;
+  let fulfillment = fulfillmentOf(state);
   const profile = deps.profile || await loadProfile({
     conversation: { ...(conversation || {}), last_order: state.last_order, customer: state.customer || (conversation && conversation.customer), customer_name: state.customer_name || (conversation && conversation.customer_name) },
     phone,
   }, deps.db).catch(() => ({ name: conversation && conversation.customer_name, lastOrder: null, favorites: [] }));
   const catalog = await loadCatalog(deps.db);
   const items = catalogItems(catalog);
-  body = String(body || '').replace(/^\[voice\]\s*/i, '').trim();
-  const command = commandOfOrder(body);
-  const token = normalizeText(body);
+  body = rewriteSpokenOrder(String(body || '').replace(/^\[voice\]\s*/i, '').trim(), pending);
+  let command = commandOfOrder(body);
+  let token = normalizeText(body);
+  const geoDeps = { ...deps, db: deps.db };
 
   const persist = async (nextCart = cart, nextPending = pending, lastOrder) => {
     cart = nextCart;
     pending = nextPending;
-    if (conversationId) await saveState(conversationId, { cart, pending, last_order: lastOrder }, deps.db);
+    if (conversationId) await saveState(conversationId, { cart, pending, last_order: lastOrder, fulfillment }, deps.db);
   };
 
+  const checkoutOpen = () => pending && String(pending.kind || '').startsWith('checkout');
+  const cartReply = (nextCart = cart) => formatCart(nextCart, { commands: !checkoutOpen() });
+
+  const askChannel = async (deferred = '') => {
+    pending = { kind: 'choose_channel', deferred: deferred || '' };
+    await persist(cart, pending);
+    return { handled: true, kind: 'channel', text: CHANNEL_PROMPT };
+  };
+
+  const readyText = () => (
+    fulfillment.orderType === 'delivery'
+      ? `Delivery to ${fulfillment.address}. Reply with a dish name to start.`
+      : 'Takeaway it is. Reply with a dish name to start.'
+  );
+
+  const acceptAddress = async (rawText, pin) => {
+    const drop = await checkDeliveryDrop(await resolveDeliveryDrop({
+      text: rawText,
+      location: pin,
+    }, geoDeps), geoDeps);
+    if (!drop || drop.error === 'need_address') {
+      return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
+    }
+    if (drop.error === 'need_pin' || drop.error === 'geocode_failed') {
+      const mapsLink = extractUrls(rawText).length > 0;
+      return {
+        handled: true,
+        kind: 'address',
+        text: mapsLink
+          ? 'I could not read a drop from that Maps link. Share your WhatsApp location pin, or paste a Maps link that opens the place.'
+          : 'I could not place that address on the map. Share your WhatsApp location or paste a Google or Apple Maps link.',
+      };
+    }
+    if (drop.areasChecked && !drop.inArea) {
+      pending = { kind: 'choose_address' };
+      await persist(cart, pending);
+      return {
+        handled: true,
+        kind: 'address',
+        text: 'That address is outside our delivery area. Reply Takeaway, or send another address, location, or Maps link.',
+      };
+    }
+    fulfillment = {
+      ...fulfillment,
+      orderType: 'delivery',
+      address: drop.address,
+      lat: drop.lat,
+      lng: drop.lng,
+    };
+    const deferred = pending && pending.deferred;
+    pending = null;
+    await persist(cart, pending);
+    return {
+      handled: true,
+      kind: 'address',
+      text: readyText(),
+      deferred: canReplayDeferred(deferred) ? deferred : '',
+    };
+  };
+
+  const savedPin = () => (
+    Number.isFinite(Number(profile.lat)) && Number.isFinite(Number(profile.lng))
+      ? { lat: Number(profile.lat), lng: Number(profile.lng), address: profile.address }
+      : null
+  );
+
   if (HELLO.test(token) && !pending) {
-    return { handled: true, kind: 'greeting', text: greetingFor(profile, config) };
+    const rest = token.replace(HELLO, '').trim();
+    if (!rest) {
+      pending = { kind: 'choose_channel' };
+      fulfillment = {};
+      await persist(cart, pending);
+      return { handled: true, kind: 'greeting', text: greetingFor(profile, config) };
+    }
+  }
+
+  if (pending && pending.kind === 'choose_channel') {
+    const type = channelOf(body);
+    if (!type) {
+      return { handled: true, kind: 'channel', text: CHANNEL_PROMPT };
+    }
+    const deferred = pending.deferred || '';
+    if (type === 'takeaway') {
+      fulfillment = { orderType: 'takeaway' };
+      pending = null;
+      await persist(cart, pending);
+      if (canReplayDeferred(deferred)) {
+        body = deferred;
+        command = commandOfOrder(body);
+        token = normalizeText(body);
+      } else return { handled: true, kind: 'channel', text: readyText() };
+    } else {
+      fulfillment = { orderType: 'delivery' };
+      pending = { kind: 'choose_address', deferred };
+      await persist(cart, pending);
+      if (deferred && isDropMessage(deferred)) {
+        const accepted = await acceptAddress(deferred, location);
+        if (accepted.deferred && fulfillment.address) {
+          body = accepted.deferred;
+          command = commandOfOrder(body);
+          token = normalizeText(body);
+        } else return accepted;
+      } else if (profile.address) {
+        return { handled: true, kind: 'address', text: `Deliver to ${profile.address}? Reply YES or send a new address, location, or Maps link.` };
+      } else {
+        return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
+      }
+    }
+  } else if (!fulfillment.orderType && !String(pending && pending.kind || '').startsWith('checkout') && command !== 'cancel') {
+    const type = channelOf(body);
+    if (type === 'takeaway') {
+      fulfillment = { orderType: 'takeaway' };
+      await persist(cart, pending);
+      return { handled: true, kind: 'channel', text: readyText() };
+    }
+    if (type === 'delivery') {
+      fulfillment = { orderType: 'delivery' };
+      pending = { kind: 'choose_address' };
+      await persist(cart, pending);
+      if (isDropMessage(body, location)) {
+        const accepted = await acceptAddress(body, location);
+        return accepted;
+      }
+      if (profile.address) {
+        return { handled: true, kind: 'address', text: `Deliver to ${profile.address}? Reply YES or send a new address, location, or Maps link.` };
+      }
+      return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
+    }
+    if (command !== 'confirm' && looksLikeOrderIntent(body, items, command, location)) {
+      return askChannel(body);
+    }
+  }
+
+  if (pending && pending.kind === 'choose_address') {
+    if (channelOf(body) === 'takeaway') {
+      const deferred = pending.deferred || '';
+      fulfillment = { orderType: 'takeaway' };
+      pending = null;
+      await persist(cart, pending);
+      if (canReplayDeferred(deferred)) {
+        body = deferred;
+        command = commandOfOrder(body);
+        token = normalizeText(body);
+      } else {
+        return { handled: true, kind: 'channel', text: readyText() };
+      }
+    } else if (yesNo(body) === 'yes' && profile.address) {
+      const accepted = await acceptAddress(profile.address, savedPin());
+      if (accepted.deferred) {
+        body = accepted.deferred;
+        command = commandOfOrder(body);
+        token = normalizeText(body);
+      } else return accepted;
+    } else if (yesNo(body) === 'no') {
+      return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
+    } else {
+      const accepted = await acceptAddress(body, location);
+      if (accepted.deferred && fulfillment.address) {
+        body = accepted.deferred;
+        command = commandOfOrder(body);
+        token = normalizeText(body);
+      } else return accepted;
+    }
   }
 
   if (pending && pending.kind === 'upsell') {
@@ -1003,18 +1286,18 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
       cart = applyUpsell(cart, pending.offer, items);
       pending = null;
       await persist(cart, pending);
-      return { handled: true, kind: 'added', text: formatCart(cart) };
+      return { handled: true, kind: 'added', text: cartReply() };
     }
     if (answer === 'no' || command === 'cart' || command === 'confirm' || command === 'cancel') {
       pending = null;
       await persist(cart, pending);
-      if (command === 'cart') return { handled: true, kind: 'cart', text: formatCart(cart) };
+      if (command === 'cart') return { handled: true, kind: 'cart', text: cartReply() };
       if (command === 'cancel') {
         await persist([], null);
         return { handled: true, kind: 'cancel', text: 'Cart cleared. Reply with a dish name to start again.' };
       }
       if (command !== 'confirm') {
-        return { handled: true, kind: 'upsell_skip', text: `No problem.\n${formatCart(cart)}` };
+        return { handled: true, kind: 'upsell_skip', text: `No problem.\n${cartReply()}` };
       }
     } else if (!matchItems(body, items).length) {
       return { handled: true, kind: 'upsell', text: pending.offer.text };
@@ -1024,7 +1307,7 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
   }
 
   if (command === 'cart') {
-    return { handled: true, kind: 'cart', text: formatCart(cart) };
+    return { handled: true, kind: 'cart', text: cartReply() };
   }
   if (command === 'cancel') {
     if (pending && String(pending.kind || '').startsWith('reserve_')) {
@@ -1063,7 +1346,7 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
     return {
       handled: true,
       kind: offer ? 'upsell' : 'added',
-      text: offer ? `${formatCart(cart)}\n\n${offer.text}` : formatCart(cart),
+      text: offer ? `${cartReply()}\n\n${offer.text}` : cartReply(),
     };
   }
 
@@ -1071,36 +1354,52 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
   if (modify) {
     if (!cart.length) return { handled: true, kind: 'modify', text: 'Your cart is empty. Reply with a dish name to add an item.' };
     if (modify.index < 0 || modify.index >= cart.length) {
-      return { handled: true, kind: 'modify', text: `I could not find that line.\n${formatCart(cart)}` };
+      return { handled: true, kind: 'modify', text: `I could not find that line.\n${cartReply()}` };
     }
     if (modify.action === 'remove') {
       const removed = cart[modify.index];
       cart = cart.filter((_, index) => index !== modify.index);
       await persist(cart, null);
-      return { handled: true, kind: 'modify', text: `Removed ${removed.name}.\n${formatCart(cart)}` };
+      return { handled: true, kind: 'modify', text: `Removed ${removed.name}.\n${cartReply()}` };
     }
     if (modify.action === 'qty') {
       cart = cart.map((line, index) => (index === modify.index ? { ...line, quantity: modify.quantity } : line));
       await persist(cart, null);
-      return { handled: true, kind: 'modify', text: formatCart(cart) };
+      return { handled: true, kind: 'modify', text: cartReply() };
     }
     if (modify.action === 'size') {
       const line = cart[modify.index];
       const item = items.find((row) => recordKey(row.id) === line.itemId);
       const sizeMatch = item ? findSize(item, modify.sizeToken) : null;
       if (!item || !sizeMatch) {
-        return { handled: true, kind: 'modify', text: item ? sizePrompt(item) : formatCart(cart) };
+        return { handled: true, kind: 'modify', text: item ? sizePrompt(item) : cartReply() };
       }
       const extras = (line.modifiers || []).filter((modifier) => modifier.name !== line.sizeName);
       cart = cart.map((row, index) => (index === modify.index ? buildLine(item, line.quantity, sizeMatch, extras, line.comments) : row));
       await persist(cart, null);
-      return { handled: true, kind: 'modify', text: formatCart(cart) };
+      return { handled: true, kind: 'modify', text: cartReply() };
     }
   }
 
   if (pending && pending.kind === 'choose_item') {
     const index = Number(token) - 1;
-    const chosen = pending.options && pending.options[index];
+    let chosen = pending.options && pending.options[index];
+    if (!chosen) {
+      const optionItems = (pending.options || []).map((option) => (
+        items.find((row) => recordKey(row.id) === option.itemId) || option
+      ));
+      const named = matchItems(body, optionItems);
+      const namedOption = named.length === 1
+        ? named[0]
+        : (matchItems(body, pending.options || []).length === 1 ? matchItems(body, pending.options || [])[0] : null);
+      if (namedOption) {
+        chosen = (pending.options || []).find((option) => (
+          recordKey(option.itemId) === recordKey(namedOption.id)
+          || recordRaw(option.itemId) === recordRaw(namedOption.id)
+          || normalizeText(option.name) === normalizeText(namedOption.name)
+        )) || namedOption;
+      }
+    }
     if (!chosen) {
       return { handled: true, kind: 'choose_item', text: choosePrompt(pending.options || []) };
     }
@@ -1193,60 +1492,80 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
     if (!cart.length) {
       return { handled: true, kind: 'confirm', text: 'Your cart is empty. Reply with a dish name to add an item.' };
     }
+    if (!fulfillment.orderType) {
+      pending = {
+        kind: 'checkout_type',
+        name: profile.name || '',
+        autoAccept: Boolean(profile.lastOrder),
+      };
+      await persist(cart, pending);
+      const who = profile.name ? `${profile.name}, ` : '';
+      return {
+        handled: true,
+        kind: 'checkout',
+        text: `${who}${CHANNEL_PROMPT}\n${formatCart(cart, { commands: false })}`,
+      };
+    }
     pending = {
-      kind: 'checkout_type',
+      kind: fulfillment.orderType === 'delivery' && !fulfillment.address ? 'checkout_address' : (profile.name ? 'checkout_ready' : 'checkout_name'),
       name: profile.name || '',
-      address: profile.address || '',
+      address: fulfillment.address || profile.address || '',
+      lat: fulfillment.lat,
+      lng: fulfillment.lng,
+      orderType: fulfillment.orderType,
       autoAccept: Boolean(profile.lastOrder),
     };
     await persist(cart, pending);
-    const who = profile.name ? `${profile.name}, ` : '';
-    return {
-      handled: true,
-      kind: 'checkout',
-      text: `${who}is this Delivery or Takeaway?\n${formatCart(cart)}`,
-    };
+    if (pending.kind === 'checkout_address') {
+      return { handled: true, kind: 'checkout', text: `${ADDRESS_PROMPT}\n${formatCart(cart, { commands: false })}` };
+    }
+    if (pending.kind === 'checkout_name') {
+      return { handled: true, kind: 'checkout', text: `What name should we put on the order?\n${formatCart(cart, { commands: false })}` };
+    }
+    return null;
   };
 
   if (command === 'confirm' && !(pending && String(pending.kind || '').startsWith('checkout'))) {
-    return startCheckout();
+    const started = await startCheckout();
+    if (started) return started;
   }
 
   if (pending && pending.kind === 'checkout_type') {
-    const type = /deliver/.test(token) ? 'delivery' : (/takeaway|take away|pickup|pick up/.test(token) ? 'takeaway' : '');
+    const type = channelOf(body);
     if (!type) {
-      return { handled: true, kind: 'checkout', text: 'Please reply Delivery or Takeaway.' };
+      return { handled: true, kind: 'checkout', text: `Please reply Delivery or Takeaway.\n${formatCart(cart, { commands: false })}` };
     }
-    pending = { ...pending, kind: type === 'delivery' ? 'checkout_address' : 'checkout_name', orderType: type };
+    fulfillment = { ...fulfillment, orderType: type };
+    pending = { ...pending, kind: type === 'delivery' ? 'checkout_address' : (pending.name ? 'checkout_ready' : 'checkout_name'), orderType: type };
     if (type === 'delivery') {
       await persist(cart, pending);
-      if (pending.address) {
-        return { handled: true, kind: 'checkout', text: `Deliver to ${pending.address}? Reply YES or send a new address.` };
+      if (fulfillment.address || pending.address) {
+        return { handled: true, kind: 'checkout', text: `Deliver to ${fulfillment.address || pending.address}? Reply YES or send a new address, location, or Maps link.` };
       }
-      return { handled: true, kind: 'checkout', text: 'What delivery address should we use?' };
+      return { handled: true, kind: 'checkout', text: ADDRESS_PROMPT };
     }
-    if (pending.name) {
-      pending = { ...pending, kind: 'checkout_ready' };
-    } else {
+    if (pending.kind === 'checkout_name') {
       await persist(cart, pending);
       return { handled: true, kind: 'checkout', text: 'What name should we put on the order?' };
     }
   }
 
   if (pending && pending.kind === 'checkout_address') {
-    if (yesNo(body) === 'yes' && pending.address) {
-      // keep saved address
+    if (yesNo(body) === 'yes' && (pending.address || fulfillment.address || profile.address)) {
+      const accepted = await acceptAddress(pending.address || fulfillment.address || profile.address, savedPin());
+      if (!fulfillment.address) return accepted;
+      pending = { ...pending, address: fulfillment.address, lat: fulfillment.lat, lng: fulfillment.lng };
     } else if (yesNo(body) === 'no') {
-      return { handled: true, kind: 'checkout', text: 'What delivery address should we use?' };
-    } else if (String(body || '').trim().length >= 6) {
-      pending = { ...pending, address: String(body).trim() };
-    } else if (!pending.address) {
-      return { handled: true, kind: 'checkout', text: 'Please send the delivery address.' };
+      return { handled: true, kind: 'checkout', text: ADDRESS_PROMPT };
+    } else {
+      const accepted = await acceptAddress(body, location);
+      if (!fulfillment.address) return accepted;
+      pending = { ...pending, address: fulfillment.address, lat: fulfillment.lat, lng: fulfillment.lng };
     }
     pending = { ...pending, kind: pending.name ? 'checkout_ready' : 'checkout_name' };
     if (pending.kind === 'checkout_name') {
       await persist(cart, pending);
-      return { handled: true, kind: 'checkout', text: 'What name should we put on the order?' };
+      return { handled: true, kind: 'checkout', text: `What name should we put on the order?\n${formatCart(cart, { commands: false })}` };
     }
   }
 
@@ -1265,15 +1584,19 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
       customerId = await (deps.ensureCustomer || ensureCustomer)({
         profile,
         name: pending.name,
-        address: pending.address,
+        address: pending.address || fulfillment.address,
+        lat: pending.lat || fulfillment.lat,
+        lng: pending.lng || fulfillment.lng,
         phone,
       }, deps.db);
       placed = await placeOrder({
         phone,
         cart,
         customerId,
-        orderTypeName: pending.orderType === 'delivery' ? 'delivery' : 'take away|takeaway|pickup',
-        address: pending.address,
+        orderTypeName: (pending.orderType || fulfillment.orderType) === 'delivery' ? 'delivery' : 'take away|takeaway|pickup',
+        address: pending.address || fulfillment.address,
+        lat: pending.lat || fulfillment.lat,
+        lng: pending.lng || fulfillment.lng,
         customerName: pending.name,
         autoAccept: Boolean(pending.autoAccept || profile.lastOrder),
         conversationId,
@@ -1283,12 +1606,13 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
       return {
         handled: true,
         kind: 'confirm',
-        text: 'I could not place that order just now. Reply CONFIRM to try again, or CANCEL to clear the cart.',
+        text: `I could not place that order just now. Please try again.\n${formatCart(cart, { commands: false })}`,
       };
     }
-    const summary = formatCart(cart);
+    const summary = formatCart(cart, { commands: false });
     const checkoutName = pending.name;
     const accepted = Boolean(pending.autoAccept || profile.lastOrder);
+    fulfillment = {};
     await persist([], null, placed.order && placed.order.id);
     if (conversationId && customerId && !deps.ensureCustomer) {
       try {
@@ -1306,19 +1630,29 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
       handled: true,
       kind: 'confirm',
       text: accepted
-        ? `${thanks}Order ${placed.invoiceNumber} is in the kitchen.\n${summary.replace('\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', '')}\nWe will message you when it is ready. Reply REPEAT next time to order the same again.`
-        : `${thanks}Order ${placed.invoiceNumber} is waiting for the restaurant to accept it.\n${summary.replace('\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', '')}\nWe will message you when it is accepted. Reply REPEAT next time to order the same again.`,
+        ? `${thanks}Order ${placed.invoiceNumber} is in the kitchen.\n${summary}\nWe will message you when it is ready. Reply REPEAT next time to order the same again.`
+        : `${thanks}Order ${placed.invoiceNumber} is waiting for the restaurant to accept it.\n${summary}\nWe will message you when it is accepted. Reply REPEAT next time to order the same again.`,
     };
   }
 
+  if (isDropMessage(body, location)) {
+    if (fulfillment.orderType === 'delivery') {
+      pending = { kind: 'choose_address', deferred: pending && pending.deferred };
+      await persist(cart, pending);
+      return acceptAddress(body, location);
+    }
+    return { handled: true, kind: 'channel', text: fulfillment.orderType ? readyText() : CHANNEL_PROMPT };
+  }
+
   const matches = matchItems(body, items);
-  if (!matches.length) return { handled: false };
+  const chosenMatches = matches.length ? matches : matchCategoryItems(body, items);
+  if (!chosenMatches.length) return { handled: false };
 
   const quantity = quantityOf(body);
   const sizeToken = sizeTokenOf(body);
-  let chosen = matches;
+  let chosen = chosenMatches;
   if (sizeToken) {
-    const withSize = matches.filter((item) => findSize(item, sizeToken));
+    const withSize = chosenMatches.filter((item) => findSize(item, sizeToken));
     if (withSize.length) chosen = withSize;
   }
   const extrasGuess = chosen.length === 1 ? selectedExtras(chosen[0], body, '') : { extras: [], comments: '' };
@@ -1377,6 +1711,7 @@ module.exports = {
   quantityOf,
   sizeTokenOf,
   matchItems,
+  matchCategoryItems,
   findSize,
   formatCart,
   commandOfOrder,

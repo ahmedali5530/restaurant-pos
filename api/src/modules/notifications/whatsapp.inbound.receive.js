@@ -19,6 +19,30 @@ const { prepareInboundVoice } = require('./whatsapp.voice');
 
 const INBOUND_PROVIDERS = new Set(['web', 'meta', 'twilio']);
 
+function inboundLocation(input = {}) {
+  const source = input.location && typeof input.location === 'object' ? input.location : input;
+  const lat = Number(source.latitude ?? source.lat);
+  const lng = Number(source.longitude ?? source.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  const name = String(input.locationName || source.name || '').trim();
+  const address = String(input.locationAddress || source.address || '').trim();
+  return {
+    lat,
+    lng,
+    latitude: lat,
+    longitude: lng,
+    ...(name ? { name } : {}),
+    ...(address ? { address } : {}),
+  };
+}
+
+function locationBody(location) {
+  const extra = location.address || location.name;
+  return extra
+    ? `[location] ${location.lat}, ${location.lng} — ${extra}`
+    : `[location] ${location.lat}, ${location.lng}`;
+}
+
 function skipped(reason, extra = {}) {
   return { skipped: true, stored: false, duplicate: reason === 'duplicate', reason, ...extra };
 }
@@ -50,6 +74,7 @@ async function receiveInboundText(input = {}, deps = {}) {
   let body = String(input.body ?? '').trim();
   let fromVoice = false;
   let voiceFailed = false;
+  const location = inboundLocation(input);
   const hasAudio = Boolean(input.audioBase64 || input.mediaId || input.mediaUrl);
   if (body === '[voice]' && !hasAudio) {
     fromVoice = true;
@@ -66,6 +91,9 @@ async function receiveInboundText(input = {}, deps = {}) {
     }
   }
   if (/^\[voice\]/i.test(body)) fromVoice = true;
+  if (!body && location) {
+    body = locationBody(location);
+  }
   if (!body) {
     return skipped('empty_body');
   }
@@ -102,6 +130,7 @@ async function receiveInboundText(input = {}, deps = {}) {
     body,
     fromVoice,
     voiceFailed,
+    location,
   };
 
   const reply = deps.maybeAutoReply

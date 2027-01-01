@@ -55,6 +55,29 @@ test('ignores fromMe, groups, status, and empty bodies', () => {
   assert.equal(inboundPayloadFromMessage({ fromMe: false, from: '15551212@c.us', body: '   ', id: { id: '1' } }), null);
 });
 
+test('forwards a WhatsApp location pin with coordinates', () => {
+  assert.deepEqual(
+    inboundPayloadFromMessage({
+      fromMe: false,
+      from: '15551212@c.us',
+      body: '',
+      type: 'location',
+      location: { latitude: 31.52, longitude: 74.35, name: 'Home', address: 'Gulberg' },
+      id: { _serialized: 'false_15551212@c.us_LOC' },
+    }),
+    {
+      from: '15551212',
+      body: '',
+      id: 'false_15551212@c.us_LOC',
+      chatId: '15551212@c.us',
+      latitude: 31.52,
+      longitude: 74.35,
+      locationName: 'Home',
+      locationAddress: 'Gulberg',
+    },
+  );
+});
+
 test('accepts a WhatsApp voice note with an empty body', () => {
   assert.deepEqual(
     inboundPayloadFromMessage({
@@ -97,6 +120,22 @@ test('posts inbound text to the API with the sidecar API key', async () => {
       from: '15551212',
       body: 'MENU',
       id: 'msg-1',
+    });
+    const locationCalls = [];
+    await postInboundToApi(
+      { from: '15551212', body: '', id: 'msg-loc', latitude: 31.52, longitude: 74.35, locationAddress: 'Gulberg' },
+      async (url, options) => {
+        locationCalls.push({ url, options });
+        return { ok: true, status: 200, text: async () => '' };
+      },
+    );
+    assert.deepEqual(JSON.parse(locationCalls[0].options.body), {
+      from: '15551212',
+      body: '',
+      id: 'msg-loc',
+      latitude: 31.52,
+      longitude: 74.35,
+      locationAddress: 'Gulberg',
     });
   } finally {
     if (previousUrl === undefined) delete process.env.POSR_API_URL;

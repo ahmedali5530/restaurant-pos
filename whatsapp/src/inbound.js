@@ -51,12 +51,30 @@ function inboundPayloadFromMessage(message) {
   const body = String(message.body || '').trim();
   const type = String(message.type || '').toLowerCase();
   const voice = type === 'ptt' || type === 'audio' || (message.hasMedia && (type === 'ptt' || type === 'audio'));
-  if (!body && !voice) return null;
+  const location = type === 'location' ? locationFromMessage(message) : null;
+  if (!body && !voice && !location) return null;
   const id = messageId(message);
   if (!id) return null;
   const from = digitsFromJid(fromJid);
   if (!from) return null;
-  return voice ? { from, body, id, chatId: fromJid, voice: true } : { from, body, id, chatId: fromJid };
+  if (voice) return { from, body, id, chatId: fromJid, voice: true };
+  if (location) return { from, body, id, chatId: fromJid, ...location };
+  return { from, body, id, chatId: fromJid };
+}
+
+function locationFromMessage(message) {
+  const source = (message && message.location) || message || {};
+  const latitude = Number(source.latitude ?? source.lat ?? message.lat);
+  const longitude = Number(source.longitude ?? source.lng ?? message.lng);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  const locationName = String(source.name || source.description || '').trim();
+  const locationAddress = String(source.address || '').trim();
+  return {
+    latitude,
+    longitude,
+    ...(locationName ? { locationName } : {}),
+    ...(locationAddress ? { locationAddress } : {}),
+  };
 }
 
 const MAX_VOICE_BYTES = 1_200_000;
@@ -135,6 +153,14 @@ async function postInboundToApi(payload, fetchImpl = fetch) {
       body: payload.body,
       id: payload.id,
       ...(payload.audioBase64 ? { audioBase64: payload.audioBase64, mimeType: payload.mimeType } : {}),
+      ...(Number.isFinite(Number(payload.latitude)) && Number.isFinite(Number(payload.longitude))
+        ? {
+          latitude: Number(payload.latitude),
+          longitude: Number(payload.longitude),
+          ...(payload.locationName ? { locationName: payload.locationName } : {}),
+          ...(payload.locationAddress ? { locationAddress: payload.locationAddress } : {}),
+        }
+        : {}),
     }),
     redirect: 'error',
   });

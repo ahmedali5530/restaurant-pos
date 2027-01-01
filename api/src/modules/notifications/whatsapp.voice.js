@@ -2,7 +2,8 @@
 
 /**
  * WhatsApp voice-note ingest: download, transcribe with TinyASR, optional TTS.
- * Ordering stays on the existing rule-based bot; Kashif is not used.
+ * Ordering stays on the existing rule-based bot. Kashif may rewrite a
+ * transcript onto a live dish name when the matcher cannot.
  */
 
 const { assertPublicHttpsUrl, isLanAddress } = require('./safe-url');

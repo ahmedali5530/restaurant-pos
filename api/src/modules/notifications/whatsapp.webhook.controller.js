@@ -50,6 +50,22 @@ function extractMetaInboundMessages(payload) {
           });
           continue;
         }
+        if (message.type === 'location' && message.location) {
+          const latitude = Number(message.location.latitude);
+          const longitude = Number(message.location.longitude);
+          if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
+          out.push({
+            from,
+            body: '',
+            id,
+            latitude,
+            longitude,
+            locationName: String(message.location.name || '').trim() || undefined,
+            locationAddress: String(message.location.address || '').trim() || undefined,
+            customerName: nameByWa.get(from) || undefined,
+          });
+          continue;
+        }
         if (message.type === 'audio' || message.type === 'voice') {
           const media = message.audio || message.voice || {};
           const mediaId = String(media.id || '').trim();
@@ -78,8 +94,11 @@ function extractTwilioInbound(params = {}, ourFrom) {
   const mediaUrl = String(params.MediaUrl0 || '').trim();
   const mimeType = String(params.MediaContentType0 || '').trim();
   const isAudio = Boolean(mediaUrl && (!mimeType || mimeType.startsWith('audio/')));
+  const latitude = params.Latitude === undefined || params.Latitude === '' ? NaN : Number(params.Latitude);
+  const longitude = params.Longitude === undefined || params.Longitude === '' ? NaN : Number(params.Longitude);
+  const hasLocation = Number.isFinite(latitude) && Number.isFinite(longitude);
   if (!from || !id) return null;
-  if (!body && !isAudio) return null;
+  if (!body && !isAudio && !hasLocation) return null;
   const ourNumber = digitsOnly(ourFrom);
   if (ourNumber && digitsOnly(from) === ourNumber) return null;
   const customerName = String(params.ProfileName || '').trim() || undefined;
@@ -89,6 +108,12 @@ function extractTwilioInbound(params = {}, ourFrom) {
     id,
     customerName,
     ...(isAudio && !body ? { mediaUrl, mimeType: mimeType || 'audio/ogg' } : {}),
+    ...(hasLocation ? {
+      latitude,
+      longitude,
+      locationName: String(params.Label || '').trim() || undefined,
+      locationAddress: String(params.Address || '').trim() || undefined,
+    } : {}),
   };
 }
 
@@ -141,6 +166,10 @@ async function handleWebInbound(req, res) {
       id: req.body && req.body.id,
       audioBase64: req.body && req.body.audioBase64,
       mimeType: req.body && req.body.mimeType,
+      latitude: req.body && req.body.latitude,
+      longitude: req.body && req.body.longitude,
+      locationName: req.body && req.body.locationName,
+      locationAddress: req.body && req.body.locationAddress,
     });
     return res.json({ ok: true, ...result });
   } catch (err) {
