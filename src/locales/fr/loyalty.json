@@ -54,6 +54,7 @@
     "replyPlaceholder": "Écrire une réponse",
     "send": "Envoyer",
     "viewCustomer": "Voir le client",
+    "openCustomer": "Voir {{name}}",
     "addCustomer": "Ajouter un client",
     "block": "Bloquer",
     "unblock": "Débloquer",

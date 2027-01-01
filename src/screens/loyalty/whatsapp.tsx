@@ -8,6 +8,8 @@ import {Textarea} from "@/components/common/input/textarea.tsx";
 import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {Dropdown, DropdownItem, DropdownSeparator} from "@/components/common/react-aria/dropdown.tsx";
 import {CustomerForm} from "@/components/settings/customers/customer.form.tsx";
+import {CustomerAnalyticsDossier} from "@/components/customers/customer.analytics.dossier.tsx";
+import {getCustomerSales, type CustomerAnalyticsRow} from "@/api/reports/sales/customers.ts";
 import {
   attachWhatsappConversationCustomer,
   blockWhatsappConversation,
@@ -93,11 +95,16 @@ export const LoyaltyWhatsapp = () => {
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
   const [taking, setTaking] = useState(false);
-  const [viewCustomer, setViewCustomer] = useState<Customer | null>(null);
+  const [viewOpen, setViewOpen] = useState(false);
+  const [viewProfile, setViewProfile] = useState<Customer | null>(null);
+  const [analyticsCustomer, setAnalyticsCustomer] = useState<CustomerAnalyticsRow | null>(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null);
   const [addCustomerOpen, setAddCustomerOpen] = useState(false);
   const [blockConfirmOpen, setBlockConfirmOpen] = useState(false);
   const [blocking, setBlocking] = useState(false);
   const selectedIdRef = useRef(selectedConversationId);
+  const customerLoadRef = useRef(0);
   const threadEndRef = useRef<HTMLDivElement | null>(null);
   selectedIdRef.current = selectedConversationId;
 
@@ -202,25 +209,53 @@ export const LoyaltyWhatsapp = () => {
 
   const loadLinkedCustomer = async (conversation: WhatsappConversation) => {
     if (conversation.customer) {
-      const [row] = await db.query(`SELECT * FROM ONLY $id`, {id: toRecordId(conversation.customer)});
+      const [row] = await db.query(`SELECT * FROM ONLY $id FETCH groups`, {id: toRecordId(conversation.customer)});
       if (row) return row as Customer;
     }
-    const [rows] = await db.query(`SELECT * FROM ${Tables.customers} WHERE phone != NONE`);
+    const [rows] = await db.query(`SELECT * FROM ${Tables.customers} WHERE phone != NONE FETCH groups`);
     const list = Array.isArray(rows) ? rows as Customer[] : [];
     return list.find((row) => phonesMatch(conversation.phone, row.phone)) || null;
   };
 
-  const openViewCustomer = async () => {
+  const closeViewCustomer = () => {
+    customerLoadRef.current += 1;
+    setViewOpen(false);
+    setViewProfile(null);
+    setAnalyticsCustomer(null);
+    setAnalyticsError(null);
+    setAnalyticsLoading(false);
+  };
+
+  const openViewCustomer = () => {
     if (!selectedConversation) return;
     protectAction(() => {
-      void loadLinkedCustomer(selectedConversation).then((customer) => {
+      const requestId = customerLoadRef.current + 1;
+      customerLoadRef.current = requestId;
+      setViewOpen(true);
+      setViewProfile(null);
+      setAnalyticsCustomer(null);
+      setAnalyticsError(null);
+      setAnalyticsLoading(true);
+      void loadLinkedCustomer(selectedConversation).then(async (customer) => {
+        if (customerLoadRef.current !== requestId) return;
         if (!customer) {
+          closeViewCustomer();
           toast.error(t("whatsapp.customerMissing"));
           return;
         }
-        setViewCustomer(customer);
-      }).catch(() => {
-        toast.error(t("whatsapp.customerMissing"));
+        setViewProfile(customer);
+        const result = await getCustomerSales(db, {customerId: customerIdOf(customer.id)});
+        if (customerLoadRef.current !== requestId) return;
+        if (result.found) {
+          setAnalyticsCustomer(result.customer);
+        } else {
+          setAnalyticsError(t("analytics.empty"));
+        }
+      }).catch((error) => {
+        if (customerLoadRef.current !== requestId) return;
+        setAnalyticsError(error instanceof Error ? error.message : t("whatsapp.customerMissing"));
+      }).finally(() => {
+        if (customerLoadRef.current === requestId) setAnalyticsLoading(false);
       });
     }, {
       module: "loyalty.customers",
@@ -377,9 +412,23 @@ export const LoyaltyWhatsapp = () => {
               <>
                 <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border p-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-foreground">
-                      {selectedConversation.customer_name || t("whatsapp.unknownCustomer")}
-                    </p>
+                    {canViewCustomers ? (
+                      <button
+                        type="button"
+                        className="block max-w-full truncate text-left text-sm font-medium text-primary"
+                        data-testid="whatsapp-customer-name"
+                        aria-label={t("whatsapp.openCustomer", {
+                          name: selectedConversation.customer_name || t("whatsapp.unknownCustomer"),
+                        })}
+                        onClick={() => openViewCustomer()}
+                      >
+                        {selectedConversation.customer_name || t("whatsapp.unknownCustomer")}
+                      </button>
+                    ) : (
+                      <p className="truncate text-sm font-medium text-foreground">
+                        {selectedConversation.customer_name || t("whatsapp.unknownCustomer")}
+                      </p>
+                    )}
                     <p className="break-all text-xs text-muted">{selectedConversation.phone}</p>
                     {Array.isArray(selectedConversation.cart) && selectedConversation.cart.length > 0 && (
                       <p className="mt-1 text-xs text-muted" data-testid="whatsapp-cart">
@@ -536,33 +585,14 @@ export const LoyaltyWhatsapp = () => {
         </div>
       )}
 
-      <Modal
-        open={Boolean(viewCustomer)}
-        onClose={() => setViewCustomer(null)}
-        title={t("whatsapp.viewCustomer")}
-        testId="whatsapp-view-customer"
-      >
-        {viewCustomer && (
-          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <dt className="text-xs text-muted">{t("columns.name")}</dt>
-              <dd className="text-sm text-foreground">{viewCustomer.name || "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted">{t("columns.phone")}</dt>
-              <dd className="text-sm text-foreground">{viewCustomer.phone != null ? String(viewCustomer.phone) : "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted">{t("columns.email")}</dt>
-              <dd className="text-sm text-foreground">{viewCustomer.email || "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted">{t("columns.address")}</dt>
-              <dd className="text-sm text-foreground">{viewCustomer.address || "—"}</dd>
-            </div>
-          </dl>
-        )}
-      </Modal>
+      <CustomerAnalyticsDossier
+        open={viewOpen}
+        customer={analyticsCustomer}
+        profile={viewProfile}
+        loading={analyticsLoading}
+        error={analyticsError}
+        onClose={closeViewCustomer}
+      />
 
       {addCustomerOpen && selectedConversation && (
         <CustomerForm

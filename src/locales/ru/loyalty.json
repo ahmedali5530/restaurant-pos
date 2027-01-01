@@ -54,6 +54,7 @@
     "replyPlaceholder": "Напишите ответ",
     "send": "Отправить",
     "viewCustomer": "Смотреть клиента",
+    "openCustomer": "Смотреть {{name}}",
     "addCustomer": "Добавить клиента",
     "block": "Заблокировать",
     "unblock": "Разблокировать",

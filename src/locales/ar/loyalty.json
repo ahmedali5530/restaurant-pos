@@ -54,6 +54,7 @@
     "replyPlaceholder": "اكتب ردًا",
     "send": "إرسال",
     "viewCustomer": "عرض العميل",
+    "openCustomer": "عرض {{name}}",
     "addCustomer": "إضافة عميل",
     "block": "حظر",
     "unblock": "إلغاء الحظر",

@@ -54,6 +54,7 @@
     "replyPlaceholder": "Yanıt yazın",
     "send": "Gönder",
     "viewCustomer": "Müşteriyi görüntüle",
+    "openCustomer": "{{name}} görüntüle",
     "addCustomer": "Müşteri ekle",
     "block": "Engelle",
     "unblock": "Engeli kaldır",

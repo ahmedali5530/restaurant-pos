@@ -17,6 +17,7 @@ export const RELEASES: ReleaseNotes[] = [
       'Spoken orders such as “chicken wings six piece” or “second one” now match the menu. When a voice note is still unclear, Kashif rewrites it onto a live dish name if AI is enabled.',
       'WhatsApp asks Delivery or Takeaway right after the greeting. Delivery needs an address, a location pin, or a Maps link, and only starts when the drop is inside Delivery → Areas. After CONFIRM, later replies show the cart and total only.',
       'WhatsApp upsell replies such as “yes please add it” or “alright” now count as YES.',
+      'WhatsApp View customer, and the name on an open chat, now show the same full customer profile and analytics as Customer Analytics.',
     ],
   },
   {

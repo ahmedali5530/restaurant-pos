@@ -54,6 +54,7 @@
     "replyPlaceholder": "Schrijf een antwoord",
     "send": "Versturen",
     "viewCustomer": "Klant bekijken",
+    "openCustomer": "{{name}} bekijken",
     "addCustomer": "Klant toevoegen",
     "block": "Blokkeren",
     "unblock": "Deblokkeren",
