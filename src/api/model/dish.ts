@@ -34,6 +34,10 @@ export interface Dish extends ID, Name, Priority {
   dish_photo?: Document
   color?: string | null
   background?: string | null
+  /** Guest-facing dish copy for WhatsApp, QR, and delivery menus. */
+  description?: string | null
+  /** Allergen tags such as gluten or dairy. */
+  allergens?: string[] | null
   modifier_groups?: DishModifierGroup[]
   items?: MenuItemRecipe[]
   allow_service_charges?: boolean

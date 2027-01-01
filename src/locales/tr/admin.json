@@ -505,7 +505,22 @@
     "updateCustomer": "{{name}} güncelle",
     "pointsPerCurrency": "Para birimi başına puan",
     "minRedeemPoints": "Minimum kullanılacak puan",
-    "maxRedeemPoints": "Maksimum kullanılacak puan"
+    "maxRedeemPoints": "Maksimum kullanılacak puan",
+    "dishDescription": "Açıklama",
+    "dishDescriptionHint": "WhatsApp, QR sipariş ve paket menüsünde gösterilir.",
+    "allergens": "Alerjenler",
+    "allergensHint": "Bilinen alerjenleri seçin. Misafirler bunları WhatsApp ve müşteri menülerinde görür.",
+    "allergenExtra": "Diğer alerjenler",
+    "allergenExtraHint": "İsteğe bağlı ek etiketler, virgülle ayrılır.",
+    "allergen.gluten": "Gluten",
+    "allergen.dairy": "Süt",
+    "allergen.eggs": "Yumurta",
+    "allergen.nuts": "Kuruyemiş",
+    "allergen.peanuts": "Yer fıstığı",
+    "allergen.soy": "Soya",
+    "allergen.fish": "Balık",
+    "allergen.shellfish": "Kabuklu deniz ürünleri",
+    "allergen.sesame": "Susam"
   },
   "dishView": {
     "detailsTitle": "Yemek detayları",
@@ -527,7 +542,10 @@
     "cost": "Maliyet",
     "priceLocked": "Fiyat kilitli",
     "lineTotal": "Satır toplamı",
-    "totalRecipeCost": "Toplam reçete maliyeti: {{amount}}"
+    "totalRecipeCost": "Toplam reçete maliyeti: {{amount}}",
+    "description": "Açıklama",
+    "allergens": "Alerjenler",
+    "noAllergens": "Alerjen belirtilmedi."
   },
   "users": {
     "manageTabs": "Kullanıcı sekmelerini yönet"

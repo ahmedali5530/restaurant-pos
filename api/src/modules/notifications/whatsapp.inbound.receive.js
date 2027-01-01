@@ -15,6 +15,7 @@ const {
   recordInboundMessage,
 } = require('./whatsapp.inbound.store');
 const { maybeAutoReplySafe } = require('./whatsapp.inbound.autoreply');
+const { prepareInboundVoice } = require('./whatsapp.voice');
 
 const INBOUND_PROVIDERS = new Set(['web', 'meta', 'twilio']);
 
@@ -46,7 +47,25 @@ async function receiveInboundText(input = {}, deps = {}) {
     return skipped('empty_sender');
   }
 
-  const body = String(input.body ?? '').trim();
+  let body = String(input.body ?? '').trim();
+  let fromVoice = false;
+  let voiceFailed = false;
+  const hasAudio = Boolean(input.audioBase64 || input.mediaId || input.mediaUrl);
+  if (body === '[voice]' && !hasAudio) {
+    fromVoice = true;
+    voiceFailed = true;
+  } else if (!body && hasAudio) {
+    const prepare = deps.prepareInboundVoice || prepareInboundVoice;
+    const voice = await prepare(input, { ...deps, config });
+    fromVoice = true;
+    if (voice && voice.ok && voice.text) {
+      body = `[voice] ${voice.text}`;
+    } else {
+      voiceFailed = true;
+      body = '[voice]';
+    }
+  }
+  if (/^\[voice\]/i.test(body)) fromVoice = true;
   if (!body) {
     return skipped('empty_body');
   }
@@ -81,6 +100,8 @@ async function receiveInboundText(input = {}, deps = {}) {
     message: stored.message,
     phone: stored.conversation && stored.conversation.phone,
     body,
+    fromVoice,
+    voiceFailed,
   };
 
   const reply = deps.maybeAutoReply

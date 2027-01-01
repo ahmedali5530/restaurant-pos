@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, LocalAuth } = require('whatsapp-web.js');
+const { Client, LocalAuth, MessageMedia } = require('whatsapp-web.js');
 const { handleInboundMessage } = require('./inbound');
 const { clearStaleChromiumLocks } = require('./chromium-lock');
 const { digitsOnly, resolveChatId } = require('./chat-id');
@@ -230,6 +230,33 @@ async function sendText({ to, body }) {
   };
 }
 
+async function sendVoice({ to, audioBase64, mimeType }) {
+  if (state.status !== 'ready' || !client) {
+    const err = new Error('WhatsApp session is not ready');
+    err.statusCode = 409;
+    throw err;
+  }
+  const destination = digitsOnly(to);
+  const data = String(audioBase64 || '').trim();
+  if (!destination) {
+    const err = new Error('Missing destination number');
+    err.statusCode = 400;
+    throw err;
+  }
+  if (!data) {
+    const err = new Error('Missing WhatsApp voice audio');
+    err.statusCode = 400;
+    throw err;
+  }
+  const chatId = await resolveChatId(to, client);
+  const media = new MessageMedia(mimeType || 'audio/ogg; codecs=opus', data, 'reply.ogg');
+  const sent = await client.sendMessage(chatId, media, { sendAudioAsVoice: true });
+  return {
+    sid: sent?.id?._serialized || sent?.id?.id || null,
+    to: destination,
+  };
+}
+
 function getQr() {
   return state.qr;
 }
@@ -240,5 +267,6 @@ module.exports = {
   stopClient,
   logoutClient,
   sendText,
+  sendVoice,
   getQr,
 };

@@ -60,6 +60,8 @@ import {fetchNextDishPriority, isBlankPriority} from "@/lib/menu-priority.ts";
 import {normalizeHexColor} from "@/lib/menu-tile-style.ts";
 import {toUint8Array} from "@/utils/files.ts";
 import { PlusIcon, TrashIcon, UserIcon } from "@phosphor-icons/react";
+import { Textarea } from "@/components/common/input/textarea.tsx";
+import { KNOWN_ALLERGENS, joinAllergens, splitAllergens } from "@/lib/dish-allergens.ts";
 
 const inventoryItemOptionLabel = (item: InventoryItem) =>
   item.uom ? `${item.name} (${item.uom})` : item.name;
@@ -100,6 +102,9 @@ const validationSchema = yup.object({
     .typeError(i18n.t('validation:mustBeNumber')),
   color: yup.string().nullable().optional(),
   background: yup.string().nullable().optional(),
+  description: yup.string().nullable().optional(),
+  allergens: yup.array().of(yup.string().nullable()).optional(),
+  allergen_extra: yup.string().nullable().optional(),
   // position: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
   price: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
   cost: yup.number().required(i18n.t('validation:required')).typeError(i18n.t('validation:mustBeNumber')),
@@ -186,6 +191,9 @@ export const DishForm = ({
         priority: null,
         color: "",
         background: "",
+        description: "",
+        allergens: [],
+        allergen_extra: "",
         categories: [],
       });
       return;
@@ -204,6 +212,9 @@ export const DishForm = ({
         barcode: src.barcode ?? '',
         color: src.color ?? '',
         background: src.background ?? '',
+        description: src.description ?? '',
+        allergens: splitAllergens(src.allergens).known,
+        allergen_extra: splitAllergens(src.allergens).extra,
         categories: (src.categories || data.categories || []).map((item: any) => ({
           label: item.name,
           value: item.id
@@ -562,6 +573,8 @@ export const DishForm = ({
         cost: formData.cost,
         color: formData.color,
         background: formData.background,
+        description: String(formData.description || '').trim() || null,
+        allergens: joinAllergens(formData.allergens, formData.allergen_extra),
         categories: formData.categories,
         workflow: workflowOption?.value ? new StringRecordId(workflowOption.value) : null,
         stage_overrides: workflowOption?.value ? overridesPayload : null,
@@ -879,6 +892,62 @@ export const DishForm = ({
                   />
                 )}
               />
+            </div>
+          </div>
+
+          <div className="mb-3">
+            <Controller
+              name="description"
+              control={control}
+              render={({ field }) => (
+                <div>
+                  <Textarea
+                    label={t('forms.dishDescription')}
+                    value={field.value ?? ''}
+                    onChange={field.onChange}
+                    disabled={structuralLocked}
+                    rows={3}
+                  />
+                  <p className="text-xs text-muted mt-1">{t('forms.dishDescriptionHint')}</p>
+                </div>
+              )}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+            <div>
+              <label className="form-label">{t('forms.allergens')}</label>
+              <Controller
+                name="allergens"
+                control={control}
+                render={({ field }) => (
+                  <ReactSelect
+                    isMulti
+                    isDisabled={structuralLocked}
+                    value={(field.value || []).map((value: string) => ({
+                      value,
+                      label: t(`forms.allergen.${value}`, { defaultValue: value }),
+                    }))}
+                    onChange={(selected: any) => {
+                      field.onChange((selected || []).map((item: any) => item.value));
+                    }}
+                    options={KNOWN_ALLERGENS.map((value) => ({
+                      value,
+                      label: t(`forms.allergen.${value}`),
+                    }))}
+                  />
+                )}
+              />
+              <p className="text-xs text-muted mt-1">{t('forms.allergensHint')}</p>
+            </div>
+            <div>
+              <InputField
+                name="allergen_extra"
+                control={control}
+                label={t('forms.allergenExtra')}
+                disabled={structuralLocked}
+              />
+              <p className="text-xs text-muted mt-1">{t('forms.allergenExtraHint')}</p>
             </div>
           </div>
 

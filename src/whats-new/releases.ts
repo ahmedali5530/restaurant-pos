@@ -7,6 +7,16 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2027-01-01',
+    title: 'Dish notes, WhatsApp menu, and voice orders',
+    items: [
+      'Dishes can store a guest-facing description and allergen tags. The same fields show on the dish form, QR table ordering, and the delivery menu.',
+      'WhatsApp MENU uses the delivery menu when one is set, including price overrides, short descriptions, and allergens.',
+      'Guests can ask for best sellers or recommendations. WhatsApp replies from recent paid-order counts, or featured dishes when there is no sales history.',
+      'WhatsApp voice notes are transcribed with TinyASR and then follow the same text ordering flow. Replies always go out as text, and as a voice note when a local TTS engine is available.',
+    ],
+  },
+  {
     date: '2026-12-31',
     title: 'Wrapping toolbars',
     items: [

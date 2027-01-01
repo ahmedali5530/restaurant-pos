@@ -55,6 +55,20 @@ test('ignores fromMe, groups, status, and empty bodies', () => {
   assert.equal(inboundPayloadFromMessage({ fromMe: false, from: '15551212@c.us', body: '   ', id: { id: '1' } }), null);
 });
 
+test('accepts a WhatsApp voice note with an empty body', () => {
+  assert.deepEqual(
+    inboundPayloadFromMessage({
+      fromMe: false,
+      from: '15551212@c.us',
+      body: '',
+      type: 'ptt',
+      hasMedia: true,
+      id: { _serialized: 'false_15551212@c.us_VOICE' },
+    }),
+    { from: '15551212', body: '', id: 'false_15551212@c.us_VOICE', chatId: '15551212@c.us', voice: true },
+  );
+});
+
 test('accepts LAN API URLs and rejects public hosts', () => {
   assert.equal(isLanApiUrl('http://127.0.0.1:3140'), true);
   assert.equal(isLanApiUrl('http://api:3140'), true);

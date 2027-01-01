@@ -12,6 +12,7 @@ const { getClient } = require('../../lib/surreal-client');
 const { normalizeWhatsappPhone, recordRawId } = require('./whatsapp.inbound.store');
 const { registerOrderProgressTarget } = require('./order.progress.store');
 const { allocateOrderNumbers } = require('./order.numbers');
+const { loadWhatsappCatalog } = require('./whatsapp.catalog');
 
 const ORDER_HINT = 'Reply with a dish and size, for example small Chicken Fajita. Reply CART to review, REMOVE 1 to drop a line, REPEAT for your last order, CONFIRM to place it, or CANCEL to clear it.';
 const SIZE_WORDS = [
@@ -396,9 +397,8 @@ async function saveConversationState(conversationId, { cart, pending, last_order
 
 async function loadOrderCatalog(db) {
   const client = await resolveDb(db);
-  const items = rowsOf(await client.query(
-    `SELECT id, name, price, available, deleted_at, categories, tax, workflow, stage_overrides FROM menu_item WHERE deleted_at = none LIMIT 500 FETCH categories, tax, workflow`,
-  ));
+  const loaded = await loadWhatsappCatalog(client, { withTax: true, limit: 500 });
+  const items = Array.isArray(loaded.items) ? loaded.items : [];
   const stages = rowsOf(await client.query(
     `SELECT id, name, sequence, is_terminal, kitchen, workflow FROM workflow_stage`,
   ));
@@ -983,6 +983,7 @@ async function handleOrderMessage({ body, conversation, phone, config }, deps = 
   }, deps.db).catch(() => ({ name: conversation && conversation.customer_name, lastOrder: null, favorites: [] }));
   const catalog = await loadCatalog(deps.db);
   const items = catalogItems(catalog);
+  body = String(body || '').replace(/^\[voice\]\s*/i, '').trim();
   const command = commandOfOrder(body);
   const token = normalizeText(body);
 

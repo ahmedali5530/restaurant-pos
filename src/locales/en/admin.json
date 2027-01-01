@@ -568,7 +568,22 @@
     "updateCustomer": "Update {{name}}",
     "pointsPerCurrency": "Points per currency unit",
     "minRedeemPoints": "Minimum redeem points",
-    "maxRedeemPoints": "Maximum redeem points"
+    "maxRedeemPoints": "Maximum redeem points",
+    "dishDescription": "Description",
+    "dishDescriptionHint": "Shown on WhatsApp, QR ordering, and the delivery menu.",
+    "allergens": "Allergens",
+    "allergensHint": "Select known allergens. Guests see these on WhatsApp and customer menus.",
+    "allergenExtra": "Other allergens",
+    "allergenExtraHint": "Optional extra tags, separated by commas.",
+    "allergen.gluten": "Gluten",
+    "allergen.dairy": "Dairy",
+    "allergen.eggs": "Eggs",
+    "allergen.nuts": "Nuts",
+    "allergen.peanuts": "Peanuts",
+    "allergen.soy": "Soy",
+    "allergen.fish": "Fish",
+    "allergen.shellfish": "Shellfish",
+    "allergen.sesame": "Sesame"
   },
   "dishView": {
     "detailsTitle": "Dish details",
@@ -590,7 +605,10 @@
     "cost": "Cost",
     "priceLocked": "Price locked",
     "lineTotal": "Line total",
-    "totalRecipeCost": "Total recipe cost: {{amount}}"
+    "totalRecipeCost": "Total recipe cost: {{amount}}",
+    "description": "Description",
+    "allergens": "Allergens",
+    "noAllergens": "No allergens listed."
   },
   "users": {
     "manageTabs": "Manage users tabs"

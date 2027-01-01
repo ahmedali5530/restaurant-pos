@@ -28,6 +28,8 @@ export interface MenuDish {
   id: string;
   name: string;
   price: number;
+  description?: string;
+  allergens?: string[];
   taxMode: 'inclusive' | 'exclusive';
   taxes: TaxInfo[];
   categoryIds: string[];

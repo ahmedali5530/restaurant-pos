@@ -424,6 +424,8 @@ async function getPublicMenu(db, token) {
       id: dish.id,
       name: dish.name,
       price: dish.price,
+      description: dish.description || '',
+      allergens: Array.isArray(dish.allergens) ? dish.allergens : [],
       taxMode: dish.tax_mode,
       taxes: dish.taxes,
       categoryIds: dish.categoryIds.filter(allowedCat),

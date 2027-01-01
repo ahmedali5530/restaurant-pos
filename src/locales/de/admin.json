@@ -505,7 +505,22 @@
     "updateCustomer": "{{name}} aktualisieren",
     "pointsPerCurrency": "Punkte pro Währungseinheit",
     "minRedeemPoints": "Mindestpunkte zum Einlösen",
-    "maxRedeemPoints": "Höchstpunkte zum Einlösen"
+    "maxRedeemPoints": "Höchstpunkte zum Einlösen",
+    "dishDescription": "Beschreibung",
+    "dishDescriptionHint": "Wird in WhatsApp, bei QR-Bestellungen und im Liefermenü angezeigt.",
+    "allergens": "Allergene",
+    "allergensHint": "Bekannte Allergene auswählen. Gäste sehen sie in WhatsApp und auf den Kundenmenüs.",
+    "allergenExtra": "Weitere Allergene",
+    "allergenExtraHint": "Optionale zusätzliche Angaben, durch Kommas getrennt.",
+    "allergen.gluten": "Gluten",
+    "allergen.dairy": "Milch",
+    "allergen.eggs": "Eier",
+    "allergen.nuts": "Schalenfrüchte",
+    "allergen.peanuts": "Erdnüsse",
+    "allergen.soy": "Soja",
+    "allergen.fish": "Fisch",
+    "allergen.shellfish": "Krebstiere",
+    "allergen.sesame": "Sesam"
   },
   "dishView": {
     "detailsTitle": "Gerichtdetails",
@@ -527,7 +542,10 @@
     "cost": "Kosten",
     "priceLocked": "Preis gesperrt",
     "lineTotal": "Zeilensumme",
-    "totalRecipeCost": "Rezeptkosten gesamt: {{amount}}"
+    "totalRecipeCost": "Rezeptkosten gesamt: {{amount}}",
+    "description": "Beschreibung",
+    "allergens": "Allergene",
+    "noAllergens": "Keine Allergene angegeben."
   },
   "users": {
     "manageTabs": "Benutzerregisterkarten verwalten"

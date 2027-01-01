@@ -143,6 +143,10 @@ function buildCatalog(raw, timezone, now = new Date()) {
       categoryIds: (base.categories || []).map(idOf).filter((id) => categoryMap.has(id)),
       workflow: workflow && workflow.stages.length ? workflow : null,
       stage_overrides: base.stage_overrides ?? null,
+      description: String(base.description || '').trim(),
+      allergens: Array.isArray(base.allergens)
+        ? base.allergens.map((item) => String(item || '').trim()).filter(Boolean)
+        : [],
     });
   };
   if (resolved.size > 0) {

@@ -413,6 +413,14 @@ function MenuView({
                           {formatMoney(price, menu.currency)}
                         </span>
                       </span>
+                      {dish.description ? (
+                        <span className="mt-1 block text-[0.8rem] leading-snug text-[color:var(--so-muted)]">{dish.description}</span>
+                      ) : null}
+                      {Array.isArray(dish.allergens) && dish.allergens.length > 0 ? (
+                        <span className="mt-1 block text-[0.72rem] uppercase tracking-wider text-[color:var(--so-muted)]">
+                          Allergens: {dish.allergens.join(', ')}
+                        </span>
+                      ) : null}
                       {optionHint && <span className="mt-1 block text-[0.8rem] text-[color:var(--so-muted)]">{optionHint}</span>}
                     </span>
                     <span
@@ -613,6 +621,14 @@ function DishSheet({
         </div>
       }
     >
+      {dish.description ? (
+        <p className="mb-4 text-[0.95rem] leading-relaxed text-[color:var(--so-muted)]">{dish.description}</p>
+      ) : null}
+      {Array.isArray(dish.allergens) && dish.allergens.length > 0 ? (
+        <p className="mb-6 text-[0.75rem] uppercase tracking-wider text-[color:var(--so-muted)]">
+          Allergens: {dish.allergens.join(', ')}
+        </p>
+      ) : null}
       {dish.modifierGroups.map((group) => {
         const selected = picked[group.id] ?? [];
         const complete = group.required > 0 && selected.length === group.required;

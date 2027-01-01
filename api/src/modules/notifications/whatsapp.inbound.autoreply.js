@@ -28,13 +28,17 @@ const {
 } = require('./whatsapp.inbound.store');
 const { ORDER_HINT, handleOrderMessage, greetingFor, loadGuestProfile, loadConversationState } = require('./whatsapp.inbound.order');
 const { handleLoyaltyMessage, loyaltyCommandOf, isReservePending } = require('./whatsapp.inbound.loyalty');
+const { loadWhatsappCatalog, formatMenuLine } = require('./whatsapp.catalog');
+const { recommendIntentOf, loadBestsellerReply } = require('./whatsapp.bestsellers');
+const { VOICE_FAIL_REPLY, synthesizeSpeech } = require('./whatsapp.voice');
+const { sendWhatsappVoice } = require('./channel.sender');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
-const GREETING_PROMPT = 'Reply MENU, HOURS, HELP, REPEAT, POINTS, RESERVE, or a dish name';
+const GREETING_PROMPT = 'Reply MENU, BEST SELLERS, HOURS, HELP, REPEAT, POINTS, RESERVE, or a dish name';
 const DEFAULT_GREETING = 'Thanks for messaging us.';
 const DEFAULT_HOURS = 'Hours are not listed yet. Reply HELP for more.';
-const DEFAULT_HELP = 'Reply MENU for the catalog, a dish name to order, CART to review, REPEAT for your last order, POINTS for your loyalty balance, RESERVE to request a table, or HOURS for opening times.';
+const DEFAULT_HELP = 'Reply MENU for the catalog, BEST SELLERS for popular dishes, a dish name to order, CART to review, REPEAT for your last order, POINTS for your loyalty balance, RESERVE to request a table, or HOURS for opening times.';
 const EMPTY_MENU = 'The menu is empty right now.';
 const CATALOG_ITEM_LIMIT = 500;
 const RATE_WINDOW_MS = 60_000;
@@ -78,13 +82,17 @@ function capWhatsappText(value, limit = WHATSAPP_TEXT_LIMIT) {
   return `${head}…`;
 }
 
+function stripVoicePrefix(body) {
+  return String(body || '').replace(/^\[voice\]\s*/i, '').trim();
+}
+
 function commandOf(body) {
-  const token = String(body || '')
-    .trim()
+  const token = stripVoicePrefix(body)
     .toLowerCase()
     .replace(/^[/#]+/, '')
     .replace(/[.!?]+$/g, '');
   if (token === 'menu' || token === 'hours' || token === 'help') return token;
+  if (token === 'best sellers' || token === 'bestsellers' || token === 'best-sellers') return 'bestsellers';
   if (token === 'cart' || token === 'confirm' || token === 'cancel' || token === 'order') return token;
   if (token === 'repeat' || token === 'same' || token === 'again') return 'repeat';
   if (token === 'points') return 'points';
@@ -136,8 +144,7 @@ function formatMenuCatalog(items = [], categories = []) {
       })
       .filter(Boolean);
     if (cats.length > 0 && visible.length === 0) continue;
-    const linePrice = formatPrice(item.price);
-    const line = linePrice ? `${name} — ${linePrice}` : name;
+    const line = formatMenuLine(item) || (formatPrice(item.price) ? `${name} — ${formatPrice(item.price)}` : name);
     if (visible.length === 0) {
       uncategorized.push({ item, line });
       continue;
@@ -186,6 +193,9 @@ function chooseAutoReply({ body, firstMessage, config = {}, catalogText, profile
   }
   if (command === 'menu') {
     return { kind: 'menu', text: capWhatsappText(catalogText || EMPTY_MENU) };
+  }
+  if (command === 'bestsellers') {
+    return { kind: 'bestsellers', text: '' };
   }
   if (command === 'hours') {
     return { kind: 'hours', text: capWhatsappText(savedText(config.hoursText, DEFAULT_HOURS)) };
@@ -252,14 +262,7 @@ async function resolveDb(db) {
 
 async function loadLiveCatalog(db) {
   const client = await resolveDb(db);
-  const items = rowsOf(await client.query(
-    `SELECT id, name, price, available, deleted_at, categories, priority, position FROM menu_item WHERE deleted_at = none LIMIT $limit FETCH categories`,
-    { limit: CATALOG_ITEM_LIMIT },
-  ));
-  const categories = rowsOf(await client.query(
-    `SELECT id, name, priority, show_in_menu, deleted_at FROM category WHERE deleted_at = none`,
-  ));
-  return { items, categories };
+  return loadWhatsappCatalog(client, { withTax: false, limit: CATALOG_ITEM_LIMIT });
 }
 
 async function maybeAutoReply(result = {}, deps = {}) {
@@ -273,6 +276,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
     return { replied: false, reason: 'disabled' };
   }
 
+  result = { ...result, body: stripVoicePrefix(result.body) };
   const phone = normalizeWhatsappPhone(result.phone || (result.conversation && result.conversation.phone));
   if (!phone) {
     return { replied: false, reason: 'empty_sender' };
@@ -335,6 +339,13 @@ async function maybeAutoReply(result = {}, deps = {}) {
     profile,
   });
   const inboundCommand = commandOf(result.body);
+  if (result.voiceFailed) {
+    chosen = { kind: 'voice_failed', text: VOICE_FAIL_REPLY };
+  } else if (inboundCommand === 'bestsellers' || recommendIntentOf(result.body)) {
+    const loadBestsellers = deps.loadBestsellerReply || loadBestsellerReply;
+    const bestsellers = await loadBestsellers(deps.db, deps);
+    chosen = { kind: 'bestsellers', text: capWhatsappText(bestsellers.text) };
+  }
   const loadState = deps.loadConversationState || (usingMocks ? async () => ({ pending: null }) : loadConversationState);
   const conversationState = conversationId
     ? await loadState(conversationId, deps.db).catch(() => ({ pending: null }))
@@ -356,7 +367,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
       chosen = { kind: handled.kind, text: capWhatsappText(handled.text) };
     }
   }
-  const shouldHandleOrder = !shouldHandleLoyalty && (
+  const shouldHandleOrder = !result.voiceFailed && !shouldHandleLoyalty && (
     chosen.kind === 'help' || chosen.kind === 'greeting' || inboundCommand === 'repeat'
   );
   if (shouldHandleOrder) {
@@ -373,9 +384,9 @@ async function maybeAutoReply(result = {}, deps = {}) {
     } else if (firstMessage) {
       chosen = { kind: 'greeting', text: greetingReply(config, profile) };
     }
-  } else if (firstMessage && chosen.kind === 'menu') {
+  } else if (firstMessage && (chosen.kind === 'menu' || chosen.kind === 'bestsellers')) {
     chosen = {
-      kind: 'menu',
+      kind: chosen.kind,
       text: capWhatsappText(`${greetingReply(config, profile)}\n\n${chosen.text}`),
     };
   }
@@ -398,6 +409,26 @@ async function maybeAutoReply(result = {}, deps = {}) {
       phone,
       error: err.message,
     });
+  }
+
+  if (result.fromVoice && !result.voiceFailed) {
+    try {
+      const speak = deps.synthesizeSpeech || synthesizeSpeech;
+      const audio = await speak(chosen.text, deps);
+      if (audio && audio.audioBase64) {
+        const sendVoice = deps.sendWhatsappVoice || sendWhatsappVoice;
+        await sendVoice({
+          to: phone,
+          audioBase64: audio.audioBase64,
+          mimeType: audio.mimeType || 'audio/ogg',
+        });
+      }
+    } catch (err) {
+      logger.warn('notifications.whatsapp.autoreply', 'Voice reply was not sent', {
+        phone,
+        error: err.message,
+      });
+    }
   }
 
   return {
@@ -468,6 +499,7 @@ module.exports = {
   DEFAULT_HELP,
   EMPTY_MENU,
   capWhatsappText,
+  stripVoicePrefix,
   commandOf,
   formatMenuCatalog,
   ORDER_HINT,
