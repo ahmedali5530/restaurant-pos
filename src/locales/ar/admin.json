@@ -505,7 +505,22 @@
     "updateCustomer": "تحديث {{name}}",
     "pointsPerCurrency": "النقاط لكل وحدة عملة",
     "minRedeemPoints": "الحد الأدنى للنقاط",
-    "maxRedeemPoints": "الحد الأقصى للنقاط"
+    "maxRedeemPoints": "الحد الأقصى للنقاط",
+    "dishDescription": "الوصف",
+    "dishDescriptionHint": "يظهر في واتساب وطلب QR وقائمة التوصيل.",
+    "allergens": "مسببات الحساسية",
+    "allergensHint": "اختر مسببات الحساسية المعروفة. يراها الضيوف في واتساب وقوائم العملاء.",
+    "allergenExtra": "مسببات حساسية أخرى",
+    "allergenExtraHint": "وسوم إضافية اختيارية مفصولة بفواصل.",
+    "allergen.gluten": "الغلوتين",
+    "allergen.dairy": "الألبان",
+    "allergen.eggs": "البيض",
+    "allergen.nuts": "المكسرات",
+    "allergen.peanuts": "الفول السوداني",
+    "allergen.soy": "الصويا",
+    "allergen.fish": "السمك",
+    "allergen.shellfish": "المحار",
+    "allergen.sesame": "السمسم"
   },
   "dishView": {
     "detailsTitle": "تفاصيل الطبق",
@@ -527,7 +542,10 @@
     "cost": "التكلفة",
     "priceLocked": "السعر مقفل",
     "lineTotal": "إجمالي السطر",
-    "totalRecipeCost": "إجمالي تكلفة الوصفة: {{amount}}"
+    "totalRecipeCost": "إجمالي تكلفة الوصفة: {{amount}}",
+    "description": "الوصف",
+    "allergens": "مسببات الحساسية",
+    "noAllergens": "لا توجد مسببات حساسية مدرجة."
   },
   "users": {
     "manageTabs": "إدارة علامات تبويب المستخدمين"

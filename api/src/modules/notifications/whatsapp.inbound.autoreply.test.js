@@ -97,10 +97,28 @@ test('catalog text uses active items and visible categories and stays compact', 
     ],
   );
   assert.match(text, /^Menu\nStarters\nSoup — 5/);
+
   assert.match(text, /small Chicken Fajita/);
   assert.match(text, /Tea — 2.50/);
   assert.equal(text.includes('Sold out pie'), false);
   assert.equal(text.includes('Hidden special'), false);
+});
+
+test('catalog text includes description and allergens when present', () => {
+  const text = formatMenuCatalog(
+    [{
+      name: 'Soup',
+      price: 5,
+      available: true,
+      description: 'Tomato broth',
+      allergens: ['dairy'],
+      categories: [{ id: 'category:starters', name: 'Starters' }],
+    }],
+    [{ id: 'category:starters', name: 'Starters', priority: 1 }],
+  );
+  assert.match(text, /Soup — 5/);
+  assert.match(text, /Tomato broth/);
+  assert.match(text, /Allergens: dairy/);
 });
 
 test('caps replies to the WhatsApp text limit', () => {
@@ -205,6 +223,40 @@ test('does not reply when the chat is blocked or taken by staff', async () => {
   assert.equal(taken.replied, false);
   assert.equal(taken.reason, 'agent_taken');
   assert.equal(sent, false);
+});
+
+test('answers best-seller questions from paid-order ranking', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  const reply = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: '[voice] best sellers',
+      fromVoice: true,
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: '[voice] best sellers' },
+    },
+    {
+      config: enabledConfig(),
+      rateLimiter: limiter,
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: '[voice] best sellers' },
+      ],
+      loadBestsellerReply: async () => ({ text: 'Best sellers:\n1. Soup — 5\n\nReply with a dish name to order.' }),
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.out.best' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+      synthesizeSpeech: async () => null,
+    },
+  );
+  assert.equal(reply.replied, true);
+  assert.equal(reply.kind, 'bestsellers');
+  assert.match(sends[0].body, /Best sellers/);
 });
 
 test('sends through sendWhatsapp and records the outbound reply', async () => {

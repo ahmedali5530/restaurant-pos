@@ -505,7 +505,22 @@
     "updateCustomer": "Обновить {{name}}",
     "pointsPerCurrency": "Баллы за единицу валюты",
     "minRedeemPoints": "Минимум баллов для списания",
-    "maxRedeemPoints": "Максимум баллов для списания"
+    "maxRedeemPoints": "Максимум баллов для списания",
+    "dishDescription": "Описание",
+    "dishDescriptionHint": "Показывается в WhatsApp, QR-заказе и меню доставки.",
+    "allergens": "Аллергены",
+    "allergensHint": "Выберите известные аллергены. Гости видят их в WhatsApp и клиентских меню.",
+    "allergenExtra": "Другие аллергены",
+    "allergenExtraHint": "Необязательные дополнительные метки через запятую.",
+    "allergen.gluten": "Глютен",
+    "allergen.dairy": "Молоко",
+    "allergen.eggs": "Яйца",
+    "allergen.nuts": "Орехи",
+    "allergen.peanuts": "Арахис",
+    "allergen.soy": "Соя",
+    "allergen.fish": "Рыба",
+    "allergen.shellfish": "Моллюски",
+    "allergen.sesame": "Кунжут"
   },
   "dishView": {
     "detailsTitle": "Детали блюда",
@@ -527,7 +542,10 @@
     "cost": "Себестоимость",
     "priceLocked": "Цена заблокирована",
     "lineTotal": "Итого по строке",
-    "totalRecipeCost": "Общая себестоимость рецепта: {{amount}}"
+    "totalRecipeCost": "Общая себестоимость рецепта: {{amount}}",
+    "description": "Описание",
+    "allergens": "Аллергены",
+    "noAllergens": "Аллергены не указаны."
   },
   "users": {
     "manageTabs": "Управление вкладками пользователей"

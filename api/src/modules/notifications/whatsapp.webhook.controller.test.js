@@ -16,7 +16,7 @@ const {
   extractTwilioInbound,
 } = require('./whatsapp.webhook.controller');
 
-test('extracts Meta text messages and ignores statuses, echoes, and media', () => {
+test('extracts Meta text and audio messages and ignores statuses, echoes, and images', () => {
   const messages = extractMetaInboundMessages({
     object: 'whatsapp_business_account',
     entry: [{
@@ -29,6 +29,7 @@ test('extracts Meta text messages and ignores statuses, echoes, and media', () =
             { from: '15551212', id: 'wamid.text', type: 'text', text: { body: 'MENU' } },
             { from: '15550000', id: 'wamid.echo', type: 'text', text: { body: 'echo' } },
             { from: '15551212', id: 'wamid.image', type: 'image', image: { id: 'media' } },
+            { from: '15551212', id: 'wamid.voice', type: 'audio', audio: { id: 'media-voice', mime_type: 'audio/ogg; codecs=opus', voice: true } },
           ],
         },
       }],
@@ -38,6 +39,13 @@ test('extracts Meta text messages and ignores statuses, echoes, and media', () =
     from: '15551212',
     body: 'MENU',
     id: 'wamid.text',
+    customerName: 'Alex',
+  }, {
+    from: '15551212',
+    body: '',
+    id: 'wamid.voice',
+    mediaId: 'media-voice',
+    mimeType: 'audio/ogg; codecs=opus',
     customerName: 'Alex',
   }]);
 });

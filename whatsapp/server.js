@@ -21,7 +21,7 @@ const HOST = process.env.WHATSAPP_HOST || '0.0.0.0';
 
 app.use(cors({ origin: createCorsOriginDelegate() }));
 app.use(createHttpRateLimit({ limit: 600 }));
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '4mb' }));
 
 app.get('/health', (_req, res) => {
   const snap = session.snapshot();
@@ -70,6 +70,19 @@ app.post('/messages/send', requireAuth, async (req, res, next) => {
     const result = await session.sendText({
       to: req.body?.to,
       body: req.body?.body ?? req.body?.message,
+    });
+    res.json({ ok: true, ...result });
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/messages/send-voice', requireAuth, async (req, res, next) => {
+  try {
+    const result = await session.sendVoice({
+      to: req.body?.to,
+      audioBase64: req.body?.audioBase64,
+      mimeType: req.body?.mimeType,
     });
     res.json({ ok: true, ...result });
   } catch (err) {

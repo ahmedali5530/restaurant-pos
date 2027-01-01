@@ -264,6 +264,24 @@ export const DishView = ({
               </div>
 
               <div className="mt-4">
+                <p className="text-muted text-sm mb-1">{t('dishView.description')}</p>
+                <p className="text-sm font-medium whitespace-pre-wrap">{data.description?.trim() || '-'}</p>
+              </div>
+
+              <div className="mt-4">
+                <p className="text-muted text-sm mb-2">{t('dishView.allergens')}</p>
+                {(data.allergens || []).length > 0 ? (
+                  <div className="flex gap-2 flex-wrap">
+                    {(data.allergens || []).map((allergen) => (
+                      <span className="tag" key={allergen}>{t(`forms.allergen.${allergen}`, { defaultValue: allergen })}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm font-medium">{t('dishView.noAllergens')}</p>
+                )}
+              </div>
+
+              <div className="mt-4">
                 <p className="text-muted text-sm mb-2">{t('columns.categories')}</p>
                 {categories.length > 0 ? (
                   <div className="flex gap-2 flex-wrap">

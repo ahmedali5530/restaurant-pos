@@ -505,7 +505,22 @@
     "updateCustomer": "Atualizar {{name}}",
     "pointsPerCurrency": "Pontos por unidade monetária",
     "minRedeemPoints": "Pontos mínimos para resgate",
-    "maxRedeemPoints": "Pontos máximos para resgate"
+    "maxRedeemPoints": "Pontos máximos para resgate",
+    "dishDescription": "Descrição",
+    "dishDescriptionHint": "Exibida no WhatsApp, pedidos por QR e cardápio de delivery.",
+    "allergens": "Alérgenos",
+    "allergensHint": "Selecione alérgenos conhecidos. Os clientes veem isso no WhatsApp e nos cardápios.",
+    "allergenExtra": "Outros alérgenos",
+    "allergenExtraHint": "Marcações extras opcionais, separadas por vírgulas.",
+    "allergen.gluten": "Glúten",
+    "allergen.dairy": "Laticínios",
+    "allergen.eggs": "Ovos",
+    "allergen.nuts": "Castanhas",
+    "allergen.peanuts": "Amendoim",
+    "allergen.soy": "Soja",
+    "allergen.fish": "Peixe",
+    "allergen.shellfish": "Frutos do mar",
+    "allergen.sesame": "Gergelim"
   },
   "dishView": {
     "detailsTitle": "Detalhes do prato",
@@ -527,7 +542,10 @@
     "cost": "Custo",
     "priceLocked": "Preço bloqueado",
     "lineTotal": "Total da linha",
-    "totalRecipeCost": "Custo total da receita: {{amount}}"
+    "totalRecipeCost": "Custo total da receita: {{amount}}",
+    "description": "Descrição",
+    "allergens": "Alérgenos",
+    "noAllergens": "Nenhum alérgeno informado."
   },
   "users": {
     "manageTabs": "Gerenciar abas de usuários"

@@ -505,7 +505,22 @@
     "updateCustomer": "Mettre à jour {{name}}",
     "pointsPerCurrency": "Points par unité monétaire",
     "minRedeemPoints": "Points minimum à utiliser",
-    "maxRedeemPoints": "Points maximum à utiliser"
+    "maxRedeemPoints": "Points maximum à utiliser",
+    "dishDescription": "Description",
+    "dishDescriptionHint": "Affichée sur WhatsApp, la commande QR et le menu livraison.",
+    "allergens": "Allergènes",
+    "allergensHint": "Sélectionnez les allergènes connus. Les clients les voient sur WhatsApp et les menus.",
+    "allergenExtra": "Autres allergènes",
+    "allergenExtraHint": "Libellés supplémentaires facultatifs, séparés par des virgules.",
+    "allergen.gluten": "Gluten",
+    "allergen.dairy": "Lait",
+    "allergen.eggs": "Œufs",
+    "allergen.nuts": "Fruits à coque",
+    "allergen.peanuts": "Arachides",
+    "allergen.soy": "Soja",
+    "allergen.fish": "Poisson",
+    "allergen.shellfish": "Crustacés",
+    "allergen.sesame": "Sésame"
   },
   "dishView": {
     "detailsTitle": "Détails du plat",
@@ -527,7 +542,10 @@
     "cost": "Coût",
     "priceLocked": "Prix verrouillé",
     "lineTotal": "Total ligne",
-    "totalRecipeCost": "Coût total de la recette : {{amount}}"
+    "totalRecipeCost": "Coût total de la recette : {{amount}}",
+    "description": "Description",
+    "allergens": "Allergènes",
+    "noAllergens": "Aucun allergène indiqué."
   },
   "users": {
     "manageTabs": "Gérer les onglets utilisateurs"

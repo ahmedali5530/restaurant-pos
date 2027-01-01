@@ -90,7 +90,7 @@ app.use(
 );
 
 app.use(express.json({
-  limit: '2mb',
+  limit: '4mb',
   verify(req, _res, buf) {
     req.rawBody = buf;
   },

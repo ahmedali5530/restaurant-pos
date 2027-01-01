@@ -49,12 +49,31 @@ function inboundPayloadFromMessage(message) {
   if (!fromJid || isGroupJid(fromJid) || isStatusJid(fromJid)) return null;
   if (message.author && isGroupJid(fromJid)) return null;
   const body = String(message.body || '').trim();
-  if (!body) return null;
+  const type = String(message.type || '').toLowerCase();
+  const voice = type === 'ptt' || type === 'audio' || (message.hasMedia && (type === 'ptt' || type === 'audio'));
+  if (!body && !voice) return null;
   const id = messageId(message);
   if (!id) return null;
   const from = digitsFromJid(fromJid);
   if (!from) return null;
-  return { from, body, id, chatId: fromJid };
+  return voice ? { from, body, id, chatId: fromJid, voice: true } : { from, body, id, chatId: fromJid };
+}
+
+const MAX_VOICE_BYTES = 1_200_000;
+
+async function downloadVoiceMedia(message) {
+  if (!message || typeof message.downloadMedia !== 'function') {
+    throw new Error('Voice media is not available');
+  }
+  const media = await message.downloadMedia();
+  if (!media || !media.data) throw new Error('Voice media download failed');
+  const buffer = Buffer.from(String(media.data), 'base64');
+  if (!buffer.length) throw new Error('Voice media was empty');
+  if (buffer.length > MAX_VOICE_BYTES) throw new Error('Voice note is too large');
+  return {
+    audioBase64: buffer.toString('base64'),
+    mimeType: media.mimetype || 'audio/ogg',
+  };
 }
 
 async function resolveInboundPhone(message, payload) {
@@ -115,6 +134,7 @@ async function postInboundToApi(payload, fetchImpl = fetch) {
       from: payload.from,
       body: payload.body,
       id: payload.id,
+      ...(payload.audioBase64 ? { audioBase64: payload.audioBase64, mimeType: payload.mimeType } : {}),
     }),
     redirect: 'error',
   });
@@ -131,6 +151,15 @@ async function handleInboundMessage(message, fetchImpl = fetch) {
   if (!payload) return { skipped: true };
   try {
     const resolved = await resolveInboundPhone(message, payload);
+    if (resolved.voice && !resolved.body) {
+      try {
+        const media = await downloadVoiceMedia(message);
+        return await postInboundToApi({ ...resolved, ...media }, fetchImpl);
+      } catch (err) {
+        log('voice download failed', errorText(err));
+        return await postInboundToApi({ ...resolved, body: '[voice]' }, fetchImpl);
+      }
+    }
     return await postInboundToApi(resolved, fetchImpl);
   } catch (err) {
     log('inbound forward failed', errorText(err));
@@ -140,6 +169,7 @@ async function handleInboundMessage(message, fetchImpl = fetch) {
 
 module.exports = {
   inboundPayloadFromMessage,
+  downloadVoiceMedia,
   resolveInboundPhone,
   isLanApiUrl,
   postInboundToApi,

@@ -226,6 +226,7 @@ const MIGRATION_PLAN = [
     id: '2026_12_30_customer_analytics_access_backfill',
     backfill: 'backfill-customer-analytics-access.cjs',
   },
+  { id: '2027_01_01_dish_description_allergens', file: '2027_01_01_dish_description_allergens.surql' },
 ];
 
 const rows = (result) => {

@@ -35,18 +35,34 @@ function extractMetaInboundMessages(payload) {
       const ourNumber = digitsOnly(value.metadata && value.metadata.display_phone_number);
       const messages = Array.isArray(value.messages) ? value.messages : [];
       for (const message of messages) {
-        if (message.type && message.type !== 'text') continue;
         const from = String(message.from || '').trim();
-        const body = String((message.text && message.text.body) || '').trim();
         const id = String(message.id || '').trim();
-        if (!from || !body || !id) continue;
+        if (!from || !id) continue;
         if (ourNumber && digitsOnly(from) === ourNumber) continue;
-        out.push({
-          from,
-          body,
-          id,
-          customerName: nameByWa.get(from) || undefined,
-        });
+        if (!message.type || message.type === 'text') {
+          const body = String((message.text && message.text.body) || '').trim();
+          if (!body) continue;
+          out.push({
+            from,
+            body,
+            id,
+            customerName: nameByWa.get(from) || undefined,
+          });
+          continue;
+        }
+        if (message.type === 'audio' || message.type === 'voice') {
+          const media = message.audio || message.voice || {};
+          const mediaId = String(media.id || '').trim();
+          if (!mediaId) continue;
+          out.push({
+            from,
+            body: '',
+            id,
+            mediaId,
+            mimeType: media.mime_type || 'audio/ogg',
+            customerName: nameByWa.get(from) || undefined,
+          });
+        }
       }
     }
   }
@@ -59,11 +75,21 @@ function extractTwilioInbound(params = {}, ourFrom) {
   const from = String(params.From || '').trim();
   const body = String(params.Body || '').trim();
   const id = String(params.MessageSid || params.SmsSid || params.SmsMessageSid || '').trim();
-  if (!from || !body || !id) return null;
+  const mediaUrl = String(params.MediaUrl0 || '').trim();
+  const mimeType = String(params.MediaContentType0 || '').trim();
+  const isAudio = Boolean(mediaUrl && (!mimeType || mimeType.startsWith('audio/')));
+  if (!from || !id) return null;
+  if (!body && !isAudio) return null;
   const ourNumber = digitsOnly(ourFrom);
   if (ourNumber && digitsOnly(from) === ourNumber) return null;
   const customerName = String(params.ProfileName || '').trim() || undefined;
-  return { from, body, id, customerName };
+  return {
+    from,
+    body,
+    id,
+    customerName,
+    ...(isAudio && !body ? { mediaUrl, mimeType: mimeType || 'audio/ogg' } : {}),
+  };
 }
 
 function rawBodyOf(req) {
@@ -113,6 +139,8 @@ async function handleWebInbound(req, res) {
       from: req.body && req.body.from,
       body: req.body && req.body.body,
       id: req.body && req.body.id,
+      audioBase64: req.body && req.body.audioBase64,
+      mimeType: req.body && req.body.mimeType,
     });
     return res.json({ ok: true, ...result });
   } catch (err) {

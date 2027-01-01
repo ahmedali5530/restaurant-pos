@@ -310,9 +310,69 @@ async function sendWhatsapp({ to, body, title, sessionToken, template }) {
   return sendChannelMessage({ channel: 'whatsapp', to, body, title, sessionToken, template });
 }
 
+async function sendMetaVoice({ config, to, audioBase64, mimeType }) {
+  const destination = digitsOnly(to);
+  if (!destination) throw httpError('Missing destination number', 400);
+  const buffer = Buffer.from(String(audioBase64 || ''), 'base64');
+  if (!buffer.length) throw httpError('Missing voice audio', 400);
+  const form = new FormData();
+  form.set('messaging_product', 'whatsapp');
+  form.set('type', mimeType || 'audio/ogg');
+  form.set('file', new Blob([buffer], { type: mimeType || 'audio/ogg' }), 'reply.ogg');
+  const upload = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(config.phoneNumberId)}/media`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${config.accessToken}` },
+    body: form,
+    redirect: 'error',
+  });
+  const uploaded = await readResponse(upload);
+  if (!upload.ok || !uploaded.payload.id) {
+    throw httpError(uploaded.payload.error?.message || 'Meta media upload failed', 502);
+  }
+  const response = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(config.phoneNumberId)}/messages`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${config.accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      messaging_product: 'whatsapp',
+      to: destination,
+      type: 'audio',
+      audio: { id: uploaded.payload.id, voice: true },
+    }),
+    redirect: 'error',
+  });
+  const { payload } = await readResponse(response);
+  if (!response.ok) {
+    throw httpError(payload.error?.message || `Meta WhatsApp voice request failed (${response.status})`, 502);
+  }
+  return { sid: payload.messages?.[0]?.id || null, to: destination };
+}
+
+async function sendWebVoice({ config, to, audioBase64, mimeType, sessionToken }) {
+  const destination = normalizePhone(to);
+  if (!destination) throw httpError('Missing destination number', 400);
+  const payload = await whatsappGatewayRequest(config, '/messages/send-voice', {
+    method: 'POST',
+    body: { to: destination, audioBase64, mimeType: mimeType || 'audio/ogg' },
+    sessionToken,
+  });
+  return { sid: payload.sid || null, to: payload.to || destination };
+}
+
+async function sendWhatsappVoice({ to, audioBase64, mimeType, sessionToken }) {
+  const config = await getChannelTransportConfig('whatsapp');
+  if (!config.configured) throw httpError('WhatsApp is not configured', 400);
+  if (config.provider === 'meta') return sendMetaVoice({ config, to, audioBase64, mimeType });
+  if (config.provider === 'web') return sendWebVoice({ config, to, audioBase64, mimeType, sessionToken });
+  return { sid: null, skipped: true, reason: 'voice_unsupported_provider' };
+}
+
 module.exports = {
   sendSms,
   sendWhatsapp,
+  sendWhatsappVoice,
   sendChannelMessage,
   whatsappGatewayRequest,
   whatsappGatewayTokens,

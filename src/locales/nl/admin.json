@@ -505,7 +505,22 @@
     "updateCustomer": "{{name}} bijwerken",
     "pointsPerCurrency": "Punten per munteenheid",
     "minRedeemPoints": "Minimum in te wisselen punten",
-    "maxRedeemPoints": "Maximum in te wisselen punten"
+    "maxRedeemPoints": "Maximum in te wisselen punten",
+    "dishDescription": "Beschrijving",
+    "dishDescriptionHint": "Zichtbaar op WhatsApp, QR-bestellen en het bezorgmenu.",
+    "allergens": "Allergenen",
+    "allergensHint": "Selecteer bekende allergenen. Gasten zien deze op WhatsApp en klantmenu's.",
+    "allergenExtra": "Overige allergenen",
+    "allergenExtraHint": "Optionele extra labels, gescheiden door komma's.",
+    "allergen.gluten": "Gluten",
+    "allergen.dairy": "Melk",
+    "allergen.eggs": "Eieren",
+    "allergen.nuts": "Noten",
+    "allergen.peanuts": "Pinda's",
+    "allergen.soy": "Soja",
+    "allergen.fish": "Vis",
+    "allergen.shellfish": "Schaaldieren",
+    "allergen.sesame": "Sesam"
   },
   "dishView": {
     "detailsTitle": "Gerechtdetails",
@@ -527,7 +542,10 @@
     "cost": "Kosten",
     "priceLocked": "Prijs vergrendeld",
     "lineTotal": "Regeltotaal",
-    "totalRecipeCost": "Totale receptkosten: {{amount}}"
+    "totalRecipeCost": "Totale receptkosten: {{amount}}",
+    "description": "Beschrijving",
+    "allergens": "Allergenen",
+    "noAllergens": "Geen allergenen vermeld."
   },
   "users": {
     "manageTabs": "Gebruikerstabbladen beheren"
