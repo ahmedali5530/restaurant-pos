@@ -36,7 +36,14 @@
     "colorSurface": "Oppervlak",
     "colorForeground": "Tekst",
     "colorPrimary": "Primair",
-    "colorBorder": "Rand"
+    "colorBorder": "Rand",
+    "navChromeTitle": "Achtergronden van de subzijbalk",
+    "navChromeDescription": "Het sectiepaneel bevat altijd een willekeurig verloop op basis van de huidige primaire kleur. Voeg afbeeldings-URL’s toe om ertussen te wisselen bij een ander scherm.",
+    "navChromeImage": "Afbeelding {{index}}",
+    "navChromePlaceholder": "/foto.jpg of https://…",
+    "navChromeAdd": "Afbeelding toevoegen",
+    "navChromeRemove": "Afbeelding verwijderen",
+    "navChromeInvalid": "Gebruik een lokaal pad dat begint met / of een https-afbeeldings-URL."
   },
   "branding": {
     "title": "Branding",

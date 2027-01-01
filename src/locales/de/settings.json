@@ -36,7 +36,14 @@
     "colorSurface": "Fläche",
     "colorForeground": "Text",
     "colorPrimary": "Primär",
-    "colorBorder": "Rahmen"
+    "colorBorder": "Rahmen",
+    "navChromeTitle": "Hintergründe der Unterseitenleiste",
+    "navChromeDescription": "Das Abschnittsmenü enthält immer einen zufälligen Verlauf aus der aktuellen Primärfarbe. Fügen Sie Bild-URLs hinzu, damit beim Bildschirmwechsel dazwischen gewechselt wird.",
+    "navChromeImage": "Bild {{index}}",
+    "navChromePlaceholder": "/foto.jpg oder https://…",
+    "navChromeAdd": "Bild hinzufügen",
+    "navChromeRemove": "Bild entfernen",
+    "navChromeInvalid": "Verwenden Sie einen lokalen Pfad, der mit / beginnt, oder eine HTTPS-Bild-URL."
   },
   "branding": {
     "title": "Branding",

@@ -36,7 +36,14 @@
     "colorSurface": "Superfície",
     "colorForeground": "Texto",
     "colorPrimary": "Primário",
-    "colorBorder": "Borda"
+    "colorBorder": "Borda",
+    "navChromeTitle": "Fundos da barra secundária",
+    "navChromeDescription": "O painel da seção sempre inclui um degradê aleatório criado a partir da cor primária atual. Adicione URLs de imagens para alternar entre elas ao mudar de tela.",
+    "navChromeImage": "Imagem {{index}}",
+    "navChromePlaceholder": "/foto.jpg ou https://…",
+    "navChromeAdd": "Adicionar imagem",
+    "navChromeRemove": "Remover imagem",
+    "navChromeInvalid": "Use um caminho local que comece com / ou uma URL de imagem https."
   },
   "branding": {
     "title": "Identidade visual",

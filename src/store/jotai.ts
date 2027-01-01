@@ -138,6 +138,8 @@ export interface AppPageInterface {
   customPaletteBase?: { canvas: string; surface: string; foreground: string; primary: string }
   /** @deprecated Prefer customPrimary; kept for older device storage. */
   customPalette?: BrandPalette
+  /** Image URLs rotated on the section flyout with a generated primary gradient. */
+  navChromeImages?: string[]
   /** Last What's New release date dismissed on this device (YYYY-MM-DD). */
   whatsNewDismissedDate?: string
   /** @deprecated Prefer whatsNewDismissedDate */

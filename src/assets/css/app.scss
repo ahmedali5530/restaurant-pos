@@ -832,6 +832,46 @@ table th {
   to { transform: translateX(100%); }
 }
 
+/* Flyout chrome only. JS rotates --nav-chrome-bg-image between a generated
+   primary gradient and any configured images when the screen changes. */
+:root {
+  --nav-chrome-bg-image: linear-gradient(
+    165deg,
+    rgb(var(--primary) / 0.55) 0%,
+    rgb(var(--info) / 0.4) 48%,
+    rgb(var(--warning) / 0.38) 100%
+  );
+  --nav-chrome-bg-rotate: 0deg;
+  --nav-chrome-blur: 10px;
+}
+
+.nav-chrome-bg-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-chrome-bg {
+  position: absolute;
+  inset: -45%;
+  background-image: var(--nav-chrome-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: rotate(var(--nav-chrome-bg-rotate));
+  filter: blur(var(--nav-chrome-blur));
+}
+
+.nav-chrome-frost {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--surface-elevated) / 0.7);
+  backdrop-filter: blur(var(--nav-chrome-blur));
+  -webkit-backdrop-filter: blur(var(--nav-chrome-blur));
+}
+
 .nav-flyout[data-state="open"] {
   animation: overlay-flyout-in var(--motion-panel) var(--ease-out);
 }

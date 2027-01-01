@@ -18,6 +18,7 @@ export type SettingsBackupDevicePrefs = {
   customPalette?: BrandPalette;
   touch?: boolean;
   posMode?: "restaurant" | "retail";
+  navChromeImages?: string[];
 };
 
 export type SettingsBackupRow = {
@@ -53,6 +54,7 @@ const DEVICE_PREF_KEYS = [
   "customPalette",
   "touch",
   "posMode",
+  "navChromeImages",
 ] as const;
 
 export function extractDevicePrefs(
@@ -69,6 +71,7 @@ export function extractDevicePrefs(
     if (page.customPaletteBase != null) prefs.customPaletteBase = page.customPaletteBase;
     if (page.customPalette != null) prefs.customPalette = page.customPalette;
     if (page.touch != null) prefs.touch = page.touch;
+    if (page.navChromeImages != null) prefs.navChromeImages = page.navChromeImages;
   }
   if (state?.posMode === "retail" || state?.posMode === "restaurant") {
     prefs.posMode = state.posMode;
@@ -93,6 +96,7 @@ export function buildAppPagePrefsPatch(
   if (prefs.customPaletteBase != null) patch.customPaletteBase = prefs.customPaletteBase;
   if (prefs.customPalette != null) patch.customPalette = prefs.customPalette;
   if (prefs.touch != null) patch.touch = prefs.touch;
+  if (prefs.navChromeImages != null) patch.navChromeImages = prefs.navChromeImages;
   return patch;
 }
 

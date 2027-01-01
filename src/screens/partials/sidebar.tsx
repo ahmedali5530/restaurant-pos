@@ -3,7 +3,7 @@ import { appPage } from "@/store/jotai.ts";
 import { cn } from "@/lib/utils.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { Input } from "@/components/common/input/input.tsx";
-import { CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import { CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import {
   ADMIN,
@@ -31,6 +31,7 @@ import { useOverlayPresence } from "@/hooks/useOverlayPresence.ts";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { useTranslation } from "react-i18next";
 import { lockSession, logoutSession } from "@/lib/session.actions.ts";
+import { applyNavChromeBackground, isNavChromeSectionArrival, navChromeScreenPath, preloadNavChromeImages } from "@/lib/nav-chrome.ts";
 import { SecurityAlertsBadge } from "@/components/admin/security-alerts/alert-badge.tsx";
 import { Focusable, TooltipTrigger } from "react-aria-components";
 import { Tooltip } from "@/components/common/react-aria/tooltip.tsx";
@@ -222,6 +223,7 @@ export const Sidebar = () => {
   };
   const railRef = useRef<HTMLDivElement>(null);
   const flyoutRef = useRef<HTMLDivElement>(null);
+  const pendingChromePath = useRef<string | null>(null);
   const flyoutPresence = useOverlayPresence(Boolean(openSection), 180);
   const lastFlyoutSectionRef = useRef<string | null>(openSection);
   if (openSection) {
@@ -301,6 +303,29 @@ export const Sidebar = () => {
     return flyoutChildren.filter((child) => child.title.toLowerCase().includes(query));
   }, [flyoutChildren, flyoutQuery]);
 
+  const rotateChromeTo = (path: string) => {
+    pendingChromePath.current = path;
+    preloadNavChromeImages(page.navChromeImages);
+    applyNavChromeBackground(path, page.navChromeImages);
+  };
+
+  useLayoutEffect(() => {
+    preloadNavChromeImages(page.navChromeImages);
+    const pending = pendingChromePath.current;
+    if (pending) {
+      const current = navChromeScreenPath(pathInfo);
+      const target = navChromeScreenPath(pending);
+      if (current === target || isNavChromeSectionArrival(target, current)) {
+        pendingChromePath.current = null;
+        applyNavChromeBackground(pathInfo, page.navChromeImages);
+        return;
+      }
+      applyNavChromeBackground(pending, page.navChromeImages);
+      return;
+    }
+    applyNavChromeBackground(pathInfo, page.navChromeImages);
+  }, [pathInfo, page.navChromeImages, page.brand, page.customPrimary, page.theme]);
+
   useEffect(() => {
     if (!openSection) return;
 
@@ -333,6 +358,7 @@ export const Sidebar = () => {
       setFlyoutQuery('');
       setOpenSection(item.link);
       if (!isPathActive(pathInfo, item.link)) {
+        rotateChromeTo(item.link);
         navigation(item.link);
       }
       return;
@@ -340,13 +366,16 @@ export const Sidebar = () => {
 
     closeFlyout();
     if (item.link === REPORTS) {
+      rotateChromeTo(REPORTS);
       navigation(REPORTS);
       return;
     }
+    rotateChromeTo(item.link);
     navigation(item.link);
   };
 
   const onChildClick = (path: string) => {
+    rotateChromeTo(path);
     navigation(path);
     closeFlyout();
   };
@@ -354,14 +383,16 @@ export const Sidebar = () => {
   const onSecurityAlertsBadgeClick = (event: { stopPropagation: () => void }) => {
     event.stopPropagation();
     closeFlyout();
+    rotateChromeTo('/admin/security_alerts');
     navigation('/admin/security_alerts');
   };
 
   return (
-    <div
-      ref={railRef}
-      className="relative flex flex-col h-full min-h-0 items-center sidebar border border-y-0 border-border bg-surface-elevated/50 backdrop-blur text-foreground w-16"
-    >
+    <>
+      <div
+        ref={railRef}
+        className="relative flex flex-col h-full min-h-0 items-center sidebar border border-y-0 border-border bg-surface-elevated/50 backdrop-blur text-foreground w-16"
+      >
       <div className="w-full flex-1 min-h-0">
         <ScrollContainer className="h-full" hideScrollbars={false}>
           <div className="p-1 flex flex-col gap-0.5">
@@ -418,6 +449,9 @@ export const Sidebar = () => {
                   aria-label={t('sidebar.settings')}
                   onClick={() => {
                     closeFlyout();
+                    if (!isPathActive(pathInfo, SETTINGS)) {
+                      rotateChromeTo(SETTINGS);
+                    }
                     navigation(SETTINGS);
                   }}
                   className={cn(
@@ -437,7 +471,12 @@ export const Sidebar = () => {
                 to={CLOCK}
                 data-testid="nav-clock"
                 aria-label={t('sidebar.clock')}
-                onClick={() => closeFlyout()}
+                onClick={() => {
+                  closeFlyout();
+                  if (!isPathActive(pathInfo, CLOCK)) {
+                    rotateChromeTo(CLOCK);
+                  }
+                }}
                 className={cn(
                   'relative flex items-center justify-center cursor-pointer p-1.5 rounded-xl pressable w-full min-h-9 no-underline text-foreground',
                   isPathActive(pathInfo, CLOCK) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
@@ -468,6 +507,7 @@ export const Sidebar = () => {
           </IconTooltipButton>
         </div>
       </div>
+      </div>
 
       {flyoutPresence.mounted && flyoutSection && (
         <div
@@ -476,9 +516,13 @@ export const Sidebar = () => {
           data-state={flyoutPresence.state}
           role="dialog"
           aria-label={t(SECTION_TITLE_KEYS[flyoutSection] ?? 'sidebar.manage')}
-          className="nav-flyout absolute z-50 start-16 top-0 bottom-0 w-72 rounded-none border-y-0 border-e border-border bg-surface-elevated shadow-xl flex flex-col overflow-hidden"
+          className="nav-flyout absolute z-50 start-16 top-0 bottom-0 w-72 rounded-none border-y-0 border-e border-border shadow-xl flex flex-col overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-2 px-3 py-3 border-b border-border">
+          <div className="nav-chrome-bg-clip" aria-hidden="true">
+            <div className="nav-chrome-bg" />
+            <div className="nav-chrome-frost" />
+          </div>
+          <div className="relative z-10 flex items-center justify-between gap-2 px-3 py-3 border-b border-border">
             <h2 className="text-sm font-semibold text-foreground truncate">
               {t(SECTION_TITLE_KEYS[flyoutSection] ?? 'sidebar.manage')}
             </h2>
@@ -492,7 +536,7 @@ export const Sidebar = () => {
             </button>
           </div>
           {SEARCHABLE_SECTIONS.has(flyoutSection) && (
-            <div className="px-3 pt-3">
+            <div className="relative z-10 px-3 pt-3">
               <div>
                 <Input
                   value={flyoutQuery}
@@ -505,7 +549,7 @@ export const Sidebar = () => {
               </div>
             </div>
           )}
-          <ScrollContainer className="flex-1 min-h-0 overflow-auto px-2 py-2" hideScrollbars={false}>
+          <ScrollContainer className="relative z-10 flex-1 min-h-0 overflow-auto px-2 py-2" hideScrollbars={false}>
             <div className="flex flex-col gap-0.5">
               {filteredChildren.length === 0 ? (
                 <p className="px-2 py-3 text-sm text-muted">{t('common:table.noResults')}</p>
@@ -540,6 +584,6 @@ export const Sidebar = () => {
           </ScrollContainer>
         </div>
       )}
-    </div>
+    </>
   )
 }

@@ -36,7 +36,14 @@
     "colorSurface": "Superficie",
     "colorForeground": "Texto",
     "colorPrimary": "Primario",
-    "colorBorder": "Borde"
+    "colorBorder": "Borde",
+    "navChromeTitle": "Fondos de la barra secundaria",
+    "navChromeDescription": "El panel de sección siempre incluye un degradado aleatorio creado a partir del color primario actual. Añada URL de imágenes para rotarlas al cambiar de pantalla.",
+    "navChromeImage": "Imagen {{index}}",
+    "navChromePlaceholder": "/foto.jpg o https://…",
+    "navChromeAdd": "Añadir imagen",
+    "navChromeRemove": "Quitar imagen",
+    "navChromeInvalid": "Use una ruta local que empiece por / o una URL de imagen https."
   },
   "branding": {
     "title": "Marca",

@@ -8,6 +8,13 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2027-01-01',
+    title: 'Frosted sidebars',
+    items: [
+      'Section flyouts sit on a frosted background that rotates between a generated primary-color gradient and any images set in Settings → Appearance.',
+    ],
+  },
+  {
+    date: '2027-01-01',
     title: 'Dish notes, WhatsApp menu, and voice orders',
     items: [
       'Dishes can store a guest-facing description and allergen tags. The same fields show on the dish form, QR table ordering, and the delivery menu.',

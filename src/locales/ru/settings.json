@@ -36,7 +36,14 @@
     "colorSurface": "Поверхность",
     "colorForeground": "Текст",
     "colorPrimary": "Основной",
-    "colorBorder": "Граница"
+    "colorBorder": "Граница",
+    "navChromeTitle": "Фоны дополнительной панели",
+    "navChromeDescription": "Панель раздела всегда включает случайный градиент из текущего основного цвета. Добавьте URL изображений, чтобы они сменялись при переходе между экранами.",
+    "navChromeImage": "Изображение {{index}}",
+    "navChromePlaceholder": "/photo.jpg или https://…",
+    "navChromeAdd": "Добавить изображение",
+    "navChromeRemove": "Удалить изображение",
+    "navChromeInvalid": "Укажите локальный путь, начинающийся с /, или HTTPS-ссылку на изображение."
   },
   "branding": {
     "title": "Брендинг",

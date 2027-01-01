@@ -36,7 +36,14 @@
     "colorSurface": "Surface",
     "colorForeground": "Text",
     "colorPrimary": "Primary",
-    "colorBorder": "Border"
+    "colorBorder": "Border",
+    "navChromeTitle": "Sub-sidebar backgrounds",
+    "navChromeDescription": "The section flyout always includes a random gradient built from the current primary color. Add image URLs to rotate through them when you change screens.",
+    "navChromeImage": "Image {{index}}",
+    "navChromePlaceholder": "/photo.jpg or https://…",
+    "navChromeAdd": "Add image",
+    "navChromeRemove": "Remove image",
+    "navChromeInvalid": "Use a local path starting with / or an https image URL."
   },
   "branding": {
     "title": "Branding",

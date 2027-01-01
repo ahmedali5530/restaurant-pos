@@ -36,7 +36,14 @@
     "colorSurface": "Surface",
     "colorForeground": "Texte",
     "colorPrimary": "Primaire",
-    "colorBorder": "Bordure"
+    "colorBorder": "Bordure",
+    "navChromeTitle": "Arrière-plans de la barre secondaire",
+    "navChromeDescription": "Le panneau de section inclut toujours un dégradé aléatoire construit à partir de la couleur primaire actuelle. Ajoutez des URL d’images pour les faire défiler lors d’un changement d’écran.",
+    "navChromeImage": "Image {{index}}",
+    "navChromePlaceholder": "/photo.jpg ou https://…",
+    "navChromeAdd": "Ajouter une image",
+    "navChromeRemove": "Retirer l’image",
+    "navChromeInvalid": "Utilisez un chemin local commençant par / ou une URL d’image https."
   },
   "branding": {
     "title": "Image de marque",

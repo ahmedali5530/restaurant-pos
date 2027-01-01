@@ -36,7 +36,14 @@
     "colorSurface": "Superficie",
     "colorForeground": "Testo",
     "colorPrimary": "Primario",
-    "colorBorder": "Bordo"
+    "colorBorder": "Bordo",
+    "navChromeTitle": "Sfondi della barra secondaria",
+    "navChromeDescription": "Il pannello di sezione include sempre un gradiente casuale creato dal colore primario corrente. Aggiungi URL di immagini per ruotarli quando cambi schermata.",
+    "navChromeImage": "Immagine {{index}}",
+    "navChromePlaceholder": "/foto.jpg o https://…",
+    "navChromeAdd": "Aggiungi immagine",
+    "navChromeRemove": "Rimuovi immagine",
+    "navChromeInvalid": "Usa un percorso locale che inizia con / oppure un URL immagine https."
   },
   "branding": {
     "title": "Branding",

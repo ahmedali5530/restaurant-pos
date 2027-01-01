@@ -36,7 +36,14 @@
     "colorSurface": "Yüzey",
     "colorForeground": "Metin",
     "colorPrimary": "Ana renk",
-    "colorBorder": "Kenarlık"
+    "colorBorder": "Kenarlık",
+    "navChromeTitle": "Alt kenar çubuğu arka planları",
+    "navChromeDescription": "Bölüm paneli her zaman geçerli ana renkten üretilen rastgele bir geçiş içerir. Ekran değişince sırayla göstermek için görsel URL’leri ekleyin.",
+    "navChromeImage": "Görsel {{index}}",
+    "navChromePlaceholder": "/foto.jpg veya https://…",
+    "navChromeAdd": "Görsel ekle",
+    "navChromeRemove": "Görseli kaldır",
+    "navChromeInvalid": "/ ile başlayan yerel bir yol veya https görsel URL’si kullanın."
   },
   "branding": {
     "title": "Marka",

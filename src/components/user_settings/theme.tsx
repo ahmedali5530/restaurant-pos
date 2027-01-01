@@ -20,6 +20,8 @@ import {
   normalizeHex,
 } from '@/lib/derive-brand-palette.ts';
 import { resolveBrandPalette } from '@/lib/brand-palettes.ts';
+import { navChromeImagesOf, normalizeNavChromeImage } from '@/lib/nav-chrome.ts';
+import { TrashIcon } from '@phosphor-icons/react';
 
 export const ThemeSettings = () => {
   const [page, setPage] = useAtom(appPage);
@@ -29,11 +31,21 @@ export const ThemeSettings = () => {
   const currentBrand: AppBrandId = page.brand ?? DEFAULT_BRAND;
   const storedPrimary = normalizeHex(page.customPrimary) ?? DEFAULT_CUSTOM_PRIMARY;
   const [hexDraft, setHexDraft] = useState(storedPrimary);
+  const storedImages = navChromeImagesOf(page.navChromeImages);
+  const [imageDrafts, setImageDrafts] = useState<string[]>(storedImages.length ? storedImages : ['']);
 
   const preview = useMemo(() => {
     const hex = normalizeHex(hexDraft) ?? storedPrimary;
     return resolveBrandPalette('custom', resolvedTheme, hex);
   }, [hexDraft, storedPrimary, resolvedTheme]);
+
+  const persistImages = (drafts: string[]) => {
+    setImageDrafts(drafts);
+    setPage((prev) => ({
+      ...prev,
+      navChromeImages: navChromeImagesOf(drafts),
+    }));
+  };
 
   const applyCustomPrimary = (raw: string) => {
     const hex = normalizeHex(raw);
@@ -182,6 +194,64 @@ export const ThemeSettings = () => {
           </div>
         </div>
       ) : null}
+
+      <div className="mt-6" data-testid="settings-nav-chrome">
+        <h3 className="text-base font-semibold mb-1">{t('theme.navChromeTitle')}</h3>
+        <p className="text-sm text-muted mb-3">{t('theme.navChromeDescription')}</p>
+        <div className="flex flex-col gap-2">
+          {imageDrafts.map((draft, index) => (
+            <div key={index} className="flex items-end gap-2">
+              <div className="min-w-0 flex-1">
+                <label className="form-label" htmlFor={`nav-chrome-image-${index}`}>
+                  {t('theme.navChromeImage', {index: index + 1})}
+                </label>
+                <div>
+                  <Input
+                    id={`nav-chrome-image-${index}`}
+                    type="text"
+                    value={draft}
+                    placeholder={t('theme.navChromePlaceholder')}
+                    data-testid={`settings-nav-chrome-image-${index}`}
+                    onChange={(event) => {
+                      const next = [...imageDrafts];
+                      next[index] = event.target.value;
+                      setImageDrafts(next);
+                    }}
+                    onBlur={() => persistImages(imageDrafts)}
+                  />
+                </div>
+                {draft.trim() && !normalizeNavChromeImage(draft) ? (
+                  <p className="mt-1 text-xs text-danger">{t('theme.navChromeInvalid')}</p>
+                ) : null}
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                aria-label={t('theme.navChromeRemove')}
+                onClick={() => {
+                  const next = imageDrafts.filter((_, itemIndex) => itemIndex !== index);
+                  persistImages(next.length ? next : ['']);
+                }}
+              >
+                <TrashIcon />
+              </Button>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3">
+          <Button
+            type="button"
+            variant="secondary"
+            data-testid="settings-nav-chrome-add"
+            onClick={() => {
+              persistImages(imageDrafts);
+              setImageDrafts((drafts) => [...navChromeImagesOf(drafts), '']);
+            }}
+          >
+            {t('theme.navChromeAdd')}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };

@@ -36,7 +36,14 @@
     "colorSurface": "السطح",
     "colorForeground": "النص",
     "colorPrimary": "اللون الأساسي",
-    "colorBorder": "الحدود"
+    "colorBorder": "الحدود",
+    "navChromeTitle": "خلفيات الشريط الفرعي",
+    "navChromeDescription": "تتضمن لوحة القسم دائمًا تدرجًا عشوائيًا مبنيًا من اللون الأساسي الحالي. أضف روابط صور للتبديل بينها عند تغيير الشاشات.",
+    "navChromeImage": "صورة {{index}}",
+    "navChromePlaceholder": "/photo.jpg أو https://…",
+    "navChromeAdd": "إضافة صورة",
+    "navChromeRemove": "إزالة الصورة",
+    "navChromeInvalid": "استخدم مسارًا محليًا يبدأ بـ / أو رابط صورة https."
   },
   "branding": {
     "title": "الهوية البصرية",
