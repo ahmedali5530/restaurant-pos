@@ -6,7 +6,7 @@ import { calculateOrderTotal } from "@/lib/cart.ts";
 import { withCurrency } from "@/lib/utils.ts";
 import { cn } from "@/lib/utils.ts";
 import { toLuxonDateTime } from "@/lib/datetime.ts";
-import { Bicycle, Check, Clock, Invoice, MapPin, ShoppingBag, User } from "@phosphor-icons/react";
+import { BicycleIcon, CheckIcon, ClockIcon, InvoiceIcon, MapPinIcon, ShoppingBagIcon, UserIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 interface DeliveryOrderItemProps {
@@ -49,7 +49,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
       case 'accepted':
         return {
           text: 'Accepted - Waiting for rider',
-          icon: Check,
+          icon: CheckIcon,
           className: 'bg-info-100 text-info-700 border-info-300'
         };
       case 'rider_assigned':
@@ -57,13 +57,13 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
           text: delivery?.rider 
             ? `Rider assigned: ${delivery.rider.first_name} ${delivery.rider.last_name}`
             : 'Rider assigned',
-          icon: User,
+          icon: UserIcon,
           className: 'bg-primary-100 text-primary border-primary-300'
         };
       case 'on_the_way':
         return {
           text: 'Out for delivery',
-          icon: Bicycle,
+          icon: BicycleIcon,
           className: 'bg-success-100 text-success-700 border-success-300'
         };
       default:
@@ -91,7 +91,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
             #{getInvoiceNumber(order)}
           </h3>
           <div className="flex items-center gap-2 mt-1">
-            <Clock className="text-xs text-muted" />
+            <ClockIcon className="text-xs text-muted" />
             <span className="text-xs text-muted">
               {toLuxonDateTime(order.created_at).toFormat("hh:mm a")}
             </span>
@@ -125,7 +125,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
 
       {/* Delivery Address */}
       <div className="mb-3 flex items-start gap-2">
-        <MapPin className="text-primary mt-1 flex-shrink-0" />
+        <MapPinIcon className="text-primary mt-1 flex-shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="text-sm text-foreground line-clamp-2">{address}</p>
           {secondaryAddress && (
@@ -137,7 +137,7 @@ export const DeliveryOrderItem: React.FC<DeliveryOrderItemProps> = ({
       {/* Order Summary */}
       <div className="flex items-center justify-between pt-3 border-t border-border">
         <div className="flex items-center gap-2">
-          <ShoppingBag className="text-muted text-sm" />
+          <ShoppingBagIcon className="text-muted text-sm" />
           <span className="text-sm text-muted">
             {items.length} {items.length === 1 ? "item" : "items"}
           </span>

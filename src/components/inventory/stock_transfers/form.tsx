@@ -39,7 +39,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 type SelectOption = {label: string; value: string} | null;
 
@@ -474,7 +474,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
             <div className="mb-3">
               <Button
                 type="button"
-                icon={Plus}
+                icon={PlusIcon}
                 variant="primary"
                 onClick={() => append(createEmptyItem() as any)}
               >
@@ -541,7 +541,7 @@ export const StockTransferForm = ({open, onClose, data}: Props) => {
                   onClick={() => remove(index)}
                   disabled={fields.length <= 1}
                 >
-                  <Trash />
+                  <TrashIcon />
                 </IconTooltipButton>
               </div>
             ))}

@@ -15,7 +15,7 @@ import { setReservationStatus } from "@/lib/reservations/save.ts";
 import { notifyReservationGuest } from "@/lib/reservations/notify.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
-import { Chair, Check, PencilSimple, Plus, Prohibit, UserMinus } from "@phosphor-icons/react";
+import { ChairIcon, CheckIcon, PencilSimpleIcon, PlusIcon, ProhibitIcon, UserMinusIcon } from "@phosphor-icons/react";
 
 const tableLabel = (row: Reservation) => {
   const table = row.table;
@@ -95,7 +95,7 @@ export const ReservationsList = () => {
                 }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
               }}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             {row.status === "pending" && (
               <IconTooltipButton
@@ -105,7 +105,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "confirmed"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <Check />
+                <CheckIcon />
               </IconTooltipButton>
             )}
             {canAct && (
@@ -116,7 +116,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "seated"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <Chair />
+                <ChairIcon />
               </IconTooltipButton>
             )}
             {canAct && (
@@ -127,7 +127,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "no_show"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <UserMinus />
+                <UserMinusIcon />
               </IconTooltipButton>
             )}
             {canAct && (
@@ -138,7 +138,7 @@ export const ReservationsList = () => {
                   protectAction(() => { void applyStatus(row, "cancelled"); }, { module: "loyalty.reservations.update", description: getAccessRuleChildLabel("loyalty.reservations.update") });
                 }}
               >
-                <Prohibit />
+                <ProhibitIcon />
               </IconTooltipButton>
             )}
           </div>
@@ -157,7 +157,7 @@ export const ReservationsList = () => {
           <Button
             variant="primary"
             data-testid="reservations-add"
-            icon={Plus}
+            icon={PlusIcon}
             key="new-reservation"
             onClick={() => {
               protectAction(() => {

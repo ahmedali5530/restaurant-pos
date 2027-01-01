@@ -67,7 +67,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import {getLastPurchasePrice} from "@/lib/inventory/last.purchase.price.ts";
-import { Invoice, Plus, Trash } from "@phosphor-icons/react";
+import { InvoiceIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 type PurchaseMethod = "manual" | "csv" | "purchase_order";
 
@@ -882,7 +882,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 <IconTooltipButton label={t('common:actions.add')}
                   disabled={data?.purchase_order !== undefined}
                   type="button" variant="primary" onClick={() => setPurchaseOrderModal(true)}>
-                  <Plus />
+                  <PlusIcon />
                 </IconTooltipButton>
               </div>
             )}
@@ -953,7 +953,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
               <div className="mb-3">
                 <Button
                   type="button"
-                  icon={Plus}
+                  icon={PlusIcon}
                   variant="primary"
                   disabled={!isManualMethod}
                   onClick={() => append({
@@ -1253,7 +1253,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                           disabled={isPurchaseOrderMethod}
                           onClick={() => remove(index)}
                         >
-                          <Trash />
+                          <TrashIcon />
                         </IconTooltipButton>
                       </div>
                     </div>
@@ -1370,7 +1370,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                 <div className="mb-3">
                   <Button
                     type="button"
-                    icon={Plus}
+                    icon={PlusIcon}
                     variant="primary"
                     onClick={() =>
                       appendExtra({
@@ -1468,7 +1468,7 @@ export const InventoryPurchaseForm = ({open, onClose, data}: Props) => {
                        
                         onClick={() => removeExtra(index)}
                       >
-                        <Trash />
+                        <TrashIcon />
                       </IconTooltipButton>
                     </div>
                   </div>

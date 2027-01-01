@@ -23,7 +23,7 @@ import {
   emitJournalReversed,
   publishJournalEntry,
 } from "@/integrations/storage/account-journal-repository.ts";
-import { ArrowCounterClockwise, Check, Eye, Plus } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, CheckIcon, EyeIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const JournalEntries = () => {
   const { t } = useTranslation(['accounts', 'common']);
@@ -197,7 +197,7 @@ export const JournalEntries = () => {
               setViewModal(true);
             }}
           >
-            <Eye />
+            <EyeIcon />
           </IconTooltipButton>
           {info.row.original.status === 'draft' && (
             <DeleteConfirm
@@ -206,7 +206,7 @@ export const JournalEntries = () => {
               onConfirm={() => handlePublish(info.row.original)}
             >
               <IconTooltipButton label={t('common:actions.approve')} variant="success">
-                <Check />
+                <CheckIcon />
               </IconTooltipButton>
             </DeleteConfirm>
           )}
@@ -217,7 +217,7 @@ export const JournalEntries = () => {
               onConfirm={() => handleReverse(info.row.original)}
             >
               <IconTooltipButton label={t('common:actions.edit')} variant="warning">
-                <ArrowCounterClockwise />
+                <ArrowCounterClockwiseIcon />
               </IconTooltipButton>
             </DeleteConfirm>
           )}
@@ -239,7 +239,7 @@ export const JournalEntries = () => {
             onClick={() => setModal(true)}
             disabled={(accountHook?.data?.data || []).length < 2}
           >
-            <Plus className="mr-2" /> {t('actions.journalEntry')}
+            <PlusIcon className="mr-2" /> {t('actions.journalEntry')}
           </Button>
         ]}
       />

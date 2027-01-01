@@ -19,7 +19,7 @@ import { toRecordId } from "@/lib/utils.ts";
 import { posStore } from "@/infrastructure/pos-store/pos-store.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 type MemberOption = { label: string; value: string };
 
@@ -105,7 +105,7 @@ export const LoyaltyGroupsPanel = () => {
             }, { module: "loyalty.groups.update", description: getAccessRuleChildLabel("loyalty.groups.update") });
           }}
         >
-          <PencilSimple />
+          <PencilSimpleIcon />
         </IconTooltipButton>
       ),
     }),
@@ -162,7 +162,7 @@ export const LoyaltyGroupsPanel = () => {
           <Button
             key="new-group"
             variant="primary"
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="loyalty-add-group"
             onClick={() => {
               protectAction(() => {

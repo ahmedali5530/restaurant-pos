@@ -20,7 +20,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
+import { CheckIcon, PencilSimpleIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 
 export const AdminCategories = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -72,8 +72,8 @@ export const AdminCategories = () => {
     columnHelper.accessor("show_in_menu", {
       header: t('columns.showInMenu'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <Check className="text-success-500" /> :
-        <X className="text-danger-500" />
+      cell: info => info.getValue() ? <CheckIcon className="text-success-500" /> :
+        <XIcon className="text-danger-500" />
     }),
     columnHelper.accessor("priority", {
       header: t('columns.priority'),
@@ -98,7 +98,7 @@ export const AdminCategories = () => {
                   description: getAccessRuleChildLabel('admin.categories.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm message={t('delete.category', { name: info.row.original.name })} onConfirm={() => protectAction(async () => {
               await executeSettingsDelete({
@@ -146,7 +146,7 @@ export const AdminCategories = () => {
               module: 'admin.categories.create',
               description: getAccessRuleChildLabel('admin.categories.create'),
             });
-          }} icon={Plus} data-testid="admin-add-categories">{t('buttons.category')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={PlusIcon} data-testid="admin-add-categories">{t('buttons.category')}</Button></HqCatalogBaseOnlyAction>
         ]}
         enableSelection
         rowSelection={rowSelection}
@@ -168,7 +168,7 @@ export const AdminCategories = () => {
               module: 'admin.categories.update',
               description: getAccessRuleChildLabel('admin.categories.update'),
             });
-          }} icon={PencilSimple}>{t('buttons.bulkEdit')}</Button>
+          }} icon={PencilSimpleIcon}>{t('buttons.bulkEdit')}</Button>
         ]}
       />
 

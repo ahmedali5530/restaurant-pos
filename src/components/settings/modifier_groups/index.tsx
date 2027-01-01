@@ -18,7 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createModifierGroupImportConfig} from "@/components/settings/modifier_groups/modifier-group.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminModifierGroups = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -84,7 +84,7 @@ export const AdminModifierGroups = () => {
                   description: getAccessRuleChildLabel('admin.modifier_groups.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.dish', { name: info.row.original.name })}
@@ -145,7 +145,7 @@ export const AdminModifierGroups = () => {
               module: 'admin.modifier_groups.create',
               description: getAccessRuleChildLabel('admin.modifier_groups.create'),
             });
-          }} icon={Plus} data-testid="admin-add-modifier_groups">{t('buttons.modifierGroup')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={PlusIcon} data-testid="admin-add-modifier_groups">{t('buttons.modifierGroup')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

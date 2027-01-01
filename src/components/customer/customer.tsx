@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import {useDB} from "@/api/db/db.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {cardLookupValue} from "@/lib/loyalty/points.ts";
-import { Check, Pen, UserMinus } from "@phosphor-icons/react";
+import { CheckIcon, PenIcon, UserMinusIcon } from "@phosphor-icons/react";
 
 export interface Props {
   onAttach?: () => void;
@@ -286,7 +286,7 @@ export const Customers = ({
             variant="danger"
             disabled={busy}
             onClick={() => void removeCustomer()}
-            icon={UserMinus}
+            icon={UserMinusIcon}
             data-testid="customer-remove"
           >
             {t("customer.remove")}
@@ -323,7 +323,7 @@ export const Customers = ({
                 <div className="flex gap-1">
                   <IconTooltipButton
                     label={t('common:actions.select')}
-                    icon={Check}
+                    icon={CheckIcon}
                     disabled={busy}
                     onClick={() => {
                       void attachCustomer(item);
@@ -332,7 +332,7 @@ export const Customers = ({
                   />
                   <IconTooltipButton
                     label={t('common:actions.edit')}
-                    icon={Pen}
+                    icon={PenIcon}
                     disabled={busy}
                     onClick={() => {
                       setDraft(item);

@@ -16,7 +16,7 @@ import {DataImportModal} from "@/components/common/data-import/data-import-modal
 import {createAccountImportConfig} from "@/components/accounts/account.import.config.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const ChartOfAccounts = () => {
   const {t} = useTranslation(['accounts', 'common']);
@@ -140,7 +140,7 @@ export const ChartOfAccounts = () => {
               }}
               tabIndex={-1}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             <span className="mx-2 text-gray-300">|</span>
             <Switch
@@ -180,7 +180,7 @@ export const ChartOfAccounts = () => {
               setModal(true);
             }}
           >
-            <Plus className="mr-2" /> {t('actions.account')}
+            <PlusIcon className="mr-2" /> {t('actions.account')}
           </Button>
         ]}
       />

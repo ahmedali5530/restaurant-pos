@@ -19,7 +19,7 @@ import {useReportBranchScope} from "@/hooks/useReportBranchScope.ts";
 import {BranchBreakdown} from "@/components/reports/branch.breakdown.tsx";
 import {getRowBranchId} from "@/api/reports/shared/branch-scope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
-import { CaretDown, CaretRight, Check, Percent } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon, CheckIcon, PercentIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const safeNumber = (value: unknown) => {
@@ -1435,7 +1435,7 @@ const SalesSummary2Body = ({
                         >
                           <span className="flex w-1/2 items-center gap-1.5 pr-1">
                             {hasDetails ? (
-                              <AppIcon icon={isExpanded ? CaretDown : CaretRight} className="w-3 shrink-0 text-muted" />
+                              <AppIcon icon={isExpanded ? CaretDownIcon : CaretRightIcon} className="w-3 shrink-0 text-muted" />
                             ) : (
                               <span className="inline-block w-3 shrink-0" />
                             )}

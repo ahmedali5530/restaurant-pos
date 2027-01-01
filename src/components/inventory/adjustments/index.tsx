@@ -26,7 +26,7 @@ import { toast } from "sonner";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { adjustmentListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
-import { Check, PencilSimple, Plus, Prohibit, UploadSimple } from "@phosphor-icons/react";
+import { CheckIcon, PencilSimpleIcon, PlusIcon, ProhibitIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
 export const InventoryAdjustments = () => {
   const { t } = useTranslation(["inventory", 'common']);
@@ -150,7 +150,7 @@ export const InventoryAdjustments = () => {
                   )
                 }
               >
-                <UploadSimple />
+                <UploadSimpleIcon />
               </IconTooltipButton>
             )}
             {editable && row.status === "draft" && (
@@ -186,7 +186,7 @@ export const InventoryAdjustments = () => {
                   )
                 }
               >
-                <Check />
+                <CheckIcon />
               </IconTooltipButton>
             )}
             {voidable && (
@@ -229,7 +229,7 @@ export const InventoryAdjustments = () => {
                   )
                 }
               >
-                <Prohibit />
+                <ProhibitIcon />
               </IconTooltipButton>
             )}
             {editable && (
@@ -248,7 +248,7 @@ export const InventoryAdjustments = () => {
                   );
                 }}
               >
-                <PencilSimple />
+                <PencilSimpleIcon />
               </Button>
             )}
             {deletable && (
@@ -291,7 +291,7 @@ export const InventoryAdjustments = () => {
             key="adjustment-create"
             variant="primary"
             onClick={() => setFormModal(true)}
-            icon={Plus}
+            icon={PlusIcon}
           >
             {t("buttons.adjustment")}
           </Button>,

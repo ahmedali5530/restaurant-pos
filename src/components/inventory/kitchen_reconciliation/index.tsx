@@ -33,7 +33,7 @@ import {
   createKitchenReconImportConfig,
   type KitchenReconLine,
 } from "@/components/inventory/kitchen_reconciliation/kitchen-recon.import.config.ts";
-import { Check, Plus, Trash } from "@phosphor-icons/react";
+import { CheckIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 type LocationOption = {
   label: string;
@@ -235,7 +235,7 @@ export const KitchenReconciliationScreen = () => {
         <div className="flex gap-2 ml-auto">
           <Button
             variant="primary"
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="inventory-add-reconciliation"
             onClick={handleGenerate}
             isLoading={loading}
@@ -247,7 +247,7 @@ export const KitchenReconciliationScreen = () => {
           {reconciliation && isDraft && (
             <Button
               variant="danger"
-              icon={Trash}
+              icon={TrashIcon}
               onClick={handleDiscard}
               isLoading={loading}
             >
@@ -269,7 +269,7 @@ export const KitchenReconciliationScreen = () => {
           {reconciliation && isDraft && (
             <Button
               variant="success"
-              icon={Check}
+              icon={CheckIcon}
               onClick={handleVerify}
               isLoading={loading}
               disabled={!hasItems}

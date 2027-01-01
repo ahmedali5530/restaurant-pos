@@ -15,7 +15,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {dispatchPrintDetailed} from "@/lib/print.service.ts";
 import {toast} from "sonner";
-import { PencilSimple, Plus, Printer as PrinterIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon, PrinterIcon } from "@phosphor-icons/react";
 
 type TestPrintOutcome = {
   ok: boolean
@@ -152,7 +152,7 @@ export const AdminPrinters = () => {
                   description: getAccessRuleChildLabel('admin.printers.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.printer', { name: info.row.original.name })}
@@ -205,7 +205,7 @@ export const AdminPrinters = () => {
               module: 'admin.printers.create',
               description: getAccessRuleChildLabel('admin.printers.create'),
             });
-          }} icon={Plus} data-testid="admin-add-printers">{t('buttons.printer')}</Button>
+          }} icon={PlusIcon} data-testid="admin-add-printers">{t('buttons.printer')}</Button>
         ]}
       />
 

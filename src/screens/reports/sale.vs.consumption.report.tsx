@@ -16,7 +16,7 @@ import type {
   SaleVsConsumptionReportData,
   SaleVsConsumptionTab,
 } from "@/components/reports/sale-vs-consumption/types.ts";
-import { DownloadSimple } from "@phosphor-icons/react";
+import { DownloadSimpleIcon } from "@phosphor-icons/react";
 
 interface ReportFilters {
   startDate?: string | null;
@@ -232,7 +232,7 @@ export const SaleVsConsumptionReport = () => {
         <Button
           variant="primary"
           size="sm"
-          icon={DownloadSimple}
+          icon={DownloadSimpleIcon}
           onClick={handleExportCsv}
         >
           {t("actions.downloadCsv")}

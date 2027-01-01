@@ -8,7 +8,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {DEFAULT_SECTION_IMAGE_PX, emptyReceiptSection} from "@/api/model/receipt-section.ts";
 import {detectMimeType, toArrayBuffer} from "@/utils/files.ts";
-import { Plus, X } from "@phosphor-icons/react";
+import { PlusIcon, XIcon } from "@phosphor-icons/react";
 
 interface Props {
   control: Control<any>
@@ -209,7 +209,7 @@ const SectionRow = ({
                       className="absolute -top-2 -right-2 bg-danger-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-danger-600 transition-colors"
                       aria-label={t('forms.removeSectionImage')}
                     >
-                      <X size={12} />
+                      <XIcon size={12} />
                     </button>
                   </div>
                 ) : (
@@ -330,7 +330,7 @@ export const ReceiptSectionEditor = ({control, name, label, setValue, getValues}
         <Button
           type="button"
           variant="secondary"
-          icon={Plus}
+          icon={PlusIcon}
           onClick={() => append(emptyReceiptSection())}
         >
           {t('forms.addSection')}

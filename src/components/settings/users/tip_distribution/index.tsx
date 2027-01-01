@@ -13,7 +13,7 @@ import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button
 import {useTranslation} from 'react-i18next';
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface RoleDistributionRow {
   role_id: string
@@ -130,7 +130,7 @@ export const AdminTipDistribution = () => {
           <h3 className="text-lg font-semibold">{t('forms.byRoles')}</h3>
           <Button
             variant="primary"
-            icon={Plus}
+            icon={PlusIcon}
             onClick={() => {
               protectAction(() => {
                 setRoleRows((prev) => [
@@ -192,7 +192,7 @@ export const AdminTipDistribution = () => {
                   module: 'admin.tips_definition.delete',
                   description: getAccessRuleChildLabel('admin.tips_definition.delete'),
                 })}
-              ><Trash /></IconTooltipButton>
+              ><TrashIcon /></IconTooltipButton>
             </div>
           ))}
         </div>
@@ -203,7 +203,7 @@ export const AdminTipDistribution = () => {
           <h3 className="text-lg font-semibold">{t('forms.specificUsers')}</h3>
           <Button
             variant="primary"
-            icon={Plus}
+            icon={PlusIcon}
             onClick={() => {
               protectAction(() => {
                 setUserRows((prev) => [
@@ -271,7 +271,7 @@ export const AdminTipDistribution = () => {
                   module: 'admin.tips_definition.delete',
                   description: getAccessRuleChildLabel('admin.tips_definition.delete'),
                 })}
-              ><Trash /></IconTooltipButton>
+              ><TrashIcon /></IconTooltipButton>
             </div>
           ))}
         </div>

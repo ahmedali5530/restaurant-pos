@@ -18,7 +18,7 @@ import {
 import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {Tables} from "@/api/db/tables.ts";
 import {Loader} from "@/components/common/loader/loader.tsx";
-import { Check, Hash, Infinity as InfinityIcon, Prohibit } from "@phosphor-icons/react";
+import { CheckIcon, HashIcon, InfinityIcon, ProhibitIcon } from "@phosphor-icons/react";
 
 const dishInCategory = (dish: Dish, categoryId: string | null): boolean => {
   if (!categoryId) {
@@ -244,7 +244,7 @@ export const AdminAvailability = () => {
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="success"
-            icon={Check}
+            icon={CheckIcon}
             disabled={saving}
             onClick={() => markAvailable(true)}
             data-testid="availability-mark-available"
@@ -253,7 +253,7 @@ export const AdminAvailability = () => {
           </Button>
           <Button
             variant="danger"
-            icon={Prohibit}
+            icon={ProhibitIcon}
             disabled={saving}
             onClick={() => markAvailable(false)}
             data-testid="availability-mark-unavailable"
@@ -274,7 +274,7 @@ export const AdminAvailability = () => {
           </div>
           <Button
             variant="primary"
-            icon={Hash}
+            icon={HashIcon}
             disabled={saving}
             onClick={setSaleLimit}
             data-testid="availability-set-qty"

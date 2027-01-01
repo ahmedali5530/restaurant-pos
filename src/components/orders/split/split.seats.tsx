@@ -17,7 +17,7 @@ import {appPage} from "@/store/jotai.ts";
 import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {useTranslation} from "react-i18next";
-import { Check } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
 
 interface Props {
   order: OrderModel
@@ -326,7 +326,7 @@ export const SplitBySeats = ({
             <div className="pt-4 border-t border-border mt-4 flex-shrink-0">
               <Button
                 variant="success"
-                icon={Check}
+                icon={CheckIcon}
                 onClick={handleSaveSplits}
                 disabled={!canSave || isSaving}
                 isLoading={isSaving}

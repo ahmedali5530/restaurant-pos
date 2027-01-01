@@ -21,7 +21,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createAttendanceImportConfig} from "@/components/hr/attendance/attendance.import.config.ts";
 import {calendarDateToAppDateTime} from "@/lib/datetime.ts";
 import {getToday} from "@/utils/date.ts";
-import { Check, Plus } from "@phosphor-icons/react";
+import { CheckIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const HrAttendance = () => {
   const {t} = useTranslation("hr");
@@ -131,7 +131,7 @@ export const HrAttendance = () => {
           <IconTooltipButton
             label={t("buttons.approve")}
             variant="success"
-            icon={Check}
+            icon={CheckIcon}
             disabled={approvingId === row.id}
             onClick={() => void handleApprove(row)}
           />
@@ -155,7 +155,7 @@ export const HrAttendance = () => {
             isClearable
             maxValue={getToday()}
           />,
-          <Button key="manual-entry" variant="primary" data-testid="hr-add-attendance" onClick={() => setFormModal(true)} icon={Plus}>
+          <Button key="manual-entry" variant="primary" data-testid="hr-add-attendance" onClick={() => setFormModal(true)} icon={PlusIcon}>
             {t("buttons.manualEntry")}
           </Button>,
           <Button key="attendance-import" variant="primary" onClick={() => setImportModal(true)}>

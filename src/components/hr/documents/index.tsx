@@ -14,7 +14,7 @@ import {DocumentForm} from "@/components/hr/documents/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {viewArrayBufferInNewTab} from "@/utils/files.ts";
 import {toRecordId} from "@/lib/utils.ts";
-import { Eye, PencilSimple, Plus } from "@phosphor-icons/react";
+import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const HrDocuments = () => {
   const {t} = useTranslation("hr");
@@ -85,7 +85,7 @@ export const HrDocuments = () => {
             <IconTooltipButton
               label={t("buttons.view", {defaultValue: "View"})}
               variant="neutral"
-              icon={Eye}
+              icon={EyeIcon}
               disabled={!doc?.content}
               onClick={() => {
                 if (!doc?.content) return;
@@ -95,7 +95,7 @@ export const HrDocuments = () => {
             <IconTooltipButton
               label={t("buttons.edit")}
               variant="primary"
-              icon={PencilSimple}
+              icon={PencilSimpleIcon}
               onClick={() => { setData(row); setFormModal(true); }}
             />
             <DeleteConfirm
@@ -117,7 +117,7 @@ export const HrDocuments = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="document-create" variant="primary" data-testid="hr-add-documents" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
+          <Button key="document-create" variant="primary" data-testid="hr-add-documents" onClick={() => { setData(undefined); setFormModal(true); }} icon={PlusIcon}>
             {t("buttons.document")}
           </Button>,
         ]}

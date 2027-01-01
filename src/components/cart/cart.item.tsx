@@ -13,7 +13,7 @@ import {canAddDishQty, dishSoldMapAtom, soldFromMap, withLiveAvailability,} from
 import {toast} from "sonner";
 import {useDB} from "@/api/db/db.ts";
 import {loadDishCommentTags} from "@/api/model/dish_comment_tags.ts";
-import { Chat, Minus, PencilSimple, Plus, Trash } from "@phosphor-icons/react";
+import { ChatIcon, MinusIcon, PencilSimpleIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface Props {
   item: MenuItem
@@ -137,7 +137,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                   variant="primary"
                   onClick={() => trySetQuantity(item.quantity + 1)}
                   className="!rounded-none"
-                ><Plus /></IconTooltipButton>
+                ><PlusIcon /></IconTooltipButton>
                 <Input
                   type="number"
                   enableKeyboard
@@ -185,7 +185,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                     }))
                   }}
                   className="!rounded-none"
-                ><Minus /></IconTooltipButton>
+                ><MinusIcon /></IconTooltipButton>
                 <IconTooltipButton
                   label={t('common:actions.remove')}
                   flat
@@ -201,7 +201,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                     }))
                   }}
                   className="!rounded-none"
-                ><Trash /></IconTooltipButton>
+                ><TrashIcon /></IconTooltipButton>
               </>
             )}
 
@@ -221,7 +221,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                   }}
                   className="!rounded-none"
                 >
-                  <Chat />
+                  <ChatIcon />
                 </IconTooltipButton>
               </>
             )}
@@ -239,7 +239,7 @@ export const CartItem = ({item, index, selectable = true}: Props) => {
                         setModifiersOpen(true)
                       }}
                       className="mr-2 !rounded-none"
-                    ><PencilSimple /></IconTooltipButton>
+                    ><PencilSimpleIcon /></IconTooltipButton>
                   </>
                 )}
               </div>

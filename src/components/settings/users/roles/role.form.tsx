@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 import { toRecordId } from "@/lib/utils.ts";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
-import { CaretDown, CaretRight } from "@phosphor-icons/react";
+import { CaretDownIcon, CaretRightIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 interface Props {
   open: boolean;
@@ -145,7 +145,7 @@ const ModuleCheckbox = memo(function ModuleCheckbox({
             onClick={() => onToggleExpand(module.key)}
             aria-expanded={expanded}
           >
-            <AppIcon icon={expanded ? CaretDown : CaretRight} size={14} />
+            <AppIcon icon={expanded ? CaretDownIcon : CaretRightIcon} size={14} />
           </button>
         )}
         {(term || !hasChildren) && <span className="w-5 shrink-0" />}

@@ -44,7 +44,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import { normalizeUom } from "@/utils/inventoryUom.ts";
 import { safeNumber } from "@/lib/utils.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 type Option = { label: string; value: string };
 
 interface FormValues {
@@ -415,7 +415,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
                 <Button
                   type="button"
                   variant="secondary"
-                  icon={Plus}
+                  icon={PlusIcon}
                   onClick={() =>
                     append({ item: null, quantity_change: 0, entered_uom: "", unit_cost: "", comments: "" })
                   }
@@ -517,7 +517,7 @@ export const InventoryAdjustmentForm = ({ open, onClose, data }: Props) => {
               <div className="col-span-1">
                 {!locked && fields.length > 1 && (
                   <IconTooltipButton label={t('common:actions.remove')} type="button" variant="danger" onClick={() => remove(index)}>
-                    <Trash />
+                    <TrashIcon />
                   </IconTooltipButton>
                 )}
               </div>

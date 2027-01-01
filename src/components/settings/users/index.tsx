@@ -22,7 +22,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {PROTECTED_LAST_ADMIN_ROLE_NAME} from "@/lib/access.rules.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import {toast} from "sonner";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 const AdminUsersList = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -93,7 +93,7 @@ const AdminUsersList = () => {
                   description: getAccessRuleChildLabel('admin.users.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.user', { name: `${info.row.original.first_name} ${info.row.original.last_name}` })}
@@ -153,7 +153,7 @@ const AdminUsersList = () => {
               module: 'admin.users.create',
               description: getAccessRuleChildLabel('admin.users.create'),
             });
-          }} icon={Plus} data-testid="admin-add-users">{t('buttons.user')}</Button>
+          }} icon={PlusIcon} data-testid="admin-add-users">{t('buttons.user')}</Button>
         ]}
       />
 

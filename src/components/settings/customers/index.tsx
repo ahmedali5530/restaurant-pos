@@ -20,7 +20,7 @@ import { escapePrintHtml, openPrintDocument } from "@/lib/print-window.ts";
 import { DataImportModal } from "@/components/common/data-import/data-import-modal.tsx";
 import { AiSparklesIcon } from "@/components/common/icons/ai-sparkles.tsx";
 import { createCustomerImportConfig } from "@/components/settings/customers/customer.import.config.ts";
-import { ChartBar, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
+import { ChartBarIcon, PencilSimpleIcon, PlusIcon, PrinterIcon } from "@phosphor-icons/react";
 
 export const AdminCustomers = () => {
   const { t } = useTranslation(["loyalty", "common"]);
@@ -94,14 +94,14 @@ export const AdminCustomers = () => {
               });
             }}
           >
-            <PencilSimple />
+            <PencilSimpleIcon />
           </IconTooltipButton>
           <IconTooltipButton
             label={t("buttons.printCard")}
             variant="secondary"
             onClick={() => setPrintCard(info.row.original)}
           >
-            <Printer />
+            <PrinterIcon />
           </IconTooltipButton>
           <IconTooltipButton
             label={t("buttons.analytics")}
@@ -133,7 +133,7 @@ export const AdminCustomers = () => {
               });
             }}
           >
-            <ChartBar />
+            <ChartBarIcon />
           </IconTooltipButton>
         </div>
       ),
@@ -173,7 +173,7 @@ export const AdminCustomers = () => {
                 description: getAccessRuleChildLabel("loyalty.customers.create"),
               });
             }}
-            icon={Plus}
+            icon={PlusIcon}
             key="new-customer"
           >
             {t("buttons.customer")}
@@ -219,7 +219,7 @@ export const AdminCustomers = () => {
             <div>{printCard.card_number || "—"}</div>
             <Button
               variant="primary"
-              icon={Printer}
+              icon={PrinterIcon}
               onClick={() => {
                 const svg = qrRef.current?.innerHTML ?? "";
                 openPrintDocument(`<!doctype html><html><head><meta charset="utf-8"><title>${escapePrintHtml(t("buttons.printCard"))}</title></head><body style="font-family:sans-serif;text-align:center;padding:24px"><h2>${escapePrintHtml(printCard.name || "")}</h2>${svg}<p>${escapePrintHtml(printCard.card_number || "")}</p><script>window.onload=function(){window.focus();window.print();}</script></body></html>`);

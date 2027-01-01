@@ -12,7 +12,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {InventoryUomForm} from "@/components/inventory/units/form.tsx";
 import {useInventoryUomCatalog} from "@/hooks/useInventoryUomCatalog.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const InventoryUnits = () => {
   const {t} = useTranslation(["inventory", "common"]);
@@ -75,7 +75,7 @@ export const InventoryUnits = () => {
             setFormModal(true);
           }}
         >
-          <PencilSimple />
+          <PencilSimpleIcon />
         </IconTooltipButton>
       ),
     }),
@@ -110,7 +110,7 @@ export const InventoryUnits = () => {
               setData(undefined);
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             {t("uom.actions.add")}
           </Button>,

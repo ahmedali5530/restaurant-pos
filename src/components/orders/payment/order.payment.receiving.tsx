@@ -32,7 +32,7 @@ import { hasTempPrint, requestBillPrint } from "@/lib/order-print.ts";
 import { fetchOrderFull } from "@/lib/order-fetch.ts";
 import {settlePaidOrder} from "@/lib/order-settle.ts";
 import {toast} from "sonner";
-import { Printer, X } from "@phosphor-icons/react";
+import { PrinterIcon, XIcon } from "@phosphor-icons/react";
 
 interface Props {
   order: Order
@@ -556,7 +556,7 @@ const OrderPaymentReceivingContent = ({
                   variant={tempPrinted ? "warning" : "primary"}
                   className="flex-1"
                   flat
-                  icon={Printer}
+                  icon={PrinterIcon}
                   size="lg"
                   data-testid="payment-temp-bill"
                   onClick={() => {
@@ -634,7 +634,7 @@ const OrderPaymentReceivingContent = ({
             }}
           >
             <strong className="flex gap-3 justify-center items-center">
-              <X className="text-danger-500 p-2 px-3 rounded border border-danger-500" />
+              <XIcon className="text-danger-500 p-2 px-3 rounded border border-danger-500" />
               {payment.payment_type.name}
             </strong>
             <span>{withCurrency(payment.amount)}</span>

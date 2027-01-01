@@ -6,7 +6,7 @@ import {
   subscribeCatalogRefreshNudge,
   type CatalogRefreshNudgeState,
 } from '@/lib/catalog-refresh-nudge.ts';
-import { ArrowClockwise } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 
 export function CatalogRefreshToolbar() {
   const { t } = useTranslation(['common']);
@@ -27,7 +27,7 @@ export function CatalogRefreshToolbar() {
       onClick={() => openCatalogRefreshPrompt()}
       className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-sm text-warning-700 hover:bg-warning/10"
     >
-      <ArrowClockwise className={nudge.refreshing ? 'animate-spin' : undefined} />
+      <ArrowClockwiseIcon className={nudge.refreshing ? 'animate-spin' : undefined} />
       <span className="hidden sm:inline">{label}</span>
     </button>
   );

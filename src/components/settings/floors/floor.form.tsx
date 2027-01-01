@@ -28,7 +28,7 @@ import {
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
 import { toRecordId } from '@/lib/utils.ts';
-import { File, X } from "@phosphor-icons/react";
+import { FileIcon, XIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -286,7 +286,7 @@ export const FloorForm = ({
                   className="absolute -top-2 -right-2 bg-danger-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-danger-600 transition-colors"
                   aria-label={t('forms.removeBackgroundImage')}
                 >
-                  <X size={12} />
+                  <XIcon size={12} />
                 </button>
               </div>
             ) : (

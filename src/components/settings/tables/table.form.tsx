@@ -27,7 +27,7 @@ import { OrderTypeForm } from "@/components/settings/order_types/order_type.form
 import { PaymentTypeForm } from "@/components/settings/payment_types/payment_type.form.tsx";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -265,7 +265,7 @@ export const TableForm = ({
               />
               <InputError error={errors?.floor?.message} />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setFloorModal(true)}><Plus /></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setFloorModal(true)}><PlusIcon /></IconTooltipButton>
           </div>
 
           <div className="flex gap-3 mb-3">
@@ -305,7 +305,7 @@ export const TableForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}><Plus /></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}><PlusIcon /></IconTooltipButton>
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
@@ -327,7 +327,7 @@ export const TableForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><Plus /></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><PlusIcon /></IconTooltipButton>
           </div>
           <div className="flex gap-3 mb-3 items-end">
             <div className="flex-1">
@@ -349,7 +349,7 @@ export const TableForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><Plus /></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><PlusIcon /></IconTooltipButton>
           </div>
 
           <div>

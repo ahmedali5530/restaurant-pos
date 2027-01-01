@@ -39,7 +39,7 @@ import {
   useCustomerDisplayPublisher,
 } from "@/hooks/useCustomerDisplayPublisher.ts";
 import {useDB} from "@/api/db/db.ts";
-import { ArrowDown, ArrowUp, Barcode } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowUpIcon, BarcodeIcon } from "@phosphor-icons/react";
 
 type AddDishOpts = {
   fractionalQty?: boolean;
@@ -460,7 +460,7 @@ export const QuickOrder = () => {
             data-testid="quick-order-scan-status"
           >
             <div className="flex items-center gap-3">
-              <Barcode className="text-primary text-2xl" />
+              <BarcodeIcon className="text-primary text-2xl" />
               <div className="min-w-0 flex-1">
                 <div className="font-semibold text-foreground">{t("quick-order:scan.title")}</div>
                 <div className="text-sm text-muted truncate">

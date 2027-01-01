@@ -16,7 +16,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createKitchenImportConfig} from "@/components/settings/kitchens/kitchen.import.config.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminKitchens = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -70,7 +70,7 @@ export const AdminKitchens = () => {
                   description: getAccessRuleChildLabel('admin.kitchens.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.kitchen', { name: info.row.original.name })}
@@ -126,7 +126,7 @@ export const AdminKitchens = () => {
               module: 'admin.kitchens.create',
               description: getAccessRuleChildLabel('admin.kitchens.create'),
             });
-          }} icon={Plus} data-testid="admin-add-kitchens">{t('buttons.kitchen')}</Button>
+          }} icon={PlusIcon} data-testid="admin-add-kitchens">{t('buttons.kitchen')}</Button>
         ]}
       />
 

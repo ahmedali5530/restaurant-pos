@@ -29,7 +29,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { ArrowsClockwise, Eye, FilmStrip, Palette, PencilSimple, Plus, TreeStructure } from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon, EyeIcon, FilmStripIcon, PaletteIcon, PencilSimpleIcon, PlusIcon, TreeStructureIcon } from "@phosphor-icons/react";
 
 export const AdminDishes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -108,7 +108,7 @@ export const AdminDishes = () => {
       header: t('columns.photo'),
       cell: info => {
         if (info.getValue()) {
-          return <FilmStrip />
+          return <FilmStripIcon />
         }
       },
       enableColumnFilter: false,
@@ -223,7 +223,7 @@ export const AdminDishes = () => {
                 setData(info.row.original);
                 setViewModal(true);
               }}
-            ><Eye /></IconTooltipButton>
+            ><EyeIcon /></IconTooltipButton>
             <div className="separator"></div>
             <IconTooltipButton label={t('common:actions.edit')}
               variant="primary"
@@ -236,7 +236,7 @@ export const AdminDishes = () => {
                   description: getAccessRuleChildLabel('admin.dishes.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.dish', { name: info.row.original.name })}
@@ -326,7 +326,7 @@ export const AdminDishes = () => {
           <Button
             key="menu-tree"
             variant="secondary"
-            icon={TreeStructure}
+            icon={TreeStructureIcon}
             onClick={() => setMenuTreeModal(true)}
             data-testid="admin-menu-tree"
           >
@@ -335,7 +335,7 @@ export const AdminDishes = () => {
           <Button
             key="menu-designer"
             variant="secondary"
-            icon={Palette}
+            icon={PaletteIcon}
             onClick={() => setMenuDesignerModal(true)}
             data-testid="admin-menu-designer"
           >
@@ -375,7 +375,7 @@ export const AdminDishes = () => {
           >
             <Button
               variant="secondary"
-              icon={ArrowsClockwise}
+              icon={ArrowsClockwiseIcon}
               isLoading={syncingCosts}
               data-testid="admin-sync-dish-costs"
             >
@@ -390,7 +390,7 @@ export const AdminDishes = () => {
               module: 'admin.dishes.create',
               description: getAccessRuleChildLabel('admin.dishes.create'),
             });
-          }} icon={Plus} data-testid="admin-add-dishes">{t('buttons.dish')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={PlusIcon} data-testid="admin-add-dishes">{t('buttons.dish')}</Button></HqCatalogBaseOnlyAction>
         ]}
         enableSelection
         rowSelection={rowSelection}
@@ -412,7 +412,7 @@ export const AdminDishes = () => {
               module: 'admin.dishes.update',
               description: getAccessRuleChildLabel('admin.dishes.update'),
             });
-          }} icon={PencilSimple}>{t('buttons.bulkEdit')}</Button>
+          }} icon={PencilSimpleIcon}>{t('buttons.bulkEdit')}</Button>
         ]}
       />
 

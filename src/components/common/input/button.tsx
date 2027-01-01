@@ -1,6 +1,6 @@
 import {Children, Fragment, isValidElement, ReactNode} from "react";
 import { cn } from "@/lib/utils.ts";
-import { SpinnerGap, type Icon } from "@phosphor-icons/react";
+import { SpinnerGapIcon, type Icon } from "@phosphor-icons/react";
 import { Button as AriaButton, ButtonProps as BaseProps } from 'react-aria-components';
 
 type Variant =
@@ -117,7 +117,7 @@ export const Button = (props: ButtonProps) => {
         </span>
       )}
       {isLoading && (
-        <SpinnerGap className={cn('animate-spin', iconGap)} />
+        <SpinnerGapIcon className={cn('animate-spin', iconGap)} />
       )}
       {(typeof children === "function" ? children : renderButtonLabel(label, hideLabelOnMobile)) as ReactNode}
       {RightIcon && (

@@ -23,7 +23,7 @@ import { fetchPaymentGateways, type PaymentGatewayPublicConfig } from "@/lib/pay
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -393,7 +393,7 @@ export const PaymentTypeForm = ({
                 control={control}
               />
             </div>
-            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTaxModal(true)}><Plus /></IconTooltipButton>
+            <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTaxModal(true)}><PlusIcon /></IconTooltipButton>
           </div>
 
           <div>

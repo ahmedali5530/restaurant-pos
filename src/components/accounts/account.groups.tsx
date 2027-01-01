@@ -12,7 +12,7 @@ import {AccountGroup} from "@/api/model/account.group.ts";
 import {CreateAccountGroup} from "@/components/accounts/create.account.group.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AccountGroups = () => {
   const {t} = useTranslation(['accounts', 'common']);
@@ -72,7 +72,7 @@ export const AccountGroups = () => {
               }}
               tabIndex={-1}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             <span className="mx-2 text-gray-300">|</span>
             <Switch
@@ -101,7 +101,7 @@ export const AccountGroups = () => {
               setModal(true);
             }}
           >
-            <Plus className="mr-2" /> {t('actions.group')}
+            <PlusIcon className="mr-2" /> {t('actions.group')}
           </Button>,
         ]}
       />

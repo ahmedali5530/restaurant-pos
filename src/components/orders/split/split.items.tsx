@@ -18,7 +18,7 @@ import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {useTranslation} from "react-i18next";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { ArrowLeft, Check, Plus, Trash } from "@phosphor-icons/react";
+import { ArrowLeftIcon, CheckIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface Props {
   order: OrderModel
@@ -333,7 +333,7 @@ export const SplitItems = ({
                </div>
                <Button
                  variant="success"
-                 icon={Plus}
+                 icon={PlusIcon}
                  onClick={addSplit}
                  size="lg"
                  className="shadow-lg hover:shadow-green-200"
@@ -368,7 +368,7 @@ export const SplitItems = ({
                              </span>
                              <IconTooltipButton label={t('split.byItems.moveBackToSplitOne')}
                                variant="danger"
-                               icon={Trash}
+                               icon={TrashIcon}
                               
                                size="lg"
                                onClick={() => removeSplit(split.id)}
@@ -402,7 +402,7 @@ export const SplitItems = ({
                                    <div>
                                    <Button
                                      variant="danger"
-                                     icon={ArrowLeft}
+                                     icon={ArrowLeftIcon}
                                     
                                      size="lg"
                                      onClick={() => removeItemFromSplit(item.id, split.id)}
@@ -432,7 +432,7 @@ export const SplitItems = ({
              <div className="pt-4 border-t border-border mt-4 flex-shrink-0">
                <Button
                  variant="success"
-                 icon={Check}
+                 icon={CheckIcon}
                  onClick={handleSaveSplits}
                  disabled={!canSave || isSaving}
                  isLoading={isSaving}

@@ -18,7 +18,7 @@ import {
   loadActiveOrderDiscounts,
   persistOrderDiscounts,
 } from "@/lib/discount-engine/service.ts";
-import { PencilSimple, Percent } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PercentIcon } from "@phosphor-icons/react";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {orderDiscountToAppliedLine} from "@/lib/discount-engine/context.ts";
 import {toTargetId} from "@/lib/discount-engine/target-ids.ts";
@@ -907,7 +907,7 @@ export const OrderPayment = ({
                 {tax
                   ? t('tabs.taxWithRate', {name: tax.name, rate: tax.rate})
                   : t('tabs.tax')}{' '}
-                <PencilSimple />
+                <PencilSimpleIcon />
               </div>
               <div className="text-right">{withCurrency(taxAmount)}</div>
             </div>
@@ -923,7 +923,7 @@ export const OrderPayment = ({
               <div>
                 {t('tabs.discount')}{' '}
                 {cartTotals.discountLines.length > 0 && `(${cartTotals.discountLines.length})`}{' '}
-                <PencilSimple />
+                <PencilSimpleIcon />
               </div>
               <div className="text-right">{withCurrency(cartTotals.discountTotal)}</div>
             </div>
@@ -944,7 +944,7 @@ export const OrderPayment = ({
                 }
               });
             }}>
-              <div>{t('tabs.coupon')} <PencilSimple /></div>
+              <div>{t('tabs.coupon')} <PencilSimpleIcon /></div>
               <div className="text-right">{withCurrency(couponAmount)}</div>
             </div>
 
@@ -960,7 +960,7 @@ export const OrderPayment = ({
                 value: serviceCharge,
                 unit: serviceChargeType === DiscountType.Percent ? '%' : ''
               })}{' '}
-                <PencilSimple /></div>
+                <PencilSimpleIcon /></div>
               <div className="text-right">{withCurrency(serviceChargeAmount)}</div>
             </div>
 
@@ -972,7 +972,7 @@ export const OrderPayment = ({
                 mode === PaymentOptions.Tip && 'bg-neutral-900 text-warning'
               )
             } onClick={() => setMode(PaymentOptions.Tip)}>
-              <div>{t('tabs.tip', {value: tip, unit: tipType === DiscountType.Percent ? '%' : ''})} <PencilSimple /></div>
+              <div>{t('tabs.tip', {value: tip, unit: tipType === DiscountType.Percent ? '%' : ''})} <PencilSimpleIcon /></div>
               <div className="text-right">{withCurrency(tipAmount)}</div>
             </div>
 
@@ -1011,7 +1011,7 @@ export const OrderPayment = ({
                 mode === PaymentOptions.Notes && 'bg-neutral-900 text-warning'
               )
             } onClick={() => setMode(PaymentOptions.Notes)}>
-              <div>{t('tabs.notes')} <PencilSimple /></div>
+              <div>{t('tabs.notes')} <PencilSimpleIcon /></div>
               <div className="text-right">{notes}</div>
             </div>
 

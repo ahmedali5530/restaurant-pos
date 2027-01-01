@@ -13,7 +13,7 @@ import {kitchenStagesFromDish} from "@/infrastructure/pos-store/kitchen-from-dis
 import {toast} from "sonner";
 import {dispatchPrint} from "@/lib/print.service.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { CheckSquare, Copy, Pause, Play, Trash } from "@phosphor-icons/react";
+import { CheckSquareIcon, CopyIcon, PauseIcon, PlayIcon, TrashIcon } from "@phosphor-icons/react";
 
 export const CartActions = () => {
   const db = useDB();
@@ -240,16 +240,16 @@ export const CartActions = () => {
   return (
     <div className="flex gap-3">
       <IconTooltipButton label={t('common:actions.selectAll')} size="lg" variant="primary" onClick={toggleCartItems}>
-        <CheckSquare size={24} />
+        <CheckSquareIcon size={24} />
       </IconTooltipButton>
       {hasNewItems && (
         <>
           <span className="bg-neutral-400 h-[48px] w-[2px]"></span>
           <IconTooltipButton label={t('common:actions.copy')} size="lg" variant="primary" onClick={copySelectedCartItems} data-testid="cart-copy">
-            <Copy size={24} />
+            <CopyIcon size={24} />
           </IconTooltipButton>
           <IconTooltipButton label={t('common:actions.remove')} size="lg" variant="danger" onClick={deleteSelectedCartItems} data-testid="cart-remove">
-            <Trash size={24} />
+            <TrashIcon size={24} />
           </IconTooltipButton>
         </>
       )}
@@ -257,11 +257,11 @@ export const CartActions = () => {
 
       {hasHoldItems ? (
         <IconTooltipButton label={t('common:actions.fire')} size="lg" variant="success" onClick={fireSelectedCartItems} data-testid="cart-fire">
-          <Play size={24} />
+          <PlayIcon size={24} />
         </IconTooltipButton>
       ) : (
         <IconTooltipButton label={t('common:actions.hold')} size="lg" variant="warning" onClick={toggleHoldSelectedCartItems} data-testid="cart-hold">
-          <Pause size={24} />
+          <PauseIcon size={24} />
         </IconTooltipButton>
       )}
 

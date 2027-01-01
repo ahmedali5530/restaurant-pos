@@ -13,7 +13,7 @@ import {
 import { Popover } from "@/components/common/react-aria/popover.tsx";
 import { useContext } from "react";
 import { Calendar } from "@/components/common/react-aria/calendar.tsx";
-import { Calendar as CalendarIcon } from "@phosphor-icons/react";
+import { CalendarIcon } from "@phosphor-icons/react";
 
 interface Props<T extends DateValue> extends DatePickerProps<T> {
   label?: string;

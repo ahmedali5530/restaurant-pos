@@ -27,7 +27,7 @@ import {
 import { formatBusinessDateWindow, resolveReportDayWindow } from "@/lib/kitchen/business-date.ts";
 import {useTranslation} from "react-i18next";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
-import { ArrowLeft, ArrowRight, Printer, SpinnerGap } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowRightIcon, PrinterIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 
 const safeNumber = (value: unknown) => {
   const parsed = Number(value);
@@ -330,14 +330,14 @@ export const Summary = () => {
             </div>
             <div className="flex flex-wrap gap-3 mt-3">
               <Button
-                icon={ArrowLeft} size="lg" variant="primary" filled
+                icon={ArrowLeftIcon} size="lg" variant="primary" filled
                 onClick={() => {
                   selectDate(prevState => prevState.subtract({days: 1}));
                 }}
               >
                 {t("summary:screen.previousDate")}</Button>
               <Button
-                rightIcon={ArrowRight} size="lg" variant="primary" filled
+                rightIcon={ArrowRightIcon} size="lg" variant="primary" filled
                 onClick={() => {
                   selectDate(prevState => prevState.add({days: 1}));
                 }}
@@ -346,7 +346,7 @@ export const Summary = () => {
             </div>
             <div className="flex gap-3 mt-3 flex-wrap" data-testid="summary-print-actions">
               <Button
-                icon={Printer}
+                icon={PrinterIcon}
                 variant="lg"
                 onClick={() => {
                   protectAction(handlePrintSummary, {
@@ -356,7 +356,7 @@ export const Summary = () => {
                 }}
               >{t("summary:screen.printSummary")}</Button>
               <Button
-                icon={Printer}
+                icon={PrinterIcon}
                 variant="lg"
                 onClick={() => {
                   protectAction(handlePrintMinimalSummary, {
@@ -366,7 +366,7 @@ export const Summary = () => {
                 }}
               >{t("summary:screen.printMinimalSummary")}</Button>
               <Button
-                icon={Printer}
+                icon={PrinterIcon}
                 variant="lg"
                 isLoading={isPrintingMix}
                 onClick={() => {
@@ -379,7 +379,7 @@ export const Summary = () => {
                 {t("summary:screen.productMixReport")}
               </Button>
               <Button
-                icon={Printer}
+                icon={PrinterIcon}
                 variant="lg"
                 isLoading={isPrintingServerSales}
                 onClick={() => {
@@ -400,7 +400,7 @@ export const Summary = () => {
                 data-testid="summary-report-loading"
                 aria-busy="true"
               >
-                <SpinnerGap size={80} className={cn("animate-spin")} />
+                <SpinnerGapIcon size={80} className={cn("animate-spin")} />
                 <p className="text-sm text-muted">{t("summary:screen.loadingSaleData")}</p>
               </div>
             ) : (

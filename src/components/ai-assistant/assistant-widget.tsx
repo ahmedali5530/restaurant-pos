@@ -76,17 +76,16 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {WRITE_TOOL_PERMISSION_MODULES} from "@/lib/ai/tools/write-permissions.ts";
 import {
-  ArrowsIn,
-  ArrowsOut,
-  DownloadSimple,
-  Gear,
-  PushPin,
-  PushPinSlash,
-  Question,
+  ArrowsInIcon,
+  ArrowsOutIcon,
+  DownloadSimpleIcon,
+  GearIcon,
+  PushPinIcon,
+  PushPinSlashIcon,
   QuestionIcon,
-  Robot,
-  SpinnerGap,
-  X
+  RobotIcon,
+  SpinnerGapIcon,
+  XIcon,
 } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
@@ -698,7 +697,7 @@ export function AiAssistantWidget() {
         inToolbar && loading && "animate-pulse",
       )}
     >
-      <AppIcon icon={loading ? SpinnerGap : Robot}
+      <AppIcon icon={loading ? SpinnerGapIcon : RobotIcon}
                className={cn(inToolbar ? "text-sm text-muted" : undefined, (loading ? "animate-spin" : undefined))}/>
       {/*{inToolbar && (*/}
       {/*  <span className="hidden sm:inline">*/}
@@ -746,7 +745,7 @@ export function AiAssistantWidget() {
               "text-muted hover:text-foreground"
             )}
           >
-            <Gear/>
+            <GearIcon/>
           </button>
           <button
             type="button"
@@ -772,7 +771,7 @@ export function AiAssistantWidget() {
               pinned && "text-warning-600",
             )}
           >
-            <AppIcon icon={pinned ? PushPinSlash : PushPin}/>
+            <AppIcon icon={pinned ? PushPinSlashIcon : PushPinIcon}/>
           </button>
           <MenuTrigger isOpen={exportMenuOpen} onOpenChange={setExportMenuOpen}>
             <AriaButton
@@ -785,7 +784,7 @@ export function AiAssistantWidget() {
                 !canExportConversation && "cursor-not-allowed opacity-50",
               )}
             >
-              <DownloadSimple/>
+              <DownloadSimpleIcon/>
             </AriaButton>
             <Popover
               ref={exportPopoverRef}
@@ -829,10 +828,10 @@ export function AiAssistantWidget() {
             aria-label={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
             title={expanded ? t("common:aiAssistant.collapse") : t("common:aiAssistant.expand")}
           >
-            <AppIcon icon={expanded ? ArrowsIn : ArrowsOut}/>
+            <AppIcon icon={expanded ? ArrowsInIcon : ArrowsOutIcon}/>
           </button>
           <button type="button" onClick={closePanel} aria-label={t("common:close")}>
-            <X/>
+            <XIcon/>
           </button>
         </div>
       </div>
@@ -883,7 +882,7 @@ export function AiAssistantWidget() {
                           type="button"
                           size="sm"
                           flat
-                          icon={DownloadSimple}
+                          icon={DownloadSimpleIcon}
                           onClick={() =>
                             downloadCleanseCsv(
                               entry.cleanseDownload!.csv,
@@ -915,7 +914,7 @@ export function AiAssistantWidget() {
             aria-live="polite"
             aria-busy="true"
           >
-            <SpinnerGap className={cn("text-warning", "animate-spin")}/>
+            <SpinnerGapIcon className={cn("text-warning", "animate-spin")}/>
             <span>{t("common:aiAssistant.working", {name: assistantName})}</span>
           </div>
         )}
@@ -997,7 +996,7 @@ export function AiAssistantWidget() {
           onClick={handleSubmit}
           disabled={loading || !!pending || !prompt.trim()}
         >
-          {loading ? <SpinnerGap className="animate-spin"/> : t("common:send")}
+          {loading ? <SpinnerGapIcon className="animate-spin"/> : t("common:send")}
         </Button>
       </div>
 

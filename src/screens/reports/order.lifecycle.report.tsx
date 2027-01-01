@@ -13,7 +13,7 @@ import {orderReceiptUrl} from "@/routes/posr.ts";
 
 import {useReportBranchScope} from "@/hooks/useReportBranchScope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
-import { Circle, ForkKnife, Invoice, Money, PlayCircle, PlusCircle, Trash } from "@phosphor-icons/react";
+import { CircleIcon, ForkKnifeIcon, InvoiceIcon, MoneyIcon, PlayCircleIcon, PlusCircleIcon, TrashIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 type TimelineType = "start" | "addition" | "deletion" | "kitchen_complete" | "payment" | string;
@@ -268,17 +268,17 @@ export const OrderLifecycleReport = () => {
   const iconByType = (type: string) => {
     switch(type){
       case 'start':
-        return PlayCircle;
+        return PlayCircleIcon;
       case 'addition':
-        return PlusCircle;
+        return PlusCircleIcon;
       case 'deletion':
-        return Trash;
+        return TrashIcon;
       case 'kitchen_complete':
-        return ForkKnife;
+        return ForkKnifeIcon;
       case 'payment':
-        return Money;
+        return MoneyIcon;
       default:
-        return Circle;
+        return CircleIcon;
     }
   }
 

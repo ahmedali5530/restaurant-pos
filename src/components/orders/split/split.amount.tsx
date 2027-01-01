@@ -17,7 +17,7 @@ import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {posStore} from "@/infrastructure/pos-store/pos-store.ts";
 import {useTranslation} from "react-i18next";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { Check, Plus, Trash } from "@phosphor-icons/react";
+import { CheckIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface Props {
   order: OrderModel
@@ -355,7 +355,7 @@ export const SplitAmount = ({
                       {splits.length > 2 && (
                         <IconTooltipButton
                           variant="danger"
-                          icon={Trash}
+                          icon={TrashIcon}
                          
                           size="sm"
                           onClick={() => removeSplit(split.id)}
@@ -460,7 +460,7 @@ export const SplitAmount = ({
             <div className="flex items-center gap-2">
               <Button
                 variant="primary"
-                icon={Plus}
+                icon={PlusIcon}
                 onClick={addSplit}
                 size="lg"
                 className="shadow-lg"
@@ -502,7 +502,7 @@ export const SplitAmount = ({
               )}
               <Button
                 variant="success"
-                icon={Check}
+                icon={CheckIcon}
                 onClick={handleSaveSplits}
                 disabled={!canSave || isSaving}
                 isLoading={isSaving}

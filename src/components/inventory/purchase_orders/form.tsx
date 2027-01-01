@@ -41,7 +41,7 @@ import {
   QuantityUomFields,
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface PurchaseOrderItemFormValue {
   item: { label: string; value: string } | null;
@@ -478,7 +478,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                     <InputError error={get(errors, ["supplier", "message"])}/>
                   </div>
                   <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setSupplierModal(true)}>
-                    <Plus />
+                    <PlusIcon />
                   </IconTooltipButton>
                 </div>
               </div>
@@ -518,7 +518,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
               <div className="mb-3 flex gap-2">
                 <Button
                   type="button"
-                  icon={Plus}
+                  icon={PlusIcon}
                   variant="primary"
                   onClick={() => append({item: null, quantity: 1, price: 0, entered_uom: "", supplier: null})}
                 >
@@ -666,7 +666,7 @@ export const InventoryPurchaseOrderForm = ({open, onClose, data}: Props) => {
                          
                           onClick={() => remove(index)}
                         >
-                          <Trash />
+                          <TrashIcon />
                         </IconTooltipButton>
                       </div>
                     </div>

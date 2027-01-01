@@ -13,7 +13,7 @@ import {toast} from "sonner";
 import classNames from "classnames";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const InventoryRecipes = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -64,7 +64,7 @@ export const InventoryRecipes = () => {
               setFormModal(true);
             }}
           >
-            <PencilSimple />
+            <PencilSimpleIcon />
           </IconTooltipButton>
           <DeleteConfirm
             message={t("production.confirmDeleteRecipe")}
@@ -98,7 +98,7 @@ export const InventoryRecipes = () => {
               setData(undefined);
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="inventory-add-recipes"
           >
             {t("production.createRecipe")}

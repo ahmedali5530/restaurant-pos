@@ -17,7 +17,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {isFullAccessRoleModules} from "@/lib/access.rules.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import {toast} from "sonner";
-import { Eye, PencilSimple, Plus } from "@phosphor-icons/react";
+import { EyeIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminUserRoles = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -45,7 +45,7 @@ export const AdminUserRoles = () => {
             variant="primary"
             size="sm"
             flat
-            icon={Eye}
+            icon={EyeIcon}
             disabled={count === 0}
             onClick={() => setModulesRole(info.row.original)}
           >
@@ -72,7 +72,7 @@ export const AdminUserRoles = () => {
                 description: getAccessRuleChildLabel('admin.roles.update'),
               });
             }}
-          ><PencilSimple /></IconTooltipButton>
+          ><PencilSimpleIcon /></IconTooltipButton>
           <div className="separator"></div>
           <DeleteConfirm
             message={t('delete.role', { name: info.row.original.name })}
@@ -140,7 +140,7 @@ export const AdminUserRoles = () => {
                 description: getAccessRuleChildLabel('admin.roles.create'),
               });
             }}
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="admin-add-roles"
           >
             Role

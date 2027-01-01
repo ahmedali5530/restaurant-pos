@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLicense } from '@/providers/license.provider.tsx';
-import { Warning, X } from "@phosphor-icons/react";
+import { WarningIcon, XIcon } from "@phosphor-icons/react";
 
 /** Non-blocking top banner while in commercial grace or stale online-refresh. */
 export function LicenseGraceBanner() {
@@ -33,7 +33,7 @@ export function LicenseGraceBanner() {
       className="pointer-events-auto fixed top-0 inset-x-0 z-[1200] flex justify-center px-3 pt-3"
     >
       <div className="flex w-full max-w-3xl items-start gap-3 rounded-lg border border-warning-500 bg-warning-50 px-4 py-3 shadow-lg dark:bg-warning-950">
-        <Warning className="mt-0.5 text-warning-600" />
+        <WarningIcon className="mt-0.5 text-warning-600" />
         <p className="flex-1 text-sm text-neutral-900 dark:text-neutral-100">{message}</p>
         <button
           type="button"
@@ -41,7 +41,7 @@ export function LicenseGraceBanner() {
           aria-label={t('banner.dismiss', { defaultValue: 'Dismiss' })}
           onClick={() => setDismissed(true)}
         >
-          <X />
+          <XIcon />
         </button>
       </div>
     </div>

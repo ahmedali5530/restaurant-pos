@@ -23,7 +23,7 @@ import {
 } from "@/lib/modifier-groups.ts";
 import {useTranslation} from "react-i18next";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { PencilSimple, X } from "@phosphor-icons/react";
+import { PencilSimpleIcon, XIcon } from "@phosphor-icons/react";
 
 interface Props {
   dish?: Dish
@@ -393,13 +393,13 @@ export const MenuDishModifiers = (props: Props) => {
                        
                         onClick={() => removeItem(g, mIndex)}
                       >
-                        <X />
+                        <XIcon />
                       </IconTooltipButton>
                       <div className="min-w-0 flex-1">
                         {m?.selectedGroups?.length > 0 ? (
                           <>
                             <Button
-                              icon={PencilSimple}
+                              icon={PencilSimpleIcon}
                               onClick={() => setEditingNestedFor(m.id)}
                               className="flex w-full !justify-between"
                               flat

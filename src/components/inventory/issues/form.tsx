@@ -54,7 +54,7 @@ import {DataImportModal} from "@/components/common/data-import/data-import-modal
 import {createIssueImportConfig} from "@/components/inventory/issues/issue.import.config.ts";
 import {getLastPurchaseUnitCostOrNull} from "@/lib/inventory/last.purchase.price.ts";
 import {lineAmount} from "@/lib/inventory/line.cost.ts";
-import { Invoice, Plus, Trash } from "@phosphor-icons/react";
+import { InvoiceIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 /** Convert entered qty × stock-unit price into a money amount for display. */
 function issueLineMoney(opts: {
@@ -865,7 +865,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
             <div className="mb-3 flex gap-2">
               <Button
                 type="button"
-                icon={Plus}
+                icon={PlusIcon}
                 variant="primary"
                 onClick={() => append(createEmptyItem())}
               >
@@ -1089,7 +1089,7 @@ export const InventoryIssueForm = ({open, onClose, data}: Props) => {
                      
                       onClick={() => remove(index)}
                     >
-                      <Trash />
+                      <TrashIcon />
                     </IconTooltipButton>
                   </div>
                 </div>

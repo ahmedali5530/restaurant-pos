@@ -15,18 +15,18 @@ import {useNivoTheme, useNivoColors} from "@/lib/nivo-theme.ts";
 import {cssVarRgb} from "@/lib/theme.ts";
 import {DateTime} from "luxon";
 import {
-  ArrowsLeftRight,
-  Clock,
-  CurrencyDollar,
-  Hash,
-  Package,
-  ShoppingCart,
-  Table,
-  Tag,
-  Trash,
-  TrendUp,
-  Truck,
-  UserCheck,
+  ArrowsLeftRightIcon,
+  ClockIcon,
+  CurrencyDollarIcon,
+  HashIcon,
+  PackageIcon,
+  ShoppingCartIcon,
+  TableIcon,
+  TagIcon,
+  TrashIcon,
+  TrendUpIcon,
+  TruckIcon,
+  UserCheckIcon,
 } from "@phosphor-icons/react";
 import {TabList, Tabs} from "react-aria-components";
 import {Tab, TabPanel} from "@/components/common/react-aria/tabs.tsx";
@@ -41,11 +41,10 @@ import {BranchBreakdown} from "@/components/reports/branch.breakdown.tsx";
 import {getRowBranchId} from "@/api/reports/shared/branch-scope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
 
-const TableIcon = Table;
-const DollarSign = CurrencyDollar;
-const TrendingUp = TrendUp;
-const ArrowLeftRight = ArrowsLeftRight;
-const Trash2 = Trash;
+const DollarSign = CurrencyDollarIcon;
+const TrendingUp = TrendUpIcon;
+const ArrowLeftRight = ArrowsLeftRightIcon;
+const Trash2 = TrashIcon;
 
 
 // ==================== Types ====================
@@ -372,7 +371,7 @@ const DayPartsWidget = ({dayParts}: {dayParts: {label: string; orders: number; r
     <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-warning-100">
-          <Clock className="w-5 h-5 text-warning-600" />
+          <ClockIcon className="w-5 h-5 text-warning-600" />
         </div>
         <div>
           <h2 className="text-xl font-bold text-foreground">Sales by Day Part</h2>
@@ -449,7 +448,7 @@ const CategoryPieWidget = ({categories}: {categories: CategorySales[]}) => {
     <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-success-100">
-          <Tag className="w-5 h-5 text-success-600" />
+          <TagIcon className="w-5 h-5 text-success-600" />
         </div>
         <div>
           <h2 className="text-xl font-bold text-foreground">Sales by Category</h2>
@@ -916,7 +915,7 @@ const DeliverySection = ({orders}: {orders: Order[]}) => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-3 rounded-full bg-primary-100">
-            <Truck className="w-5 h-5 text-primary" />
+            <TruckIcon className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-foreground">Delivery Orders</h2>
@@ -1039,7 +1038,7 @@ const UserSessionsWidget = () => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <div className="p-3 rounded-full bg-info-100">
-            <UserCheck className="w-5 h-5 text-info-600" />
+            <UserCheckIcon className="w-5 h-5 text-info-600" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-foreground">User Sessions</h2>
@@ -1137,7 +1136,7 @@ const LatestOrdersTable = ({orders}: {orders: Order[]}) => {
     <div className="card">
       <div className="flex items-center gap-2 mb-4">
         <div className="p-3 rounded-full bg-surface">
-          <Clock className="w-5 h-5 text-muted" />
+          <ClockIcon className="w-5 h-5 text-muted" />
         </div>
         <div>
           <h2 className="text-xl font-bold text-foreground">{t('labels.latestOrders')}</h2>
@@ -1716,7 +1715,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title="Grand Total"
               value={withCurrency(kpis.grandTotal)}
-              icon={ShoppingCart}
+              icon={ShoppingCartIcon}
               gradientFrom="from-primary-100"
               gradientTo="primary-200"
               borderColor="border-primary-300"
@@ -1726,7 +1725,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title={t('reports.tax')}
               value={withCurrency(kpis.tax)}
-              icon={Hash}
+              icon={HashIcon}
               gradientFrom="from-info-100"
               gradientTo="info-200"
               borderColor="border-info-300"
@@ -1736,7 +1735,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title={t('reports.discount')}
               value={withCurrency(kpis.discount)}
-              icon={Tag}
+              icon={TagIcon}
               gradientFrom="from-warning-100"
               gradientTo="warning-200"
               borderColor="border-warning-300"
@@ -1766,7 +1765,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title="Total Order"
               value={formatNumber(kpis.totalOrder)}
-              icon={Package}
+              icon={PackageIcon}
               gradientFrom="from-info-100"
               gradientTo="info-200"
               borderColor="border-info-300"
@@ -1776,7 +1775,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title="Total Cover"
               value={formatNumber(kpis.totalCover)}
-              icon={UserCheck}
+              icon={UserCheckIcon}
               gradientFrom="from-success-100"
               gradientTo="success-200"
               borderColor="border-success-300"
@@ -1816,7 +1815,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title="Late Orders"
               value={formatNumber(kpis.lateOrders)}
-              icon={Clock}
+              icon={ClockIcon}
               gradientFrom="from-warning-100"
               gradientTo="warning-200"
               borderColor="border-warning-300"
@@ -1836,7 +1835,7 @@ const SalesDashboardBody = ({
             <KPIMetricWidget
               title={t('reports.coupon')}
               value={withCurrency(kpis.coupon)}
-              icon={Tag}
+              icon={TagIcon}
               gradientFrom="from-danger-100"
               gradientTo="danger-200"
               borderColor="border-danger-300"
@@ -1881,7 +1880,7 @@ const SalesDashboardBody = ({
             title="Top Selling Items"
             subtitle="Exclude deleted/refunded/suspended items"
             rows={topItemsBreakdown}
-            icon={Package}
+            icon={PackageIcon}
             colorClass={{bg: 'bg-primary-100', text: 'text-primary'}}
             countLabel="Quantity"
           />
@@ -1894,7 +1893,7 @@ const SalesDashboardBody = ({
             title="Top Cashiers"
             subtitle="By total revenue"
             rows={topUsersBreakdown}
-            icon={UserCheck}
+            icon={UserCheckIcon}
             colorClass={{bg: 'bg-info-100', text: 'text-info-600'}}
             countLabel="Orders"
           />
@@ -1914,7 +1913,7 @@ const SalesDashboardBody = ({
             title="Top Order Types"
             subtitle="By total revenue"
             rows={orderTypesBreakdown}
-            icon={Package}
+            icon={PackageIcon}
             colorClass={{bg: 'bg-primary-100', text: 'text-primary'}}
             countLabel="Orders"
           />
@@ -1922,7 +1921,7 @@ const SalesDashboardBody = ({
             title="Payment Methods"
             subtitle="Using getOrderPaymentTotals"
             rows={paymentTypesBreakdown}
-            icon={Tag}
+            icon={TagIcon}
             colorClass={{bg: 'bg-success-100', text: 'text-success-600'}}
             countLabel="Transactions"
           />

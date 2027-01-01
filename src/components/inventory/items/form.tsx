@@ -33,7 +33,7 @@ import {useInventoryLocations} from "@/hooks/useInventoryLocations.ts";
 import {toRecordId} from "@/lib/utils.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import {assertItemUomChangeAllowed} from "@/lib/inventory/item.uom.lock.ts";
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -328,7 +328,7 @@ export const InventoryItemForm = ({
                 {errors?.category && <InputError error={errors?.category?.message}/>}
               </div>
               <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setCategoriesModal(true)}>
-                <Plus />
+                <PlusIcon />
               </IconTooltipButton>
             </div>
           </div>
@@ -412,7 +412,7 @@ export const InventoryItemForm = ({
                 {errors?.locations?.message && <InputError error={errors?.locations?.message}/>}
               </div>
               <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setLocationsModal(true)}>
-                <Plus />
+                <PlusIcon />
               </IconTooltipButton>
             </div>
           </div>
@@ -469,7 +469,7 @@ export const InventoryItemForm = ({
             </div>
             <div className="flex-0">
               <IconTooltipButton label={t('common:actions.add')} onClick={() => setSuppliersModal(true)} type="button" variant="primary">
-                <Plus />
+                <PlusIcon />
               </IconTooltipButton>
             </div>
           </div>

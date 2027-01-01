@@ -25,7 +25,7 @@ import {
   canAccessOpenOrder,
   getOwnOpenOrderBlockedMessage,
 } from "@/lib/own-open-orders.guard.ts";
-import { Bicycle, CaretLeft, CaretRight, Check, CreditCard, MapPin, Selection, User as UserIcon, X } from "@phosphor-icons/react";
+import { BicycleIcon, CaretLeftIcon, CaretRightIcon, CheckIcon, CreditCardIcon, MapPinIcon, SelectionIcon, UserIcon, XIcon } from "@phosphor-icons/react";
 
 interface DeliveryOrderPopupProps {
   order: Order;
@@ -277,7 +277,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               <Button
                 variant="primary"
                 onClick={handlePrevious}
-                icon={CaretLeft}
+                icon={CaretLeftIcon}
                 disabled={!hasPrevious}
               >
                 Previous
@@ -288,7 +288,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               <Button
                 variant="primary"
                 onClick={handleNext}
-                rightIcon={CaretRight}
+                rightIcon={CaretRightIcon}
                 disabled={!hasNext}
               >
                 Next
@@ -307,7 +307,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 >
                   <Button
                     variant="danger"
-                    icon={X}
+                    icon={XIcon}
                     size="lg"
                   >
                     {t('order.reject')}
@@ -316,7 +316,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                 <Button
                   variant="success"
                   onClick={handleAccept}
-                  icon={Check}
+                  icon={CheckIcon}
                   size="lg"
                 >
                   Accept
@@ -328,7 +328,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
               <Button
                 variant="success"
                 onClick={sendForDelivery}
-                icon={Bicycle}
+                icon={BicycleIcon}
                 size="lg"
               >
                 Send for delivery
@@ -346,7 +346,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
                   }
                   setPayment(true);
                 }}
-                icon={CreditCard}
+                icon={CreditCardIcon}
                 size="lg"
               >
                 {t('order.payment')}
@@ -466,7 +466,7 @@ export const DeliveryOrderPopup: React.FC<DeliveryOrderPopupProps> = ({
           {isDeliveryTicket && (
           <div className="bg-primary-100 p-4 rounded-lg border border-primary-200">
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2 text-primary">
-              <MapPin className="text-primary" />
+              <MapPinIcon className="text-primary" />
               <span>{t('order.deliveryAddress')}</span>
             </h3>
             <div className="space-y-2">

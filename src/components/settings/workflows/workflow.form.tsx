@@ -20,7 +20,7 @@ import { StringRecordId } from "surrealdb";
 import get from "lodash/get";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
-import { ArrowDown, ArrowUp, Plus, Trash } from "@phosphor-icons/react";
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -168,7 +168,7 @@ export const WorkflowForm = ({
             <fieldset className="border-2 border-border rounded-lg p-3">
               <legend>Production stages (in order)</legend>
               <div className="mb-3">
-                <Button type="button" icon={Plus} variant="primary" onClick={() => {
+                <Button type="button" icon={PlusIcon} variant="primary" onClick={() => {
                   append({ name: '', kitchen: null });
                 }}>
                   Add stage
@@ -211,10 +211,10 @@ export const WorkflowForm = ({
                   </div>
                   <div className="flex-0 flex gap-1">
                     <IconTooltipButton label={t('common:actions.moveUp')} variant="secondary" type="button" isDisabled={index === 0}
-                            onClick={() => move(index, index - 1)}><ArrowUp /></IconTooltipButton>
+                            onClick={() => move(index, index - 1)}><ArrowUpIcon /></IconTooltipButton>
                     <IconTooltipButton label={t('common:actions.moveDown')} variant="secondary" type="button" isDisabled={index === fields.length - 1}
-                            onClick={() => move(index, index + 1)}><ArrowDown /></IconTooltipButton>
-                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)}><Trash /></IconTooltipButton>
+                            onClick={() => move(index, index + 1)}><ArrowDownIcon /></IconTooltipButton>
+                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)}><TrashIcon /></IconTooltipButton>
                   </div>
                 </div>
               ))}

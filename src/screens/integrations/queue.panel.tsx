@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/common/input/button.tsx';
 import { useIntegrationManager } from '@/providers/integration.provider.tsx';
 import { useDB } from '@/api/db/db.ts';
-import { ArrowClockwise } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon } from "@phosphor-icons/react";
 
 interface QueuePanelProps {
   rows: IntegrationQueueJob[];
@@ -147,7 +147,7 @@ export const QueuePanel = ({ rows, onRefresh }: QueuePanelProps) => {
                   <Button
                     size="sm"
                     variant="secondary"
-                    icon={ArrowClockwise}
+                    icon={ArrowClockwiseIcon}
                     isLoading={retryingId === row.id}
                     disabled={retryingId != null}
                     onClick={() => void onRetry(row)}

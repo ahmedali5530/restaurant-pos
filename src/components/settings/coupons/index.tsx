@@ -15,7 +15,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminCoupons = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -103,7 +103,7 @@ export const AdminCoupons = () => {
                   description: getAccessRuleChildLabel('admin.coupons.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.coupon', { code: info.row.original.code })}
@@ -157,7 +157,7 @@ export const AdminCoupons = () => {
                 description: getAccessRuleChildLabel('admin.coupons.create'),
               });
             }}
-            icon={Plus}
+            icon={PlusIcon}
             key="new-coupon"
           >
             Coupon

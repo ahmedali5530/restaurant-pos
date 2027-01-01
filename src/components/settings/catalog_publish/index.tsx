@@ -23,7 +23,7 @@ import {
 import { formatDateTime } from '@/lib/datetime.ts';
 import { getUserModules, moduleMatchCandidates } from '@/lib/access.rules.ts';
 import { appPage } from '@/store/jotai.ts';
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const MODULE = 'admin.catalog_publish';
@@ -240,7 +240,7 @@ export function CatalogPublishPanel() {
               disabled={savingBranch || !branchClientId.trim()}
               isLoading={savingBranch}
             >
-              <AppIcon icon={editingClientId ? PencilSimple : Plus} className="mr-2" />
+              <AppIcon icon={editingClientId ? PencilSimpleIcon : PlusIcon} className="mr-2" />
               {editingClientId
                 ? t('admin:catalogPublish.updateBranch')
                 : t('admin:catalogPublish.addBranch')}
@@ -282,7 +282,7 @@ export function CatalogPublishPanel() {
                   </td>
                   <td className="px-3 py-2">
                     <Button flat size="sm" onClick={() => startEditBranch(branch)}>
-                      <PencilSimple />
+                      <PencilSimpleIcon />
                     </Button>
                   </td>
                 </tr>

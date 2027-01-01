@@ -18,7 +18,7 @@ import {
   canAccessOpenOrder,
   getOwnOpenOrderBlockedMessage,
 } from "@/lib/own-open-orders.guard.ts";
-import { ArrowLeft, Plus, Table, User, Users, X } from "@phosphor-icons/react";
+import { ArrowLeftIcon, PlusIcon, TableIcon, UserIcon, UsersIcon, XIcon } from "@phosphor-icons/react";
 
 export const MenuHeader = () => {
   const { t } = useTranslation('menu');
@@ -209,7 +209,7 @@ export const MenuHeader = () => {
     <>
       <div className="flex justify-between items-center w-full" data-testid="menu-header">
         <div className="flex items-center gap-2">
-          <Button variant="primary" icon={ArrowLeft} onClick={reset} size="lg" data-testid="menu-back-floor">{state?.floor?.name}</Button>
+          <Button variant="primary" icon={ArrowLeftIcon} onClick={reset} size="lg" data-testid="menu-back-floor">{state?.floor?.name}</Button>
           {state?.orders?.length > 0 ? (
             <>
               <ScrollContainer className="max-w-[300px] flex flex-nowrap gap-3">
@@ -235,7 +235,7 @@ export const MenuHeader = () => {
                 size="lg"
                 disabled={orderTakingBlocked}
                 onClick={() => onOrderClick('new')}
-                icon={Plus}
+                icon={PlusIcon}
                 data-testid="menu-new-order"
               >{t('header.newOrder')}</Button>
             </>
@@ -245,25 +245,25 @@ export const MenuHeader = () => {
             type="button"
             className="btn btn-primary lg btn-flat min-w-[50px]"
             onClick={switchTable}
-            icon={Table}
+            icon={TableIcon}
             data-testid="menu-table"
           >{state?.table?.name}{state?.table?.number}</Button>
           <Button type="button"
                   className="btn btn-primary lg btn-flat"
                   onClick={openPersons}
-                  icon={Users}
+                  icon={UsersIcon}
                   data-testid="menu-persons"
           >
             {t('header.pax', { count: Number(state?.persons) || 0 })}
           </Button>
 
           <div className="input-group">
-            <Button flat variant="primary" size="lg" icon={User} onClick={() => setCustomerModal(true)} data-testid="menu-customer">
+            <Button flat variant="primary" size="lg" icon={UserIcon} onClick={() => setCustomerModal(true)} data-testid="menu-customer">
               {state?.customer ? state.customer?.name : t('header.customer')}
             </Button>
           </div>
           {state.cart.filter(item => item.newOrOld === MenuItemType.new).length > 0 && (
-            <Button variant="danger" className="flex-1" size="lg" icon={X} onClick={clear}
+            <Button variant="danger" className="flex-1" size="lg" icon={XIcon} onClick={clear}
                     data-testid="menu-clear-cart"
             >{t('header.clear')}</Button>
           )}

@@ -16,7 +16,7 @@ import {appPage} from "@/store/jotai.ts";
 import {toast} from "sonner";
 import {approveRequest, rejectRequest} from "@/lib/labor-engine/leave/leave.service.ts";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
-import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
+import { CheckIcon, PencilSimpleIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 
 export const HrLeave = () => {
   const {t} = useTranslation("hr");
@@ -92,7 +92,7 @@ export const HrLeave = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={PencilSimple}
+          icon={PencilSimpleIcon}
           onClick={() => { setLeaveType(info.row.original); setTypeModal(true); }}
         />
       ),
@@ -143,7 +143,7 @@ export const HrLeave = () => {
             <IconTooltipButton
               label={t("buttons.edit")}
               variant="primary"
-              icon={PencilSimple}
+              icon={PencilSimpleIcon}
               onClick={() => { setLeaveRequest(row); setRequestModal(true); }}
             />
           );
@@ -153,7 +153,7 @@ export const HrLeave = () => {
             <IconTooltipButton
               label={t("buttons.approve")}
               variant="success"
-              icon={Check}
+              icon={CheckIcon}
               disabled={actionId === row.id}
               onClick={() => void handleApprove(row)}
             />
@@ -165,7 +165,7 @@ export const HrLeave = () => {
               <IconTooltipButton
                 label={t("buttons.reject")}
                 variant="danger"
-                icon={X}
+                icon={XIcon}
                 disabled={actionId === row.id}
               />
             </DeleteConfirm>
@@ -192,7 +192,7 @@ export const HrLeave = () => {
           loaderHook={typesHook}
           loaderLineItems={typeColumns.length}
           buttons={[
-            <Button key="leave-type-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveType(undefined); setTypeModal(true); }} icon={Plus}>
+            <Button key="leave-type-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveType(undefined); setTypeModal(true); }} icon={PlusIcon}>
               {t("buttons.leaveType")}
             </Button>,
           ]}
@@ -203,7 +203,7 @@ export const HrLeave = () => {
           loaderHook={requestsHook}
           loaderLineItems={requestColumns.length}
           buttons={[
-            <Button key="leave-request-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveRequest(undefined); setRequestModal(true); }} icon={Plus}>
+            <Button key="leave-request-create" variant="primary" data-testid="hr-add-leave" onClick={() => { setLeaveRequest(undefined); setRequestModal(true); }} icon={PlusIcon}>
               {t("buttons.leaveRequest")}
             </Button>,
           ]}

@@ -18,7 +18,7 @@ import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createFloorImportConfig} from "@/components/settings/floors/floor.import.config.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminFloors = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -65,7 +65,7 @@ export const AdminFloors = () => {
                   description: getAccessRuleChildLabel('admin.floors.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <Button
               variant="warning"
               type="button"
@@ -136,7 +136,7 @@ export const AdminFloors = () => {
               module: 'admin.floors.create',
               description: getAccessRuleChildLabel('admin.floors.create'),
             });
-          }} icon={Plus} data-testid="admin-add-floors">{t('buttons.floor')}</Button>
+          }} icon={PlusIcon} data-testid="admin-add-floors">{t('buttons.floor')}</Button>
         ]}
       />
 

@@ -26,7 +26,7 @@ import { TableForm } from "@/components/settings/tables/table.form.tsx";
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -260,7 +260,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><Plus /></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setPaymentTypesModal(true)}><PlusIcon /></IconTooltipButton>
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
@@ -282,7 +282,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><Plus /></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setOrderTypesModal(true)}><PlusIcon /></IconTooltipButton>
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
@@ -304,7 +304,7 @@ export const ExtraForm = ({ open, onClose, data }: Props) => {
                   control={control}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTablesModal(true)}><Plus /></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setTablesModal(true)}><PlusIcon /></IconTooltipButton>
             </div>
           </div>
 

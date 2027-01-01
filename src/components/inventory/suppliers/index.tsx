@@ -12,7 +12,7 @@ import {DataImportModal} from "@/components/common/data-import/data-import-modal
 import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createSupplierImportConfig} from "@/components/inventory/suppliers/supplier.import.config.ts";
 import {useDB} from "@/api/db/db.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const InventorySuppliers = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -57,7 +57,7 @@ export const InventorySuppliers = () => {
               setFormModal(true);
             }}
           >
-            <PencilSimple />
+            <PencilSimpleIcon />
           </IconTooltipButton>
         );
       },
@@ -78,7 +78,7 @@ export const InventorySuppliers = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             Supplier
           </Button>,

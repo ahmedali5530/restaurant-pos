@@ -16,7 +16,7 @@ import {
   isNonConvertibleStockUom,
   normalizeUom,
 } from "@/utils/inventoryUom.ts";
-import { FloppyDisk } from "@phosphor-icons/react";
+import { FloppyDiskIcon } from "@phosphor-icons/react";
 
 type GridRow = {
   itemId: string;
@@ -255,7 +255,7 @@ export const ReconciliationGrid = ({items, status, readOnly, saving, onSave}: Pr
         <div className="flex flex-col items-end gap-1">
           <Button
             variant="primary"
-            icon={FloppyDisk}
+            icon={FloppyDiskIcon}
             onClick={() => void handleSaveDraft()}
             isLoading={saving}
           >

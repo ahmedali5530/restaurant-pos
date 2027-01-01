@@ -7,7 +7,7 @@ import {Modal} from "@/components/common/react-aria/modal.tsx";
 import {useInventoryUomCatalog} from "@/hooks/useInventoryUomCatalog.ts";
 import {convertQuantity, normalizeUom} from "@/utils/inventoryUom.ts";
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
-import { ArrowsLeftRight, Check } from "@phosphor-icons/react";
+import { ArrowsLeftRightIcon, CheckIcon } from "@phosphor-icons/react";
 
 type UomOption = {label: string; value: string};
 
@@ -64,7 +64,7 @@ export const UomConverterToolbar = () => {
         onClick={() => setOpen(true)}
         className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-foreground hover:bg-surface"
       >
-        <ArrowsLeftRight className="text-sm text-muted" />
+        <ArrowsLeftRightIcon className="text-sm text-muted" />
         <span className="sr-only">{buttonLabel}</span>
       </button>
 
@@ -132,7 +132,7 @@ export const UomConverterToolbar = () => {
                 aria-label={t("uom.preview.swap", {defaultValue: "Swap units"})}
                 title={t("uom.preview.swap", {defaultValue: "Swap units"})}
               >
-                <ArrowsLeftRight />
+                <ArrowsLeftRightIcon />
               </Button>
 
               <div>

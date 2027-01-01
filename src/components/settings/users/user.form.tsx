@@ -28,7 +28,7 @@ import { UserRoleForm } from "@/components/settings/users/roles/role.form.tsx";
 import { ShiftForm } from "@/components/settings/users/shifts/shift.form.tsx";
 import { PROTECTED_LAST_ADMIN_ROLE_NAME } from "@/lib/access.rules.ts";
 import { listSyncBranches } from '@/lib/catalog-publish.ts';
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 const CATALOG_PUBLISH_ENABLED =
   String(import.meta.env.VITE_CATALOG_PUBLISH_ENABLED || '').toLowerCase() === 'true';
@@ -510,7 +510,7 @@ export const UserForm = ({
                 />
                 <span className="text-danger-600 text-sm">{errors?.user_role?.message as string}</span>
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setRoleModal(true)}><Plus /></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setRoleModal(true)}><PlusIcon /></IconTooltipButton>
             </div>
             <div className="flex gap-2 items-end">
               <div className="flex-1">
@@ -531,7 +531,7 @@ export const UserForm = ({
                   )}
                 />
               </div>
-              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setShiftModal(true)}><Plus /></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setShiftModal(true)}><PlusIcon /></IconTooltipButton>
             </div>
 
             {CATALOG_PUBLISH_ENABLED && (

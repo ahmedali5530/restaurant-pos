@@ -5,7 +5,7 @@ import React, { useMemo } from "react";
 import { useAtom } from "jotai";
 import { appState } from "@/store/jotai.ts";
 import { useTranslation } from "react-i18next";
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 export const Seats = () => {
   const [state, setState] = useAtom(appState);
@@ -18,7 +18,7 @@ export const Seats = () => {
   return (
     <ScrollContainer>
       <div className="flex gap-2" data-testid="cart-seats">
-        <Button variant="warning" size="lg" icon={Plus} data-testid="cart-add-seat" onClick={() => {
+        <Button variant="warning" size="lg" icon={PlusIcon} data-testid="cart-add-seat" onClick={() => {
           const newSeat = nanoid();
           setState(prev => ({
             ...prev,

@@ -13,7 +13,7 @@ import {
   saveDeliveryBanners,
 } from "@/lib/delivery/banners.service.ts";
 import {detectMimeType} from "@/utils/files.ts";
-import { Trash } from "@phosphor-icons/react";
+import { TrashIcon } from "@phosphor-icons/react";
 
 type ExistingBannerItem = DeliveryBanner & {
   previewUrl: string;
@@ -245,7 +245,7 @@ export const DeliveryBannersSection = () => {
                     onClick={() => removeExistingBanner(banner)}
                     aria-label={t("settings.banners.remove")}
                   >
-                    <Trash size={14} />
+                    <TrashIcon size={14} />
                   </Button>
                 </div>
               ))}
@@ -268,7 +268,7 @@ export const DeliveryBannersSection = () => {
                     onClick={() => removePendingBanner(banner)}
                     aria-label={t("settings.banners.remove")}
                   >
-                    <Trash size={14} />
+                    <TrashIcon size={14} />
                   </Button>
                 </div>
               ))}

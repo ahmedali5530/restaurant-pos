@@ -28,7 +28,7 @@ import {useAtom} from "jotai";
 import {appPage} from "@/store/jotai.ts";
 import {nowSurrealDateTime} from "@/lib/datetime.ts";
 import {assertFileWithinLimit, viewArrayBufferInNewTab} from "@/utils/files.ts";
-import { Eye, File as FileIcon } from "@phosphor-icons/react";
+import { EyeIcon, FileIcon } from "@phosphor-icons/react";
 const DOCUMENT_CATEGORIES: DocumentCategory[] = [
   "contract", "certificate", "license", "id_document", "medical", "warning", "other",
 ];
@@ -209,7 +209,7 @@ export const DocumentForm = ({open, onClose, data}: Props) => {
                   type="button"
                   size="sm"
                   variant="neutral"
-                  icon={Eye}
+                  icon={EyeIcon}
                   disabled={!data.document?.content}
                   onClick={() => {
                     if (!data.document?.content) return;

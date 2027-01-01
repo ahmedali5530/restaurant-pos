@@ -5,7 +5,7 @@ import {
   TABLE_SHAPE_TOKENS,
   type TableShapeToken,
 } from "@/components/settings/floors/layout/table-shape.ts";
-import { Circle, Square } from "@phosphor-icons/react";
+import { CircleIcon, SquareIcon } from "@phosphor-icons/react";
 
 const SHAPE_LABEL_KEYS: Record<TableShapeToken, string> = {
   square: "forms.roundnessSquare",
@@ -18,9 +18,9 @@ const SHAPE_LABEL_KEYS: Record<TableShapeToken, string> = {
 };
 
 function ShapeGlyph({shape}: {shape: TableShapeToken}) {
-  if (shape === "square") return <Square />;
-  if (shape === "rounded") return <Square />;
-  if (shape === "circle") return <Circle />;
+  if (shape === "square") return <SquareIcon />;
+  if (shape === "rounded") return <SquareIcon />;
+  if (shape === "circle") return <CircleIcon />;
   if (shape === "pill") {
     return (
       <span

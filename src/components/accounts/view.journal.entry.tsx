@@ -7,7 +7,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {toJsDate} from "@/lib/datetime.ts";
 import {AccountJournalEntry} from "@/api/model/account.journal.entry.ts";
 import {formatMoney} from "@/components/accounts/account.constants.ts";
-import { DownloadSimple, File as FileIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, FileIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean;
@@ -195,7 +195,7 @@ export const ViewJournalEntry = ({open, entry, onClose}: Props) => {
                         )
                       }
                     >
-                      <DownloadSimple className="mr-1" />
+                      <DownloadSimpleIcon className="mr-1" />
                       {t('actions.download')}
                     </Button>
                   </div>

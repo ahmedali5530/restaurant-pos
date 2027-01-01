@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils.ts";
 import {createPortal} from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "@/components/common/react-aria/tooltip.tsx";
-import { X } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 
 const isReactAriaTopLayer = (element: Element) =>
   !!element.closest(
@@ -118,7 +118,7 @@ export const Modal: FunctionComponent<ModalProps> = ({
                       aria-label={t('actions.close')}
                       data-testid="modal-close"
                     >
-                      <X size={24} />
+                      <XIcon size={24} />
                     </button>
                     <Tooltip>{t('actions.close')}</Tooltip>
                   </TooltipTrigger>

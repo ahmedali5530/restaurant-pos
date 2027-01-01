@@ -31,7 +31,7 @@ import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
 import {toStockLine} from "@/lib/inventory/unit.convert.ts";
 import {QuantityUomFields} from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 const inventoryItemOptionLabel = (item: InventoryItem) =>
   item.uom ? `${item.name} (${item.uom})` : item.name;
@@ -433,7 +433,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
                   variant="primary"
                   disabled={!replaceWorkflow}
                   onClick={() => setWorkflowModal(true)}
-                ><Plus /></IconTooltipButton>
+                ><PlusIcon /></IconTooltipButton>
               </div>
             </fieldset>
           </div>
@@ -473,7 +473,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
               {errors?.categories?.message && <InputError error={errors?.categories?.message}/>}
             </div>
             <div className="flex-0">
-              <IconTooltipButton label={t('common:actions.add')} onClick={() => setCategoriesModal(true)} type="button" variant="primary" disabled={!replaceCategories}><Plus /></IconTooltipButton>
+              <IconTooltipButton label={t('common:actions.add')} onClick={() => setCategoriesModal(true)} type="button" variant="primary" disabled={!replaceCategories}><PlusIcon /></IconTooltipButton>
             </div>
           </div>
 
@@ -521,7 +521,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
               <div className="mb-3 flex gap-3">
                 <Button
                   type="button"
-                  icon={Plus}
+                  icon={PlusIcon}
                   variant="primary"
                   onClick={() => appendModifierGroup({
                     modifier_group: null,
@@ -538,7 +538,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
 
                 <Button
                   type="button"
-                  icon={Plus}
+                  icon={PlusIcon}
                   variant="primary"
                   flat
                   onClick={() => setModifierGroupsModal(true)}
@@ -636,7 +636,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
                     />
                   </div>
                   <div className="flex-0 self-end">
-                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeModifierGroup(index)} disabled={!replaceModifierGroups}><Trash /></IconTooltipButton>
+                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeModifierGroup(index)} disabled={!replaceModifierGroups}><TrashIcon /></IconTooltipButton>
                   </div>
                 </div>
               ))}
@@ -661,7 +661,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
               <div className="mb-3">
                 <Button
                   type="button"
-                  icon={Plus}
+                  icon={PlusIcon}
                   variant="primary"
                   onClick={() => appendRecipe({
                     item: null,
@@ -781,7 +781,7 @@ export const DishBulkForm = ({ open, onClose, data }: Props) => {
                       />
                     </div>
                     <div className="flex-0 self-end">
-                      <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeRecipe(index)} disabled={!replaceRecipes}><Trash /></IconTooltipButton>
+                      <IconTooltipButton label={t('common:actions.remove')} variant="danger" onClick={() => removeRecipe(index)} disabled={!replaceRecipes}><TrashIcon /></IconTooltipButton>
                     </div>
                   </div>
                 );

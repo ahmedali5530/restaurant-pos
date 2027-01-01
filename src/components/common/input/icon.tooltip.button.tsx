@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 import {TooltipTrigger} from "react-aria-components";
 import {Button} from "@/components/common/input/button.tsx";
 import {Tooltip} from "@/components/common/react-aria/tooltip.tsx";
-import type {Icon} from "@phosphor-icons/react";
+import type { Icon } from "@phosphor-icons/react";
 import type {ComponentProps} from "react";
 
 type ButtonProps = ComponentProps<typeof Button>;

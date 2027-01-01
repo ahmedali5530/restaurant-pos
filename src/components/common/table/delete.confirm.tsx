@@ -5,7 +5,7 @@ import {createPortal} from "react-dom";
 import {cn} from "@/lib/utils.ts";
 import {useTranslation} from "react-i18next";
 import {Tooltip} from "@/components/common/react-aria/tooltip.tsx";
-import { Trash, Warning } from "@phosphor-icons/react";
+import { TrashIcon, WarningIcon } from "@phosphor-icons/react";
 
 
 interface Props {
@@ -74,7 +74,7 @@ export const DeleteConfirm = ({
       <TooltipTrigger delay={0} closeDelay={0}>
         <Button
           onClick={openDialog}
-          icon={Trash}
+          icon={TrashIcon}
           variant="danger"
           aria-label={t('actions.delete')}
         />
@@ -125,7 +125,7 @@ export const DeleteConfirm = ({
                 {resolvedTitle}
               </Heading>
               <div className="w-6 h-6 text-danger-500 absolute right-6 top-6 stroke-2">
-                <Warning className="w-6 h-6" />
+                <WarningIcon className="w-6 h-6" />
               </div>
               <p className="mt-3 text-muted">
                 {message ? message : 'Are you sure you want to delete this? All contents will be permanently destroyed.'}

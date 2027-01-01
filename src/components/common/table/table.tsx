@@ -18,7 +18,7 @@ import { ReactSelect } from "@/components/common/input/custom.react.select.tsx";
 import { Loader } from "@/components/common/loader/loader.tsx";
 import { UseApiResult } from "@/api/db/use.api.ts";
 import {LabelValue} from "@/api/model/common.ts";
-import { ArrowClockwise, Columns, MagnifyingGlass, X } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, ColumnsIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 
 interface DropdownFilter {
   name: string
@@ -304,14 +304,14 @@ export const TableComponent: FC<TableComponentProps> = ({
               ))}
 
               <button className="btn btn-primary w-12" type="submit">
-                <MagnifyingGlass />
+                <MagnifyingGlassIcon />
               </button>
               {Object.keys(filters).length > 0 && (
                 <button
                   className="btn btn-danger"
                   type="button"
                   onClick={clearSearch}>
-                  <X />
+                  <XIcon />
                 </button>
               )}
             </form>
@@ -321,7 +321,7 @@ export const TableComponent: FC<TableComponentProps> = ({
           <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-3">
             {enableRefresh && (
               <button className="btn btn-primary w-12" onClick={fetchData}>
-                <ArrowClockwise />
+                <ArrowClockwiseIcon />
               </button>
             )}
 

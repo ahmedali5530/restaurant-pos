@@ -16,7 +16,7 @@ import {StringRecordId} from "surrealdb";
 import {TimePicker} from "@/components/common/antd/time.picker.tsx";
 import {DeliveryBannersSection} from "@/components/delivery/delivery-banners-section.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface DeliveryTimingEntry {
   id: string;
@@ -411,7 +411,7 @@ export const DeliverySettings = () => {
                       onClick={addCustomDate}
                       className="flex items-center gap-2"
                     >
-                      <Plus size={14} />
+                      <PlusIcon size={14} />
                       Add Custom Date
                     </Button>
                   </div>
@@ -500,7 +500,7 @@ export const DeliverySettings = () => {
                                   onClick={() => remove(index)}
                                   className="text-red-600 hover:text-red-700"
                                 >
-                                  <Trash size={14} />
+                                  <TrashIcon size={14} />
                                 </IconTooltipButton>
                               </div>
                             )}

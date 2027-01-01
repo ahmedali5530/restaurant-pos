@@ -32,7 +32,7 @@ import {moduleMatchCandidates} from "@/lib/access.rules.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import type {Customer} from "@/api/model/customer.ts";
-import { DotsThreeVertical, LockOpen, Prohibit, User, UserPlus } from "@phosphor-icons/react";
+import { DotsThreeVerticalIcon, LockOpenIcon, ProhibitIcon, UserIcon, UserPlusIcon } from "@phosphor-icons/react";
 
 const POLL_MS = 4000;
 
@@ -439,7 +439,7 @@ export const LoyaltyWhatsapp = () => {
                       </Button>
                     )}
                     <Dropdown
-                      label={<DotsThreeVertical />}
+                      label={<DotsThreeVerticalIcon />}
                       btnSize="lg"
                       btnFlat
                       btnIconButton
@@ -448,13 +448,13 @@ export const LoyaltyWhatsapp = () => {
                     >
                       {canViewCustomers && (
                         <DropdownItem id="view">
-                          <User className="mr-2" />
+                          <UserIcon className="mr-2" />
                           {t("whatsapp.viewCustomer")}
                         </DropdownItem>
                       )}
                       {canCreateCustomers && !selectedConversation.customer && (
                         <DropdownItem id="add">
-                          <UserPlus className="mr-2" />
+                          <UserPlusIcon className="mr-2" />
                           {t("whatsapp.addCustomer")}
                         </DropdownItem>
                       )}
@@ -463,12 +463,12 @@ export const LoyaltyWhatsapp = () => {
                       )}
                       {selectedConversation.blocked ? (
                         <DropdownItem id="unblock">
-                          <LockOpen className="mr-2" />
+                          <LockOpenIcon className="mr-2" />
                           {t("whatsapp.unblock")}
                         </DropdownItem>
                       ) : (
                         <DropdownItem id="block">
-                          <Prohibit className="mr-2" />
+                          <ProhibitIcon className="mr-2" />
                           {t("whatsapp.block")}
                         </DropdownItem>
                       )}

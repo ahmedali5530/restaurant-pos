@@ -12,7 +12,7 @@ import {BuffetSessionViewModal} from "@/components/inventory/buffet/sessions/vie
 import {formatInventoryNumber} from "@/lib/inventory/rounding.ts";
 import {recordToString} from "@/api/reports/shared/records.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { Eye, Plus } from "@phosphor-icons/react";
+import { EyeIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const BuffetSessions = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -83,7 +83,7 @@ export const BuffetSessions = () => {
                
                 onClick={() => setViewSession(session)}
               >
-                <Eye />
+                <EyeIcon />
               </IconTooltipButton>
             ) : (
               <Button
@@ -123,7 +123,7 @@ export const BuffetSessions = () => {
             key="buffet-session-create"
             variant="primary"
             onClick={() => setFormOpen(true)}
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="inventory-add-buffet-sessions"
           >
             {t("buffet.createSession")}

@@ -34,7 +34,7 @@ import {
   canAccessOpenOrder,
   getOwnOpenOrderBlockedMessage,
 } from "@/lib/own-open-orders.guard.ts";
-import { Chair, CreditCard, DotsThreeVertical, GitBranch, Money, Printer, Selection } from "@phosphor-icons/react";
+import { ChairIcon, CreditCardIcon, DotsThreeVerticalIcon, GitBranchIcon, MoneyIcon, PrinterIcon, SelectionIcon } from "@phosphor-icons/react";
 
 interface Props {
   order: OrderModel
@@ -281,7 +281,7 @@ export const OrderBox = ({
           ) : (
             <>
               <Dropdown
-                label={<><DotsThreeVertical className="mr-3" /> </>}
+                label={<><DotsThreeVerticalIcon className="mr-3" /> </>}
                 btnSize="lg"
                 btnFlat={true}
                 className="flex-1"
@@ -388,28 +388,28 @@ export const OrderBox = ({
                     <DropdownItem isDisabled={mutationsBlocked || isLoadingFull} id="cancel" key="cancel"
                                   data-testid="order-menu-cancel"
                                   className="min-w-[50px] bg-danger-100 text-danger-500">
-                      <Money /> {t('actions.cancelOrder')}
+                      <MoneyIcon /> {t('actions.cancelOrder')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={mutationsBlocked || hasSeats !== true || isLoadingFull} id="split_by_seats"
                                   key="split_by_seats" data-testid="order-menu-split_by_seats" className="min-w-[50px]">
-                      <Chair /> {t('actions.splitBySeats')}
+                      <ChairIcon /> {t('actions.splitBySeats')}
                     </DropdownItem>
                     <DropdownItem isDisabled={mutationsBlocked || isLoadingFull} id="split_by_items" key="split_by_items"
                                   data-testid="order-menu-split_by_items" className="min-w-[50px]">
-                      <GitBranch /> {t('actions.splitByItems')}
+                      <GitBranchIcon /> {t('actions.splitByItems')}
                     </DropdownItem>
                     <DropdownItem isDisabled={mutationsBlocked || isLoadingFull} id="split_by_amount" key="split_by_amount"
                                   data-testid="order-menu-split_by_amount" className="min-w-[50px]">
-                      <GitBranch /> {t('actions.splitByAmount')}
+                      <GitBranchIcon /> {t('actions.splitByAmount')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={mutationsBlocked || !cardReady} id="merge" key="merge" data-testid="order-menu-merge" className="min-w-[50px]">
-                      <Selection /> {t('actions.mergeOrders')}
+                      <SelectionIcon /> {t('actions.mergeOrders')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={isLoadingFull} id="kot_copy" key="kot_copy" className="min-w-[50px]">
-                      <Printer /> {t('actions.printKotCopy')}
+                      <PrinterIcon /> {t('actions.printKotCopy')}
                     </DropdownItem>
                   </>
                 )}
@@ -417,14 +417,14 @@ export const OrderBox = ({
                 {order.status === OrderStatus["Paid"] && (
                   <>
                     <DropdownItem isDisabled={isLoadingFull} id="refund" key="refund" data-testid="order-menu-refund" className="min-w-[50px] bg-danger-100 text-danger-500">
-                      <Money /> {t('actions.refund')}
+                      <MoneyIcon /> {t('actions.refund')}
                     </DropdownItem>
                     <DropdownSeparator/>
                     <DropdownItem isDisabled={isLoadingFull} id="final_bill" key="final_bill" className="min-w-[50px]">
-                      <Printer /> {t('actions.printFinalBillCopy')}
+                      <PrinterIcon /> {t('actions.printFinalBillCopy')}
                     </DropdownItem>
                     <DropdownItem isDisabled={isLoadingFull} id="kot_copy" key="kot_copy" className="min-w-[50px]">
-                      <Printer /> {t('actions.printKotCopy')}
+                      <PrinterIcon /> {t('actions.printKotCopy')}
                     </DropdownItem>
                   </>
                 )}
@@ -438,7 +438,7 @@ export const OrderBox = ({
                       flat
                       size="lg"
                       className="flex-1"
-                      icon={Printer}
+                      icon={PrinterIcon}
                       disabled={isLoadingFull}
                       data-testid="order-card-temp-bill"
                     ></Button>
@@ -450,7 +450,7 @@ export const OrderBox = ({
                     className="flex-1"
                     disabled={isLoadingFull}
                     onClick={openPayment}
-                    icon={CreditCard}
+                    icon={CreditCardIcon}
                     data-testid="order-card-pay"
                   >
                   </Button>

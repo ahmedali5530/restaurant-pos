@@ -24,7 +24,7 @@ import { posStore } from '@/infrastructure/pos-store/pos-store.ts';
 import { terminalSyncService } from '@/infrastructure/sync/sync-service.ts';
 import { useDatabase } from '@/hooks/useDatabase.ts';
 import { useLayoutChrome } from '@/screens/partials/layout.tsx';
-import { List } from "@phosphor-icons/react";
+import { ListIcon } from "@phosphor-icons/react";
 
 export const OrderDisplayScreen = () => {
   const { t } = useTranslation(['order-display', 'orders']);
@@ -208,7 +208,7 @@ export const OrderDisplayScreen = () => {
           </div>
           <div className="flex-1 flex justify-end">
             <Button
-              icon={List}
+              icon={ListIcon}
               variant="neutral"
               active={showSidebar}
               onClick={() => setShowSidebar((prev) => !prev)}

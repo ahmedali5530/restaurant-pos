@@ -17,7 +17,7 @@ import {
   CalendarGridHeader, CalendarHeaderCell, CalendarGridBody
 } from 'react-aria-components';
 import {RoundButton} from "@/components/common/react-aria/calendar.tsx";
-import { Calendar, CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { CalendarIcon, CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 
 
 interface DateRangePickerProps<T extends DateValue> extends BaseDateRangePickerProps<T> {
@@ -45,7 +45,7 @@ export function DateRangePicker<T extends DateValue>({
           )}
         </DateInput>
         <Button>
-          <Calendar size={12} />
+          <CalendarIcon size={12} />
         </Button>
       </Group>
       <Popover>
@@ -54,10 +54,10 @@ export function DateRangePicker<T extends DateValue>({
             <header className="flex items-center gap-1 pb-4 px-1 font-serif w-full">
               <Heading className="flex-1 font-semibold text-2xl ml-2"/>
               <RoundButton slot="previous">
-                <CaretLeft />
+                <CaretLeftIcon />
               </RoundButton>
               <RoundButton slot="next">
-                <CaretRight />
+                <CaretRightIcon />
               </RoundButton>
             </header>
             <CalendarGrid className="border-spacing-1 border-separate">

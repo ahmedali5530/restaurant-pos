@@ -27,7 +27,7 @@ import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 interface Props {
   open: boolean
   onClose: () => void;
@@ -352,7 +352,7 @@ export const KitchenForm = ({
                   module: 'admin.printers.create',
                   description: getAccessRuleChildLabel('admin.printers.create'),
                 });
-              }}><Plus /></IconTooltipButton>
+              }}><PlusIcon /></IconTooltipButton>
             </div>
             <div className="flex-1">
               <Controller

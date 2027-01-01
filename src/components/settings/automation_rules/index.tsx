@@ -16,7 +16,7 @@ import { useSecurity } from "@/hooks/useSecurity.ts";
 import { toast } from "sonner";
 import { loadAutomationRule, runAutomationRule } from "@/lib/notifications/run-rule.ts";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
-import { PencilSimple, Play, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlayIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminAutomationRules = () => {
   const { t } = useTranslation(["admin", "common", "toast"]);
@@ -86,7 +86,7 @@ export const AdminAutomationRules = () => {
                   });
                 }}
               >
-                <Play />
+                <PlayIcon />
               </IconTooltipButton>
             )}
             <IconTooltipButton
@@ -102,7 +102,7 @@ export const AdminAutomationRules = () => {
                 });
               }}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
@@ -176,7 +176,7 @@ export const AdminAutomationRules = () => {
                 description: getAccessRuleChildLabel("admin.automation_rules.create"),
               });
             }}
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="admin-add-automation-rules"
           >
             {t("buttons.automationRule")}

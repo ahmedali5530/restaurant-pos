@@ -14,7 +14,7 @@ import {ProductionBatchViewModal} from "@/components/inventory/production_histor
 import {recordToString} from "@/api/reports/shared/records.ts";
 import {formatDateTime} from "@/lib/datetime.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { File as FileIcon } from "@phosphor-icons/react";
+import { FileIcon } from "@phosphor-icons/react";
 
 export const InventoryProductionHistory = () => {
   const {t} = useTranslation(["inventory", 'common']);

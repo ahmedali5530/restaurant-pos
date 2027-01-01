@@ -10,7 +10,7 @@ import {
 import {IMPORT_ACCEPT} from "@/lib/data-import/extract/detect.ts";
 import type {ImportField} from "@/lib/data-import/types.ts";
 import {formatFileSize, MAX_IMPORT_UPLOAD_BYTES} from "@/utils/files.ts";
-import { DownloadSimple, Export, UploadSimple } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, ExportIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
 type Props = {
   disabled?: boolean;
@@ -116,7 +116,7 @@ export const DataImportUploadStep = ({
         <Button
           type="button"
           flat
-          icon={DownloadSimple}
+          icon={DownloadSimpleIcon}
           disabled={disabled || isExporting}
           onClick={downloadTemplate}
         >
@@ -126,7 +126,7 @@ export const DataImportUploadStep = ({
           <Button
             type="button"
             flat
-            icon={Export}
+            icon={ExportIcon}
             disabled={disabled || isExporting}
             isLoading={isExporting}
             onClick={() => void handleExport()}
@@ -165,7 +165,7 @@ export const DataImportUploadStep = ({
           handlePasteEvent(e.nativeEvent);
         }}
       >
-        <UploadSimple className="text-2xl text-muted mb-3" />
+        <UploadSimpleIcon className="text-2xl text-muted mb-3" />
         <p className="text-foreground font-medium mb-1">
           {t("dataImport.dropOrBrowse")}
         </p>

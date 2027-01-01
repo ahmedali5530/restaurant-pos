@@ -32,7 +32,7 @@ import {
   QuantityUomFields,
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 type SelectOption = {label: string; value: string} | null;
 
@@ -407,7 +407,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
                   onClick={() => removeItem(index)}
                   disabled={itemFields.length <= 1}
                 >
-                  <Trash />
+                  <TrashIcon />
                 </IconTooltipButton>
               </div>
             </div>
@@ -415,7 +415,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={Plus}
+            icon={PlusIcon}
             onClick={() => appendItem({item: null, quantity: 1, entered_uom: ""})}
           >
             {t("production.addInput")}
@@ -503,7 +503,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
                   onClick={() => removeOutput(index)}
                   disabled={outputFields.length <= 1}
                 >
-                  <Trash />
+                  <TrashIcon />
                 </IconTooltipButton>
               </div>
             </div>
@@ -511,7 +511,7 @@ export const RecipeForm = ({open, onClose, data}: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={Plus}
+            icon={PlusIcon}
             onClick={() =>
               appendOutput({
                 item: null,

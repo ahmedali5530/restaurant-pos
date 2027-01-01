@@ -34,7 +34,7 @@ import {
 
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
 import { useHqCatalogBranchEdit } from '@/hooks/useHqCatalogBranchEdit.ts';
-import { PencilSimple, Plus, Trash } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -201,7 +201,7 @@ const ModifierNextGroups = ({
                     filled
                     flat
                     onClick={() => openCustomize(groupId, row.out.name)}
-                    icon={PencilSimple}
+                    icon={PencilSimpleIcon}
                   />
                 )}
               </div>
@@ -467,11 +467,11 @@ export const ModifierGroupForm = ({ open, onClose, data }: Props) => {
                     allowed_next_groups: [],
                     next_group_overrides: [],
                   })
-                }} variant="primary" type="button" icon={Plus} disabled={structuralLocked}>{t('entities.modifier')}</Button>
+                }} variant="primary" type="button" icon={PlusIcon} disabled={structuralLocked}>{t('entities.modifier')}</Button>
 
                 <Button onClick={() => {
                   setDishModal(true)
-                }} variant="primary" type="button" icon={Plus} flat disabled={structuralLocked}>{t('forms.newModifier')}</Button>
+                }} variant="primary" type="button" icon={PlusIcon} flat disabled={structuralLocked}>{t('forms.newModifier')}</Button>
               </div>
 
               {fields.map((item, index) => (
@@ -528,7 +528,7 @@ export const ModifierGroupForm = ({ open, onClose, data }: Props) => {
                   </div>
                   <div className="self-start flex flex-col">
                     <label className="form-label" htmlFor="">&nbsp;</label>
-                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)} disabled={structuralLocked}><Trash /></IconTooltipButton>
+                    <IconTooltipButton label={t('common:actions.remove')} variant="danger" type="button" onClick={() => remove(index)} disabled={structuralLocked}><TrashIcon /></IconTooltipButton>
                   </div>
                   <ModifierNextGroups
                     index={index}

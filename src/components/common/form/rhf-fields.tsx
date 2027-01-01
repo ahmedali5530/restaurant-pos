@@ -12,7 +12,7 @@ import {Tooltip} from '@/components/common/react-aria/tooltip.tsx';
 import {useTranslation} from 'react-i18next';
 import type {Dayjs} from 'dayjs';
 import type {SelectOption} from '@/components/common/form/types.ts';
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 interface FormFieldProps {
   label?: string;
@@ -119,7 +119,7 @@ export const SelectField = <T extends FieldValues = FieldValues>({
               onClick={onAdd}
               aria-label={t('actions.add')}
             >
-              <Plus />
+              <PlusIcon />
             </Button>
             <Tooltip>{t('actions.add')}</Tooltip>
           </TooltipTrigger>

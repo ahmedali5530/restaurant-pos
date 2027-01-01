@@ -10,7 +10,7 @@ import {useTranslation} from 'react-i18next';
 import {PrintForm} from "@/components/settings/prints/print.form.tsx";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
-import { PencilSimple } from "@phosphor-icons/react";
+import { PencilSimpleIcon } from "@phosphor-icons/react";
 
 export const AdminPrints = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -48,7 +48,7 @@ export const AdminPrints = () => {
                   description: getAccessRuleChildLabel('admin.print_settings.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
           </>
         );
       },

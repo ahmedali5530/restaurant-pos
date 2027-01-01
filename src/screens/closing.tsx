@@ -48,7 +48,7 @@ import {
   SelfOrderClosingSummary,
 } from "@/lib/self-order-closing.ts";
 import {buildClosingPrintRows as buildClosingPrintTableRows} from "@/lib/closing-print.ts";
-import { FloppyDisk, Plus, Printer, Trash } from "@phosphor-icons/react";
+import { FloppyDiskIcon, PlusIcon, PrinterIcon, TrashIcon } from "@phosphor-icons/react";
 
 const DEFAULT_TERMINALS: TerminalCash[] = [
   {terminal_id: "terminal_1", terminal_name: "Terminal 1", cash_amount: 0},
@@ -787,7 +787,7 @@ export const Closing = () => {
             <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
               <h2 className="text-xl font-semibold">{t("closing:sections.terminalCash")}</h2>
               <Button onClick={addTerminal} variant="primary" size="lg" type="button" disabled={isReadOnly}>
-                <Plus className="mr-2" />
+                <PlusIcon className="mr-2" />
                 {t("closing:terminal.add")}
               </Button>
             </div>
@@ -798,7 +798,7 @@ export const Closing = () => {
                     <label className="text-lg font-semibold min-w-0 break-words">{terminal.terminal_name}</label>
                     <IconTooltipButton
                       label={t('common:actions.remove')}
-                      icon={Trash}
+                      icon={TrashIcon}
                       size="lg"
                       variant="danger"
                       disabled={isReadOnly}
@@ -976,7 +976,7 @@ export const Closing = () => {
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-semibold">{t("closing:sections.expenses")}</h2>
               <Button onClick={addExpense} variant="primary" size="lg" type="button" disabled={isReadOnly}>
-                <Plus className="mr-2" />
+                <PlusIcon className="mr-2" />
                 {t("closing:actions.addExpense")}
               </Button>
             </div>
@@ -1018,7 +1018,7 @@ export const Closing = () => {
                   type="button"
                   disabled={isReadOnly}
                 >
-                  <Trash />
+                  <TrashIcon />
                 </Button>
               </div>
             ))}
@@ -1185,7 +1185,7 @@ export const Closing = () => {
                   size="lg"
                   type="button"
                 >
-                  <FloppyDisk className="mr-2" />
+                  <FloppyDiskIcon className="mr-2" />
                   {saving ? t("closing:actions.saving") : t("closing:actions.saveClosing")}
                 </Button>
                 <Button
@@ -1195,7 +1195,7 @@ export const Closing = () => {
                   size="lg"
                   type="button"
                 >
-                  <FloppyDisk className="mr-2" />
+                  <FloppyDiskIcon className="mr-2" />
                   {saving ? t("closing:actions.saving") : t("closing:actions.closeClosing")}
                 </Button>
               </>
@@ -1215,7 +1215,7 @@ export const Closing = () => {
                 type="button"
                 disabled={saving}
               >
-                <FloppyDisk className="mr-2" />
+                <FloppyDiskIcon className="mr-2" />
                 {saving ? t("closing:actions.reopening") : t("closing:actions.reopen")}
               </Button>
             )}
@@ -1227,7 +1227,7 @@ export const Closing = () => {
               size="lg"
               type="button"
             >
-              <Printer className="mr-2" />
+              <PrinterIcon className="mr-2" />
               {t("closing:actions.printClosing")}
             </Button>
           </div>

@@ -31,7 +31,7 @@ import {
 } from "@/lib/session.ts";
 import { fetchLoginBrandLogo } from "@/lib/branding.ts";
 import { LoginAurora } from "@/screens/login-aurora.tsx";
-import { Backspace, Circle, Clock } from "@phosphor-icons/react";
+import { BackspaceIcon, CircleIcon, ClockIcon } from "@phosphor-icons/react";
 
 const TIME_ENTRY_CHECK_RETRIES = 3;
 const TIME_ENTRY_RETRY_DELAY_MS = 400;
@@ -485,10 +485,10 @@ export const Login = () => {
                   error && 'login-error'
                 )
               }>
-                <Circle size={20} weight={code.trim().length >= 1 ? "fill" : "regular"} />
-                <Circle size={20} weight={code.trim().length >= 2 ? "fill" : "regular"} />
-                <Circle size={20} weight={code.trim().length >= 3 ? "fill" : "regular"} />
-                <Circle size={20} weight={code.trim().length === 4 ? "fill" : "regular"} />
+                <CircleIcon size={20} weight={code.trim().length >= 1 ? "fill" : "regular"} />
+                <CircleIcon size={20} weight={code.trim().length >= 2 ? "fill" : "regular"} />
+                <CircleIcon size={20} weight={code.trim().length >= 3 ? "fill" : "regular"} />
+                <CircleIcon size={20} weight={code.trim().length === 4 ? "fill" : "regular"} />
               </div>
               <div className="wrapper w-[400px]" data-testid="login-pin-pad">
                 <div className="grid grid-cols-3 gap-2 sm:gap-5 place-items-center">
@@ -501,7 +501,7 @@ export const Login = () => {
                   <button type="button" onClick={() => onKey('7')} className="btn-login">7</button>
                   <button type="button" onClick={() => onKey('8')} className="btn-login">8</button>
                   <button type="button" onClick={() => onKey('9')} className="btn-login">9</button>
-                  <button type="button" onClick={onBack} className="btn-login danger"><Backspace />
+                  <button type="button" onClick={onBack} className="btn-login danger"><BackspaceIcon />
                   </button>
                   <button type="button" onClick={() => onKey('0')} className="btn-login">0</button>
                   <button type="button" onClick={onClear} className="btn-login danger">C</button>
@@ -564,7 +564,7 @@ export const Login = () => {
               <Button
                 variant="primary"
                 onClick={handleClockIn}
-                icon={Clock}
+                icon={ClockIcon}
                 size="xl"
                 data-testid="login-clock-in"
               >

@@ -25,7 +25,7 @@ import { toast } from "sonner";
 import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { purchaseOrderListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
-import { Check, File as FileIcon, PaperPlaneTilt, PencilSimple, Plus, Printer, X } from "@phosphor-icons/react";
+import { CheckIcon, FileIcon, PaperPlaneTiltIcon, PencilSimpleIcon, PlusIcon, PrinterIcon, XIcon } from "@phosphor-icons/react";
 
 export const InventoryPurchaseOrders = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -169,7 +169,7 @@ export const InventoryPurchaseOrders = () => {
               variant="secondary"
               onClick={() => window.open(inventoryPrintUrl("purchase-order", String(row.id)), "_blank")}
             >
-              <Printer />
+              <PrinterIcon />
             </IconTooltipButton>
             {isDraft && (
               <>
@@ -179,7 +179,7 @@ export const InventoryPurchaseOrders = () => {
                   disabled={busy}
                   onClick={() => handleSubmit(row)}
                 >
-                  <PaperPlaneTilt />
+                  <PaperPlaneTiltIcon />
                 </IconTooltipButton>
                 <IconTooltipButton
                   label={t('common:actions.edit')}
@@ -194,7 +194,7 @@ export const InventoryPurchaseOrders = () => {
                     });
                   }}
                 >
-                  <PencilSimple />
+                  <PencilSimpleIcon />
                 </IconTooltipButton>
 
                 <DeleteConfirm
@@ -223,7 +223,7 @@ export const InventoryPurchaseOrders = () => {
                   disabled={busy}
                   onClick={() => handleApprove(row)}
                 >
-                  <Check />
+                  <CheckIcon />
                 </IconTooltipButton>
                 <DeleteConfirm
                   title={t('common:actions.reject')}
@@ -235,7 +235,7 @@ export const InventoryPurchaseOrders = () => {
                     variant="danger"
                     disabled={busy}
                   >
-                    <X />
+                    <XIcon />
                   </IconTooltipButton>
                 </DeleteConfirm>
               </>
@@ -260,7 +260,7 @@ export const InventoryPurchaseOrders = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             Purchase order
           </Button>

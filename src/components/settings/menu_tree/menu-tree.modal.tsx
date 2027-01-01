@@ -19,7 +19,7 @@ import {
   MenuTreeSelectPayload,
 } from "@/components/settings/menu_tree/build-menu-tree.ts";
 import { MenuTreeCanvas } from "@/components/settings/menu_tree/menu-tree-canvas.tsx";
-import { ArrowsIn, ArrowsOut, MagnifyingGlassMinus, MagnifyingGlassPlus } from "@phosphor-icons/react";
+import { ArrowsInIcon, ArrowsOutIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean;
@@ -194,7 +194,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={ArrowsOut}
+            icon={ArrowsOutIcon}
             onClick={expandAll}
             data-testid="menu-tree-expand-all"
           >
@@ -203,7 +203,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={ArrowsIn}
+            icon={ArrowsInIcon}
             onClick={collapseAll}
             data-testid="menu-tree-collapse-all"
           >
@@ -212,7 +212,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={MagnifyingGlassPlus}
+            icon={MagnifyingGlassPlusIcon}
             onClick={() => setZoomInToken((n) => n + 1)}
             data-testid="menu-tree-zoom-in"
           >
@@ -221,7 +221,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={MagnifyingGlassMinus}
+            icon={MagnifyingGlassMinusIcon}
             onClick={() => setZoomOutToken((n) => n + 1)}
             data-testid="menu-tree-zoom-out"
           >
@@ -230,7 +230,7 @@ export const MenuTreeModal = ({ open, onClose, onSelect }: Props) => {
           <Button
             type="button"
             variant="secondary"
-            icon={ArrowsOut}
+            icon={ArrowsOutIcon}
             onClick={() => setFitToken((n) => n + 1)}
             data-testid="menu-tree-fit"
           >

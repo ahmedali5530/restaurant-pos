@@ -50,7 +50,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import { roundInventory } from "@/lib/inventory/rounding.ts";
-import { Invoice, Plus, Trash } from "@phosphor-icons/react";
+import { InvoiceIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 type SelectOption = { label: string; value: string } | null;
 
@@ -865,7 +865,7 @@ export const InventoryPurchaseReturnForm = ({open, onClose, data}: Props) => {
             <div className="mb-3 flex gap-2">
               <Button
                 type="button"
-                icon={Plus}
+                icon={PlusIcon}
                 variant="primary"
                 onClick={() => append({
                   item: null,
@@ -981,7 +981,7 @@ export const InventoryPurchaseReturnForm = ({open, onClose, data}: Props) => {
                           variant="danger"
                           onClick={() => remove(index)}
                         >
-                          <Trash />
+                          <TrashIcon />
                         </IconTooltipButton>
                       )}
                     </div>

@@ -6,7 +6,7 @@ import {
   CalendarHeaderCell,
   Heading, Calendar as BaseCalendar, type ButtonProps, Button, DateValue, CalendarProps
 } from "react-aria-components";
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 interface MyCalendarProps<T extends DateValue> extends CalendarProps<T> {
   errorMessage?: string;
 }
@@ -19,10 +19,10 @@ export function Calendar<T extends DateValue> (
       <header className="flex items-center gap-1 pb-4 px-1 font-serif w-full">
         <Heading className="flex-1 font-semibold text-2xl ml-2"/>
         <RoundButton slot="previous">
-          <CaretLeft />
+          <CaretLeftIcon />
         </RoundButton>
         <RoundButton slot="next">
-          <CaretRight />
+          <CaretRightIcon />
         </RoundButton>
       </header>
       <CalendarGrid className="border-spacing-1 border-separate">

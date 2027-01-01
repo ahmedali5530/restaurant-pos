@@ -5,7 +5,7 @@ import {
   getContextualSoldQtySince,
   getSoldQtySince,
 } from "@/lib/dish-availability.ts";
-import { Check, CreditCard, Percent, Prohibit } from "@phosphor-icons/react";
+import { CheckIcon, CreditCardIcon, PercentIcon, ProhibitIcon } from "@phosphor-icons/react";
 import {toast} from "sonner";
 import {postOrderTracking} from "@/lib/tracking.service.ts";
 import {nowSurrealDateTime} from "@/lib/datetime.ts";
@@ -968,13 +968,13 @@ export const Payment = ({variant = 'restaurant'}: PaymentProps) => {
             </div>
           ) : (
             <div className="flex gap-3 mt-3">
-              <Button variant="success" className="flex-1" size="lg" icon={Check} onClick={createOrderAndBack}
+              <Button variant="success" className="flex-1" size="lg" icon={CheckIcon} onClick={createOrderAndBack}
                       disabled={isLoading || state.cart.length === 0 || orderTakingBlocked} isLoading={isLoading}
                       data-testid="cart-to-kitchen">{t("payment:actions.toKitchen")}</Button>
-              <Button variant="warning" filled className="flex-1" size="lg" icon={CreditCard} onClick={openPayment}
+              <Button variant="warning" filled className="flex-1" size="lg" icon={CreditCardIcon} onClick={openPayment}
                       disabled={isLoading || state.cart.length === 0 || orderTakingBlocked} isLoading={isLoading}
                       data-testid="cart-pay-now">{t("payment:actions.payNow")}</Button>
-              <Button variant="danger" className="flex-1" size="lg" icon={Prohibit} onClick={cancel}
+              <Button variant="danger" className="flex-1" size="lg" icon={ProhibitIcon} onClick={cancel}
                       disabled={isLoading} data-testid="cart-cancel">{t("payment:actions.cancel")}</Button>
             </div>
           )}

@@ -18,7 +18,7 @@ import {useEffect, useState, useMemo} from "react";
 import {detectMimeType, toArrayBuffer} from "@/utils/files.ts";
 import {ReceiptSectionEditor} from "@/components/settings/prints/receipt-section.editor.tsx";
 import {DEFAULT_SECTION_IMAGE_PX, ReceiptSection} from "@/api/model/receipt-section.ts";
-import { X } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 
 type SelectOption = { label: string; value: string };
 
@@ -522,7 +522,7 @@ export const PrintForm = ({
                       className="absolute -top-2 -right-2 bg-danger-500 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-danger-600 transition-colors"
                       aria-label={t('forms.removeLogo')}
                     >
-                      <X size={12} />
+                      <XIcon size={12} />
                     </button>
                   </div>
                 ) : (

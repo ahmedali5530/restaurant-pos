@@ -17,7 +17,7 @@ import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { Check, ListBullets, PencilSimple, Plus, X } from "@phosphor-icons/react";
+import { CheckIcon, ListBulletsIcon, PencilSimpleIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 
 export const AdminMenus = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -66,7 +66,7 @@ export const AdminMenus = () => {
     columnHelper.accessor("active", {
       header: t('columns.active'),
       enableColumnFilter: false,
-      cell: info => info.getValue() !== false ? <Check className="text-success-500" /> : <X className="text-danger-500" />
+      cell: info => info.getValue() !== false ? <CheckIcon className="text-success-500" /> : <XIcon className="text-danger-500" />
     }),
     columnHelper.accessor("items", {
       header: t('columns.itemsCount'),
@@ -101,7 +101,7 @@ export const AdminMenus = () => {
                   description: getAccessRuleChildLabel('admin.menus.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <IconTooltipButton label={t('forms.manageMenuItems')}
               variant="primary"
@@ -114,7 +114,7 @@ export const AdminMenus = () => {
                   description: getAccessRuleChildLabel('admin.menus.update'),
                 });
               }}
-            ><ListBullets /></IconTooltipButton>
+            ><ListBulletsIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.menu', { name: info.row.original.name })}
@@ -166,7 +166,7 @@ export const AdminMenus = () => {
               module: 'admin.menus.create',
               description: getAccessRuleChildLabel('admin.menus.create'),
             });
-          }} icon={Plus} data-testid="admin-add-menus">{t('buttons.menu')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={PlusIcon} data-testid="admin-add-menus">{t('buttons.menu')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

@@ -34,7 +34,7 @@ import {SessionExpiryBridge} from "@/providers/session-expiry.bridge.tsx";
 import {SessionRefreshProvider} from "@/providers/session-refresh.provider.tsx";
 import {LicenseProvider} from "@/providers/license.provider.tsx";
 import {LicenseGraceBanner} from "@/components/license/license-grace-banner.tsx";
-import {IconContext} from "@phosphor-icons/react";
+import { IconContext } from "@phosphor-icons/react";
 
 const queryClient = new QueryClient();
 

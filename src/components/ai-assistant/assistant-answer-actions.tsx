@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useTranslation} from "react-i18next";
 import {toast} from "sonner";
-import {Copy, FilePdf, Image as ImageIcon} from "@phosphor-icons/react";
+import { CopyIcon, FilePdfIcon, ImageIcon } from "@phosphor-icons/react";
 import {
   copyAssistantText,
   exportAssistantElementAsImage,
@@ -49,7 +49,7 @@ export function AssistantAnswerActions({content, filenameBase, getElement}: Prop
           )
         }
       >
-        <Copy />
+        <CopyIcon />
       </button>
       <button
         type="button"
@@ -81,7 +81,7 @@ export function AssistantAnswerActions({content, filenameBase, getElement}: Prop
           )
         }
       >
-        <FilePdf />
+        <FilePdfIcon />
       </button>
     </div>
   );

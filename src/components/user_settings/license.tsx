@@ -6,7 +6,7 @@ import { useLicense } from '@/providers/license.provider.tsx';
 import { LICENSE } from '@/routes/posr.ts';
 import { isLicenseBlocking, type LicenseStatus } from '@/lib/license.ts';
 import { cn } from '@/lib/utils.ts';
-import { ArrowClockwise, CheckCircle, Warning } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, CheckCircleIcon, WarningIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 function formatDate(value?: string | null) {
@@ -58,7 +58,7 @@ function AlertBanner({
       : tone === 'warning'
         ? 'border-warning-500 bg-warning-50 text-warning-900 dark:bg-warning-950 dark:text-warning-100'
         : 'border-success-500 bg-success-50 text-success-900 dark:bg-success-950 dark:text-success-100';
-  const icon = tone === 'success' ? CheckCircle : Warning;
+  const icon = tone === 'success' ? CheckCircleIcon : WarningIcon;
 
   return (
     <div
@@ -247,7 +247,7 @@ export function LicenseSettingsCard() {
         <Button
           type="button"
           variant="primary"
-          icon={ArrowClockwise}
+          icon={ArrowClockwiseIcon}
           isLoading={busy || loading}
           onClick={() => void onRefresh()}
         >

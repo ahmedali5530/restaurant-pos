@@ -18,7 +18,7 @@ import {
 
 import {useReportBranchScope} from "@/hooks/useReportBranchScope.ts";
 import {buildBranchInsideCondition} from "@/api/reports/shared/query.ts";
-import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
+import { FileIcon, ImageIcon, PrinterIcon } from "@phosphor-icons/react";
 
 const parseFilters = () => {
   const params = new URLSearchParams(window.location.search);
@@ -207,7 +207,7 @@ export const OrderReceiptReport = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={Printer}
+            icon={PrinterIcon}
             onClick={() => printDocument()}
             disabled={exporting || !order}
           >

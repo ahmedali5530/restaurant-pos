@@ -23,7 +23,7 @@ import {PayrollRunForm} from "@/components/hr/payroll_runs/run.form.tsx";
 import {PayrollRunSnapshots} from "@/components/hr/payroll_runs/snapshots.modal.tsx";
 import {useIntegrationManager} from "@/providers/integration.provider.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 export const HrPayrollRuns = () => {
   const {t} = useTranslation("hr");
@@ -210,7 +210,7 @@ export const HrPayrollRuns = () => {
             variant="primary"
             data-testid="hr-add-payroll-runs"
             onClick={() => setRunFormOpen(true)}
-            icon={Plus}
+            icon={PlusIcon}
           >
             {t("buttons.runPayroll")}
           </Button>,

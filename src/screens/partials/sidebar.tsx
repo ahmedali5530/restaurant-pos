@@ -34,7 +34,7 @@ import { lockSession, logoutSession } from "@/lib/session.actions.ts";
 import { SecurityAlertsBadge } from "@/components/admin/security-alerts/alert-badge.tsx";
 import { Focusable, TooltipTrigger } from "react-aria-components";
 import { Tooltip } from "@/components/common/react-aria/tooltip.tsx";
-import { type Icon, AddressBook, ArrowCounterClockwise, ArrowsLeftRight, Barcode, BookOpen, BowlFood, Building, CalendarCheck, ChartBar, ChartLine, ChartPie, Chats, ClipboardText, Clock, ClockCounterClockwise, CloudArrowUp, CookingPot, Eye, Factory, FileText, FolderOpen, ForkKnife, Gear, Gift, Heart, Heartbeat, IdentificationBadge, Invoice, List, ListBullets, ListChecks, Lock, MapPin, Megaphone, Money, Monitor, Motorcycle, Package, Percent, Plug, Plus, Power, Printer, QrCode, Receipt, Robot, Ruler, ShoppingCart, SignOut, Sliders, Stack, Star, Storefront, Table, Tag, Ticket, Trash, TreeStructure, Truck, Umbrella, User, Users, Warehouse, Wrench } from "@phosphor-icons/react";
+import { type Icon, AddressBookIcon, ArrowCounterClockwiseIcon, ArrowsLeftRightIcon, BarcodeIcon, BookOpenIcon, BowlFoodIcon, BuildingIcon, CalendarCheckIcon, ChartBarIcon, ChartLineIcon, ChartPieIcon, ChatsIcon, ClipboardTextIcon, ClockIcon, ClockCounterClockwiseIcon, CloudArrowUpIcon, CookingPotIcon, EyeIcon, FactoryIcon, FileTextIcon, FolderOpenIcon, ForkKnifeIcon, GearIcon, GiftIcon, HeartIcon, HeartbeatIcon, IdentificationBadgeIcon, InvoiceIcon, ListIcon, ListBulletsIcon, ListChecksIcon, LockIcon, MapPinIcon, MegaphoneIcon, MoneyIcon, MonitorIcon, MotorcycleIcon, PackageIcon, PercentIcon, PlugIcon, PlusIcon, PowerIcon, PrinterIcon, QrCodeIcon, ReceiptIcon, RobotIcon, RulerIcon, ShoppingCartIcon, SignOutIcon, SlidersIcon, StackIcon, StarIcon, StorefrontIcon, TableIcon, TagIcon, TicketIcon, TrashIcon, TreeStructureIcon, TruckIcon, UmbrellaIcon, UserIcon, UsersIcon, WarehouseIcon, WrenchIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const CATALOG_PUBLISH_ENABLED =
@@ -73,105 +73,105 @@ type FlyoutChildDef = {
 };
 
 const DELIVERY_CHILDREN: FlyoutChildDef[] = [
-  { key: 'delivery', module: 'delivery.orders', titleKey: 'tabs.delivery', ns: 'delivery', testIdPrefix: 'delivery-tab', icon: Motorcycle },
-  { key: 'areas', module: 'delivery.areas', titleKey: 'tabs.areas', ns: 'delivery', testIdPrefix: 'delivery-tab', icon: MapPin },
-  { key: 'settings', module: 'delivery.settings', titleKey: 'tabs.settings', ns: 'delivery', testIdPrefix: 'delivery-tab', icon: Gear },
+  { key: 'delivery', module: 'delivery.orders', titleKey: 'tabs.delivery', ns: 'delivery', testIdPrefix: 'delivery-tab', icon: MotorcycleIcon },
+  { key: 'areas', module: 'delivery.areas', titleKey: 'tabs.areas', ns: 'delivery', testIdPrefix: 'delivery-tab', icon: MapPinIcon },
+  { key: 'settings', module: 'delivery.settings', titleKey: 'tabs.settings', ns: 'delivery', testIdPrefix: 'delivery-tab', icon: GearIcon },
 ];
 
 const INVENTORY_CHILDREN: FlyoutChildDef[] = [
-  { key: 'inventory', module: 'inventory.current_inventory', titleKey: 'tabs.inventory', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Warehouse },
-  { key: 'items', module: 'inventory.items', titleKey: 'tabs.items', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Package },
-  { key: 'units', module: 'inventory.items', titleKey: 'tabs.units', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Ruler },
-  { key: 'suppliers', module: 'inventory.suppliers', titleKey: 'tabs.suppliers', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Truck },
-  { key: 'categories', module: 'inventory.item_categories', titleKey: 'tabs.categories', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Tag },
-  { key: 'locations', module: 'inventory.locations', titleKey: 'tabs.locations', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: MapPin },
-  { key: 'purchase-orders', module: 'inventory.purchase_orders', titleKey: 'tabs.purchaseOrders', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Invoice },
-  { key: 'purchases', module: 'inventory.purchases', titleKey: 'tabs.purchases', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ShoppingCart },
-  { key: 'purchase-returns', module: 'inventory.purchase_returns', titleKey: 'tabs.purchaseReturns', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ArrowCounterClockwise },
-  { key: 'issues', module: 'inventory.issues', titleKey: 'tabs.issues', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: SignOut },
-  { key: 'issue-returns', module: 'inventory.issue_returns', titleKey: 'tabs.issueReturns', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ArrowCounterClockwise },
-  { key: 'wastes', module: 'inventory.wastes', titleKey: 'tabs.wastes', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Trash },
-  { key: 'adjustments', module: 'inventory.adjustments', titleKey: 'tabs.adjustments', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Sliders },
-  { key: 'kitchen-reconciliation', module: 'inventory.kitchen_reconciliation', titleKey: 'tabs.kitchenReconciliation', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: CookingPot },
-  { key: 'stock-transfers', module: 'inventory.stock_transfers', titleKey: 'tabs.stockTransfers', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ArrowsLeftRight },
-  { key: 'recipes', module: 'inventory.production_recipes', titleKey: 'tabs.recipes', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: BookOpen },
-  { key: 'production', module: 'inventory.production', titleKey: 'tabs.production', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: Factory },
-  { key: 'production-history', module: 'inventory.production_history', titleKey: 'tabs.productionHistory', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ClockCounterClockwise },
-  { key: 'buffet-menus', module: 'inventory.buffet_menus', titleKey: 'tabs.buffetMenus', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ForkKnife },
-  { key: 'buffet-sessions', module: 'inventory.buffet_sessions', titleKey: 'tabs.buffetSessions', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: CalendarCheck },
+  { key: 'inventory', module: 'inventory.current_inventory', titleKey: 'tabs.inventory', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: WarehouseIcon },
+  { key: 'items', module: 'inventory.items', titleKey: 'tabs.items', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: PackageIcon },
+  { key: 'units', module: 'inventory.items', titleKey: 'tabs.units', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: RulerIcon },
+  { key: 'suppliers', module: 'inventory.suppliers', titleKey: 'tabs.suppliers', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: TruckIcon },
+  { key: 'categories', module: 'inventory.item_categories', titleKey: 'tabs.categories', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: TagIcon },
+  { key: 'locations', module: 'inventory.locations', titleKey: 'tabs.locations', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: MapPinIcon },
+  { key: 'purchase-orders', module: 'inventory.purchase_orders', titleKey: 'tabs.purchaseOrders', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: InvoiceIcon },
+  { key: 'purchases', module: 'inventory.purchases', titleKey: 'tabs.purchases', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ShoppingCartIcon },
+  { key: 'purchase-returns', module: 'inventory.purchase_returns', titleKey: 'tabs.purchaseReturns', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ArrowCounterClockwiseIcon },
+  { key: 'issues', module: 'inventory.issues', titleKey: 'tabs.issues', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: SignOutIcon },
+  { key: 'issue-returns', module: 'inventory.issue_returns', titleKey: 'tabs.issueReturns', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ArrowCounterClockwiseIcon },
+  { key: 'wastes', module: 'inventory.wastes', titleKey: 'tabs.wastes', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: TrashIcon },
+  { key: 'adjustments', module: 'inventory.adjustments', titleKey: 'tabs.adjustments', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: SlidersIcon },
+  { key: 'kitchen-reconciliation', module: 'inventory.kitchen_reconciliation', titleKey: 'tabs.kitchenReconciliation', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: CookingPotIcon },
+  { key: 'stock-transfers', module: 'inventory.stock_transfers', titleKey: 'tabs.stockTransfers', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ArrowsLeftRightIcon },
+  { key: 'recipes', module: 'inventory.production_recipes', titleKey: 'tabs.recipes', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: BookOpenIcon },
+  { key: 'production', module: 'inventory.production', titleKey: 'tabs.production', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: FactoryIcon },
+  { key: 'production-history', module: 'inventory.production_history', titleKey: 'tabs.productionHistory', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ClockCounterClockwiseIcon },
+  { key: 'buffet-menus', module: 'inventory.buffet_menus', titleKey: 'tabs.buffetMenus', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: ForkKnifeIcon },
+  { key: 'buffet-sessions', module: 'inventory.buffet_sessions', titleKey: 'tabs.buffetSessions', ns: 'inventory', testIdPrefix: 'inventory-tab', icon: CalendarCheckIcon },
 ];
 
 const ADMIN_CHILDREN: FlyoutChildDef[] = [
-  { key: 'dishes', module: 'admin.dishes', titleKey: 'tabs.dishes', ns: 'admin', testIdPrefix: 'admin-tab', icon: BowlFood },
-  { key: 'availability', module: 'admin.dishes', titleKey: 'tabs.availability', ns: 'admin', testIdPrefix: 'admin-tab', icon: Eye },
-  { key: 'menus', module: 'admin.menus', titleKey: 'tabs.menus', ns: 'admin', testIdPrefix: 'admin-tab', icon: BookOpen },
-  { key: 'categories', module: 'admin.categories', titleKey: 'tabs.categories', ns: 'admin', testIdPrefix: 'admin-tab', icon: Tag },
-  { key: 'modifier_groups', module: 'admin.modifier_groups', titleKey: 'tabs.modifierGroups', ns: 'admin', testIdPrefix: 'admin-tab', icon: Stack },
-  { key: 'tables', module: 'admin.tables', titleKey: 'tabs.tables', ns: 'admin', testIdPrefix: 'admin-tab', icon: Table },
-  { key: 'qr_ordering', module: 'admin.tables', buildModule: 'admin.qr_ordering', titleKey: 'tabs.qrOrdering', ns: 'admin', testIdPrefix: 'admin-tab', icon: QrCode },
-  { key: 'floors', module: 'admin.floors', titleKey: 'tabs.floors', ns: 'admin', testIdPrefix: 'admin-tab', icon: Building },
-  { key: 'discounts', module: 'admin.discounts', titleKey: 'tabs.discounts', ns: 'admin', testIdPrefix: 'admin-tab', icon: Percent },
-  { key: 'coupons', module: 'admin.coupons', titleKey: 'tabs.coupons', ns: 'admin', testIdPrefix: 'admin-tab', icon: Ticket },
-  { key: 'kitchens', module: 'admin.kitchens', titleKey: 'tabs.kitchens', ns: 'admin', testIdPrefix: 'admin-tab', icon: CookingPot },
-  { key: 'workflows', module: 'admin.workflows', titleKey: 'tabs.workflows', ns: 'admin', testIdPrefix: 'admin-tab', icon: TreeStructure },
-  { key: 'printers', module: 'admin.printers', titleKey: 'tabs.printers', ns: 'admin', testIdPrefix: 'admin-tab', icon: Printer },
-  { key: 'print_settings', module: 'admin.print_settings', titleKey: 'tabs.printSettings', ns: 'admin', testIdPrefix: 'admin-tab', icon: FileText },
-  { key: 'order_types', module: 'admin.order_types', titleKey: 'tabs.orderTypes', ns: 'admin', testIdPrefix: 'admin-tab', icon: ListBullets },
-  { key: 'payment_types', module: 'admin.payment_types', titleKey: 'tabs.paymentTypes', ns: 'admin', testIdPrefix: 'admin-tab', icon: Money },
-  { key: 'extras', module: 'admin.extras', titleKey: 'tabs.extras', ns: 'admin', testIdPrefix: 'admin-tab', icon: Plus },
-  { key: 'taxes', module: 'admin.taxes', titleKey: 'tabs.taxes', ns: 'admin', testIdPrefix: 'admin-tab', icon: Receipt },
-  { key: 'users', module: 'admin.users', titleKey: 'tabs.users', ns: 'admin', testIdPrefix: 'admin-tab', icon: Users },
-  { key: 'automation_rules', module: 'admin.automation_rules', titleKey: 'tabs.automationRules', ns: 'admin', testIdPrefix: 'admin-tab', icon: Robot },
-  { key: 'catalog_publish', module: 'admin.catalog_publish', titleKey: 'tabs.catalogPublish', ns: 'admin', testIdPrefix: 'admin-tab', icon: CloudArrowUp },
+  { key: 'dishes', module: 'admin.dishes', titleKey: 'tabs.dishes', ns: 'admin', testIdPrefix: 'admin-tab', icon: BowlFoodIcon },
+  { key: 'availability', module: 'admin.dishes', titleKey: 'tabs.availability', ns: 'admin', testIdPrefix: 'admin-tab', icon: EyeIcon },
+  { key: 'menus', module: 'admin.menus', titleKey: 'tabs.menus', ns: 'admin', testIdPrefix: 'admin-tab', icon: BookOpenIcon },
+  { key: 'categories', module: 'admin.categories', titleKey: 'tabs.categories', ns: 'admin', testIdPrefix: 'admin-tab', icon: TagIcon },
+  { key: 'modifier_groups', module: 'admin.modifier_groups', titleKey: 'tabs.modifierGroups', ns: 'admin', testIdPrefix: 'admin-tab', icon: StackIcon },
+  { key: 'tables', module: 'admin.tables', titleKey: 'tabs.tables', ns: 'admin', testIdPrefix: 'admin-tab', icon: TableIcon },
+  { key: 'qr_ordering', module: 'admin.tables', buildModule: 'admin.qr_ordering', titleKey: 'tabs.qrOrdering', ns: 'admin', testIdPrefix: 'admin-tab', icon: QrCodeIcon },
+  { key: 'floors', module: 'admin.floors', titleKey: 'tabs.floors', ns: 'admin', testIdPrefix: 'admin-tab', icon: BuildingIcon },
+  { key: 'discounts', module: 'admin.discounts', titleKey: 'tabs.discounts', ns: 'admin', testIdPrefix: 'admin-tab', icon: PercentIcon },
+  { key: 'coupons', module: 'admin.coupons', titleKey: 'tabs.coupons', ns: 'admin', testIdPrefix: 'admin-tab', icon: TicketIcon },
+  { key: 'kitchens', module: 'admin.kitchens', titleKey: 'tabs.kitchens', ns: 'admin', testIdPrefix: 'admin-tab', icon: CookingPotIcon },
+  { key: 'workflows', module: 'admin.workflows', titleKey: 'tabs.workflows', ns: 'admin', testIdPrefix: 'admin-tab', icon: TreeStructureIcon },
+  { key: 'printers', module: 'admin.printers', titleKey: 'tabs.printers', ns: 'admin', testIdPrefix: 'admin-tab', icon: PrinterIcon },
+  { key: 'print_settings', module: 'admin.print_settings', titleKey: 'tabs.printSettings', ns: 'admin', testIdPrefix: 'admin-tab', icon: FileTextIcon },
+  { key: 'order_types', module: 'admin.order_types', titleKey: 'tabs.orderTypes', ns: 'admin', testIdPrefix: 'admin-tab', icon: ListBulletsIcon },
+  { key: 'payment_types', module: 'admin.payment_types', titleKey: 'tabs.paymentTypes', ns: 'admin', testIdPrefix: 'admin-tab', icon: MoneyIcon },
+  { key: 'extras', module: 'admin.extras', titleKey: 'tabs.extras', ns: 'admin', testIdPrefix: 'admin-tab', icon: PlusIcon },
+  { key: 'taxes', module: 'admin.taxes', titleKey: 'tabs.taxes', ns: 'admin', testIdPrefix: 'admin-tab', icon: ReceiptIcon },
+  { key: 'users', module: 'admin.users', titleKey: 'tabs.users', ns: 'admin', testIdPrefix: 'admin-tab', icon: UsersIcon },
+  { key: 'automation_rules', module: 'admin.automation_rules', titleKey: 'tabs.automationRules', ns: 'admin', testIdPrefix: 'admin-tab', icon: RobotIcon },
+  { key: 'catalog_publish', module: 'admin.catalog_publish', titleKey: 'tabs.catalogPublish', ns: 'admin', testIdPrefix: 'admin-tab', icon: CloudArrowUpIcon },
 ];
 
 const ACCOUNTS_CHILDREN: FlyoutChildDef[] = [
-  { key: 'chart-of-accounts', module: 'accounts.chart_of_accounts', titleKey: 'tabs.chartOfAccounts', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: TreeStructure },
-  { key: 'account-groups', module: 'accounts.account_groups', titleKey: 'tabs.accountGroups', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: Stack },
-  { key: 'journal-entries', module: 'accounts.journal_entries', titleKey: 'tabs.journalEntries', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: BookOpen },
-  { key: 'general-ledger', module: 'accounts.general_ledger', titleKey: 'tabs.generalLedger', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: FileText },
-  { key: 'trial-balance', module: 'accounts.trial_balance', titleKey: 'tabs.trialBalance', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: ChartBar },
-  { key: 'balance-sheet', module: 'accounts.balance_sheet', titleKey: 'tabs.balanceSheet', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: ChartPie },
-  { key: 'profit-loss', module: 'accounts.profit_loss', titleKey: 'tabs.profitLoss', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: ChartLine },
-  { key: 'cash-flow', module: 'accounts.cash_flow', titleKey: 'tabs.cashFlow', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: Money },
-  { key: 'customer-statement', module: 'accounts.customer_statement', titleKey: 'tabs.customerStatement', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: User },
-  { key: 'supplier-statement', module: 'accounts.supplier_statement', titleKey: 'tabs.supplierStatement', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: Truck },
+  { key: 'chart-of-accounts', module: 'accounts.chart_of_accounts', titleKey: 'tabs.chartOfAccounts', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: TreeStructureIcon },
+  { key: 'account-groups', module: 'accounts.account_groups', titleKey: 'tabs.accountGroups', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: StackIcon },
+  { key: 'journal-entries', module: 'accounts.journal_entries', titleKey: 'tabs.journalEntries', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: BookOpenIcon },
+  { key: 'general-ledger', module: 'accounts.general_ledger', titleKey: 'tabs.generalLedger', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: FileTextIcon },
+  { key: 'trial-balance', module: 'accounts.trial_balance', titleKey: 'tabs.trialBalance', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: ChartBarIcon },
+  { key: 'balance-sheet', module: 'accounts.balance_sheet', titleKey: 'tabs.balanceSheet', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: ChartPieIcon },
+  { key: 'profit-loss', module: 'accounts.profit_loss', titleKey: 'tabs.profitLoss', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: ChartLineIcon },
+  { key: 'cash-flow', module: 'accounts.cash_flow', titleKey: 'tabs.cashFlow', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: MoneyIcon },
+  { key: 'customer-statement', module: 'accounts.customer_statement', titleKey: 'tabs.customerStatement', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: UserIcon },
+  { key: 'supplier-statement', module: 'accounts.supplier_statement', titleKey: 'tabs.supplierStatement', ns: 'accounts', testIdPrefix: 'accounts-tab', icon: TruckIcon },
 ];
 
 const HR_CHILDREN: FlyoutChildDef[] = [
-  { key: 'dashboard', module: 'hr.dashboard', titleKey: 'tabs.dashboard', ns: 'hr', testIdPrefix: 'hr-tab', icon: ChartPie },
-  { key: 'attendance', module: 'hr.attendance', titleKey: 'tabs.attendance', ns: 'hr', testIdPrefix: 'hr-tab', icon: Clock },
-  { key: 'scheduling', module: 'hr.scheduling', titleKey: 'tabs.scheduling', ns: 'hr', testIdPrefix: 'hr-tab', icon: CalendarCheck },
-  { key: 'employees', module: 'hr.employees', titleKey: 'tabs.employees', ns: 'hr', testIdPrefix: 'hr-tab', icon: IdentificationBadge },
-  { key: 'departments', module: 'hr.departments', titleKey: 'tabs.departments', ns: 'hr', testIdPrefix: 'hr-tab', icon: Building },
-  { key: 'positions', module: 'hr.positions', titleKey: 'tabs.positions', ns: 'hr', testIdPrefix: 'hr-tab', icon: Users },
-  { key: 'cost-centers', module: 'hr.cost_centers', titleKey: 'tabs.costCenters', ns: 'hr', testIdPrefix: 'hr-tab', icon: TreeStructure },
-  { key: 'pay-profiles', module: 'hr.pay_profiles', titleKey: 'tabs.payProfiles', ns: 'hr', testIdPrefix: 'hr-tab', icon: Invoice },
-  { key: 'pay-rules', module: 'hr.pay_rules', titleKey: 'tabs.payRules', ns: 'hr', testIdPrefix: 'hr-tab', icon: Sliders },
-  { key: 'payroll-periods', module: 'hr.payroll_periods', titleKey: 'tabs.payrollPeriods', ns: 'hr', testIdPrefix: 'hr-tab', icon: CalendarCheck },
-  { key: 'payroll-runs', module: 'hr.payroll_runs', titleKey: 'tabs.payrollRuns', ns: 'hr', testIdPrefix: 'hr-tab', icon: Money },
-  { key: 'adjustments', module: 'hr.adjustments', titleKey: 'tabs.adjustments', ns: 'hr', testIdPrefix: 'hr-tab', icon: Sliders },
-  { key: 'leave', module: 'hr.leave', titleKey: 'tabs.leave', ns: 'hr', testIdPrefix: 'hr-tab', icon: Umbrella },
-  { key: 'holidays', module: 'hr.holidays', titleKey: 'tabs.holidays', ns: 'hr', testIdPrefix: 'hr-tab', icon: Gift },
-  { key: 'documents', module: 'hr.documents', titleKey: 'tabs.documents', ns: 'hr', testIdPrefix: 'hr-tab', icon: FolderOpen },
-  { key: 'performance', module: 'hr.performance', titleKey: 'tabs.performance', ns: 'hr', testIdPrefix: 'hr-tab', icon: Star },
+  { key: 'dashboard', module: 'hr.dashboard', titleKey: 'tabs.dashboard', ns: 'hr', testIdPrefix: 'hr-tab', icon: ChartPieIcon },
+  { key: 'attendance', module: 'hr.attendance', titleKey: 'tabs.attendance', ns: 'hr', testIdPrefix: 'hr-tab', icon: ClockIcon },
+  { key: 'scheduling', module: 'hr.scheduling', titleKey: 'tabs.scheduling', ns: 'hr', testIdPrefix: 'hr-tab', icon: CalendarCheckIcon },
+  { key: 'employees', module: 'hr.employees', titleKey: 'tabs.employees', ns: 'hr', testIdPrefix: 'hr-tab', icon: IdentificationBadgeIcon },
+  { key: 'departments', module: 'hr.departments', titleKey: 'tabs.departments', ns: 'hr', testIdPrefix: 'hr-tab', icon: BuildingIcon },
+  { key: 'positions', module: 'hr.positions', titleKey: 'tabs.positions', ns: 'hr', testIdPrefix: 'hr-tab', icon: UsersIcon },
+  { key: 'cost-centers', module: 'hr.cost_centers', titleKey: 'tabs.costCenters', ns: 'hr', testIdPrefix: 'hr-tab', icon: TreeStructureIcon },
+  { key: 'pay-profiles', module: 'hr.pay_profiles', titleKey: 'tabs.payProfiles', ns: 'hr', testIdPrefix: 'hr-tab', icon: InvoiceIcon },
+  { key: 'pay-rules', module: 'hr.pay_rules', titleKey: 'tabs.payRules', ns: 'hr', testIdPrefix: 'hr-tab', icon: SlidersIcon },
+  { key: 'payroll-periods', module: 'hr.payroll_periods', titleKey: 'tabs.payrollPeriods', ns: 'hr', testIdPrefix: 'hr-tab', icon: CalendarCheckIcon },
+  { key: 'payroll-runs', module: 'hr.payroll_runs', titleKey: 'tabs.payrollRuns', ns: 'hr', testIdPrefix: 'hr-tab', icon: MoneyIcon },
+  { key: 'adjustments', module: 'hr.adjustments', titleKey: 'tabs.adjustments', ns: 'hr', testIdPrefix: 'hr-tab', icon: SlidersIcon },
+  { key: 'leave', module: 'hr.leave', titleKey: 'tabs.leave', ns: 'hr', testIdPrefix: 'hr-tab', icon: UmbrellaIcon },
+  { key: 'holidays', module: 'hr.holidays', titleKey: 'tabs.holidays', ns: 'hr', testIdPrefix: 'hr-tab', icon: GiftIcon },
+  { key: 'documents', module: 'hr.documents', titleKey: 'tabs.documents', ns: 'hr', testIdPrefix: 'hr-tab', icon: FolderOpenIcon },
+  { key: 'performance', module: 'hr.performance', titleKey: 'tabs.performance', ns: 'hr', testIdPrefix: 'hr-tab', icon: StarIcon },
 ];
 
 const INTEGRATIONS_CHILDREN: FlyoutChildDef[] = [
-  { key: 'providers', module: 'integrations.providers', titleKey: 'tabs.providers', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: Plug },
-  { key: 'configuration', module: 'integrations.configuration', titleKey: 'tabs.configuration', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: Gear },
-  { key: 'health', module: 'integrations.health', titleKey: 'tabs.health', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: Heartbeat },
-  { key: 'queue', module: 'integrations.queue', titleKey: 'tabs.queue', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: ListChecks },
+  { key: 'providers', module: 'integrations.providers', titleKey: 'tabs.providers', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: PlugIcon },
+  { key: 'configuration', module: 'integrations.configuration', titleKey: 'tabs.configuration', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: GearIcon },
+  { key: 'health', module: 'integrations.health', titleKey: 'tabs.health', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: HeartbeatIcon },
+  { key: 'queue', module: 'integrations.queue', titleKey: 'tabs.queue', ns: 'integrations', testIdPrefix: 'integrations-tab', icon: ListChecksIcon },
 ];
 
 const LOYALTY_CHILDREN: FlyoutChildDef[] = [
-  { key: 'customers', module: 'loyalty.customers', titleKey: 'tabs.customers', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: AddressBook },
-  { key: 'whatsapp', module: 'loyalty.whatsapp', titleKey: 'tabs.whatsapp', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: Chats },
-  { key: 'program', module: 'loyalty.program', titleKey: 'tabs.program', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: Star },
-  { key: 'groups', module: 'loyalty.groups', titleKey: 'tabs.groups', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: Users },
-  { key: 'campaigns', module: 'loyalty.campaigns', titleKey: 'tabs.campaigns', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: Megaphone },
-  { key: 'feedback', module: 'loyalty.feedback', titleKey: 'tabs.feedback', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: QrCode },
-  { key: 'reservations', module: 'loyalty.reservations', titleKey: 'tabs.reservations', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: CalendarCheck },
+  { key: 'customers', module: 'loyalty.customers', titleKey: 'tabs.customers', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: AddressBookIcon },
+  { key: 'whatsapp', module: 'loyalty.whatsapp', titleKey: 'tabs.whatsapp', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: ChatsIcon },
+  { key: 'program', module: 'loyalty.program', titleKey: 'tabs.program', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: StarIcon },
+  { key: 'groups', module: 'loyalty.groups', titleKey: 'tabs.groups', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: UsersIcon },
+  { key: 'campaigns', module: 'loyalty.campaigns', titleKey: 'tabs.campaigns', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: MegaphoneIcon },
+  { key: 'feedback', module: 'loyalty.feedback', titleKey: 'tabs.feedback', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: QrCodeIcon },
+  { key: 'reservations', module: 'loyalty.reservations', titleKey: 'tabs.reservations', ns: 'loyalty', testIdPrefix: 'loyalty-tab', icon: CalendarCheckIcon },
 ];
 
 const SECTION_CHILDREN: Record<string, FlyoutChildDef[]> = {
@@ -250,22 +250,22 @@ export const Sidebar = () => {
   }
 
   const allSidebarItems = useMemo(() => [
-    { title: t('sidebar.menu'), icon: <List size={24} />, link: MENU, role: 'menu' },
-    { title: t('sidebar.quickOrder'), icon: <Barcode size={24} />, link: QUICK, role: 'menu', buildModule: 'quick' },
-    { title: t('sidebar.orders'), icon: <ListBullets size={24} />, link: ORDERS, role: 'orders' },
-    { title: t('sidebar.summary'), icon: <ClipboardText size={24} />, link: SUMMARY, role: 'summary' },
-    { title: t('sidebar.kitchen'), icon: <ForkKnife size={24} />, link: KITCHEN, role: 'kitchen' },
-    { title: t('sidebar.orderDisplay'), icon: <Monitor size={24} />, link: ORDER_DISPLAY, role: 'order_display' },
-    { title: t('sidebar.delivery'), icon: <Motorcycle size={24} />, link: DELIVERY, role: 'delivery' },
-    { title: t('sidebar.closing'), icon: <Storefront size={24} />, link: CLOSING, role: 'closing' },
-    { title: t('sidebar.inventory'), icon: <Warehouse size={24} />, link: INVENTORY, role: 'inventory' },
-    { title: t('sidebar.manage'), icon: <Gear size={24} />, link: ADMIN, role: 'admin' },
-    { title: t('sidebar.reports'), icon: <ChartLine size={24} />, link: REPORTS, role: 'reports' },
-    { title: t('sidebar.tipDist'), icon: <ChartBar size={24} />, link: TIP_DISTRIBUTION, role: 'tips' },
-    { title: t('sidebar.accounts'), icon: <Receipt size={24} />, link: ACCOUNTS, role: 'accounts' },
-    { title: t('sidebar.hr'), icon: <Users size={24} />, link: HR, role: 'hr' },
-    { title: t('sidebar.integrations'), icon: <Plug size={24} />, link: INTEGRATIONS, role: 'integrations' },
-    { title: t('sidebar.loyalty'), icon: <Heart size={24} />, link: LOYALTY, role: 'loyalty' },
+    { title: t('sidebar.menu'), icon: <ListIcon size={24} />, link: MENU, role: 'menu' },
+    { title: t('sidebar.quickOrder'), icon: <BarcodeIcon size={24} />, link: QUICK, role: 'menu', buildModule: 'quick' },
+    { title: t('sidebar.orders'), icon: <ListBulletsIcon size={24} />, link: ORDERS, role: 'orders' },
+    { title: t('sidebar.summary'), icon: <ClipboardTextIcon size={24} />, link: SUMMARY, role: 'summary' },
+    { title: t('sidebar.kitchen'), icon: <ForkKnifeIcon size={24} />, link: KITCHEN, role: 'kitchen' },
+    { title: t('sidebar.orderDisplay'), icon: <MonitorIcon size={24} />, link: ORDER_DISPLAY, role: 'order_display' },
+    { title: t('sidebar.delivery'), icon: <MotorcycleIcon size={24} />, link: DELIVERY, role: 'delivery' },
+    { title: t('sidebar.closing'), icon: <StorefrontIcon size={24} />, link: CLOSING, role: 'closing' },
+    { title: t('sidebar.inventory'), icon: <WarehouseIcon size={24} />, link: INVENTORY, role: 'inventory' },
+    { title: t('sidebar.manage'), icon: <GearIcon size={24} />, link: ADMIN, role: 'admin' },
+    { title: t('sidebar.reports'), icon: <ChartLineIcon size={24} />, link: REPORTS, role: 'reports' },
+    { title: t('sidebar.tipDist'), icon: <ChartBarIcon size={24} />, link: TIP_DISTRIBUTION, role: 'tips' },
+    { title: t('sidebar.accounts'), icon: <ReceiptIcon size={24} />, link: ACCOUNTS, role: 'accounts' },
+    { title: t('sidebar.hr'), icon: <UsersIcon size={24} />, link: HR, role: 'hr' },
+    { title: t('sidebar.integrations'), icon: <PlugIcon size={24} />, link: INTEGRATIONS, role: 'integrations' },
+    { title: t('sidebar.loyalty'), icon: <HeartIcon size={24} />, link: LOYALTY, role: 'loyalty' },
   ], [t]);
 
   const userRoles = getUserModules(page.user);
@@ -393,7 +393,7 @@ export const Sidebar = () => {
                         <span className="icon text-current">{item.icon}</span>
                       </span>
                       {!accessible && (
-                        <Lock className="absolute top-0.5 end-0.5 text-[9px] text-muted" aria-hidden="true" />
+                        <LockIcon className="absolute top-0.5 end-0.5 text-[9px] text-muted" aria-hidden="true" />
                       )}
                       {item.link === ADMIN && (
                         <SecurityAlertsBadge onClick={onSecurityAlertsBadgeClick} />
@@ -425,7 +425,7 @@ export const Sidebar = () => {
                     isPathActive(pathInfo, SETTINGS) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
                   )}
                 >
-                  <Wrench size={24} />
+                  <WrenchIcon size={24} />
                 </button>
               </Focusable>
               <Tooltip placement="right">{t('sidebar.settings')}</Tooltip>
@@ -443,7 +443,7 @@ export const Sidebar = () => {
                   isPathActive(pathInfo, CLOCK) ? 'shadow-xl bg-gradient' : 'border-[3px] border-transparent'
                 )}
               >
-                <User size={24} />
+                <UserIcon size={24} />
               </NavLink>
             </Focusable>
             <Tooltip placement="right">{t('sidebar.clock')}</Tooltip>
@@ -456,7 +456,7 @@ export const Sidebar = () => {
             onClick={lock}
             data-testid="nav-lock"
           >
-            <Lock size={24} />
+            <LockIcon size={24} />
           </IconTooltipButton>
           <IconTooltipButton
             label={t('common:actions.logout')}
@@ -464,7 +464,7 @@ export const Sidebar = () => {
             onClick={logout}
             data-testid="nav-logout"
           >
-            <Power size={24} />
+            <PowerIcon size={24} />
           </IconTooltipButton>
         </div>
       </div>
@@ -531,7 +531,7 @@ export const Sidebar = () => {
                       <span className="truncate">{child.title}</span>
                     </span>
                     {!accessible && (
-                      <Lock className="text-[10px] text-muted shrink-0" aria-hidden="true" />
+                      <LockIcon className="text-[10px] text-muted shrink-0" aria-hidden="true" />
                     )}
                   </button>
                 );

@@ -3,7 +3,7 @@ import {useTranslation} from "react-i18next";
 import {useDB} from "@/api/db/db.ts";
 import {openCustomerDisplayWindow} from "@/hooks/useCustomerDisplayPublisher.ts";
 import {appSettings, appState} from "@/store/jotai.ts";
-import { Monitor } from "@phosphor-icons/react";
+import { MonitorIcon } from "@phosphor-icons/react";
 
 /** App toolbar control — keeps the menu header free of the customer-display button. */
 export const CustomerDisplayToolbar = () => {
@@ -22,7 +22,7 @@ export const CustomerDisplayToolbar = () => {
       onClick={() => void openCustomerDisplayWindow(cart, taxes, db)}
       className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-sm hover:bg-surface"
     >
-      <Monitor />
+      <MonitorIcon />
       {/*<span className="hidden sm:inline">{label}</span>*/}
     </button>
   );

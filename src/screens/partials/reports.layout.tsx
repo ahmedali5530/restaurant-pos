@@ -10,7 +10,7 @@ import {
 import * as XLSX from "xlsx";
 import { DateTime } from "luxon";
 import { DocumentTitle } from "@/components/common/document-title.tsx";
-import { ArrowClockwise, CaretLeft, CaretRight, File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, CaretLeftIcon, CaretRightIcon, FileIcon, ImageIcon, PrinterIcon } from "@phosphor-icons/react";
 
 export interface ReportsLayoutProps {
   /** Report title */
@@ -140,7 +140,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handlePrint}
-            icon={Printer}
+            icon={PrinterIcon}
             size="sm"
           >
             Print
@@ -172,7 +172,7 @@ export const ReportsLayout = ({
           <Button
             variant="primary"
             onClick={handleRefresh}
-            icon={ArrowClockwise}
+            icon={ArrowClockwiseIcon}
             size="sm"
           >
             Refresh
@@ -213,7 +213,7 @@ export const ReportsLayout = ({
                 variant="primary"
                 onClick={() => pagination.onPageChange(pagination.currentPage - 1)}
                 disabled={pagination.currentPage === 1}
-                icon={CaretLeft}
+                icon={CaretLeftIcon}
                 size="sm"
               >
                 Previous
@@ -225,7 +225,7 @@ export const ReportsLayout = ({
                 variant="primary"
                 onClick={() => pagination.onPageChange(pagination.currentPage + 1)}
                 disabled={pagination.currentPage === pagination.totalPages}
-                rightIcon={CaretRight}
+                rightIcon={CaretRightIcon}
                 size="sm"
               >
                 Next

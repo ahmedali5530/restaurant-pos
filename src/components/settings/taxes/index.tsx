@@ -18,7 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createTaxImportConfig} from "@/components/settings/taxes/tax.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminTaxes = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -70,7 +70,7 @@ export const AdminTaxes = () => {
                   description: getAccessRuleChildLabel('admin.taxes.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.tax', { name: info.row.original.name })}
@@ -129,7 +129,7 @@ export const AdminTaxes = () => {
               module: 'admin.taxes.create',
               description: getAccessRuleChildLabel('admin.taxes.create'),
             });
-          }} icon={Plus} data-testid="admin-add-taxes">{t('buttons.tax')}</Button></HqCatalogBaseOnlyAction>
+          }} icon={PlusIcon} data-testid="admin-add-taxes">{t('buttons.tax')}</Button></HqCatalogBaseOnlyAction>
         ]}
       />
 

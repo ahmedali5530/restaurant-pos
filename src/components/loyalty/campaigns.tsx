@@ -20,7 +20,7 @@ import { CAMPAIGN_CHANNELS, campaignChannels } from "@/lib/loyalty/campaign.chan
 import { toRecordId } from "@/lib/utils.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
-import { PaperPlaneTilt, PencilSimple, Plus } from "@phosphor-icons/react";
+import { PaperPlaneTiltIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 const groupValue = (group: LoyaltyCampaign["group"]) => {
   if (!group) return null;
@@ -90,7 +90,7 @@ export const LoyaltyCampaignsPanel = () => {
                 }, { module: "loyalty.campaigns.update", description: getAccessRuleChildLabel("loyalty.campaigns.update") });
               }}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             <IconTooltipButton
               label={t("campaigns.send")}
@@ -108,7 +108,7 @@ export const LoyaltyCampaignsPanel = () => {
                 }, { module: "loyalty.campaigns.update", description: getAccessRuleChildLabel("loyalty.campaigns.update") });
               }}
             >
-              <PaperPlaneTilt />
+              <PaperPlaneTiltIcon />
             </IconTooltipButton>
             {!sending && (
               <DeleteConfirm
@@ -183,7 +183,7 @@ export const LoyaltyCampaignsPanel = () => {
           <Button
             key="new-campaign"
             variant="primary"
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="loyalty-add-campaign"
             onClick={() => {
               protectAction(() => {

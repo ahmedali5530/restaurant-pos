@@ -21,7 +21,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {MenuCategories} from "@/components/menu/categories.tsx";
 import {DishSearchKeyboard} from "@/components/menu/dish.search.keyboard.tsx";
 import {useDishAvailabilitySoldMap} from "@/hooks/useDishAvailabilitySoldMap.ts";
-import { MagnifyingGlass } from "@phosphor-icons/react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 
 export const MenuDishes = () => {
   const {t} = useTranslation('menu');
@@ -212,7 +212,7 @@ export const MenuDishes = () => {
           <Button
             size="lg"
             variant="primary"
-            icon={MagnifyingGlass}
+            icon={MagnifyingGlassIcon}
             active={searchOpen}
             onClick={toggleSearch}
             className="flex-shrink-0 h-[56px]"

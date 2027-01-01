@@ -18,7 +18,7 @@ import {AiSparklesIcon} from "@/components/common/icons/ai-sparkles.tsx";
 import {createExtraImportConfig} from "@/components/settings/extras/extra.import.config.ts";
 import { HqCatalogBaseOnlyAction } from '@/components/settings/hq_catalog_base_only_action.tsx';
 import { useHqCatalogListScope } from '@/hooks/useHqCatalogListScope.ts';
-import { Check, PencilSimple, Plus, X } from "@phosphor-icons/react";
+import { CheckIcon, PencilSimpleIcon, PlusIcon, XIcon } from "@phosphor-icons/react";
 
 export const AdminExtras = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -70,12 +70,12 @@ export const AdminExtras = () => {
     columnHelper.accessor("delivery", {
       header: t('columns.delivery'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <Check className="text-success-500" /> : <X className="text-danger-500" />,
+      cell: info => info.getValue() ? <CheckIcon className="text-success-500" /> : <XIcon className="text-danger-500" />,
     }),
     columnHelper.accessor("apply_to_all", {
       header: t('columns.applyToAll'),
       enableColumnFilter: false,
-      cell: info => info.getValue() ? <Check className="text-success-500" /> : <X className="text-danger-500" />,
+      cell: info => info.getValue() ? <CheckIcon className="text-success-500" /> : <XIcon className="text-danger-500" />,
     }),
     columnHelper.accessor("id", {
       id: "actions",
@@ -96,7 +96,7 @@ export const AdminExtras = () => {
                   description: getAccessRuleChildLabel('admin.extras.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.extra', { name: info.row.original.name })}
@@ -144,7 +144,7 @@ export const AdminExtras = () => {
                 description: getAccessRuleChildLabel('admin.extras.create'),
               });
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             {" "}
             Extra

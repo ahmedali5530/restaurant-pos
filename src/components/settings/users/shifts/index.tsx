@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 import {executeSettingsDelete} from "@/lib/settings-delete.service.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminShifts = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -53,7 +53,7 @@ export const AdminShifts = () => {
                 description: getAccessRuleChildLabel('admin.shifts.update'),
               });
             }}
-          ><PencilSimple /></IconTooltipButton>
+          ><PencilSimpleIcon /></IconTooltipButton>
           <div className="separator"></div>
           <DeleteConfirm
             message={t('delete.shift', { name: info.row.original.name })}
@@ -102,7 +102,7 @@ export const AdminShifts = () => {
                 description: getAccessRuleChildLabel('admin.shifts.create'),
               });
             }}
-            icon={Plus}
+            icon={PlusIcon}
             data-testid="admin-add-shifts"
           >
             Shift

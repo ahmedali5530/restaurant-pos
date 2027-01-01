@@ -10,7 +10,7 @@ import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.t
 import {PayProfileForm} from "@/components/hr/pay_profiles/form.tsx";
 import {entityLabel, formatDisplayDate} from "@/components/hr/shared/form.utils.ts";
 import {withCurrency} from "@/lib/utils.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const HrPayProfiles = () => {
   const {t} = useTranslation("hr");
@@ -59,7 +59,7 @@ export const HrPayProfiles = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={PencilSimple}
+          icon={PencilSimpleIcon}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -73,7 +73,7 @@ export const HrPayProfiles = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="pay-profile-create" variant="primary" data-testid="hr-add-pay-profiles" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
+          <Button key="pay-profile-create" variant="primary" data-testid="hr-add-pay-profiles" onClick={() => { setData(undefined); setFormModal(true); }} icon={PlusIcon}>
             {t("buttons.payProfile")}
           </Button>,
         ]}

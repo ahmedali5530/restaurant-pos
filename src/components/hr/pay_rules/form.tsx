@@ -44,7 +44,7 @@ import {DepartmentForm} from "@/components/hr/departments/form.tsx";
 import {PositionForm} from "@/components/hr/positions/form.tsx";
 import {CostCenterForm} from "@/components/hr/cost_centers/form.tsx";
 import {HolidayForm} from "@/components/hr/holidays/form.tsx";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 const STACKING_MODES: StackingMode[] = ["allow", "prevent", "highest_wins", "priority"];
 const EFFECT_TYPES: RuleEffectType[] = [
@@ -474,7 +474,7 @@ export const PayRuleForm = ({open, onClose, data}: Props) => {
                 type="button"
                 label={t("buttons.delete")}
                 variant="danger"
-                icon={Trash}
+                icon={TrashIcon}
                 disabled={fields.length <= 1}
                 onClick={() => remove(index)}
               />
@@ -484,7 +484,7 @@ export const PayRuleForm = ({open, onClose, data}: Props) => {
             type="button"
             variant="neutral"
             size="sm"
-            icon={Plus}
+            icon={PlusIcon}
             onClick={() => append({type: "fixed_bonus", value: 0, applies_to: "all_hours"})}
           >
             {t("forms.payRule.addEffect")}
@@ -515,7 +515,7 @@ export const PayRuleForm = ({open, onClose, data}: Props) => {
                 type="button"
                 label={t("common:actions.add")}
                 variant="primary"
-                icon={Plus}
+                icon={PlusIcon}
                 onClick={() => setDepartmentModal(true)}
               />
             </div>
@@ -541,7 +541,7 @@ export const PayRuleForm = ({open, onClose, data}: Props) => {
                 type="button"
                 label={t("common:actions.add")}
                 variant="primary"
-                icon={Plus}
+                icon={PlusIcon}
                 onClick={() => setPositionModal(true)}
               />
             </div>
@@ -567,7 +567,7 @@ export const PayRuleForm = ({open, onClose, data}: Props) => {
                 type="button"
                 label={t("common:actions.add")}
                 variant="primary"
-                icon={Plus}
+                icon={PlusIcon}
                 onClick={() => setCostCenterModal(true)}
               />
             </div>
@@ -608,7 +608,7 @@ export const PayRuleForm = ({open, onClose, data}: Props) => {
                 type="button"
                 label={t("common:actions.add")}
                 variant="primary"
-                icon={Plus}
+                icon={PlusIcon}
                 onClick={() => setHolidayModal(true)}
               />
             </div>

@@ -25,7 +25,7 @@ import {
   isMenuModifierOverridesEmpty,
   normalizeMenuModifierOverrides,
 } from "@/lib/modifier-groups.ts";
-import { ArrowLeft, Check, PencilSimple } from "@phosphor-icons/react";
+import { ArrowLeftIcon, CheckIcon, PencilSimpleIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean
@@ -693,7 +693,7 @@ export const MenuItems = ({
                                           setValue(`items.${index}.price`, item.org_price)
                                         }}
                                       >
-                                        <ArrowLeft />
+                                        <ArrowLeftIcon />
                                       </button>
                                       <input
                                         value={item.org_price}
@@ -765,7 +765,7 @@ export const MenuItems = ({
                                   }
                                   flat
                                   filled
-                                  icon={PencilSimple}
+                                  icon={PencilSimpleIcon}
                                   onClick={() => setModifierEditorIndex(index)}
                                 >
                                   {t("forms.modifierPrices")}

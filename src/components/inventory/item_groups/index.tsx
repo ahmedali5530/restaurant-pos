@@ -8,7 +8,7 @@ import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {InventoryItemGroupForm} from "@/components/inventory/item_groups/form.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const InventoryItemGroups = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -60,7 +60,7 @@ export const InventoryItemGroups = () => {
               setFormModal(true);
             }}
           >
-            <PencilSimple />
+            <PencilSimpleIcon />
           </IconTooltipButton>
         );
       },
@@ -80,7 +80,7 @@ export const InventoryItemGroups = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             Item group
           </Button>

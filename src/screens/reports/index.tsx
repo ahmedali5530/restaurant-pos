@@ -54,7 +54,7 @@ import {LaborScheduledVsActualFilter} from "@/components/reports/filters/labor.s
 import {LaborScheduleRosterFilter} from "@/components/reports/filters/labor.schedule.roster.filter.tsx";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
 import {isBuildModuleEnabled} from "@/lib/build-modules.ts";
-import { CaretRight, CheckCircle } from "@phosphor-icons/react";
+import { CaretRightIcon, CheckCircleIcon } from "@phosphor-icons/react";
 
 type ReportEntry = {
   filter: ReactNode;
@@ -281,7 +281,7 @@ export const Reports = () => {
                   >
                     {category.title}
                     {selectedCategoryId === category.id && (
-                      <CheckCircle size={20} className="text-success-700" />
+                      <CheckCircleIcon size={20} className="text-success-700" />
                     )}
                   </li>
                 ))}
@@ -311,7 +311,7 @@ export const Reports = () => {
                   >
                     {entry.label}
                     {selectedReportKey === entry.reportKey && (
-                      <CheckCircle size={20} className="text-success-700" />
+                      <CheckCircleIcon size={20} className="text-success-700" />
                     )}
                   </li>
                 ))}
@@ -323,7 +323,7 @@ export const Reports = () => {
           <div className="card" data-testid="reports-filters">
             <h2 className="text-xl font-semibold mb-5">
               {selectedCategoryId && selectedReportKey ? (
-                <span>{selectedCategoryTitle} <CaretRight size={12} /> {selectedReportLabel}</span>
+                <span>{selectedCategoryTitle} <CaretRightIcon size={12} /> {selectedReportLabel}</span>
               ) : t('page.reportFilters')}
             </h2>
             <div>

@@ -27,7 +27,7 @@ import {
 import type {WriteProposal} from "@/lib/ai/tools/write-tools.ts";
 import type {AssistantDbClient} from "@/lib/ai/assistant-agent.ts";
 import {formatDateTime} from "@/lib/datetime.ts";
-import { Archive, Bell, Check, Checks, X } from "@phosphor-icons/react";
+import { ArchiveIcon, BellIcon, CheckIcon, ChecksIcon, XIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 type InboxGroup = "all" | NotificationSource;
@@ -49,7 +49,7 @@ function InboxIconButton({
   className,
 }: {
   label: string;
-  icon: typeof Check;
+  icon: typeof CheckIcon;
   onClick: () => void;
   disabled?: boolean;
   testId?: string;
@@ -95,7 +95,7 @@ export function InboxToolbarButton() {
         onClick={() => setOpen(true)}
         className="relative flex h-8 w-8 items-center justify-center rounded-full hover:bg-surface"
       >
-        <Bell className="text-sm text-muted" />
+        <BellIcon className="text-sm text-muted" />
         {inbox.unreadCount > 0 && (
           <span
             data-testid="inbox-unread-badge"
@@ -198,19 +198,19 @@ function InboxSidebar({
           <div className="flex flex-wrap items-center justify-end gap-1">
             <InboxIconButton
               label={t("common:inbox.markAllRead")}
-              icon={Checks}
+              icon={ChecksIcon}
               onClick={() => void onMarkAllRead()}
             />
             <InboxIconButton
               label={t("common:inbox.archiveRead")}
-              icon={Archive}
+              icon={ArchiveIcon}
               testId="inbox-archive-read"
               disabled={!items.some((item) => item.read_at)}
               onClick={() => void onArchiveRead()}
             />
             <InboxIconButton
               label={t("common:actions.close")}
-              icon={X}
+              icon={XIcon}
               onClick={onClose}
             />
           </div>
@@ -379,7 +379,7 @@ function InboxRow({
           {unread && (
             <InboxIconButton
               label={t("common:inbox.markRead")}
-              icon={Check}
+              icon={CheckIcon}
               className="text-primary"
               testId="inbox-mark-read"
               onClick={() => void onMarkRead(recordIdToString(item.id))}
@@ -387,7 +387,7 @@ function InboxRow({
           )}
           <InboxIconButton
             label={t("common:inbox.archive")}
-            icon={Archive}
+            icon={ArchiveIcon}
             className="text-muted"
             testId="inbox-archive"
             onClick={() => void onArchive(recordIdToString(item.id))}

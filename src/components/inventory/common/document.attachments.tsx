@@ -1,7 +1,7 @@
 import {useTranslation} from "react-i18next";
 import {Button} from "@/components/common/input/button.tsx";
 import {downloadArrayBuffer} from "@/utils/files.ts";
-import { DownloadSimple, File as FileIcon } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, FileIcon } from "@phosphor-icons/react";
 
 type DocFile = {
   id?: string;
@@ -60,7 +60,7 @@ export const InventoryDocumentAttachments = ({
                     )
                   }
                 >
-                  <DownloadSimple className="mr-1" />
+                  <DownloadSimpleIcon className="mr-1" />
                   Download
                 </Button>
               )}

@@ -19,7 +19,7 @@ import {
   recordsToImportCsv,
 } from "@/lib/data-import/records-to-csv.ts";
 import type {ImportDbLike} from "@/lib/data-import/types.ts";
-import { Paperclip, SpinnerGap, X } from "@phosphor-icons/react";
+import { PaperclipIcon, SpinnerGapIcon, XIcon } from "@phosphor-icons/react";
 
 export type CleanseResultPayload = {
   summaryMarkdown: string;
@@ -194,7 +194,7 @@ export function AssistantCleansePanel({
           type="button"
           flat
           size="sm"
-          icon={Paperclip}
+          icon={PaperclipIcon}
           disabled={disabled || busy}
           onClick={() => fileInputRef.current?.click()}
         >
@@ -210,7 +210,7 @@ export function AssistantCleansePanel({
               disabled={busy}
               onClick={clearFile}
             >
-              <X />
+              <XIcon />
             </button>
           </span>
         )}
@@ -257,7 +257,7 @@ export function AssistantCleansePanel({
                   onClick={() => void runCleanse()}
                 >
                   {busy ? (
-                    <SpinnerGap className="animate-spin" />
+                    <SpinnerGapIcon className="animate-spin" />
                   ) : (
                     t("aiAssistant.cleanseRun", {defaultValue: "Cleanse & prepare CSV"})
                   )}
@@ -284,7 +284,7 @@ export function AssistantCleansePanel({
                   onClick={() => void prepareAnalyze()}
                 >
                   {busy ? (
-                    <SpinnerGap className="animate-spin" />
+                    <SpinnerGapIcon className="animate-spin" />
                   ) : (
                     t("aiAssistant.analyzePrepare", {defaultValue: "Prepare for questions"})
                   )}

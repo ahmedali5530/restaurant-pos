@@ -9,7 +9,7 @@ import {
   exportElementAsPdf,
   printDocument,
 } from "@/lib/export.document.ts";
-import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
+import { FileIcon, ImageIcon, PrinterIcon } from "@phosphor-icons/react";
 
 interface Props {
   open: boolean;
@@ -86,7 +86,7 @@ export const InventoryDocumentPrintModal = ({open, doc, onClose}: Props) => {
           <Button
             variant="primary"
             size="sm"
-            icon={Printer}
+            icon={PrinterIcon}
             onClick={handlePrint}
             disabled={exporting}
           >

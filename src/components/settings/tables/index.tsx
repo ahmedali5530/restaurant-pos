@@ -18,7 +18,7 @@ import {useTranslation} from 'react-i18next';
 import {executeSettingsDelete} from "@/lib/settings-delete.service.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
-import { Check, Lock, PencilSimple, Plus } from "@phosphor-icons/react";
+import { CheckIcon, LockIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminTables = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -69,7 +69,7 @@ export const AdminTables = () => {
     }),
     columnHelper.accessor("ask_for_covers", {
       header: t('columns.askForCovers'),
-      cell: info => info.getValue() ? <Check className="text-success-500" /> : null,
+      cell: info => info.getValue() ? <CheckIcon className="text-success-500" /> : null,
       enableColumnFilter: false
     }),
     columnHelper.accessor("floor", {
@@ -109,7 +109,7 @@ export const AdminTables = () => {
           title={t('columns.clickToUnlock')}
           onClick={() => releaseTable(info.row.original.id)}
         >
-          <Lock />
+          <LockIcon />
         </span>
       ) : null,
       enableColumnFilter: false,
@@ -134,7 +134,7 @@ export const AdminTables = () => {
                   description: getAccessRuleChildLabel('admin.tables.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.table', { name: `${info.row.original.name}${info.row.original.number}` })}
@@ -195,7 +195,7 @@ export const AdminTables = () => {
               module: 'admin.tables.create',
               description: getAccessRuleChildLabel('admin.tables.create'),
             });
-          }} icon={Plus} data-testid="admin-add-tables">{t('buttons.table')}</Button>
+          }} icon={PlusIcon} data-testid="admin-add-tables">{t('buttons.table')}</Button>
         ]}
         enableSelection
         rowSelection={rowSelection}
@@ -217,7 +217,7 @@ export const AdminTables = () => {
               module: 'admin.tables.update',
               description: getAccessRuleChildLabel('admin.tables.update'),
             });
-          }} icon={PencilSimple}>{t('buttons.bulkEdit')}</Button>
+          }} icon={PencilSimpleIcon}>{t('buttons.bulkEdit')}</Button>
         ]}
       />
 

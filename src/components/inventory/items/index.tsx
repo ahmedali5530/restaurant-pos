@@ -15,7 +15,7 @@ import {getReorderLevelForStore} from "@/utils/inventory.ts";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {DeleteConfirm} from "@/components/common/table/delete.confirm.tsx";
 import {deleteInventoryItem} from "@/lib/inventory/item.delete.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const InventoryItems = () => {
   const {t} = useTranslation(["inventory", "common", "toast"]);
@@ -147,7 +147,7 @@ export const InventoryItems = () => {
                 setFormModal(true);
               }}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
@@ -188,7 +188,7 @@ export const InventoryItems = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             {" "}
             Item

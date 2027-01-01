@@ -20,7 +20,7 @@ import useApi, {SettingsData} from "@/api/db/use.api.ts";
 import {CreateAccountGroup} from "@/components/accounts/create.account.group.tsx";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { emitEntityCrudSave } from '@/integrations/events/entity-write.ts';
-import { Plus } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 
 interface CreateAccountProps {
   addModal: boolean;
@@ -220,7 +220,7 @@ export const CreateAccount: FC<CreateAccountProps> = ({
                   />
                 </div>
                 <IconTooltipButton label={t('common:actions.add')} type="button" variant="primary" onClick={() => setGroupModal(true)}>
-                  <Plus />
+                  <PlusIcon />
                 </IconTooltipButton>
               </div>
               {errors.group && (

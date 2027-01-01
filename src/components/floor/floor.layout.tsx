@@ -27,7 +27,7 @@ import {
   FLOOR_BG_IMAGE_TILE_PX,
   isAllowedFloorBackgroundMime,
 } from "@/api/model/floor.ts";
-import { Chair, Lock, User } from "@phosphor-icons/react";
+import { ChairIcon, LockIcon, UserIcon } from "@phosphor-icons/react";
 import { useShowOnlyOwnOpenOrders } from "@/hooks/useShowOnlyOwnOpenOrders.ts";
 import {
   canAccessOpenOrder,
@@ -680,7 +680,7 @@ export const FloorLayout = () => {
           />
         )}
         <div className="relative h-[80px] bg-surface-elevated p-3 flex items-center">
-          {state.switchTable && <div className="text-xl"><Chair /> {t('floor.switchTable', {
+          {state.switchTable && <div className="text-xl"><ChairIcon /> {t('floor.switchTable', {
             table: `${state?.table?.name ?? ''}${state?.table?.number ?? ''}`
           })}</div>}
           {ordersWarming && (

@@ -16,7 +16,7 @@ import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {StringRecordId} from "surrealdb";
 import get from "lodash/get";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface InventoryItemGroupFormValues {
   main_item: { label: string; value: string } | null;
@@ -242,7 +242,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
             <div className="mb-3">
               <Button
                 type="button"
-                icon={Plus}
+                icon={PlusIcon}
                 variant="primary"
                 onClick={() => append({item: null, quantity: 1})}
               >
@@ -290,7 +290,7 @@ export const InventoryItemGroupForm = ({open, onClose, data}: Props) => {
                    
                     onClick={() => remove(index)}
                   >
-                    <Trash />
+                    <TrashIcon />
                   </IconTooltipButton>
                 </div>
               </div>

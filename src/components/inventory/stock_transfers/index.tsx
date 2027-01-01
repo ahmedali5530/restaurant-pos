@@ -14,7 +14,7 @@ import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import {useInventoryLocations} from "@/hooks/useInventoryLocations.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { formatInventoryNumber } from "@/lib/inventory/rounding.ts";
-import { File as FileIcon, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
+import { FileIcon, PencilSimpleIcon, PlusIcon, PrinterIcon } from "@phosphor-icons/react";
 
 export const InventoryStockTransfers = () => {
   const {t} = useTranslation(["inventory", 'common']);
@@ -105,7 +105,7 @@ export const InventoryStockTransfers = () => {
            
             onClick={() => window.open(inventoryPrintUrl("stock-transfer", String(info.row.original.id)), "_blank")}
           >
-            <Printer />
+            <PrinterIcon />
           </IconTooltipButton>
           <IconTooltipButton label={t('common:actions.edit')}
             variant="primary"
@@ -119,7 +119,7 @@ export const InventoryStockTransfers = () => {
               });
             }}
           >
-            <PencilSimple />
+            <PencilSimpleIcon />
           </IconTooltipButton>
         </div>
       ),
@@ -159,7 +159,7 @@ export const InventoryStockTransfers = () => {
               setData(undefined);
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             {t("stockTransfer.create")}
           </Button>,

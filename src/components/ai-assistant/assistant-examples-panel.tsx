@@ -1,6 +1,6 @@
 import {useTranslation} from "react-i18next";
 import {AI_ASSISTANT_NAME, ASSISTANT_EXAMPLE_PROMPT_IDS,} from "@/lib/ai/assistant-config.ts";
-import { X } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 
 type AssistantExamplesPanelProps = {
   onClose: () => void;
@@ -26,7 +26,7 @@ export function AssistantExamplesPanel({onClose, onSelectPrompt}: AssistantExamp
           className="shrink-0 text-muted hover:text-foreground"
           aria-label={t("close")}
         >
-          <X />
+          <XIcon />
         </button>
       </div>
       <div className="flex flex-wrap gap-1.5">

@@ -13,7 +13,7 @@ import {
   type CustomerDisplayMediaItem,
   type CustomerDisplayMediaSettings,
 } from "@/api/model/customer-display-media.ts";
-import { Trash } from "@phosphor-icons/react";
+import { TrashIcon } from "@phosphor-icons/react";
 import {
   createCustomerDisplayMediaDocument,
   deleteCustomerDisplayMediaDocument,
@@ -329,7 +329,7 @@ export const CustomerDisplaySettingsCard = () => {
                     onClick={() => removeExisting(item)}
                     aria-label={t("settings:customerDisplay.remove")}
                   >
-                    <Trash size={14} />
+                    <TrashIcon size={14} />
                   </Button>
                 </div>
               ))}
@@ -360,7 +360,7 @@ export const CustomerDisplaySettingsCard = () => {
                     onClick={() => removePending(item)}
                     aria-label={t("settings:customerDisplay.remove")}
                   >
-                    <Trash size={14} />
+                    <TrashIcon size={14} />
                   </Button>
                 </div>
               ))}

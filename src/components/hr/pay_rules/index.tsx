@@ -9,7 +9,7 @@ import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {PayRuleForm} from "@/components/hr/pay_rules/form.tsx";
 import {enumLocaleKey} from "@/components/hr/shared/form.utils.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const HrPayRules = () => {
   const {t} = useTranslation("hr");
@@ -61,7 +61,7 @@ export const HrPayRules = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={PencilSimple}
+          icon={PencilSimpleIcon}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -75,7 +75,7 @@ export const HrPayRules = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="pay-rule-create" variant="primary" data-testid="hr-add-pay-rules" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
+          <Button key="pay-rule-create" variant="primary" data-testid="hr-add-pay-rules" onClick={() => { setData(undefined); setFormModal(true); }} icon={PlusIcon}>
             {t("buttons.payRule")}
           </Button>,
         ]}

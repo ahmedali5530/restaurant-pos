@@ -8,7 +8,7 @@ import {TableComponent} from "@/components/common/table/table.tsx";
 import {Button} from "@/components/common/input/button.tsx";
 import {IconTooltipButton} from "@/components/common/input/icon.tooltip.button.tsx";
 import {CostCenterForm} from "@/components/hr/cost_centers/form.tsx";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const HrCostCenters = () => {
   const {t} = useTranslation("hr");
@@ -37,7 +37,7 @@ export const HrCostCenters = () => {
         <IconTooltipButton
           label={t("buttons.edit")}
           variant="primary"
-          icon={PencilSimple}
+          icon={PencilSimpleIcon}
           onClick={() => { setData(info.row.original); setFormModal(true); }}
         />
       ),
@@ -51,7 +51,7 @@ export const HrCostCenters = () => {
         loaderHook={loadHook}
         loaderLineItems={columns.length}
         buttons={[
-          <Button key="cost-center-create" variant="primary" data-testid="hr-add-cost-centers" onClick={() => { setData(undefined); setFormModal(true); }} icon={Plus}>
+          <Button key="cost-center-create" variant="primary" data-testid="hr-add-cost-centers" onClick={() => { setData(undefined); setFormModal(true); }} icon={PlusIcon}>
             {t("buttons.costCenter")}
           </Button>,
         ]}

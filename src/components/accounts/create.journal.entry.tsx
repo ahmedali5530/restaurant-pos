@@ -19,7 +19,7 @@ import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button
 import {toQueryDateTime} from "@/components/accounts/reports.utils.ts";
 import {DataImportModal} from "@/components/common/data-import/data-import-modal.tsx";
 import {createJournalEntryImportConfig} from "@/components/accounts/journal-entry.import.config.ts";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface CreateJournalEntryProps {
   addModal: boolean;
@@ -401,7 +401,7 @@ export const CreateJournalEntry: FC<CreateJournalEntryProps> = ({addModal, accou
                     onClick={() => remove(index)}
                     disabled={fields.length <= 2}
                   >
-                    <Trash />
+                    <TrashIcon />
                   </IconTooltipButton>
                 </div>
               </div>
@@ -414,14 +414,14 @@ export const CreateJournalEntry: FC<CreateJournalEntryProps> = ({addModal, accou
               variant="secondary"
               onClick={() => append({...EMPTY_LINE})}
             >
-              <Plus className="mr-2" /> Add line
+              <PlusIcon className="mr-2" /> Add line
             </Button>
             <Button
               type="button"
               variant="secondary"
               onClick={() => appendEmptyLines(10)}
             >
-              <Plus className="mr-2" /> Add 10 lines
+              <PlusIcon className="mr-2" /> Add 10 lines
             </Button>
             <Button
               type="button"

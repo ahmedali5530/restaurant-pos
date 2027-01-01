@@ -22,7 +22,7 @@ import {
   selfOrderLink,
 } from "@/lib/self-order.service.ts";
 import { formatFloorTableLabel } from "@/api/reports/shared/records.ts";
-import { ArrowSquareOut, ArrowsClockwise, Copy, Printer, Table } from "@phosphor-icons/react";
+import { ArrowSquareOutIcon, ArrowsClockwiseIcon, CopyIcon, PrinterIcon, TableIcon } from "@phosphor-icons/react";
 
 type Option = { label: string; value: string };
 
@@ -465,7 +465,7 @@ export const AdminSelfOrder = () => {
             </Button>
             <Button
               variant="primary"
-              icon={Printer}
+              icon={PrinterIcon}
               disabled={selectedTables.length === 0}
               onClick={() => printCodes(selectedTables)}
             >
@@ -510,10 +510,10 @@ export const AdminSelfOrder = () => {
                       <QRCode value={link} size={148} />
                     </div>
                     <div className="flex gap-2">
-                      <Button size="sm" variant="secondary" icon={Copy} onClick={() => void navigator.clipboard?.writeText(link).then(() => toast.success(t("qrOrdering.linkCopied", { defaultValue: "Link copied" })), () => toast.error(t("qrOrdering.copyFailed", { defaultValue: "Could not copy the link" })))}>
+                      <Button size="sm" variant="secondary" icon={CopyIcon} onClick={() => void navigator.clipboard?.writeText(link).then(() => toast.success(t("qrOrdering.linkCopied", { defaultValue: "Link copied" })), () => toast.error(t("qrOrdering.copyFailed", { defaultValue: "Could not copy the link" })))}>
                         {t("qrOrdering.copyLink", { defaultValue: "Copy link" })}
                       </Button>
-                      <Button size="sm" variant="secondary" icon={ArrowSquareOut} onClick={() => window.open(link, "_blank", "noopener,noreferrer")}>
+                      <Button size="sm" variant="secondary" icon={ArrowSquareOutIcon} onClick={() => window.open(link, "_blank", "noopener,noreferrer")}>
                         {t("qrOrdering.open", { defaultValue: "Open" })}
                       </Button>
                       <DeleteConfirm
@@ -522,7 +522,7 @@ export const AdminSelfOrder = () => {
                         onConfirm={() => updateTable(table, { regenerate: true })}
                       >
                         <Button size="sm" variant="secondary" iconButton aria-label={t("qrOrdering.newQr", { defaultValue: "New QR code" })}>
-                          <ArrowsClockwise />
+                          <ArrowsClockwiseIcon />
                         </Button>
                       </DeleteConfirm>
                     </div>

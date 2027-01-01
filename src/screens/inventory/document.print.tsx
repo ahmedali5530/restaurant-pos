@@ -12,7 +12,7 @@ import {
   exportElementAsPdf,
   printDocument,
 } from "@/lib/export.document.ts";
-import { File as FileIcon, Image as ImageIcon, Printer } from "@phosphor-icons/react";
+import { FileIcon, ImageIcon, PrinterIcon } from "@phosphor-icons/react";
 
 export const InventoryDocumentPrintPage = () => {
   const {t} = useTranslation("inventory");
@@ -104,7 +104,7 @@ export const InventoryDocumentPrintPage = () => {
           <Button
             variant="primary"
             size="sm"
-            icon={Printer}
+            icon={PrinterIcon}
             onClick={() => printDocument()}
             disabled={exporting || !doc}
           >

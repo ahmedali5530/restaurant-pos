@@ -30,7 +30,7 @@ import {
 import { draftFeedbackFormWithAi } from "@/lib/loyalty/feedback-ai.ts";
 import { useSecurity } from "@/hooks/useSecurity.ts";
 import { getAccessRuleChildLabel } from "@/lib/access.rules.i18n.ts";
-import { Copy, Eye, Plus, Printer, Robot } from "@phosphor-icons/react";
+import { CopyIcon, EyeIcon, PlusIcon, PrinterIcon, RobotIcon } from "@phosphor-icons/react";
 
 type AnswerRow = { id: string; label: string; answer: string };
 
@@ -225,7 +225,7 @@ export const LoyaltyFeedbackPanel = () => {
           data-testid="loyalty-view-feedback"
           onClick={() => setViewing(info.row.original)}
         >
-          <Eye />
+          <EyeIcon />
         </IconTooltipButton>
       ),
     }),
@@ -242,10 +242,10 @@ export const LoyaltyFeedbackPanel = () => {
   return (
     <div className="flex flex-col gap-5" data-testid="loyalty-feedback">
       <div className="flex flex-wrap gap-2">
-        <Button variant="primary" icon={Plus} onClick={startCreate} data-testid="loyalty-add-feedback">
+        <Button variant="primary" icon={PlusIcon} onClick={startCreate} data-testid="loyalty-add-feedback">
           {t("feedback.add")}
         </Button>
-        <Button variant="secondary" icon={Printer} disabled={!forms.length} onClick={() => printForms(forms)}>
+        <Button variant="secondary" icon={PrinterIcon} disabled={!forms.length} onClick={() => printForms(forms)}>
           {t("feedback.printAll")}
         </Button>
       </div>
@@ -275,10 +275,10 @@ export const LoyaltyFeedbackPanel = () => {
                 <QRCode value={link} size={140} />
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="secondary" icon={Copy} onClick={() => void navigator.clipboard?.writeText(link).then(() => toast.success(t("feedback.copied")))}>
+                <Button size="sm" variant="secondary" icon={CopyIcon} onClick={() => void navigator.clipboard?.writeText(link).then(() => toast.success(t("feedback.copied")))}>
                   {t("feedback.copy")}
                 </Button>
-                <Button size="sm" variant="secondary" icon={Printer} onClick={() => printForms([form])}>{t("feedback.print")}</Button>
+                <Button size="sm" variant="secondary" icon={PrinterIcon} onClick={() => printForms([form])}>{t("feedback.print")}</Button>
                 <Button size="sm" variant="primary" onClick={() => {
                   protectAction(() => {
                     setEditing({ ...form, fields: normalizeFeedbackFields(form.fields) });
@@ -363,7 +363,7 @@ export const LoyaltyFeedbackPanel = () => {
           <div className="mb-3 rounded-lg border border-border p-3">
             <Textarea label={t("feedback.aiPrompt")} value={aiPrompt} onChange={(e) => setAiPrompt(e.currentTarget.value)} />
             <div className="mt-2">
-              <Button variant="secondary" icon={Robot} isLoading={aiBusy} onClick={() => void runAi()}>{t("feedback.aiBuild")}</Button>
+              <Button variant="secondary" icon={RobotIcon} isLoading={aiBusy} onClick={() => void runAi()}>{t("feedback.aiBuild")}</Button>
             </div>
           </div>
 

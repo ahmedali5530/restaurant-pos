@@ -9,17 +9,17 @@ import {useNivoTheme, useNivoColors} from "@/lib/nivo-theme.ts";
 import {cssVarRgb} from "@/lib/theme.ts";
 import {DateTime} from "luxon";
 import {
-  ArrowCounterClockwise,
-  ArrowsLeftRight,
-  Clock,
-  Factory,
-  ForkKnife,
-  Package,
-  ShoppingCart,
-  Sliders,
-  Trash,
-  TrendUp,
-  Warning,
+  ArrowCounterClockwiseIcon,
+  ArrowsLeftRightIcon,
+  ClockIcon,
+  FactoryIcon,
+  ForkKnifeIcon,
+  PackageIcon,
+  ShoppingCartIcon,
+  SlidersIcon,
+  TrashIcon,
+  TrendUpIcon,
+  WarningIcon,
 } from "@phosphor-icons/react";
 import {TabList, Tabs} from "react-aria-components";
 import {Tab, TabPanel} from "@/components/common/react-aria/tabs.tsx";
@@ -34,13 +34,13 @@ import {
 } from "@/api/reports/inventory/dashboard.ts";
 import {parseDateRangeFromParams} from "@/api/reports/shared/filters.ts";
 
-const RotateCcw = ArrowCounterClockwise;
-const ArrowLeftRight = ArrowsLeftRight;
-const Trash2 = Trash;
-const TrendingUp = TrendUp;
-const Utensils = ForkKnife;
-const SlidersHorizontal = Sliders;
-const AlertTriangle = Warning;
+const RotateCcw = ArrowCounterClockwiseIcon;
+const ArrowLeftRight = ArrowsLeftRightIcon;
+const Trash2 = TrashIcon;
+const TrendingUp = TrendUpIcon;
+const Utensils = ForkKnifeIcon;
+const SlidersHorizontal = SlidersIcon;
+const AlertTriangle = WarningIcon;
 
 type ChartDataPoint = {x: string; y: number};
 
@@ -1068,7 +1068,7 @@ export const InventoryDashboardReport = () => {
             </div>
             <div className="flex flex-col gap-2 justify-center text-sm text-muted">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-primary" />
+                <ClockIcon className="w-4 h-4 text-primary" />
                 <span>{t("labels.forecastBasedOnSales")}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -1138,7 +1138,7 @@ export const InventoryDashboardReport = () => {
         <div className="card">
           <div className="flex items-center gap-2 mb-4">
             <div className="p-3 rounded-full bg-primary-100">
-              <Package className="w-5 h-5 text-primary" />
+              <PackageIcon className="w-5 h-5 text-primary" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-foreground">{t("inventory:tabs.locations")}</h2>
@@ -1211,7 +1211,7 @@ export const InventoryDashboardReport = () => {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <DataTable
             title={t("labels.latestPurchases")}
-            icon={ShoppingCart}
+            icon={ShoppingCartIcon}
             color="primary"
             loading={loading}
             columns={[
@@ -1239,7 +1239,7 @@ export const InventoryDashboardReport = () => {
           />
           <DataTable
             title={t("labels.latestIssues")}
-            icon={Package}
+            icon={PackageIcon}
             color="warning"
             loading={loading}
             columns={[
@@ -1295,7 +1295,7 @@ export const InventoryDashboardReport = () => {
           />
           <DataTable
             title={t("labels.latestProduction")}
-            icon={Factory}
+            icon={FactoryIcon}
             color="primary"
             loading={loading}
             columns={[

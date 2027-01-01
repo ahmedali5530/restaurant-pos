@@ -23,7 +23,7 @@ import {
 } from "@/lib/inventory/buffet.service.ts";
 import {recordToString} from "@/api/reports/shared/records.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
-import { Plus, Trash } from "@phosphor-icons/react";
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 
 type SelectOption = {label: string; value: string} | null;
 
@@ -227,7 +227,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
               type="button"
               variant="primary"
               size="sm"
-              icon={Plus}
+              icon={PlusIcon}
               onClick={() => append({recipe: null, perGuestQty: 1})}
             >
               {t("buffet.addMenuItem")}
@@ -268,7 +268,7 @@ export const BuffetMenuForm = ({open, onClose, data}: Props) => {
                   onClick={() => remove(index)}
                   disabled={fields.length <= 1}
                 >
-                  <Trash />
+                  <TrashIcon />
                 </IconTooltipButton>
               </div>
             </div>

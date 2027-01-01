@@ -15,7 +15,7 @@ import { InventoryLocationForm } from "@/components/inventory/locations/form.tsx
 import { DataImportModal } from "@/components/common/data-import/data-import-modal.tsx";
 import { AiSparklesIcon } from "@/components/common/icons/ai-sparkles.tsx";
 import { createLocationImportConfig } from "@/components/inventory/locations/location.import.config.ts";
-import { ArrowsClockwise, PencilSimple, Plus } from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon, PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const InventoryLocations = () => {
   const { t } = useTranslation(["inventory", 'common']);
@@ -82,7 +82,7 @@ export const InventoryLocations = () => {
             setFormModal(true);
           }}
         >
-          <PencilSimple />
+          <PencilSimpleIcon />
         </IconTooltipButton>
       ),
     }),
@@ -116,7 +116,7 @@ export const InventoryLocations = () => {
           <Button
             key="location-create"
             variant="primary"
-            icon={Plus}
+            icon={PlusIcon}
             onClick={() => {
               setData(undefined);
               setFormModal(true);
@@ -135,7 +135,7 @@ export const InventoryLocations = () => {
           <Button
             key="location-sync"
             variant="secondary"
-            icon={ArrowsClockwise}
+            icon={ArrowsClockwiseIcon}
             disabled={syncing}
             onClick={() => void handleSync()}
           >

@@ -16,7 +16,7 @@ import {formatDateTime} from "@/lib/datetime.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { issueReturnListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
-import { File as FileIcon, PencilSimple, Plus, Printer } from "@phosphor-icons/react";
+import { FileIcon, PencilSimpleIcon, PlusIcon, PrinterIcon } from "@phosphor-icons/react";
 
 export const InventoryIssueReturns = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -112,7 +112,7 @@ export const InventoryIssueReturns = () => {
              
               onClick={() => window.open(inventoryPrintUrl("issue-return", String(row.id)), "_blank")}
             >
-              <Printer />
+              <PrinterIcon />
             </IconTooltipButton>
             <IconTooltipButton label={t('common:actions.edit')}
               variant="primary"
@@ -126,7 +126,7 @@ export const InventoryIssueReturns = () => {
                 });
               }}
             >
-              <PencilSimple />
+              <PencilSimpleIcon />
             </IconTooltipButton>
             <DeleteConfirm
               message={`Do you want to delete issue return #${row.invoice_number}?`}
@@ -163,7 +163,7 @@ export const InventoryIssueReturns = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             Issue return
           </Button>

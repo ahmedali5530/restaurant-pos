@@ -12,7 +12,7 @@ import {formatMoney} from "@/components/accounts/account.constants.ts";
 import {computeRunningBalances, sortJournalLinesByEntry, toQueryDateTime} from "@/components/accounts/reports.utils.ts";
 import {ViewJournalEntry} from "@/components/accounts/view.journal.entry.tsx";
 import {AccountJournalEntry} from "@/api/model/account.journal.entry.ts";
-import { Eye } from "@phosphor-icons/react";
+import { EyeIcon } from "@phosphor-icons/react";
 
 interface LedgerAccount {
   id?: string;
@@ -221,7 +221,7 @@ export const LedgerEntriesModal = ({
                           setViewEntryOpen(true);
                         }}
                       >
-                        <Eye />
+                        <EyeIcon />
                       </Button>
                     )}
                   </td>

@@ -46,7 +46,7 @@ import {
 } from "@/components/inventory/common/quantity.uom.fields.tsx";
 import {normalizeUom} from "@/utils/inventoryUom.ts";
 import { roundInventory, withInventoryCurrency } from "@/lib/inventory/rounding.ts";
-import { Invoice, Trash } from "@phosphor-icons/react";
+import { InvoiceIcon, TrashIcon } from "@phosphor-icons/react";
 
 interface InventoryIssueReturnItemFormValue {
   item: { label: string; value: string } | null;
@@ -917,7 +917,7 @@ export const InventoryIssueReturnForm = ({open, onClose, data}: Props) => {
                      
                       onClick={() => remove(index)}
                     >
-                      <Trash />
+                      <TrashIcon />
                     </IconTooltipButton>
                   </div>
                 </div>

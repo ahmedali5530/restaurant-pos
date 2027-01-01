@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 import { executeSettingsDelete } from "@/lib/settings-delete.service.ts";
 import {useSecurity} from "@/hooks/useSecurity.ts";
 import {getAccessRuleChildLabel} from "@/lib/access.rules.i18n.ts";
-import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { PencilSimpleIcon, PlusIcon } from "@phosphor-icons/react";
 
 export const AdminWorkflows = () => {
   const { t } = useTranslation(['admin', 'common', 'toast']);
@@ -49,7 +49,7 @@ export const AdminWorkflows = () => {
                   description: getAccessRuleChildLabel('admin.workflows.update'),
                 });
               }}
-            ><PencilSimple /></IconTooltipButton>
+            ><PencilSimpleIcon /></IconTooltipButton>
             <div className="separator"></div>
             <DeleteConfirm
               message={t('delete.workflow', { name: info.row.original.name })}
@@ -100,7 +100,7 @@ export const AdminWorkflows = () => {
               module: 'admin.workflows.create',
               description: getAccessRuleChildLabel('admin.workflows.create'),
             });
-          }} icon={Plus} data-testid="admin-add-workflows">{t('buttons.workflow')}</Button>
+          }} icon={PlusIcon} data-testid="admin-add-workflows">{t('buttons.workflow')}</Button>
         ]}
       />
 

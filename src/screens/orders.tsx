@@ -42,7 +42,7 @@ import {useCustomerDisplayPublisher} from "@/hooks/useCustomerDisplayPublisher.t
 import {useShowOnlyOwnOpenOrders} from "@/hooks/useShowOnlyOwnOpenOrders.ts";
 import {canAccessOpenOrder} from "@/lib/own-open-orders.guard.ts";
 import {toRecordId} from "@/lib/utils.ts";
-import { Chair, Columns, List, Money } from "@phosphor-icons/react";
+import { ChairIcon, ColumnsIcon, ListIcon, MoneyIcon } from "@phosphor-icons/react";
 
 const ORDERS_LIST_LIMIT = 500;
 const ORDERS_LIVE_DEBOUNCE_MS = 1000;
@@ -516,7 +516,7 @@ export const Orders = () => {
           </div>
           <div className="input-group flex-1 justify-end" data-testid="orders-toolbar">
             <Button
-              icon={Money}
+              icon={MoneyIcon}
               variant="primary"
               data-testid="orders-open-cash-drawer"
               onClick={() => {
@@ -531,7 +531,7 @@ export const Orders = () => {
               {t('actions.openCashDrawer')}
             </Button>
             <Button
-              icon={Columns}
+              icon={ColumnsIcon}
               variant="primary"
               data-testid="orders-view-blocks"
               onClick={() => setView('column')}
@@ -540,7 +540,7 @@ export const Orders = () => {
               {t('view.blocks')}
             </Button>
             <Button
-              icon={List}
+              icon={ListIcon}
               variant="primary"
               data-testid="orders-view-table"
               onClick={() => setView('row')}
@@ -599,7 +599,7 @@ export const Orders = () => {
           {merging && (
             <div className="flex gap-5">
               <Dropdown
-                label={<><Chair className="mr-3" /> {t('merge.chooseTable')}{selectedTable ? ` (${selectedTable.name}${selectedTable.number})` : ''}</>}
+                label={<><ChairIcon className="mr-3" /> {t('merge.chooseTable')}{selectedTable ? ` (${selectedTable.name}${selectedTable.number})` : ''}</>}
                 btnSize="lg"
                 className="flex-1 h-[300px] overflow-auto"
                 onAction={(key) => {

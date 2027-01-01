@@ -5,7 +5,7 @@ import { useDB } from '@/api/db/db.ts';
 import { ReactSelect } from '@/components/common/input/custom.react.select.tsx';
 import { listSyncBranches } from '@/lib/catalog-publish.ts';
 import { hqCatalogEditBranchIdsAtom } from '@/store/jotai.ts';
-import { Info } from "@phosphor-icons/react";
+import { InfoIcon } from "@phosphor-icons/react";
 
 type Option = { label: string; value: string };
 
@@ -92,7 +92,7 @@ export function HqCatalogBranchToolbarSlot() {
         data-testid="hq-catalog-branch-help"
         onClick={() => setHintOpen((v) => !v)}
       >
-        <Info className="text-sm" />
+        <InfoIcon className="text-sm" />
       </button>
       {hintOpen && (
         <div

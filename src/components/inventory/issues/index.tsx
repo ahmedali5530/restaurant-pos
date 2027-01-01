@@ -29,7 +29,7 @@ import { recordIdToString } from "@/api/reports/shared/records.ts";
 import { IconTooltipButton } from "@/components/common/input/icon.tooltip.button.tsx";
 import { issueListTotal } from "@/lib/inventory/document.list.total.ts";
 import {formatInventoryNumber, withInventoryCurrency} from "@/lib/inventory/rounding.ts";
-import { Check, File as FileIcon, GitBranch, PencilSimple, Plus, Printer, Prohibit, UploadSimple } from "@phosphor-icons/react";
+import { CheckIcon, FileIcon, GitBranchIcon, PencilSimpleIcon, PlusIcon, PrinterIcon, ProhibitIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 
 export const InventoryIssues = () => {
   const { t } = useTranslation(['inventory', 'common']);
@@ -184,7 +184,7 @@ export const InventoryIssues = () => {
              
               onClick={() => window.open(inventoryPrintUrl("issue", String(row.id)), "_blank")}
             >
-              <Printer />
+              <PrinterIcon />
             </IconTooltipButton>
             {postable && (
               <IconTooltipButton label={t('common:actions.upload')}
@@ -193,7 +193,7 @@ export const InventoryIssues = () => {
                 disabled={busy}
                 onClick={() => handlePost(row)}
               >
-                <UploadSimple />
+                <UploadSimpleIcon />
               </IconTooltipButton>
             )}
             {editable && row.status === "draft" && (
@@ -203,7 +203,7 @@ export const InventoryIssues = () => {
                 disabled={busy}
                 onClick={() => handleApprove(row)}
               >
-                <Check />
+                <CheckIcon />
               </IconTooltipButton>
             )}
             {revisable && (
@@ -231,7 +231,7 @@ export const InventoryIssues = () => {
                   })
                 }
               >
-                <GitBranch />
+                <GitBranchIcon />
               </IconTooltipButton>
             )}
             {voidable && (
@@ -267,7 +267,7 @@ export const InventoryIssues = () => {
                   })
                 }
               >
-                <Prohibit />
+                <ProhibitIcon />
               </IconTooltipButton>
             )}
             {editable && (
@@ -283,7 +283,7 @@ export const InventoryIssues = () => {
                   });
                 }}
               >
-                <PencilSimple />
+                <PencilSimpleIcon />
               </IconTooltipButton>
             )}
             {deletable && (
@@ -328,7 +328,7 @@ export const InventoryIssues = () => {
             onClick={() => {
               setFormModal(true);
             }}
-            icon={Plus}
+            icon={PlusIcon}
           >
             Issue
           </Button>

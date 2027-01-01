@@ -23,7 +23,7 @@ import { nowSurrealDateTime, toJsDate, toLuxonDateTime } from "@/lib/datetime.ts
 import { clockOut as laborClockOut } from "@/lib/labor-engine/attendance/attendance.service.ts";
 import {useTranslation} from "react-i18next";
 import {DocumentTitle} from "@/components/common/document-title.tsx";
-import { Briefcase, ClipboardText, Clock as ClockIcon, ThumbsUp, User, Warning, WarningCircle } from "@phosphor-icons/react";
+import { BriefcaseIcon, ClipboardTextIcon, ClockIcon, ThumbsUpIcon, UserIcon, WarningIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const formatShiftClock = (time: string) => {
@@ -34,31 +34,31 @@ const formatShiftClock = (time: string) => {
 };
 
 const NOTE_STYLES: Record<string, {
-  icon: typeof Warning;
+  icon: typeof WarningIcon;
   icon_color: string;
   container: string;
   badge: string;
 }> = {
   warning: {
-    icon: Warning,
+    icon: WarningIcon,
     icon_color: 'text-warning-600 dark:text-warning-400',
     container: 'border-warning-300 bg-warning-100 dark:border-warning-700 dark:bg-warning-900/30',
     badge: 'bg-warning-200 text-warning-800 dark:bg-warning-800/60 dark:text-warning-200',
   },
   compliment: {
-    icon: ThumbsUp,
+    icon: ThumbsUpIcon,
     icon_color: 'text-success-600 dark:text-success-400',
     container: 'border-success-300 bg-success-100 dark:border-success-700 dark:bg-success-900/30',
     badge: 'bg-success-200 text-success-800 dark:bg-success-800/60 dark:text-success-200',
   },
   incident: {
-    icon: WarningCircle,
+    icon: WarningCircleIcon,
     icon_color: 'text-danger-600 dark:text-danger-400',
     container: 'border-danger-300 bg-danger-100 dark:border-danger-700 dark:bg-danger-900/30',
     badge: 'bg-danger-200 text-danger-800 dark:bg-danger-800/60 dark:text-danger-200',
   },
   review: {
-    icon: ClipboardText,
+    icon: ClipboardTextIcon,
     icon_color: 'text-info-600 dark:text-info-400',
     container: 'border-info-300 bg-info-100 dark:border-info-700 dark:bg-info-900/30',
     badge: 'bg-info-200 text-info-800 dark:bg-info-800/60 dark:text-info-200',
@@ -482,7 +482,7 @@ export const Clock = () => {
             {user && (
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3" data-testid="clock-user-card">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface dark:bg-neutral-700 text-muted">
-                  <User className="text-lg" />
+                  <UserIcon className="text-lg" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("summary:clock.signedInAs")}</p>
@@ -496,7 +496,7 @@ export const Clock = () => {
             {resolvedShift && (
               <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3" data-testid="clock-shift-card">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-warning-100 dark:bg-warning-900/40 text-warning-700 dark:text-warning-400">
-                  <Briefcase className="text-lg" />
+                  <BriefcaseIcon className="text-lg" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("summary:clock.shift")}</p>

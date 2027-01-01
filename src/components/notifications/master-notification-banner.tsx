@@ -2,18 +2,18 @@ import {useEffect, useRef, useState} from "react";
 import {useMasterNotifications, type MasterNotification, type MasterNotificationType} from "@/hooks/useMasterNotifications.ts";
 import {formatDateTime} from "@/lib/datetime.ts";
 import i18n from "@/lib/i18n.ts";
-import { ArrowCounterClockwise, Clock, Percent, Prohibit, PushPin, UserPlus, X } from "@phosphor-icons/react";
+import { ArrowCounterClockwiseIcon, ClockIcon, PercentIcon, ProhibitIcon, PushPinIcon, UserPlusIcon, XIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 const AUTO_DISMISS_MS = 6000;
 
-const ICON_BY_TYPE: Record<MasterNotificationType, typeof Clock> = {
-  clock_in: Clock,
-  clock_out: Clock,
-  void: Prohibit,
-  refund: ArrowCounterClockwise,
-  discount: Percent,
-  new_employee: UserPlus,
+const ICON_BY_TYPE: Record<MasterNotificationType, typeof ClockIcon> = {
+  clock_in: ClockIcon,
+  clock_out: ClockIcon,
+  void: ProhibitIcon,
+  refund: ArrowCounterClockwiseIcon,
+  discount: PercentIcon,
+  new_employee: UserPlusIcon,
 };
 
 const SEVERITY_CLASSES: Record<MasterNotification["severity"], string> = {
@@ -57,7 +57,7 @@ function NotificationItem({
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
           <p className="font-semibold text-sm">{notification.title}</p>
-          {pinned && <PushPin className="text-[10px] opacity-60" />}
+          {pinned && <PushPinIcon className="text-[10px] opacity-60" />}
         </div>
         <p className="text-sm text-muted break-words">{notification.message}</p>
         {notification.at ? (
@@ -73,7 +73,7 @@ function NotificationItem({
         }}
         className="opacity-50 hover:opacity-100 shrink-0"
       >
-        <X />
+        <XIcon />
       </button>
     </div>
   );

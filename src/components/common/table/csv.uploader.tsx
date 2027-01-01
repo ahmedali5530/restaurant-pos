@@ -10,7 +10,7 @@ import {Radio} from "@/components/common/input/radio.tsx";
 import {ReactSelect} from "@/components/common/input/custom.react.select.tsx";
 import type {CsvImportMode, CsvImportRowContext} from "@/utils/csv-import.ts";
 import {formatFileSize, MAX_CSV_UPLOAD_BYTES} from "@/utils/files.ts";
-import { DownloadSimple, Export, File, UploadSimple, User, WarningCircle } from "@phosphor-icons/react";
+import { DownloadSimpleIcon, ExportIcon, FileIcon, UploadSimpleIcon, UserIcon, WarningCircleIcon } from "@phosphor-icons/react";
 
 // Very small CSV parser (not perfect, but good for simple CSVs).
 // Replace with PapaParse if you want more robust parsing.
@@ -365,7 +365,7 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
             type="button"
             onClick={downloadTemplate}
             variant="secondary"
-            icon={DownloadSimple}
+            icon={DownloadSimpleIcon}
             disabled={isProcessing || isExporting}
           >{t('actions.downloadTemplate')}</Button>
           {onExport && (
@@ -374,7 +374,7 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
               type="button"
               onClick={handleExport}
               variant="secondary"
-              icon={Export}
+              icon={ExportIcon}
               disabled={isProcessing || isExporting}
             >{isExporting ? t('actions.loading') : t('actions.export')}</Button>
           )}
@@ -386,7 +386,7 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
               onChange={handleFileChange}
               disabled={isProcessing}
               id="file"
-            /><UploadSimple /> Upload CSV file
+            /><UploadSimpleIcon /> Upload CSV file
           </label>
           {fileName && (
             <div className="text-xs text-foreground bg-surface p-3">
@@ -535,7 +535,7 @@ export const CsvUploadModal: React.FC<CsvUploadModalProps> = ({
                         {errors[rowIndex] && (
                           <TooltipTrigger delay={0} closeDelay={0}>
                             <Focusable>
-                              <WarningCircle className="text-danger-500" role="button" />
+                              <WarningCircleIcon className="text-danger-500" role="button" />
                             </Focusable>
                             <Tooltip>
                               {errors[rowIndex]}
