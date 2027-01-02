@@ -119,6 +119,7 @@ async function interpretVoiceOrder({ transcript, pending, items } = {}, deps = {
             'If the guest is choosing from numbered options, rewrite to that number.',
             'Allowed commands: MENU, BEST SELLERS, CART, CONFIRM, CANCEL, REPEAT, YES, NO, DELIVERY, TAKEAWAY.',
             'If the guest greets and also orders, rewrite only the order.',
+            'If they ask delivery charges, hours, ETA, or the minimum order, copy the question into rewrite. Do not rewrite those questions to DELIVERY.',
             'If you cannot map the message onto the menu or a command, set unsure true and copy the transcript into rewrite.',
           ].join(' '),
         },

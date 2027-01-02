@@ -125,7 +125,7 @@ function rewriteSpokenOrder(body, pending = null) {
     const choice = choiceIndexOf(text, options.length || 0);
     if (choice) return String(choice);
   }
-  return text.replace(/\s+/g, ' ').trim();
+  return text.split(/\n/).map((line) => line.replace(/[^\S\n]+/g, ' ').trim()).filter(Boolean).join('\n');
 }
 
 module.exports = {

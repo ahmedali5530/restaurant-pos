@@ -306,6 +306,153 @@ test('uses Kashif to rewrite a garbled voice dish onto the menu', async () => {
   assert.match(sends[0].body, /Chicken Wings 6PC/);
 });
 
+test('answers mixed Urdu menu and delivery voice asks instead of repeating the channel prompt', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  const state = { cart: [], pending: null, fulfillment: {} };
+  const catalog = {
+    items: [{ id: 'menu_item:tea', name: 'Tea', price: 2, available: true, categories: [] }],
+    categories: [],
+  };
+  const deps = {
+    config: enabledConfig(),
+    rateLimiter: limiter,
+    loadConversationState: async () => state,
+    saveConversationState: async (_id, next) => { Object.assign(state, next); },
+    loadOrderCatalog: async () => catalog,
+    loadLiveCatalog: async () => catalog,
+    loadCheckoutContext: async () => ({
+      enableDelivery: true,
+      deliveryCharges: 99,
+      minimumOrder: 0,
+      deliveryTime: 45,
+      timing: [],
+      paymentTypes: [],
+      taxByItem: null,
+    }),
+    loadGuestProfile: async () => ({ name: '' }),
+    sendWhatsapp: async (payload) => {
+      sends.push(payload);
+      return { sid: `wamid.out.${sends.length}` };
+    },
+    recordOutboundMessage: async () => ({ duplicate: false }),
+    synthesizeSpeech: async () => null,
+  };
+
+  const first = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: '[voice] ہیلو مجھے جلدی سے مینیو شیئر کرو اپنا۔',
+      fromVoice: true,
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: '[voice] ہیلو مجھے جلدی سے مینیو شیئر کرو اپنا۔' },
+    },
+    {
+      ...deps,
+      listMessages: async () => [{ direction: 'in', body: '[voice] ہیلو مجھے جلدی سے مینیو شیئر کرو اپنا۔' }],
+    },
+  );
+  assert.equal(first.replied, true);
+  assert.match(sends[0].body, /Tea|مینو/);
+  assert.equal(state.pending.kind, 'choose_channel');
+
+  const mixed = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: '[voice] Hello مجھے اپنا menu share کرو جلدی۔',
+      fromVoice: true,
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: '[voice] Hello مجھے اپنا menu share کرو جلدی۔' },
+    },
+    {
+      ...deps,
+      listMessages: async () => [
+        { direction: 'in', body: '[voice] ہیلو مجھے جلدی سے مینیو شیئر کرو اپنا۔' },
+        { direction: 'out', body: sends[0].body },
+        { direction: 'in', body: '[voice] Hello مجھے اپنا menu share کرو جلدی۔' },
+      ],
+    },
+  );
+  assert.equal(mixed.replied, true);
+  assert.match(sends[1].body, /Tea|مینو/);
+  assert.doesNotMatch(sends[1].body, /ڈیلیوری ہے یا ٹیک اوے|Delivery or Takeaway/);
+
+  const delivery = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: '[voice] میں نے ڈیلیوری کروانی ہے، مینیو دکھاؤ۔',
+      fromVoice: true,
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: '[voice] میں نے ڈیلیوری کروانی ہے، مینیو دکھاؤ۔' },
+    },
+    {
+      ...deps,
+      listMessages: async () => [
+        { direction: 'in', body: '[voice] ہیلو مجھے جلدی سے مینیو شیئر کرو اپنا۔' },
+        { direction: 'out', body: sends[0].body },
+        { direction: 'in', body: '[voice] میں نے ڈیلیوری کروانی ہے، مینیو دکھاؤ۔' },
+      ],
+    },
+  );
+  assert.equal(delivery.replied, true);
+  assert.equal(state.fulfillment.orderType, 'delivery');
+  assert.equal(state.pending.kind, 'choose_address');
+  assert.equal(state.pending.deferred, 'MENU');
+  assert.match(sends[2].body, /پتہ|address|location|Maps|لوکیشن/i);
+});
+
+test('answers a delivery charges question from the live delivery settings', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  const reply = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: '[voice] ہیلو ڈیلیوری چارجز کیا ہیں آپ کے؟',
+      fromVoice: true,
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: '[voice] ہیلو ڈیلیوری چارجز کیا ہیں آپ کے؟' },
+    },
+    {
+      config: enabledConfig({ helpText: 'type HELP MENU HOURS or ORDER to start process' }),
+      rateLimiter: limiter,
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: '[voice] ہیلو ڈیلیوری چارجز کیا ہیں آپ کے؟' },
+      ],
+      loadConversationState: async () => ({ pending: null, cart: [], fulfillment: {} }),
+      loadOrderCatalog: async () => ({
+        items: [{ id: 'menu_item:tea', name: 'Tea', price: 2, available: true, categories: [] }],
+        categories: [],
+      }),
+      loadCheckoutContext: async () => ({
+        enableDelivery: true,
+        deliveryCharges: 99,
+        minimumOrder: 0,
+        deliveryTime: 45,
+        timing: [],
+        paymentTypes: [],
+        taxByItem: null,
+      }),
+      handleOrderMessage: async () => ({ handled: false }),
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.out.charges' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+      synthesizeSpeech: async () => null,
+    },
+  );
+  assert.equal(reply.replied, true);
+  assert.match(sends[0].body, /99/);
+  assert.match(sends[0].body, /چارجز|charges/i);
+  assert.doesNotMatch(sends[0].body, /مینو، اوقات، مدد/);
+});
+
 test('maps typed Urdu menu and help onto the English commands and replies in Urdu', async () => {
   const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
   const sends = [];
@@ -481,6 +628,179 @@ test('receiveInboundText replies only after a newly stored message', async () =>
   );
   assert.equal(skipped.stored, false);
   assert.equal(skipped.reason, 'duplicate');
+});
+
+test('recommends less spicy dishes and answers a pizza price ask', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  const catalog = {
+    items: [
+      { id: 'menu_item:salad', name: 'Fresh Salad', price: 400, available: true, categories: [{ name: 'Salads' }] },
+      { id: 'menu_item:peri', name: 'Peri Peri', price: 0, available: true, categories: [{ name: 'Sides' }] },
+      { id: 'menu_item:fajita', name: 'Chicken Fajita', price: 0, available: true, categories: [{ name: 'Pizza' }], groups: [{ name: 'Size – Pizza', modifiers: [{ name: 'Large', price: 1999 }] }] },
+    ],
+    categories: [],
+  };
+  const deps = {
+    config: enabledConfig(),
+    rateLimiter: limiter,
+    listMessages: async () => [
+      { direction: 'in', body: 'hello' },
+      { direction: 'out', body: 'Welcome' },
+      { direction: 'in', body: 'later' },
+    ],
+    loadConversationState: async () => ({ pending: null, cart: [], fulfillment: { orderType: 'takeaway' } }),
+    loadOrderCatalog: async () => catalog,
+    interpretGuestOrder: async () => ({ intent: 'order', rewrite: '1 Peri Peri', lines: [{ quantity: 1, name: 'Peri Peri', size: '' }], unsure: false }),
+    handleOrderMessage: async () => {
+      throw new Error('should not treat these asks as orders');
+    },
+    sendWhatsapp: async (payload) => {
+      sends.push(payload);
+      return { sid: `wamid.out.${sends.length}` };
+    },
+    recordOutboundMessage: async () => ({ duplicate: false }),
+    synthesizeSpeech: async () => null,
+  };
+
+  const mild = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'whats good today? something not too spicy',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'whats good today? something not too spicy' },
+    },
+    deps,
+  );
+  assert.equal(mild.replied, true);
+  assert.match(sends[0].body, /less spicy/);
+  assert.match(sends[0].body, /Fresh Salad/);
+  assert.doesNotMatch(sends[0].body, /Peri Peri|match spicy/);
+
+  const pizza = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'do u have pizza? how much is the large one',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'do u have pizza? how much is the large one' },
+    },
+    deps,
+  );
+  assert.equal(pizza.replied, true);
+  assert.match(sends[1].body, /Chicken Fajita large — 1999/);
+  assert.doesNotMatch(sends[1].body, /Which dish should I add/);
+
+  const budget = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'do you have anything under 500',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'do you have anything under 500' },
+    },
+    {
+      ...deps,
+      loadOrderCatalog: async () => ({
+        items: [
+          { id: 'menu_item:palak', name: 'palak panner', price: 100, available: true, categories: [{ name: 'Punjabi' }] },
+          { id: 'menu_item:beef', name: 'Beef Burger', price: 700, available: true, categories: [{ name: 'Burgers' }] },
+        ],
+        categories: [],
+      }),
+    },
+  );
+  assert.equal(budget.replied, true);
+  assert.match(sends[2].body, /palak panner — 100/);
+  assert.doesNotMatch(sends[2].body, /Beef Burger|do not have anything under 500/);
+});
+
+test('adds every listed budget dish for add all and similar phrases', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 20 });
+  const sends = [];
+  const state = { cart: [], pending: null, fulfillment: { orderType: 'takeaway' } };
+  const catalog = {
+    items: [
+      { id: 'menu_item:palak', name: 'palak panner', price: 100, available: true, categories: [{ name: 'Punjabi' }] },
+      { id: 'menu_item:cola', name: 'Cola', price: 150, available: true, categories: [{ name: 'Drinks' }] },
+      { id: 'menu_item:water-large', name: 'Large Water', price: 150, available: true, categories: [{ name: 'Drinks' }] },
+      { id: 'menu_item:water-small', name: 'Small Water', price: 100, available: true, categories: [{ name: 'Drinks' }] },
+      { id: 'menu_item:beef', name: 'Beef Burger', price: 700, available: true, categories: [{ name: 'Burgers' }] },
+    ],
+    categories: [],
+  };
+  const deps = {
+    config: enabledConfig(),
+    rateLimiter: limiter,
+    listMessages: async () => [
+      { direction: 'in', body: 'hello' },
+      { direction: 'out', body: 'Welcome' },
+      { direction: 'in', body: 'later' },
+    ],
+    loadConversationState: async () => state,
+    saveConversationState: async (_id, next) => { Object.assign(state, next); },
+    loadOrderCatalog: async () => catalog,
+    interpretGuestOrder: async () => null,
+    loadGuestProfile: async () => ({ name: '' }),
+    loadDishCommentTags: async () => [],
+    sendWhatsapp: async (payload) => {
+      sends.push(payload);
+      return { sid: `wamid.out.${sends.length}` };
+    },
+    recordOutboundMessage: async () => ({ duplicate: false }),
+    synthesizeSpeech: async () => null,
+  };
+
+  const listed = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'do you have anything under 200',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'do you have anything under 200' },
+    },
+    deps,
+  );
+  assert.equal(listed.replied, true);
+  assert.match(sends[0].body, /palak panner/);
+  assert.match(sends[0].body, /add all/);
+  assert.equal(state.pending && state.pending.kind, 'choose_item');
+  assert.equal(state.pending.options.length, 4);
+
+  const added = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'sab add karo',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'sab add karo' },
+    },
+    deps,
+  );
+  assert.equal(added.replied, true);
+  assert.match(sends[1].body, /palak panner/);
+  assert.match(sends[1].body, /Cola/);
+  assert.equal(state.cart.some((line) => line.name === 'palak panner'), true);
+  assert.equal(state.cart.some((line) => line.name === 'Cola'), true);
+  assert.equal(state.cart.some((line) => line.name === 'Small Water'), true);
+
+  state.cart = [];
+  state.pending = null;
+  const immediate = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'add everything under 200',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'add everything under 200' },
+    },
+    deps,
+  );
+  assert.equal(immediate.replied, true);
+  assert.equal(state.cart.some((line) => line.name === 'palak panner'), true);
+  assert.equal(state.cart.some((line) => line.name === 'Cola'), true);
+  assert.equal(state.cart.some((line) => line.name === 'Small Water'), true);
 });
 
 test('stores the inbound message and skips the reply when auto-reply is off', async () => {

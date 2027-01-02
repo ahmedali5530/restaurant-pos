@@ -13,8 +13,9 @@ const { normalizeWhatsappPhone, recordRawId } = require('./whatsapp.inbound.stor
 const { rewriteUrduMessage } = require('./whatsapp.urdu');
 const { registerOrderProgressTarget } = require('./order.progress.store');
 const { allocateOrderNumbers } = require('./order.numbers');
-const { loadWhatsappCatalog } = require('./whatsapp.catalog');
+const { loadWhatsappCatalog, formatMenuLine, isSellableDish } = require('./whatsapp.catalog');
 const { rewriteSpokenOrder } = require('./whatsapp.speech');
+const { wantsMenu } = require('./whatsapp.urdu');
 const { resolveDeliveryDrop, checkDeliveryDrop, extractUrls } = require('./whatsapp.delivery-geo');
 const {
   deliveryOpen,
@@ -222,6 +223,24 @@ function canReplayDeferred(text) {
   return normalizeText(text) !== 'menu';
 }
 
+function askedForMenu(text) {
+  return wantsMenu(text) || /(?:^|\n)\s*menu\s*$/i.test(String(text || ''));
+}
+
+function compactMenu(items = []) {
+  const groups = new Map();
+  for (const item of items) {
+    if (!isActiveItem(item)) continue;
+    const title = categoryName(item) || 'Menu';
+    if (!groups.has(title)) groups.set(title, []);
+    const line = formatMenuLine(item);
+    if (line) groups.get(title).push(line.split('\n')[0]);
+  }
+  const sections = [...groups.entries()].map(([title, lines]) => `${title}\n${lines.join('\n')}`);
+  const text = sections.length ? `Menu\n${sections.join('\n\n')}\n\n${ORDER_HINT}` : 'The menu is empty right now.';
+  return text.length > 1600 ? `${text.slice(0, 1590)}…` : text;
+}
+
 function isActiveItem(item) {
   if (!item || item.deleted_at) return false;
   return item.available !== false;
@@ -239,6 +258,32 @@ function stripSizes(text) {
     value = value.replaceAll(` ${word} `, ' ');
   }
   return value.replace(/\s+/g, ' ').trim();
+}
+
+function escapeRegExp(value) {
+  return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function namedDishLines(text, items = []) {
+  const haystack = normalizeText(text);
+  if (!haystack) return [];
+  const ranked = [...items]
+    .filter(isActiveItem)
+    .sort((left, right) => normalizeText(right.name).length - normalizeText(left.name).length);
+  const used = [];
+  const lines = [];
+  for (const item of ranked) {
+    const name = normalizeText(item.name);
+    if (name.length < 3 || !haystack.includes(name)) continue;
+    const noted = new RegExp(`\\b(?:extra|no|without|add)\\s+${escapeRegExp(name)}\\b`);
+    if (noted.test(haystack) && !new RegExp(`(?:^|\\s)\\d+\\s+(?:plates?\\s+|x\\s+)?${escapeRegExp(name)}(?:\\s|$)`).test(haystack)) continue;
+    if (used.some((part) => part.includes(name) || name.includes(part))) continue;
+    used.push(name);
+    const match = haystack.match(new RegExp(`(?:^|\\s)(\\d+)\\s+(?:plates?\\s+|x\\s+)?${escapeRegExp(name)}(?:\\s|$)`));
+    const quantity = match ? Math.max(1, Math.min(20, Number(match[1]) || 1)) : 1;
+    lines.push({ name: item.name, quantity });
+  }
+  return lines.length > 1 ? lines.map((line) => `${line.quantity} ${line.name}`) : [];
 }
 
 function matchItems(text, items = []) {
@@ -307,9 +352,17 @@ function matchCategoryItems(text, items = []) {
   return matched;
 }
 
+function pizzaLikeSizeGroup(group) {
+  const name = String(group && group.name || '');
+  const mods = (group && group.modifiers || []).map((modifier) => normalizeText(modifier && modifier.name));
+  return /pizza|crust|special/i.test(name) || mods.includes('family') || mods.includes('party');
+}
+
 function misattachedPizzaSizeGroup(group, item) {
   const name = String(group && group.name || '');
-  return /size/i.test(name) && /pizza/i.test(name) && item && !itemLooksLikePizza(item);
+  if (!item || itemLooksLikePizza(item) || /special|platter|deal/i.test(item.name || '')) return false;
+  if (/size/i.test(name) && /pizza/i.test(name)) return true;
+  return /size/i.test(name) && pizzaLikeSizeGroup(group);
 }
 
 function groupsOf(item) {
@@ -390,10 +443,10 @@ function modifierPayload(match) {
   };
 }
 
-function selectedExtras(item, text, sizeName) {
+function selectedExtras(item, text, sizeName, tags = []) {
   const extras = [];
   const haystack = normalizeText(text);
-  if (!haystack) return extras;
+  if (!haystack) return { extras, comments: '' };
   for (const group of extraGroups(item)) {
     for (const modifier of group.modifiers || []) {
       const name = normalizeText(modifier.name);
@@ -402,8 +455,94 @@ function selectedExtras(item, text, sizeName) {
       }
     }
   }
-  const noMatch = haystack.match(/\bno\s+([a-z0-9][a-z0-9\s-]{1,40})/);
-  return { extras, comments: noMatch ? `No ${noMatch[1].trim()}` : '' };
+  return {
+    extras,
+    comments: dishCommentsOf(text, { extras, tags, dishName: item && item.name }),
+  };
+}
+
+function dishCommentsOf(text, { extras = [], tags = [], dishName = '' } = {}) {
+  const raw = String(text || '');
+  const haystack = normalizeText(raw);
+  if (!haystack) return '';
+  const comments = [];
+  const add = (value) => {
+    const note = String(value || '').replace(/\s+/g, ' ').replace(/[.?!]+$/g, '').trim();
+    if (!note) return;
+    if (!comments.some((row) => normalizeText(row) === normalizeText(note))) comments.push(note);
+  };
+
+  const labeled = raw.match(/\b(?:comments?|notes?)\s*[:\-]\s*(.+)$/i);
+  if (labeled) add(labeled[1]);
+
+  for (const tag of tags) {
+    const token = normalizeText(tag);
+    if (token && haystack.includes(token)) add(tag);
+  }
+
+  for (const match of haystack.matchAll(/\b(?:no|without)\s+([a-z0-9]+)\b/g)) {
+    if (/^(problem|thanks|thank|need|worries)$/.test(match[1])) continue;
+    add(`No ${match[1]}`);
+  }
+  if (/\bmayo\s+(?:nahi|mat)\b/.test(haystack)) add('No mayo');
+  if (/\b(?:pyaz|onions?)\s+nahi\b/.test(haystack)) add('No onion');
+  if (/\b(?:tamatar|tomatoes?)\s+nahi\b/.test(haystack)) add('No tomato');
+
+  for (const match of haystack.matchAll(/\bextra\s+([a-z0-9]+)\b/g)) {
+    if (extras.some((extra) => normalizeText(extra.name).includes(match[1]))) continue;
+    add(`extra ${match[1]}`);
+  }
+  if (/\bwell done\b/.test(haystack)) add('well done');
+  if (/\bextra spicy\b/.test(haystack)) add('extra spicy');
+  if (dishName && /\b(not too spicy|less spicy|medium spicy)\b/.test(haystack)) add('less spicy');
+  return comments.join(', ');
+}
+
+function mergeComments(existing, extra) {
+  const comments = [];
+  for (const part of `${existing || ''}, ${extra || ''}`.split(',')) {
+    const note = part.trim();
+    if (!note) continue;
+    if (!comments.some((row) => normalizeText(row) === normalizeText(note))) comments.push(note);
+  }
+  return comments.join(', ');
+}
+
+function commentTargetIndex(body, cart) {
+  const token = normalizeText(body);
+  const numbered = token.match(/\b(?:comment|note|item|line|on)\s*(\d+)\b/) || token.match(/^(\d+)\b/);
+  if (numbered) {
+    const index = Number(numbered[1]) - 1;
+    if (index >= 0 && index < cart.length) return index;
+  }
+  const named = cart.findIndex((line) => token.includes(normalizeText(line.name)));
+  if (named >= 0) return named;
+  return cart.length ? cart.length - 1 : -1;
+}
+
+function commentOnlyMessage(body, comments, items) {
+  if (!comments) return false;
+  if (matchItems(body, items).length) return false;
+  const leftover = normalizeText(body)
+    .replace(/\b(no|without|extra|please|pls|plz|comment|comments|note|notes|on|for|the|item|line|and|with|make|add)\b/g, ' ')
+    .replace(/\d+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!leftover) return true;
+  return leftover.split(' ').every((word) => word.length < 3 || normalizeText(comments).includes(word));
+}
+
+async function loadDishCommentTags(db) {
+  try {
+    const client = await resolveDb(db);
+    const rows = rowsOf(await client.query(
+      `SELECT values FROM setting WHERE key = 'dish_comment_tags' AND is_global = true LIMIT 1`,
+    ));
+    const raw = rows[0] && rows[0].values && Array.isArray(rows[0].values.tags) ? rows[0].values.tags : [];
+    return raw.map((tag) => String(tag || '').trim()).filter(Boolean);
+  } catch {
+    return [];
+  }
 }
 
 function taxOf(item) {
@@ -564,8 +703,8 @@ async function loadOrderCatalog(db) {
 }
 
 function catalogItems(catalog) {
-  if (Array.isArray(catalog)) return catalog;
-  return Array.isArray(catalog && catalog.items) ? catalog.items : [];
+  const items = Array.isArray(catalog) ? catalog : (Array.isArray(catalog && catalog.items) ? catalog.items : []);
+  return items.filter((item) => isSellableDish(item));
 }
 
 function catalogKitchens(catalog) {
@@ -1057,8 +1196,9 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
 
 function commandOfOrder(body) {
   const token = normalizeText(body);
-  if (['cart', 'confirm', 'cancel', 'order', 'repeat', 'same', 'again', 'yes', 'no', 'skip'].includes(token)) {
-    return token === 'same' || token === 'again' ? 'repeat' : token;
+  if (['cart', 'confirm', 'cancel', 'clear', 'order', 'repeat', 'same', 'again', 'yes', 'no', 'skip'].includes(token)) {
+    if (token === 'same' || token === 'again') return 'repeat';
+    return token === 'clear' ? 'cancel' : token;
   }
   if (/^(remove|delete|drop)\b/.test(token) || /^(change|qty|quantity|make)\b/.test(token)) return 'modify';
   if (/^(delivery|takeaway|take away|pickup|pick up)$/.test(token)) return token.replace(' ', '');
@@ -1088,7 +1228,7 @@ function yesNo(body) {
   if (YES.has(token) || token === 'all right' || token === 'of course' || token === 'go ahead') return 'yes';
   if (NO.has(token)) return 'no';
   if (/^(yes|y|yeah|yep|yup|ok|okay|sure|alright|allright|all right|of course|go ahead)\b/.test(token)) return 'yes';
-  if (/^(no|n|nope|nah|skip)\b/.test(token)) return 'no';
+  if (/^(no|n|nope|nah|skip)(?:\s+(?:thanks|thank you|please))?$/.test(token)) return 'no';
   const raw = String(body || '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s']+/gu, ' ')
@@ -1129,7 +1269,7 @@ async function finishAdd({ item, quantity, sizeMatch, extras, comments, cart, pe
   };
 }
 
-async function handleOrderMessage({ body, conversation, phone, config, location }, deps = {}) {
+async function handleOrderMessage({ body, originalBody, conversation, phone, config, location }, deps = {}) {
   const conversationId = conversation && conversation.id;
   const loadState = deps.loadConversationState || loadConversationState;
   const saveState = deps.saveConversationState || saveConversationState;
@@ -1164,14 +1304,23 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     taxByItem: null,
   }));
   const items = applyTaxModes(catalogItems(catalog), checkout.taxByItem);
+  const loadCommentTags = deps.loadDishCommentTags || (deps.loadOrderCatalog ? async () => [] : loadDishCommentTags);
+  const commentTags = await loadCommentTags(deps.db).catch(() => []);
   const paymentTypes = Array.isArray(checkout.paymentTypes) ? checkout.paymentTypes : [];
   const deliveryChargeFor = (type) => (type === 'delivery' ? Number(checkout.deliveryCharges || 0) : 0);
   const taxNote = menuTaxNote(items);
-  const { rewriteRomanUrdu } = require('./whatsapp.interpret');
-  body = rewriteRomanUrdu(rewriteUrduMessage(rewriteSpokenOrder(String(body || '').replace(/^\[voice\]\s*/i, '').trim(), pending)));
+  const { rewriteRomanUrdu, correctDishTypos, addAllAskOf } = require('./whatsapp.interpret');
+  const askedMenu = askedForMenu(originalBody) || askedForMenu(body);
+  const askedAddAll = addAllAskOf(originalBody) || addAllAskOf(body);
+  body = askedAddAll
+    ? 'add all'
+    : rewriteRomanUrdu(rewriteUrduMessage(rewriteSpokenOrder(String(body || '').replace(/^\[voice\]\s*/i, '').trim(), pending)));
+  if (!askedAddAll) body = correctDishTypos(body, items);
   if (fulfillment.orderType && fulfillment.address && /^delivery\s+/i.test(body) && body.includes('\n')) {
     body = body.split('\n').slice(1).join('\n').trim() || body;
   }
+  const splitNamed = !String(body || '').includes('\n') ? namedDishLines(body, items) : [];
+  if (splitNamed.length > 1) body = splitNamed.join('\n');
   let command = commandOfOrder(body);
   let token = normalizeText(body);
   const geoDeps = { ...deps, db: deps.db };
@@ -1191,6 +1340,35 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     cart = nextCart;
     pending = nextPending;
     if (conversationId) await saveState(conversationId, { cart, pending, last_order: lastOrder, fulfillment }, deps.db);
+  };
+
+  const replayQueued = async (result, queued) => {
+    if (!result || !result.handled || !Array.isArray(queued) || !queued.length) return result;
+    const replies = [result.text];
+    let last = result;
+    for (let index = 0; index < queued.length; index += 1) {
+      const added = await handleOrderMessage({
+        body: queued[index],
+        conversation,
+        phone,
+        config,
+        location,
+        skipGreeting: true,
+      }, { ...deps, profile, skipUpsell: index < queued.length - 1 });
+      if (!added || !added.handled) break;
+      replies.push(added.text);
+      last = added;
+      const latest = conversationId ? await loadState(conversationId, deps.db) : { pending: added.pending };
+      const pendingKind = latest && latest.pending && latest.pending.kind;
+      if (['choose_item', 'choose_size', 'choose_extra'].includes(pendingKind)) {
+        const rest = queued.slice(index + 1);
+        if (rest.length && conversationId) {
+          await saveState(conversationId, { ...latest, pending: { ...latest.pending, queuedLines: rest } }, deps.db);
+        }
+        return { ...added, pending: latest.pending, text: replies.join('\n\n') };
+      }
+    }
+    return { ...last, text: replies.join('\n\n') };
   };
 
   const checkoutOpen = () => pending && String(pending.kind || '').startsWith('checkout');
@@ -1230,6 +1408,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     }
     if (drop.error === 'need_pin' || drop.error === 'geocode_failed') {
       const mapsLink = extractUrls(rawText).length > 0;
+      pending = { kind: 'choose_address', deferred: (pending && pending.deferred) || '' };
+      await persist(cart, pending);
       return {
         handled: true,
         kind: 'address',
@@ -1239,7 +1419,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       };
     }
     if (drop.areasChecked && !drop.inArea) {
-      pending = { kind: 'choose_address' };
+      pending = { kind: 'choose_address', deferred: (pending && pending.deferred) || '' };
       await persist(cart, pending);
       return {
         handled: true,
@@ -1257,6 +1437,14 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     const deferred = pending && pending.deferred;
     pending = null;
     await persist(cart, pending);
+    if (normalizeText(deferred) === 'menu') {
+      return {
+        handled: true,
+        kind: 'menu',
+        text: `${readyText()}\n\n${compactMenu(items)}`,
+        deferred: '',
+      };
+    }
     return {
       handled: true,
       kind: 'address',
@@ -1284,9 +1472,10 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
   if (pending && pending.kind === 'choose_channel') {
     const type = channelOf(body);
     if (!type) {
+      if (normalizeText(body) === 'menu') return { handled: false };
       return { handled: true, kind: 'channel', text: channelText() };
     }
-    const deferred = pending.deferred || '';
+    const deferred = pending.deferred || (askedMenu ? 'MENU' : '');
     if (type === 'takeaway') {
       fulfillment = { orderType: 'takeaway' };
       pending = null;
@@ -1295,6 +1484,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         body = deferred;
         command = commandOfOrder(body);
         token = normalizeText(body);
+      } else if (normalizeText(deferred) === 'menu') {
+        return { handled: true, kind: 'menu', text: `${readyText()}\n\n${compactMenu(items)}` };
       } else return { handled: true, kind: 'channel', text: readyText() };
     } else {
       const blocked = deliveryBlock();
@@ -1326,7 +1517,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       const blocked = deliveryBlock();
       if (blocked) return { handled: true, kind: 'channel', text: blocked };
       fulfillment = { orderType: 'delivery' };
-      pending = { kind: 'choose_address' };
+      const rest = String(body || '').split('\n').slice(1).map((line) => line.trim()).filter(Boolean).join('\n');
+      pending = { kind: 'choose_address', deferred: rest || (askedMenu ? 'MENU' : '') };
       await persist(cart, pending);
       if (isDropMessage(body, location)) {
         const accepted = await acceptAddress(body, location);
@@ -1335,7 +1527,6 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       const spokenAddress = String(body || '').split('\n')[0].replace(/^(delivery|deliver)\s+/i, '').trim();
       if (/^(delivery|deliver)\s+\S+/i.test(String(body || '')) && spokenAddress.length >= 6) {
         const accepted = await acceptAddress(spokenAddress, location);
-        const rest = String(body || '').split('\n').slice(1).map((line) => line.trim()).filter(Boolean).join('\n');
         if (accepted && fulfillment.address && rest) {
           body = rest;
           command = commandOfOrder(body);
@@ -1349,7 +1540,11 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
       }
     }
-    if (command !== 'confirm' && looksLikeOrderIntent(body, items, command, location)) {
+    if (!fulfillment.orderType && command !== 'confirm' && looksLikeOrderIntent(body, items, command, location)) {
+      if (normalizeText(body) === 'menu') {
+        await askChannel('MENU');
+        return { handled: false };
+      }
       return askChannel(body);
     }
   }
@@ -1364,6 +1559,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         body = deferred;
         command = commandOfOrder(body);
         token = normalizeText(body);
+      } else if (normalizeText(deferred) === 'menu') {
+        return { handled: true, kind: 'menu', text: `${readyText()}\n\n${compactMenu(items)}` };
       } else {
         return { handled: true, kind: 'channel', text: readyText() };
       }
@@ -1384,6 +1581,27 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         token = normalizeText(body);
       } else return accepted;
     }
+  }
+
+  const incomingComments = dishCommentsOf(body, { tags: commentTags });
+  if (commentOnlyMessage(body, incomingComments, items) && cart.length && !(pending && ['choose_item', 'choose_size', 'choose_extra', 'choose_channel', 'choose_address'].includes(pending.kind))) {
+    const index = commentTargetIndex(body, cart);
+    if (index >= 0) {
+      cart = cart.map((line, lineIndex) => (lineIndex === index ? { ...line, comments: mergeComments(line.comments, incomingComments) } : line));
+      if (!(pending && (pending.kind === 'upsell' || String(pending.kind || '').startsWith('checkout')))) pending = null;
+      await persist(cart, pending);
+      const upsell = pending && pending.kind === 'upsell' && pending.offer && pending.offer.text
+        ? `\n\n${pending.offer.text}`
+        : '';
+      return {
+        handled: true,
+        kind: 'comment',
+        text: `Noted on ${cart[index].name}: ${cart[index].comments}.\n${cartReply()}${upsell}`,
+      };
+    }
+  }
+  if (commentOnlyMessage(body, incomingComments, items) && !cart.length) {
+    return { handled: true, kind: 'comment', text: 'Add a dish first, then send a comment such as no mayo or extra cheese.' };
   }
 
   if (pending && pending.kind === 'upsell') {
@@ -1410,6 +1628,10 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     } else {
       pending = null;
     }
+  }
+
+  if ((askedAddAll || addAllAskOf(body) || addAllAskOf(originalBody)) && !(pending && pending.kind === 'choose_item')) {
+    return { handled: true, kind: 'help', text: 'Ask for a budget, category, or recommendation first, then reply add all.' };
   }
 
   if (command === 'cart') {
@@ -1487,7 +1709,68 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     }
   }
 
+  const addPendingOptions = async (selected) => {
+    const replies = [];
+    const fallbackSize = pending && pending.sizeToken || '';
+    pending = null;
+    await persist(cart, pending);
+    for (let index = 0; index < selected.length; index += 1) {
+      const option = selected[index];
+      const item = items.find((row) => recordRaw(row.id) === recordRaw(option.itemId)) || option;
+      const size = option.sizeToken || fallbackSize || '';
+      let added = await handleOrderMessage({
+        body: `${item.name || option.name}${size ? ` ${size}` : ''}`.trim(),
+        conversation,
+        phone,
+        config,
+        location,
+        skipGreeting: true,
+      }, { ...deps, profile, skipUpsell: index < selected.length - 1 });
+      if (added && added.handled) replies.push(added.text);
+      let latest = conversationId ? await loadState(conversationId, deps.db) : { pending: added && added.pending };
+      if (latest && latest.pending && latest.pending.kind === 'choose_item') {
+        const intended = recordRaw(item.id || option.itemId);
+        const pick = (latest.pending.options || []).findIndex((row) => recordRaw(row.itemId) === intended);
+        if (pick >= 0) {
+          added = await handleOrderMessage({
+            body: String(pick + 1),
+            conversation,
+            phone,
+            config,
+            location,
+            skipGreeting: true,
+          }, { ...deps, profile, skipUpsell: index < selected.length - 1 });
+          if (added && added.handled) replies.push(added.text);
+          latest = conversationId ? await loadState(conversationId, deps.db) : { pending: added && added.pending };
+        }
+      }
+      if (latest && latest.pending && ['choose_item', 'choose_size', 'choose_extra'].includes(latest.pending.kind)) {
+        const rest = selected.slice(index + 1);
+        if (rest.length && conversationId) {
+          await saveState(conversationId, { ...latest, pending: { ...latest.pending, queuedLines: rest.map((row) => `${row.name}${row.sizeToken ? ` ${row.sizeToken}` : ''}`) } }, deps.db);
+        }
+        return { ...added, text: replies.join('\n\n') };
+      }
+    }
+    return { handled: true, kind: 'added', text: replies[replies.length - 1] || replies.join('\n\n') };
+  };
+
   if (pending && pending.kind === 'choose_item') {
+    if (askedAddAll || addAllAskOf(body) || addAllAskOf(originalBody)) {
+      const selected = pending.options || [];
+      if (!selected.length) {
+        return { handled: true, kind: 'choose_item', text: choosePrompt(pending.options || []) };
+      }
+      return addPendingOptions(selected);
+    }
+    const picks = String(body || '').match(/\d+/g) || [];
+    if (picks.length > 1) {
+      const selected = picks.map((pick) => pending.options && pending.options[Number(pick) - 1]).filter(Boolean);
+      if (selected.length !== picks.length) {
+        return { handled: true, kind: 'choose_item', text: choosePrompt(pending.options || []) };
+      }
+      return addPendingOptions(selected);
+    }
     const index = Number(token) - 1;
     let chosen = pending.options && pending.options[index];
     if (!chosen) {
@@ -1519,10 +1802,11 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     } else {
       const item = items.find((row) => recordKey(row.id) === chosen.itemId) || chosen;
       const extras = pending.extras || [];
-      if (pending.sizeToken) {
-        const sizeMatch = findSize(item, pending.sizeToken);
+      const queued = pending.queuedLines || [];
+      if (chosen.sizeToken || pending.sizeToken) {
+        const sizeMatch = findSize(item, chosen.sizeToken || pending.sizeToken);
         if (sizeMatch) {
-          return finishAdd({
+          return replayQueued(await finishAdd({
             item,
             quantity: pending.quantity || 1,
             sizeMatch,
@@ -1533,8 +1817,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
             items,
             profile,
             persist: (nextCart, nextPending) => persist(nextCart, nextPending),
-            skipUpsell: Boolean(deps.skipUpsell),
-          });
+            skipUpsell: Boolean(deps.skipUpsell) || queued.length > 0,
+          }), queued);
         }
       }
       if (sizeOptions(item).length) {
@@ -1542,7 +1826,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         await persist(cart, pending);
         return { handled: true, kind: 'need_size', text: sizePrompt(item) };
       }
-      return finishAdd({
+      return replayQueued(await finishAdd({
         item,
         quantity: pending.quantity || 1,
         sizeMatch: null,
@@ -1553,8 +1837,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         items,
         profile,
         persist: (nextCart, nextPending) => persist(nextCart, nextPending),
-        skipUpsell: Boolean(deps.skipUpsell),
-      });
+        skipUpsell: Boolean(deps.skipUpsell) || queued.length > 0,
+      }), queued);
     }
   }
 
@@ -1564,7 +1848,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     if (!item || !sizeMatch) {
       return { handled: true, kind: 'need_size', text: item ? sizePrompt(item) : 'Please reply with a dish name.' };
     }
-    return finishAdd({
+    return replayQueued(await finishAdd({
       item,
       quantity: pending.quantity || 1,
       sizeMatch,
@@ -1575,8 +1859,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       items,
       profile,
       persist: (nextCart, nextPending) => persist(nextCart, nextPending),
-      skipUpsell: Boolean(deps.skipUpsell),
-    });
+      skipUpsell: Boolean(deps.skipUpsell) || Boolean(pending.queuedLines && pending.queuedLines.length),
+    }), pending.queuedLines || []);
   }
 
   if (pending && pending.kind === 'choose_extra') {
@@ -1813,13 +2097,14 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
           : { handled: false };
       }
       replies.push(added.text);
-      if (added.pending && ['choose_item', 'choose_size', 'choose_extra'].includes(added.pending.kind)) {
+      const latest = conversationId ? await loadState(conversationId, deps.db) : { pending: added.pending };
+      const pendingKind = latest && latest.pending && latest.pending.kind;
+      if (['choose_item', 'choose_size', 'choose_extra'].includes(pendingKind)) {
         const queued = orderLines.slice(index + 1);
         if (queued.length && conversationId) {
-          const latest = await loadState(conversationId, deps.db);
-          await saveState(conversationId, { ...latest, pending: { ...(latest.pending || added.pending), queuedLines: queued } }, deps.db);
+          await saveState(conversationId, { ...latest, pending: { ...latest.pending, queuedLines: queued } }, deps.db);
         }
-        return { ...added, text: replies.join('\n\n') };
+        return { ...added, pending: latest.pending, text: replies.join('\n\n') };
       }
     }
     return { handled: true, kind: 'added', text: replies[replies.length - 1] || replies.join('\n\n') };
@@ -1840,9 +2125,9 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     const withSize = chosenMatches.filter((item) => findSize(item, sizeToken));
     if (withSize.length) chosen = withSize;
   }
-  const extrasGuess = chosen.length === 1 ? selectedExtras(chosen[0], body, '') : {
+  const extrasGuess = chosen.length === 1 ? selectedExtras(chosen[0], body, '', commentTags) : {
     extras: [],
-    comments: /\bextra cheese\b/i.test(body) ? 'extra cheese' : '',
+    comments: dishCommentsOf(body, { tags: commentTags }),
   };
   if (chosen.length === 1 && !(extrasGuess.extras || []).length && !extrasGuess.comments) {
     const leftover = stripSizes(body).replace(normalizeText(chosen[0].name), ' ').replace(/\s+/g, ' ').trim();
@@ -1866,7 +2151,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
   }
 
   const item = chosen[0];
-  const parsed = selectedExtras(item, body, '');
+  const parsed = selectedExtras(item, body, '', commentTags);
   const needsSize = sizeOptions(item).length > 0;
   if (needsSize && !sizeToken) {
     pending = { kind: 'choose_size', itemId: recordKey(item.id), quantity, extras: parsed.extras, comments: parsed.comments };
@@ -1902,6 +2187,7 @@ module.exports = {
   sizeTokenOf,
   matchItems,
   matchCategoryItems,
+  dishCommentsOf,
   findSize,
   formatCart,
   commandOfOrder,

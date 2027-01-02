@@ -120,12 +120,35 @@ function formatDishExtras(item = {}) {
   return parts.join(' · ');
 }
 
+function isSellableDish(item) {
+  if (!item || !String(item.name || '').trim()) return false;
+  if (item.deleted_at || item.available === false) return false;
+  const categories = Array.isArray(item.categories) ? item.categories : [];
+  if (categories.some((category) => String(category && category.name || category || '').trim())) return true;
+  if (item.price == null || item.price === '') return true;
+  return Number(item.price) > 0;
+}
+
+function startingPrice(item = {}) {
+  const base = Number(item.price || 0);
+  if (Number.isFinite(base) && base > 0) return base;
+  const prices = [];
+  for (const group of Array.isArray(item.groups) ? item.groups : []) {
+    for (const modifier of group.modifiers || []) {
+      const amount = Number(modifier && modifier.price || 0);
+      if (amount > 0) prices.push(amount);
+    }
+  }
+  return prices.length ? Math.min(...prices) : 0;
+}
+
 function formatMenuLine(item = {}) {
   const name = String(item.name || '').trim();
   if (!name) return '';
-  const amount = Number(item.price);
-  const price = Number.isFinite(amount) ? amount.toFixed(2).replace(/\.00$/, '') : '';
-  const head = price ? `${name} — ${price}` : name;
+  const amount = startingPrice(item);
+  const sized = !(Number(item.price) > 0) && amount > 0;
+  const price = amount > 0 ? amount.toFixed(2).replace(/\.00$/, '') : '';
+  const head = price ? `${name} — ${sized ? 'from ' : ''}${price}` : name;
   const extra = formatDishExtras(item);
   return extra ? `${head}\n  ${extra}` : head;
 }
@@ -182,6 +205,8 @@ module.exports = {
   flattenDeliveryMenu,
   formatDishExtras,
   formatMenuLine,
+  isSellableDish,
+  startingPrice,
   loadFallbackCatalog,
   loadDeliveryCatalog,
   loadWhatsappCatalog,

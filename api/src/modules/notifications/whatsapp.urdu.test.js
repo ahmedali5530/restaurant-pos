@@ -31,6 +31,24 @@ test('maps the typed Urdu phrases from the last WhatsApp chat', () => {
   assert.equal(rewriteUrduMessage('مینو دے دیں'), 'MENU');
   assert.equal(rewriteUrduMessage('کیا حال چال ہے بھائی ۔ ڈیلیوری ہو جائے گی؟'), 'DELIVERY');
   assert.equal(rewriteUrduMessage('DHA phase 7 میں ڈیلیوری چاہئے'), 'delivery DHA phase 7');
+  assert.equal(
+    rewriteUrduMessage('[voice] ہیلو ڈیلیوری چارجز کیا ہیں آپ کے؟'),
+    'ہیلو ڈیلیوری چارجز کیا ہیں آپ کے؟',
+  );
+});
+
+test('maps mixed Urdu voice requests for the menu and delivery', () => {
+  assert.equal(rewriteUrduMessage('[voice] ہیلو مجھے جلدی سے مینیو شیئر کرو اپنا۔'), 'MENU');
+  assert.equal(rewriteUrduMessage('[voice] Hello مجھے اپنا menu share کرو جلدی۔'), 'MENU');
+  assert.equal(rewriteUrduMessage('[voice] میں نے ڈیلیوری کروانی ہے، مینیو دکھاؤ۔'), 'DELIVERY\nMENU');
+});
+
+test('keeps a named Urdu dish intact while rewriting a can-I-get ask', () => {
+  assert.equal(
+    rewriteUrduOrder('ہیلو، کیا مجھے ایک پالک پنیر مل سکتا ہے؟'),
+    '1 palak paneer',
+  );
+  assert.doesNotMatch(rewriteUrduOrder('ہیلو، کیا مجھے ایک پالک پنیر مل سکتا ہے؟'), /\bor\b/);
 });
 
 test('maps short Urdu yes, no, and checkout words', () => {
@@ -61,4 +79,8 @@ test('localizes English bot copy into Urdu', () => {
     /مینو/,
   );
   assert.equal(localizeReply('Is this Delivery or Takeaway?', 'en'), 'Is this Delivery or Takeaway?');
+  assert.match(localizeReply('These dishes fit a budget of 500:', 'ur'), /بجٹ/);
+  assert.equal(rewriteUrduMessage('سب ایڈ کرو'), 'add all');
+  assert.equal(rewriteUrduMessage('سب کو کارٹ میں ڈال دو'), 'add all');
+  assert.match(localizeReply('Reply with a number, a dish name, or add all.', 'ur'), /سب ایڈ/);
 });

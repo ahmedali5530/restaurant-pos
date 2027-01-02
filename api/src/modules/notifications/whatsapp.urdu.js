@@ -86,6 +86,8 @@ const REPLY_PAIRS = [
   ['Reply with a dish and size, for example small Chicken Fajita. Reply CART to review, REMOVE 1 to drop a line, REPEAT for your last order, CONFIRM to place it, or CANCEL to clear it.', 'ڈش اور سائز لکھیں، مثلاً small Chicken Fajita۔ کارٹ کے لیے کارٹ، لائن ہٹانے کے لیے REMOVE 1، پچھلا آرڈر کے لیے ریپیٹ، آرڈر بھیجنے کے لیے کنفرم، یا خالی کرنے کے لیے کینسل لکھیں۔'],
   ['Reply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.', 'آرڈر بھیجنے کے لیے کنفرم، لائن ہٹانے کے لیے REMOVE 1، یا خالی کرنے کے لیے کینسل لکھیں۔'],
   ['Reply with a dish name to order.', 'آرڈر کے لیے ڈش کا نام لکھیں۔'],
+  ['Reply with a number, a dish name, or add all.', 'نمبر، ڈش کا نام، یا سب ایڈ لکھیں۔'],
+  ['Ask for a budget, category, or recommendation first, then reply add all.', 'پہلے بجٹ، قسم، یا سفارش پوچھیں، پھر سب ایڈ لکھیں۔'],
   ['Reply with a dish name to start.', 'شروع کرنے کے لیے ڈش کا نام لکھیں۔'],
   ['Reply with a dish name to add an item.', 'آئٹم شامل کرنے کے لیے ڈش کا نام لکھیں۔'],
   ['Reply with a dish name to start again.', 'دوبارہ شروع کرنے کے لیے ڈش کا نام لکھیں۔'],
@@ -97,6 +99,7 @@ const REPLY_PAIRS = [
   ['That address is outside our delivery area. Reply Takeaway, or send another address, location, or Maps link.', 'یہ پتہ ہمارے ڈیلیوری علاقے سے باہر ہے۔ ٹیک اوے لکھیں، یا دوسرا پتہ، لوکیشن، یا میپس لنک بھیجیں۔'],
   ['I could not read a drop from that Maps link. Share your WhatsApp location pin, or paste a Maps link that opens the place.', 'اس میپس لنک سے جگہ نہیں مل سکی۔ واٹس ایپ لوکیشن پن شیئر کریں، یا ایسا میپس لنک بھیجیں جو جگہ کھولے۔'],
   ['I could not place that address on the map. Share your WhatsApp location or paste a Google or Apple Maps link.', 'یہ پتہ نقشے پر نہیں مل سکا۔ واٹس ایپ لوکیشن شیئر کریں یا گوگل یا ایپل میپس لنک بھیجیں۔'],
+  ['WhatsApp orders are prepared as soon as possible. I cannot schedule ', 'واٹس ایپ آرڈر فوراً تیار ہوتے ہیں۔ یہ وقت طے نہیں کر سکتا: '],
   ['The menu is empty right now.', 'اس وقت مینو خالی ہے۔'],
   ['Hours are not listed yet. Reply HELP for more.', 'اوقات ابھی درج نہیں ہیں۔ مزید کے لیے مدد لکھیں۔'],
   ['Your cart is empty. Reply with a dish name to add an item.', 'آپ کا کارٹ خالی ہے۔ آئٹم شامل کرنے کے لیے ڈش کا نام لکھیں۔'],
@@ -119,7 +122,12 @@ const REPLY_PAIRS = [
   ['I do not have allergen tags on the menu yet, so I cannot confirm a safe dish. Reply MENU, or ask staff before ordering.', 'مینو پر ابھی الرجی ٹیگ نہیں ہیں، اس لیے محفوظ ڈش کی تصدیق نہیں ہو سکتی۔ مینو لکھیں، یا آرڈر سے پہلے عملے سے پوچھیں۔'],
   ['I can only confirm allergen safety for tagged dishes, and none of those match. Most of the menu is not tagged yet. Reply MENU, or ask staff before ordering.', 'الرجی کی تصدیق صرف ٹیگ والی ڈشز پر ہو سکتی ہے، اور ان میں سے کوئی نہیں ملی۔ زیادہ تر مینو ابھی ٹیگ نہیں ہے۔ مینو لکھیں، یا عملے سے پوچھیں۔'],
   ['Only dishes with allergen tags are listed. Untagged dishes are left out. Reply with a dish name to order.', 'صرف الرجی ٹیگ والی ڈشز لکھی گئی ہیں۔ بغیر ٹیگ والی ڈشز شامل نہیں۔ آرڈر کے لیے ڈش کا نام لکھیں۔'],
+  ['Only dishes with allergen tags are listed. Untagged dishes are left out. Reply with a number, a dish name, or add all.', 'صرف الرجی ٹیگ والی ڈشز لکھی گئی ہیں۔ بغیر ٹیگ والی ڈشز شامل نہیں۔ نمبر، ڈش کا نام، یا سب ایڈ لکھیں۔'],
   ['These dishes match ', 'یہ ڈشز مماثل ہیں: '],
+  ['These dishes fit a budget of ', 'اس بجٹ میں یہ ڈشز ہیں: '],
+  ['Noted on ', 'نوٹ کر لیا '],
+  ['Add a dish first, then send a comment such as no mayo or extra cheese.', 'پہلے ڈش شامل کریں، پھر نوٹ لکھیں جیسے بغیر مایونیز یا ایکسٹرا چیز۔'],
+  ['I could not find a dish for a budget of ', 'اس بجٹ میں ڈش نہیں ملی: '],
   ['These dishes may work:', 'یہ ڈشز چل سکتی ہیں:'],
   ['Sorry, I could not finish that just now. Reply CART to review, CONFIRM to try again, or HELP.', 'ابھی یہ مکمل نہیں ہو سکا۔ کارٹ دیکھنے کے لیے کارٹ، دوبارہ کوشش کے لیے کنفرم، یا مدد لکھیں۔'],
   ['Thanks for messaging us.', 'پیغام کا شکریہ۔'],
@@ -157,8 +165,11 @@ const REPLY_PAIRS = [
   ['Delivery usually takes ', 'ڈیلیوری میں عام طور پر لگتے ہیں '],
   [' minutes.', ' منٹ۔'],
   ['The minimum delivery order is ', 'ڈیلیوری کا کم از کم آرڈر ہے '],
+  ['I could not find these on the menu: ', 'یہ مینو پر نہیں ملا: '],
   ['Delivery is available.', 'ڈیلیوری دستیاب ہے۔'],
   ['Delivery charges are ', 'ڈیلیوری چارجز ہیں '],
+  ['Delivery is free.', 'ڈیلیوری مفت ہے۔'],
+  ['There is no minimum delivery order.', 'ڈیلیوری کا کوئی کم از کم آرڈر نہیں ہے۔'],
   ['Delivery is closed right now.', 'ڈیلیوری اس وقت بند ہے۔'],
   ['Takeaway is available. Reply Takeaway to order for pickup.', 'ٹیک اوے دستیاب ہے۔ پک اپ کے لیے ٹیک اوے لکھیں۔'],
   ['Delivery is turned off right now. Reply Takeaway to order for pickup.', 'ڈیلیوری ابھی بند ہے۔ پک اپ کے لیے ٹیک اوے لکھیں۔'],
@@ -243,6 +254,12 @@ const URDU_ORDER_WORDS = [
   ['بھائی', ' '],
   ['مجھے', ' '],
   ['میرے لیے', ' '],
+  ['مل سکتا ہے', ' '],
+  ['مل سکتی ہے', ' '],
+  ['مل سکتے ہیں', ' '],
+  ['ہیلو', ' '],
+  ['سلام', ' '],
+  ['کیا', ' '],
   ['بھی', ' '],
   ['ایک', '1'],
   ['دو', '2'],
@@ -262,9 +279,10 @@ function rewriteUrduOrder(body) {
   text = ` ${text} `;
   const ordered = [...URDU_ORDER_WORDS].sort((left, right) => right[0].length - left[0].length);
   for (const [urdu, english] of ordered) {
-    text = text.replaceAll(urdu, ` ${english} `);
+    const escaped = urdu.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    text = text.replace(new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'gu'), ` ${english} `);
   }
-  return text.replace(/[۔]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return text.replace(/[۔]+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function rewriteUrduMessage(body) {
@@ -276,23 +294,29 @@ function rewriteUrduMessage(body) {
 
   const stripped = stripFillers(text);
   if (EXACT.has(stripped)) return EXACT.get(stripped);
+  const { addAllAskOf } = require('./whatsapp.interpret');
+  if (addAllAskOf(original) || addAllAskOf(text) || addAllAskOf(stripped)) return 'add all';
 
-  if (/مینو|مینیو/.test(text) && !/[A-Za-z]{4,}/.test(text)) return 'MENU';
+  if (/ٹیک اوے|ٹیکاوے|پک اپ|\btakeaway\b|\bpickup\b/i.test(text)) return 'TAKEAWAY';
+  if (/چارجز|چارج|فیس|کرایہ|کم از کم|کتنی دیر|کب تک/.test(text) && /ڈیلیوری|ڈلیوری|\bdelivery\b/i.test(text)) {
+    return original.replace(/^\[voice\]\s*/i, '').trim();
+  }
+  if (/ڈیلیوری|ڈلیوری|\bdelivery\b/i.test(text)) {
+    const address = leftoverAddress(text.replace(/\b(hello|menu|share|delivery)\b/gi, ' '));
+    if (address) return `delivery ${address}`;
+    return /مینو|مینیو|\bmenu\b/i.test(text) ? 'DELIVERY\nMENU' : 'DELIVERY';
+  }
+  if (/مینو|مینیو|\bmenu\b/i.test(text)) return 'MENU';
   if (/ہیلپ|مدد/.test(text) && text.length <= 24) return 'HELP';
   if (/اوقات|ٹائمنگ/.test(text)) return 'HOURS';
   if (/بیسٹ سیلر|مشہور/.test(text)) return 'BEST SELLERS';
   if (/^(ہاں|جی ہاں|جی|ٹھیک ہے|بالکل|اوکے|اچھا)$/.test(stripped)) return 'YES';
   if (/^(نہیں|نہ|نا|نہی)$/.test(stripped)) return 'NO';
-  if (/ٹیک اوے|ٹیکاوے|پک اپ/.test(text)) return 'TAKEAWAY';
   if (/کنفرم/.test(text)) return 'CONFIRM';
   if (/کینسل|منسوخ/.test(text)) return 'CANCEL';
+  if (/^(سب|سب کچھ|ساری|سارے|سب کو)(\s+(ایڈ کرو|ایڈ کر دو|ڈال دو|دے دو|لے لو|کارٹ میں ڈال دو|کارٹ میں ایڈ کرو))?$/.test(stripped)) return 'add all';
   if (/کارٹ/.test(text)) return 'CART';
   if (/ریپیٹ|پچھلا آرڈر|وہی آرڈر/.test(text)) return 'REPEAT';
-
-  if (/ڈیلیوری|ڈلیوری/.test(text)) {
-    const address = leftoverAddress(text);
-    return address ? `delivery ${address}` : 'DELIVERY';
-  }
 
   if (/ہیلو|سلام|السلام/.test(text) && stripped.length <= 24) return 'hello';
   return original.replace(/^\[voice\]\s*/i, '').trim();
@@ -312,10 +336,15 @@ function replyLanguageOf(body) {
   return hasUrduScript(body) ? 'ur' : 'en';
 }
 
+function wantsMenu(body) {
+  return /مینو|مینیو|\bmenu\b/i.test(String(body || ''));
+}
+
 module.exports = {
   hasUrduScript,
   rewriteUrduMessage,
   rewriteUrduOrder,
   localizeReply,
   replyLanguageOf,
+  wantsMenu,
 };

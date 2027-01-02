@@ -32,6 +32,7 @@ const {
   greetingFor,
   loadGuestProfile,
   loadConversationState,
+  saveConversationState,
   loadOrderCatalog,
   matchItems,
   commandOfOrder,
@@ -49,8 +50,15 @@ const {
   rewriteFromInterpretation,
   formatDietaryReply,
   formatAvailabilityReply,
+  formatBudgetReply,
+  addAllAskOf,
+  wantsListedAdd,
+  listedOptionsFromReply,
+  chargesAskOf,
+  minimumAskOf,
+  hoursAskOf,
 } = require('./whatsapp.interpret');
-const { loadCheckoutContext, menuTaxNote, hoursText } = require('./whatsapp.checkout');
+const { loadCheckoutContext, menuTaxNote, hoursText, deliveryStatusText } = require('./whatsapp.checkout');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
@@ -106,9 +114,9 @@ function stripVoicePrefix(body) {
 }
 
 function catalogItemsOf(catalog) {
-  if (Array.isArray(catalog)) return catalog;
-  if (catalog && Array.isArray(catalog.items)) return catalog.items;
-  return [];
+  const { isSellableDish } = require('./whatsapp.catalog');
+  const items = Array.isArray(catalog) ? catalog : (catalog && Array.isArray(catalog.items) ? catalog.items : []);
+  return items.filter((item) => isSellableDish(item));
 }
 
 function sharesDishWord(body, item) {
@@ -141,7 +149,7 @@ function needsKashifRewrite(body, { items = [], pending = null } = {}) {
   return true;
 }
 
-async function prepareVoiceBody(result, { pending, deps, usingMocks, cart = [] }) {
+async function prepareVoiceBody(result, { pending, deps, usingMocks, cart = [], fulfillment = null, messages = [], hours = '' }) {
   let body = rewriteUrduMessage(rewriteSpokenOrder(result.body, pending));
   if (result.voiceFailed) return { body, interpretation: null };
   const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
@@ -153,13 +161,24 @@ async function prepareVoiceBody(result, { pending, deps, usingMocks, cart = [] }
       items = [];
     }
   }
+  let checkout = null;
+  const loadCheckout = deps.loadCheckoutContext || (usingMocks ? null : loadCheckoutContext);
+  if (loadCheckout) {
+    try {
+      checkout = await loadCheckout(deps.db);
+    } catch {
+      checkout = null;
+    }
+  }
 
   if (result.fromVoice && needsKashifRewrite(body, { items, pending }) && (deps.interpretVoiceOrder || !usingMocks)) {
     const interpret = deps.interpretVoiceOrder || interpretVoiceOrder;
     try {
       const rewritten = rewriteUrduMessage(rewriteSpokenOrder(await interpret({ transcript: result.body, pending, items }, deps) || body, pending));
+      const infoAsk = chargesAskOf(result.body) || minimumAskOf(result.body) || hoursAskOf(result.body);
       if (
         rewritten
+        && !(infoAsk && /^(delivery|takeaway)$/i.test(rewritten))
         && (
           commandOf(rewritten)
           || recommendIntentOf(rewritten)
@@ -185,6 +204,10 @@ async function prepareVoiceBody(result, { pending, deps, usingMocks, cart = [] }
       items,
       cart,
       pending,
+      fulfillment,
+      checkout,
+      messages,
+      hours,
     }, {
       ...deps,
       interpretGuestOrder: deps.interpretGuestOrder || (usingMocks ? async () => null : undefined),
@@ -244,7 +267,7 @@ function formatMenuCatalog(items = [], categories = []) {
   const uncategorized = [];
 
   for (const item of items) {
-    if (!isActiveItem(item)) continue;
+    if (!isActiveItem(item) || !require('./whatsapp.catalog').isSellableDish(item)) continue;
     const name = String(item.name || '').trim();
     if (!name) continue;
     const cats = Array.isArray(item.categories) ? item.categories : [];
@@ -450,6 +473,9 @@ async function maybeAutoReply(result = {}, deps = {}) {
     deps,
     usingMocks,
     cart: conversationState && conversationState.cart,
+    fulfillment: conversationState && conversationState.fulfillment,
+    messages,
+    hours: savedText(config.hoursText, ''),
   });
   result = {
     ...result,
@@ -498,6 +524,20 @@ async function maybeAutoReply(result = {}, deps = {}) {
       }
     }
     chosen = { kind: 'recommend', text: capWhatsappText(formatDietaryReply(items, result.interpretation.filters)) };
+  } else if (result.interpretation && result.interpretation.budgetAsk) {
+    const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+    let items = [];
+    if (loadCatalog) {
+      try {
+        items = catalogItemsOf(await loadCatalog(deps.db));
+      } catch {
+        items = [];
+      }
+    }
+    chosen = {
+      kind: 'recommend',
+      text: capWhatsappText(formatBudgetReply(items, result.interpretation.budgetAsk)),
+    };
   } else if (result.interpretation && result.interpretation.availability) {
     const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
     let items = [];
@@ -510,7 +550,11 @@ async function maybeAutoReply(result = {}, deps = {}) {
     }
     chosen = {
       kind: 'recommend',
-      text: capWhatsappText(formatAvailabilityReply(result.interpretation.availability.query, items)),
+      text: capWhatsappText(formatAvailabilityReply(
+        result.interpretation.availability.query,
+        items,
+        result.interpretation.availability.size || '',
+      )),
     };
   } else if (result.interpretation && result.interpretation.eta) {
     let minutes = 0;
@@ -521,11 +565,28 @@ async function maybeAutoReply(result = {}, deps = {}) {
       minutes = 0;
     }
     chosen = {
-      kind: 'help',
+      kind: 'hours',
       text: minutes > 0
         ? `Delivery usually takes ${minutes} minutes.`
         : 'I do not have a live delivery ETA. Reply HELP if you need the restaurant.',
     };
+  } else if (result.interpretation && (result.interpretation.chargesAsk || result.interpretation.minimumAsk || result.interpretation.hoursAsk)) {
+    let settings = {};
+    try {
+      const loadCheckout = deps.loadCheckoutContext || (usingMocks ? null : loadCheckoutContext);
+      if (loadCheckout) settings = await loadCheckout(deps.db);
+    } catch {
+      settings = {};
+    }
+    let text = '';
+    if (result.interpretation.hoursAsk) text = hoursText(settings, savedText(config.hoursText, DEFAULT_HOURS));
+    else if (result.interpretation.minimumAsk) {
+      text = Number(settings.minimumOrder) > 0
+        ? `The minimum delivery order is ${Number(settings.minimumOrder)}.`
+        : 'There is no minimum delivery order.';
+    } else if (Number(settings.deliveryCharges) > 0) text = deliveryStatusText(settings);
+    else text = `${deliveryStatusText(settings)} Delivery is free.`.trim();
+    chosen = { kind: 'hours', text: capWhatsappText(text) };
   } else if (result.interpretation && result.interpretation.dealAsk) {
     const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
     let items = [];
@@ -540,7 +601,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
     chosen = {
       kind: 'recommend',
       text: deals.length
-        ? capWhatsappText(`These deals are on the menu:\n${deals.map((item, index) => `${index + 1}. ${item.name}`).join('\n')}\n\nReply with a dish name to order.`)
+        ? capWhatsappText(`These deals are on the menu:\n${deals.map((item, index) => `${index + 1}. ${item.name}`).join('\n')}\n\nReply with a number, a dish name, or add all.`)
         : 'I could not find a deal on the menu. Reply MENU to see the catalog.',
     };
   } else if (
@@ -592,13 +653,82 @@ async function maybeAutoReply(result = {}, deps = {}) {
     && !result.interpretation.orderRewrite
     && !result.interpretation.filters
     && !result.interpretation.eta
+    && !result.interpretation.chargesAsk
+    && !result.interpretation.minimumAsk
+    && !result.interpretation.hoursAsk
     && !result.interpretation.dealAsk
-    && !result.interpretation.availability,
+    && !result.interpretation.availability
+    && !result.interpretation.budgetAsk
+    && !result.interpretation.commentAsk,
   );
+  if (chosen.kind === 'recommend' && conversationId) {
+    const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+    let items = [];
+    if (loadCatalog) {
+      try {
+        items = catalogItemsOf(await loadCatalog(deps.db));
+      } catch {
+        items = [];
+      }
+    }
+    const options = listedOptionsFromReply(chosen.text, items);
+    if (options.length) {
+      const pending = { kind: 'choose_item', quantity: 1, options };
+      conversationState.pending = pending;
+      const saveState = deps.saveConversationState || (usingMocks ? null : saveConversationState);
+      if (saveState) {
+        await saveState(conversationId, {
+          cart: conversationState.cart || [],
+          pending,
+          fulfillment: conversationState.fulfillment,
+        }, deps.db).catch(() => {});
+      }
+      if (wantsListedAdd(inboundBody) || wantsListedAdd(result.interpretation && result.interpretation.original)) {
+        const order = deps.handleOrderMessage || handleOrderMessage;
+        const handled = await order({
+          body: 'add all',
+          originalBody: inboundBody,
+          conversation: result.conversation,
+          phone,
+          config,
+          location: result.location || null,
+        }, { ...deps, profile });
+        if (handled && handled.handled) {
+          chosen = { kind: handled.kind, text: capWhatsappText(handled.text) };
+        }
+      }
+    }
+  }
+  if ((addAllAskOf(inboundBody) || addAllAskOf(result.body)) && !(conversationState.pending && conversationState.pending.kind === 'choose_item')) {
+    const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+    let items = [];
+    if (loadCatalog) {
+      try {
+        items = catalogItemsOf(await loadCatalog(deps.db));
+      } catch {
+        items = [];
+      }
+    }
+    const lastList = [...messages].reverse().find((row) => row && row.direction === 'out' && /^\s*\d+\./m.test(String(row.body || '')));
+    const options = listedOptionsFromReply(lastList && lastList.body, items);
+    if (options.length) {
+      const pending = { kind: 'choose_item', quantity: 1, options };
+      conversationState.pending = pending;
+      const saveState = deps.saveConversationState || (usingMocks ? null : saveConversationState);
+      if (saveState && conversationId) {
+        await saveState(conversationId, {
+          cart: conversationState.cart || [],
+          pending,
+          fulfillment: conversationState.fulfillment,
+        }, deps.db).catch(() => {});
+      }
+    }
+  }
   const shouldHandleOrder = !unresolvedMiss && !result.voiceFailed && !shouldHandleLoyalty && chosen.kind !== 'recommend' && (
     chosen.kind === 'help'
     || chosen.kind === 'greeting'
     || inboundCommand === 'repeat'
+    || addAllAskOf(inboundBody)
     || locationInbound
     || ((needsChannel || channelPending) && (chosen.kind === 'menu' || inboundCommand === 'menu'))
   );
@@ -606,6 +736,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
     const order = deps.handleOrderMessage || handleOrderMessage;
     const handled = await order({
       body: result.body,
+      originalBody: inboundBody,
       conversation: result.conversation,
       phone,
       config,
@@ -616,7 +747,12 @@ async function maybeAutoReply(result = {}, deps = {}) {
       const missing = result.interpretation && result.interpretation.partial
         ? `\n\nI could not find these on the menu: ${(result.interpretation.missing || []).join(', ')}.`
         : '';
-      chosen = { kind: handled.kind, text: capWhatsappText(`${prefix}${handled.text}${missing}`) };
+      const when = result.interpretation && result.interpretation.when
+        ? `\n\nWhatsApp orders are prepared as soon as possible. I cannot schedule ${result.interpretation.when}.`
+        : '';
+      chosen = { kind: handled.kind, text: capWhatsappText(`${prefix}${handled.text}${missing}${when}`) };
+    } else if (firstMessage && chosen.kind === 'menu') {
+      chosen = { kind: 'menu', text: capWhatsappText(`${greetingReply(config, profile)}\n\n${chosen.text}`) };
     } else if (firstMessage) {
       chosen = { kind: 'greeting', text: greetingReply(config, profile) };
     }
