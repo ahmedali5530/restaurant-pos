@@ -375,5 +375,10 @@
     "writeCancel": "Annuler",
     "userRequired": "Connectez-vous pour confirmer ce changement",
     "writeFailed": "Cette proposition n’a pas pu être appliquée"
+  },
+  "dashboard": {
+    "critical": "Critique",
+    "warning": "Attention",
+    "pending": "En attente"
   }
 }

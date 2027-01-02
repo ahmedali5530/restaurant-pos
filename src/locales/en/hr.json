@@ -600,7 +600,30 @@
     "headcount": "Active headcount",
     "avgHourlyCost": "Avg hourly cost",
     "laborTrend": "Labor trend",
-    "refreshSnapshot": "Refresh snapshot"
+    "refreshSnapshot": "Refresh snapshot",
+    "asOf": "As of {{time}}",
+    "workforceNow": "Workforce now",
+    "needsAttention": "Needs attention",
+    "needsAttentionHelp": "Late arrivals, no-shows, leave, approvals, and expiring documents.",
+    "noAttention": "Nothing needs attention right now.",
+    "coverage": "Coverage by department",
+    "coverageHelp": "Present versus scheduled. This is not a required headcount.",
+    "present": "Present",
+    "unassigned": "Unassigned",
+    "coverageStatus": {
+      "covered": "Covered",
+      "understaffed": "Understaffed",
+      "overstaffed": "Overstaffed"
+    },
+    "noLeaveToday": "No one is on leave today.",
+    "laborPerformance": "Labor performance",
+    "vsYesterday": "{{amount}} vs yesterday",
+    "noTrend": "No trend data",
+    "planning": "Planning",
+    "noOpenPayroll": "No open payroll period",
+    "staffNeedEstimate": "Staffing estimate",
+    "recommendedHeadcount": "Suggested {{count}} on duty",
+    "noStaffNeed": "Not enough history to estimate staffing."
   },
   "empty": {
     "noEmployees": "No employees found.",

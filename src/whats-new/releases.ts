@@ -8,6 +8,14 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2027-01-02',
+    title: 'Inventory and HR dashboards',
+    items: [
+      'The Inventory tab now shows stock value, shortages, latest consumption, and replenishment insights, plus remaining quantity in each store.',
+      'The HR dashboard groups attendance, exceptions, department coverage, labor cost, and upcoming shifts so managers can see what needs action.',
+    ],
+  },
+  {
+    date: '2027-01-02',
     title: 'License date format',
     items: [
       'The product license settings card, activation screen, and grace banner show expiry and refresh times in the restaurant date and time format.',

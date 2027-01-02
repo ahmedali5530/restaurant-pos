@@ -600,7 +600,30 @@
     "headcount": "Effectif actif",
     "avgHourlyCost": "Coût horaire moyen",
     "laborTrend": "Tendance de la main-d'œuvre",
-    "refreshSnapshot": "Actualiser l'instantané"
+    "refreshSnapshot": "Actualiser l'instantané",
+    "asOf": "Au {{time}}",
+    "workforceNow": "Effectif actuel",
+    "needsAttention": "À traiter",
+    "needsAttentionHelp": "Retards, absences, congés, validations et documents bientôt expirés.",
+    "noAttention": "Rien à traiter pour le moment.",
+    "coverage": "Couverture par service",
+    "coverageHelp": "Présents versus planifiés. Ce n'est pas un effectif requis.",
+    "present": "Présents",
+    "unassigned": "Non assigné",
+    "coverageStatus": {
+      "covered": "Couvert",
+      "understaffed": "Sous-effectif",
+      "overstaffed": "Sureffectif"
+    },
+    "noLeaveToday": "Personne n'est en congé aujourd'hui.",
+    "laborPerformance": "Performance de la main-d'œuvre",
+    "vsYesterday": "{{amount}} par rapport à hier",
+    "noTrend": "Aucune donnée de tendance",
+    "planning": "Planification",
+    "noOpenPayroll": "Aucune période de paie ouverte",
+    "staffNeedEstimate": "Estimation d'effectif",
+    "recommendedHeadcount": "{{count}} personnes suggérées",
+    "noStaffNeed": "Historique insuffisant pour estimer l'effectif."
   },
   "empty": {
     "noEmployees": "Aucun employé trouvé.",

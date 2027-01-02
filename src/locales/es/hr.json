@@ -600,7 +600,30 @@
     "headcount": "Plantilla activa",
     "avgHourlyCost": "Costo horario promedio",
     "laborTrend": "Tendencia de mano de obra",
-    "refreshSnapshot": "Actualizar instantánea"
+    "refreshSnapshot": "Actualizar instantánea",
+    "asOf": "A {{time}}",
+    "workforceNow": "Plantilla ahora",
+    "needsAttention": "Requiere atención",
+    "needsAttentionHelp": "Retrasos, ausencias, permisos, aprobaciones y documentos por vencer.",
+    "noAttention": "Nada requiere atención ahora.",
+    "coverage": "Cobertura por departamento",
+    "coverageHelp": "Presentes frente a programados. No es una plantilla requerida.",
+    "present": "Presentes",
+    "unassigned": "Sin asignar",
+    "coverageStatus": {
+      "covered": "Cubierto",
+      "understaffed": "Falta personal",
+      "overstaffed": "Sobra personal"
+    },
+    "noLeaveToday": "Nadie está de permiso hoy.",
+    "laborPerformance": "Rendimiento laboral",
+    "vsYesterday": "{{amount}} vs ayer",
+    "noTrend": "Sin datos de tendencia",
+    "planning": "Planificación",
+    "noOpenPayroll": "No hay periodo de nómina abierto",
+    "staffNeedEstimate": "Estimación de personal",
+    "recommendedHeadcount": "Sugerido {{count}} en servicio",
+    "noStaffNeed": "No hay historial suficiente para estimar."
   },
   "empty": {
     "noEmployees": "No se encontraron empleados.",

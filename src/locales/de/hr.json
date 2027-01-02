@@ -600,7 +600,30 @@
     "headcount": "Aktiver Personalbestand",
     "avgHourlyCost": "Durchschn. Stundenkosten",
     "laborTrend": "Personaltrend",
-    "refreshSnapshot": "Momentaufnahme aktualisieren"
+    "refreshSnapshot": "Momentaufnahme aktualisieren",
+    "asOf": "Stand {{time}}",
+    "workforceNow": "Personal jetzt",
+    "needsAttention": "Handlungsbedarf",
+    "needsAttentionHelp": "Verspätungen, Fehlzeiten, Urlaub, Freigaben und ablaufende Dokumente.",
+    "noAttention": "Derzeit kein Handlungsbedarf.",
+    "coverage": "Besetzung nach Abteilung",
+    "coverageHelp": "Anwesend gegenüber geplant. Das ist keine Sollstärke.",
+    "present": "Anwesend",
+    "unassigned": "Nicht zugeordnet",
+    "coverageStatus": {
+      "covered": "Besetzt",
+      "understaffed": "Unterbesetzt",
+      "overstaffed": "Überbesetzt"
+    },
+    "noLeaveToday": "Heute ist niemand im Urlaub.",
+    "laborPerformance": "Personalleistung",
+    "vsYesterday": "{{amount}} gegenüber gestern",
+    "noTrend": "Keine Trenddaten",
+    "planning": "Planung",
+    "noOpenPayroll": "Keine offene Abrechnungsperiode",
+    "staffNeedEstimate": "Personalschätzung",
+    "recommendedHeadcount": "Vorschlag: {{count}} im Dienst",
+    "noStaffNeed": "Zu wenig Historie für eine Schätzung."
   },
   "empty": {
     "noEmployees": "Keine Mitarbeiter gefunden.",

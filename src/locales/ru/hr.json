@@ -600,7 +600,30 @@
     "headcount": "Активная численность",
     "avgHourlyCost": "Средняя почасовая стоимость",
     "laborTrend": "Тренд персонала",
-    "refreshSnapshot": "Обновить снимок"
+    "refreshSnapshot": "Обновить снимок",
+    "asOf": "На {{time}}",
+    "workforceNow": "Персонал сейчас",
+    "needsAttention": "Требует внимания",
+    "needsAttentionHelp": "Опоздания, неявки, отпуска, согласования и истекающие документы.",
+    "noAttention": "Сейчас ничего не требует внимания.",
+    "coverage": "Покрытие по отделам",
+    "coverageHelp": "Присутствующие против графика. Это не требуемая численность.",
+    "present": "На месте",
+    "unassigned": "Без отдела",
+    "coverageStatus": {
+      "covered": "Покрыто",
+      "understaffed": "Нехватка",
+      "overstaffed": "Избыток"
+    },
+    "noLeaveToday": "Сегодня никто не в отпуске.",
+    "laborPerformance": "Показатели труда",
+    "vsYesterday": "{{amount}} к вчерашнему дню",
+    "noTrend": "Нет данных тренда",
+    "planning": "Планирование",
+    "noOpenPayroll": "Нет открытого расчётного периода",
+    "staffNeedEstimate": "Оценка численности",
+    "recommendedHeadcount": "Рекомендуется {{count}} на смене",
+    "noStaffNeed": "Недостаточно истории для оценки."
   },
   "empty": {
     "noEmployees": "Сотрудники не найдены.",

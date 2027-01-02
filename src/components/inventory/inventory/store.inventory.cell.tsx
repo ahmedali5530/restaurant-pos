@@ -18,10 +18,66 @@ import {
   ledgerReferenceToDocType,
 } from "@/components/inventory/common/document.view.host.tsx";
 
-export const StoreInventoryCell = ({locationId, item}: {locationId: string; item?: InventoryItem}) => {
+export const StoreInventoryCell = ({
+  locationId,
+  item,
+  quantity,
+}: {
+  locationId: string;
+  item?: InventoryItem;
+  quantity?: number;
+}) => {
+  const [modal, setModal] = useState(false);
+  const netQuantity = quantity ?? 0;
+  const unitCost = resolveCatalogUnitCost(item);
+  const stockValue = lineAmount(unitCost, netQuantity);
+  const reorderLevel = item ? getReorderLevelForStore(item, locationId) : 0;
+  const belowReorder = item ? isBelowReorderLevel(item, locationId, netQuantity) : false;
+
+  return (
+    <>
+      <span
+        onClick={() => setModal(true)}
+        className={`underline cursor-pointer inline-flex flex-col leading-tight ${belowReorder ? "text-danger-600 font-medium" : ""}`}
+      >
+        <span>
+          {netQuantity > 0 ? formatInventoryNumber(netQuantity) : "-"} {item?.uom}
+          {reorderLevel > 0 && (
+            <span className="text-muted font-normal">
+              {" "}
+              / {formatInventoryNumber(reorderLevel)}
+            </span>
+          )}
+        </span>
+        {netQuantity > 0 && (
+          <span className="text-xs text-muted font-normal no-underline">
+            {withInventoryCurrency(stockValue)}
+          </span>
+        )}
+      </span>
+
+      {modal && (
+        <StoreInventoryModal
+          item={item}
+          locationId={locationId}
+          onClose={() => setModal(false)}
+        />
+      )}
+    </>
+  );
+};
+
+const StoreInventoryModal = ({
+  locationId,
+  item,
+  onClose,
+}: {
+  locationId: string;
+  item?: InventoryItem;
+  onClose: () => void;
+}) => {
   const {t} = useTranslation("inventory");
   const {netQuantity, loading, records} = useStoreInventory(item?.id, locationId);
-  const [modal, setModal] = useState(false);
   const [display, setDisplay] = useState<"unified" | "split">("unified");
   const [docView, setDocView] = useState<{docType: string; docId: string} | null>(null);
 
@@ -228,13 +284,6 @@ export const StoreInventoryCell = ({locationId, item}: {locationId: string; item
     [records, t]
   );
 
-  if (loading) {
-    return <span className="text-gray-400">...</span>;
-  }
-
-  const reorderLevel = item ? getReorderLevelForStore(item, locationId) : 0;
-  const belowReorder = item ? isBelowReorderLevel(item, locationId, netQuantity) : false;
-
   let total = 0;
 
   const openDocument = (row: {
@@ -248,31 +297,13 @@ export const StoreInventoryCell = ({locationId, item}: {locationId: string; item
 
   return (
     <>
-      <span
-        onClick={() => setModal(true)}
-        className={`underline cursor-pointer inline-flex flex-col leading-tight ${belowReorder ? "text-danger-600 font-medium" : ""}`}
-      >
-        <span>
-          {netQuantity > 0 ? formatInventoryNumber(netQuantity) : "-"} {item?.uom}
-          {reorderLevel > 0 && (
-            <span className="text-muted font-normal">
-              {" "}
-              / {formatInventoryNumber(reorderLevel)}
-            </span>
-          )}
-        </span>
-        {netQuantity > 0 && (
-          <span className="text-xs text-muted font-normal no-underline">
-            {withInventoryCurrency(stockValue)}
-          </span>
-        )}
-      </span>
-
-      {modal && (
         <Modal
           open={true}
-          onClose={() => setModal(false)}
-          title={`Inventory details of ${item?.name}-${item?.code}`}
+          onClose={onClose}
+          title={t("dashboard.detailsTitle", {
+            name: item?.name ?? "",
+            code: item?.code ?? "",
+          })}
           size="full"
         >
           <div className="input-group">
@@ -281,19 +312,19 @@ export const StoreInventoryCell = ({locationId, item}: {locationId: string; item
               filled={display === "unified"}
               onClick={() => setDisplay("unified")}
             >
-              Unified
+              {t("dashboard.unified")}
             </Button>
             <Button
               variant="primary"
               filled={display === "split"}
               onClick={() => setDisplay("split")}
             >
-              Split
+              {t("dashboard.split")}
             </Button>
           </div>
 
           <div className="text-center text-2xl p-5 bg-surface my-5 rounded-xl text-foreground">
-            Current Quantity: {formatInventoryNumber(netQuantity)}
+            {loading ? t("dashboard.loadingHistory") : `${t("dashboard.currentQuantity")}: ${formatInventoryNumber(netQuantity)}`}
             {item?.uom}
             <div className="text-base text-muted mt-1">
               {t("columns.stockValue")}: {withInventoryCurrency(stockValue)}
@@ -445,7 +476,6 @@ export const StoreInventoryCell = ({locationId, item}: {locationId: string; item
             </div>
           )}
         </Modal>
-      )}
 
       <InventoryDocumentViewHost
         open={!!docView}

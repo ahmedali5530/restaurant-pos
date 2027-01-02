@@ -600,7 +600,30 @@
     "headcount": "العدد النشط",
     "avgHourlyCost": "متوسط التكلفة بالساعة",
     "laborTrend": "اتجاه العمالة",
-    "refreshSnapshot": "تحديث اللقطة"
+    "refreshSnapshot": "تحديث اللقطة",
+    "asOf": "حتى {{time}}",
+    "workforceNow": "القوى العاملة الآن",
+    "needsAttention": "يحتاج انتباهاً",
+    "needsAttentionHelp": "التأخير والغياب والإجازات والموافقات والمستندات المنتهية.",
+    "noAttention": "لا يوجد ما يحتاج انتباهاً الآن.",
+    "coverage": "التغطية حسب القسم",
+    "coverageHelp": "الحاضرون مقابل المجدولين. هذا ليس عدداً مطلوباً.",
+    "present": "حاضر",
+    "unassigned": "غير معيّن",
+    "coverageStatus": {
+      "covered": "مغطى",
+      "understaffed": "نقص",
+      "overstaffed": "زيادة"
+    },
+    "noLeaveToday": "لا أحد في إجازة اليوم.",
+    "laborPerformance": "أداء العمالة",
+    "vsYesterday": "{{amount}} مقارنة بالأمس",
+    "noTrend": "لا توجد بيانات اتجاه",
+    "planning": "التخطيط",
+    "noOpenPayroll": "لا توجد فترة رواتب مفتوحة",
+    "staffNeedEstimate": "تقدير التوظيف",
+    "recommendedHeadcount": "المقترح {{count}} في الخدمة",
+    "noStaffNeed": "لا يوجد سجل كافٍ لتقدير التوظيف."
   },
   "empty": {
     "noEmployees": "لم يتم العثور على موظفين.",

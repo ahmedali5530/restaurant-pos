@@ -375,5 +375,10 @@
     "writeCancel": "إلغاء",
     "userRequired": "سجّل الدخول لتأكيد هذا التغيير",
     "writeFailed": "تعذر تطبيق هذا الاقتراح"
+  },
+  "dashboard": {
+    "critical": "حرج",
+    "warning": "انتباه",
+    "pending": "قيد الانتظار"
   }
 }

@@ -600,7 +600,30 @@
     "headcount": "Organico attivo",
     "avgHourlyCost": "Costo orario medio",
     "laborTrend": "Trend manodopera",
-    "refreshSnapshot": "Aggiorna istantanea"
+    "refreshSnapshot": "Aggiorna istantanea",
+    "asOf": "Alle {{time}}",
+    "workforceNow": "Personale ora",
+    "needsAttention": "Da gestire",
+    "needsAttentionHelp": "Ritardi, assenze, ferie, approvazioni e documenti in scadenza.",
+    "noAttention": "Niente da gestire al momento.",
+    "coverage": "Copertura per reparto",
+    "coverageHelp": "Presenti rispetto ai turni. Non è un organico richiesto.",
+    "present": "Presenti",
+    "unassigned": "Non assegnato",
+    "coverageStatus": {
+      "covered": "Coperto",
+      "understaffed": "Sotto organico",
+      "overstaffed": "Sovra organico"
+    },
+    "noLeaveToday": "Nessuno è in ferie oggi.",
+    "laborPerformance": "Prestazioni del lavoro",
+    "vsYesterday": "{{amount}} rispetto a ieri",
+    "noTrend": "Nessun dato di tendenza",
+    "planning": "Pianificazione",
+    "noOpenPayroll": "Nessun periodo paghe aperto",
+    "staffNeedEstimate": "Stima del personale",
+    "recommendedHeadcount": "Consigliati {{count}} in servizio",
+    "noStaffNeed": "Storico insufficiente per una stima."
   },
   "empty": {
     "noEmployees": "Nessun dipendente trovato.",

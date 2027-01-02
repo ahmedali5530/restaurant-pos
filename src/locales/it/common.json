@@ -375,5 +375,10 @@
     "writeCancel": "Annulla",
     "userRequired": "Accedi per confermare questa modifica",
     "writeFailed": "Impossibile applicare questa proposta"
+  },
+  "dashboard": {
+    "critical": "Critico",
+    "warning": "Attenzione",
+    "pending": "In sospeso"
   }
 }

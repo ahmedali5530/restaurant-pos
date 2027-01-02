@@ -375,5 +375,10 @@
     "writeCancel": "İptal",
     "userRequired": "Bu değişikliği onaylamak için oturum açın",
     "writeFailed": "Bu öneri uygulanamadı"
+  },
+  "dashboard": {
+    "critical": "Kritik",
+    "warning": "Dikkat",
+    "pending": "Beklemede"
   }
 }

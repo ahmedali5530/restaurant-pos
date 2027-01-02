@@ -375,5 +375,10 @@
     "writeCancel": "Annuleren",
     "userRequired": "Meld u aan om deze wijziging te bevestigen",
     "writeFailed": "Dit voorstel kon niet worden toegepast"
+  },
+  "dashboard": {
+    "critical": "Kritiek",
+    "warning": "Let op",
+    "pending": "In behandeling"
   }
 }

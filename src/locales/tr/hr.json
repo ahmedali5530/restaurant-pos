@@ -600,7 +600,30 @@
     "headcount": "Aktif çalışan sayısı",
     "avgHourlyCost": "Ort. saatlik maliyet",
     "laborTrend": "İşgücü trendi",
-    "refreshSnapshot": "Anlık görüntüyü yenile"
+    "refreshSnapshot": "Anlık görüntüyü yenile",
+    "asOf": "{{time}} itibarıyla",
+    "workforceNow": "Şu anki kadro",
+    "needsAttention": "İlgi gerekiyor",
+    "needsAttentionHelp": "Geç kalanlar, gelmeyenler, izinler, onaylar ve süresi dolan belgeler.",
+    "noAttention": "Şu anda ilgilenilmesi gereken bir şey yok.",
+    "coverage": "Departmana göre kapsama",
+    "coverageHelp": "Gelenler ve planlananlar. Bu gerekli kadro değildir.",
+    "present": "Mevcut",
+    "unassigned": "Atanmamış",
+    "coverageStatus": {
+      "covered": "Karşılandı",
+      "understaffed": "Eksik",
+      "overstaffed": "Fazla"
+    },
+    "noLeaveToday": "Bugün izinde kimse yok.",
+    "laborPerformance": "İşgücü performansı",
+    "vsYesterday": "Düne göre {{amount}}",
+    "noTrend": "Trend verisi yok",
+    "planning": "Planlama",
+    "noOpenPayroll": "Açık bordro dönemi yok",
+    "staffNeedEstimate": "Kadro tahmini",
+    "recommendedHeadcount": "Önerilen {{count}} kişi",
+    "noStaffNeed": "Tahmin için yeterli geçmiş yok."
   },
   "empty": {
     "noEmployees": "Çalışan bulunamadı.",

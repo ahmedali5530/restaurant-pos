@@ -375,5 +375,10 @@
     "writeCancel": "Abbrechen",
     "userRequired": "Melden Sie sich an, um diese Änderung zu bestätigen",
     "writeFailed": "Dieser Vorschlag konnte nicht angewendet werden"
+  },
+  "dashboard": {
+    "critical": "Kritisch",
+    "warning": "Hinweis",
+    "pending": "Ausstehend"
   }
 }

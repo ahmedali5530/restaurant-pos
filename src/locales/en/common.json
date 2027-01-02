@@ -375,5 +375,10 @@
     "writeCancel": "Cancel",
     "userRequired": "Sign in to confirm this change",
     "writeFailed": "This proposal could not be applied"
+  },
+  "dashboard": {
+    "critical": "Critical",
+    "warning": "Attention",
+    "pending": "Pending"
   }
 }

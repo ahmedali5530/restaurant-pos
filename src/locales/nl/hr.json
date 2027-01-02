@@ -600,7 +600,30 @@
     "headcount": "Actief personeelsbestand",
     "avgHourlyCost": "Gem. uurkosten",
     "laborTrend": "Arbeidstrend",
-    "refreshSnapshot": "Momentopname vernieuwen"
+    "refreshSnapshot": "Momentopname vernieuwen",
+    "asOf": "Stand {{time}}",
+    "workforceNow": "Personeel nu",
+    "needsAttention": "Actie nodig",
+    "needsAttentionHelp": "Te laat, afwezig, verlof, goedkeuringen en verlopende documenten.",
+    "noAttention": "Nu niets dat actie nodig heeft.",
+    "coverage": "Bezetting per afdeling",
+    "coverageHelp": "Aanwezig versus gepland. Dit is geen vereiste bezetting.",
+    "present": "Aanwezig",
+    "unassigned": "Niet toegewezen",
+    "coverageStatus": {
+      "covered": "Gedekt",
+      "understaffed": "Onderbezet",
+      "overstaffed": "Overbezet"
+    },
+    "noLeaveToday": "Niemand is vandaag met verlof.",
+    "laborPerformance": "Arbeidsprestatie",
+    "vsYesterday": "{{amount}} t.o.v. gisteren",
+    "noTrend": "Geen trendgegevens",
+    "planning": "Planning",
+    "noOpenPayroll": "Geen open loonperiode",
+    "staffNeedEstimate": "Personeelsschatting",
+    "recommendedHeadcount": "Voorstel: {{count}} aanwezig",
+    "noStaffNeed": "Onvoldoende historie voor een schatting."
   },
   "empty": {
     "noEmployees": "Geen medewerkers gevonden.",
