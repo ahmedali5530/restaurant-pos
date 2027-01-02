@@ -201,7 +201,7 @@ services:
       - SURREAL_USER=${SURREAL_USER:?Set SURREAL_USER in .env}
       - SURREAL_PASS=${SURREAL_PASS:?Set SURREAL_PASS in .env}
       - ASR_URL=http://asr:3145
-      - TINYASR_LANG=${TINYASR_LANG:-en}
+      - TINYASR_LANG=${TINYASR_LANG:-auto}
       - VITE_GOOGLE_MAPS_API_KEY=${VITE_GOOGLE_MAPS_API_KEY:-}
     command: sh -c "npm install && node server.js"
     ports:
@@ -223,7 +223,10 @@ services:
       - ASR_HOST=0.0.0.0
       - TINYASR_MODELS=/models
       - TINYASR_CLI=/app/posr-asr
-      - TINYASR_LANG=${TINYASR_LANG:-en}
+      - TINYASR_LANG=${TINYASR_LANG:-auto}
+      - PIPER_BIN=/usr/local/bin/piper
+      - PIPER_VOICES=/voices
+      - PIPER_GENDER=${PIPER_GENDER:-male}
     ports:
       - "3145:3145"
     restart: unless-stopped

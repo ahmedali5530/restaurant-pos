@@ -11,12 +11,29 @@ process.env.SURREAL_PASS = process.env.SURREAL_PASS || 'test-pass';
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { decodeAudioBase64, prepareInboundVoice, languageFromLocale } = require('./whatsapp.voice');
+const { decodeAudioBase64, prepareInboundVoice, languageFromLocale, transcribeLanguage, preferUrduTranscript } = require('./whatsapp.voice');
 const { receiveInboundText } = require('./whatsapp.inbound.receive');
 
 test('maps restaurant locales onto TinyASR language codes', () => {
   assert.equal(languageFromLocale('pt-br'), 'pt');
   assert.equal(languageFromLocale('EN'), 'en');
+  assert.equal(languageFromLocale('ur-PK'), 'ur');
+});
+
+test('prefers an Urdu transcript when auto-detect returned English or empty text', () => {
+  assert.equal(preferUrduTranscript('', 'ہیلو۔'), 'ہیلو۔');
+  assert.equal(preferUrduTranscript('Menu decade.', 'مینو دے دیں۔'), 'مینو دے دیں۔');
+  assert.equal(preferUrduTranscript('Hello!', 'Hello.'), 'Hello!');
+  assert.equal(preferUrduTranscript('مینو دے دی۔', 'مینو دے دیں۔'), 'مینو دے دی۔');
+});
+
+test('auto-detects WhatsApp voice language unless TinyASR is pinned', () => {
+  const previous = process.env.TINYASR_LANG;
+  process.env.TINYASR_LANG = 'en';
+  assert.equal(transcribeLanguage(), 'auto');
+  process.env.TINYASR_LANG = 'ur';
+  assert.equal(transcribeLanguage(), 'ur');
+  process.env.TINYASR_LANG = previous;
 });
 
 test('decodes a small base64 voice payload', () => {

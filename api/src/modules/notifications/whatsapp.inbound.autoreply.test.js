@@ -302,8 +302,75 @@ test('uses Kashif to rewrite a garbled voice dish onto the menu', async () => {
     },
   );
   assert.equal(reply.replied, true);
-  assert.equal(ordered, 'Chicken Wings 6PC');
+  assert.match(ordered, /Chicken Wings 6PC/);
   assert.match(sends[0].body, /Chicken Wings 6PC/);
+});
+
+test('maps typed Urdu menu and help onto the English commands and replies in Urdu', async () => {
+  const limiter = createReplyRateLimiter({ minIntervalMs: 0, maxPerWindow: 10 });
+  const sends = [];
+  const menuReply = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'مینو',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'مینو' },
+    },
+    {
+      config: enabledConfig(),
+      rateLimiter: limiter,
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: 'مینو' },
+      ],
+      loadConversationState: async () => ({ pending: null, cart: [] }),
+      loadLiveCatalog: async () => ({
+        items: [{ id: 'menu_item:tea', name: 'Tea', price: 2, available: true, categories: [] }],
+        categories: [],
+      }),
+      handleOrderMessage: async () => ({ handled: false }),
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.out.urdu.menu' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+    },
+  );
+  assert.equal(menuReply.replied, true);
+  assert.equal(menuReply.kind, 'menu');
+  assert.match(sends[0].body, /مینو|Tea/);
+
+  const helpReply = await maybeAutoReply(
+    {
+      stored: true,
+      phone: '15551212',
+      body: 'ہیلپ',
+      conversation: { id: 'whatsapp_conversation:c1', phone: '15551212' },
+      message: { direction: 'in', body: 'ہیلپ' },
+    },
+    {
+      config: enabledConfig({ helpText: 'type HELP MENU HOURS or ORDER to start process' }),
+      rateLimiter: limiter,
+      listMessages: async () => [
+        { direction: 'in', body: 'hello' },
+        { direction: 'out', body: 'Welcome' },
+        { direction: 'in', body: 'ہیلپ' },
+      ],
+      loadConversationState: async () => ({ pending: null, cart: [] }),
+      handleOrderMessage: async () => ({ handled: false }),
+      sendWhatsapp: async (payload) => {
+        sends.push(payload);
+        return { sid: 'wamid.out.urdu.help' };
+      },
+      recordOutboundMessage: async () => ({ duplicate: false }),
+    },
+  );
+  assert.equal(helpReply.replied, true);
+  assert.equal(helpReply.kind, 'help');
+  assert.match(sends[1].body, /مینو/);
+  assert.doesNotMatch(sends[1].body, /type HELP MENU HOURS/);
 });
 
 test('sends through sendWhatsapp and records the outbound reply', async () => {

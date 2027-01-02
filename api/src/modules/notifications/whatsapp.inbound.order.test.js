@@ -173,6 +173,23 @@ test('does not treat a greeting plus a pizza request as a hello only', async () 
   assert.match(reply.text, /Chicken Fajita|Which dish/);
 });
 
+test('understands Urdu hello and delivery requests', async () => {
+  const state = { cart: [], pending: null };
+  const hello = await handleOrderMessage(
+    { body: 'ہیلو', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(hello.kind, 'greeting');
+  assert.equal(state.pending.kind, 'choose_channel');
+
+  const delivery = await handleOrderMessage(
+    { body: 'کیا حال چال ہے بھائی ۔ ڈیلیوری ہو جائے گی؟', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true }),
+  );
+  assert.equal(delivery.handled, true);
+  assert.equal(state.fulfillment.orderType, 'delivery');
+});
+
 test('asks Delivery or Takeaway after the greeting and keeps that choice at confirm', async () => {
   const state = { cart: [], pending: null };
   const hello = await handleOrderMessage(
@@ -572,6 +589,107 @@ test('accepts a maps link inside the delivery area and stores the drop', async (
   assert.equal(placed.address, 'Gulberg, Lahore');
   assert.equal(customer.lat, 31.52);
   assert.equal(customer.lng, 74.35);
+});
+
+test('asks which pizza instead of adding Margherita for a generic large pizza', async () => {
+  const state = { cart: [], pending: null, fulfillment: { orderType: 'takeaway' } };
+  const pizzas = [
+    { id: 'menu_item:margherita', name: 'Margherita Cheese', price: 1899, available: true, categories: [{ name: 'Pizza' }], groups: [] },
+    { id: 'menu_item:fajita-pizza', name: 'Chicken Fajita', price: 1799, available: true, categories: [{ name: 'Pizza' }], groups: [] },
+    { id: 'menu_item:supreme', name: 'Supreme Pizza', price: 1999, available: true, categories: [{ name: 'Pizza' }], groups: [] },
+  ];
+  const reply = await handleOrderMessage(
+    { body: '1 pizza large', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { deps: { loadOrderCatalog: async () => pizzas } }),
+  );
+  assert.equal(reply.kind, 'choose_item');
+  assert.match(reply.text, /Margherita Cheese/);
+  assert.match(reply.text, /Chicken Fajita/);
+  assert.match(reply.text, /Supreme Pizza/);
+  assert.equal(state.cart.length, 0);
+});
+
+test('asks for the payment type and adds that payment tax to the total', async () => {
+  const state = {
+    cart: [{
+      itemId: 'menu_item:soup',
+      name: 'Soup',
+      quantity: 1,
+      unitPrice: 400,
+      sizeName: '',
+      modifiers: [],
+      taxMode: 'exclusive',
+    }],
+    pending: null,
+  };
+  const checkout = {
+    enableDelivery: true,
+    deliveryCharges: 99,
+    minimumOrder: 0,
+    deliveryTime: 45,
+    timing: [],
+    paymentTypes: [
+      { id: 'payment_type:cash', name: 'Cash', type: 'Cash', tax: { id: 'tax:gst', name: 'GST', rate: 16 } },
+      { id: 'payment_type:card', name: 'Card', type: 'Card', tax: { id: 'tax:card', name: 'GST', rate: 8 } },
+    ],
+    taxByItem: null,
+  };
+  await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { deps: { loadCheckoutContext: async () => checkout } }),
+  );
+  const ask = await handleOrderMessage(
+    { body: 'CONFIRM', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { deps: { loadCheckoutContext: async () => checkout } }),
+  );
+  assert.match(ask.text, /How will you pay/);
+  assert.match(ask.text, /Cash/);
+  let placed = null;
+  const done = await handleOrderMessage(
+    { body: 'Cash', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, {
+      deps: { loadCheckoutContext: async () => checkout },
+      placeWhatsappOrder: async (payload) => {
+        placed = payload;
+        return { invoiceNumber: 91, order: { id: 'order:91' } };
+      },
+    }),
+  );
+  assert.equal(done.kind, 'confirm');
+  assert.match(done.text, /GST 16%/);
+  assert.match(done.text, /Total — 464/);
+  assert.equal(placed.paymentTax.rate, 16);
+});
+
+test('checks delivery availability on the first reply and before more items', async () => {
+  const closed = {
+    enableDelivery: false,
+    deliveryCharges: 99,
+    minimumOrder: 0,
+    deliveryTime: 45,
+    timing: [],
+    paymentTypes: [],
+    taxByItem: null,
+  };
+  const fresh = { cart: [], pending: null };
+  const hello = await handleOrderMessage(
+    { body: 'hello', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(fresh, { keepChannel: true, deps: { loadCheckoutContext: async () => closed } }),
+  );
+  assert.match(hello.text, /Delivery is turned off/);
+  assert.match(hello.text, /Takeaway/);
+
+  const state = {
+    cart: [{ itemId: 'menu_item:soup', name: 'Soup', quantity: 1, unitPrice: 400, sizeName: '', modifiers: [] }],
+    pending: null,
+    fulfillment: { orderType: 'delivery', address: 'Kamran Baradari Road' },
+  };
+  const blocked = await handleOrderMessage(
+    { body: 'Soup', conversation: { id: 'whatsapp_conversation:c1' }, phone: '15551212' },
+    deps(state, { keepChannel: true, deps: { loadCheckoutContext: async () => closed } }),
+  );
+  assert.match(blocked.text, /Delivery is turned off/);
+  assert.equal(state.cart.length, 1);
 });
 
 test('builds kitchen stages from a dish workflow', () => {

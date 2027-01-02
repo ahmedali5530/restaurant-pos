@@ -52,6 +52,21 @@ test('flattens a fetched delivery menu and applies menu prices', () => {
   assert.equal(items[0].price, 12);
   assert.equal(items[0].description, 'Tomato broth');
   assert.deepEqual(items[0].allergens, ['dairy']);
+  assert.equal(items[0].allergensTagged, true);
+});
+
+test('marks delivery dishes without an allergen list as untagged', () => {
+  const items = flattenDeliveryMenu([{
+    key: 'delivery_menu',
+    values: {
+      items: [{
+        menu_item: { id: 'menu_item:tea', name: 'Tea', price: 4, available: true },
+      }],
+    },
+  }]);
+  assert.equal(items.length, 1);
+  assert.deepEqual(items[0].allergens, []);
+  assert.equal(items[0].allergensTagged, false);
 });
 
 test('returns an empty list when the delivery menu is unset', () => {

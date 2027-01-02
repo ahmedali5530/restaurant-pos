@@ -1,4 +1,5 @@
 models/
+voices/
 posr-asr
 node_modules/
 bun.lock

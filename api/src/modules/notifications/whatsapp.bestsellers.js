@@ -18,6 +18,7 @@ function recommendIntentOf(body) {
     .replace(/[.!?]+$/g, '')
     .replace(/\s+/g, ' ');
   if (!text) return false;
+  if (/\b(gluten|dairy|spicy|savory|savoury|without|less spicy|mild)\b/.test(text)) return false;
   if ([
     'best sellers',
     'bestsellers',

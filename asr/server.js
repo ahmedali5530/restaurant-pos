@@ -2,7 +2,7 @@
 
 /**
  * TinyASR sidecar: ffmpeg converts WhatsApp audio to 16 kHz mono PCM,
- * then the Rust/C TinyASR CLI transcribes it. Optional espeak-ng/Piper TTS.
+ * then the Rust/C TinyASR CLI transcribes it. Piper speaks English and Urdu.
  */
 
 const { spawn } = require('child_process');
@@ -10,11 +10,21 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const express = require('express');
+const {
+  detectLanguage,
+  listAvailableVoices,
+  normalizeGender,
+  normalizeLanguage,
+  resolveVoiceModel,
+  splitLanguageRuns,
+  voiceIdFor,
+} = require('./tts');
 
 const PORT = Number(process.env.ASR_PORT || 3145);
 const HOST = process.env.ASR_HOST || '0.0.0.0';
 const MODELS = process.env.TINYASR_MODELS || path.resolve(__dirname, 'models');
 const CLI = process.env.TINYASR_CLI || path.resolve(__dirname, 'posr-asr');
+const VOICES = process.env.PIPER_VOICES || path.resolve(__dirname, 'voices');
 const MAX_SECONDS = 90;
 const MAX_BYTES = 1_200_000;
 
@@ -49,12 +59,18 @@ function which(bin) {
   return '';
 }
 
-function ttsEngine() {
+function piperBin() {
   const piper = String(process.env.PIPER_BIN || '').trim() || which('piper');
-  if (piper && fs.existsSync(piper)) return { kind: 'piper', bin: piper };
-  const espeak = which('espeak-ng') || which('espeak');
-  if (espeak) return { kind: 'espeak', bin: espeak };
-  return null;
+  if (piper && fs.existsSync(piper)) return piper;
+  return '';
+}
+
+function ttsEngine() {
+  const bin = piperBin();
+  if (!bin) return null;
+  const voices = listAvailableVoices(VOICES);
+  if (!voices.length) return null;
+  return { kind: 'piper', bin, voices };
 }
 
 async function toPcm(buffer) {
@@ -78,14 +94,50 @@ async function toPcm(buffer) {
   }
 }
 
+async function speakPiper(engine, text, modelPath, wavPath) {
+  const attempts = [
+    ['--model', modelPath, '--output_file', wavPath],
+    ['-m', modelPath, '-f', wavPath],
+  ];
+  let lastError = null;
+  for (const args of attempts) {
+    try {
+      await run(engine.bin, args, { input: Buffer.from(text, 'utf8') });
+      if (fs.existsSync(wavPath) && fs.statSync(wavPath).size > 44) return;
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw lastError || new Error('Piper produced no audio');
+}
+
+async function concatWavs(files, wavPath) {
+  if (files.length === 1) {
+    fs.copyFileSync(files[0], wavPath);
+    return;
+  }
+  const list = `${wavPath}.txt`;
+  fs.writeFileSync(list, files.map((file) => `file '${file.replace(/'/g, "'\\''")}'`).join('\n'));
+  await run('ffmpeg', [
+    '-hide_banner', '-loglevel', 'error',
+    '-f', 'concat', '-safe', '0',
+    '-i', list,
+    '-c', 'copy',
+    wavPath,
+  ]);
+}
+
 app.get('/health', (_req, res) => {
   const cliOk = fs.existsSync(CLI);
   const modelsOk = fs.existsSync(path.join(MODELS, 'silero_vad.onnx'));
+  const engine = ttsEngine();
   res.json({
     ok: cliOk && modelsOk,
     service: 'posr-asr',
     asr: cliOk && modelsOk,
-    tts: Boolean(ttsEngine()),
+    tts: Boolean(engine),
+    ttsEngine: engine ? engine.kind : null,
+    voices: engine ? engine.voices : [],
   });
 });
 
@@ -113,24 +165,49 @@ app.post('/transcribe', async (req, res) => {
 
 app.post('/tts', async (req, res) => {
   const engine = ttsEngine();
-  if (!engine) return res.status(503).json({ ok: false, error: 'No local TTS engine' });
+  if (!engine) return res.status(503).json({ ok: false, error: 'No local Piper TTS engine' });
   const text = String(req.body && req.body.text || '').trim().slice(0, 800);
   if (!text) return res.status(400).json({ ok: false, error: 'Missing text' });
+  const gender = normalizeGender(req.body && req.body.gender || process.env.PIPER_GENDER);
+  const fallback = normalizeLanguage(req.body && req.body.language) || detectLanguage(text);
+  const requestedVoice = String(req.body && req.body.voice || '').trim();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posr-tts-'));
   const wav = path.join(dir, 'out.wav');
   const ogg = path.join(dir, 'out.ogg');
   try {
-    if (engine.kind === 'piper') {
-      await run(engine.bin, ['--output_file', wav], { input: Buffer.from(text, 'utf8') });
-    } else {
-      await run(engine.bin, ['-w', wav, text]);
+    const runs = requestedVoice
+      ? [{ language: fallback, text }]
+      : splitLanguageRuns(text, fallback);
+    const parts = [];
+    const used = [];
+    for (let i = 0; i < runs.length; i += 1) {
+      const runInfo = runs[i];
+      const voiceId = voiceIdFor({
+        language: runInfo.language,
+        gender,
+        voice: requestedVoice,
+      });
+      const model = resolveVoiceModel(VOICES, voiceId);
+      if (!model) throw new Error(`Piper voice ${voiceId} is not installed`);
+      const part = path.join(dir, `part-${i}.wav`);
+      await speakPiper(engine, runInfo.text, model.model, part);
+      parts.push(part);
+      used.push(model.id);
     }
+    await concatWavs(parts, wav);
     await run('ffmpeg', [
       '-hide_banner', '-loglevel', 'error',
       '-i', wav, '-c:a', 'libopus', '-b:a', '24k', ogg,
     ]);
     const audioBase64 = fs.readFileSync(ogg).toString('base64');
-    return res.json({ ok: true, audioBase64, mimeType: 'audio/ogg; codecs=opus' });
+    return res.json({
+      ok: true,
+      audioBase64,
+      mimeType: 'audio/ogg; codecs=opus',
+      language: fallback,
+      gender,
+      voices: used,
+    });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message });
   } finally {

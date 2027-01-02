@@ -25,6 +25,8 @@ test('matches recommend and best-seller phrases', () => {
   assert.equal(recommendIntentOf('what is popular'), true);
   assert.equal(recommendIntentOf('MENU'), false);
   assert.equal(recommendIntentOf('chicken fajita'), false);
+  assert.equal(recommendIntentOf('What do you recommend for a spicy meal and no gluten please'), false);
+  assert.equal(recommendIntentOf('can you recommend something savory but less spicy and gluten free?'), false);
 });
 
 test('ranks catalog dishes by paid quantity', () => {

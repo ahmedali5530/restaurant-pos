@@ -8,6 +8,7 @@
 
 const { assertPublicHttpsUrl, isLanAddress } = require('./safe-url');
 const { getChannelTransportConfig } = require('./channel.store');
+const { hasUrduScript } = require('./whatsapp.urdu');
 
 const MAX_AUDIO_BYTES = 1_200_000;
 const VOICE_FAIL_REPLY = 'I could not hear that voice note. Please type your order, or reply MENU.';
@@ -41,8 +42,18 @@ function assertAsrUrl(value) {
 function languageFromLocale(value) {
   const raw = String(value || process.env.TINYASR_LANG || process.env.VITE_APP_LOCALE || 'en').trim().toLowerCase();
   if (!raw) return 'en';
+  if (raw === 'auto') return 'auto';
   if (raw.startsWith('pt')) return 'pt';
+  if (raw.startsWith('ur')) return 'ur';
   return raw.split(/[-_]/)[0] || 'en';
+}
+
+function transcribeLanguage(value) {
+  if (value) return languageFromLocale(value);
+  const configured = String(process.env.TINYASR_LANG || 'auto').trim().toLowerCase();
+  // Default English still auto-detects so Urdu voice notes are not forced through the English model.
+  if (!configured || configured === 'auto' || configured === 'en') return 'auto';
+  return languageFromLocale(configured);
 }
 
 function decodeAudioBase64(value) {
@@ -137,18 +148,38 @@ async function asrRequest(path, body, deps = {}) {
   return payload;
 }
 
+async function transcribeOnce({ buffer, mimeType, language }, deps = {}) {
+  const payload = await asrRequest('/transcribe', {
+    audioBase64: buffer.toString('base64'),
+    mimeType: mimeType || 'audio/ogg',
+    language,
+  }, deps);
+  return String(payload.text || '').trim();
+}
+
+function preferUrduTranscript(autoText, urduText) {
+  const auto = String(autoText || '').trim();
+  const urdu = String(urduText || '').trim();
+  if (hasUrduScript(auto)) return auto;
+  if (hasUrduScript(urdu)) return urdu;
+  return auto || urdu;
+}
+
 async function transcribeAudio({ buffer, mimeType, language }, deps = {}) {
   if (!buffer || !buffer.length) return '';
   const transcribe = deps.transcribeAudio;
   if (typeof transcribe === 'function' && transcribe !== transcribeAudio) {
     return transcribe({ buffer, mimeType, language });
   }
-  const payload = await asrRequest('/transcribe', {
-    audioBase64: buffer.toString('base64'),
-    mimeType: mimeType || 'audio/ogg',
-    language: languageFromLocale(language),
-  }, deps);
-  return String(payload.text || '').trim();
+  const chosen = transcribeLanguage(language);
+  const text = await transcribeOnce({ buffer, mimeType, language: chosen }, deps);
+  if (chosen !== 'auto' || hasUrduScript(text)) return text;
+  try {
+    const urdu = await transcribeOnce({ buffer, mimeType, language: 'ur' }, deps);
+    return preferUrduTranscript(text, urdu);
+  } catch {
+    return text;
+  }
 }
 
 async function asrHealth(deps = {}) {
@@ -174,6 +205,7 @@ async function synthesizeSpeech(text, deps = {}) {
   const payload = await asrRequest('/tts', {
     text: message.slice(0, 800),
     language: languageFromLocale(),
+    gender: String(process.env.PIPER_GENDER || 'male').trim() || 'male',
   }, deps);
   if (!payload.audioBase64) return null;
   return {
@@ -206,6 +238,8 @@ module.exports = {
   MAX_AUDIO_BYTES,
   VOICE_FAIL_REPLY,
   languageFromLocale,
+  transcribeLanguage,
+  preferUrduTranscript,
   assertAsrUrl,
   decodeAudioBase64,
   downloadMetaMedia,

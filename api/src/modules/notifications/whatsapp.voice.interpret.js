@@ -112,13 +112,14 @@ async function interpretVoiceOrder({ transcript, pending, items } = {}, deps = {
         {
           role: 'system',
           content: [
-            'You rewrite a restaurant WhatsApp voice transcript into one short order line.',
+            'You rewrite a restaurant WhatsApp message into one short English order line.',
+            'The guest may write or speak English or Urdu, including Urdu script.',
             'Reply with JSON only: {"rewrite":"...","unsure":false}.',
             'Use exact dish names from the menu. Never invent a dish.',
             'If the guest is choosing from numbered options, rewrite to that number.',
             'Allowed commands: MENU, BEST SELLERS, CART, CONFIRM, CANCEL, REPEAT, YES, NO, DELIVERY, TAKEAWAY.',
             'If the guest greets and also orders, rewrite only the order.',
-            'If you cannot map the speech onto the menu or a command, set unsure true and copy the transcript into rewrite.',
+            'If you cannot map the message onto the menu or a command, set unsure true and copy the transcript into rewrite.',
           ].join(' '),
         },
         {

@@ -8,6 +8,19 @@ export interface ReleaseNotes {
 export const RELEASES: ReleaseNotes[] = [
   {
     date: '2027-01-01',
+    title: 'Piper voice replies',
+    items: [
+      'WhatsApp voice replies now use Piper: Fasih for Urdu, Aegis for a female Urdu voice, and Amy for English.',
+      'TinyASR can transcribe Urdu voice notes and auto-detects Urdu separately from Hindi. Piper speaks Urdu when the reply text is written in Urdu script.',
+      'WhatsApp understands typed Urdu such as مینو, ہیلپ, and ڈیلیوری, and answers in Urdu so the spoken reply uses the Urdu Piper voice.',
+      'WhatsApp can interpret mixed requests such as delivery to an address, multi-item Roman or Urdu-script orders, quantity corrections, and dietary recommendations. If the rules cannot map the message, Kashif rewrites it onto the live menu. Allergen answers use only dishes that have allergen tags.',
+      'WhatsApp answers “do you have soups?” from the menu, and a generic pizza ask lists the pizzas instead of picking one. Checkout follows delivery hours, minimum order, charges, and delivery time, shows whether prices include tax, then asks for the payment type and applies the tax attached to it.',
+      'WhatsApp lists matching dishes for category asks such as Burgers, including Roman Urdu questions like “Aap ke paas kn kn se burger hain?”.',
+      'WhatsApp checks delivery availability and delivery time at the start of the chat, and again before more items, instead of only at confirm.',
+    ],
+  },
+  {
+    date: '2027-01-01',
     title: 'Frosted sidebars',
     items: [
       'Section flyouts sit on a frosted background that rotates between a generated primary-color gradient and any images set in Settings → Appearance.',

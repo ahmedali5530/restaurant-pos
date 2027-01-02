@@ -2,10 +2,11 @@
   "name": "posr-asr-sidecar",
   "version": "1.0.0",
   "private": true,
-  "description": "TinyASR + optional local TTS sidecar for WhatsApp voice notes",
+  "description": "TinyASR + Piper TTS sidecar for WhatsApp voice notes",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tts.test.js"
   },
   "dependencies": {
     "express": "^4.22.2"

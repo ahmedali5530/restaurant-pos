@@ -28,6 +28,7 @@ static const char *model_for_lang(const char *lang) {
   if (!strcmp(lang, "nl")) return "nl-sv-no-da-is-af.tzf";
   if (!strcmp(lang, "ar")) return "ar.tzf";
   if (!strcmp(lang, "tr")) return "tr-az.tzf";
+  if (!strcmp(lang, "hi") || !strcmp(lang, "mr") || !strcmp(lang, "ur")) return "hi-mr-ur.tzf";
   return "en-ru-uk.tzf";
 }
 
@@ -109,7 +110,8 @@ int main(int argc, char **argv) {
       TinylidModel *lid = tinylid_load((const uint8_t *)lid_bytes, lid_len);
       if (lid && vad_bytes) tinylid_set_vad(lid, (const uint8_t *)vad_bytes, vad_len);
       float p = 0;
-      if (lid && tinylid_detect(lid, pcm, samples, "en,es,fr,de,nl,it,pt,tr,ru,ar", chosen, sizeof chosen, &p) != 1) {
+      /* Hindi and Urdu sound alike; this restaurant writes Urdu, so keep hi out of auto-detect. */
+      if (lid && tinylid_detect(lid, pcm, samples, "en,ur,es,fr,de,nl,it,pt,tr,ru,ar", chosen, sizeof chosen, &p) != 1) {
         strncpy(chosen, "en", sizeof chosen);
       }
       if (lid) tinylid_free(lid);

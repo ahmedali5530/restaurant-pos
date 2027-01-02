@@ -102,6 +102,9 @@ function flattenDeliveryMenu(settingResult) {
       price: Number.isFinite(price) ? price : Number(dish.price || 0),
       description: String(dish.description || '').trim(),
       allergens: allergensOf(dish.allergens),
+      allergensTagged: Array.isArray(dish.allergens),
+      tax_mode: (link && link.tax_mode) || dish.tax_mode || 'exclusive',
+      taxes: Array.isArray(link && link.taxes) && link.taxes.length ? link.taxes : (Array.isArray(dish.taxes) ? dish.taxes : []),
       menu_link: link && link.id ? link.id : null,
     });
   }
@@ -135,7 +138,10 @@ async function loadFallbackCatalog(client, { withTax = false, limit = 500 } = {}
   const items = rowsOf(await client.query(
     `SELECT ${fields} FROM menu_item WHERE deleted_at = none LIMIT $limit${fetch}`,
     { limit },
-  ));
+  )).map((item) => ({
+    ...item,
+    allergensTagged: Array.isArray(item && item.allergens),
+  }));
   const categories = rowsOf(await client.query(
     'SELECT id, name, priority, show_in_menu, deleted_at FROM category WHERE deleted_at = none',
   ));

@@ -10,11 +10,25 @@
 
 const { getClient } = require('../../lib/surreal-client');
 const { normalizeWhatsappPhone, recordRawId } = require('./whatsapp.inbound.store');
+const { rewriteUrduMessage } = require('./whatsapp.urdu');
 const { registerOrderProgressTarget } = require('./order.progress.store');
 const { allocateOrderNumbers } = require('./order.numbers');
 const { loadWhatsappCatalog } = require('./whatsapp.catalog');
 const { rewriteSpokenOrder } = require('./whatsapp.speech');
 const { resolveDeliveryDrop, checkDeliveryDrop, extractUrls } = require('./whatsapp.delivery-geo');
+const {
+  deliveryOpen,
+  channelPrompt,
+  quoteCart,
+  formatQuote,
+  paymentPrompt,
+  paymentOf,
+  loadCheckoutContext,
+  applyTaxModes,
+  menuTaxNote,
+  taxModeOf,
+  taxesOf,
+} = require('./whatsapp.checkout');
 
 const ORDER_HINT = 'Reply with a dish and size, for example small Chicken Fajita. Reply CART to review, REMOVE 1 to drop a line, REPEAT for your last order, CONFIRM to place it, or CANCEL to clear it.';
 const SIZE_WORDS = [
@@ -161,12 +175,13 @@ function lineLabel(line) {
   return bits.length ? `${line.name} (${bits.join(', ')})` : line.name;
 }
 
-function formatCart(cart = [], { commands = true } = {}) {
+function formatCart(cart = [], { commands = true, items = [], paymentTax = null, deliveryCharge = 0, paymentName = '', taxNote = '' } = {}) {
   if (!cart.length) return 'Your cart is empty. Reply with a dish name to add an item.';
   const lines = cart.map((line, index) => (
     `${index + 1}. ${line.quantity} x ${lineLabel(line)} — ${formatMoney(lineTotal(line))}`
   ));
-  const summary = `Cart\n${lines.join('\n')}\nTotal — ${formatMoney(cartTotal(cart))}`;
+  const quote = quoteCart(cart, items, { paymentTax, deliveryCharge });
+  const summary = `Cart\n${lines.join('\n')}\n${formatQuote(quote, { paymentName })}${taxNote ? `\n${taxNote}` : ''}`;
   return commands
     ? `${summary}\nReply CONFIRM to place the order, REMOVE 1 to drop a line, or CANCEL to clear it.`
     : summary;
@@ -414,6 +429,8 @@ function buildLine(item, quantity, sizeMatch, extras = [], comments = '') {
     unitPrice,
     taxRate: tax.rate,
     taxId: tax.taxId,
+    taxMode: taxModeOf(item),
+    taxes: taxesOf(item),
     comments: comments || '',
     modifier: sizeMod,
     modifiers: [sizeMod, ...extras].filter(Boolean),
@@ -838,7 +855,7 @@ async function nextInvoiceNumber(client) {
   return allocateOrderNumbers(client);
 }
 
-async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, lat, lng, customerName, autoAccept, conversationId }, db) {
+async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, address, lat, lng, customerName, autoAccept, conversationId, paymentType, paymentTax, deliveryCharge }, db) {
   const client = await resolveDb(db);
   const types = rowsOf(await client.query(`SELECT id, name FROM order_type`));
   const wanted = String(orderTypeName || '');
@@ -888,7 +905,8 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
     modifiers.push(...grouped.values());
     const extras = lineExtrasTotal(line);
     const price = Number(line.unitPrice || 0) + extras;
-    const tax = Number(line.taxRate || 0) > 0 ? Number(((price * Number(line.quantity || 1)) * Number(line.taxRate) / 100).toFixed(2)) : 0;
+    const lineQuote = quoteCart([line], [{ id: line.itemId, tax_mode: line.taxMode, taxes: line.taxes }], { paymentTax });
+    const tax = lineQuote.taxAmount;
     taxAmount += tax;
     const created = rowsOf(await client.query(
       `CREATE order_item SET
@@ -901,7 +919,7 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
         discount = 0,
         tax = $tax,
         taxes = IF $taxRaw != NONE { [type::record('tax', $taxRaw)] } ELSE { [] },
-        tax_mode = 'exclusive',
+        tax_mode = $taxMode,
         is_suspended = false,
         is_addition = false,
         position = $position,
@@ -915,7 +933,10 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
         modifiers,
         comments: line.comments || undefined,
         tax,
-        taxRaw: line.taxId ? recordRaw(line.taxId) : undefined,
+        taxRaw: line.taxMode === 'inclusive' && line.taxes && line.taxes[0] && line.taxes[0].id
+          ? recordRaw(line.taxes[0].id)
+          : (paymentTax && paymentTax.id ? recordRaw(paymentTax.id) : (line.taxId ? recordRaw(line.taxId) : undefined)),
+        taxMode: line.taxMode === 'inclusive' ? 'inclusive' : 'exclusive',
         position: index,
         category: line.category || undefined,
         now,
@@ -973,7 +994,8 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
       customer = IF $customerRaw != NONE { type::record('customer', $customerRaw) } ELSE { NONE },
       covers = 1,
       tags = ['WhatsApp'],
-      notes = 'WhatsApp order',
+      notes = $notes,
+      tax = IF $orderTaxRaw != NONE { type::record('tax', $orderTaxRaw) } ELSE { NONE },
       tax_amount = $taxAmount,
       delivery = $delivery,
       created_at = $now,
@@ -985,7 +1007,9 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
       orderTypeRaw: recordRaw(orderType.id),
       items: createdItems.map((item) => item.id),
       customerRaw: customerId ? recordRaw(customerId) : undefined,
-      taxAmount,
+      taxAmount: Number(taxAmount.toFixed(2)),
+      notes: paymentType && paymentType.name ? `WhatsApp order. Pay by ${paymentType.name}.` : 'WhatsApp order',
+      orderTaxRaw: paymentTax && paymentTax.id ? recordRaw(paymentTax.id) : undefined,
       delivery,
       status: autoAccept ? 'In Progress' : 'Pending',
       now,
@@ -996,6 +1020,24 @@ async function placeWhatsappOrder({ phone, cart, customerId, orderTypeName, addr
       id: item.id,
       order: order && order.id,
     });
+  }
+  if (order && order.id && paymentTax && paymentTax.id && taxAmount > 0) {
+    const taxRow = rowsOf(await client.query(
+      `CREATE order_tax SET order = $order, tax = type::record('tax', $taxRaw), amount = $amount`,
+      { order: order.id, taxRaw: recordRaw(paymentTax.id), amount: Number(taxAmount.toFixed(2)) },
+    ))[0];
+    if (taxRow && taxRow.id) {
+      await client.query(`UPDATE $id SET order_taxes = [$tax]`, { id: order.id, tax: taxRow.id });
+    }
+  }
+  if (order && order.id && Number(deliveryCharge) > 0 && /delivery/i.test(orderType.name)) {
+    const extra = rowsOf(await client.query(
+      `CREATE order_extras SET name = 'Delivery', value = $value, created_at = $now`,
+      { value: Number(deliveryCharge), now },
+    ))[0];
+    if (extra && extra.id) {
+      await client.query(`UPDATE $id SET extras = [$extra]`, { id: order.id, extra: extra.id });
+    }
   }
   if (order && order.id) {
     try {
@@ -1057,7 +1099,7 @@ function yesNo(body) {
   return '';
 }
 
-async function finishAdd({ item, quantity, sizeMatch, extras, comments, cart, pending, items, profile, persist }) {
+async function finishAdd({ item, quantity, sizeMatch, extras, comments, cart, pending, items, profile, persist, skipUpsell = false }) {
   const line = buildLine(item, quantity, sizeMatch, extras, comments);
   const required = nextRequiredExtra(item, line);
   if (required) {
@@ -1074,7 +1116,7 @@ async function finishAdd({ item, quantity, sizeMatch, extras, comments, cart, pe
     return { handled: true, kind: 'need_extra', text: extraPrompt(item, required), cart, pending };
   }
   cart = [...cart, line];
-  const offer = suggestUpsell({ cart, items, profile, lastLine: line });
+  const offer = skipUpsell ? null : suggestUpsell({ cart, items, profile, lastLine: line });
   pending = offer ? { kind: 'upsell', offer } : null;
   await persist(cart, pending);
   const added = `Added ${line.quantity} x ${lineLabel(line)} — ${formatMoney(lineTotal(line))}.\n${formatCart(cart)}`;
@@ -1103,11 +1145,47 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     phone,
   }, deps.db).catch(() => ({ name: conversation && conversation.customer_name, lastOrder: null, favorites: [] }));
   const catalog = await loadCatalog(deps.db);
-  const items = catalogItems(catalog);
-  body = rewriteSpokenOrder(String(body || '').replace(/^\[voice\]\s*/i, '').trim(), pending);
+  const loadCheckout = deps.loadCheckoutContext || (deps.loadOrderCatalog ? async () => ({
+    enableDelivery: true,
+    deliveryCharges: 0,
+    minimumOrder: 0,
+    deliveryTime: 0,
+    timing: [],
+    paymentTypes: [],
+    taxByItem: null,
+  }) : loadCheckoutContext);
+  const checkout = await loadCheckout(deps.db).catch(() => ({
+    enableDelivery: true,
+    deliveryCharges: 0,
+    minimumOrder: 0,
+    deliveryTime: 0,
+    timing: [],
+    paymentTypes: [],
+    taxByItem: null,
+  }));
+  const items = applyTaxModes(catalogItems(catalog), checkout.taxByItem);
+  const paymentTypes = Array.isArray(checkout.paymentTypes) ? checkout.paymentTypes : [];
+  const deliveryChargeFor = (type) => (type === 'delivery' ? Number(checkout.deliveryCharges || 0) : 0);
+  const taxNote = menuTaxNote(items);
+  const { rewriteRomanUrdu } = require('./whatsapp.interpret');
+  body = rewriteRomanUrdu(rewriteUrduMessage(rewriteSpokenOrder(String(body || '').replace(/^\[voice\]\s*/i, '').trim(), pending)));
+  if (fulfillment.orderType && fulfillment.address && /^delivery\s+/i.test(body) && body.includes('\n')) {
+    body = body.split('\n').slice(1).join('\n').trim() || body;
+  }
   let command = commandOfOrder(body);
   let token = normalizeText(body);
   const geoDeps = { ...deps, db: deps.db };
+  if (fulfillment.orderType === 'delivery' && !deliveryOpen(checkout).open && command !== 'cancel') {
+    if (channelOf(body) === 'takeaway') {
+      fulfillment = { orderType: 'takeaway' };
+      pending = null;
+      if (conversationId) await saveState(conversationId, { cart, pending, fulfillment }, deps.db);
+      return { handled: true, kind: 'channel', text: 'Takeaway it is. Reply with a dish name to start.' };
+    }
+    if (command !== 'cart') {
+      return { handled: true, kind: 'channel', text: deliveryOpen(checkout).reason };
+    }
+  }
 
   const persist = async (nextCart = cart, nextPending = pending, lastOrder) => {
     cart = nextCart;
@@ -1116,12 +1194,24 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
   };
 
   const checkoutOpen = () => pending && String(pending.kind || '').startsWith('checkout');
-  const cartReply = (nextCart = cart) => formatCart(nextCart, { commands: !checkoutOpen() });
+  const cartReply = (nextCart = cart) => formatCart(nextCart, {
+    commands: !checkoutOpen(),
+    items,
+    paymentTax: fulfillment.paymentTax || null,
+    deliveryCharge: deliveryChargeFor(fulfillment.orderType),
+    paymentName: fulfillment.paymentName || '',
+    taxNote,
+  });
+  const deliveryBlock = () => {
+    const status = deliveryOpen(checkout);
+    return status.open ? '' : status.reason;
+  };
+  const channelText = () => channelPrompt(checkout);
 
   const askChannel = async (deferred = '') => {
     pending = { kind: 'choose_channel', deferred: deferred || '' };
     await persist(cart, pending);
-    return { handled: true, kind: 'channel', text: CHANNEL_PROMPT };
+    return { handled: true, kind: 'channel', text: channelText() };
   };
 
   const readyText = () => (
@@ -1187,14 +1277,14 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       pending = { kind: 'choose_channel' };
       fulfillment = {};
       await persist(cart, pending);
-      return { handled: true, kind: 'greeting', text: greetingFor(profile, config) };
+      return { handled: true, kind: 'greeting', text: greetingFor(profile, config).replace(CHANNEL_PROMPT, channelText()) };
     }
   }
 
   if (pending && pending.kind === 'choose_channel') {
     const type = channelOf(body);
     if (!type) {
-      return { handled: true, kind: 'channel', text: CHANNEL_PROMPT };
+      return { handled: true, kind: 'channel', text: channelText() };
     }
     const deferred = pending.deferred || '';
     if (type === 'takeaway') {
@@ -1207,6 +1297,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         token = normalizeText(body);
       } else return { handled: true, kind: 'channel', text: readyText() };
     } else {
+      const blocked = deliveryBlock();
+      if (blocked) return { handled: true, kind: 'channel', text: blocked };
       fulfillment = { orderType: 'delivery' };
       pending = { kind: 'choose_address', deferred };
       await persist(cart, pending);
@@ -1231,6 +1323,8 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       return { handled: true, kind: 'channel', text: readyText() };
     }
     if (type === 'delivery') {
+      const blocked = deliveryBlock();
+      if (blocked) return { handled: true, kind: 'channel', text: blocked };
       fulfillment = { orderType: 'delivery' };
       pending = { kind: 'choose_address' };
       await persist(cart, pending);
@@ -1238,10 +1332,22 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         const accepted = await acceptAddress(body, location);
         return accepted;
       }
-      if (profile.address) {
+      const spokenAddress = String(body || '').split('\n')[0].replace(/^(delivery|deliver)\s+/i, '').trim();
+      if (/^(delivery|deliver)\s+\S+/i.test(String(body || '')) && spokenAddress.length >= 6) {
+        const accepted = await acceptAddress(spokenAddress, location);
+        const rest = String(body || '').split('\n').slice(1).map((line) => line.trim()).filter(Boolean).join('\n');
+        if (accepted && fulfillment.address && rest) {
+          body = rest;
+          command = commandOfOrder(body);
+          token = normalizeText(body);
+        } else {
+          return accepted;
+        }
+      } else if (profile.address) {
         return { handled: true, kind: 'address', text: `Deliver to ${profile.address}? Reply YES or send a new address, location, or Maps link.` };
+      } else {
+        return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
       }
-      return { handled: true, kind: 'address', text: ADDRESS_PROMPT };
     }
     if (command !== 'confirm' && looksLikeOrderIntent(body, items, command, location)) {
       return askChannel(body);
@@ -1401,44 +1507,55 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       }
     }
     if (!chosen) {
-      return { handled: true, kind: 'choose_item', text: choosePrompt(pending.options || []) };
-    }
-    const item = items.find((row) => recordKey(row.id) === chosen.itemId) || chosen;
-    const extras = pending.extras || [];
-    if (pending.sizeToken) {
-      const sizeMatch = findSize(item, pending.sizeToken);
-      if (sizeMatch) {
-        return finishAdd({
-          item,
-          quantity: pending.quantity || 1,
-          sizeMatch,
-          extras,
-          comments: pending.comments || '',
-          cart,
-          pending,
-          items,
-          profile,
-          persist: (nextCart, nextPending) => persist(nextCart, nextPending),
-        });
+      const elsewhere = matchItems(body, items);
+      const category = elsewhere.length ? elsewhere : matchCategoryItems(body, items);
+      const optionIds = new Set((pending.options || []).map((option) => recordKey(option.itemId)));
+      const outside = category.filter((item) => !optionIds.has(recordKey(item.id)));
+      if (!outside.length) {
+        return { handled: true, kind: 'choose_item', text: choosePrompt(pending.options || []) };
       }
-    }
-    if (sizeOptions(item).length) {
-      pending = { ...pending, kind: 'choose_size', itemId: recordKey(item.id) };
+      pending = null;
       await persist(cart, pending);
-      return { handled: true, kind: 'need_size', text: sizePrompt(item) };
+    } else {
+      const item = items.find((row) => recordKey(row.id) === chosen.itemId) || chosen;
+      const extras = pending.extras || [];
+      if (pending.sizeToken) {
+        const sizeMatch = findSize(item, pending.sizeToken);
+        if (sizeMatch) {
+          return finishAdd({
+            item,
+            quantity: pending.quantity || 1,
+            sizeMatch,
+            extras,
+            comments: pending.comments || '',
+            cart,
+            pending,
+            items,
+            profile,
+            persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+            skipUpsell: Boolean(deps.skipUpsell),
+          });
+        }
+      }
+      if (sizeOptions(item).length) {
+        pending = { ...pending, kind: 'choose_size', itemId: recordKey(item.id) };
+        await persist(cart, pending);
+        return { handled: true, kind: 'need_size', text: sizePrompt(item) };
+      }
+      return finishAdd({
+        item,
+        quantity: pending.quantity || 1,
+        sizeMatch: null,
+        extras,
+        comments: pending.comments || '',
+        cart,
+        pending,
+        items,
+        profile,
+        persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+        skipUpsell: Boolean(deps.skipUpsell),
+      });
     }
-    return finishAdd({
-      item,
-      quantity: pending.quantity || 1,
-      sizeMatch: null,
-      extras,
-      comments: pending.comments || '',
-      cart,
-      pending,
-      items,
-      profile,
-      persist: (nextCart, nextPending) => persist(nextCart, nextPending),
-    });
   }
 
   if (pending && pending.kind === 'choose_size') {
@@ -1458,6 +1575,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       items,
       profile,
       persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+      skipUpsell: Boolean(deps.skipUpsell),
     });
   }
 
@@ -1485,12 +1603,24 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       items,
       profile,
       persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+      skipUpsell: Boolean(deps.skipUpsell),
     });
   }
 
   const startCheckout = async () => {
     if (!cart.length) {
       return { handled: true, kind: 'confirm', text: 'Your cart is empty. Reply with a dish name to add an item.' };
+    }
+    if (fulfillment.orderType === 'delivery') {
+      const blocked = deliveryBlock();
+      if (blocked) return { handled: true, kind: 'checkout', text: blocked };
+      if (checkout.minimumOrder > 0 && cartTotal(cart) < checkout.minimumOrder) {
+        return {
+          handled: true,
+          kind: 'checkout',
+          text: `The minimum delivery order is ${formatMoney(checkout.minimumOrder)}. Add more items, or reply Takeaway.\n${cartReply()}`,
+        };
+      }
     }
     if (!fulfillment.orderType) {
       pending = {
@@ -1503,11 +1633,11 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       return {
         handled: true,
         kind: 'checkout',
-        text: `${who}${CHANNEL_PROMPT}\n${formatCart(cart, { commands: false })}`,
+        text: `${who}${channelText()}\n${cartReply()}`,
       };
     }
     pending = {
-      kind: fulfillment.orderType === 'delivery' && !fulfillment.address ? 'checkout_address' : (profile.name ? 'checkout_ready' : 'checkout_name'),
+      kind: fulfillment.orderType === 'delivery' && !fulfillment.address ? 'checkout_address' : (profile.name ? 'checkout_payment' : 'checkout_name'),
       name: profile.name || '',
       address: fulfillment.address || profile.address || '',
       lat: fulfillment.lat,
@@ -1517,10 +1647,10 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     };
     await persist(cart, pending);
     if (pending.kind === 'checkout_address') {
-      return { handled: true, kind: 'checkout', text: `${ADDRESS_PROMPT}\n${formatCart(cart, { commands: false })}` };
+      return { handled: true, kind: 'checkout', text: `${ADDRESS_PROMPT}\n${cartReply()}` };
     }
     if (pending.kind === 'checkout_name') {
-      return { handled: true, kind: 'checkout', text: `What name should we put on the order?\n${formatCart(cart, { commands: false })}` };
+      return { handled: true, kind: 'checkout', text: `What name should we put on the order?\n${cartReply()}` };
     }
     return null;
   };
@@ -1535,8 +1665,12 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     if (!type) {
       return { handled: true, kind: 'checkout', text: `Please reply Delivery or Takeaway.\n${formatCart(cart, { commands: false })}` };
     }
+    if (type === 'delivery') {
+      const blocked = deliveryBlock();
+      if (blocked) return { handled: true, kind: 'checkout', text: blocked };
+    }
     fulfillment = { ...fulfillment, orderType: type };
-    pending = { ...pending, kind: type === 'delivery' ? 'checkout_address' : (pending.name ? 'checkout_ready' : 'checkout_name'), orderType: type };
+    pending = { ...pending, kind: type === 'delivery' ? 'checkout_address' : (pending.name ? 'checkout_payment' : 'checkout_name'), orderType: type };
     if (type === 'delivery') {
       await persist(cart, pending);
       if (fulfillment.address || pending.address) {
@@ -1562,7 +1696,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
       if (!fulfillment.address) return accepted;
       pending = { ...pending, address: fulfillment.address, lat: fulfillment.lat, lng: fulfillment.lng };
     }
-    pending = { ...pending, kind: pending.name ? 'checkout_ready' : 'checkout_name' };
+    pending = { ...pending, kind: pending.name ? 'checkout_payment' : 'checkout_name' };
     if (pending.kind === 'checkout_name') {
       await persist(cart, pending);
       return { handled: true, kind: 'checkout', text: `What name should we put on the order?\n${formatCart(cart, { commands: false })}` };
@@ -1574,7 +1708,21 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     if (name.length < 2) {
       return { handled: true, kind: 'checkout', text: 'Please send the name for the order.' };
     }
-    pending = { ...pending, name, kind: 'checkout_ready' };
+    pending = { ...pending, name, kind: 'checkout_payment' };
+  }
+
+  if (pending && pending.kind === 'checkout_payment') {
+    if (!paymentTypes.length) {
+      pending = { ...pending, kind: 'checkout_ready' };
+    } else {
+      const chosenPay = paymentOf(body, paymentTypes);
+      if (!chosenPay) {
+        await persist(cart, pending);
+        return { handled: true, kind: 'checkout', text: `${paymentPrompt(paymentTypes)}\n${cartReply()}` };
+      }
+      fulfillment = { ...fulfillment, paymentName: chosenPay.name, paymentTax: chosenPay.tax, paymentTypeId: chosenPay.id };
+      pending = { ...pending, kind: 'checkout_ready', paymentType: chosenPay };
+    }
   }
 
   if (pending && pending.kind === 'checkout_ready') {
@@ -1600,6 +1748,9 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         customerName: pending.name,
         autoAccept: Boolean(pending.autoAccept || profile.lastOrder),
         conversationId,
+        paymentType: pending.paymentType || (fulfillment.paymentName ? { name: fulfillment.paymentName } : null),
+        paymentTax: (pending.paymentType && pending.paymentType.tax) || fulfillment.paymentTax || null,
+        deliveryCharge: deliveryChargeFor(pending.orderType || fulfillment.orderType),
       }, deps.db);
     } catch {
       await persist(cart, pending);
@@ -1609,7 +1760,7 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
         text: `I could not place that order just now. Please try again.\n${formatCart(cart, { commands: false })}`,
       };
     }
-    const summary = formatCart(cart, { commands: false });
+    const summary = cartReply();
     const checkoutName = pending.name;
     const accepted = Boolean(pending.autoAccept || profile.lastOrder);
     fulfillment = {};
@@ -1644,7 +1795,41 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     return { handled: true, kind: 'channel', text: fulfillment.orderType ? readyText() : CHANNEL_PROMPT };
   }
 
-  const matches = matchItems(body, items);
+  const orderLines = String(body || '').split('\n').map((line) => line.trim()).filter(Boolean);
+  if (orderLines.length > 1 && fulfillment.orderType) {
+    const replies = [];
+    for (let index = 0; index < orderLines.length; index += 1) {
+      const added = await handleOrderMessage({
+        body: orderLines[index],
+        conversation,
+        phone,
+        config,
+        location,
+        skipGreeting: true,
+      }, { ...deps, profile, skipUpsell: index < orderLines.length - 1 });
+      if (!added || !added.handled) {
+        return replies.length
+          ? { handled: true, kind: 'added', text: replies.join('\n\n') }
+          : { handled: false };
+      }
+      replies.push(added.text);
+      if (added.pending && ['choose_item', 'choose_size', 'choose_extra'].includes(added.pending.kind)) {
+        const queued = orderLines.slice(index + 1);
+        if (queued.length && conversationId) {
+          const latest = await loadState(conversationId, deps.db);
+          await saveState(conversationId, { ...latest, pending: { ...(latest.pending || added.pending), queuedLines: queued } }, deps.db);
+        }
+        return { ...added, text: replies.join('\n\n') };
+      }
+    }
+    return { handled: true, kind: 'added', text: replies[replies.length - 1] || replies.join('\n\n') };
+  }
+
+  const pizzaAsk = /\bpizza\b/i.test(body) && !/\b(tikka|fajita|pepperoni|margherita|supreme|sicilian|stuffer)\b/i.test(body);
+  const pizzas = pizzaAsk
+    ? items.filter((item) => /pizza/i.test(`${item.name} ${categoryName(item)}`))
+    : [];
+  const matches = pizzaAsk && pizzas.length ? pizzas : matchItems(body, items);
   const chosenMatches = matches.length ? matches : matchCategoryItems(body, items);
   if (!chosenMatches.length) return { handled: false };
 
@@ -1655,7 +1840,10 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     const withSize = chosenMatches.filter((item) => findSize(item, sizeToken));
     if (withSize.length) chosen = withSize;
   }
-  const extrasGuess = chosen.length === 1 ? selectedExtras(chosen[0], body, '') : { extras: [], comments: '' };
+  const extrasGuess = chosen.length === 1 ? selectedExtras(chosen[0], body, '') : {
+    extras: [],
+    comments: /\bextra cheese\b/i.test(body) ? 'extra cheese' : '',
+  };
   if (chosen.length === 1 && !(extrasGuess.extras || []).length && !extrasGuess.comments) {
     const leftover = stripSizes(body).replace(normalizeText(chosen[0].name), ' ').replace(/\s+/g, ' ').trim();
     if (leftover.length >= 3) extrasGuess.comments = leftover;
@@ -1702,12 +1890,14 @@ async function handleOrderMessage({ body, conversation, phone, config, location 
     items,
     profile,
     persist: (nextCart, nextPending) => persist(nextCart, nextPending),
+    skipUpsell: Boolean(deps.skipUpsell),
   });
 }
 
 module.exports = {
   ORDER_HINT,
   normalizeText,
+  tokensOf,
   quantityOf,
   sizeTokenOf,
   matchItems,

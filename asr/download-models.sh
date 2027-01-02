@@ -25,6 +25,7 @@ fetch "$BASE/fr-de.tzf.gz" fr-de.tzf
 fetch "$BASE/nl-sv-no-da-is-af.tzf.gz" nl-sv-no-da-is-af.tzf
 fetch "$BASE/ar.tzf.gz" ar.tzf
 fetch "$BASE/tr-az.tzf.gz" tr-az.tzf
+fetch "$BASE/hi-mr-ur.tzf.gz" hi-mr-ur.tzf
 
 cat > "$DEST/index.txt" << 'EOF'
 en en-ru-uk.tzf
@@ -38,4 +39,7 @@ de fr-de.tzf
 nl nl-sv-no-da-is-af.tzf
 ar ar.tzf
 tr tr-az.tzf
+hi hi-mr-ur.tzf
+mr hi-mr-ur.tzf
+ur hi-mr-ur.tzf
 EOF

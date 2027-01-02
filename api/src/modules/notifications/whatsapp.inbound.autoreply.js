@@ -43,6 +43,14 @@ const { VOICE_FAIL_REPLY, synthesizeSpeech } = require('./whatsapp.voice');
 const { sendWhatsappVoice } = require('./channel.sender');
 const { rewriteSpokenOrder } = require('./whatsapp.speech');
 const { interpretVoiceOrder } = require('./whatsapp.voice.interpret');
+const { hasUrduScript, rewriteUrduMessage, localizeReply, replyLanguageOf } = require('./whatsapp.urdu');
+const {
+  interpretGuestMessage,
+  rewriteFromInterpretation,
+  formatDietaryReply,
+  formatAvailabilityReply,
+} = require('./whatsapp.interpret');
+const { loadCheckoutContext, menuTaxNote, hoursText } = require('./whatsapp.checkout');
 
 // Twilio WhatsApp bodies are sliced at 1600; Meta allows 4096. Use the tighter cap.
 const WHATSAPP_TEXT_LIMIT = 1600;
@@ -133,9 +141,9 @@ function needsKashifRewrite(body, { items = [], pending = null } = {}) {
   return true;
 }
 
-async function prepareVoiceBody(result, { pending, deps, usingMocks }) {
-  let body = rewriteSpokenOrder(result.body, pending);
-  if (!result.fromVoice || result.voiceFailed) return body;
+async function prepareVoiceBody(result, { pending, deps, usingMocks, cart = [] }) {
+  let body = rewriteUrduMessage(rewriteSpokenOrder(result.body, pending));
+  if (result.voiceFailed) return { body, interpretation: null };
   const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
   let items = [];
   if (loadCatalog) {
@@ -145,27 +153,47 @@ async function prepareVoiceBody(result, { pending, deps, usingMocks }) {
       items = [];
     }
   }
-  if (!needsKashifRewrite(body, { items, pending })) return body;
-  const interpret = deps.interpretVoiceOrder || (usingMocks ? null : interpretVoiceOrder);
-  if (!interpret) return body;
-  try {
-    const rewritten = rewriteSpokenOrder(await interpret({ transcript: result.body, pending, items }, deps) || body, pending);
-    if (!rewritten) return body;
-    if (
-      commandOf(rewritten)
-      || recommendIntentOf(rewritten)
-      || loyaltyCommandOf(rewritten)
-      || commandOfOrder(rewritten)
-      || matchItems(rewritten, items).length
-      || /^\d+$/.test(rewritten)
-      || /^(yes|no|delivery|takeaway)$/i.test(rewritten)
-    ) {
-      return rewritten;
+
+  if (result.fromVoice && needsKashifRewrite(body, { items, pending }) && (deps.interpretVoiceOrder || !usingMocks)) {
+    const interpret = deps.interpretVoiceOrder || interpretVoiceOrder;
+    try {
+      const rewritten = rewriteUrduMessage(rewriteSpokenOrder(await interpret({ transcript: result.body, pending, items }, deps) || body, pending));
+      if (
+        rewritten
+        && (
+          commandOf(rewritten)
+          || recommendIntentOf(rewritten)
+          || loyaltyCommandOf(rewritten)
+          || commandOfOrder(rewritten)
+          || matchItems(rewritten, items).length
+          || /^\d+$/.test(rewritten)
+          || /^(yes|no|delivery|takeaway)$/i.test(rewritten)
+        )
+      ) {
+        body = rewritten;
+      }
+    } catch (err) {
+      logger.warn('notifications.whatsapp.autoreply', 'Voice interpret failed', { error: err.message });
     }
-    return body;
+  }
+
+  if (!items.length) return { body, interpretation: null };
+  try {
+    const interpret = deps.interpretGuestMessage || interpretGuestMessage;
+    const interpretation = await interpret({
+      body,
+      items,
+      cart,
+      pending,
+    }, {
+      ...deps,
+      interpretGuestOrder: deps.interpretGuestOrder || (usingMocks ? async () => null : undefined),
+    });
+    const rewritten = rewriteFromInterpretation(interpretation);
+    return { body: rewritten || body, interpretation };
   } catch (err) {
-    logger.warn('notifications.whatsapp.autoreply', 'Voice interpret failed', { error: err.message });
-    return body;
+    logger.warn('notifications.whatsapp.autoreply', 'Guest interpret failed', { error: err.message });
+    return { body, interpretation: null };
   }
 }
 
@@ -359,7 +387,13 @@ async function maybeAutoReply(result = {}, deps = {}) {
     return { replied: false, reason: 'disabled' };
   }
 
-  result = { ...result, body: stripVoicePrefix(result.body) };
+  const inboundBody = stripVoicePrefix(result.body);
+  const guestLanguage = replyLanguageOf(inboundBody);
+  result = {
+    ...result,
+    guestLanguage,
+    body: rewriteUrduMessage(inboundBody),
+  };
   const phone = normalizeWhatsappPhone(result.phone || (result.conversation && result.conversation.phone));
   if (!phone) {
     return { replied: false, reason: 'empty_sender' };
@@ -411,13 +445,16 @@ async function maybeAutoReply(result = {}, deps = {}) {
   const conversationState = conversationId
     ? await loadState(conversationId, deps.db).catch(() => ({ pending: null }))
     : { pending: null };
+  const prepared = await prepareVoiceBody(result, {
+    pending: conversationState && conversationState.pending,
+    deps,
+    usingMocks,
+    cart: conversationState && conversationState.cart,
+  });
   result = {
     ...result,
-    body: await prepareVoiceBody(result, {
-      pending: conversationState && conversationState.pending,
-      deps,
-      usingMocks,
-    }),
+    body: prepared.body,
+    interpretation: prepared.interpretation,
   };
 
   let catalogText = '';
@@ -425,6 +462,9 @@ async function maybeAutoReply(result = {}, deps = {}) {
     const loadCatalog = deps.loadLiveCatalog || loadLiveCatalog;
     const catalog = await loadCatalog(deps.db);
     catalogText = formatMenuCatalog(catalog.items || catalog, catalog.categories || []);
+    if (catalogText && catalogText !== EMPTY_MENU) {
+      catalogText = capWhatsappText(`${catalogText}\n\n${menuTaxNote(catalog.items || catalog)}`);
+    }
   }
 
   let chosen = chooseAutoReply({
@@ -435,8 +475,88 @@ async function maybeAutoReply(result = {}, deps = {}) {
     profile,
   });
   const inboundCommand = commandOf(result.body);
+  if (chosen.kind === 'hours') {
+    try {
+      const loadCheckout = deps.loadCheckoutContext || (usingMocks ? null : loadCheckoutContext);
+      if (loadCheckout) {
+        chosen = { kind: 'hours', text: capWhatsappText(hoursText(await loadCheckout(deps.db), chosen.text)) };
+      }
+    } catch {
+      // Keep the saved hours text when delivery settings cannot be loaded.
+    }
+  }
   if (result.voiceFailed) {
     chosen = { kind: 'voice_failed', text: VOICE_FAIL_REPLY };
+  } else if (result.interpretation && result.interpretation.filters) {
+    const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+    let items = [];
+    if (loadCatalog) {
+      try {
+        items = catalogItemsOf(await loadCatalog(deps.db));
+      } catch {
+        items = [];
+      }
+    }
+    chosen = { kind: 'recommend', text: capWhatsappText(formatDietaryReply(items, result.interpretation.filters)) };
+  } else if (result.interpretation && result.interpretation.availability) {
+    const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+    let items = [];
+    if (loadCatalog) {
+      try {
+        items = catalogItemsOf(await loadCatalog(deps.db));
+      } catch {
+        items = [];
+      }
+    }
+    chosen = {
+      kind: 'recommend',
+      text: capWhatsappText(formatAvailabilityReply(result.interpretation.availability.query, items)),
+    };
+  } else if (result.interpretation && result.interpretation.eta) {
+    let minutes = 0;
+    try {
+      const loadCheckout = deps.loadCheckoutContext || (usingMocks ? null : loadCheckoutContext);
+      if (loadCheckout) minutes = Number((await loadCheckout(deps.db)).deliveryTime || 0);
+    } catch {
+      minutes = 0;
+    }
+    chosen = {
+      kind: 'help',
+      text: minutes > 0
+        ? `Delivery usually takes ${minutes} minutes.`
+        : 'I do not have a live delivery ETA. Reply HELP if you need the restaurant.',
+    };
+  } else if (result.interpretation && result.interpretation.dealAsk) {
+    const loadCatalog = deps.loadOrderCatalog || (usingMocks ? null : loadOrderCatalog);
+    let items = [];
+    if (loadCatalog) {
+      try {
+        items = catalogItemsOf(await loadCatalog(deps.db));
+      } catch {
+        items = [];
+      }
+    }
+    const deals = items.filter((item) => /deal|bogo|family|platter/i.test(`${item.name} ${(item.categories || []).map((row) => row && row.name || row).join(' ')}`)).slice(0, 8);
+    chosen = {
+      kind: 'recommend',
+      text: deals.length
+        ? capWhatsappText(`These deals are on the menu:\n${deals.map((item, index) => `${index + 1}. ${item.name}`).join('\n')}\n\nReply with a dish name to order.`)
+        : 'I could not find a deal on the menu. Reply MENU to see the catalog.',
+    };
+  } else if (
+    result.interpretation
+    && result.interpretation.resolved === false
+    && Number(result.interpretation.unmatched || 0) > 0
+    && !(result.interpretation.lines || []).length
+    && !result.interpretation.orderRewrite
+  ) {
+    const missing = (result.interpretation.missing || []).slice(0, 6);
+    chosen = {
+      kind: 'help',
+      text: missing.length
+        ? `I could not find these on the menu: ${missing.join(', ')}. Reply with a dish name, or MENU to see the catalog.`
+        : 'I could not map that whole order onto the menu. Reply with a dish name, or MENU to see the catalog.',
+    };
   } else if (inboundCommand === 'bestsellers' || recommendIntentOf(result.body)) {
     const loadBestsellers = deps.loadBestsellerReply || loadBestsellerReply;
     const bestsellers = await loadBestsellers(deps.db, deps);
@@ -464,7 +584,18 @@ async function maybeAutoReply(result = {}, deps = {}) {
   const needsChannel = !(fulfillment && fulfillment.orderType);
   const channelPending = pendingKind === 'choose_channel' || pendingKind === 'choose_address';
   const locationInbound = Boolean(result.location) || /^\[location\]/i.test(String(result.body || ''));
-  const shouldHandleOrder = !result.voiceFailed && !shouldHandleLoyalty && (
+  const unresolvedMiss = Boolean(
+    result.interpretation
+    && result.interpretation.resolved === false
+    && Number(result.interpretation.unmatched || 0) > 0
+    && !(result.interpretation.lines || []).length
+    && !result.interpretation.orderRewrite
+    && !result.interpretation.filters
+    && !result.interpretation.eta
+    && !result.interpretation.dealAsk
+    && !result.interpretation.availability,
+  );
+  const shouldHandleOrder = !unresolvedMiss && !result.voiceFailed && !shouldHandleLoyalty && chosen.kind !== 'recommend' && (
     chosen.kind === 'help'
     || chosen.kind === 'greeting'
     || inboundCommand === 'repeat'
@@ -482,7 +613,10 @@ async function maybeAutoReply(result = {}, deps = {}) {
     }, { ...deps, profile });
     if (handled && handled.handled) {
       const prefix = firstMessage && handled.kind !== 'greeting' ? `${greetingReply(config, profile)}\n\n` : '';
-      chosen = { kind: handled.kind, text: capWhatsappText(`${prefix}${handled.text}`) };
+      const missing = result.interpretation && result.interpretation.partial
+        ? `\n\nI could not find these on the menu: ${(result.interpretation.missing || []).join(', ')}.`
+        : '';
+      chosen = { kind: handled.kind, text: capWhatsappText(`${prefix}${handled.text}${missing}`) };
     } else if (firstMessage) {
       chosen = { kind: 'greeting', text: greetingReply(config, profile) };
     }
@@ -495,6 +629,7 @@ async function maybeAutoReply(result = {}, deps = {}) {
   if (!chosen.text) {
     return { replied: false, reason: 'empty_reply', kind: chosen.kind };
   }
+  chosen = { ...chosen, text: capWhatsappText(localizeReply(chosen.text, guestLanguage)) };
 
   const send = deps.sendWhatsapp || sendWhatsapp;
   const sent = await send({ to: phone, body: chosen.text });
