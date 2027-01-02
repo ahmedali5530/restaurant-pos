@@ -7,6 +7,13 @@ export interface ReleaseNotes {
 /** Newest-first release notes shown in the What's New dialog. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    date: '2027-01-02',
+    title: 'License date format',
+    items: [
+      'The product license settings card, activation screen, and grace banner show expiry and refresh times in the restaurant date and time format.',
+    ],
+  },
+  {
     date: '2027-01-01',
     title: 'Piper voice replies',
     items: [

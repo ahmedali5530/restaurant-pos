@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLicense } from '@/providers/license.provider.tsx';
+import { formatDateTime, toLuxonDateTime } from '@/lib/datetime.ts';
 import { WarningIcon, XIcon } from "@phosphor-icons/react";
+
+function formatLicenseDate(value?: string | null) {
+  if (!value) return '';
+  const dt = toLuxonDateTime(value);
+  return dt.isValid ? formatDateTime(value) : value;
+}
 
 /** Non-blocking top banner while in commercial grace or stale online-refresh. */
 export function LicenseGraceBanner() {
@@ -22,9 +29,7 @@ export function LicenseGraceBanner() {
     : t('banner.grace', {
         defaultValue:
           'Your product license has expired. The app will lock when the grace period ends.',
-        date: status.grace_ends_at
-          ? new Date(status.grace_ends_at).toLocaleString()
-          : '',
+        date: formatLicenseDate(status.grace_ends_at),
       });
 
   return (

@@ -6,7 +6,14 @@ import { Button } from '@/components/common/input/button.tsx';
 import { useLicense } from '@/providers/license.provider.tsx';
 import { LOGIN } from '@/routes/posr.ts';
 import { isLicenseBlocking } from '@/lib/license.ts';
+import { formatDateTime, toLuxonDateTime } from '@/lib/datetime.ts';
 import { ArrowClockwiseIcon, CheckIcon, KeyIcon } from "@phosphor-icons/react";
+
+function formatLicenseDate(value?: string | null) {
+  if (!value) return '';
+  const dt = toLuxonDateTime(value);
+  return dt.isValid ? formatDateTime(value) : value;
+}
 
 function reasonMessage(
   t: (key: string, opts?: any) => string,
@@ -143,12 +150,12 @@ export function LicenseScreen() {
           <p className="mb-4 text-xs text-neutral-500">
             {t('meta.expires', {
               defaultValue: 'Expires: {{date}}',
-              date: new Date(status.expires_at).toLocaleString(),
+              date: formatLicenseDate(status.expires_at),
             })}
             {status.grace_ends_at
               ? ` · ${t('meta.graceEnds', {
                   defaultValue: 'Grace ends: {{date}}',
-                  date: new Date(status.grace_ends_at).toLocaleString(),
+                  date: formatLicenseDate(status.grace_ends_at),
                 })}`
               : ''}
           </p>

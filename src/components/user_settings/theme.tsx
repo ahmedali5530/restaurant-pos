@@ -224,9 +224,14 @@ export const ThemeSettings = () => {
                   <p className="mt-1 text-xs text-danger">{t('theme.navChromeInvalid')}</p>
                 ) : null}
               </div>
+              <div>
+                {draft && (
+                    <img src={draft} className="w-[40px] h-[40px] rounded-lg object-cover" alt={draft} />
+                )}
+              </div>
               <Button
                 type="button"
-                variant="secondary"
+                variant="danger"
                 aria-label={t('theme.navChromeRemove')}
                 onClick={() => {
                   const next = imageDrafts.filter((_, itemIndex) => itemIndex !== index);

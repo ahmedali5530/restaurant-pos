@@ -5,15 +5,16 @@ import { Button } from '@/components/common/input/button.tsx';
 import { useLicense } from '@/providers/license.provider.tsx';
 import { LICENSE } from '@/routes/posr.ts';
 import { isLicenseBlocking, type LicenseStatus } from '@/lib/license.ts';
+import { formatDateTime, toLuxonDateTime } from '@/lib/datetime.ts';
 import { cn } from '@/lib/utils.ts';
 import { ArrowClockwiseIcon, CheckCircleIcon, WarningIcon } from "@phosphor-icons/react";
 import {AppIcon} from "@/components/common/icons/app-icon.tsx";
 
 function formatDate(value?: string | null) {
   if (!value) return '—';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleString();
+  const dt = toLuxonDateTime(value);
+  if (!dt.isValid) return value;
+  return formatDateTime(value);
 }
 
 function reasonCopy(
