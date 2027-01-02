@@ -634,7 +634,9 @@ const OrderPaymentReceivingContent = ({
             }}
           >
             <strong className="flex gap-3 justify-center items-center">
-              <XIcon className="text-danger-500 p-2 px-3 rounded border border-danger-500" />
+              <span className="inline-flex items-center justify-center text-danger-500 p-2 px-3 rounded border border-danger-500">
+                <XIcon />
+              </span>
               {payment.payment_type.name}
             </strong>
             <span>{withCurrency(payment.amount)}</span>

@@ -17,6 +17,20 @@ export const RELEASES: ReleaseNotes[] = [
       'WhatsApp answers “do you have soups?” from the menu, and a generic pizza ask lists the pizzas instead of picking one. Checkout follows delivery hours, minimum order, charges, and delivery time, shows whether prices include tax, then asks for the payment type and applies the tax attached to it.',
       'WhatsApp lists matching dishes for category asks such as Burgers, including Roman Urdu questions like “Aap ke paas kn kn se burger hain?”.',
       'WhatsApp checks delivery availability and delivery time at the start of the chat, and again before more items, instead of only at confirm.',
+      'WhatsApp understands mixed Urdu and English voice requests such as “menu share karo” and “delivery chahiye, menu dikhao”, and keeps Urdu dish words intact while matching.',
+      'WhatsApp can take one mixed message with delivery, address, dishes, and a requested time. Kashif normalizes it onto the menu, then the order flow asks only for anything still unclear.',
+      'WhatsApp sends every conversational message to Kashif with the cart, pending choice, delivery charges, hours, and recent chat. Questions such as “delivery charges kya hain” are answered from the live delivery settings.',
+      'WhatsApp can take a greeting plus two dishes in one Roman Urdu line, such as palak paneer and dip sauce for home delivery, and 1, 2 adds both listed dishes.',
+      'WhatsApp treats “not too spicy” as a mild recommendation, maps a misspelled chicken burger with notes and fries, answers pizza price questions with the large size, and lists dishes under a budget such as 500 or 700.',
+      'WhatsApp cart lines keep dish comments such as no mayo, no onion, or extra cheese, including a later note on the last item, and those comments go to the kitchen ticket.',
+      'After a WhatsApp budget, category, or recommendation list, replies such as add all, add everything, sab, or سب add every listed dish to the cart.',
+    ],
+  },
+  {
+    date: '2027-01-01',
+    title: 'Remote order catch-up',
+    items: [
+      'Delivery and kitchen boards stop re-querying open WhatsApp and delivery tickets in a loop after each local refresh.',
     ],
   },
   {

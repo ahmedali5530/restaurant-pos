@@ -196,7 +196,7 @@ export async function requestBillPrint(opts: {
   printModule: string;
   description: string;
   payload?: any;
-  doPrint: () => Promise<boolean>;
+  doPrint: () => Promise<boolean|void>;
   userId?: string | null;
   isDuplicate?: boolean;
   onPrinted?: () => void;

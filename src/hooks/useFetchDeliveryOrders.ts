@@ -43,7 +43,7 @@ export const useFetchDeliveryOrders = (options: UseFetchDeliveryOrdersOptions = 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const initialRef = useRef(true);
 
-  const fetchDeliveryOrders = useCallback(async (opts?: { showLoading?: boolean }) => {
+  const fetchDeliveryOrders = useCallback(async (opts?: { showLoading?: boolean; ingest?: boolean }) => {
     if (!enabled) return;
 
     const showLoading = opts?.showLoading === true || initialRef.current;
@@ -51,7 +51,11 @@ export const useFetchDeliveryOrders = (options: UseFetchDeliveryOrdersOptions = 
       if (showLoading) setLoading(true);
       setError(null);
 
-      await ingestOpenRemoteOrders(dbRef.current);
+      // Write events already mean Dexie changed. Re-querying Surreal here
+      // retriggers ingest notifications and loops the open-order catch-up.
+      if (opts?.ingest !== false) {
+        await ingestOpenRemoteOrders(dbRef.current);
+      }
       const orders = (await posStore.getDeliveryOrdersHydrated([
         OrderStatus["In Progress"],
         OrderStatus.Pending,
@@ -88,7 +92,7 @@ export const useFetchDeliveryOrders = (options: UseFetchDeliveryOrdersOptions = 
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
         debounceRef.current = null;
-        void fetchDeliveryOrders({ showLoading: false });
+        void fetchDeliveryOrders({ showLoading: false, ingest: false });
       }, REFRESH_DEBOUNCE_MS);
     };
     window.addEventListener("posr-posstore-write", onWrite);

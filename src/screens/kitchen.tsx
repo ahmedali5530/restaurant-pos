@@ -334,8 +334,12 @@ export const KitchenScreen = () => {
 
   // KDS reads Dexie (`orderItemKitchens` joined with items / orders); Surreal
   // live subscriptions below only wake the sync so other terminals' rows land.
-  const loadKitchenRows = useCallback(async (kitchenId: string) => {
-    await ingestOpenRemoteOrders(dbRef.current);
+  const loadKitchenRows = useCallback(async (kitchenId: string, options?: { ingest?: boolean }) => {
+    // Write events already mean Dexie changed. Re-querying Surreal here
+    // retriggers ingest notifications and loops the open-order catch-up.
+    if (options?.ingest !== false) {
+      await ingestOpenRemoteOrders(dbRef.current);
+    }
     const rows = await posStore.getKitchenRowsHydrated(kitchenId, {
       sinceIso: getAppStartOfDay().toISO() ?? undefined,
     });
@@ -347,9 +351,9 @@ export const KitchenScreen = () => {
       })) as OrderItemKitchen[];
   }, []);
 
-  const loadOrders = useCallback(async (kitchenId: string) => {
+  const loadOrders = useCallback(async (kitchenId: string, options?: { ingest?: boolean }) => {
     const currentUser = page?.user?.id ? String(page.user.id) : null;
-    const rows = (await loadKitchenRows(kitchenId))
+    const rows = (await loadKitchenRows(kitchenId, options))
       .filter((row) => row.activated_at != null)
       .filter((row) => ['pending', 'in_progress', 'completed'].includes(String(row.status)))
       .filter((row) => !currentUser || !((row as any).completed_by ?? []).map(String).includes(currentUser))
@@ -430,13 +434,13 @@ export const KitchenScreen = () => {
     }
   }, [kitchens, kitchen]);
 
-  const scheduleLoadOrders = useCallback((kitchenId: string) => {
+  const scheduleLoadOrders = useCallback((kitchenId: string, options?: { ingest?: boolean }) => {
     if (loadOrdersTimerRef.current) {
       clearTimeout(loadOrdersTimerRef.current);
     }
 
     loadOrdersTimerRef.current = setTimeout(() => {
-      void loadOrders(kitchenId);
+      void loadOrders(kitchenId, options);
     }, 200);
   }, [loadOrders]);
 
@@ -450,7 +454,7 @@ export const KitchenScreen = () => {
     }
 
     const kitchenId = kitchen.id.toString();
-    const refresh = () => scheduleLoadOrders(kitchenId);
+    const refresh = () => scheduleLoadOrders(kitchenId, { ingest: false });
 
     // Surreal live = sync wake-up only; the refresh itself reads Dexie after pull.
     const wake = (action: string, row?: any) => {
@@ -492,7 +496,7 @@ export const KitchenScreen = () => {
     // Local writes (own completes) and pulled rows both land in Dexie.
     const kitchenId = kitchen?.id ? String(kitchen.id) : null;
     const onLocalWrite = () => {
-      if (kitchenId) scheduleLoadOrders(kitchenId);
+      if (kitchenId) scheduleLoadOrders(kitchenId, { ingest: false });
     };
     window.addEventListener('posr-posstore-write', onLocalWrite);
     window.addEventListener('posr-operational-orders-updated', onLocalWrite);
